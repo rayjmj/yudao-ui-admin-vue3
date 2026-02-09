@@ -4,22 +4,10 @@
       <h3 class="font-extrabold">流程模型</h3>
       <!-- 搜索工作栏 -->
       <el-form
-        v-if="!isCategorySorting"
-        class="-mb-15px flex mr-10px"
-        :model="queryParams"
-        ref="queryFormRef"
-        :inline="true"
-        label-width="68px"
-        @submit.prevent
-      >
+v-if="!isCategorySorting" class="-mb-15px flex mr-10px" :model="queryParams" ref="queryFormRef"
+        :inline="true" label-width="68px" @submit.prevent>
         <el-form-item prop="name" class="ml-auto">
-          <el-input
-            v-model="queryParams.name"
-            placeholder="搜索流程"
-            clearable
-            @keyup.enter="handleQuery"
-            class="!w-240px"
-          >
+          <el-input v-model="queryParams.name" placeholder="搜索流程" clearable @keyup.enter="handleQuery" class="!w-240px">
             <template #prefix>
               <Icon icon="ep:search" class="mx-10px" />
             </template>
@@ -61,12 +49,7 @@
 
     <!-- 按照分类，展示其所属的模型列表 -->
     <div class="px-15px">
-      <draggable
-        :disabled="!isCategorySorting"
-        v-model="categoryGroup"
-        item-key="id"
-        :animation="400"
-      >
+      <draggable :disabled="!isCategorySorting" v-model="categoryGroup" item-key="id" :animation="400">
         <template #item="{ element }">
           <ContentWrap
             class="rounded-lg transition-all duration-300 ease-in-out hover:shadow-xl"
@@ -74,11 +57,7 @@
             :body-style="{ padding: 0 }"
             :key="element.id"
           >
-            <CategoryDraggableModel
-              :isCategorySorting="isCategorySorting"
-              :categoryInfo="element"
-              @success="getList"
-            />
+            <CategoryDraggableModel :isCategorySorting="isCategorySorting" :categoryInfo="element" @success="getList" />
           </ContentWrap>
         </template>
       </draggable>
@@ -174,8 +153,8 @@ const handleCategorySortCancel = () => {
 
 /** 分类排序的保存 */
 const handleCategorySortSubmit = async () => {
-  // 保存排序
-  const ids = categoryGroup.value.map((item: any) => item.id)
+  // 保存排序（排除虚拟的「未分类」id: -1）
+  const ids = categoryGroup.value.map((item: any) => item.id).filter((id: number) => id >= 0)
   await CategoryApi.updateCategorySortBatch(ids)
   // 刷新列表
   isCategorySorting.value = false
@@ -187,21 +166,44 @@ const handleCategorySortSubmit = async () => {
 const getList = async () => {
   loading.value = true
   try {
-    // 查询模型 + 分裂的列表
-    const modelList = await ModelApi.getModelList(queryParams.name)
-    const categoryList = await CategoryApi.getCategorySimpleList()
-    // 按照 category 聚合
-    // 注意：必须一次性赋值给 categoryGroup，否则每次操作后，列表会重新渲染，滚动条的位置会偏离！！！
-    categoryGroup.value = categoryList.map((category: any) => ({
+    // 查询模型 + 分类列表（无分类时也会返回模型，归入「未分类」）
+    const [modelList, categoryList] = await Promise.all([
+      ModelApi.getModelList(queryParams.name),
+      CategoryApi.getCategorySimpleList()
+    ])
+    const models = Array.isArray(modelList)
+      ? modelList
+      : (modelList as any)?.list ?? []
+    const categories = Array.isArray(categoryList)
+      ? categoryList
+      : (categoryList as any)?.list ?? []
+    // 按分类聚合：模型可能带 categoryName（名称）或 category（编码），与分类的 name/code 都做匹配
+    const grouped = categories.map((category: any) => ({
       ...category,
-      modelList: modelList.filter((model: any) => model.categoryName == category.name)
+      modelList: models.filter(
+        (model: any) =>
+          model.categoryName === category.name || model.category === category.code
+      )
     }))
+    // 未匹配到任何分类的模型归入「未分类」（无需先建分类也能看到全部模型）
+    const assignedIds = new Set(grouped.flatMap((g: any) => g.modelList.map((m: any) => m.id)))
+    const unassigned = models.filter((m: any) => !assignedIds.has(m.id))
+    if (unassigned.length > 0) {
+      grouped.push({ id: -1, name: '未分类', code: '__uncategorized__', modelList: unassigned })
+    }
+    categoryGroup.value = grouped
+  } catch (error) {
+    categoryGroup.value = []
+    message.error((error as Error)?.message || '加载流程模型失败，请稍后重试')
   } finally {
     loading.value = false
   }
 }
 
 /** 初始化 **/
+onMounted(() => {
+  getList()
+})
 onActivated(() => {
   getList()
 })
@@ -220,7 +222,7 @@ onActivated(() => {
   .el-form--inline .el-form-item {
     margin-right: 10px;
   }
-  
+
   .el-divider--horizontal {
     margin-top: 6px;
   }

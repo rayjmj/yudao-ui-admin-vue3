@@ -42,7 +42,15 @@ const service: AxiosInstance = axios.create({
   withCredentials: false, // 禁用 Cookie 等信息
   // 自定义参数序列化函数
   paramsSerializer: (params) => {
-    return qs.stringify(params, { allowDots: true })
+    return qs.stringify(params, {
+      allowDots: true,
+      // 过滤掉空值（空字符串、null、undefined、空数组），避免后端误当成筛选条件
+      filter: (_prefix, value) => {
+        if (value === '' || value === null || value === undefined) return undefined
+        if (Array.isArray(value) && value.length === 0) return undefined
+        return value
+      }
+    })
   }
 })
 

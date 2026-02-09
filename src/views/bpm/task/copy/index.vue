@@ -1,10 +1,5 @@
 <!-- 工作流 - 抄送我的流程 -->
 <template>
-  <doc-alert
-    title="审批转办、委派、抄送"
-    url="https://doc.iocoder.cn/bpm/task-delegation-and-cc/"
-  />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form ref="queryFormRef" :inline="true" class="-mb-15px" label-width="68px">
@@ -44,7 +39,7 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <!-- TODO 芋艿：增加摘要 -->
+      <!-- TODO 增加摘要 -->
       <el-table-column align="center" label="流程名" prop="processInstanceName" min-width="180" />
       <el-table-column label="摘要" prop="summary" min-width="180">
         <template #default="scope">
@@ -115,6 +110,7 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 
+const message = useMessage()
 /** 查询任务列表 */
 const getList = async () => {
   loading.value = true
@@ -122,6 +118,10 @@ const getList = async () => {
     const data = await ProcessInstanceApi.getProcessInstanceCopyPage(queryParams)
     list.value = data.list
     total.value = data.total
+  } catch (e) {
+    list.value = []
+    total.value = 0
+    message.error((e as Error)?.message || '加载抄送列表失败')
   } finally {
     loading.value = false
   }

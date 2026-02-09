@@ -22,32 +22,17 @@
             <div class="h-70px flex items-center justify-end lt-sm:mt-10px">
               <div class="px-8px text-right">
                 <div class="mb-16px text-14px text-gray-400">{{ t('workplace.project') }}</div>
-                <CountTo
-                  class="text-20px"
-                  :start-val="0"
-                  :end-val="totalSate.project"
-                  :duration="2600"
-                />
+                <CountTo class="text-20px" :start-val="0" :end-val="totalSate.project" :duration="2600" />
               </div>
               <el-divider direction="vertical" />
               <div class="px-8px text-right">
                 <div class="mb-16px text-14px text-gray-400">{{ t('workplace.toDo') }}</div>
-                <CountTo
-                  class="text-20px"
-                  :start-val="0"
-                  :end-val="totalSate.todo"
-                  :duration="2600"
-                />
+                <CountTo class="text-20px" :start-val="0" :end-val="totalSate.todo" :duration="2600" />
               </div>
               <el-divider direction="vertical" border-style="dashed" />
               <div class="px-8px text-right">
                 <div class="mb-16px text-14px text-gray-400">{{ t('workplace.access') }}</div>
-                <CountTo
-                  class="text-20px"
-                  :start-val="0"
-                  :end-val="totalSate.access"
-                  :duration="2600"
-                />
+                <CountTo class="text-20px" :start-val="0" :end-val="totalSate.access" :duration="2600" />
               </div>
             </div>
           </el-col>
@@ -62,39 +47,17 @@
         <template #header>
           <div class="h-3 flex justify-between">
             <span>{{ t('workplace.project') }}</span>
-            <el-link
-              type="primary"
-              :underline="false"
-              href="https://github.com/yudaocode"
-              target="_blank"
-            >
+            <el-link type="primary" :underline="false" href="https://github.com/yudaocode" target="_blank">
               {{ t('action.more') }}
             </el-link>
           </div>
         </template>
         <el-skeleton :loading="loading" animated>
           <el-row>
-            <el-col
-              v-for="(item, index) in projects"
-              :key="`card-${index}`"
-              :xl="8"
-              :lg="8"
-              :md="8"
-              :sm="24"
-              :xs="24"
-            >
-              <el-card
-                shadow="hover"
-                class="mr-5px mt-5px cursor-pointer"
-                @click="handleProjectClick(item.message)"
-              >
+            <el-col v-for="(item, index) in projects" :key="`card-${index}`" :xl="8" :lg="8" :md="8" :sm="24" :xs="24">
+              <el-card shadow="hover" class="mr-5px mt-5px cursor-pointer" @click="handleProjectClick(item.message)">
                 <div class="flex items-center">
-                  <Icon
-                    :icon="item.icon"
-                    :size="25"
-                    class="mr-8px"
-                    :style="{ color: item.color }"
-                  />
+                  <Icon :icon="item.icon" :size="25" class="mr-8px" :style="{ color: item.color }" />
                   <span class="text-16px">{{ item.name }}</span>
                 </div>
                 <div class="mt-12px text-12px text-gray-400">{{ t(item.message) }}</div>
@@ -221,54 +184,54 @@ const getCount = async () => {
 let projects = reactive<Project[]>([])
 const getProject = async () => {
   const data = [
-    {
-      name: 'ruoyi-vue-pro',
-      icon: 'simple-icons:springboot',
-      message: 'github.com/YunaiV/ruoyi-vue-pro',
-      personal: 'Spring Boot 单体架构',
-      time: new Date('2025-01-02'),
-      color: '#6DB33F'
-    },
-    {
-      name: 'yudao-ui-admin-vue3',
-      icon: 'ep:element-plus',
-      message: 'github.com/yudaocode/yudao-ui-admin-vue3',
-      personal: 'Vue3 + element-plus 管理后台',
-      time: new Date('2025-02-03'),
-      color: '#409EFF'
-    },
-    {
-      name: 'yudao-ui-mall-uniapp',
-      icon: 'icon-park-outline:mall-bag',
-      message: 'github.com/yudaocode/yudao-ui-mall-uniapp',
-      personal: 'Vue3 + uniapp 商城手机端',
-      time: new Date('2025-03-04'),
-      color: '#ff4d4f'
-    },
-    {
-      name: 'yudao-cloud',
-      icon: 'material-symbols:cloud-outline',
-      message: 'github.com/YunaiV/yudao-cloud',
-      personal: 'Spring Cloud 微服务架构',
-      time: new Date('2025-04-05'),
-      color: '#1890ff'
-    },
-    {
-      name: 'yudao-ui-admin-vben',
-      icon: 'devicon:antdesign',
-      message: 'github.com/yudaocode/yudao-ui-admin-vben',
-      personal: 'Vue3 + vben5(antd) 管理后台',
-      time: new Date('2025-05-06'),
-      color: '#e18525'
-    },
-    {
-      name: 'yudao-ui-admin-uniapp',
-      icon: 'ant-design:mobile',
-      message: 'github.com/yudaocode/yudao-ui-admin-uniapp',
-      personal: 'Vue3 + uniapp 管理手机端',
-      time: new Date('2025-06-01'),
-      color: '#2979ff'
-    }
+    // {
+    //   name: 'ruoyi-vue-pro',
+    //   icon: 'simple-icons:springboot',
+    //   message: 'github.com/YunaiV/ruoyi-vue-pro',
+    //   personal: 'Spring Boot 单体架构',
+    //   time: new Date('2025-01-02'),
+    //   color: '#6DB33F'
+    // },
+    // {
+    //   name: 'yudao-ui-admin-vue3',
+    //   icon: 'ep:element-plus',
+    //   message: 'github.com/yudaocode/yudao-ui-admin-vue3',
+    //   personal: 'Vue3 + element-plus 管理后台',
+    //   time: new Date('2025-02-03'),
+    //   color: '#409EFF'
+    // },
+    // {
+    //   name: 'yudao-ui-mall-uniapp',
+    //   icon: 'icon-park-outline:mall-bag',
+    //   message: 'github.com/yudaocode/yudao-ui-mall-uniapp',
+    //   personal: 'Vue3 + uniapp 商城手机端',
+    //   time: new Date('2025-03-04'),
+    //   color: '#ff4d4f'
+    // },
+    // {
+    //   name: 'yudao-cloud',
+    //   icon: 'material-symbols:cloud-outline',
+    //   message: 'github.com/YunaiV/yudao-cloud',
+    //   personal: 'Spring Cloud 微服务架构',
+    //   time: new Date('2025-04-05'),
+    //   color: '#1890ff'
+    // },
+    // {
+    //   name: 'yudao-ui-admin-vben',
+    //   icon: 'devicon:antdesign',
+    //   message: 'github.com/yudaocode/yudao-ui-admin-vben',
+    //   personal: 'Vue3 + vben5(antd) 管理后台',
+    //   time: new Date('2025-05-06'),
+    //   color: '#e18525'
+    // },
+    // {
+    //   name: 'yudao-ui-admin-uniapp',
+    //   icon: 'ant-design:mobile',
+    //   message: 'github.com/yudaocode/yudao-ui-admin-uniapp',
+    //   personal: 'Vue3 + uniapp 管理手机端',
+    //   time: new Date('2025-06-01'),
+    //   color: '#2979ff'
+    // }
   ]
   projects = Object.assign(projects, data)
 }

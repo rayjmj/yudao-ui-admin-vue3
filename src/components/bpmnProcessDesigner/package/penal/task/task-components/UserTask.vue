@@ -276,12 +276,13 @@ const resetTaskForm = () => {
   const extensionElements =
     businessObject?.extensionElements ??
     bpmnInstances().moddle.create('bpmn:ExtensionElements', { values: [] })
-  userTaskForm.value.candidateStrategy = extensionElements.values?.filter(
-    (ex) => ex.$type === `${prefix}:CandidateStrategy`
-  )?.[0]?.value
-  const candidateParamStr = extensionElements.values?.filter(
-    (ex) => ex.$type === `${prefix}:CandidateParam`
-  )?.[0]?.value
+  // 优先从 extensionElements 读，与后端一致；若无则从 flowable:candidateStrategy 属性回填（如一键生成仅写了属性）
+  userTaskForm.value.candidateStrategy =
+    extensionElements.values?.filter((ex) => ex.$type === `${prefix}:CandidateStrategy`)?.[0]?.value ??
+    (businessObject.candidateStrategy != null ? parseInt(businessObject.candidateStrategy) : undefined)
+  const candidateParamStr =
+    extensionElements.values?.filter((ex) => ex.$type === `${prefix}:CandidateParam`)?.[0]?.value ??
+    (businessObject.candidateParam != null ? String(businessObject.candidateParam) : '')
   if (candidateParamStr && candidateParamStr.length > 0) {
     if (userTaskForm.value.candidateStrategy === CandidateStrategy.EXPRESSION) {
       // 特殊：流程表达式，只有一个 input 输入框
@@ -328,33 +329,13 @@ const resetTaskForm = () => {
   } else {
     userTaskForm.value.skipExpression = ''
   }
-
-  // 改用通过extensionElements来存储数据
-  return
-  if (businessObject.candidateStrategy != undefined) {
-    userTaskForm.value.candidateStrategy = parseInt(businessObject.candidateStrategy) as any
-  } else {
-    userTaskForm.value.candidateStrategy = undefined
-  }
-  if (businessObject.candidateParam && businessObject.candidateParam.length > 0) {
-    if (userTaskForm.value.candidateStrategy === 60) {
-      // 特殊：流程表达式，只有一个 input 输入框
-      userTaskForm.value.candidateParam = [businessObject.candidateParam]
-    } else {
-      userTaskForm.value.candidateParam = businessObject.candidateParam
-        .split(',')
-        .map((item) => item)
-    }
-  } else {
-    userTaskForm.value.candidateParam = []
-  }
 }
 
 /** 更新 candidateStrategy 字段时，需要清空 candidateParam，并触发 bpmn 图更新 */
 const changeCandidateStrategy = () => {
   userTaskForm.value.candidateParam = []
   deptLevel.value = 1
-  // 注释 by 芋艿：这个交互很多用户反馈费解，https://t.zsxq.com/xNmas 所以暂时屏蔽
+  // 注释 by 这个交互很多用户反馈费解，https://t.zsxq.com/xNmas 所以暂时屏蔽
   // if (userTaskForm.value.candidateStrategy === CandidateStrategy.FORM_USER) {
   //   // 特殊处理表单内用户字段，当只有发起人选项时应选中发起人
   //   if (!userFieldOnFormOptions.value || userFieldOnFormOptions.value.length <= 1) {
@@ -401,11 +382,10 @@ const updateElementTask = () => {
     extensionElements: extensions
   })
 
-  // 改用通过extensionElements来存储数据
-  return
+  // 同时写入 flowable:candidateStrategy / flowable:candidateParam 属性，后端 parseCandidateStrategy 优先读该属性，否则会一直读到一键生成时的旧值（如 38）
   bpmnInstances().modeling.updateProperties(toRaw(bpmnElement.value), {
     candidateStrategy: userTaskForm.value.candidateStrategy,
-    candidateParam: userTaskForm.value.candidateParam.join(',')
+    candidateParam: candidateParam || ''
   })
 }
 

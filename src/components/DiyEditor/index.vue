@@ -270,7 +270,6 @@ watch(
       return
     }
     // 如果是基础设置页，默认选中的索引改成 -1，为了防止删除组件后切换到此页导致报错
-    // https://gitee.com/yudaocode/yudao-ui-admin-vue3/pulls/792
     if (props.showTabBar) {
       selectedComponentIndex.value = -1
     }
@@ -583,12 +582,12 @@ $toolbar-height: 42px;
         gap: 8px;
 
         :deep(.el-tag) {
-          box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.1);
           border: none;
+          box-shadow: 0 2px 8px 0 rgb(0 0 0 / 10%);
 
           .el-tag__content {
-            width: 100%;
             display: flex;
+            width: 100%;
             align-items: center;
             justify-content: flex-start;
 

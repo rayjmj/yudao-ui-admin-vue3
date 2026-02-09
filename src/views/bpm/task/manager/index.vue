@@ -1,6 +1,4 @@
 <template>
-  <doc-alert title="工作流手册" url="https://doc.iocoder.cn/bpm/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form
@@ -87,7 +85,12 @@
           {{ formatPast2(scope.row.durationInMillis) }}
         </template>
       </el-table-column>
-      <el-table-column align="center" label="流程编号" prop="processInstanceId" :show-overflow-tooltip="true" />
+      <el-table-column
+        align="center"
+        label="流程编号"
+        prop="processInstanceId"
+        :show-overflow-tooltip="true"
+      />
       <el-table-column align="center" label="任务编号" prop="id" :show-overflow-tooltip="true" />
       <el-table-column align="center" label="操作" fixed="right" width="80">
         <template #default="scope">
@@ -125,6 +128,7 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 
+const message = useMessage()
 /** 查询任务列表 */
 const getList = async () => {
   loading.value = true
@@ -132,6 +136,10 @@ const getList = async () => {
     const data = await TaskApi.getTaskManagerPage(queryParams)
     list.value = data.list
     total.value = data.total
+  } catch (e) {
+    list.value = []
+    total.value = 0
+    message.error((e as Error)?.message || '加载任务列表失败')
   } finally {
     loading.value = false
   }

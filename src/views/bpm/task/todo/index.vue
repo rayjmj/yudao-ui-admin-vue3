@@ -1,12 +1,4 @@
 <template>
-  <doc-alert title="审批通过、不通过、驳回" url="https://doc.iocoder.cn/bpm/task-todo-done/" />
-  <doc-alert title="审批加签、减签" url="https://doc.iocoder.cn/bpm/sign/" />
-  <doc-alert
-    title="审批转办、委派、抄送"
-    url="https://doc.iocoder.cn/bpm/task-delegation-and-cc/"
-  />
-  <doc-alert title="审批加签、减签" url="https://doc.iocoder.cn/bpm/sign/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form
@@ -174,6 +166,7 @@ import * as DefinitionApi from '@/api/bpm/definition'
 defineOptions({ name: 'BpmTodoTask' })
 
 const { push } = useRouter() // 路由
+const message = useMessage()
 
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数
@@ -198,6 +191,10 @@ const getList = async () => {
     const data = await TaskApi.getTaskTodoPage(queryParams)
     list.value = data.list
     total.value = data.total
+  } catch (e) {
+    list.value = []
+    total.value = 0
+    message.error((e as Error)?.message || '加载待办任务列表失败')
   } finally {
     loading.value = false
   }

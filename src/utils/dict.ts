@@ -229,6 +229,18 @@ export enum DICT_TYPE {
   AI_WRITE_LANGUAGE = 'ai_write_language', // AI 写作语言
   AI_MCP_CLIENT_NAME = 'ai_mcp_client_name', // AI MCP Client 名字
 
+  // ========== HR - 考勤模块  ==========
+  ATTENDANCE_GROUP_TYPE = 'attendance_group_type', // 考勤组类型
+  ATTENDANCE_CHECK_TYPE = 'attendance_check_type', // 打卡类型
+  ATTENDANCE_CHECK_STATUS = 'attendance_check_status', // 打卡状态
+  ATTENDANCE_DAILY_RESULT = 'attendance_daily_result', // 当日考勤结果
+  ATTENDANCE_CORRECTION_STATUS = 'attendance_correction_status', // 补卡审批状态
+  ATTENDANCE_LOCATION_RESULT = 'attendance_location_result', // 定位结果
+  ATTENDANCE_RECORD_SOURCE = 'attendance_record_source', // 打卡来源
+  ATTENDANCE_MACHINE_TYPE = 'attendance_machine_type', // 考勤机设备类型
+  ATTENDANCE_MACHINE_STATUS = 'attendance_machine_status', // 考勤机状态
+  ATTENDANCE_MACHINE_BRAND = 'attendance_machine_brand', // 考勤机品牌
+
   // ========== IOT - 物联网模块  ==========
   IOT_NET_TYPE = 'iot_net_type', // IOT 联网方式
   IOT_PRODUCT_STATUS = 'iot_product_status', // IOT 产品状态
@@ -239,7 +251,7 @@ export enum DICT_TYPE {
   IOT_THING_MODEL_TYPE = 'iot_thing_model_type', // IOT 产品功能类型
   IOT_THING_MODEL_UNIT = 'iot_thing_model_unit', // IOT 物模型单位
   IOT_RW_TYPE = 'iot_rw_type', // IOT 读写类型
-  // TODO @芋艿：貌似这几个多了 _enum 后缀
+  // TODO @貌似这几个多了 _enum 后缀
   IOT_DATA_SINK_TYPE_ENUM = 'iot_data_sink_type_enum', // IoT 数据流转目的类型
   IOT_RULE_SCENE_TRIGGER_TYPE_ENUM = 'iot_rule_scene_trigger_type_enum', // IoT 场景流转的触发类型枚举
   IOT_RULE_SCENE_ACTION_TYPE_ENUM = 'iot_rule_scene_action_type_enum', // IoT 规则场景的触发类型枚举

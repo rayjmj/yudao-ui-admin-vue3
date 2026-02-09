@@ -1,6 +1,4 @@
 <template>
-  <doc-alert title="流程发起、取消、重新发起" url="https://doc.iocoder.cn/bpm/process-instance/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form
@@ -256,6 +254,10 @@ const getList = async () => {
     const data = await ProcessInstanceApi.getProcessInstanceMyPage(queryParams)
     list.value = data.list
     total.value = data.total
+  } catch (e) {
+    list.value = []
+    total.value = 0
+    message.error((e as Error)?.message || '加载流程实例列表失败')
   } finally {
     loading.value = false
   }

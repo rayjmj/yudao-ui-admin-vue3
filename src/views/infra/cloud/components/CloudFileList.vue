@@ -1,0 +1,836 @@
+<template>
+  <div class="cloud-file-list">
+    <!-- 工具栏 -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <el-button type="primary" @click="handleUpload" v-hasPermi="['infra:cloud:file:create']">
+          <Icon icon="ep:upload" class="mr-5px" /> 上传文件
+        </el-button>
+        <el-button @click="handleNewFolder" v-hasPermi="['infra:cloud:folder:create']">
+          <Icon icon="ep:folder-add" class="mr-5px" /> 新建文件夹
+        </el-button>
+        <!-- 批量操作按钮 -->
+        <template v-if="selectedItems.length > 0">
+          <el-divider direction="vertical" />
+          <el-button @click="handleBatchDownload">
+            <Icon icon="ep:download" class="mr-5px" /> 下载
+          </el-button>
+          <el-button @click="handleBatchMove">
+            <Icon icon="ep:rank" class="mr-5px" /> 移动
+          </el-button>
+          <el-button type="danger" @click="handleBatchDelete">
+            <Icon icon="ep:delete" class="mr-5px" /> 删除
+          </el-button>
+          <span class="selected-count">已选择 {{ selectedItems.length }} 项</span>
+        </template>
+      </div>
+      <div class="toolbar-right">
+        <!-- 搜索 -->
+        <el-input
+          v-model="searchKeyword"
+          placeholder="搜索文件"
+          clearable
+          style="width: 200px"
+          @keyup.enter="handleSearch"
+        >
+          <template #prefix>
+            <Icon icon="ep:search" />
+          </template>
+        </el-input>
+        <!-- 排序 -->
+        <el-dropdown trigger="click" @command="handleSortChange">
+          <el-button text>
+            <Icon icon="ep:sort" class="mr-5px" />
+            {{ currentSortLabel }}
+          </el-button>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item
+                v-for="item in sortOptions"
+                :key="item.value"
+                :command="item.value"
+              >
+                {{ item.label }}
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
+        <!-- 视图切换 -->
+        <el-radio-group v-model="viewMode" size="small" class="view-switch">
+          <el-radio-button value="list">
+            <Icon icon="ep:list" />
+          </el-radio-button>
+          <el-radio-button value="grid">
+            <Icon icon="ep:grid" />
+          </el-radio-button>
+        </el-radio-group>
+      </div>
+    </div>
+
+    <!-- 列表视图 -->
+    <div v-if="viewMode === 'list'" class="list-view" v-loading="loading">
+      <el-table
+        ref="tableRef"
+        :data="displayList"
+        @selection-change="handleSelectionChange"
+        @row-contextmenu="handleRowContextMenu"
+        row-key="uniqueKey"
+        height="100%"
+      >
+        <el-table-column type="selection" width="50" />
+        <el-table-column label="名称" min-width="300" show-overflow-tooltip>
+          <template #default="{ row }">
+            <div class="file-name-cell" @click="handleItemClick(row)" @dblclick.stop>
+              <Icon
+                :icon="row.type === 'folder' ? 'ep:folder' : getFileIcon(row.extension)"
+                :color="row.type === 'folder' ? '#E6A23C' : getFileColor(row.extension)"
+                class="file-icon"
+              />
+              <span class="file-name">{{ row.name }}</span>
+              <!-- 权限标识 -->
+              <el-tooltip
+                v-if="row.type === 'folder' && row.permission === 3"
+                content="仅自己可见"
+                placement="top"
+              >
+                <Icon icon="ep:lock" class="permission-icon" color="#909399" />
+              </el-tooltip>
+              <el-tooltip
+                v-else-if="row.type === 'folder' && row.permission === 2"
+                content="指定人员可见"
+                placement="top"
+              >
+                <Icon icon="ep:user" class="permission-icon" color="#909399" />
+              </el-tooltip>
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column label="大小" width="120" align="right">
+          <template #default="{ row }">
+            {{ row.size ? formatFileSize(row.size) : '-' }}
+          </template>
+        </el-table-column>
+        <el-table-column label="修改时间" width="180">
+          <template #default="{ row }">
+            {{ formatDate(row.updateTime) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="创建者" width="120" show-overflow-tooltip>
+          <template #default="{ row }">
+            {{ row.userName || '-' }}
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" width="280" fixed="right">
+          <template #default="{ row }">
+            <el-button
+              v-if="row.type === 'file'"
+              link
+              type="primary"
+              @click="handlePreview(row)"
+            >
+              预览
+            </el-button>
+            <el-button v-if="row.type === 'file'" link type="primary" @click="handleDownload(row)">
+              下载
+            </el-button>
+            <el-button v-if="row.type === 'file'" link type="primary" @click="handleShare(row)">
+              分享
+            </el-button>
+            <!-- 文件夹操作：重命名、移动、权限 -->
+            <el-button
+              v-if="row.type === 'folder'"
+              link
+              type="primary"
+              @click="handleRename(row)"
+            >
+              重命名
+            </el-button>
+            <el-button
+              v-if="row.type === 'folder'"
+              link
+              type="primary"
+              @click="handleMove(row)"
+            >
+              移动
+            </el-button>
+            <el-button
+              v-if="row.type === 'folder' && isDeptSpace"
+              link
+              type="primary"
+              @click="handlePermission(row)"
+            >
+              权限
+            </el-button>
+            <el-dropdown trigger="click" @command="(cmd) => handleMoreAction(cmd, row)">
+              <el-button link type="primary">
+                <Icon icon="ep:more-filled" />
+              </el-button>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <!-- 文件的重命名和移动在下拉菜单中 -->
+                  <el-dropdown-item v-if="row.type === 'file'" command="rename">重命名</el-dropdown-item>
+                  <el-dropdown-item v-if="row.type === 'file'" command="move">移动</el-dropdown-item>
+                  <el-dropdown-item command="delete" :divided="row.type === 'file'">
+                    <span class="text-danger">删除</span>
+                  </el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
+
+    <!-- 网格视图 -->
+    <div v-else class="grid-view" v-loading="loading">
+      <div
+        v-for="item in displayList"
+        :key="item.id"
+        class="file-card"
+        :class="{ selected: isSelected(item) }"
+        @click="handleCardClick($event, item)"
+        @dblclick="handleItemClick(item)"
+        @contextmenu.prevent="handleRowContextMenu($event, item)"
+      >
+        <div class="card-checkbox" @click.stop>
+          <el-checkbox
+            :model-value="isSelected(item)"
+            @change="(val) => handleCheckboxChange(val, item)"
+          />
+        </div>
+        <div class="card-icon">
+          <el-image
+            v-if="item.type === 'file' && isImageFile(item.extension)"
+            :src="item.url"
+            fit="cover"
+            class="thumbnail"
+          />
+          <Icon
+            v-else
+            :icon="item.type === 'folder' ? 'ep:folder' : getFileIcon(item.extension)"
+            :color="item.type === 'folder' ? '#E6A23C' : getFileColor(item.extension)"
+            :size="48"
+          />
+          <!-- 权限标识（网格视图） -->
+          <el-tooltip
+            v-if="item.type === 'folder' && item.permission === 3"
+            content="仅自己可见"
+            placement="top"
+          >
+            <div class="permission-badge">
+              <Icon icon="ep:lock" :size="12" color="#fff" />
+            </div>
+          </el-tooltip>
+          <el-tooltip
+            v-else-if="item.type === 'folder' && item.permission === 2"
+            content="指定人员可见"
+            placement="top"
+          >
+            <div class="permission-badge permission-badge-user">
+              <Icon icon="ep:user" :size="12" color="#fff" />
+            </div>
+          </el-tooltip>
+        </div>
+        <div class="card-name" :title="item.name">{{ item.name }}</div>
+        <div class="card-info">
+          {{ item.size ? formatFileSize(item.size) : '' }}
+        </div>
+      </div>
+      <!-- 空状态 -->
+      <div v-if="displayList.length === 0 && !loading" class="empty-state">
+        <Icon icon="ep:folder-opened" :size="64" color="#C0C4CC" />
+        <p>暂无文件</p>
+      </div>
+    </div>
+
+    <!-- 右键菜单 -->
+    <div
+      v-show="contextMenuVisible"
+      ref="contextMenuRef"
+      class="context-menu"
+      :style="{ left: contextMenuPosition.x + 'px', top: contextMenuPosition.y + 'px' }"
+    >
+      <div class="context-menu-item" @click="handleContextAction('open')">
+        <Icon icon="ep:folder-opened" class="menu-icon" />
+        <span>打开</span>
+      </div>
+      <div class="context-menu-item" @click="handleContextAction('download')">
+        <Icon icon="ep:download" class="menu-icon" />
+        <span>下载</span>
+      </div>
+      <div v-if="contextMenuItem?.type === 'file'" class="context-menu-item" @click="handleContextAction('share')">
+        <Icon icon="ep:share" class="menu-icon" />
+        <span>分享</span>
+      </div>
+      <div class="context-menu-divider"></div>
+      <div class="context-menu-item" @click="handleContextAction('rename')">
+        <Icon icon="ep:edit" class="menu-icon" />
+        <span>重命名</span>
+      </div>
+      <div class="context-menu-item" @click="handleContextAction('move')">
+        <Icon icon="ep:rank" class="menu-icon" />
+        <span>移动到</span>
+      </div>
+      <div class="context-menu-item" @click="handleContextAction('delete')">
+        <Icon icon="ep:delete" class="menu-icon text-danger" />
+        <span class="text-danger">删除</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ElTable } from 'element-plus'
+import type { CloudFolderVO, CloudFileVO, CloudListItemVO } from '@/api/infra/cloud/types'
+import {
+  formatFileSize,
+  SORT_FIELD,
+  SORT_FIELD_OPTIONS,
+  isImageFile
+} from '@/utils/cloudDrive/constants'
+import { getFileIcon, getFileColor } from '@/utils/cloudDrive/icons'
+import { formatDate } from '@/utils/formatTime'
+
+defineOptions({ name: 'CloudFileList' })
+
+const props = withDefaults(
+  defineProps<{
+    folders: CloudFolderVO[]
+    files: CloudFileVO[]
+    loading?: boolean
+    spaceType?: number // 空间类型：1-个人 2-部门 3-企业
+  }>(),
+  {
+    loading: false
+  }
+)
+
+// 是否是部门云盘
+const isDeptSpace = computed(() => props.spaceType === 2)
+
+const emit = defineEmits<{
+  (e: 'upload'): void
+  (e: 'new-folder'): void
+  (e: 'open-folder', folder: CloudFolderVO): void
+  (e: 'preview', file: CloudFileVO): void
+  (e: 'download', items: CloudListItemVO[]): void
+  (e: 'share', item: CloudListItemVO): void
+  (e: 'rename', item: CloudListItemVO): void
+  (e: 'permission', folder: CloudFolderVO): void
+  (e: 'move', items: CloudListItemVO[]): void
+  (e: 'delete', items: CloudListItemVO[]): void
+  (e: 'search', keyword: string): void
+}>()
+
+// 视图模式
+const viewMode = ref<'list' | 'grid'>('list')
+
+// 排序
+const sortField = ref(SORT_FIELD.NAME)
+const sortOrder = ref<'asc' | 'desc'>('asc')
+const sortOptions = SORT_FIELD_OPTIONS
+
+const currentSortLabel = computed(() => {
+  const option = sortOptions.find((o) => o.value === sortField.value)
+  return option ? option.label : '名称'
+})
+
+// 搜索
+const searchKeyword = ref('')
+
+// 选中项
+const selectedItems = ref<CloudListItemVO[]>([])
+const tableRef = ref<InstanceType<typeof ElTable>>()
+
+// 右键菜单
+const contextMenuVisible = ref(false)
+const contextMenuRef = ref<HTMLDivElement>()
+const contextMenuPosition = ref({ x: 0, y: 0 })
+const contextMenuItem = ref<CloudListItemVO | null>(null)
+
+// 合并文件夹和文件为统一列表
+const displayList = computed<CloudListItemVO[]>(() => {
+  const folders: CloudListItemVO[] = props.folders.map((f) => ({
+    id: f.id,
+    uniqueKey: `folder-${f.id}`, // 唯一键
+    name: f.name,
+    type: 'folder' as const,
+    size: f.totalSize, // 文件夹总大小
+    userId: f.userId || 0,
+    userName: f.userName, // 创建者名称
+    permission: f.permission, // 传递权限字段
+    createTime: f.createTime,
+    updateTime: f.updateTime,
+    raw: f
+  }))
+
+  const files: CloudListItemVO[] = props.files.map((f) => ({
+    id: f.id,
+    uniqueKey: `file-${f.id}`, // 唯一键
+    name: f.name,
+    type: 'file' as const,
+    size: f.size,
+    fileType: f.type,
+    extension: f.extension,
+    url: f.url,
+    userId: f.userId,
+    userName: f.userName,
+    createTime: f.createTime,
+    updateTime: f.updateTime,
+    raw: f
+  }))
+
+  // 合并并排序（文件夹在前）
+  let result = [...folders, ...files]
+
+  // 应用排序
+  result.sort((a, b) => {
+    // 文件夹始终在前
+    if (a.type !== b.type) {
+      return a.type === 'folder' ? -1 : 1
+    }
+
+    let compare = 0
+    switch (sortField.value) {
+      case SORT_FIELD.NAME:
+        compare = a.name.localeCompare(b.name)
+        break
+      case SORT_FIELD.SIZE:
+        compare = (a.size || 0) - (b.size || 0)
+        break
+      case SORT_FIELD.CREATE_TIME:
+        compare = new Date(a.createTime).getTime() - new Date(b.createTime).getTime()
+        break
+      case SORT_FIELD.UPDATE_TIME:
+        compare = new Date(a.updateTime).getTime() - new Date(b.updateTime).getTime()
+        break
+    }
+
+    return sortOrder.value === 'asc' ? compare : -compare
+  })
+
+  return result
+})
+
+// 检查是否选中
+const isSelected = (item: CloudListItemVO): boolean => {
+  return selectedItems.value.some((i) => i.uniqueKey === item.uniqueKey)
+}
+
+// 处理上传
+const handleUpload = () => {
+  emit('upload')
+}
+
+// 处理新建文件夹
+const handleNewFolder = () => {
+  emit('new-folder')
+}
+
+// 处理项目点击（打开文件夹或预览文件）
+const handleItemClick = (item: CloudListItemVO) => {
+  if (item.type === 'folder') {
+    emit('open-folder', item.raw as CloudFolderVO)
+  } else {
+    emit('preview', item.raw as CloudFileVO)
+  }
+}
+
+// 处理行双击
+const handleRowDblClick = (row: CloudListItemVO) => {
+  handleItemClick(row)
+}
+
+// 处理表格选择变化
+const handleSelectionChange = (selection: CloudListItemVO[]) => {
+  selectedItems.value = selection
+}
+
+// 处理卡片点击
+const handleCardClick = (event: MouseEvent, item: CloudListItemVO) => {
+  if (event.ctrlKey || event.metaKey) {
+    // Ctrl/Cmd + 点击：切换选中状态
+    const index = selectedItems.value.findIndex((i) => i.uniqueKey === item.uniqueKey)
+    if (index > -1) {
+      selectedItems.value.splice(index, 1)
+    } else {
+      selectedItems.value.push(item)
+    }
+  } else {
+    // 普通点击：单选
+    selectedItems.value = [item]
+  }
+}
+
+// 处理复选框变化
+const handleCheckboxChange = (checked: boolean | string | number, item: CloudListItemVO) => {
+  if (checked) {
+    if (!isSelected(item)) {
+      selectedItems.value.push(item)
+    }
+  } else {
+    const index = selectedItems.value.findIndex((i) => i.uniqueKey === item.uniqueKey)
+    if (index > -1) {
+      selectedItems.value.splice(index, 1)
+    }
+  }
+}
+
+// 处理预览
+const handlePreview = (item: CloudListItemVO) => {
+  if (item.type === 'file') {
+    emit('preview', item.raw as CloudFileVO)
+  }
+}
+
+// 处理下载
+const handleDownload = (item: CloudListItemVO) => {
+  emit('download', [item])
+}
+
+// 处理分享
+const handleShare = (item: CloudListItemVO) => {
+  emit('share', item)
+}
+
+// 处理权限设置
+const handlePermission = (item: CloudListItemVO) => {
+  if (item.type === 'folder') {
+    emit('permission', item.raw as CloudFolderVO)
+  }
+}
+
+// 处理重命名
+const handleRename = (item: CloudListItemVO) => {
+  emit('rename', item)
+}
+
+// 处理移动
+const handleMove = (item: CloudListItemVO) => {
+  emit('move', [item])
+}
+
+// 处理更多操作
+const handleMoreAction = (action: string, item: CloudListItemVO) => {
+  switch (action) {
+    case 'rename':
+      emit('rename', item)
+      break
+    case 'move':
+      emit('move', [item])
+      break
+    case 'delete':
+      emit('delete', [item])
+      break
+  }
+}
+
+// 批量操作
+const handleBatchDownload = () => {
+  emit('download', selectedItems.value)
+}
+
+const handleBatchMove = () => {
+  emit('move', selectedItems.value)
+}
+
+const handleBatchDelete = () => {
+  emit('delete', selectedItems.value)
+}
+
+// 搜索
+const handleSearch = () => {
+  emit('search', searchKeyword.value)
+}
+
+// 排序变化
+const handleSortChange = (field: string) => {
+  if (sortField.value === field) {
+    sortOrder.value = sortOrder.value === 'asc' ? 'desc' : 'asc'
+  } else {
+    sortField.value = field
+    sortOrder.value = 'asc'
+  }
+}
+
+// 右键菜单
+const handleRowContextMenu = (event: MouseEvent | Event, row: CloudListItemVO) => {
+  const mouseEvent = event as MouseEvent
+  mouseEvent.preventDefault()
+  contextMenuItem.value = row
+  contextMenuPosition.value = { x: mouseEvent.clientX, y: mouseEvent.clientY }
+  contextMenuVisible.value = true
+}
+
+const handleContextAction = (action: string) => {
+  contextMenuVisible.value = false
+  if (!contextMenuItem.value) return
+
+  switch (action) {
+    case 'open':
+      handleItemClick(contextMenuItem.value)
+      break
+    case 'download':
+      handleDownload(contextMenuItem.value)
+      break
+    case 'share':
+      handleShare(contextMenuItem.value)
+      break
+    case 'rename':
+      emit('rename', contextMenuItem.value)
+      break
+    case 'move':
+      emit('move', [contextMenuItem.value])
+      break
+    case 'delete':
+      emit('delete', [contextMenuItem.value])
+      break
+  }
+}
+
+// 关闭右键菜单
+const closeContextMenu = (event: MouseEvent) => {
+  if (contextMenuRef.value && !contextMenuRef.value.contains(event.target as Node)) {
+    contextMenuVisible.value = false
+  }
+}
+
+// 清空选择
+const clearSelection = () => {
+  selectedItems.value = []
+  tableRef.value?.clearSelection()
+}
+
+onMounted(() => {
+  document.addEventListener('click', closeContextMenu)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', closeContextMenu)
+})
+
+// 暴露方法
+defineExpose({
+  clearSelection
+})
+</script>
+
+<style lang="scss" scoped>
+.cloud-file-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--el-border-color-light);
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .selected-count {
+      margin-left: 8px;
+      font-size: 13px;
+      color: var(--el-text-color-secondary);
+    }
+  }
+
+  .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .view-switch {
+      margin-left: 8px;
+    }
+  }
+}
+
+.list-view {
+  flex: 1;
+  overflow: hidden;
+
+  .file-name-cell {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+
+    &:hover .file-name {
+      color: var(--el-color-primary);
+    }
+
+    .file-icon {
+      margin-right: 8px;
+      font-size: 20px;
+    }
+
+    .file-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .permission-icon {
+      margin-left: 6px;
+      font-size: 14px;
+    }
+  }
+}
+
+.grid-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  flex: 1;
+  gap: 16px;
+  padding: 16px;
+  overflow-y: auto;
+
+  .file-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 8px;
+    cursor: pointer;
+    border: 1px solid var(--el-border-color-lighter);
+    border-radius: 8px;
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: var(--el-color-primary-light-5);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+      .card-checkbox {
+        opacity: 1;
+      }
+    }
+
+    &.selected {
+      background-color: var(--el-color-primary-light-9);
+      border-color: var(--el-color-primary);
+
+      .card-checkbox {
+        opacity: 1;
+      }
+    }
+
+    .card-checkbox {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .card-icon {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 8px;
+
+      .thumbnail {
+        width: 100%;
+        height: 100%;
+        border-radius: 4px;
+        object-fit: cover;
+      }
+
+      .permission-badge {
+        position: absolute;
+        right: -4px;
+        bottom: -4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        background-color: #909399;
+        border-radius: 50%;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+
+        &.permission-badge-user {
+          background-color: #409eff;
+        }
+      }
+    }
+
+    .card-name {
+      width: 100%;
+      overflow: hidden;
+      font-size: 13px;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-info {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--el-text-color-secondary);
+    }
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+
+    p {
+      margin-top: 16px;
+      color: var(--el-text-color-secondary);
+    }
+  }
+}
+
+.context-menu {
+  position: fixed;
+  z-index: 3000;
+  min-width: 160px;
+  padding: 4px 0;
+  background: var(--el-bg-color-overlay);
+  border: 1px solid var(--el-border-color-light);
+  border-radius: 4px;
+  box-shadow: var(--el-box-shadow-light);
+
+  .context-menu-item {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    font-size: 14px;
+    color: var(--el-text-color-regular);
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--el-fill-color-light);
+    }
+
+    .menu-icon {
+      margin-right: 8px;
+    }
+  }
+
+  .context-menu-divider {
+    height: 1px;
+    margin: 4px 0;
+    background-color: var(--el-border-color-lighter);
+  }
+}
+
+.text-danger {
+  color: var(--el-color-danger);
+}
+</style>

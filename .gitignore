@@ -1,9 +1,65 @@
-node_modules
-.DS_Store
-dist
-dist-ssr
-/dist*
-pnpm-debug
+# ========== yudao-ui-admin-vue3 (Vue 3 / Vite) ==========
+
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+dist-ssr/
+dist-*
+*.local
+
+# 调试
+pnpm-debug*
+yarn-debug*
+yarn-error*
+npm-debug.log*
+.npm
+.eslintcache
+.stylelintcache
+
+# 自动生成类型
 auto-*.d.ts
-.idea
-.history
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 系统
+.DS_Store
+*.log
+*.tmp
+*.bak
+*~
+.history/
+
+# 测试与覆盖率
+coverage/
+*.lcov
+.nyc_output/
+
+# 环境与本地配置（敏感信息勿提交）
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env*.example
+
+# 旧构建/文档工具
+.umi/
+.umi-production/
+_roadhog-api-doc
+screenshot/
+.firebase
+sessionStore
+functions/mock
+.temp/
+
+# 其他
+*.orig.*
+web-types.json

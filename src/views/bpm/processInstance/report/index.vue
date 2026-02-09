@@ -1,6 +1,4 @@
 <template>
-  <doc-alert title="工作流手册" url="https://doc.iocoder.cn/bpm/" />
-
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form
@@ -201,6 +199,10 @@ const getList = async () => {
     })
     list.value = data.list
     total.value = data.total
+  } catch (e) {
+    list.value = []
+    total.value = 0
+    message.error((e as Error)?.message || '加载流程实例列表失败')
   } finally {
     loading.value = false
   }

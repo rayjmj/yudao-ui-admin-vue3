@@ -139,7 +139,7 @@ $prefix-cls: #{$namespace}-menu;
 
     // 设置选中时子标题的颜色
     .is-active {
-      & > .#{$elNamespace}-sub-menu__title {
+      &>.#{$elNamespace}-sub-menu__title {
         color: var(--left-menu-text-active-color) !important;
       }
     }
@@ -169,6 +169,7 @@ $prefix-cls: #{$namespace}-menu;
 
     // 设置子菜单的背景颜色
     .#{$elNamespace}-menu {
+
       .#{$elNamespace}-sub-menu__title,
       .#{$elNamespace}-menu-item:not(.is-active) {
         background-color: var(--left-menu-bg-light-color) !important;
@@ -180,8 +181,8 @@ $prefix-cls: #{$namespace}-menu;
   :deep(.#{$elNamespace}-menu--collapse) {
     width: var(--left-menu-min-width);
 
-    & > .is-active,
-    & > .is-active > .#{$elNamespace}-sub-menu__title {
+    &>.is-active,
+    &>.is-active>.#{$elNamespace}-sub-menu__title {
       position: relative;
       background-color: var(--left-menu-collapse-bg-active-color) !important;
     }
@@ -189,6 +190,7 @@ $prefix-cls: #{$namespace}-menu;
 
   // 折叠动画的时候，就需要把文字给隐藏掉
   :deep(.horizontal-collapse-transition) {
+
     // transition: 0s width ease-in-out, 0s padding-left ease-in-out, 0s padding-right ease-in-out !important;
     .#{$prefix-cls}__title {
       display: none;
@@ -198,6 +200,7 @@ $prefix-cls: #{$namespace}-menu;
   // 垂直菜单
   &__vertical {
     :deep(.#{$elNamespace}-menu--vertical) {
+
       &:not(.#{$elNamespace}-menu--collapse) .#{$elNamespace}-sub-menu__title,
       .#{$elNamespace}-menu-item {
         padding-right: 0;
@@ -212,8 +215,9 @@ $prefix-cls: #{$namespace}-menu;
     :deep(.#{$elNamespace}-menu--horizontal) {
       height: calc(var(--top-tool-height));
       border-bottom: none;
+
       // 重新设置底部高亮颜色
-      & > .#{$elNamespace}-sub-menu.is-active {
+      &>.#{$elNamespace}-sub-menu.is-active {
         .#{$elNamespace}-sub-menu__title {
           border-bottom-color: var(--el-color-primary) !important;
         }
@@ -243,9 +247,10 @@ $prefix-cls: #{$namespace}-menu-popper;
 
 .#{$prefix-cls}--vertical,
 .#{$prefix-cls}--horizontal {
+
   // 设置选中时子标题的颜色
   .is-active {
-    & > .el-sub-menu__title {
+    &>.el-sub-menu__title {
       color: var(--left-menu-text-active-color) !important;
     }
   }

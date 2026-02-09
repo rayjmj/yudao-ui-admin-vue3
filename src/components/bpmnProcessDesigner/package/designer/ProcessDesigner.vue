@@ -319,6 +319,32 @@ const highlightedCode = (code: string) => {
 }
 
 provide('configGlobal', props)
+
+/**
+ * 保存时确保 userTask 的 flowable:candidateStrategy / flowable:candidateParam 属性与 extensionElements 内一致，
+ * 否则后端 parseCandidateStrategy 优先读属性会拿到旧值或空。
+ */
+function ensureFlowableCandidateAttributesOnUserTask(xml: string): string {
+  if (!xml || !xml.includes('flowable:')) return xml
+  const strategyInExt = /<flowable:(?:candidateStrategy|CandidateStrategy|candidatestrategy)>(\d*)<\/flowable:(?:candidateStrategy|CandidateStrategy|candidatestrategy)>/i
+  const paramInExt = /<flowable:(?:candidateParam|CandidateParam|candidateparam)>([^<]*)<\/flowable:(?:candidateParam|CandidateParam|candidateparam)>/i
+  const re = /<((?:bpmn:)?userTask)\s([^>]*)>([\s\S]*?)<\/(\1)>/gi
+  return xml.replace(re, (full, tagName, attrs, body) => {
+    const strategyMatch = body.match(strategyInExt)
+    const paramMatch = body.match(paramInExt)
+    let newAttrs = attrs
+    if (strategyMatch && !/flowable:candidateStrategy\s*=/.test(attrs)) {
+      newAttrs += ` flowable:candidateStrategy="${strategyMatch[1]}"`
+    }
+    if (paramMatch && !/flowable:candidateParam\s*=/.test(attrs)) {
+      const val = (paramMatch[1] || '').replace(/"/g, '&quot;')
+      newAttrs += ` flowable:candidateParam="${val}"`
+    }
+    if (newAttrs === attrs) return full
+    return `<${tagName} ${newAttrs.trim()}>${body}</${tagName}>`
+  })
+}
+
 let bpmnModeler: any = null
 const defaultZoom = ref(1)
 const previewModelVisible = ref(false)
@@ -465,6 +491,7 @@ const initModelListeners = () => {
       recoverable.value = bpmnModeler.get('commandStack').canRedo()
       revocable.value = bpmnModeler.get('commandStack').canUndo()
       let { xml } = await bpmnModeler.saveXML({ format: true })
+      xml = ensureFlowableCandidateAttributesOnUserTask(xml)
       emit('commandStack-changed', event)
       emit('input', xml)
       emit('change', xml)
@@ -642,7 +669,7 @@ const previewProcessJson = () => {
   })
 }
 
-/* ------------------------------------------------ 芋道源码 methods ------------------------------------------------------ */
+/* ------------------------------------------------ Itabashi methods ------------------------------------------------------ */
 onMounted(() => {
   initBpmnModeler()
   createNewDiagram(props.value)

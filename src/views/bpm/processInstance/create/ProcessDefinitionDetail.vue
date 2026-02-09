@@ -124,26 +124,28 @@ const initProcessInfo = async (row: any, formVariables?: any) => {
 
   // 情况一：流程表单
   if (row.formType == BpmModelFormType.NORMAL) {
+    // 首次选择流程时 formVariables 可能为 undefined，避免遍历报错并保证后端能预测节点
+    const variables = formVariables != null && typeof formVariables === 'object' ? { ...formVariables } : {}
     // 设置表单
     // 注意：需要从 formVariables 中，移除不在 row.formFields 的值。
     // 原因是：后端返回的 formVariables 里面，会有一些非表单的信息。例如说，某个流程节点的审批人。
     //        这样，就可能导致一个流程被审批不通过后，重新发起时，会直接后端报错！！！
     const formApi = formCreate.create(decodeFields(row.formFields))
     const allowedFields = formApi.fields()
-    for (const key in formVariables) {
+    for (const key in variables) {
       if (!allowedFields.includes(key)) {
-        delete formVariables[key]
+        delete variables[key]
       }
     }
-    setConfAndFields2(detailForm, row.formConf, row.formFields, formVariables)
+    setConfAndFields2(detailForm, row.formConf, row.formFields, variables)
 
     await nextTick()
     fApi.value?.btn.show(false) // 隐藏提交按钮
 
-    // 获取流程审批信息,当再次发起时，流程审批节点要根据原始表单参数预测出来
+    // 获取流程审批信息（含发起人自选节点），发起时传 processDefinitionId + activityId 便于后端返回预测节点
     await getApprovalDetail({
       id: row.id,
-      processVariablesStr: JSON.stringify(formVariables)
+      processVariablesStr: JSON.stringify(variables)
     })
 
     // 加载流程图

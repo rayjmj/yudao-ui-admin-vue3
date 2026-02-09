@@ -1,0 +1,237 @@
+<template>
+  <Dialog v-model="dialogVisible" title="上传文件" width="500px">
+    <div class="upload-dialog">
+      <el-upload
+        ref="uploadRef"
+        v-model:file-list="fileList"
+        class="upload-area"
+        drag
+        multiple
+        :auto-upload="false"
+        :on-change="handleChange"
+        :on-remove="handleRemove"
+        :accept="acceptTypes"
+      >
+        <div class="upload-content">
+          <Icon icon="ep:upload-filled" :size="48" color="#C0C4CC" />
+          <div class="el-upload__text">
+            将文件拖到此处，或<em>点击上传</em>
+          </div>
+          <div class="el-upload__tip">
+            支持上传任意类型文件，单个文件最大 {{ maxSizeText }}
+          </div>
+        </div>
+      </el-upload>
+
+      <!-- 上传进度 -->
+      <div v-if="uploading" class="upload-progress">
+        <div class="progress-header">
+          <span>正在上传 {{ uploadedCount }}/{{ totalCount }}</span>
+          <span>{{ uploadProgress }}%</span>
+        </div>
+        <el-progress :percentage="uploadProgress" :show-text="false" />
+      </div>
+    </div>
+
+    <template #footer>
+      <el-button @click="dialogVisible = false">取消</el-button>
+      <el-button
+        type="primary"
+        :loading="uploading"
+        :disabled="fileList.length === 0"
+        @click="handleUpload"
+      >
+        {{ uploading ? '上传中...' : '开始上传' }}
+      </el-button>
+    </template>
+  </Dialog>
+</template>
+
+<script lang="ts" setup>
+import { ref, computed } from 'vue'
+import { ElUpload, UploadFile, UploadFiles } from 'element-plus'
+import * as CloudFileApi from '@/api/infra/cloud/file'
+
+defineOptions({ name: 'CloudUploadDialog' })
+
+const props = withDefaults(
+  defineProps<{
+    folderId: number | null
+    spaceType: number
+    deptId?: number | null
+    maxSize?: number // MB
+  }>(),
+  {
+    maxSize: 100
+  }
+)
+
+const emit = defineEmits<{
+  (e: 'success'): void
+}>()
+
+// 对话框显示状态
+const dialogVisible = ref(false)
+
+// 上传相关
+const uploadRef = ref<InstanceType<typeof ElUpload>>()
+const fileList = ref<UploadFile[]>([])
+const uploading = ref(false)
+const uploadedCount = ref(0)
+const totalCount = ref(0)
+
+// 最大文件大小文本
+const maxSizeText = computed(() => {
+  if (props.maxSize >= 1024) {
+    return `${props.maxSize / 1024}GB`
+  }
+  return `${props.maxSize}MB`
+})
+
+// 接受的文件类型（不限制）
+const acceptTypes = ''
+
+// 上传进度
+const uploadProgress = computed(() => {
+  if (totalCount.value === 0) return 0
+  return Math.round((uploadedCount.value / totalCount.value) * 100)
+})
+
+// 文件变化
+const handleChange = (file: UploadFile, files: UploadFiles) => {
+  // 验证文件大小
+  if (file.raw && file.raw.size > props.maxSize * 1024 * 1024) {
+    ElMessage.warning(`文件 ${file.name} 超过最大限制 ${maxSizeText.value}`)
+    const index = fileList.value.findIndex((f) => f.uid === file.uid)
+    if (index > -1) {
+      fileList.value.splice(index, 1)
+    }
+  }
+}
+
+// 移除文件
+const handleRemove = () => {}
+
+// 开始上传
+const handleUpload = async () => {
+  if (fileList.value.length === 0) return
+
+  uploading.value = true
+  uploadedCount.value = 0
+  totalCount.value = fileList.value.length
+
+  let successCount = 0
+  const failedFiles: string[] = []
+
+  for (const file of fileList.value) {
+    if (!file.raw) continue
+
+    // 添加重试机制，最多重试 2 次
+    let retryCount = 0
+    const maxRetries = 2
+    let success = false
+
+    while (retryCount <= maxRetries && !success) {
+      try {
+        await CloudFileApi.directUploadCloudFile({
+          file: file.raw,
+          folderId: props.folderId,
+          spaceType: props.spaceType,
+          deptId: props.deptId
+        })
+        success = true
+        successCount++
+        uploadedCount.value++
+      } catch (error) {
+        retryCount++
+        if (retryCount > maxRetries) {
+          console.error(`上传文件 ${file.name} 失败:`, error)
+          failedFiles.push(file.name)
+        } else {
+          // 重试前等待一小段时间
+          await new Promise((resolve) => setTimeout(resolve, 500))
+        }
+      }
+    }
+  }
+
+  uploading.value = false
+
+  // 显示结果
+  if (failedFiles.length > 0) {
+    ElMessage.error(`上传失败: ${failedFiles.join(', ')}`)
+  }
+  if (successCount > 0) {
+    ElMessage.success(`成功上传 ${successCount} 个文件`)
+    emit('success')
+  }
+
+  dialogVisible.value = false
+  fileList.value = []
+}
+
+// 打开对话框
+const open = () => {
+  fileList.value = []
+  uploadedCount.value = 0
+  totalCount.value = 0
+  uploading.value = false
+  dialogVisible.value = true
+}
+
+// 暴露方法
+defineExpose({ open })
+</script>
+
+<style lang="scss" scoped>
+.upload-dialog {
+  .upload-area {
+    :deep(.el-upload) {
+      width: 100%;
+    }
+
+    :deep(.el-upload-dragger) {
+      width: 100%;
+      padding: 40px 20px;
+    }
+  }
+
+  .upload-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .el-upload__text {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--el-text-color-regular);
+
+      em {
+        color: var(--el-color-primary);
+        font-style: normal;
+      }
+    }
+
+    .el-upload__tip {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--el-text-color-secondary);
+    }
+  }
+
+  .upload-progress {
+    margin-top: 20px;
+    padding: 12px;
+    background: var(--el-fill-color-lighter);
+    border-radius: 4px;
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--el-text-color-regular);
+    }
+  }
+}
+</style>
