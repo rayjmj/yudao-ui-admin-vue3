@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import { formatDate } from '@/utils/formatTime'
 import * as NotifyMessageApi from '@/api/system/notify/message'
+import type { NotifyMessageVO } from '@/api/system/notify/message'
+import { parseNotifyBpmParams } from '@/api/system/notify/message'
 import { useUserStoreWithOut } from '@/store/modules/user'
 import { propTypes } from '@/utils/propTypes'
 
@@ -14,13 +16,18 @@ const { push } = useRouter()
 const userStore = useUserStoreWithOut()
 const activeName = ref('notice')
 const unreadCount = ref(0) // 未读消息数量
-const list = ref<any[]>([]) // 消息列表
+const list = ref<NotifyMessageVO[]>([]) // 消息列表
+const listLoading = ref(false)
 
 // 获得消息列表
 const getList = async () => {
-  list.value = await NotifyMessageApi.getUnreadNotifyMessageList()
-  // 强制设置 unreadCount 为 0，避免小红点因为轮询太慢，不消除
-  unreadCount.value = 0
+  listLoading.value = true
+  try {
+    list.value = await NotifyMessageApi.getUnreadNotifyMessageList()
+    unreadCount.value = 0
+  } finally {
+    listLoading.value = false
+  }
 }
 
 // 获得未读消息数
@@ -32,9 +39,44 @@ const getUnreadCount = async () => {
 
 // 跳转我的站内信
 const goMyList = () => {
-  push({
-    name: 'MyNotifyMessage'
-  })
+  push({ name: 'MyNotifyMessage' })
+}
+
+// 是否为审批类消息（可跳转流程详情）
+const getBpmParams = (item: NotifyMessageVO) => parseNotifyBpmParams(item)
+
+// 点击某条消息：标记已读，若是审批类则跳转流程详情
+const handleMessageClick = async (item: NotifyMessageVO) => {
+  if (!item.readStatus) {
+    await NotifyMessageApi.updateNotifyMessageRead([item.id])
+    item.readStatus = true
+  }
+  const bpm = getBpmParams(item)
+  if (bpm) {
+    push({
+      name: 'BpmProcessInstanceDetail',
+      query: {
+        id: bpm.processInstanceId,
+        ...(bpm.taskId && { taskId: bpm.taskId }),
+        ...(bpm.activityId && { activityId: bpm.activityId })
+      }
+    })
+  }
+}
+
+// 仅跳转审批，不标记已读（用于「去审批」按钮）
+const goToApprove = (item: NotifyMessageVO) => {
+  const bpm = getBpmParams(item)
+  if (bpm) {
+    push({
+      name: 'BpmProcessInstanceDetail',
+      query: {
+        id: bpm.processInstanceId,
+        ...(bpm.taskId && { taskId: bpm.taskId }),
+        ...(bpm.activityId && { activityId: bpm.activityId })
+      }
+    })
+  }
 }
 
 // ========== 初始化 =========
@@ -64,9 +106,20 @@ onMounted(() => {
       </template>
       <ElTabs v-model="activeName">
         <ElTabPane label="我的站内信" name="notice">
-          <el-scrollbar class="message-list">
-            <template v-for="item in list" :key="item.id">
-              <div class="message-item">
+          <el-scrollbar v-loading="listLoading" class="message-list">
+            <template v-if="list.length === 0 && !listLoading">
+              <div class="message-empty">
+                <Icon icon="ep:bell" :size="48" class="empty-icon" />
+                <span>暂无未读站内信</span>
+                <span class="empty-tip">审批等通知会在此显示</span>
+              </div>
+            </template>
+            <template v-else v-for="item in list" :key="item.id">
+              <div
+                class="message-item"
+                :class="{ 'is-unread': !item.readStatus }"
+                @click="handleMessageClick(item)"
+              >
                 <img alt="" class="message-icon" src="@/assets/imgs/avatar.gif" />
                 <div class="message-content">
                   <span class="message-title">
@@ -75,6 +128,11 @@ onMounted(() => {
                   <span class="message-date">
                     {{ formatDate(item.createTime) }}
                   </span>
+                  <div v-if="getBpmParams(item)" class="message-actions" @click.stop="goToApprove(item)">
+                    <el-button link type="primary" size="small">
+                      <Icon icon="ep:edit" class="mr-4px" /> 去审批
+                    </el-button>
+                  </div>
                 </div>
               </div>
             </template>
@@ -89,48 +147,83 @@ onMounted(() => {
   </div>
 </template>
 <style lang="scss" scoped>
+.message-list {
+  display: flex;
+  min-height: 200px;
+  max-height: 400px;
+  flex-direction: column;
+}
+
 .message-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 260px;
-  line-height: 45px;
+  padding: 40px 20px;
+  color: var(--el-text-color-secondary);
+
+  .empty-icon {
+    margin-bottom: 12px;
+    color: var(--el-border-color);
+  }
+
+  .empty-tip {
+    font-size: 12px;
+    margin-top: 4px;
+  }
 }
 
-.message-list {
+.message-item {
   display: flex;
-  height: 400px;
-  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+  cursor: pointer;
+  transition: background-color 0.15s;
 
-  .message-item {
+  &:last-child {
+    border: none;
+  }
+
+  &:hover {
+    background-color: var(--el-fill-color-light);
+  }
+
+  &.is-unread .message-title {
+    font-weight: 500;
+  }
+
+  .message-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 12px 0 0;
+    flex-shrink: 0;
+  }
+
+  .message-content {
+    flex: 1;
+    min-width: 0;
     display: flex;
-    align-items: center;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--el-border-color-light);
+    flex-direction: column;
 
-    &:last-child {
-      border: none;
+    .message-title {
+      margin-bottom: 4px;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
     }
 
-    .message-icon {
-      width: 40px;
-      height: 40px;
-      margin: 0 20px 0 5px;
+    .message-date {
+      font-size: 12px;
+      color: var(--el-text-color-secondary);
     }
 
-    .message-content {
-      display: flex;
-      flex-direction: column;
-
-      .message-title {
-        margin-bottom: 5px;
-      }
-
-      .message-date {
-        font-size: 12px;
-        color: var(--el-text-color-secondary);
-      }
+    .message-actions {
+      margin-top: 6px;
     }
   }
 }

@@ -88,7 +88,7 @@
         width="200"
         :formatter="dateFormatter"
       />
-      <el-table-column label="操作" align="center" width="160">
+      <el-table-column label="操作" align="center" width="200">
         <template #default="scope">
           <el-button
             link
@@ -96,6 +96,14 @@
             @click="openDetail(scope.row)"
           >
             {{ scope.row.readStatus ? '详情' : '已读' }}
+          </el-button>
+          <el-button
+            v-if="parseNotifyBpmParams(scope.row)"
+            link
+            type="primary"
+            @click="goToApprove(scope.row)"
+          >
+            去审批
           </el-button>
         </template>
       </el-table-column>
@@ -117,11 +125,13 @@
 import { DICT_TYPE, getBoolDictOptions } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import * as NotifyMessageApi from '@/api/system/notify/message'
+import { parseNotifyBpmParams } from '@/api/system/notify/message'
 import MyNotifyMessageDetail from './MyNotifyMessageDetail.vue'
 
 defineOptions({ name: 'SystemMyNotify' })
 
 const message = useMessage() // 消息
+const { push } = useRouter()
 
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数
@@ -171,9 +181,24 @@ const openDetail = (data: NotifyMessageApi.NotifyMessageVO) => {
 }
 
 /** 标记一条站内信已读 */
-const handleReadOne = async (id) => {
-  await NotifyMessageApi.updateNotifyMessageRead(id)
+const handleReadOne = async (id: number) => {
+  await NotifyMessageApi.updateNotifyMessageRead([id])
   await getList()
+}
+
+/** 跳转流程审批详情（审批类站内信） */
+const goToApprove = (row: NotifyMessageApi.NotifyMessageVO) => {
+  const bpm = parseNotifyBpmParams(row)
+  if (bpm) {
+    push({
+      name: 'BpmProcessInstanceDetail',
+      query: {
+        id: bpm.processInstanceId,
+        ...(bpm.taskId && { taskId: bpm.taskId }),
+        ...(bpm.activityId && { activityId: bpm.activityId })
+      }
+    })
+  }
 }
 
 /** 标记全部站内信已读 **/

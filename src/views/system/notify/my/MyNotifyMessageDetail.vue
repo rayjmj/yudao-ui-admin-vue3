@@ -20,23 +20,46 @@
         {{ detailData.templateContent }}
       </el-descriptions-item>
     </el-descriptions>
+    <template v-if="bpmParams" #footer>
+      <el-button type="primary" @click="goToApprove">
+        <Icon icon="ep:edit" class="mr-4px" /> 去审批
+      </el-button>
+    </template>
   </Dialog>
 </template>
 <script lang="ts" setup>
 import { DICT_TYPE } from '@/utils/dict'
 import { formatDate } from '@/utils/formatTime'
 import * as NotifyMessageApi from '@/api/system/notify/message'
+import { parseNotifyBpmParams } from '@/api/system/notify/message'
 
 defineOptions({ name: 'MyNotifyMessageDetailDetail' })
 
+const { push } = useRouter()
 const dialogVisible = ref(false) // 弹窗的是否展示
 const detailLoading = ref(false) // 表单的加载中
 const detailData = ref({} as NotifyMessageApi.NotifyMessageVO) // 详情数据
 
+const bpmParams = computed(() => parseNotifyBpmParams(detailData.value))
+
+const goToApprove = () => {
+  const bpm = bpmParams.value
+  if (bpm) {
+    dialogVisible.value = false
+    push({
+      name: 'BpmProcessInstanceDetail',
+      query: {
+        id: bpm.processInstanceId,
+        ...(bpm.taskId && { taskId: bpm.taskId }),
+        ...(bpm.activityId && { activityId: bpm.activityId })
+      }
+    })
+  }
+}
+
 /** 打开弹窗 */
 const open = async (data: NotifyMessageApi.NotifyMessageVO) => {
   dialogVisible.value = true
-  // 设置数据
   detailLoading.value = true
   try {
     detailData.value = data
@@ -44,5 +67,5 @@ const open = async (data: NotifyMessageApi.NotifyMessageVO) => {
     detailLoading.value = false
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open })
 </script>

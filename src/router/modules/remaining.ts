@@ -306,6 +306,18 @@ const remainingRouter: AppRouteRecordRaw[] = [
         })
       },
       {
+        path: 'process-instance/list',
+        component: () => import('@/views/bpm/processInstance/list.vue'),
+        name: 'BpmProcessInstanceList',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: '申请记录',
+          activeMenu: '/bpm/task/my'
+        }
+      },
+      {
         path: 'process-instance/report',
         component: () => import('@/views/bpm/processInstance/report/index.vue'),
         name: 'BpmProcessInstanceReport',

@@ -355,8 +355,6 @@ src/views/attendance/                  ← 新增模块目录
 │   └── index.vue                      ← 汇总列表（日期/员工/上班状态/下班状态/工时/确认状态）
 ├── report/                            ← 考勤报表
 │   └── index.vue                      ← 月度报表（表格+图表，导出 Excel）
-├── correction/                        ← 补卡管理
-│   └── index.vue                      ← 补卡申请列表（关联 BPM 状态）
 └── config/                            ← 全局考勤设置
     └── index.vue                      ← 全局开关（是否启用打卡、默认规则等）
 ```
@@ -452,8 +450,8 @@ src/api/attendance/
 ├── 打卡记录      /attendance/record
 ├── 考勤汇总      /attendance/daily
 ├── 考勤报表      /attendance/report
-├── 补卡管理      /attendance/correction
 └── 考勤设置      /attendance/config
+（补卡统一由流程审批管理：工作流 - 我的流程 / 发起流程 / 待办任务，不再单独提供「补卡管理」菜单。）
 ```
 
 ---
