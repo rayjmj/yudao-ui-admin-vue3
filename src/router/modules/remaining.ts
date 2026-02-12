@@ -129,6 +129,55 @@ const remainingRouter: AppRouteRecordRaw[] = [
   },
 
   {
+    path: '/hr',
+    component: Layout,
+    name: 'Hr',
+    meta: {
+      hidden: true
+    },
+    children: [
+      {
+        path: 'meeting/meeting-room',
+        component: () => import('@/views/hr/meetingRoom/index.vue'),
+        name: 'HrMeetingRoom',
+        meta: {
+          title: '会议室管理',
+          noCache: false,
+          hidden: false,
+          canTo: true,
+          icon: 'ep:office-building',
+          activeMenu: '/hr/meeting'
+        }
+      },
+      {
+        path: 'meeting/booking',
+        component: () => import('@/views/hr/meeting/index.vue'),
+        name: 'HrMeetingBooking',
+        meta: {
+          title: '会议室预订',
+          noCache: false,
+          hidden: false,
+          canTo: true,
+          icon: 'ep:calendar',
+          activeMenu: '/hr/meeting'
+        }
+      },
+      {
+        path: 'meeting/app',
+        component: () => import('@/views/hr/meeting/app.vue'),
+        name: 'HrMeetingApp',
+        meta: {
+          title: '会议室（App）',
+          noCache: false,
+          hidden: false,
+          canTo: true,
+          icon: 'ep:mobile',
+          activeMenu: '/hr/meeting'
+        }
+      },
+    ]
+  },
+  {
     path: '/codegen',
     component: Layout,
     name: 'CodegenEdit',
@@ -307,7 +356,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
       },
       {
         path: 'process-instance/list',
-        component: () => import('@/views/bpm/processInstance/list.vue'),
+        component: () => import('@/views/bpm/processInstance/index.vue'),
         name: 'BpmProcessInstanceList',
         meta: {
           noCache: true,
