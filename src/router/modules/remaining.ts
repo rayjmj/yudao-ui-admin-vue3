@@ -138,7 +138,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
     children: [
       {
         path: 'meeting/meeting-room',
-        component: () => import('@/views/hr/meetingRoom/index.vue'),
+        component: () => import('@/views/hr/meeting/room/index.vue'),
         name: 'HrMeetingRoom',
         meta: {
           title: '会议室管理',
@@ -151,7 +151,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
       },
       {
         path: 'meeting/booking',
-        component: () => import('@/views/hr/meeting/index.vue'),
+        component: () => import('@/views/hr/meeting/booking/index.vue'),
         name: 'HrMeetingBooking',
         meta: {
           title: '会议室预订',
@@ -159,19 +159,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: false,
           canTo: true,
           icon: 'ep:calendar',
-          activeMenu: '/hr/meeting'
-        }
-      },
-      {
-        path: 'meeting/app',
-        component: () => import('@/views/hr/meeting/app.vue'),
-        name: 'HrMeetingApp',
-        meta: {
-          title: '会议室（App）',
-          noCache: false,
-          hidden: false,
-          canTo: true,
-          icon: 'ep:mobile',
           activeMenu: '/hr/meeting'
         }
       },
