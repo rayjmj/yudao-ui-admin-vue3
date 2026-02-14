@@ -240,7 +240,7 @@ defineExpose({
 </script>
 
 <template>
-  <div class="border-1 border-solid border-[var(--tags-view-border-color)] z-10">
+  <div class="editor-wrap border-1 border-solid border-[var(--tags-view-border-color)] z-10">
     <!-- 工具栏 -->
     <Toolbar
       :editor="editorRef"
@@ -260,3 +260,74 @@ defineExpose({
 </template>
 
 <style src="@wangeditor-next/editor/dist/css/style.css"></style>
+<style lang="scss">
+/* 覆盖 wangEditor 弹窗（插入视频/图片链接等），与 Element Plus 整体风格一致，全局生效 */
+.w-e-modal {
+  --w-e-modal-button-bg-color: var(--el-button-bg-color, #fff);
+  --w-e-modal-button-border-color: var(--el-border-color, #dcdfe6);
+  padding: 16px 20px 20px !important;
+  min-width: 360px !important;
+  border-radius: var(--el-border-radius-lg, 8px) !important;
+  border: 1px solid var(--el-border-color-lighter, #ebeef5) !important;
+  box-shadow: var(--el-box-shadow-light, 0 2px 12px 0 rgba(0, 0, 0, 0.1)) !important;
+  background-color: var(--el-bg-color, #fff) !important;
+
+  .btn-close {
+    padding: 8px !important;
+    right: 12px !important;
+    top: 12px !important;
+    border-radius: 4px !important;
+  }
+  .btn-close:hover {
+    background-color: var(--el-fill-color-light, #f5f7fa) !important;
+  }
+  .btn-close svg {
+    fill: var(--el-text-color-regular, #606266) !important;
+  }
+
+  .babel-container {
+    margin-bottom: 16px !important;
+  }
+  .babel-container span {
+    margin-bottom: 8px !important;
+    font-size: 14px !important;
+    color: var(--el-text-color-regular, #606266) !important;
+  }
+
+  input[type='text'],
+  input[type='number'],
+  textarea {
+    padding: 8px 12px !important;
+    border-radius: var(--el-border-radius-base, 4px) !important;
+    border: 1px solid var(--el-border-color, #dcdfe6) !important;
+    font-size: 14px !important;
+  }
+  input[type='text']:focus,
+  input[type='number']:focus,
+  textarea:focus {
+    outline: none !important;
+    border-color: var(--el-color-primary, #409eff) !important;
+  }
+
+  .button-container {
+    margin-top: 20px !important;
+    margin-bottom: 0 !important;
+    text-align: right !important;
+  }
+
+  .button-container button {
+    padding: 8px 16px !important;
+    height: 32px !important;
+    border-radius: var(--el-border-radius-base, 4px) !important;
+    font-size: 14px !important;
+  }
+  .button-container button:not(.btn-close) {
+    background-color: var(--el-color-primary, #409eff) !important;
+    border-color: var(--el-color-primary, #409eff) !important;
+    color: #fff !important;
+  }
+  .button-container button:not(.btn-close):hover {
+    opacity: 0.9;
+  }
+}
+</style>

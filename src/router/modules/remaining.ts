@@ -162,6 +162,32 @@ const remainingRouter: AppRouteRecordRaw[] = [
           activeMenu: '/hr/meeting'
         }
       },
+      {
+        path: 'announcement',
+        component: () => import('@/views/hr/announcement/index.vue'),
+        name: 'HrAnnouncement',
+        meta: {
+          title: '公告',
+          noCache: false,
+          hidden: false,
+          canTo: true,
+          icon: 'ep:bell',
+          activeMenu: '/hr/announcement'
+        }
+      },
+      {
+        path: 'news',
+        component: () => import('@/views/hr/news/index.vue'),
+        name: 'HrNews',
+        meta: {
+          title: '新闻',
+          noCache: false,
+          hidden: false,
+          canTo: true,
+          icon: 'ep:document',
+          activeMenu: '/hr/news'
+        }
+      },
     ]
   },
   {
