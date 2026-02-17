@@ -1,6 +1,8 @@
 import { Layout } from '@/utils/routerHelper'
 
-const { t } = useI18n()
+/**
+ * title 使用 i18n key，由 useRenderMenuTitle 的 t(title) 解析多语言
+ */
 /**
  * redirect: noredirect        当设置 noredirect 的时候该路由在面包屑导航中不可被点击
  * name:'router-name'          设定路由的名字，一定要填写不然使用<keep-alive>时会出现各种问题
@@ -62,7 +64,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/Home/Index.vue'),
         name: 'Index',
         meta: {
-          title: t('router.home'),
+          title: 'router.home',
           icon: 'ep:home-filled',
           noCache: false,
           affix: true
@@ -87,7 +89,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           noTagsView: false,
           icon: 'ep:user',
-          title: t('common.profile')
+          title: 'common.profile'
         }
       },
       {
@@ -99,7 +101,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           noTagsView: false,
           icon: 'ep:message',
-          title: '我的站内信'
+          title: 'sys.menu.myNotifyMessage'
         }
       }
     ]
@@ -117,7 +119,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/system/dict/data/index.vue'),
         name: 'SystemDictData',
         meta: {
-          title: '字典数据',
+          title: 'sys.menu.dictData',
           noCache: true,
           hidden: true,
           canTo: true,
@@ -141,7 +143,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/hr/meeting/room/index.vue'),
         name: 'HrMeetingRoom',
         meta: {
-          title: '会议室管理',
+          title: 'sys.menu.meetingRoom',
           noCache: false,
           hidden: false,
           canTo: true,
@@ -154,7 +156,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/hr/meeting/booking/index.vue'),
         name: 'HrMeetingBooking',
         meta: {
-          title: '会议室预订',
+          title: 'sys.menu.meetingBooking',
           noCache: false,
           hidden: false,
           canTo: true,
@@ -167,7 +169,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/hr/announcement/index.vue'),
         name: 'HrAnnouncement',
         meta: {
-          title: '公告',
+          title: 'sys.menu.announcement',
           noCache: false,
           hidden: false,
           canTo: true,
@@ -180,7 +182,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/hr/news/index.vue'),
         name: 'HrNews',
         meta: {
-          title: '新闻',
+          title: 'sys.menu.news',
           noCache: false,
           hidden: false,
           canTo: true,
@@ -207,7 +209,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           canTo: true,
           icon: 'ep:edit',
-          title: '修改生成配置',
+          title: 'sys.menu.editCodegen',
           activeMenu: 'infra/codegen/index'
         }
       }
@@ -230,7 +232,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           hidden: true,
           canTo: true,
           icon: 'ep:edit',
-          title: '调度日志',
+          title: 'sys.menu.jobLog',
           activeMenu: 'infra/job/index'
         }
       }
@@ -242,7 +244,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
     name: 'Login',
     meta: {
       hidden: true,
-      title: t('router.login'),
+      title: 'router.login',
       noTagsView: true
     }
   },
@@ -252,7 +254,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
     name: 'SSOLogin',
     meta: {
       hidden: true,
-      title: t('router.login'),
+      title: 'router.login',
       noTagsView: true
     }
   },
@@ -262,7 +264,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
     name: 'SocialLogin',
     meta: {
       hidden: true,
-      title: t('router.socialLogin'),
+      title: 'router.socialLogin',
       noTagsView: true
     }
   },
@@ -272,7 +274,17 @@ const remainingRouter: AppRouteRecordRaw[] = [
     name: 'CloudShareAccess',
     meta: {
       hidden: true,
-      title: '文件分享',
+      title: 'sys.menu.fileShare',
+      noTagsView: true
+    }
+  },
+  {
+    path: '/agreement',
+    component: () => import('@/views/agreement/index.vue'),
+    name: 'Agreement',
+    meta: {
+      hidden: true,
+      title: 'sys.menu.agreement',
       noTagsView: true
     }
   },
@@ -322,7 +334,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '初始化考勤流程',
+          title: 'sys.menu.initAttendance',
           activeMenu: '/bpm/manager/form'
         }
       },
@@ -334,7 +346,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '设计流程表单',
+          title: 'sys.menu.formEditor',
           activeMenu: '/bpm/manager/form'
         }
       },
@@ -346,7 +358,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '流程定义',
+          title: 'sys.menu.processDefinition',
           activeMenu: '/bpm/manager/model'
         }
       },
@@ -358,7 +370,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '流程详情',
+          title: 'sys.menu.processDetail',
           activeMenu: '/bpm/task/my'
         },
         props: (route) => ({
@@ -375,7 +387,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '申请记录',
+          title: 'sys.menu.processInstanceList',
           activeMenu: '/bpm/task/my'
         }
       },
@@ -387,7 +399,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '数据报表',
+          title: 'sys.menu.processReport',
           activeMenu: '/bpm/manager/model'
         }
       },
@@ -399,7 +411,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '汇报详情',
+          title: 'sys.menu.reportDetail',
           activeMenu: '/bpm/report'
         }
       },
@@ -411,7 +423,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '发起 OA 请假',
+          title: 'sys.menu.oaLeaveCreate',
           activeMenu: '/bpm/oa/leave'
         }
       },
@@ -423,7 +435,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '查看 OA 请假',
+          title: 'sys.menu.oaLeaveDetail',
           activeMenu: '/bpm/oa/leave'
         }
       },
@@ -435,7 +447,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '创建流程',
+          title: 'sys.menu.modelCreate',
           activeMenu: '/bpm/manager/model'
         }
       },
@@ -447,7 +459,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '修改流程',
+          title: 'sys.menu.modelUpdate',
           activeMenu: '/bpm/manager/model'
         }
       }
@@ -463,7 +475,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         path: 'clue/detail/:id',
         name: 'CrmClueDetail',
         meta: {
-          title: '线索详情',
+          title: 'sys.menu.clueDetail',
           noCache: true,
           hidden: true,
           activeMenu: '/crm/clue'
@@ -474,7 +486,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         path: 'customer/detail/:id',
         name: 'CrmCustomerDetail',
         meta: {
-          title: '客户详情',
+          title: 'sys.menu.customerDetail',
           noCache: true,
           hidden: true,
           activeMenu: '/crm/customer'
@@ -485,7 +497,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         path: 'business/detail/:id',
         name: 'CrmBusinessDetail',
         meta: {
-          title: '商机详情',
+          title: 'sys.menu.businessDetail',
           noCache: true,
           hidden: true,
           activeMenu: '/crm/business'
@@ -496,7 +508,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         path: 'contract/detail/:id',
         name: 'CrmContractDetail',
         meta: {
-          title: '合同详情',
+          title: 'sys.menu.contractDetail',
           noCache: true,
           hidden: true,
           activeMenu: '/crm/contract'
@@ -507,7 +519,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         path: 'receivable-plan/detail/:id',
         name: 'CrmReceivablePlanDetail',
         meta: {
-          title: '回款计划详情',
+          title: 'sys.menu.receivablePlanDetail',
           noCache: true,
           hidden: true,
           activeMenu: '/crm/receivable-plan'
@@ -518,7 +530,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         path: 'receivable/detail/:id',
         name: 'CrmReceivableDetail',
         meta: {
-          title: '回款详情',
+          title: 'sys.menu.receivableDetail',
           noCache: true,
           hidden: true,
           activeMenu: '/crm/receivable'
@@ -529,7 +541,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         path: 'contact/detail/:id',
         name: 'CrmContactDetail',
         meta: {
-          title: '联系人详情',
+          title: 'sys.menu.contactDetail',
           noCache: true,
           hidden: true,
           activeMenu: '/crm/contact'
@@ -540,7 +552,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         path: 'product/detail/:id',
         name: 'CrmProductDetail',
         meta: {
-          title: '产品详情',
+          title: 'sys.menu.productDetail',
           noCache: true,
           hidden: true,
           activeMenu: '/crm/product'
@@ -562,7 +574,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/ai/image/square/index.vue'),
         name: 'AiImageSquare',
         meta: {
-          title: '绘图作品',
+          title: 'sys.menu.imageSquare',
           icon: 'ep:home-filled',
           noCache: false
         }
@@ -572,7 +584,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/ai/knowledge/document/index.vue'),
         name: 'AiKnowledgeDocument',
         meta: {
-          title: '知识库文档',
+          title: 'sys.menu.knowledgeDocument',
           icon: 'ep:document',
           noCache: false,
           activeMenu: '/ai/knowledge'
@@ -583,7 +595,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/ai/knowledge/document/form/index.vue'),
         name: 'AiKnowledgeDocumentCreate',
         meta: {
-          title: '创建文档',
+          title: 'sys.menu.documentCreate',
           icon: 'ep:plus',
           noCache: true,
           hidden: true,
@@ -595,7 +607,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/ai/knowledge/document/form/index.vue'),
         name: 'AiKnowledgeDocumentUpdate',
         meta: {
-          title: '修改文档',
+          title: 'sys.menu.documentUpdate',
           icon: 'ep:edit',
           noCache: true,
           hidden: true,
@@ -607,7 +619,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/ai/knowledge/knowledge/retrieval/index.vue'),
         name: 'AiKnowledgeRetrieval',
         meta: {
-          title: '文档召回测试',
+          title: 'sys.menu.retrievalTest',
           icon: 'ep:search',
           noCache: true,
           hidden: true,
@@ -619,7 +631,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
         component: () => import('@/views/ai/knowledge/segment/index.vue'),
         name: 'AiKnowledgeSegment',
         meta: {
-          title: '知识库分段',
+          title: 'sys.menu.knowledgeSegment',
           icon: 'ep:tickets',
           noCache: true,
           hidden: true,
@@ -634,7 +646,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '设计 AI 工作流',
+          title: 'sys.menu.workflowDesign',
           activeMenu: '/ai/console/workflow'
         }
       },
@@ -646,7 +658,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
           noCache: true,
           hidden: true,
           canTo: true,
-          title: '设计 AI 工作流',
+          title: 'sys.menu.workflowDesign',
           activeMenu: '/ai/console/workflow'
         }
       }

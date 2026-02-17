@@ -75,6 +75,14 @@ export const socialAuthRedirect = (type: number, redirectUri: string) => {
     url: '/system/auth/social-auth-redirect?type=' + type + '&redirectUri=' + redirectUri
   })
 }
+
+/** 微信扫码登录：获取用于生成二维码的授权 URL（需后端实现 /system/auth/wechat-qr-login-url） */
+export const getWechatQrLoginUrl = (redirectUri: string) => {
+  return request.get<{ url: string }>({
+    url: '/system/auth/wechat-qr-login-url',
+    params: { redirectUri }
+  })
+}
 // 获取验证图片以及 token
 export const getCode = (data: any) => {
   return request.postOriginal({ url: 'system/captcha/get', data })
@@ -88,4 +96,28 @@ export const reqCheck = (data: any) => {
 // 通过短信重置密码
 export const smsResetPassword = (data: any) => {
   return request.post({ url: '/system/auth/reset-password', data })
+}
+
+// ========== 扫码登录相关 ==========
+
+/** 扫码登录轮询结果 */
+export interface ScanLoginPollVO {
+  status: 'waiting' | 'scanned' | 'confirmed' | 'expired'
+  accessToken?: string
+  refreshToken?: string
+  userId?: number
+  expiresTime?: string
+}
+
+// 创建扫码登录 ticket（Web 端调用）
+export const createScanLoginTicket = () => {
+  return request.post<string>({ url: '/system/auth/scan-login/create-ticket' })
+}
+
+// 轮询扫码登录结果（Web 端调用）
+export const pollScanLogin = (ticketId: string) => {
+  return request.get<ScanLoginPollVO>({
+    url: '/system/auth/scan-login/poll',
+    params: { ticketId }
+  })
 }

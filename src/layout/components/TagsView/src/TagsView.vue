@@ -5,7 +5,7 @@ import { useRouter } from 'vue-router'
 import { usePermissionStore } from '@/store/modules/permission'
 import { useTagsViewStore } from '@/store/modules/tagsView'
 import { useAppStore } from '@/store/modules/app'
-import { useI18n } from '@/hooks/web/useI18n'
+import { useI18n, useTranslateMenuTitle } from '@/hooks/web/useI18n'
 import { filterAffixTags } from './helper'
 import { ContextMenu, ContextMenuExpose } from '@/layout/components/ContextMenu'
 import { useDesign } from '@/hooks/web/useDesign'
@@ -22,6 +22,7 @@ const { getPrefixCls } = useDesign()
 const prefixCls = getPrefixCls('tags-view')
 
 const { t } = useI18n()
+const translateMenuTitle = useTranslateMenuTitle()
 
 const { currentRoute, push } = useRouter()
 
@@ -382,7 +383,7 @@ watch(
                     class="mr-5px"
                   />
                   {{
-                    t(item?.meta?.title as string) +
+                    translateMenuTitle(item?.meta?.title as string) +
                     (item?.meta?.titleSuffix ? ` (${item?.meta?.titleSuffix})` : '')
                   }}
                   <Icon

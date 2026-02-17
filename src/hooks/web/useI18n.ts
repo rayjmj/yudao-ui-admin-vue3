@@ -51,3 +51,18 @@ export const useI18n = (
 }
 
 export const t = (key: string) => key
+
+/**
+ * 菜单标题多语言：含 . 视为 i18n key，否则视为后端菜单名用 backendMenu.xxx 解析
+ * 未找到翻译时返回原标题，避免显示 backendMenu.xxx
+ */
+export const useTranslateMenuTitle = () => {
+  const { t } = useI18n()
+  return (title: string | undefined) => {
+    if (!title) return ''
+    const key = title.includes('.') ? title : `backendMenu.${title}`
+    const result = t(key)
+    if (result === key || result.startsWith('backendMenu.')) return title
+    return result
+  }
+}

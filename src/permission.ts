@@ -53,7 +53,8 @@ const whiteList = [
   '/auth-redirect',
   '/bind',
   '/register',
-  '/oauthLogin/gitee'
+  '/oauthLogin/gitee',
+  '/agreement' // 协议展示页，App 登录页协议链接打开
 ]
 
 // 路由加载前

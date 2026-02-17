@@ -27,6 +27,40 @@ export interface NotifyBpmJumpParams {
   activityId?: string
 }
 
+/** 工作通知分类：审批 / 打卡 / 汇报 / 其他（全部纳入统计） */
+export type NotifyCategory = 'approval' | 'attendance' | 'report' | 'other'
+
+const APPROVAL_KEYWORDS = ['bpm_', '审批', '流程']
+const ATTENDANCE_KEYWORDS = ['attendance', 'clock', 'punch', '考勤', '打卡']
+const REPORT_KEYWORDS = ['report', '汇报']
+
+function matchCategory(text: string, keywords: string[]): boolean {
+  if (!text) return false
+  const lower = text.toLowerCase()
+  return keywords.some((k) => lower.includes(k.toLowerCase()) || text.includes(k))
+}
+
+/** 根据 templateCode、templateNickname、templateContent、businessType 将站内信归类 */
+export function getNotifyCategory(msg: NotifyMessageVO): NotifyCategory {
+  const code = msg.templateCode ?? ''
+  const nickname = msg.templateNickname ?? ''
+  const content = msg.templateContent ?? ''
+  const businessType = msg.businessType ?? ''
+  const combined = [code, nickname, content, businessType].join(' ')
+  if (matchCategory(combined, APPROVAL_KEYWORDS) || businessType === 'bpm_task') return 'approval'
+  if (matchCategory(combined, ATTENDANCE_KEYWORDS)) return 'attendance'
+  if (matchCategory(combined, REPORT_KEYWORDS)) return 'report'
+  return 'other'
+}
+
+/** 各分类的展示名称 */
+export const NOTIFY_CATEGORY_LABELS: Record<NotifyCategory, string> = {
+  approval: '审批',
+  attendance: '打卡',
+  report: '汇报',
+  other: '其他'
+}
+
 /** 判断是否为审批类站内信，并解析跳转参数 */
 export function parseNotifyBpmParams(msg: NotifyMessageVO): NotifyBpmJumpParams | null {
   if (msg.businessType === 'bpm_task' && msg.businessId) {

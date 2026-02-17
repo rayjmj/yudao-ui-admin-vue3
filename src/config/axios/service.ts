@@ -33,7 +33,11 @@ let requestList: any[] = []
 // 是否正在刷新中
 let isRefreshToken = false
 // 请求白名单，无须 token 的接口
-const whiteList: string[] = ['/login', '/refresh-token']
+const whiteList: string[] = [
+  '/login',
+  '/refresh-token',
+  '/system/agreement/get-by-type' // 协议公开接口，登录页协议链接等
+]
 
 // 创建axios实例
 const service: AxiosInstance = axios.create({

@@ -54,7 +54,8 @@ watch(
 
 const dialogStyle = computed(() => {
   return {
-    height: unref(dialogHeight)
+    maxHeight: unref(dialogHeight),
+    minHeight: '120px'
   }
 })
 

@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="dialogTitle" max-height="500px" scroll>
+  <Dialog v-model="dialogVisible" :title="dialogTitle" width="560px" max-height="70vh" scroll>
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -7,7 +7,7 @@
       :rules="formRules"
       label-width="160px"
     >
-      <el-form-item label="客户端编号" prop="secret">
+      <el-form-item label="客户端编号" prop="clientId">
         <el-input v-model="formData.clientId" placeholder="请输入客户端编号" />
       </el-form-item>
       <el-form-item label="客户端密钥" prop="secret">
@@ -17,10 +17,10 @@
         <el-input v-model="formData.name" placeholder="请输入应用名" />
       </el-form-item>
       <el-form-item label="应用图标">
-        <UploadImg v-model="formData.logo" :limit="1" />
+        <UploadImg v-model="formData.logo" :limit="1" height="100px" width="100px" />
       </el-form-item>
       <el-form-item label="应用描述">
-        <el-input v-model="formData.description" placeholder="请输入应用名" type="textarea" />
+        <el-input v-model="formData.description" placeholder="请输入应用描述" type="textarea" :rows="3" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
         <el-radio-group v-model="formData.status">

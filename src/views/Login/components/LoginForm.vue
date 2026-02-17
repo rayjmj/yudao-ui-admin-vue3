@@ -78,6 +78,22 @@
           />
         </el-form-item>
       </el-col>
+      <el-col :span="24" class="px-10px">
+        <el-form-item class="other-login-item">
+          <el-divider>{{ t('sys.login.otherSignIn') }}</el-divider>
+          <div class="flex justify-center items-center gap-6 w-full flex-wrap">
+            <el-link type="primary" @click="setLoginState(LoginStateEnum.MOBILE)">
+              {{ t('login.btnMobile') }}
+            </el-link>
+            <el-link type="primary" @click="setLoginState(LoginStateEnum.QR_CODE)">
+              {{ t('login.btnQRCode') }}
+            </el-link>
+            <el-link type="primary" @click="setLoginState(LoginStateEnum.WECHAT_QR_CODE)">
+              {{ t('login.btnWechatQr') }}
+            </el-link>
+          </div>
+        </el-form-item>
+      </el-col>
       <Verify
         v-if="loginData.captchaEnable === 'true'"
         ref="verify"
@@ -280,6 +296,12 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
+.other-login-item :deep(.el-form-item__content) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 :deep(.anticon) {
   &:hover {
     color: var(--el-color-primary) !important;

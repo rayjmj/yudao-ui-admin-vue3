@@ -9,6 +9,7 @@ import { pathResolve } from '@/utils/routerHelper'
 import { cloneDeep } from 'lodash-es'
 import { filterMenusPath, initTabMap, tabPathMap } from './helper'
 import { useDesign } from '@/hooks/web/useDesign'
+import { useTranslateMenuTitle } from '@/hooks/web/useI18n'
 import { isUrl } from '@/utils/is'
 
 const { getPrefixCls, variables } = useDesign()
@@ -20,7 +21,7 @@ export default defineComponent({
   setup() {
     const { push, currentRoute } = useRouter()
 
-    const { t } = useI18n()
+    const translateMenuTitle = useTranslateMenuTitle()
 
     const appStore = useAppStore()
 
@@ -176,7 +177,7 @@ export default defineComponent({
                       <Icon icon={item?.meta?.icon}></Icon>
                     </div>
                     {!unref(showTitle) ? undefined : (
-                      <p class="mt-5px break-words px-2px">{t(item.meta?.title)}</p>
+                      <p class="mt-5px break-words px-2px">{translateMenuTitle(item.meta?.title)}</p>
                     )}
                   </div>
                 )

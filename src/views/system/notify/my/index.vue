@@ -1,5 +1,33 @@
 <template>
   <ContentWrap>
+    <!-- 工作通知分类 Tab -->
+    <el-tabs v-model="activeTab" class="work-notify-tabs" @tab-change="onTabChange">
+      <el-tab-pane label="全部" name="all">
+        <template #label>
+          <span>全部</span>
+          <el-badge :value="counts.all" :max="99" class="tab-badge" />
+        </template>
+      </el-tab-pane>
+      <el-tab-pane label="审批" name="approval">
+        <template #label>
+          <span>审批</span>
+          <el-badge :value="counts.approval" :max="99" class="tab-badge" />
+        </template>
+      </el-tab-pane>
+      <el-tab-pane label="打卡" name="attendance">
+        <template #label>
+          <span>打卡</span>
+          <el-badge :value="counts.attendance" :max="99" class="tab-badge" />
+        </template>
+      </el-tab-pane>
+      <el-tab-pane label="汇报" name="report">
+        <template #label>
+          <span>汇报</span>
+          <el-badge :value="counts.report" :max="99" class="tab-badge" />
+        </template>
+      </el-tab-pane>
+    </el-tabs>
+
     <!-- 搜索工作栏 -->
     <el-form
       class="-mb-15px"
@@ -51,12 +79,17 @@
   <ContentWrap>
     <el-table
       v-loading="loading"
-      :data="list"
+      :data="displayList"
       ref="tableRef"
       row-key="id"
       @selection-change="handleSelectionChange"
     >
       <el-table-column type="selection" :selectable="selectable" :reserve-selection="true" />
+      <el-table-column v-if="activeTab === 'all'" label="工作类型" align="center" width="88">
+        <template #default="scope">
+          <el-tag size="small" type="info">{{ getCategoryLabel(scope.row) }}</el-tag>
+        </template>
+      </el-table-column>
       <el-table-column label="发送人" align="center" prop="templateNickname" width="180" />
       <el-table-column
         label="发送时间"
@@ -108,12 +141,12 @@
         </template>
       </el-table-column>
     </el-table>
-    <!-- 分页 -->
+    <!-- 分页（按当前 Tab 筛选后的列表分页，仅前端翻页不重新请求） -->
     <Pagination
-      :total="total"
+      :total="filteredTotal"
       v-model:page="queryParams.pageNo"
       v-model:limit="queryParams.pageSize"
-      @pagination="getList"
+      @pagination="onPagination"
     />
   </ContentWrap>
 
@@ -125,7 +158,12 @@
 import { DICT_TYPE, getBoolDictOptions } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import * as NotifyMessageApi from '@/api/system/notify/message'
-import { parseNotifyBpmParams } from '@/api/system/notify/message'
+import {
+  parseNotifyBpmParams,
+  getNotifyCategory,
+  NOTIFY_CATEGORY_LABELS,
+  type NotifyMessageVO
+} from '@/api/system/notify/message'
 import MyNotifyMessageDetail from './MyNotifyMessageDetail.vue'
 
 defineOptions({ name: 'SystemMyNotify' })
@@ -135,28 +173,83 @@ const { push } = useRouter()
 
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数
-const list = ref([]) // 列表的数据
+const list = ref<NotifyMessageVO[]>([]) // 列表的数据（已加载的全部，用于分类统计）
+const activeTab = ref<'all' | 'approval' | 'attendance' | 'report'>('all')
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
   readStatus: undefined,
-  createTime: []
+  createTime: [],
+  // 工作通知聚合页：单次加载较多数据以便分类统计
+  pageSizeForLoad: 1000
 })
 const queryFormRef = ref() // 搜索的表单
 const tableRef = ref() // 表格的 Ref
 const selectedIds = ref<number[]>([]) // 表格的选中 ID 数组
 
-/** 查询列表 */
+/** 查询列表（拉取较多条数以做分类统计，表格分页在前端） */
 const getList = async () => {
   loading.value = true
   try {
-    const data = await NotifyMessageApi.getMyNotifyMessagePage(queryParams)
-    list.value = data.list
-    total.value = data.total
+    const params = {
+      ...queryParams,
+      pageNo: 1,
+      pageSize: queryParams.pageSizeForLoad
+    }
+    const data = await NotifyMessageApi.getMyNotifyMessagePage(params)
+    list.value = data.list ?? []
+    total.value = data.total ?? 0
+    queryParams.pageNo = 1
   } finally {
     loading.value = false
   }
 }
+
+/** 按工作类型分类后的数量 */
+const counts = computed(() => {
+  const all = list.value
+  let approval = 0
+  let attendance = 0
+  let report = 0
+  all.forEach((row) => {
+    const cat = getNotifyCategory(row)
+    if (cat === 'approval') approval++
+    else if (cat === 'attendance') attendance++
+    else if (cat === 'report') report++
+  })
+  return {
+    all: all.length,
+    approval,
+    attendance,
+    report
+  }
+})
+
+/** 当前 Tab 筛选后的列表 */
+const filteredList = computed(() => {
+  const tab = activeTab.value
+  if (tab === 'all') return list.value
+  return list.value.filter((row) => getNotifyCategory(row) === tab)
+})
+
+/** 当前 Tab 下的总条数（用于分页） */
+const filteredTotal = computed(() => filteredList.value.length)
+
+/** 当前页要展示的列表（前端分页） */
+const displayList = computed(() => {
+  const start = (queryParams.pageNo - 1) * queryParams.pageSize
+  return filteredList.value.slice(start, start + queryParams.pageSize)
+})
+
+const getCategoryLabel = (row: NotifyMessageVO) =>
+  NOTIFY_CATEGORY_LABELS[getNotifyCategory(row)]
+
+const onTabChange = () => {
+  queryParams.pageNo = 1
+}
+
+/** 分页变更时仅前端切页，不重新请求 */
+const onPagination = () => {}
 
 /** 搜索按钮操作 */
 const handleQuery = () => {
@@ -239,3 +332,12 @@ onMounted(() => {
   getList()
 })
 </script>
+
+<style scoped>
+.work-notify-tabs :deep(.el-tabs__item) {
+  padding-right: 8px;
+}
+.tab-badge {
+  margin-left: 4px;
+}
+</style>

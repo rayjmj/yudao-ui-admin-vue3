@@ -37,6 +37,7 @@ const include = [
   'element-plus/es',
   'element-plus/es/locale/lang/zh-cn',
   'element-plus/es/locale/lang/en',
+  'element-plus/es/locale/lang/ja',
   'element-plus/es/components/avatar/style/css',
   'element-plus/es/components/space/style/css',
   'element-plus/es/components/backtop/style/css',

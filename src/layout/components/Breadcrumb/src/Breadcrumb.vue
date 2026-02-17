@@ -10,6 +10,7 @@ import type { RouteLocationNormalizedLoaded, RouteMeta } from 'vue-router'
 import { Icon } from '@/components/Icon'
 import { useAppStore } from '@/store/modules/app'
 import { useDesign } from '@/hooks/web/useDesign'
+import { useTranslateMenuTitle } from '@/hooks/web/useI18n'
 
 const { getPrefixCls } = useDesign()
 
@@ -25,7 +26,7 @@ export default defineComponent({
   setup() {
     const { currentRoute } = useRouter()
 
-    const { t } = useI18n()
+    const translateMenuTitle = useTranslateMenuTitle()
 
     const levelList = ref<AppRouteRecordRaw[]>([])
 
@@ -54,10 +55,10 @@ export default defineComponent({
             {meta?.icon && breadcrumbIcon.value ? (
               <div class="flex items-center">
                 <Icon icon={meta.icon} class="mr-[2px]" svgClass="inline-block"></Icon>
-                {t(v?.meta?.title)}
+                {translateMenuTitle(v?.meta?.title)}
               </div>
             ) : (
-              t(v?.meta?.title)
+              translateMenuTitle(v?.meta?.title)
             )}
           </ElBreadcrumbItem>
         )

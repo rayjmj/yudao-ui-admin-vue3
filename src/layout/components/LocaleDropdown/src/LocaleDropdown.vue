@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useLocaleStore } from '@/store/modules/locale'
-import { useLocale } from '@/hooks/web/useLocale'
+import { setHtmlPageLang } from '@/plugins/vueI18n/helper'
 import { propTypes } from '@/utils/propTypes'
 import { useDesign } from '@/hooks/web/useDesign'
 
@@ -22,13 +22,9 @@ const currentLang = computed(() => localeStore.getCurrentLocale)
 
 const setLang = (lang: LocaleType) => {
   if (lang === unref(currentLang).lang) return
-  // 需要重新加载页面让整个语言多初始化
+  localeStore.setCurrentLocale({ lang })
+  setHtmlPageLang(lang)
   window.location.reload()
-  localeStore.setCurrentLocale({
-    lang
-  })
-  const { changeLocale } = useLocale()
-  changeLocale(lang)
 }
 </script>
 

@@ -1,22 +1,23 @@
 import type { RouteMeta } from 'vue-router'
 import { Icon } from '@/components/Icon'
-import { useI18n } from '@/hooks/web/useI18n'
+import { useTranslateMenuTitle } from '@/hooks/web/useI18n'
 
 export const useRenderMenuTitle = () => {
+  const translateMenuTitle = useTranslateMenuTitle()
   const renderMenuTitle = (meta: RouteMeta) => {
-    const { t } = useI18n()
     const { title = 'Please set title', icon } = meta
+    const displayTitle = translateMenuTitle(title as string)
 
     return icon ? (
       <>
         <Icon icon={meta.icon}></Icon>
         <span class="v-menu__title overflow-hidden overflow-ellipsis whitespace-nowrap">
-          {t(title as string)}
+          {displayTitle}
         </span>
       </>
     ) : (
       <span class="v-menu__title overflow-hidden overflow-ellipsis whitespace-nowrap">
-        {t(title as string)}
+        {displayTitle}
       </span>
     )
   }
