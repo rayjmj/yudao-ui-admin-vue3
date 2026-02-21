@@ -89,6 +89,7 @@ import * as ProcessInstanceApi from '@/api/bpm/processInstance'
 import * as DefinitionApi from '@/api/bpm/definition'
 import { ApprovalNodeInfo } from '@/api/bpm/processInstance'
 import formCreate from '@form-create/element-ui'
+import { useUserStore } from '@/store/modules/user'
 
 defineOptions({ name: 'ProcessDefinitionDetail' })
 const props = defineProps<{
@@ -99,6 +100,7 @@ const processInstanceStartLoading = ref(false) // 流程实例发起中
 const { push, currentRoute } = useRouter() // 路由
 const message = useMessage() // 消息弹窗
 const { delView } = useTagsViewStore() // 视图操作
+const userStore = useUserStore() // 当前用户（用于生成流程实例标题）
 
 const detailForm: any = ref({
   rule: [],
@@ -290,13 +292,19 @@ const submitForm = async () => {
     }
   }
 
+  // 流程实例标题：某某人的什么申请（与 App 端一致，后端会保存）
+  const nickname = userStore.getUser?.nickname?.trim()
+  const processName = props.selectProcessDefinition?.name?.trim()
+  const instanceName = (nickname || '我') + '的' + (processName || '申请')
+
   // 提交请求
   processInstanceStartLoading.value = true
   try {
     await ProcessInstanceApi.createProcessInstance({
       processDefinitionId: props.selectProcessDefinition.id,
       variables: detailForm.value.value,
-      startUserSelectAssignees: startUserSelectAssignees.value
+      startUserSelectAssignees: startUserSelectAssignees.value,
+      name: instanceName
     })
     // 提示
     message.success('发起流程成功')

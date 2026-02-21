@@ -180,8 +180,8 @@ const queryParams = reactive({
   pageSize: 10,
   readStatus: undefined,
   createTime: [],
-  // 工作通知聚合页：单次加载较多数据以便分类统计
-  pageSizeForLoad: 1000
+  // 工作通知聚合页：单次加载数据以便分类统计（后端每页条数最大 100）
+  pageSizeForLoad: 100
 })
 const queryFormRef = ref() // 搜索的表单
 const tableRef = ref() // 表格的 Ref
