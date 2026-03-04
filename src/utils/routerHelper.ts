@@ -78,11 +78,15 @@ export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecord
     } as any
     // 特殊逻辑：如果后端配置的 MenuDO.component 包含 ?，则表示需要传递参数
     // 此时，我们需要解析参数，并且将参数放到 meta.query 中
-    // 这样，后续在 Vue 文件中，可以通过 const { currentRoute } = useRouter() 中，通过 meta.query 获取到参数
     if (route.component && route.component.indexOf('?') > -1) {
       const query = route.component.split('?')[1]
       route.component = route.component.split('?')[0]
       meta.query = qs.parse(query)
+    }
+    // 同样：path 含 ? 时（如 /dataease/embed?dvId=xxx&busiFlag=dashboard），解析到 meta.query
+    if (route.path && route.path.indexOf('?') > -1 && !isUrl(route.path)) {
+      const query = route.path.split('?')[1]
+      meta.query = { ...(meta.query || {}), ...qs.parse(query) }
     }
 
     // 2. 生成 data（AppRouteRecordRaw）
@@ -125,8 +129,8 @@ export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecord
       if (route.children?.length) {
         data.component = Layout
         data.redirect = getRedirect(route.path, route.children)
-        // 外链
-      } else if (isUrl(route.path)) {
+        // 外链（同源 dataease URL 视为内部路由，避免新标签页）
+      } else if (isUrl(route.path) && !isSameOriginDataEaseUrl(route.path)) {
         data = {
           path: '/external-link',
           component: Layout,
@@ -135,6 +139,20 @@ export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecord
           },
           children: [data]
         } as AppRouteRecordRaw
+      } else if (isUrl(route.path) && isSameOriginDataEaseUrl(route.path)) {
+        try {
+          const u = new URL(route.path)
+          data.path = u.pathname + u.search + u.hash
+          const compIndex = modulesRoutesKeys.findIndex((ev) => ev.includes('dataease/Container'))
+          if (compIndex >= 0) data.component = modules[modulesRoutesKeys[compIndex]]
+        } catch {
+          data = {
+            path: '/external-link',
+            component: Layout,
+            meta: { name: route.name },
+            children: [data]
+          } as AppRouteRecordRaw
+        }
         // 菜单
       } else {
         // 对后端传component组件路径和不传做兼容（如果后端传component组件路径，那么path可以随便写，如果不传，component组件路径会根path保持一致）
@@ -168,10 +186,60 @@ const generateRoutePath = (parentPath: string, path: string) => {
   }
   return parentPath + path
 }
+/** 同源或 pathname 含 dataease 的 URL 视为内部路由（端口可能不同） */
+export const isSameOriginDataEaseUrl = (path: string): boolean => {
+  if (!isUrl(path) || typeof window === 'undefined') return false
+  try {
+    const u = new URL(path)
+    return (
+      u.origin === window.location.origin ||
+      (u.hostname === window.location.hostname && u.pathname.includes('/dataease'))
+    )
+  } catch {
+    return false
+  }
+}
+
+/** 标准化 path+query 便于比较（忽略参数顺序） */
+const normalizeFullPath = (path: string, queryStr?: string) => {
+  const base = path || ''
+  if (!queryStr) return base
+  const parsed = qs.parse(queryStr)
+  const keys = Object.keys(parsed).sort()
+  if (keys.length === 0) return base
+  return base + '?' + keys.map((k) => `${k}=${parsed[k]}`).join('&')
+}
+
+/** 根据 fullPath（含 query）在菜单树中查找对应标题，用于 /dataease/embed 等共用 path 的页面 */
+export const getMenuTitleByFullPath = (
+  routers: AppRouteRecordRaw[],
+  fullPath: string,
+  parentPath = ''
+): string | undefined => {
+  const [targetPath, targetQuery] = fullPath.includes('?') ? fullPath.split('?', 2) : [fullPath, '']
+  const targetNorm = normalizeFullPath(targetPath, targetQuery)
+  for (const r of routers) {
+    if (r.meta?.hidden) continue
+    const resolved = pathResolve(parentPath, r.path || '')
+    const q = (r.meta as any)?.query
+    const builtQuery = q && Object.keys(q).length ? qs.stringify(q) : ''
+    const builtNorm = normalizeFullPath(resolved, builtQuery)
+    if (!r.children?.length) {
+      if (builtNorm === targetNorm) return (r.meta?.title as string)
+    } else {
+      const found = getMenuTitleByFullPath(r.children, fullPath, resolved)
+      if (found) return found
+    }
+  }
+  return undefined
+}
+
 export const pathResolve = (parentPath: string, path: string) => {
   if (isUrl(path)) return path
   if (!path) return parentPath // 修复 path 为空时返回 parentPath，避免拼接出错 https://t.zsxq.com/QVr6b
-  const childPath = path.startsWith('/') ? path : `/${path}`
+  // 以 / 开头视为绝对路径（如 /dataease/embed），不拼接 parentPath，避免嵌套成 /dataease/data-screen/dataease/embed
+  if (path.startsWith('/')) return path
+  const childPath = `/${path}`
   return `${parentPath}${childPath}`.replace(/\/+/g, '/')
 }
 

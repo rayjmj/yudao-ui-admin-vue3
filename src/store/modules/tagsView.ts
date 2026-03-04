@@ -1,10 +1,11 @@
 import router from '@/router'
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
-import { getRawRoute } from '@/utils/routerHelper'
+import { getRawRoute, getMenuTitleByFullPath } from '@/utils/routerHelper'
 import { defineStore } from 'pinia'
 import { store } from '../index'
 import { findIndex } from '@/utils'
 import { useUserStoreWithOut } from './user'
+import { usePermissionStore } from './permission'
 
 export interface TagsViewState {
   visitedViews: RouteLocationNormalizedLoaded[]
@@ -37,9 +38,28 @@ export const useTagsViewStore = defineStore('tagsView', {
     },
     // 新增tag
     addVisitedView(view: RouteLocationNormalizedLoaded) {
-      if (this.visitedViews.some((v) => v.fullPath === view.fullPath)) return
       if (view.meta?.noTagsView) return
-      const visitedView = Object.assign({}, view, { title: view.meta?.title || 'no-name' })
+      // /dataease/embed 等多 path 共用页面需按 fullPath 匹配菜单标题
+      let title = view.meta?.title as string
+      if (view.path === '/dataease/embed' && view.fullPath) {
+        const permStore = usePermissionStore(store)
+        const menuTitle = getMenuTitleByFullPath(permStore.getRouters, view.fullPath)
+        if (menuTitle) title = menuTitle
+      }
+      const resolvedTitle = title || 'no-name'
+      const existing = this.visitedViews.find((v) => v.fullPath === view.fullPath)
+      if (existing) {
+        // 已存在则更新标题（修复共用 path 时标题错误）
+        if (existing.meta?.title !== resolvedTitle) {
+          existing.meta = { ...existing.meta, title: resolvedTitle }
+          existing.title = resolvedTitle
+        }
+        return
+      }
+      const visitedView = Object.assign({}, view, {
+        title: resolvedTitle,
+        meta: { ...view.meta, title: resolvedTitle }
+      })
 
       if (visitedView.meta) {
         const titleSuffixList: string[] = []

@@ -72,6 +72,23 @@ const setupAll = async () => {
 
   await router.isReady()
 
+  // 全局拦截：dataease 路径用 SPA 路由，避免新标签页
+  const _open = window.open
+  window.open = function (url?: string | URL, target?: string, features?: string) {
+    if (url && typeof url === 'string') {
+      try {
+        const u = new URL(url, window.location.origin)
+        if (u.pathname.includes('/dataease')) {
+          router.push(u.pathname + u.search + u.hash).catch(() => undefined)
+          return null
+        }
+      } catch {
+        /* ignore */
+      }
+    }
+    return _open.call(window, url, target, features)
+  }
+
   app.use(VueDOMPurifyHTML)
 
   // 打印

@@ -93,9 +93,21 @@ export default defineComponent({
     // tab高亮
     const tabActive = ref('')
 
-    // tab点击事件
+    // tab点击事件：同源或 dataease 路径用 SPA 路由，避免新标签页
     const tabClick = (item: AppRouteRecordRaw) => {
       if (isUrl(item.path)) {
+        try {
+          const u = new URL(item.path)
+          const sameOrigin =
+            u.origin === window.location.origin ||
+            (u.hostname === window.location.hostname && u.pathname.includes('/dataease'))
+          if (sameOrigin) {
+            push(u.pathname + u.search + u.hash)
+            return
+          }
+        } catch {
+          /* ignore */
+        }
         window.open(item.path)
         return
       }
@@ -140,7 +152,7 @@ export default defineComponent({
         id={`${variables.namespace}-menu`}
         class={[
           prefixCls,
-          'relative bg-[var(--left-menu-bg-color)] layout-border__right',
+          'relative bg-[var(--left-menu-bg-color)] layout-border__right layout-sidebar',
           {
             'w-[var(--tab-menu-max-width)]': !unref(collapse),
             'w-[var(--tab-menu-min-width)]': unref(collapse)
@@ -185,15 +197,17 @@ export default defineComponent({
             }}
           </div>
         </ElScrollbar>
-        <div
-          class={[
-            `${prefixCls}--collapse`,
-            'text-center h-[var(--tab-menu-collapse-height)] leading-[var(--tab-menu-collapse-height)] cursor-pointer'
-          ]}
-          onClick={setCollapse}
-        >
-          <Icon icon={unref(collapse) ? 'ep:d-arrow-right' : 'ep:d-arrow-left'}></Icon>
-        </div>
+        {appStore.getHamburger ? (
+          <div
+            class={[
+              `${prefixCls}--collapse`,
+              'text-center h-[var(--tab-menu-collapse-height)] leading-[var(--tab-menu-collapse-height)] cursor-pointer'
+            ]}
+            onClick={setCollapse}
+          >
+            <Icon icon={unref(collapse) ? 'ep:d-arrow-right' : 'ep:d-arrow-left'}></Icon>
+          </div>
+        ) : undefined}
         <Menu
           class={[
             '!absolute top-0 z-11',

@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="dialogTitle">
+  <Dialog v-model="dialogVisible" :title="dialogTitle" top="5vh">
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -42,6 +42,38 @@
           />
         </template>
         <el-input v-model="formData.path" clearable placeholder="请输入路由地址" />
+      </el-form-item>
+      <el-form-item v-if="formData.type === 2" label="DataEase 大屏（可选）">
+        <template #label>
+          <Tooltip
+            message="从 DataEase 选择大屏可自动填充 path 与组件；DataEase 不可用时请手动填写 path，如 /dataease/embed?dvId=xxx&busiFlag=dashboard"
+            title="DataEase 大屏"
+          />
+        </template>
+        <el-select
+          v-if="dataeaseAvailable && dashboardList.length > 0"
+          v-model="selectedDashboardKey"
+          clearable
+          placeholder="选择大屏自动填充 path 和组件"
+          style="width: 100%"
+          @change="onDashboardSelect"
+        >
+          <el-option
+            v-for="item in dashboardList"
+            :key="`${item.id}::${item.busiFlag}`"
+            :label="`${item.name} (${item.busiFlag})`"
+            :value="`${item.id}::${item.busiFlag}`"
+          >
+            <span>{{ item.name }}</span>
+            <span style="color: var(--el-text-color-secondary); font-size: 12px; margin-left: 8px">
+              {{ item.busiFlag }}
+            </span>
+          </el-option>
+        </el-select>
+        <el-alert v-else-if="dashboardLoadDone" type="info" :closable="false" show-icon>
+          {{ dataeaseAvailable ? '暂无大屏，请手动填写 path，如 /dataease/embed?dvId=xxx&busiFlag=dashboard' : 'DataEase 暂不可用，请手动填写 path，如 /dataease/embed?dvId=xxx&busiFlag=dashboard' }}
+        </el-alert>
+        <span v-else style="color: var(--el-text-color-secondary); font-size: 12px">加载中...</span>
       </el-form-item>
       <el-form-item v-if="formData.type === 2" label="组件地址" prop="component">
         <el-input v-model="formData.component" clearable placeholder="例如说：system/user/index" />
@@ -115,6 +147,10 @@
 <script lang="ts" setup>
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import * as MenuApi from '@/api/system/menu'
+import {
+  getDataEaseDashboardList,
+  type DataEaseDashboardItemVO
+} from '@/api/dataease'
 import { CACHE_KEY, useCache } from '@/hooks/web/useCache'
 import { CommonStatusEnum, SystemMenuTypeEnum } from '@/utils/constants'
 import { defaultProps, handleTree } from '@/utils/tree'
@@ -154,6 +190,48 @@ const formRules = reactive({
 })
 const formRef = ref() // 表单 Ref
 
+/** DataEase 大屏选择器 */
+const dataeaseAvailable = ref(false)
+const dashboardList = ref<DataEaseDashboardItemVO[]>([])
+const dashboardLoadDone = ref(false)
+const selectedDashboardKey = ref<string | null>(null)
+
+const fetchDashboardList = async () => {
+  dataeaseAvailable.value = false
+  dashboardList.value = []
+  dashboardLoadDone.value = false
+  selectedDashboardKey.value = null
+  try {
+    const res = await getDataEaseDashboardList()
+    dataeaseAvailable.value = res.dataeaseAvailable
+    dashboardList.value = res.list || []
+    if (dataeaseAvailable.value && dashboardList.value.length > 0) {
+      const path = formData.value.path || ''
+      const dvIdMatch = path.match(/[?&](?:dvId|dvid)=([^&]+)/i)
+      if (dvIdMatch) {
+        const dvId = dvIdMatch[1]
+        const busiMatch = path.match(/[?&]busiFlag=([^&]+)/)
+        const busi = busiMatch ? busiMatch[1] : 'dashboard'
+        const found = dashboardList.value.find((d) => d.id === dvId && d.busiFlag === busi)
+        if (found) selectedDashboardKey.value = `${found.id}::${found.busiFlag}`
+      }
+    }
+  } catch {
+    dataeaseAvailable.value = false
+    dashboardList.value = []
+  } finally {
+    dashboardLoadDone.value = true
+  }
+}
+
+const onDashboardSelect = (key: string | null) => {
+  if (!key) return
+  const [id, busiFlag] = key.split('::')
+  if (!id) return
+  formData.value.path = `/dataease/embed?dvId=${id}&busiFlag=${busiFlag || 'dashboard'}`
+  formData.value.component = 'dataease/EmbedViewer'
+}
+
 /** 打开弹窗 */
 const open = async (type: string, id?: number, parentId?: number) => {
   dialogVisible.value = true
@@ -175,6 +253,16 @@ const open = async (type: string, id?: number, parentId?: number) => {
   // 获得菜单列表
   await getTree()
 }
+
+// 当菜单类型为「菜单」时，获取 DataEase 大屏列表（不可用时不影响手动填写 path）
+watch(
+  () => [dialogVisible.value, formData.value.type] as const,
+  ([visible, type]) => {
+    if (visible && type === SystemMenuTypeEnum.MENU) {
+      void fetchDashboardList()
+    }
+  }
+)
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
 /** 提交表单 */
@@ -192,16 +280,25 @@ const submitForm = async () => {
       formData.value.type === SystemMenuTypeEnum.MENU
     ) {
       if (!isExternal(formData.value.path)) {
+        const isDataEaseEmbed = (formData.value.path || '').startsWith('/dataease/embed')
         if (formData.value.parentId === 0 && formData.value.path.charAt(0) !== '/') {
           message.error('路径必须以 / 开头')
           return
-        } else if (formData.value.parentId !== 0 && formData.value.path.charAt(0) === '/') {
+        } else if (
+          formData.value.parentId !== 0 &&
+          formData.value.path.charAt(0) === '/' &&
+          !isDataEaseEmbed
+        ) {
           message.error('路径不能以 / 开头')
           return
         }
       }
     }
     const data = formData.value as unknown as MenuApi.MenuVO
+    // DataEase 嵌入 path 统一使用 dvId（非 dvid）
+    if (typeof data.path === 'string' && data.path.includes('/dataease/embed')) {
+      data.path = data.path.replace(/([?&])dvid=/gi, '$1dvId=')
+    }
     if (formType.value === 'create') {
       await MenuApi.createMenu(data)
       message.success(t('common.createSuccess'))

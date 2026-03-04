@@ -4,7 +4,7 @@ import { ref, watch, computed, unref, defineComponent, TransitionGroup } from 'v
 import { useRouter } from 'vue-router'
 import { usePermissionStore } from '@/store/modules/permission'
 import { filterBreadcrumb } from './helper'
-import { filter, treeToList } from '@/utils/tree'
+import { filter, findPath, treeToList } from '@/utils/tree'
 import type { RouteLocationNormalizedLoaded, RouteMeta } from 'vue-router'
 
 import { Icon } from '@/components/Icon'
@@ -29,6 +29,7 @@ export default defineComponent({
     const translateMenuTitle = useTranslateMenuTitle()
 
     const levelList = ref<AppRouteRecordRaw[]>([])
+    const isLinearPath = ref(false)
 
     const permissionStore = usePermissionStore()
 
@@ -38,20 +39,59 @@ export default defineComponent({
     })
 
     const getBreadcrumb = () => {
-      const currentPath = currentRoute.value.matched.slice(-1)[0].path
+      const route = currentRoute.value
+      const currentPath = route.matched.slice(-1)[0]?.path ?? route.path
 
-      levelList.value = filter<AppRouteRecordRaw>(unref(menuRouters), (node: AppRouteRecordRaw) => {
-        return node.path === currentPath
-      })
+      // 仅 /dataease/embed 需按 dvId 区分（多个嵌入菜单共用同一 path）
+      if (currentPath === '/dataease/embed') {
+        const dvId = (route.query?.dvId as string) || (route.query?.dvid as string) || ''
+        let pathList: AppRouteRecordRaw[] | null = null
+        if (dvId) {
+          pathList = findPath<AppRouteRecordRaw>(
+            unref(menuRouters),
+            (node: AppRouteRecordRaw) => {
+              if (node.path !== currentPath) return false
+              if (node.children?.length) return false
+              const q = (node.meta as RouteMeta)?.query as Record<string, string> | undefined
+              const nodeDvId = q?.dvId || q?.dvid || ''
+              return nodeDvId === dvId
+            }
+          ) as AppRouteRecordRaw[] | null
+        }
+        if (pathList && pathList.length > 0) {
+          levelList.value = pathList
+          isLinearPath.value = true
+        } else {
+          levelList.value = filter<AppRouteRecordRaw>(unref(menuRouters), (node: AppRouteRecordRaw) => {
+            return node.path === currentPath
+          })
+          isLinearPath.value = false
+        }
+      } else {
+        levelList.value = filter<AppRouteRecordRaw>(unref(menuRouters), (node: AppRouteRecordRaw) => {
+          return node.path === currentPath
+        })
+        isLinearPath.value = false
+      }
     }
 
     const renderBreadcrumb = () => {
-      const breadcrumbList = treeToList<AppRouteRecordRaw[]>(unref(levelList))
-      return breadcrumbList.map((v) => {
+      const list = unref(levelList)
+      const route = currentRoute.value
+      const isEmbedPage = route.path === '/dataease/embed'
+      // findPath 返回线性路径 [根,父,叶]，直接使用；filter 返回树结构，需 treeToList 展平
+      const breadcrumbList = isLinearPath.value ? list : treeToList<AppRouteRecordRaw[]>(list)
+      return breadcrumbList.map((v, index) => {
         const disabled = !v.redirect || v.redirect === 'noredirect'
+        // 嵌入页：父级（数据分析、数字大屏等）不响应点击，避免导航报错
+        const isParentOnEmbed = isEmbedPage && index < breadcrumbList.length - 1
         const meta = v.meta as RouteMeta
+        const query = meta?.query as Record<string, string> | undefined
+        const to = (disabled || isParentOnEmbed)
+          ? undefined
+          : (query && Object.keys(query).length ? { path: v.path, query } : { path: v.path })
         return (
-          <ElBreadcrumbItem to={{ path: disabled ? '' : v.path }} key={v.name}>
+          <ElBreadcrumbItem to={to} key={v.name}>
             {meta?.icon && breadcrumbIcon.value ? (
               <div class="flex items-center">
                 <Icon icon={meta.icon} class="mr-[2px]" svgClass="inline-block"></Icon>

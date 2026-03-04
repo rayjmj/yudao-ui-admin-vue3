@@ -1,5 +1,6 @@
 <script lang="tsx">
 import { computed, defineComponent, unref } from 'vue'
+import { useRoute } from 'vue-router'
 import { useAppStore } from '@/store/modules/app'
 import { Backtop } from '@/components/Backtop'
 import { Setting } from '@/layout/components/Setting'
@@ -46,8 +47,17 @@ const renderLayout = () => {
 export default defineComponent({
   name: 'Layout',
   setup() {
+    const route = useRoute()
+    const isEmbedPage = computed(() => String(route?.path || '').includes('/dataease/embed'))
     return () => (
-      <section class={[prefixCls, `${prefixCls}__${layout.value}`, 'w-[100%] h-[100%] relative']}>
+      <section
+        class={[
+          prefixCls,
+          `${prefixCls}__${layout.value}`,
+          'w-[100%] h-[100%] relative',
+          isEmbedPage.value && 'dataease-embed-layout'
+        ]}
+      >
         {mobile.value && !collapse.value ? (
           <div
             class="absolute left-0 top-0 z-99 h-full w-full bg-[var(--el-color-black)] opacity-30"
@@ -71,5 +81,17 @@ $prefix-cls: #{$namespace}-layout;
 
 .#{$prefix-cls} {
   background-color: var(--app-content-bg-color);
+}
+</style>
+
+<style lang="scss">
+/* 嵌入页：禁止主内容区滚动，铺满视口，隐藏滚动条 */
+.dataease-embed-layout [class*='layout-content-scrollbar'] {
+  .el-scrollbar__wrap {
+    overflow: hidden !important;
+  }
+  .el-scrollbar__bar {
+    display: none !important;
+  }
 }
 </style>

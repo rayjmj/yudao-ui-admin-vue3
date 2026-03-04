@@ -28,15 +28,45 @@ export default ({command, mode}: ConfigEnv): UserConfig => {
             port: env.VITE_PORT, // 端口号
             host: "0.0.0.0",
             open: env.VITE_OPEN === 'true',
-            // 本地跨域代理. 目前注释的原因：暂时没有用途，server 端已经支持跨域
-            // proxy: {
-            //   ['/admin-api']: {
-            //     target: env.VITE_BASE_URL,
-            //     ws: false,
-            //     changeOrigin: true,
-            //     rewrite: (path) => path.replace(new RegExp(`^/admin-api`), ''),
-            //   },
-            // },
+            // DataEase 同源代理：iframe 与父页同源，绕过 40001
+            // 嵌入式版用 9080，社区版用 8100。须与 embed token 返回的 embedUrl 的 host:port 一致
+            // de2api：API 请求，一般保持 9080
+            proxy: {
+                '/dataease-proxy': {
+                    target: env.VITE_DATAEASE_PROXY_TARGET || 'http://localhost:9080',
+                    changeOrigin: true,
+                    rewrite: (path) => path.replace(/^\/dataease-proxy/, ''),
+                },
+                // iframe 同源时，DataEase 页面引用 /js、/assets、/css、/fonts 等相对路径，需转发到 DataEase
+                '/js': {
+                    target: env.VITE_DATAEASE_PROXY_TARGET || 'http://localhost:9080',
+                    changeOrigin: true,
+                },
+                '/assets/chunk': {
+                    target: env.VITE_DATAEASE_PROXY_TARGET || 'http://localhost:9080',
+                    changeOrigin: true,
+                },
+                '/css': {
+                    target: env.VITE_DATAEASE_PROXY_TARGET || 'http://localhost:9080',
+                    changeOrigin: true,
+                },
+                '/fonts': {
+                    target: env.VITE_DATAEASE_PROXY_TARGET || 'http://localhost:9080',
+                    changeOrigin: true,
+                },
+                '/tinymce-dataease-private': {
+                    target: env.VITE_DATAEASE_PROXY_TARGET || 'http://localhost:9080',
+                    changeOrigin: true,
+                },
+                // fontId=null 时 DataEase 会请求此路径，返回合法字体避免 OTS 解析错误（须在 /de2api 之前）
+                '/de2api/typeface/download/null': {
+                    bypass: () => '/empty-font.woff2',
+                },
+                '/de2api': {
+                    target: env.VITE_DATAEASE_DE2API_TARGET || 'http://localhost:9080',
+                    changeOrigin: true,
+                },
+            },
         },
         // 项目使用的vite插件。 单独提取到build/vite/plugin中管理
         plugins: createVitePlugins(),

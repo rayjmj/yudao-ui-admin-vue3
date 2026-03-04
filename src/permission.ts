@@ -49,7 +49,11 @@ const parseURL = (
 // 路由不重定向白名单
 const whiteList = [
   '/login',
+  '/sso',
   '/social-login',
+  '/dataease-entry',
+  '/dataease-callback',
+  '/dataease/container',
   '/auth-redirect',
   '/bind',
   '/register',

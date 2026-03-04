@@ -259,6 +259,122 @@ const remainingRouter: AppRouteRecordRaw[] = [
     }
   },
   {
+    path: '/dataease-entry',
+    component: () => import('@/views/dataease/Entry.vue'),
+    name: 'DataEaseEntry',
+    meta: {
+      hidden: true,
+      title: 'router.login',
+      noTagsView: true
+    }
+  },
+  {
+    path: '/dataease-callback',
+    component: () => import('@/views/dataease/Callback.vue'),
+    name: 'DataEaseCallback',
+    meta: {
+      hidden: true,
+      title: 'router.login',
+      noTagsView: true
+    }
+  },
+  // 兼容菜单 path 拼写错误 dataeese -> dataease，确保嵌入页能正确渲染
+  {
+    path: '/dataeese/:pathMatch(.*)*',
+    name: 'DataEaseEmbedRedirect',
+    redirect: (to) => {
+      const sub = Array.isArray(to.params.pathMatch) ? to.params.pathMatch.join('/') : (to.params.pathMatch || '')
+      return { path: '/dataease' + (sub ? '/' + sub : ''), query: to.query }
+    },
+    meta: { hidden: true, noTagsView: true }
+  },
+  {
+    path: '/dataease',
+    component: Layout,
+    name: 'DataEase',
+    redirect: '/dataease/portal',
+    meta: { hidden: true },
+    children: [
+      {
+        path: 'portal',
+        component: () => import('@/views/dataease/Portal.vue'),
+        name: 'DataEasePortal',
+        meta: {
+          hidden: true,
+          canTo: true,
+          noTagsView: false,
+          title: '分析平台'
+        }
+      },
+      {
+        path: 'container',
+        component: () => import('@/views/dataease/Container.vue'),
+        name: 'DataEaseContainer',
+        meta: {
+          hidden: true,
+          canTo: true,
+          noTagsView: false,
+          title: '分析平台'
+        }
+      },
+      {
+        path: 'embed',
+        component: () => import('@/views/dataease/EmbedViewer.vue'),
+        name: 'DataEaseEmbed',
+        meta: {
+          hidden: true,
+          canTo: true,
+          noTagsView: false,
+          title: '数据展示'
+        }
+      },
+      {
+        path: 'admin/mapping',
+        component: () => import('@/views/dataease/admin/MappingManage.vue'),
+        name: 'DataEaseAdminMapping',
+        meta: {
+          hidden: true,
+          canTo: true,
+          noTagsView: false,
+          title: '映射管理'
+        }
+      },
+      {
+        path: 'admin/sync',
+        component: () => import('@/views/dataease/admin/SyncMonitor.vue'),
+        name: 'DataEaseAdminSync',
+        meta: {
+          hidden: true,
+          canTo: true,
+          noTagsView: false,
+          title: '同步监控'
+        }
+      },
+      {
+        path: 'admin/config',
+        component: () => import('@/views/dataease/admin/AccessConfig.vue'),
+        name: 'DataEaseAdminConfig',
+        meta: {
+          hidden: true,
+          canTo: true,
+          noTagsView: false,
+          title: '访问配置'
+        }
+      },
+      {
+        path: 'admin/audit',
+        component: () => import('@/views/dataease/admin/AuditLog.vue'),
+        name: 'DataEaseAdminAudit',
+        meta: {
+          hidden: true,
+          canTo: true,
+          noTagsView: false,
+          title: '审计日志'
+        }
+      }
+    ]
+  },
+  {
     path: '/social-login',
     component: () => import('@/views/Login/SocialLogin.vue'),
     name: 'SocialLogin',

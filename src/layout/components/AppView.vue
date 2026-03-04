@@ -2,12 +2,17 @@
 import { useTagsViewStore } from '@/store/modules/tagsView'
 import { useAppStore } from '@/store/modules/app'
 import { Footer } from '@/layout/components/Footer'
+import { useRoute } from 'vue-router'
 
 defineOptions({ name: 'AppView' })
 
 const appStore = useAppStore()
+const route = useRoute()
 
 const layout = computed(() => appStore.getLayout)
+
+// 嵌入页（DataEase 大屏等）去掉 padding，使内容铺满
+const isEmbedPage = computed(() => String(route.path || '').includes('/dataease/embed'))
 
 const fixedHeader = computed(() => appStore.getFixedHeader)
 
@@ -36,20 +41,35 @@ provide('reload', reload)
 <template>
   <section
     :class="[
-      'p-[var(--app-content-padding)] w-full bg-[var(--app-content-bg-color)] dark:bg-[var(--el-bg-color)]',
+      'w-full',
+      isEmbedPage
+        ? [
+            'p-0',
+            'overflow-hidden',
+            'flex flex-col min-h-0',
+            footer
+              ? '!h-[calc(100vh-var(--top-tool-height)-var(--tags-view-height)-var(--app-footer-height))]'
+              : '!h-[calc(100vh-var(--top-tool-height)-var(--tags-view-height))]'
+          ]
+        : 'p-[var(--app-content-padding)] bg-[var(--app-content-bg-color)] dark:bg-[var(--el-bg-color)]',
       {
         '!min-h-[calc(100vh-var(--top-tool-height)-var(--tags-view-height)-var(--app-footer-height))] pb-0':
-          footer
+          footer && !isEmbedPage
       }
     ]"
   >
-    <router-view v-if="routerAlive">
-      <template #default="{ Component, route }">
-        <keep-alive :include="getCaches">
-          <component :is="Component" :key="route.fullPath" />
-        </keep-alive>
-      </template>
-    </router-view>
+    <div :class="isEmbedPage ? 'flex-1 min-h-0 min-w-0 flex flex-col' : ''">
+      <router-view
+        v-if="routerAlive"
+        :class="isEmbedPage ? 'flex-1 min-h-0 min-w-0 block' : ''"
+      >
+        <template #default="{ Component, route: routeMatch }">
+          <keep-alive :include="getCaches">
+            <component :is="Component" :key="routeMatch.fullPath" />
+          </keep-alive>
+        </template>
+      </router-view>
+    </div>
   </section>
   <Footer v-if="footer" />
 </template>

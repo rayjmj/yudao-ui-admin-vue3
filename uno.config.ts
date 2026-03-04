@@ -59,6 +59,10 @@ ${selector}:after {
   background-color: var(--el-border-color);
   z-index: 3;
 }
+/* 左侧菜单等深色区域：白边改为深色，与背景协调 */
+${selector}.layout-sidebar:after {
+  background-color: rgba(255, 255, 255, 0.06);
+}
 `
       }
     ],
@@ -99,6 +103,7 @@ ${selector}:after {
       }
     ]
   ],
+  safelist: ['layout-sidebar'],
   presets: [presetUno({ dark: 'class', attributify: false })],
   // transformers: [transformerVariantGroup()],
   shortcuts: {

@@ -53,7 +53,7 @@ export const useAppStore = defineStore('app', {
       breadcrumbIcon: true, // 面包屑图标
       collapse: false, // 折叠菜单
       uniqueOpened: true, // 是否只保持一个子菜单的展开
-      hamburger: true, // 折叠图标
+      hamburger: false, // 折叠图标（false=固定左侧菜单，不显示折叠按钮）
       screenfull: true, // 全屏图标
       search: true, // 搜索图标
       size: true, // 尺寸图标
@@ -225,6 +225,7 @@ export const useAppStore = defineStore('app', {
       this.breadcrumbIcon = breadcrumbIcon
     },
     setCollapse(collapse: boolean) {
+      if (!this.hamburger && collapse) return // 固定菜单时不允许折叠
       this.collapse = collapse
     },
     setUniqueOpened(uniqueOpened: boolean) {

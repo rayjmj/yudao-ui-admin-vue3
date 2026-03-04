@@ -1,6 +1,7 @@
 <script lang="tsx">
 import { PropType } from 'vue'
 import { ElMenu, ElScrollbar } from 'element-plus'
+import qs from 'qs'
 import { useAppStore } from '@/store/modules/app'
 import { usePermissionStore } from '@/store/modules/permission'
 import { useRenderMenuItem } from './components/useRenderMenuItem'
@@ -50,10 +51,14 @@ export default defineComponent({
     const uniqueOpened = computed(() => appStore.getUniqueOpened)
 
     const activeMenu = computed(() => {
-      const { meta, path } = unref(currentRoute)
+      const { meta, path, query } = unref(currentRoute)
       // if set path, the sidebar will highlight the path you set
       if (meta.activeMenu) {
         return meta.activeMenu as string
+      }
+      // 菜单 index 含 query 时（如 /dataease/embed?dvId=xxx），高亮需匹配完整路径
+      if (query && Object.keys(query).length > 0) {
+        return path + '?' + qs.stringify(query)
       }
       return path
     })
@@ -62,8 +67,20 @@ export default defineComponent({
       if (props.menuSelect) {
         props.menuSelect(index)
       }
-      // 自定义事件
+      // 自定义事件：同源或 dataease 路径用 SPA 路由，避免新标签页
       if (isUrl(index)) {
+        try {
+          const u = new URL(index)
+          const sameOrigin =
+            u.origin === window.location.origin ||
+            (u.hostname === window.location.hostname && u.pathname.includes('/dataease'))
+          if (sameOrigin) {
+            push(u.pathname + u.search + u.hash)
+            return
+          }
+        } catch {
+          /* ignore */
+        }
         window.open(index)
       } else {
         push(index)

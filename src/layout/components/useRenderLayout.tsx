@@ -41,7 +41,7 @@ export const useRenderLayout = () => {
       <>
         <div
           class={[
-            'absolute top-0 left-0 h-full layout-border__right',
+            'absolute top-0 left-0 h-full layout-border__right layout-sidebar',
             { '!fixed z-3000': mobile.value }
           ]}
         >
@@ -127,7 +127,7 @@ export const useRenderLayout = () => {
           <ToolHeader class="flex-1"></ToolHeader>
         </div>
         <div class="absolute left-0 top-[var(--logo-height)] h-[calc(100%-var(--logo-height))] w-full flex">
-          <Menu class="relative layout-border__right !h-full"></Menu>
+          <Menu class="relative layout-border__right layout-sidebar !h-full"></Menu>
           <div
             class={[
               `${prefixCls}-content`,
