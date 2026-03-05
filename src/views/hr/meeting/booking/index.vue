@@ -134,13 +134,21 @@
             <el-table-column label="结束时间" prop="endTime" :formatter="dateFormatter" width="180" />
             <el-table-column label="状态" prop="status" width="90">
               <template #default="scope">
-                <el-tag :type="getStatusTagType(scope.row.status)">{{ getStatusLabel(scope.row.status) }}</el-tag>
+                <el-tag :type="getStatusTagType(getEffectiveStatus(scope.row))">{{ getStatusLabel(getEffectiveStatus(scope.row)) }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column label="操作" width="100" fixed="right">
+            <el-table-column label="操作" width="140" fixed="right">
               <template #default="scope">
                 <el-button
-                  v-if="scope.row.status === 1"
+                  v-if="canSignIn(scope.row)"
+                  link
+                  type="primary"
+                  @click="handleSignInMine(scope.row)"
+                >
+                  签到
+                </el-button>
+                <el-button
+                  v-else-if="canCancel(scope.row)"
                   link
                   type="danger"
                   @click="handleCancelMine(scope.row)"
@@ -567,6 +575,29 @@ const getStatusTagType = (status: number): '' | 'success' | 'warning' | 'info' |
   return m[status] ?? ''
 }
 
+/** 计算展示用状态：过期未更新的「已预约」在前端视为「已结束」 */
+function getEffectiveStatus(row: MeetingBookingVO): number {
+  if (row.status !== 1) return row.status
+  const now = Date.now()
+  const endMs = new Date(row.endTime).getTime()
+  return endMs <= now ? 3 : 1
+}
+
+/** 是否可取消：仅「已预约」且未过结束时间 */
+function canCancel(row: MeetingBookingVO): boolean {
+  if (row.status !== 1) return false
+  return new Date(row.endTime).getTime() > Date.now()
+}
+
+/** 是否可签到：已预约且在会议时间内（startTime <= now < endTime） */
+function canSignIn(row: MeetingBookingVO): boolean {
+  if (row.status !== 1) return false
+  const now = Date.now()
+  const startMs = new Date(row.startTime).getTime()
+  const endMs = new Date(row.endTime).getTime()
+  return startMs <= now && now < endMs
+}
+
 const getListMine = async () => {
   loadingMine.value = true
   try {
@@ -592,7 +623,7 @@ const getListMine = async () => {
 }
 
 const handleCancelMine = async (row: MeetingBookingVO) => {
-  if (row.status !== 1) return
+  if (!canCancel(row)) return
   try {
     await message.delConfirm('确定取消该预约吗？')
     await MeetingBookingApi.cancel(row.id!)
@@ -600,6 +631,18 @@ const handleCancelMine = async (row: MeetingBookingVO) => {
     await getListMine()
     if (activeTab.value === 'rooms') await loadRoomsAndBookings()
   } catch {}
+}
+
+const handleSignInMine = async (row: MeetingBookingVO) => {
+  if (!canSignIn(row)) return
+  try {
+    await MeetingBookingApi.signIn(row.id!)
+    message.success('签到成功')
+    await getListMine()
+    if (activeTab.value === 'rooms') await loadRoomsAndBookings()
+  } catch (e: any) {
+    message.error(e?.message || e?.msg || '签到失败')
+  }
 }
 
 onMounted(() => {

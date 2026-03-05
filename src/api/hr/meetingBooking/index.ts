@@ -46,6 +46,10 @@ export const MeetingBookingApi = {
   cancel: async (id: number) => {
     return await request.put({ url: '/meeting-booking/cancel?id=' + id })
   },
+  /** 签到：仅限本人在会议时间内操作 */
+  signIn: async (id: number) => {
+    return await request.put({ url: '/meeting-booking/sign-in?id=' + id })
+  },
   /** 按会议室+日期查询预订列表（用于展示当前会议室预订状态与开始/结束时间） */
   listByRoom: async (params: { roomId: number; date?: string }) => {
     return await request.get({ url: '/meeting-booking/list-by-room', params })
