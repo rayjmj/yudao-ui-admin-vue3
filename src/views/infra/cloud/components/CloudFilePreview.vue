@@ -120,6 +120,7 @@ import {
 import { getFileIcon, getFileColor } from '@/utils/cloudDrive/icons'
 import { downloadFile } from '@/utils/cloudDrive/download'
 import { formatDate } from '@/utils/formatTime'
+import { useCloudTransferStore } from '@/store/modules/cloudTransfer'
 
 defineOptions({ name: 'CloudFilePreview' })
 
@@ -185,9 +186,25 @@ const open = async (fileData: CloudFileVO) => {
 }
 
 // 下载文件
+const transferStore = useCloudTransferStore()
 const handleDownload = async () => {
   if (!file.value) return
-  await downloadFile(file.value.url, file.value.name)
+  const taskId = transferStore.addDownloadTask(
+    file.value.id,
+    file.value.name,
+    file.value.size,
+    file.value.userName
+  )
+  try {
+    await downloadFile(file.value.url, file.value.name)
+    transferStore.updateDownloadTask(taskId, { status: 'done' })
+  } catch (err) {
+    transferStore.updateDownloadTask(taskId, {
+      status: 'failed',
+      error: (err as Error)?.message || '下载失败'
+    })
+    throw err
+  }
 }
 
 // 图片加载失败

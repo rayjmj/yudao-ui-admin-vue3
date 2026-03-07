@@ -22,6 +22,7 @@ export const directUploadCloudFile = (data: {
   folderId: number | null
   spaceType: number
   deptId?: number | null
+  onUploadProgress?: (progressEvent: { loaded: number; total?: number }) => void
 }) => {
   const formData = new FormData()
   formData.append('file', data.file)
@@ -32,7 +33,11 @@ export const directUploadCloudFile = (data: {
   if (data.deptId !== null && data.deptId !== undefined) {
     formData.append('deptId', String(data.deptId))
   }
-  return request.upload<CloudFileVO>({ url: '/infra/cloud/file/direct-upload', data: formData })
+  const opts: any = { url: '/infra/cloud/file/direct-upload', data: formData }
+  if (data.onUploadProgress) {
+    opts.onUploadProgress = data.onUploadProgress
+  }
+  return request.upload<CloudFileVO>(opts)
 }
 
 /** 查询文件详情 */

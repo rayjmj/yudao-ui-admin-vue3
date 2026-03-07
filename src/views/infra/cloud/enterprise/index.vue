@@ -149,6 +149,7 @@ import * as CloudFolderApi from '@/api/infra/cloud/folder'
 import * as CloudFileApi from '@/api/infra/cloud/file'
 import * as CloudPermissionApi from '@/api/infra/cloud/permission'
 import { SPACE_TYPE, PERMISSION_LEVEL_OPTIONS, PERMISSION_TARGET_TYPE } from '@/utils/cloudDrive/constants'
+import { useCloudTransferStore } from '@/store/modules/cloudTransfer'
 import {
   CloudFolderTree,
   CloudFileList,
@@ -390,12 +391,24 @@ const handleDownload = async (items: CloudListItemVO[]) => {
 
   if (files.length === 0) return
 
+  const transferStore = useCloudTransferStore()
   try {
     if (files.length === 1) {
-      await CloudFileApi.downloadCloudFile(files[0].id)
+      const taskId = transferStore.addDownloadTask(
+        files[0].id,
+        files[0].name,
+        (files[0].raw as CloudFileVO)?.size,
+        (files[0].raw as CloudFileVO)?.userName
+      )
+      await CloudFileApi.downloadCloudFile(files[0].id, files[0].name)
+      transferStore.updateDownloadTask(taskId, { status: 'done' })
     } else {
-      const fileIds = files.map((i) => i.id)
-      await CloudFileApi.batchDownloadCloudFile(fileIds)
+      for (const f of files) {
+        const taskId = transferStore.addDownloadTask(f.id, f.name, (f.raw as CloudFileVO)?.size, (f.raw as CloudFileVO)?.userName)
+        await CloudFileApi.downloadCloudFile(f.id, f.name)
+        transferStore.updateDownloadTask(taskId, { status: 'done' })
+        await new Promise((r) => setTimeout(r, 300))
+      }
     }
     ElMessage.success('开始下载')
   } catch {

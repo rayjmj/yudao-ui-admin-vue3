@@ -49,10 +49,14 @@
 
 <script lang="ts" setup>
 import { ref, computed } from 'vue'
+import { ElMessage } from 'element-plus'
 import { ElUpload, UploadFile, UploadFiles } from 'element-plus'
 import * as CloudFileApi from '@/api/infra/cloud/file'
+import { useCloudTransferStore } from '@/store/modules/cloudTransfer'
 
 defineOptions({ name: 'CloudUploadDialog' })
+
+const transferStore = useCloudTransferStore()
 
 const props = withDefaults(
   defineProps<{
@@ -126,6 +130,8 @@ const handleUpload = async () => {
   for (const file of fileList.value) {
     if (!file.raw) continue
 
+    const taskId = transferStore.addUploadTask(file.name)
+
     // 添加重试机制，最多重试 2 次
     let retryCount = 0
     const maxRetries = 2
@@ -133,20 +139,36 @@ const handleUpload = async () => {
 
     while (retryCount <= maxRetries && !success) {
       try {
-        await CloudFileApi.directUploadCloudFile({
+        const result = await CloudFileApi.directUploadCloudFile({
           file: file.raw,
           folderId: props.folderId,
           spaceType: props.spaceType,
-          deptId: props.deptId
+          deptId: props.deptId,
+          onUploadProgress: (e) => {
+            const pct = e.total ? Math.round((e.loaded / e.total) * 100) : 0
+            transferStore.updateUploadTask(taskId, { progress: pct })
+          }
         })
         success = true
         successCount++
         uploadedCount.value++
+        transferStore.updateUploadTask(taskId, {
+          status: 'done',
+          progress: 100,
+          fileId: result?.id,
+          fileSize: result?.size,
+          createTime: result?.createTime ? new Date(result.createTime).getTime() : undefined,
+          creator: result?.userName
+        })
       } catch (error) {
         retryCount++
         if (retryCount > maxRetries) {
           console.error(`上传文件 ${file.name} 失败:`, error)
           failedFiles.push(file.name)
+          transferStore.updateUploadTask(taskId, {
+            status: 'failed',
+            error: (error as Error)?.message || '上传失败'
+          })
         } else {
           // 重试前等待一小段时间
           await new Promise((resolve) => setTimeout(resolve, 500))
