@@ -26,6 +26,15 @@
         placeholder="请输入流程名称"
       />
     </el-form-item>
+    <el-form-item label="多语言-流程名称(JSON)" class="mb-20px">
+      <el-input
+        v-model="modelData.nameI18n"
+        type="textarea"
+        :rows="2"
+        placeholder='{"zh":"补卡申请","en":"Punch Card","ja":"打刻申請"}'
+      />
+      <div class="text-gray-500 text-12px mt-1">选填，App 等按 lang 展示；zh/en/ja</div>
+    </el-form-item>
     <el-form-item label="流程分类" prop="category" class="mb-20px">
       <el-select
         class="!w-full"
@@ -46,6 +55,15 @@
     </el-form-item>
     <el-form-item label="流程描述" prop="description" class="mb-20px">
       <el-input v-model="modelData.description" clearable type="textarea" />
+    </el-form-item>
+    <el-form-item label="多语言-流程描述(JSON)" class="mb-20px">
+      <el-input
+        v-model="modelData.descriptionI18n"
+        type="textarea"
+        :rows="2"
+        placeholder='{"zh":"描述","en":"Description","ja":"説明"}'
+      />
+      <div class="text-gray-500 text-12px mt-1">选填，App 等按 lang 展示；zh/en/ja</div>
     </el-form-item>
     <el-form-item label="流程类型" prop="type" class="mb-20px">
       <el-radio-group v-model="modelData.type">

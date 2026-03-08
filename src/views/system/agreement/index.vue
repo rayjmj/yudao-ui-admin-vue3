@@ -26,6 +26,10 @@
         >
           <el-option label="软件许可及服务协议" value="software_agreement" />
           <el-option label="隐私政策" value="privacy_policy" />
+          <el-option label="联系人权限" value="privacy_contacts" />
+          <el-option label="个人信息与权限" value="privacy_info" />
+          <el-option label="个人信息收集清单" value="privacy_collection" />
+          <el-option label="第三方信息共享清单" value="privacy_third_party" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -59,7 +63,7 @@
       <el-table-column label="编号" align="center" prop="id" width="80" />
       <el-table-column label="协议类型" align="center" prop="type" width="180">
         <template #default="scope">
-          {{ scope.row.type === 'software_agreement' ? '软件许可及服务协议' : '隐私政策' }}
+          {{ AGREEMENT_TYPE_LABELS[scope.row.type] ?? scope.row.type }}
         </template>
       </el-table-column>
       <el-table-column label="协议标题" align="center" prop="title" />
@@ -110,6 +114,15 @@ import * as AgreementApi from '@/api/system/agreement'
 import AgreementForm from './AgreementForm.vue'
 
 defineOptions({ name: 'SystemAgreement' })
+
+const AGREEMENT_TYPE_LABELS: Record<string, string> = {
+  software_agreement: '软件许可及服务协议',
+  privacy_policy: '隐私政策',
+  privacy_contacts: '联系人权限',
+  privacy_info: '个人信息与权限',
+  privacy_collection: '个人信息收集清单',
+  privacy_third_party: '第三方信息共享清单'
+}
 
 const message = useMessage()
 const { t } = useI18n()

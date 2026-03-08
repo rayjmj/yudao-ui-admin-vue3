@@ -130,6 +130,8 @@ async function runInit() {
         key: meta.key,
         name: meta.name,
         description: `考勤-${meta.name}`,
+        nameI18n: (meta as any).nameI18n,
+        descriptionI18n: (meta as any).descriptionI18n,
         category: ATTENDANCE_CATEGORY.code,
         formType: BpmModelFormType.NORMAL,
         formId,

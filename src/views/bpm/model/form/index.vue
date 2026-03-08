@@ -143,10 +143,12 @@ const steps = [
 const formData: any = ref({
   id: undefined,
   name: '',
+  nameI18n: '',
   key: '',
   category: undefined,
   icon: undefined,
   description: '',
+  descriptionI18n: '',
   type: BpmModelType.BPMN,
   formType: BpmModelFormType.NORMAL,
   formId: '',

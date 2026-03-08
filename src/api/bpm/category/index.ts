@@ -4,7 +4,9 @@ import request from '@/config/axios'
 export interface CategoryVO {
   id: number // 分类编号
   name: string // 分类名
+  nameI18n?: string // 分类名多语言 JSON，如 {"zh":"考勤","en":"Attendance","ja":"勤怠"}
   code: string // 分类标志
+  description?: string // 分类描述
   status: number // 分类状态
   sort: number // 分类排序
 }

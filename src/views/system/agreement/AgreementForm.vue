@@ -16,6 +16,10 @@
         >
           <el-option label="软件许可及服务协议" value="software_agreement" />
           <el-option label="隐私政策" value="privacy_policy" />
+          <el-option label="联系人权限" value="privacy_contacts" />
+          <el-option label="个人信息与权限" value="privacy_info" />
+          <el-option label="个人信息收集清单" value="privacy_collection" />
+          <el-option label="第三方信息共享清单" value="privacy_third_party" />
         </el-select>
       </el-form-item>
       <el-form-item label="协议标题" prop="title">

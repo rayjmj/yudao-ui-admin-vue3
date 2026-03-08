@@ -47,7 +47,7 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { CommonStatusEnum } from '@/utils/constants'
 import * as FormApi from '@/api/bpm/form'
 import FcDesigner from '@form-create/designer'
-import { encodeConf, encodeFields, setConfAndFields } from '@/utils/formCreate'
+import { encodeConf, setConfAndFields } from '@/utils/formCreate'
 import { useTagsViewStore } from '@/store/modules/tagsView'
 import { useFormCreateDesigner } from '@/components/FormCreate'
 import { useRoute } from 'vue-router'
@@ -61,34 +61,72 @@ const { push, currentRoute } = useRouter() // 路由
 const { query } = useRoute() // 路由信息
 const { delView } = useTagsViewStore() // 视图操作
 
-// 表单设计器配置
+/** 多语言配置：设计器里用 JSON 字符串展示/编辑，保存时转为对象写入 formFields */
+const I18N_APPEND_FIELDS = [
+  'formCreateTitleI18n',
+  'formCreateProps>placeholderI18n',
+  'formCreateOptionsI18n'
+]
+
 const designerConfig = ref({
-  switchType: [], // 是否可以切换组件类型,或者可以相互切换的字段
-  autoActive: true, // 是否自动选中拖入的组件
-  useTemplate: false, // 是否生成vue2语法的模板组件
+  switchType: [],
+  autoActive: true,
+  useTemplate: false,
   formOptions: {
-    form: {
-      labelWidth: '100px' // 设置默认的 label 宽度为 100px
+    form: { labelWidth: '100px' }
+  },
+  fieldReadonly: false,
+  hiddenDragMenu: false,
+  hiddenDragBtn: false,
+  hiddenMenu: [],
+  hiddenItem: [],
+  hiddenItemConfig: {},
+  disabledItemConfig: {},
+  showSaveBtn: false,
+  showConfig: true,
+  showBaseForm: true,
+  showControl: true,
+  showPropsForm: true,
+  showEventForm: true,
+  showValidateForm: true,
+  showFormConfig: true,
+  showInputData: true,
+  showDevice: true,
+  appendConfigData: I18N_APPEND_FIELDS,
+  baseRule: {
+    prepend: true,
+    rule() {
+      return [
+        {
+          type: 'input',
+          field: 'formCreateTitleI18n',
+          title: '多语言-标签(JSON)',
+          props: {
+            type: 'textarea',
+            placeholder: '{"zh":"中文","en":"English","ja":"日本語"}'
+          }
+        },
+        {
+          type: 'input',
+          field: 'formCreateProps>placeholderI18n',
+          title: '多语言-占位符(JSON)',
+          props: {
+            type: 'textarea',
+            placeholder: '{"zh":"请选择","en":"Please select","ja":"選択してください"}'
+          }
+        },
+        {
+          type: 'input',
+          field: 'formCreateOptionsI18n',
+          title: '多语言-选项(JSON)',
+          props: {
+            type: 'textarea',
+            placeholder: '[{"value":"事假","labelI18n":{"zh":"事假","en":"Personal leave","ja":"私用休暇"}}]'
+          }
+        }
+      ]
     }
-  }, // 定义表单配置默认值
-  fieldReadonly: false, // 配置field是否可以编辑
-  hiddenDragMenu: false, // 隐藏拖拽操作按钮
-  hiddenDragBtn: false, // 隐藏拖拽按钮
-  hiddenMenu: [], // 隐藏部分菜单
-  hiddenItem: [], // 隐藏部分组件
-  hiddenItemConfig: {}, // 隐藏组件的部分配置项
-  disabledItemConfig: {}, // 禁用组件的部分配置项
-  showSaveBtn: false, // 是否显示保存按钮
-  showConfig: true, // 是否显示右侧的配置界面
-  showBaseForm: true, // 是否显示组件的基础配置表单
-  showControl: true, // 是否显示组件联动
-  showPropsForm: true, // 是否显示组件的属性配置表单
-  showEventForm: true, // 是否显示组件的事件配置表单
-  showValidateForm: true, // 是否显示组件的验证配置表单
-  showFormConfig: true, // 是否显示表单配置
-  showInputData: true, // 是否显示录入按钮
-  showDevice: true, // 是否显示多端适配选项
-  appendConfigData: [] // 定义渲染规则所需的formData
+  }
 })
 const designer = ref() // 表单设计器
 useFormCreateDesigner(designer) // 表单设计器增强
@@ -110,18 +148,89 @@ const handleSave = () => {
   dialogVisible.value = true
 }
 
+/**
+ * 将设计器中的多语言 JSON 字符串转为对象，并合并 optionsI18n 到 props.options，供后端解析
+ */
+function normalizeRulesForSave(rules: any[]): any[] {
+  return rules.map((r) => {
+    const rule = { ...r }
+    if (typeof rule.titleI18n === 'string' && rule.titleI18n) {
+      try {
+        rule.titleI18n = JSON.parse(rule.titleI18n)
+      } catch {
+        rule.titleI18n = undefined
+      }
+    }
+    if (rule.props) {
+      rule.props = { ...rule.props }
+      if (typeof rule.props.placeholderI18n === 'string' && rule.props.placeholderI18n) {
+        try {
+          rule.props.placeholderI18n = JSON.parse(rule.props.placeholderI18n)
+        } catch {
+          rule.props.placeholderI18n = undefined
+        }
+      }
+      if (rule.optionsI18n) {
+        try {
+          const arr = typeof rule.optionsI18n === 'string' ? JSON.parse(rule.optionsI18n) : rule.optionsI18n
+          if (Array.isArray(arr) && rule.props.options) {
+            const opts = rule.props.options as Array<{ value?: string; label?: string; labelI18n?: Record<string, string> }>
+            arr.forEach((item: { value?: string; labelI18n?: Record<string, string> }) => {
+              const opt = opts.find((o) => String(o?.value) === String(item?.value))
+              if (opt && item?.labelI18n) opt.labelI18n = item.labelI18n
+            })
+          }
+        } catch (_) {}
+        delete rule.optionsI18n
+      }
+    }
+    return rule
+  })
+}
+
+/**
+ * 将后端返回的多语言对象转为设计器可编辑的 JSON 字符串（含 optionsI18n）
+ */
+function normalizeRulesForLoad(rules: any[]): any[] {
+  return rules.map((r) => {
+    const rule = { ...r }
+    if (rule.titleI18n && typeof rule.titleI18n === 'object') {
+      rule.titleI18n = JSON.stringify(rule.titleI18n, null, 2)
+    }
+    if (rule.props) {
+      rule.props = { ...rule.props }
+      if (rule.props.placeholderI18n && typeof rule.props.placeholderI18n === 'object') {
+        rule.props.placeholderI18n = JSON.stringify(rule.props.placeholderI18n, null, 2)
+      }
+      if (Array.isArray(rule.props.options)) {
+        const hasI18n = rule.props.options.some((o: any) => o && o.labelI18n)
+        if (hasI18n) {
+          rule.optionsI18n = JSON.stringify(
+            rule.props.options
+              .filter((o: any) => o && (o.value !== undefined || o.label !== undefined))
+              .map((o: any) => ({ value: o.value ?? o.label, labelI18n: o.labelI18n || {} })),
+            null,
+            2
+          )
+        }
+      }
+    }
+    return rule
+  })
+}
+
 /** 提交表单 */
 const submitForm = async () => {
-  // 校验表单
   if (!formRef) return
   const valid = await formRef.value.validate()
   if (!valid) return
-  // 提交请求
   formLoading.value = true
   try {
     const data = formData.value as FormApi.FormVO
-    data.conf = encodeConf(designer) // 表单配置
-    data.fields = encodeFields(designer) // 表单字段
+    data.conf = encodeConf(designer)
+    const rawRule = JSON.parse((designer.value as any).getJson())
+    const normalized = normalizeRulesForSave(rawRule)
+    data.fields = normalized.map((item: any) => JSON.stringify(item))
     if (!data.id) {
       await FormApi.createForm(data)
       message.success(t('common.createSuccess'))
@@ -143,21 +252,19 @@ const close = () => {
 
 /** 初始化 **/
 onMounted(async () => {
-  // 场景一：新增表单
   const id = query.id as unknown as number
-  if (!id) {
-    return
-  }
-  // 场景二：修改表单
+  if (!id) return
   const data = await FormApi.getForm(id)
   formData.value = data
   setConfAndFields(designer, data.conf, data.fields)
+  await nextTick()
+  // 将多语言对象转为 JSON 字符串，便于在设计器右侧配置中编辑
+  const rawRule = JSON.parse((designer.value as any).getJson())
+  const forDisplay = normalizeRulesForLoad(rawRule)
+  ;(designer.value as any).setRule(forDisplay)
 
-  if (route.query.type !== 'copy') {
-    return
-  }
-  // 场景三： 复制表单
-  const { id: foo, ...copied } = data
+  if (route.query.type !== 'copy') return
+  const { id: _foo, ...copied } = data
   formData.value = copied
   formData.value.name += '_copy'
 })

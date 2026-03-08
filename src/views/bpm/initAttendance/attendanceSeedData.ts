@@ -6,9 +6,10 @@ import type { FormVO } from '@/api/bpm/form'
 
 const COMMON_STATUS_ENABLE = 0
 
-// 流程分类：考勤申请
+// 流程分类：考勤申请（含多语言，便于 App 等按 lang 展示）
 export const ATTENDANCE_CATEGORY = {
   name: '考勤申请',
+  nameI18n: '{"zh":"考勤申请","en":"Attendance","ja":"勤怠申請"}',
   code: 'attendance',
   status: COMMON_STATUS_ENABLE,
   sort: 10
@@ -21,8 +22,22 @@ const MIN_FORM_CONF = JSON.stringify({
   resetBtn: false
 })
 
-// 构建 form-create 单条规则（element-ui）
-function rule(type: string, field: string, title: string, opts: { required?: boolean; placeholder?: string; type?: string; options?: { label: string; value: string }[] } = {}) {
+/** 单条规则的多语言（可选），用于初始化后 App 等按 lang 展示 */
+export type RuleI18n = {
+  titleI18n?: { zh: string; en: string; ja: string }
+  placeholderI18n?: { zh: string; en: string; ja: string }
+  /** 按 option.value 对应 label 多语言 */
+  optionsLabelI18n?: Record<string, { zh: string; en: string; ja: string }>
+}
+
+// 构建 form-create 单条规则（element-ui），可选多语言
+function rule(
+  type: string,
+  field: string,
+  title: string,
+  opts: { required?: boolean; placeholder?: string; type?: string; options?: { label: string; value: string }[] } = {},
+  i18n?: RuleI18n
+) {
   const r: Record<string, unknown> = {
     type: type.startsWith('el-') ? type : `el-${type}`,
     field,
@@ -30,6 +45,8 @@ function rule(type: string, field: string, title: string, opts: { required?: boo
     value: opts.type === 'textarea' ? '' : (opts.options?.[0]?.value ?? ''),
     props: { placeholder: opts.placeholder ?? `请输入${title}` }
   }
+  if (i18n?.titleI18n) r.titleI18n = i18n.titleI18n
+  if (i18n?.placeholderI18n && r.props) (r.props as Record<string, unknown>).placeholderI18n = i18n.placeholderI18n
   if (opts.required) {
     r.validate = [{ required: true, message: `请填写${title}` }]
   }
@@ -37,31 +54,52 @@ function rule(type: string, field: string, title: string, opts: { required?: boo
     (r.props as Record<string, string>).type = 'textarea'
   }
   if (opts.options?.length) {
-    (r.props as Record<string, unknown>).options = opts.options
+    const options = opts.options.map((opt) => {
+      const row: Record<string, unknown> = { label: opt.label, value: opt.value }
+      if (i18n?.optionsLabelI18n?.[opt.value]) row.labelI18n = i18n.optionsLabelI18n[opt.value]
+      return row
+    })
+    ;(r.props as Record<string, unknown>).options = options
   }
   return JSON.stringify(r)
 }
 
-// 五个考勤流程的表单定义（name + fields）
+// 五个考勤流程的表单定义（name + fields），含多语言便于 App 按 lang 展示
 export const ATTENDANCE_FORMS: Omit<FormVO, 'id' | 'createTime'>[] = [
   {
     name: '请假申请',
     conf: MIN_FORM_CONF,
     fields: [
-      rule('select', 'leaveType', '请假类型', {
-        required: true,
-        options: [
-          { label: '事假', value: '事假' },
-          { label: '病假', value: '病假' },
-          { label: '年假', value: '年假' },
-          { label: '调休', value: '调休' },
-          { label: '其他', value: '其他' }
-        ]
-      }),
-      rule('date-picker', 'startTime', '开始时间', { required: true, placeholder: '选择开始时间' }),
-      rule('date-picker', 'endTime', '结束时间', { required: true, placeholder: '选择结束时间' }),
-      rule('input', 'reason', '请假事由', { required: true, type: 'textarea', placeholder: '请输入请假事由' }),
-      rule('input', 'remark', '备注', { placeholder: '选填' })
+      rule(
+        'select',
+        'leaveType',
+        '请假类型',
+        {
+          required: true,
+          options: [
+            { label: '事假', value: '事假' },
+            { label: '病假', value: '病假' },
+            { label: '年假', value: '年假' },
+            { label: '调休', value: '调休' },
+            { label: '其他', value: '其他' }
+          ]
+        },
+        {
+          titleI18n: { zh: '请假类型', en: 'Leave Type', ja: '休暇タイプ' },
+          placeholderI18n: { zh: '请选择', en: 'Please select', ja: '選択してください' },
+          optionsLabelI18n: {
+            事假: { zh: '事假', en: 'Personal leave', ja: '私用休暇' },
+            病假: { zh: '病假', en: 'Sick leave', ja: '病休' },
+            年假: { zh: '年假', en: 'Annual leave', ja: '年休' },
+            调休: { zh: '调休', en: 'Time off in lieu', ja: '振替休暇' },
+            其他: { zh: '其他', en: 'Other', ja: 'その他' }
+          }
+        }
+      ),
+      rule('date-picker', 'startTime', '开始时间', { required: true, placeholder: '选择开始时间' }, { titleI18n: { zh: '开始时间', en: 'Start Time', ja: '開始時間' }, placeholderI18n: { zh: '选择开始时间', en: 'Select start time', ja: '開始時間を選択' } }),
+      rule('date-picker', 'endTime', '结束时间', { required: true, placeholder: '选择结束时间' }, { titleI18n: { zh: '结束时间', en: 'End Time', ja: '終了時間' }, placeholderI18n: { zh: '选择结束时间', en: 'Select end time', ja: '終了時間を選択' } }),
+      rule('input', 'reason', '请假事由', { required: true, type: 'textarea', placeholder: '请输入请假事由' }, { titleI18n: { zh: '请假事由', en: 'Reason', ja: '事由' }, placeholderI18n: { zh: '请输入请假事由', en: 'Enter reason', ja: '事由を入力' } }),
+      rule('input', 'remark', '备注', { placeholder: '选填' }, { titleI18n: { zh: '备注', en: 'Remark', ja: '備考' }, placeholderI18n: { zh: '选填', en: 'Optional', ja: '任意' } })
     ],
     status: COMMON_STATUS_ENABLE,
     remark: '考勤-请假'
@@ -96,16 +134,29 @@ export const ATTENDANCE_FORMS: Omit<FormVO, 'id' | 'createTime'>[] = [
     name: '补卡申请',
     conf: MIN_FORM_CONF,
     fields: [
-      rule('select', 'correctionType', '补卡类型', {
-        required: true,
-        options: [
-          { label: '上班补卡', value: '1' },
-          { label: '下班补卡', value: '2' }
-        ]
-      }),
-      rule('date-picker', 'attendanceDate', '补卡日期', { required: true, placeholder: '选择补卡日期' }),
-      rule('time-picker', 'correctionTime', '补卡时间（声称的实际打卡时间）', { required: true, placeholder: '选择时间' }),
-      rule('input', 'reason', '补卡原因', { required: true, type: 'textarea', placeholder: '如：忘记打卡、手机故障等' })
+      rule(
+        'select',
+        'correctionType',
+        '补卡类型',
+        {
+          required: true,
+          options: [
+            { label: '上班补卡', value: '1' },
+            { label: '下班补卡', value: '2' }
+          ]
+        },
+        {
+          titleI18n: { zh: '补卡类型', en: 'Punch Type', ja: '打刻種別' },
+          placeholderI18n: { zh: '请选择', en: 'Please select', ja: '選択してください' },
+          optionsLabelI18n: {
+            '1': { zh: '上班补卡', en: 'Clock-in', ja: '出勤打刻' },
+            '2': { zh: '下班补卡', en: 'Clock-out', ja: '退勤打刻' }
+          }
+        }
+      ),
+      rule('date-picker', 'attendanceDate', '补卡日期', { required: true, placeholder: '选择补卡日期' }, { titleI18n: { zh: '补卡日期', en: 'Punch Date', ja: '打刻日' }, placeholderI18n: { zh: '选择补卡日期', en: 'Select date', ja: '日付を選択' } }),
+      rule('time-picker', 'correctionTime', '补卡时间', { required: true, placeholder: '选择时间' }, { titleI18n: { zh: '补卡时间', en: 'Punch Time', ja: '打刻時刻' }, placeholderI18n: { zh: '选择时间', en: 'Select time', ja: '時刻を選択' } }),
+      rule('input', 'reason', '补卡原因', { required: true, type: 'textarea', placeholder: '如：忘记打卡、手机故障等' }, { titleI18n: { zh: '事由', en: 'Reason', ja: '事由' }, placeholderI18n: { zh: '如：忘记打卡、手机故障等', en: 'e.g. Forgot to punch, device issue', ja: '例：打刻忘れ、端末不調' } })
     ],
     status: COMMON_STATUS_ENABLE,
     remark: '考勤-补卡'
@@ -125,13 +176,13 @@ export const ATTENDANCE_FORMS: Omit<FormVO, 'id' | 'createTime'>[] = [
   }
 ]
 
-// 流程 key 与表单在 ATTENDANCE_FORMS 中的下标对应
+// 流程 key 与表单在 ATTENDANCE_FORMS 中的下标对应（含多语言，便于 App 按 lang 展示）
 export const ATTENDANCE_MODELS = [
-  { key: 'attendance_leave', name: '请假申请', formIndex: 0 },
-  { key: 'attendance_trip', name: '出差申请', formIndex: 1 },
-  { key: 'attendance_overtime', name: '加班申请', formIndex: 2 },
-  { key: 'attendance_correction', name: '补卡申请', formIndex: 3 },
-  { key: 'attendance_outside', name: '外出申请', formIndex: 4 }
+  { key: 'attendance_leave', name: '请假申请', formIndex: 0, nameI18n: '{"zh":"请假申请","en":"Leave Request","ja":"休暇申請"}', descriptionI18n: '{"zh":"考勤-请假申请","en":"Attendance - Leave","ja":"勤怠-休暇申請"}' },
+  { key: 'attendance_trip', name: '出差申请', formIndex: 1, nameI18n: '{"zh":"出差申请","en":"Business Trip","ja":"出張申請"}', descriptionI18n: '{"zh":"考勤-出差申请","en":"Attendance - Trip","ja":"勤怠-出張申請"}' },
+  { key: 'attendance_overtime', name: '加班申请', formIndex: 2, nameI18n: '{"zh":"加班申请","en":"Overtime Request","ja":"残業申請"}', descriptionI18n: '{"zh":"考勤-加班申请","en":"Attendance - Overtime","ja":"勤怠-残業申請"}' },
+  { key: 'attendance_correction', name: '补卡申请', formIndex: 3, nameI18n: '{"zh":"补卡申请","en":"Punch Card","ja":"打刻申請"}', descriptionI18n: '{"zh":"考勤-补卡申请","en":"Attendance - Punch correction","ja":"勤怠-打刻申請"}' },
+  { key: 'attendance_outside', name: '外出申请', formIndex: 4, nameI18n: '{"zh":"外出申请","en":"Outing Request","ja":"外出申請"}', descriptionI18n: '{"zh":"考勤-外出申请","en":"Attendance - Outing","ja":"勤怠-外出申請"}' }
 ]
 
 /** 审批策略：发起人连续多级部门负责人（员工→直属主管→上级…；主管发起→再上一级开始） */

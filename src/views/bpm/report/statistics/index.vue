@@ -31,17 +31,26 @@
     <!-- 按模板统计 -->
     <ContentWrap>
       <div class="mb-16px font-bold text-base">按模板分布</div>
-      <el-table :data="statistics.templateStats || []" :stripe="true" v-loading="loading">
+      <el-table
+        :data="statistics.templateStats || []"
+        :stripe="true"
+        v-loading="loading"
+        header-cell-class-name="report-stat-header-cell"
+        cell-class-name="report-stat-cell"
+      >
         <el-table-column label="模板名称" align="center" prop="templateName" />
         <el-table-column label="提交数量" align="center" prop="count" />
-        <el-table-column label="占比" align="center">
+        <el-table-column label="占比" align="center" min-width="220">
           <template #default="{ row }">
-            <el-progress
-              :percentage="getPercentage(row.count)"
-              :stroke-width="10"
-              :text-inside="true"
-              style="width: 200px"
-            />
+            <div class="progress-cell">
+              <el-progress
+                :percentage="getPercentage(row.count)"
+                :stroke-width="12"
+                :show-text="false"
+                class="report-stat-progress"
+              />
+              <span class="progress-percent">{{ getPercentage(row.count) }}%</span>
+            </div>
           </template>
         </el-table-column>
       </el-table>
@@ -108,5 +117,35 @@ onMounted(() => {
 .stat-value {
   font-size: 32px;
   font-weight: 700;
+}
+
+/* 表头与单元格内容居中 */
+:deep(.report-stat-header-cell),
+:deep(.report-stat-cell) {
+  text-align: center !important;
+}
+
+/* 占比列：进度条 + 右侧百分比，整体水平垂直居中 */
+.progress-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 40px;
+  width: 100%;
+}
+
+.report-stat-progress {
+  flex: 0 0 160px;
+  margin: 0;
+}
+
+/* 百分比文字在图形右侧，深色醒目 */
+.progress-percent {
+  color: #303133;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 40px;
+  text-align: right;
 }
 </style>

@@ -22,9 +22,18 @@ const route = useRoute()
 const loading = ref(true)
 const agreement = ref<{ title: string; content: string } | null>(null)
 
+const VALID_TYPES = [
+  'software_agreement',
+  'privacy_policy',
+  'privacy_contacts',
+  'privacy_info',
+  'privacy_collection',
+  'privacy_third_party'
+]
+
 const type = computed(() => {
   const t = route.query.type as string
-  return t === 'privacy_policy' ? 'privacy_policy' : 'software_agreement'
+  return VALID_TYPES.includes(t) ? t : 'software_agreement'
 })
 
 onMounted(async () => {

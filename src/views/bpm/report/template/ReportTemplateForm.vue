@@ -27,6 +27,19 @@
         </el-col>
       </el-row>
       <el-row :gutter="20">
+        <el-col :span="24">
+          <el-form-item label="多语言-模板名称(JSON)" prop="nameI18n">
+            <el-input
+              v-model="formData.nameI18n"
+              type="textarea"
+              :rows="2"
+              placeholder='{"zh":"日报","en":"Daily Report","ja":"日報"}'
+            />
+            <div class="text-gray-500 text-12px mt-1">选填，App 等多端按语言展示；zh/en/ja 键</div>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="20">
         <el-col :span="12">
           <el-form-item label="图标标识" prop="icon">
             <el-input v-model="formData.icon" placeholder="如 daily / weekly" />
@@ -48,6 +61,15 @@
       </el-row>
       <el-form-item label="模板说明" prop="description">
         <el-input v-model="formData.description" type="textarea" :rows="2" placeholder="请输入模板说明" />
+      </el-form-item>
+      <el-form-item label="多语言-模板说明(JSON)" prop="descriptionI18n">
+        <el-input
+          v-model="formData.descriptionI18n"
+          type="textarea"
+          :rows="2"
+          placeholder='{"zh":"每日工作汇报","en":"Daily work report","ja":"日次業務報告"}'
+        />
+        <div class="text-gray-500 text-12px mt-1">选填，用于 App 等多端按语言展示；zh/en/ja 键</div>
       </el-form-item>
 
       <!-- 字段设计器 -->
@@ -83,6 +105,16 @@
             <el-table-column label="占位提示" min-width="140">
               <template #default="{ row }">
                 <el-input v-model="row.placeholder" placeholder="placeholder" size="small" />
+              </template>
+            </el-table-column>
+            <el-table-column label="字段名多语言(JSON)" min-width="160">
+              <template #default="{ row }">
+                <el-input v-model="row.labelI18n" type="textarea" :autosize="{ minRows: 1, maxRows: 2 }" placeholder='{"zh":"","en":"","ja":""}' size="small" />
+              </template>
+            </el-table-column>
+            <el-table-column label="占位多语言(JSON)" min-width="160">
+              <template #default="{ row }">
+                <el-input v-model="row.placeholderI18n" type="textarea" :autosize="{ minRows: 1, maxRows: 2 }" placeholder='{"zh":"","en":"","ja":""}' size="small" />
               </template>
             </el-table-column>
             <el-table-column label="单位" width="80">
@@ -156,9 +188,11 @@ const formType = ref('')
 const formData = ref<ReportTemplateVO>({
   id: undefined,
   name: '',
+  nameI18n: undefined,
   type: 1,
   icon: '',
   description: '',
+  descriptionI18n: undefined,
   fields: [],
   defaultReceiverIds: [],
   remindEnabled: false,
@@ -190,9 +224,11 @@ const addField = () => {
   formData.value.fields.push({
     key: '',
     label: '',
+    labelI18n: undefined,
     type: 'textarea',
     required: false,
     placeholder: '',
+    placeholderI18n: undefined,
     unit: '',
     maxCount: undefined
   })
@@ -210,6 +246,44 @@ const moveFieldUp = (index: number) => {
   ;[fields[index - 1], fields[index]] = [fields[index], fields[index - 1]]
 }
 
+/** 接口返回的 i18n 可能是对象，转为 JSON 字符串供表单项显示 */
+function normalizeI18nForForm(data: ReportTemplateVO) {
+  if (data.nameI18n != null && typeof data.nameI18n === 'object') {
+    data.nameI18n = JSON.stringify(data.nameI18n, null, 2)
+  }
+  if (data.descriptionI18n != null && typeof data.descriptionI18n === 'object') {
+    data.descriptionI18n = JSON.stringify(data.descriptionI18n, null, 2)
+  }
+  if (Array.isArray(data.fields)) {
+    data.fields.forEach((f) => {
+      if (f.labelI18n != null && typeof f.labelI18n === 'object') {
+        f.labelI18n = JSON.stringify(f.labelI18n, null, 2) as any
+      }
+      if (f.placeholderI18n != null && typeof f.placeholderI18n === 'object') {
+        f.placeholderI18n = JSON.stringify(f.placeholderI18n, null, 2) as any
+      }
+    })
+  }
+}
+
+/** 提交前：模板级 i18n 保持 JSON 字符串（SaveReqVO 要求 String）；字段级 i18n 解析为对象（TemplateField 要求 Map） */
+function normalizeI18nForSubmit(data: ReportTemplateVO) {
+  if (Array.isArray(data.fields)) {
+    data.fields.forEach((f) => {
+      if (typeof f.labelI18n === 'string' && f.labelI18n.trim()) {
+        try {
+          f.labelI18n = JSON.parse(f.labelI18n) as any
+        } catch (_) {}
+      }
+      if (typeof f.placeholderI18n === 'string' && f.placeholderI18n.trim()) {
+        try {
+          f.placeholderI18n = JSON.parse(f.placeholderI18n) as any
+        } catch (_) {}
+      }
+    })
+  }
+}
+
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
@@ -220,6 +294,7 @@ const open = async (type: string, id?: number) => {
     formLoading.value = true
     try {
       formData.value = await ReportTemplateApi.getTemplate(id)
+      normalizeI18nForForm(formData.value)
     } finally {
       formLoading.value = false
     }
@@ -233,7 +308,8 @@ const submitForm = async () => {
   await formRef.value.validate()
   formLoading.value = true
   try {
-    const data = { ...formData.value } as ReportTemplateVO
+    const data = JSON.parse(JSON.stringify(formData.value)) as ReportTemplateVO
+    normalizeI18nForSubmit(data)
     if (formType.value === 'create') {
       await ReportTemplateApi.createTemplate(data)
       message.success(t('common.createSuccess'))
@@ -253,9 +329,11 @@ const resetForm = () => {
   formData.value = {
     id: undefined,
     name: '',
+    nameI18n: undefined,
     type: 1,
     icon: '',
     description: '',
+    descriptionI18n: undefined,
     fields: [],
     defaultReceiverIds: [],
     remindEnabled: false,

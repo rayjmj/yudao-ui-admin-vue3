@@ -10,6 +10,15 @@
       <el-form-item label="分类名" prop="name">
         <el-input v-model="formData.name" placeholder="请输入分类名" />
       </el-form-item>
+      <el-form-item label="多语言-分类名(JSON)" prop="nameI18n">
+        <el-input
+          v-model="formData.nameI18n"
+          type="textarea"
+          :rows="3"
+          placeholder='{"zh":"考勤","en":"Attendance","ja":"勤怠"}'
+        />
+        <div class="text-gray-500 text-12px mt-1">选填，用于 App 等多端按语言展示；zh/en/ja 键</div>
+      </el-form-item>
       <el-form-item label="分类标志" prop="code">
         <el-input v-model="formData.code" placeholder="请输入分类标志" />
       </el-form-item>
@@ -60,6 +69,7 @@ const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref({
   id: undefined,
   name: undefined,
+  nameI18n: undefined as string | undefined,
   code: undefined,
   description: undefined,
   status: CommonStatusEnum.ENABLE,
@@ -120,6 +130,7 @@ const resetForm = () => {
   formData.value = {
     id: undefined,
     name: undefined,
+    nameI18n: undefined,
     code: undefined,
     description: undefined,
     status: CommonStatusEnum.ENABLE,
