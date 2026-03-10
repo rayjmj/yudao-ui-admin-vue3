@@ -129,7 +129,7 @@ const designerConfig = ref({
   }
 })
 const designer = ref() // 表单设计器
-useFormCreateDesigner(designer) // 表单设计器增强
+const { init } = useFormCreateDesigner(designer) // 表单设计器增强
 const dialogVisible = ref(false) // 弹窗是否展示
 const formLoading = ref(false) // 表单的加载中：提交的按钮禁用
 const formData = ref({
@@ -252,6 +252,7 @@ const close = () => {
 
 /** 初始化 **/
 onMounted(async () => {
+  await init()
   const id = query.id as unknown as number
   if (!id) return
   const data = await FormApi.getForm(id)

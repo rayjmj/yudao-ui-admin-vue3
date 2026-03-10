@@ -9,13 +9,17 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="客户名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入客户名称" />
+          <el-form-item :label="t('crm.customer.name')" prop="name">
+            <el-input v-model="formData.name" :placeholder="t('crm.customer.namePlaceholder')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="客户来源" prop="source">
-            <el-select v-model="formData.source" placeholder="请选择客户来源" class="w-1/1">
+          <el-form-item :label="t('crm.customer.source')" prop="source">
+            <el-select
+              v-model="formData.source"
+              :placeholder="t('crm.customer.sourcePlaceholder')"
+              class="w-1/1"
+            >
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_SOURCE)"
                 :key="dict.value"
@@ -28,12 +32,12 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="手机" prop="mobile">
-            <el-input v-model="formData.mobile" placeholder="请输入手机" />
+          <el-form-item :label="t('crm.customer.mobile')" prop="mobile">
+            <el-input v-model="formData.mobile" :placeholder="t('crm.customer.mobilePlaceholder')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="负责人" prop="ownerUserId">
+          <el-form-item :label="t('crm.customer.ownerUserName')" prop="ownerUserId">
             <el-select
               v-model="formData.ownerUserId"
               :disabled="formType !== 'create'"
@@ -51,32 +55,42 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="电话" prop="telephone">
-            <el-input v-model="formData.telephone" placeholder="请输入电话" />
+          <el-form-item :label="t('crm.customer.telephone')" prop="telephone">
+            <el-input
+              v-model="formData.telephone"
+              :placeholder="t('crm.customer.telephonePlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="邮箱" prop="email">
-            <el-input v-model="formData.email" placeholder="请输入邮箱" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
-          <el-form-item label="微信" prop="wechat">
-            <el-input v-model="formData.wechat" placeholder="请输入微信" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="QQ" prop="qq">
-            <el-input v-model="formData.qq" placeholder="请输入 QQ" />
+          <el-form-item :label="t('crm.customer.email')" prop="email">
+            <el-input v-model="formData.email" :placeholder="t('crm.customer.emailPlaceholder')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="客户行业" prop="industryId">
-            <el-select v-model="formData.industryId" placeholder="请选择客户行业" class="w-1/1">
+          <el-form-item :label="t('crm.customer.wechat')" prop="wechat">
+            <el-input
+              v-model="formData.wechat"
+              :placeholder="t('crm.customer.wechatPlaceholder')"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item :label="t('crm.customer.qq')" prop="qq">
+            <el-input v-model="formData.qq" :placeholder="t('crm.customer.qqPlaceholder')" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item :label="t('crm.customer.industry')" prop="industryId">
+            <el-select
+              v-model="formData.industryId"
+              :placeholder="t('crm.customer.industryPlaceholder')"
+              class="w-1/1"
+            >
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY)"
                 :key="dict.value"
@@ -87,8 +101,12 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="客户级别" prop="level">
-            <el-select v-model="formData.level" placeholder="请选择客户级别" class="w-1/1">
+          <el-form-item :label="t('crm.customer.level')" prop="level">
+            <el-select
+              v-model="formData.level"
+              :placeholder="t('crm.customer.levelPlaceholder')"
+              class="w-1/1"
+            >
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_LEVEL)"
                 :key="dict.value"
@@ -101,7 +119,7 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="地址" prop="areaId">
+          <el-form-item :label="t('crm.customer.address')" prop="areaId">
             <el-cascader
               v-model="formData.areaId"
               :options="areaList"
@@ -109,22 +127,25 @@
               class="w-1/1"
               clearable
               filterable
-              placeholder="请选择城市"
+              :placeholder="t('crm.customer.areaPlaceholder')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="详细地址" prop="detailAddress">
-            <el-input v-model="formData.detailAddress" placeholder="请输入详细地址" />
+          <el-form-item :label="t('crm.customer.detailAddress')" prop="detailAddress">
+            <el-input
+              v-model="formData.detailAddress"
+              :placeholder="t('crm.customer.detailAddressPlaceholder')"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="下次联系时间" prop="contactNextTime">
+          <el-form-item :label="t('crm.customer.nextContactTime')" prop="contactNextTime">
             <el-date-picker
               v-model="formData.contactNextTime"
-              placeholder="选择下次联系时间"
+              :placeholder="t('crm.customer.nextContactTimePlaceholder')"
               type="datetime"
               value-format="x"
               class="!w-1/1"
@@ -132,15 +153,23 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="备注" prop="remark">
-            <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
+          <el-form-item :label="t('common.remark')" prop="remark">
+            <el-input
+              type="textarea"
+              v-model="formData.remark"
+              :placeholder="t('crm.customer.remarkPlaceholder')"
+            />
           </el-form-item>
         </el-col>
       </el-row>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -179,8 +208,20 @@ const formData = ref({
   remark: undefined
 })
 const formRules = reactive({
-  name: [{ required: true, message: '客户名称不能为空', trigger: 'blur' }],
-  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }]
+  name: [
+    {
+      required: true,
+      message: t('crm.customer.nameRequired'),
+      trigger: 'blur'
+    }
+  ],
+  ownerUserId: [
+    {
+      required: true,
+      message: t('crm.customer.ownerUserRequired'),
+      trigger: 'blur'
+    }
+  ]
 })
 const formRef = ref() // 表单 Ref
 

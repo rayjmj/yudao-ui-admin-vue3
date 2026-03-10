@@ -3,7 +3,7 @@
     <!-- 左侧文件夹树 -->
     <div class="folder-tree-panel">
       <div class="panel-header">
-        <span class="panel-title">企业云盘</span>
+        <span class="panel-title">{{ t('cloud.nav.enterpriseDrive') }}</span>
       </div>
       <div class="tree-wrapper">
         <div
@@ -12,7 +12,7 @@
           @click="handleSelectAllFiles"
         >
           <Icon icon="ep:files" class="item-icon" />
-          <span>全部文件</span>
+          <span>{{ t('cloud.nav.allFiles') }}</span>
         </div>
         <CloudFolderTree
           ref="folderTreeRef"
@@ -32,7 +32,7 @@
       <CloudBreadcrumb
         :path="breadcrumbPath"
         :space-type="SPACE_TYPE.ENTERPRISE"
-        root-label="企业云盘"
+        :root-label="t('cloud.nav.enterpriseDrive')"
         @navigate="handleBreadcrumbNavigate"
       />
 
@@ -67,15 +67,20 @@
     <CloudFilePreview ref="filePreviewRef" />
 
     <!-- 权限设置对话框 -->
-    <Dialog v-model="permissionDialogVisible" title="权限设置" width="600px">
+    <Dialog
+      v-model="permissionDialogVisible"
+      :title="t('cloud.folderForm.permissionTitle')"
+      width="600px"
+    >
       <div class="permission-dialog">
         <div class="permission-header">
           <el-button type="primary" size="small" @click="addPermission">
-            <Icon icon="ep:plus" class="mr-5px" /> 添加权限
+            <Icon icon="ep:plus" class="mr-5px" />
+            {{ t('cloud.sharePermission.addButton') }}
           </el-button>
         </div>
         <el-table :data="permissionList" v-loading="permissionLoading">
-          <el-table-column label="授权对象" min-width="150">
+          <el-table-column :label="t('cloud.sharePermission.targetColumn')" min-width="150">
             <template #default="{ row }">
               <span>{{ row.targetName }}</span>
               <el-tag size="small" class="ml-5px">
@@ -83,7 +88,7 @@
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="权限" width="150">
+          <el-table-column :label="t('cloud.sharePermission.permissionColumn')" width="150">
             <template #default="{ row }">
               <el-select v-model="row.permission" size="small" @change="updatePermission(row)">
                 <el-option
@@ -95,9 +100,11 @@
               </el-select>
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="80">
+          <el-table-column :label="t('common.operate')" width="80">
             <template #default="{ row }">
-              <el-button link type="danger" @click="deletePermission(row)">删除</el-button>
+              <el-button link type="danger" @click="deletePermission(row)">
+                {{ t('common.delete') }}
+              </el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -108,7 +115,7 @@
     </Dialog>
 
     <!-- 移动对话框 -->
-    <Dialog v-model="moveDialogVisible" title="移动到" width="400px">
+    <Dialog v-model="moveDialogVisible" :title="t('cloud.moveDialog.title')" width="400px">
       <div class="move-dialog">
         <el-tree
           :data="moveTreeData"
@@ -121,21 +128,29 @@
         />
       </div>
       <template #footer>
-        <el-button @click="moveDialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="moveLoading" @click="confirmMove">确定</el-button>
+        <el-button @click="moveDialogVisible = false">{{ t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="moveLoading" @click="confirmMove">
+          {{ t('common.ok') }}
+        </el-button>
       </template>
     </Dialog>
 
     <!-- 重命名对话框 -->
-    <Dialog v-model="renameDialogVisible" title="重命名" width="400px">
+    <Dialog v-model="renameDialogVisible" :title="t('cloud.renameDialog.title')" width="400px">
       <el-form ref="renameFormRef" :model="renameForm" :rules="renameRules" label-width="0">
         <el-form-item prop="name">
-          <el-input v-model="renameForm.name" placeholder="请输入新名称" @keyup.enter="confirmRename" />
+          <el-input
+            v-model="renameForm.name"
+            :placeholder="t('cloud.renameDialog.namePlaceholder')"
+            @keyup.enter="confirmRename"
+          />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="renameDialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="renameLoading" @click="confirmRename">确定</el-button>
+        <el-button @click="renameDialogVisible = false">{{ t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="renameLoading" @click="confirmRename">
+          {{ t('common.ok') }}
+        </el-button>
       </template>
     </Dialog>
   </div>
@@ -159,8 +174,11 @@ import {
   CloudShareDialog,
   CloudFilePreview
 } from '../components'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'CloudDriveEnterprise' })
+
+const { t } = useI18n()
 
 // 组件引用
 const folderTreeRef = ref<InstanceType<typeof CloudFolderTree>>()
@@ -203,17 +221,23 @@ const moveAction = ref<'move' | 'copy'>('move')
 const renameDialogVisible = ref(false)
 const renameFormRef = ref<InstanceType<typeof ElForm>>()
 const renameForm = reactive({ name: '' })
-const renameRules = { name: [{ required: true, message: '请输入名称', trigger: 'blur' }] }
+const renameRules = {
+  name: [{ required: true, message: t('cloud.folderForm.nameRequired'), trigger: 'blur' }]
+}
 const renameLoading = ref(false)
 const renameItem = ref<CloudListItemVO | null>(null)
 
 // 获取目标类型标签
 const getTargetTypeLabel = (type: number) => {
   switch (type) {
-    case PERMISSION_TARGET_TYPE.USER: return '用户'
-    case PERMISSION_TARGET_TYPE.ROLE: return '角色'
-    case PERMISSION_TARGET_TYPE.DEPARTMENT: return '部门'
-    default: return ''
+    case PERMISSION_TARGET_TYPE.USER:
+      return t('cloud.sharePermission.targetUser')
+    case PERMISSION_TARGET_TYPE.ROLE:
+      return t('cloud.sharePermission.targetRole')
+    case PERMISSION_TARGET_TYPE.DEPARTMENT:
+      return t('cloud.sharePermission.targetDept')
+    default:
+      return ''
   }
 }
 
@@ -316,9 +340,13 @@ const handleRenameFolder = (folder: CloudFolderVO) => {
 
 const handleDeleteFolder = async (folder: CloudFolderVO) => {
   try {
-    await ElMessageBox.confirm(`确定要删除"${folder.name}"吗？`, '提示', { type: 'warning' })
+    await ElMessageBox.confirm(
+      t('cloud.messages.deleteFolderConfirm', { name: folder.name }),
+      t('common.confirmTitle'),
+      { type: 'warning' }
+    )
     await CloudFolderApi.deleteCloudFolder(folder.id)
-    ElMessage.success('删除成功')
+    ElMessage.success(t('common.delSuccess'))
     refreshList()
   } catch (error: any) {
     if (error !== 'cancel') console.error(error)
@@ -341,7 +369,7 @@ const handleSetPermission = async (folder: CloudFolderVO) => {
 
 const addPermission = () => {
   // TODO: 实现添加权限功能
-  ElMessage.info('添加权限功能待实现')
+  ElMessage.info(t('cloud.sharePermission.todoAdd'))
 }
 
 const updatePermission = async (row: CloudFolderPermissionVO) => {
@@ -352,7 +380,7 @@ const updatePermission = async (row: CloudFolderPermissionVO) => {
       targetId: row.targetId,
       permission: row.permission
     })
-    ElMessage.success('权限更新成功')
+    ElMessage.success(t('cloud.sharePermission.updateSuccess'))
   } catch (error) {
     console.error(error)
   }
@@ -360,9 +388,13 @@ const updatePermission = async (row: CloudFolderPermissionVO) => {
 
 const deletePermission = async (row: CloudFolderPermissionVO) => {
   try {
-    await ElMessageBox.confirm('确定要删除该权限吗？', '提示', { type: 'warning' })
+    await ElMessageBox.confirm(
+      t('cloud.sharePermission.deleteConfirm'),
+      t('common.confirmTitle'),
+      { type: 'warning' }
+    )
     await CloudPermissionApi.deleteCloudFolderPermission(row.id)
-    ElMessage.success('删除成功')
+    ElMessage.success(t('cloud.sharePermission.deleteSuccess'))
     permissionList.value = permissionList.value.filter((p) => p.id !== row.id)
   } catch (error: any) {
     if (error !== 'cancel') console.error(error)
@@ -381,12 +413,12 @@ const handleDownload = async (items: CloudListItemVO[]) => {
   const files = items.filter((i) => i.type === 'file')
 
   if (folders.length > 0 && files.length === 0) {
-    ElMessage.warning('暂不支持下载文件夹，请进入文件夹选择文件下载')
+    ElMessage.warning(t('cloud.messages.downloadFolderNotSupported'))
     return
   }
 
   if (folders.length > 0 && files.length > 0) {
-    ElMessage.info('文件夹将被跳过，仅下载选中的文件')
+    ElMessage.info(t('cloud.messages.downloadFolderSkipped'))
   }
 
   if (files.length === 0) return
@@ -410,9 +442,9 @@ const handleDownload = async (items: CloudListItemVO[]) => {
         await new Promise((r) => setTimeout(r, 300))
       }
     }
-    ElMessage.success('开始下载')
+    ElMessage.success(t('cloud.messages.downloadStart'))
   } catch {
-    ElMessage.error('下载失败')
+    ElMessage.error(t('cloud.messages.downloadFail'))
   }
 }
 
@@ -465,7 +497,7 @@ const handleMove = async (items: CloudListItemVO[]) => {
 const handleCopy = async (items: CloudListItemVO[]) => {
   moveItems.value = items.filter((i) => i.type === 'file')
   if (!moveItems.value.length) {
-    ElMessage.warning('只能复制文件')
+    ElMessage.warning(t('cloud.messages.copyFileOnly'))
     return
   }
   moveAction.value = 'copy'
@@ -479,7 +511,7 @@ const handleMoveTargetClick = (data: any) => {
 
 const confirmMove = async () => {
   if (!moveTargetSelected.value) {
-    ElMessage.warning('请选择目标文件夹')
+    ElMessage.warning(t('cloud.moveDialog.selectTarget'))
     return
   }
   moveLoading.value = true
@@ -490,15 +522,15 @@ const confirmMove = async () => {
     if (moveAction.value === 'move') {
       // 校验：不能将文件夹移动到自身或其子文件夹内
       if (folderIds.includes(moveTargetFolderId.value as number)) {
-        ElMessage.error('不能将文件夹移动到自身')
+        ElMessage.error(t('cloud.messages.moveCannotToSelf'))
         return
       }
       if (fileIds.length) await CloudFileApi.moveCloudFile({ fileIds, targetFolderId: moveTargetFolderId.value })
       for (const id of folderIds) await CloudFolderApi.moveCloudFolder({ id, targetFolderId: moveTargetFolderId.value })
-      ElMessage.success('移动成功')
+      ElMessage.success(t('cloud.messages.moveSuccess'))
     } else {
       if (fileIds.length) await CloudFileApi.copyCloudFile(fileIds, moveTargetFolderId.value || 0)
-      ElMessage.success('复制成功')
+      ElMessage.success(t('cloud.messages.copySuccess'))
     }
     moveDialogVisible.value = false
     refreshList()
@@ -511,12 +543,16 @@ const confirmMove = async () => {
 const handleDelete = async (items: CloudListItemVO[]) => {
   if (!items.length) return
   try {
-    await ElMessageBox.confirm(`确定要删除选中的 ${items.length} 项吗？`, '提示', { type: 'warning' })
+    await ElMessageBox.confirm(
+      t('cloud.messages.deleteBatchConfirm', { count: items.length }),
+      t('common.confirmTitle'),
+      { type: 'warning' }
+    )
     const fileIds = items.filter((i) => i.type === 'file').map((i) => i.id)
     const folderIds = items.filter((i) => i.type === 'folder').map((i) => i.id)
     if (fileIds.length) await CloudFileApi.batchDeleteCloudFile(fileIds)
     if (folderIds.length) await CloudFolderApi.deleteCloudFolderBatch(folderIds)
-    ElMessage.success('删除成功')
+    ElMessage.success(t('common.delSuccess'))
     fileListRef.value?.clearSelection()
     refreshList()
   } catch (error: any) {

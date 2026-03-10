@@ -2,14 +2,13 @@
   <div class="p-16px">
     <el-card shadow="never" class="mb-12px">
       <template #header>
-        <div class="font-bold">分析平台</div>
+        <div class="font-bold">{{ t('dataease.portal.title') }}</div>
       </template>
       <div class="text-14px text-[var(--el-text-color-secondary)] mb-12px">
-        进入 DataEase 进行数据源、数据集、大屏、报表的创建与配置。
-        具体大屏/报表展示请在「系统管理 → 菜单管理」中为菜单配置 dvId 后，由对应菜单嵌入展示。
+        {{ t('dataease.portal.description') }}
       </div>
       <el-button type="primary" @click="openFullDataEase" v-hasPermi="['system:dataease:dashboard']">
-        进入 DataEase
+        {{ t('dataease.portal.enterDataEase') }}
       </el-button>
     </el-card>
   </div>
@@ -17,6 +16,8 @@
 
 <script lang="ts" setup>
 defineOptions({ name: 'DataEasePortal' })
+
+const { t } = useI18n() // 国际化
 
 const router = useRouter()
 

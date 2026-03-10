@@ -63,8 +63,8 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button @click="handleUpdateList">
           <Icon icon="ep:reading" class="mr-5px" /> 标记已读
         </el-button>
@@ -169,6 +169,7 @@ import MyNotifyMessageDetail from './MyNotifyMessageDetail.vue'
 defineOptions({ name: 'SystemMyNotify' })
 
 const message = useMessage() // 消息
+const { t } = useI18n()
 const { push } = useRouter()
 
 const loading = ref(true) // 列表的加载中
@@ -297,7 +298,7 @@ const goToApprove = (row: NotifyMessageApi.NotifyMessageVO) => {
 /** 标记全部站内信已读 **/
 const handleUpdateAll = async () => {
   await NotifyMessageApi.updateAllNotifyMessageRead()
-  message.success('全部已读成功！')
+  message.success(t('system.notify.my.markAllReadSuccess'))
   tableRef.value.clearSelection()
   await getList()
 }
@@ -308,7 +309,7 @@ const handleUpdateList = async () => {
     return
   }
   await NotifyMessageApi.updateNotifyMessageRead(selectedIds.value)
-  message.success('批量已读成功！')
+  message.success(t('system.notify.my.markBatchReadSuccess'))
   tableRef.value.clearSelection()
   await getList()
 }

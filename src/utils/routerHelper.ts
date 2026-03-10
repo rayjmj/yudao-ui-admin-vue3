@@ -66,8 +66,10 @@ export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecord
   const modulesRoutesKeys = Object.keys(modules)
   for (const route of routes) {
     // 1. 生成 meta 菜单元数据
+    // 后端优先下发多语言 key（i18n_key / i18nKey），没有则回退到菜单名称
+    const i18nKey = (route as any).i18n_key ?? (route as any).i18nKey
     const meta = {
-      title: route.name,
+      title: i18nKey ?? route.name,
       icon: route.icon,
       hidden: !route.visible,
       noCache: !route.keepAlive,

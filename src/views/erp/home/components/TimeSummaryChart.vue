@@ -8,6 +8,7 @@
   </el-card>
 </template>
 <script lang="ts" setup>
+import type { PropType } from 'vue'
 import { EChartsOption } from 'echarts'
 import { formatDate } from '@/utils/formatTime'
 import { CardTitle } from '@/components/Card'
@@ -18,8 +19,13 @@ defineOptions({ name: 'MemberStatisticsCard' })
 
 const props = defineProps({
   title: propTypes.string.def('').isRequired,
-  value: propTypes.object.isRequired
+  value: {
+    type: Array as PropType<Record<string, any>[]>,
+    default: () => []
+  }
 })
+
+const { t } = useI18n()
 
 /** 折线图配置 */
 const lineChartOptions = reactive<EChartsOption>({
@@ -37,7 +43,7 @@ const lineChartOptions = reactive<EChartsOption>({
   legend: {
     top: 50
   },
-  series: [{ name: '金额', type: 'line', smooth: true, areaStyle: {} }],
+  series: [{ name: t('erp.home.amount'), type: 'line', smooth: true, areaStyle: {} }],
   toolbox: {
     feature: {
       // 数据区域缩放

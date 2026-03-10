@@ -10,40 +10,45 @@
     >
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item label="出库单号" prop="no">
-            <el-input disabled v-model="formData.no" placeholder="保存时自动生成" />
+          <el-form-item :label="t('erp.sale.out.form.no')" prop="no">
+            <el-input
+              disabled
+              v-model="formData.no"
+              :placeholder="t('erp.sale.out.form.noPlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="出库时间" prop="outTime">
+          <el-form-item :label="t('erp.sale.out.form.outTime')" prop="outTime">
             <el-date-picker
               v-model="formData.outTime"
               type="date"
               value-format="x"
-              placeholder="选择出库时间"
+              :placeholder="t('erp.sale.out.form.outTimePlaceholder')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="关联订单" prop="orderNo">
+          <el-form-item :label="t('erp.sale.out.form.orderNo')" prop="orderNo">
             <el-input v-model="formData.orderNo" readonly>
               <template #append>
                 <el-button @click="openSaleOrderOutEnableList">
-                  <Icon icon="ep:search" /> 选择
+                  <Icon icon="ep:search" />
+                  {{ t('erp.sale.out.form.select') }}
                 </el-button>
               </template>
             </el-input>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="客户" prop="customerId">
+          <el-form-item :label="t('erp.sale.out.form.customer')" prop="customerId">
             <el-select
               v-model="formData.customerId"
               clearable
               filterable
               disabled
-              placeholder="请选择客户"
+              :placeholder="t('erp.sale.out.form.customerPlaceholder')"
               class="!w-1/1"
             >
               <el-option
@@ -56,12 +61,12 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="销售人员" prop="saleUserId">
+          <el-form-item :label="t('erp.sale.out.form.saleUser')" prop="saleUserId">
             <el-select
               v-model="formData.saleUserId"
               clearable
               filterable
-              placeholder="请选择销售人员"
+              :placeholder="t('erp.sale.out.form.saleUserPlaceholder')"
               class="!w-1/1"
             >
               <el-option
@@ -74,17 +79,17 @@
           </el-form-item>
         </el-col>
         <el-col :span="16">
-          <el-form-item label="备注" prop="remark">
+          <el-form-item :label="t('erp.sale.out.form.remark')" prop="remark">
             <el-input
               type="textarea"
               v-model="formData.remark"
               :rows="1"
-              placeholder="请输入备注"
+              :placeholder="t('erp.sale.out.form.remarkPlaceholder')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="附件" prop="fileUrl">
+          <el-form-item :label="t('erp.sale.out.form.attachment')" prop="fileUrl">
             <UploadFile :is-show-tip="false" v-model="formData.fileUrl" :limit="1" />
           </el-form-item>
         </el-col>
@@ -92,26 +97,26 @@
       <!-- 子表的表单 -->
       <ContentWrap>
         <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane label="出库产品清单" name="item">
+          <el-tab-pane :label="t('erp.sale.out.form.itemTab')" name="item">
             <SaleOutItemForm ref="itemFormRef" :items="formData.items" :disabled="disabled" />
           </el-tab-pane>
         </el-tabs>
       </ContentWrap>
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item label="优惠率（%）" prop="discountPercent">
+          <el-form-item :label="t('erp.sale.out.form.discountPercent')" prop="discountPercent">
             <el-input-number
               v-model="formData.discountPercent"
               controls-position="right"
               :min="0"
               :precision="2"
-              placeholder="请输入优惠率"
+              :placeholder="t('erp.sale.out.form.discountPercentPlaceholder')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="收款优惠" prop="discountPrice">
+          <el-form-item :label="t('erp.sale.out.form.discountPrice')" prop="discountPrice">
             <el-input
               disabled
               v-model="formData.discountPrice"
@@ -120,7 +125,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="优惠后金额">
+          <el-form-item :label="t('erp.sale.out.form.totalPrice')">
             <el-input
               disabled
               :model-value="formData.totalPrice - formData.otherPrice"
@@ -129,24 +134,24 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="其它费用" prop="otherPrice">
+          <el-form-item :label="t('erp.sale.out.form.otherPrice')" prop="otherPrice">
             <el-input-number
               v-model="formData.otherPrice"
               controls-position="right"
               :min="0"
               :precision="2"
-              placeholder="请输入其它费用"
+              :placeholder="t('erp.sale.out.form.otherPricePlaceholder')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="结算账户" prop="accountId">
+          <el-form-item :label="t('erp.sale.out.form.account')" prop="accountId">
             <el-select
               v-model="formData.accountId"
               clearable
               filterable
-              placeholder="请选择结算账户"
+              :placeholder="t('erp.sale.out.form.accountPlaceholder')"
               class="!w-1/1"
             >
               <el-option
@@ -159,7 +164,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="应收金额">
+          <el-form-item :label="t('erp.sale.out.form.totalReceivable')">
             <el-input disabled v-model="formData.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </el-col>
@@ -167,9 +172,11 @@
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading" v-if="!disabled">
-        确 定
+        {{ t('common.ok') }}
       </el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 
@@ -213,8 +220,8 @@ const formData = ref({
   no: undefined // 出库单号，后端返回
 })
 const formRules = reactive({
-  customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
-  outTime: [{ required: true, message: '出库时间不能为空', trigger: 'blur' }]
+  customerId: [{ required: true, message: t('erp.sale.out.rules.customerRequired'), trigger: 'blur' }],
+  outTime: [{ required: true, message: t('erp.sale.out.rules.outTimeRequired'), trigger: 'blur' }]
 })
 const disabled = computed(() => formType.value === 'detail')
 const formRef = ref() // 表单 Ref
@@ -254,6 +261,9 @@ const open = async (type: string, id?: number) => {
     formLoading.value = true
     try {
       formData.value = await SaleOutApi.getSaleOut(id)
+      if (formData.value.fileUrl == null) {
+        formData.value.fileUrl = ''
+      }
     } finally {
       formLoading.value = false
     }
@@ -286,7 +296,7 @@ const handleSaleOrderChange = (order: SaleOrderVO) => {
   formData.value.saleUserId = order.saleUserId
   formData.value.discountPercent = order.discountPercent
   formData.value.remark = order.remark
-  formData.value.fileUrl = order.fileUrl
+  formData.value.fileUrl = order.fileUrl ?? ''
   // 将订单项设置到出库单项
   order.items.forEach((item) => {
     item.totalCount = item.count
@@ -331,7 +341,7 @@ const resetForm = () => {
     saleUserId: undefined,
     outTime: undefined,
     remark: undefined,
-    fileUrl: undefined,
+    fileUrl: '',
     discountPercent: 0,
     discountPrice: 0,
     totalPrice: 0,

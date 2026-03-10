@@ -6,49 +6,51 @@
       type="primary"
       @click="openForm"
     >
-      编辑
+      {{ t('crm.customer.detail.edit') }}
     </el-button>
     <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
-      转移
+      {{ t('crm.customer.detail.transfer') }}
     </el-button>
     <el-button v-if="permissionListRef?.validateWrite" @click="handleUpdateDealStatus">
-      更改成交状态
+      {{ t('crm.customer.detail.updateDealStatus') }}
     </el-button>
     <el-button
       v-if="customer.lockStatus && permissionListRef?.validateOwnerUser"
       @click="handleUnlock"
     >
-      解锁
+      {{ t('crm.customer.detail.unlock') }}
     </el-button>
     <el-button
       v-if="!customer.lockStatus && permissionListRef?.validateOwnerUser"
       @click="handleLock"
     >
-      锁定
+      {{ t('crm.customer.detail.lock') }}
     </el-button>
-    <el-button v-if="!customer.ownerUserId" type="primary" @click="handleReceive"> 领取</el-button>
+    <el-button v-if="!customer.ownerUserId" type="primary" @click="handleReceive">
+      {{ t('crm.customer.detail.receive') }}
+    </el-button>
     <el-button v-if="!customer.ownerUserId" type="primary" @click="handleDistributeForm">
-      分配
+      {{ t('crm.customer.detail.distribute') }}
     </el-button>
     <el-button
       v-if="customer.ownerUserId && permissionListRef?.validateOwnerUser"
       @click="handlePutPool"
     >
-      放入公海
+      {{ t('crm.customer.detail.putPool') }}
     </el-button>
   </CustomerDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane label="跟进记录">
+      <el-tab-pane :label="t('crm.customer.tabs.followUp')">
         <FollowUpList :biz-id="customerId" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="基本信息">
+      <el-tab-pane :label="t('crm.customer.tabs.basicInfo')">
         <CustomerDetailsInfo :customer="customer" />
       </el-tab-pane>
-      <el-tab-pane label="联系人" lazy>
+      <el-tab-pane :label="t('crm.customer.tabs.contact')" lazy>
         <ContactList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="团队成员">
+      <el-tab-pane :label="t('crm.customer.tabs.team')" >
         <PermissionList
           ref="permissionListRef"
           :biz-id="customer.id!"
@@ -57,17 +59,17 @@
           @quit-team="close"
         />
       </el-tab-pane>
-      <el-tab-pane label="商机" lazy>
+      <el-tab-pane :label="t('crm.customer.tabs.business')" lazy>
         <BusinessList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="合同" lazy>
+      <el-tab-pane :label="t('crm.customer.tabs.contract')" lazy>
         <ContractList :biz-id="customer.id!" :biz-type="BizTypeEnum.CRM_CUSTOMER" />
       </el-tab-pane>
-      <el-tab-pane label="回款" lazy>
+      <el-tab-pane :label="t('crm.customer.tabs.receivable')" lazy>
         <ReceivablePlanList :customer-id="customer.id!" @create-receivable="createReceivable" />
         <ReceivableList ref="receivableListRef" :customer-id="customer.id!" />
       </el-tab-pane>
-      <el-tab-pane label="操作日志">
+      <el-tab-pane :label="t('crm.customer.tabs.operateLog')">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
     </el-tabs>
@@ -98,6 +100,8 @@ import { getOperateLogPage } from '@/api/crm/operateLog'
 import CustomerDistributeForm from '@/views/crm/customer/pool/CustomerDistributeForm.vue'
 
 defineOptions({ name: 'CrmCustomerDetail' })
+
+const { t } = useI18n()
 
 const customerId = ref(0) // 客户编号
 const loading = ref(true) // 加载中
@@ -130,10 +134,17 @@ const handleUpdateDealStatus = async () => {
   const dealStatus = !customer.value.dealStatus
   try {
     // 更新状态的二次确认
-    await message.confirm(`确定更新成交状态为【${dealStatus ? '已成交' : '未成交'}】吗？`)
+    const statusText = dealStatus
+      ? t('crm.customer.dealStatusDone')
+      : t('crm.customer.dealStatusUndone')
+    await message.confirm(
+      t('crm.customer.confirmUpdateDealStatus', {
+        status: statusText
+      })
+    )
     // 发起更新
     await CustomerApi.updateCustomerDealStatus(customerId.value, dealStatus)
-    message.success(`更新成交状态成功`)
+    message.success(t('crm.customer.updateDealStatusSuccess'))
     // 刷新数据
     await getCustomer()
   } catch {}
@@ -147,25 +158,49 @@ const transfer = () => {
 
 /** 锁定客户 */
 const handleLock = async () => {
-  await message.confirm(`确定锁定客户【${customer.value.name}】 吗？`)
+  await message.confirm(
+    t('crm.customer.confirmLock', {
+      name: customer.value.name
+    })
+  )
   await CustomerApi.lockCustomer(unref(customerId.value), true)
-  message.success(`锁定客户【${customer.value.name}】成功`)
+  message.success(
+    t('crm.customer.lockSuccess', {
+      name: customer.value.name
+    })
+  )
   await getCustomer()
 }
 
 /** 解锁客户 */
 const handleUnlock = async () => {
-  await message.confirm(`确定解锁客户【${customer.value.name}】 吗？`)
+  await message.confirm(
+    t('crm.customer.confirmUnlock', {
+      name: customer.value.name
+    })
+  )
   await CustomerApi.lockCustomer(unref(customerId.value), false)
-  message.success(`解锁客户【${customer.value.name}】成功`)
+  message.success(
+    t('crm.customer.unlockSuccess', {
+      name: customer.value.name
+    })
+  )
   await getCustomer()
 }
 
 /** 领取客户 */
 const handleReceive = async () => {
-  await message.confirm(`确定领取客户【${customer.value.name}】 吗？`)
+  await message.confirm(
+    t('crm.customer.confirmReceive', {
+      name: customer.value.name
+    })
+  )
   await CustomerApi.receiveCustomer([unref(customerId.value)])
-  message.success(`领取客户【${customer.value.name}】成功`)
+  message.success(
+    t('crm.customer.receiveSuccess', {
+      name: customer.value.name
+    })
+  )
   await getCustomer()
 }
 
@@ -177,9 +212,17 @@ const handleDistributeForm = async () => {
 
 /** 客户放入公海 */
 const handlePutPool = async () => {
-  await message.confirm(`确定将客户【${customer.value.name}】放入公海吗？`)
+  await message.confirm(
+    t('crm.customer.confirmPutPool', {
+      name: customer.value.name
+    })
+  )
   await CustomerApi.putCustomerPool(unref(customerId.value))
-  message.success(`客户【${customer.value.name}】放入公海成功`)
+  message.success(
+    t('crm.customer.putPoolSuccess', {
+      name: customer.value.name
+    })
+  )
   // 加载
   close()
 }
@@ -212,7 +255,7 @@ const close = () => {
 const { params } = useRoute()
 onMounted(() => {
   if (!params.id) {
-    message.warning('参数错误，客户不能为空！')
+    message.warning(t('crm.customer.paramError'))
     close()
     return
   }

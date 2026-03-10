@@ -8,19 +8,19 @@
       :inline="true"
       label-width="80px"
     >
-      <el-form-item label="员工" prop="userId">
+      <el-form-item :label="t('hr.attendance.record.user')" prop="userId">
         <el-input
           v-model="queryParams.userId"
-          placeholder="请输入员工 ID"
+          :placeholder="t('hr.attendance.record.userIdPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-160px"
         />
       </el-form-item>
-      <el-form-item label="考勤组" prop="groupId">
+      <el-form-item :label="t('hr.attendance.common.group')" prop="groupId">
         <el-select
           v-model="queryParams.groupId"
-          placeholder="请选择考勤组"
+          :placeholder="t('hr.attendance.record.groupPlaceholder')"
           clearable
           class="!w-200px"
         >
@@ -32,10 +32,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="打卡类型" prop="type">
+      <el-form-item :label="t('hr.attendance.record.checkType')" prop="type">
         <el-select
           v-model="queryParams.type"
-          placeholder="请选择类型"
+          :placeholder="t('hr.attendance.record.typePlaceholder')"
           clearable
           class="!w-160px"
         >
@@ -47,10 +47,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="打卡状态" prop="status">
+      <el-form-item :label="t('hr.attendance.record.checkStatus')" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择状态"
+          :placeholder="t('hr.attendance.record.statusPlaceholder')"
           clearable
           class="!w-160px"
         >
@@ -62,20 +62,24 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="日期范围" prop="attendanceDate">
+      <el-form-item :label="t('hr.attendance.common.dateRange')" prop="attendanceDate">
         <el-date-picker
           v-model="queryParams.attendanceDate"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          :start-placeholder="t('hr.attendance.record.dateStartPlaceholder')"
+          :end-placeholder="t('hr.attendance.record.dateEndPlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}
+        </el-button>
         <el-button
           type="success"
           plain
@@ -83,7 +87,7 @@
           v-hasPermi="['attendance:record:export']"
           :loading="exportLoading"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('hr.attendance.common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -91,49 +95,49 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="编号" align="center" prop="id" width="80" />
-      <el-table-column label="员工" align="center" prop="userName" width="120">
+      <el-table-column :label="t('hr.attendance.record.id')" align="center" prop="id" width="80" />
+      <el-table-column :label="t('hr.attendance.record.user')" align="center" prop="userName" width="120">
         <template #default="scope">
           {{ scope.row.userName ?? scope.row.userId ?? '-' }}
         </template>
       </el-table-column>
-      <el-table-column label="部门" align="center" prop="deptName" width="120">
+      <el-table-column :label="t('hr.attendance.record.dept')" align="center" prop="deptName" width="120">
         <template #default="scope">
           {{ scope.row.deptName ?? '-' }}
         </template>
       </el-table-column>
-      <el-table-column label="考勤日期" align="center" prop="attendanceDate" width="120">
+      <el-table-column :label="t('hr.attendance.common.dateRange')" align="center" prop="attendanceDate" width="120">
         <template #default="scope">
           {{ formatAttendanceDate(scope.row.attendanceDate) }}
         </template>
       </el-table-column>
-      <el-table-column label="打卡类型" align="center" prop="type" width="100">
+      <el-table-column :label="t('hr.attendance.record.checkType')" align="center" prop="type" width="100">
         <template #default="scope">
           {{ getDictLabel(DICT_TYPE.ATTENDANCE_CHECK_TYPE, scope.row.type) || '-' }}
         </template>
       </el-table-column>
-      <el-table-column label="打卡时间" align="center" prop="checkTime" width="180">
+      <el-table-column :label="t('hr.attendance.record.checkTime')" align="center" prop="checkTime" width="180">
         <template #default="scope">
           {{ formatCheckTime(scope.row.checkTime) }}
         </template>
       </el-table-column>
-      <el-table-column label="打卡状态" align="center" prop="status" width="100">
+      <el-table-column :label="t('hr.attendance.record.checkStatus')" align="center" prop="status" width="100">
         <template #default="scope">
           {{ getDictLabel(DICT_TYPE.ATTENDANCE_CHECK_STATUS, scope.row.status) || '-' }}
         </template>
       </el-table-column>
-      <el-table-column label="定位结果" align="center" prop="locationResult" width="100">
+      <el-table-column :label="t('hr.attendance.record.locationResult')" align="center" prop="locationResult" width="100">
         <template #default="scope">
           {{ getDictLabel(DICT_TYPE.ATTENDANCE_LOCATION_RESULT, scope.row.locationResult) || '-' }}
         </template>
       </el-table-column>
-      <el-table-column label="打卡地址" align="center" prop="address" min-width="180" />
-      <el-table-column label="打卡来源" align="center" prop="source" width="100">
+      <el-table-column :label="t('hr.attendance.record.address')" align="center" prop="address" min-width="180" />
+      <el-table-column :label="t('hr.attendance.record.source')" align="center" prop="source" width="100">
         <template #default="scope">
           {{ formatRecordSource(scope.row.source) }}
         </template>
       </el-table-column>
-      <el-table-column label="拍照" align="center" prop="photoUrl" width="80">
+      <el-table-column :label="t('hr.attendance.record.photo')" align="center" prop="photoUrl" width="80">
         <template #default="scope">
           <template v-if="scope.row.photoUrl">
             <a
@@ -155,7 +159,7 @@
           <span v-else>-</span>
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" width="120" />
+      <el-table-column :label="t('hr.attendance.record.remark')" align="center" prop="remark" width="120" />
     </el-table>
     <Pagination
       :total="total"
@@ -176,6 +180,7 @@ import download from '@/utils/download'
 defineOptions({ name: 'AttendanceRecord' })
 
 const message = useMessage()
+const { t } = useI18n()
 
 const loading = ref(true)
 const list = ref<AttendanceRecordVO[]>([])
@@ -214,9 +219,9 @@ function formatCheckTime(val: number | string | null | undefined): string {
 /** 打卡来源：仅区分 App 与 打卡机，避免字典未加载显示异常 */
 function formatRecordSource(source: number | null | undefined): string {
   if (source == null || source === undefined) return '-'
-  if (source === 0) return 'App'
-  if (source === 1) return '打卡机'
-  return 'App'
+  if (source === 0) return t('hr.attendance.record.sourceApp')
+  if (source === 1) return t('hr.attendance.record.sourceMachine')
+  return t('hr.attendance.record.sourceApp')
 }
 
 const getList = async () => {
@@ -246,7 +251,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     exportLoading.value = true
     const data = await AttendanceRecordApi.exportRecord(queryParams)
-    download.excel(data, '打卡记录.xls')
+    download.excel(data, t('hr.attendance.record.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

@@ -8,6 +8,7 @@ import { ElMessage } from 'element-plus'
 import { useLocaleStore } from '@/store/modules/locale'
 import { getRefreshToken, getTenantId } from '@/utils/auth'
 import { getUploadUrl } from '@/components/UploadFile/src/useUpload'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'Editor' })
 
@@ -18,6 +19,8 @@ const localeStore = useLocaleStore()
 const currentLocale = computed(() => localeStore.getCurrentLocale)
 
 i18nChangeLanguage(unref(currentLocale).lang)
+
+const { t } = useI18n()
 
 const props = defineProps({
   editorId: propTypes.string.def('wangEditor-1'),
@@ -77,7 +80,7 @@ const handleCreated = (editor: IDomEditor) => {
 const editorConfig = computed((): IEditorConfig => {
   return Object.assign(
     {
-      placeholder: '请输入内容...',
+      placeholder: t('components.editor.placeholder'),
       readOnly: props.readonly,
       customAlert: (s: string, t: string) => {
         switch (t) {

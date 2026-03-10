@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" title="选择链接" width="65%">
+  <Dialog v-model="dialogVisible" :title="t('components.appLinkSelect.title')" width="65%">
     <div class="h-500px flex gap-8px">
       <!-- 左侧分组列表 -->
       <el-scrollbar wrap-class="h-full" ref="groupScrollbar" view-class="flex flex-col">
@@ -44,14 +44,14 @@
     </div>
     <!-- 底部对话框操作按钮 -->
     <template #footer>
-      <el-button type="primary" @click="handleSubmit">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button type="primary" @click="handleSubmit">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
   <Dialog v-model="detailSelectDialog.visible" title="" width="50%">
     <el-form class="min-h-200px">
       <el-form-item
-        label="选择分类"
+        :label="t('components.appLinkSelect.selectCategory')"
         v-if="detailSelectDialog.type === APP_LINK_TYPE_ENUM.PRODUCT_CATEGORY_LIST"
       >
         <ProductCategorySelect
@@ -69,9 +69,11 @@ import { ButtonInstance, ScrollbarInstance } from 'element-plus'
 import { split } from 'lodash-es'
 import ProductCategorySelect from '@/views/mall/product/category/components/ProductCategorySelect.vue'
 import { getUrlNumberValue } from '@/utils'
+import { useI18n } from '@/hooks/web/useI18n'
 
 // APP 链接选择弹框
 defineOptions({ name: 'AppLinkSelectDialog' })
+const { t } = useI18n()
 // 选中的分组，默认选中第一个
 const activeGroup = ref(APP_LINK_GROUP_LIST[0].name)
 // 选中的 APP 链接

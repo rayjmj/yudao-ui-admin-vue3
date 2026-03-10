@@ -4,18 +4,18 @@
       v-if="permissionListRef?.validateWrite"
       @click="openForm('update', receivablePlan.id)"
     >
-      编辑
+      {{ t('action.edit') }}
     </el-button>
   </ReceivablePlanDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane label="详细资料">
+      <el-tab-pane :label="t('crm.receivablePlan.detailTab.info')">
         <ReceivablePlanDetailsInfo :receivable-plan="receivablePlan" />
       </el-tab-pane>
-      <el-tab-pane label="操作日志">
+      <el-tab-pane :label="t('crm.receivablePlan.detailTab.operateLog')">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
-      <el-tab-pane label="团队成员">
+      <el-tab-pane :label="t('crm.receivablePlan.detailTab.team')">
         <PermissionList
           ref="permissionListRef"
           :biz-id="receivablePlan.id!"
@@ -44,6 +44,7 @@ import ReceivablePlanForm from '@/views/crm/receivable/plan/ReceivablePlanForm.v
 defineOptions({ name: 'CrmReceivablePlanDetail' })
 
 const message = useMessage()
+const { t } = useI18n()
 
 const receivablePlanId = ref(0) // 回款计划编号
 const loading = ref(true) // 加载中
@@ -93,7 +94,7 @@ const close = () => {
 const { params } = useRoute()
 onMounted(async () => {
   if (!params.id) {
-    message.warning('参数错误，回款计划不能为空！')
+    message.warning(t('crm.receivablePlan.paramError'))
     close()
     return
   }

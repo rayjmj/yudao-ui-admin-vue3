@@ -9,8 +9,8 @@
     :disabled="disabled"
   >
     <el-table :data="formData" class="-mt-10px" :max-height="400">
-      <el-table-column label="序号" type="index" align="center" width="50" fixed="left" />
-      <el-table-column label="产品名称" min-width="180" fixed="left">
+      <el-table-column :label="t('crm.order.product.index')" type="index" align="center" width="50" fixed="left" />
+      <el-table-column :label="t('crm.order.product.name')" min-width="180" fixed="left">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productId`" :rules="formRules.productId" class="mb-0px!">
             <el-select
@@ -18,7 +18,7 @@
               clearable
               filterable
               @change="onChangeProduct($event, row)"
-              placeholder="请选择产品"
+              :placeholder="t('crm.order.product.productPlaceholder')"
             >
               <el-option
                 v-for="item in productList"
@@ -30,100 +30,100 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="产品编号" min-width="120">
+      <el-table-column :label="t('crm.order.product.no')" min-width="120">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.productNo" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="规格型号" min-width="100">
+      <el-table-column :label="t('crm.order.product.specModel')" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
-            <el-input v-model="row.specModel" placeholder="规格" />
+            <el-input v-model="row.specModel" :placeholder="t('crm.order.product.specPlaceholder')" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="左/右眼" min-width="100">
+      <el-table-column :label="t('crm.order.product.eyeSide')" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
-            <el-select v-model="row.eyeSide" placeholder="选择" clearable>
-              <el-option label="左眼(L)" value="L" />
-              <el-option label="右眼(R)" value="R" />
+            <el-select v-model="row.eyeSide" :placeholder="t('crm.order.product.selectPlaceholder')" clearable>
+              <el-option :label="t('crm.order.product.leftEye')" value="L" />
+              <el-option :label="t('crm.order.product.rightEye')" value="R" />
             </el-select>
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="基弧(BC)" min-width="100">
+      <el-table-column :label="t('crm.order.product.bc')" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
-            <el-input v-model="row.bc" placeholder="如8.6" />
+            <el-input v-model="row.bc" :placeholder="t('crm.order.product.bcPlaceholder')" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="度数(Power)" min-width="100">
+      <el-table-column :label="t('crm.order.product.power')" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
-            <el-input v-model="row.power" placeholder="如-3.00" />
+            <el-input v-model="row.power" :placeholder="t('crm.order.product.powerPlaceholder')" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="直径(DIA)" min-width="100">
+      <el-table-column :label="t('crm.order.product.dia')" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
-            <el-input v-model="row.dia" placeholder="如14.2" />
+            <el-input v-model="row.dia" :placeholder="t('crm.order.product.diaPlaceholder')" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="散光(CYL)" min-width="100">
+      <el-table-column :label="t('crm.order.product.cyl')" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
-            <el-input v-model="row.cyl" placeholder="如-1.25" />
+            <el-input v-model="row.cyl" :placeholder="t('crm.order.product.cylPlaceholder')" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="轴向(AXIS)" min-width="100">
+      <el-table-column :label="t('crm.order.product.axis')" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
-            <el-input v-model="row.axis" placeholder="如180" />
+            <el-input v-model="row.axis" :placeholder="t('crm.order.product.axisPlaceholder')" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="使用类型" min-width="100">
+      <el-table-column :label="t('crm.order.product.useType')" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
-            <el-select v-model="row.useType" placeholder="选择" clearable>
-              <el-option label="日抛" value="日抛" />
-              <el-option label="月抛" value="月抛" />
-              <el-option label="季抛" value="季抛" />
-              <el-option label="年抛" value="年抛" />
-              <el-option label="长期" value="长期" />
+            <el-select v-model="row.useType" :placeholder="t('crm.order.product.selectPlaceholder')" clearable>
+              <el-option :label="t('crm.order.product.useTypeDaily')" value="日抛" />
+              <el-option :label="t('crm.order.product.useTypeMonthly')" value="月抛" />
+              <el-option :label="t('crm.order.product.useTypeQuarterly')" value="季抛" />
+              <el-option :label="t('crm.order.product.useTypeYearly')" value="年抛" />
+              <el-option :label="t('crm.order.product.useTypeLongTerm')" value="长期" />
             </el-select>
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="生产厂家" min-width="150">
+      <el-table-column :label="t('crm.order.product.manufacturer')" min-width="150">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
-            <el-input v-model="row.manufacturer" placeholder="厂家" />
+            <el-input v-model="row.manufacturer" :placeholder="t('crm.order.product.manufacturerPlaceholder')" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="批号" min-width="120">
+      <el-table-column :label="t('crm.order.product.batchNo')" min-width="120">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
-            <el-input v-model="row.batchNo" placeholder="批号" />
+            <el-input v-model="row.batchNo" :placeholder="t('crm.order.product.batchNoPlaceholder')" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="单价（元）" min-width="120" fixed="right">
+      <el-table-column :label="t('crm.order.product.productPrice')" min-width="120" fixed="right">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.productPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="订单价（元）" min-width="130" fixed="right">
+      <el-table-column :label="t('crm.order.product.orderPrice')" min-width="130" fixed="right">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.orderPrice`" class="mb-0px!">
             <el-input-number
@@ -136,7 +136,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="数量" prop="count" min-width="100" fixed="right">
+      <el-table-column :label="t('crm.order.product.count')" prop="count" min-width="100" fixed="right">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.count`" :rules="formRules.count" class="mb-0px!">
             <el-input-number
@@ -149,27 +149,33 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="小计" prop="totalPrice" min-width="120" fixed="right">
+      <el-table-column :label="t('crm.order.product.totalPrice')" prop="totalPrice" min-width="120" fixed="right">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="60">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="60">
         <template #default="{ $index }">
-          <el-button @click="handleDelete($index)" link type="danger">删除</el-button>
+          <el-button @click="handleDelete($index)" link type="danger">
+            {{ t('action.delete') }}
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleAdd" round type="primary">+ 添加产品</el-button>
+    <el-button @click="handleAdd" round type="primary">
+      {{ t('crm.order.product.add') }}
+    </el-button>
   </el-row>
 </template>
 <script setup lang="ts">
 import * as ProductApi from '@/api/crm/product'
 import { erpPriceInputFormatter, erpPriceMultiply } from '@/utils'
+
+const { t } = useI18n()
 
 const props = defineProps<{
   products: undefined
@@ -178,8 +184,12 @@ const props = defineProps<{
 const formLoading = ref(false)
 const formData = ref([])
 const formRules = reactive({
-  productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
-  count: [{ required: true, message: '数量不能为空', trigger: 'blur' }]
+  productId: [
+    { required: true, message: t('crm.order.product.rules.productRequired'), trigger: 'blur' }
+  ],
+  count: [
+    { required: true, message: t('crm.order.product.rules.countRequired'), trigger: 'blur' }
+  ]
 })
 const formRef = ref()
 const productList = ref<ProductApi.ProductVO[]>([])

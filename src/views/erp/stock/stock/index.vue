@@ -42,8 +42,8 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
@@ -167,7 +167,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await StockApi.exportStock(queryParams)
-    download.excel(data, '产品库存.xls')
+    download.excel(data, t('erp.stock.stock.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

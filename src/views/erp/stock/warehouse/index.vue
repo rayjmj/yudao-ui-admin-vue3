@@ -34,8 +34,8 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
@@ -206,8 +206,15 @@ const handleDelete = async (id: number) => {
 const handleDefaultStatusChange = async (row: WarehouseVO) => {
   try {
     // 修改状态的二次确认
-    const text = row.defaultStatus ? '设置' : '取消'
-    await message.confirm('确认要' + text + '"' + row.name + '"默认吗?')
+    const action = row.defaultStatus
+      ? t('erp.stock.warehouse.setDefaultActionSet')
+      : t('erp.stock.warehouse.setDefaultActionCancel')
+    await message.confirm(
+      t('erp.stock.warehouse.setDefaultConfirm', {
+        action,
+        name: row.name
+      })
+    )
     // 发起修改状态
     await WarehouseApi.updateWarehouseDefaultStatus(row.id, row.defaultStatus)
     // 刷新列表
@@ -226,7 +233,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await WarehouseApi.exportWarehouse(queryParams)
-    download.excel(data, '仓库.xls')
+    download.excel(data, t('erp.stock.warehouse.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

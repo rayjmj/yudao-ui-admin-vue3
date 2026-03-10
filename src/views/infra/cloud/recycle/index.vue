@@ -3,9 +3,15 @@
     <!-- 空间类型切换 -->
     <div class="space-tabs mb-16px">
       <el-radio-group v-model="spaceType" @change="handleSpaceTypeChange">
-        <el-radio-button :value="SPACE_TYPE.PERSONAL">个人云盘</el-radio-button>
-        <el-radio-button :value="SPACE_TYPE.DEPARTMENT">部门云盘</el-radio-button>
-        <el-radio-button :value="SPACE_TYPE.ENTERPRISE">企业云盘</el-radio-button>
+        <el-radio-button :value="SPACE_TYPE.PERSONAL">
+          {{ t('cloud.recycle.spacePersonal') }}
+        </el-radio-button>
+        <el-radio-button :value="SPACE_TYPE.DEPARTMENT">
+          {{ t('cloud.recycle.spaceDept') }}
+        </el-radio-button>
+        <el-radio-button :value="SPACE_TYPE.ENTERPRISE">
+          {{ t('cloud.recycle.spaceEnterprise') }}
+        </el-radio-button>
       </el-radio-group>
     </div>
 
@@ -16,20 +22,28 @@
         :disabled="selectedItems.length === 0"
         @click="handleBatchRestore"
       >
-        <Icon icon="ep:refresh-left" class="mr-5px" /> 恢复选中
+        <Icon icon="ep:refresh-left" class="mr-5px" />
+        {{ t('cloud.recycle.restoreSelected') }}
       </el-button>
       <el-button
         type="danger"
         :disabled="selectedItems.length === 0"
         @click="handleBatchPermanentDelete"
       >
-        <Icon icon="ep:delete" class="mr-5px" /> 彻底删除
+        <Icon icon="ep:delete" class="mr-5px" />
+        {{ t('cloud.recycle.deleteSelected') }}
       </el-button>
       <el-button type="danger" plain @click="handleClearRecycle">
-        <Icon icon="ep:delete-filled" class="mr-5px" /> 清空回收站
+        <Icon icon="ep:delete-filled" class="mr-5px" />
+        {{ t('cloud.recycle.clear') }}
       </el-button>
       <span class="stats-info" v-if="recycleStats">
-        共 {{ recycleStats.count }} 项，占用 {{ formatFileSize(recycleStats.size) }}
+        {{
+          t('cloud.recycle.stats', {
+            count: recycleStats.count,
+            size: formatFileSize(recycleStats.size)
+          })
+        }}
       </span>
     </div>
 
@@ -40,7 +54,11 @@
       @selection-change="handleSelectionChange"
     >
       <el-table-column type="selection" width="50" />
-      <el-table-column label="名称" min-width="250" show-overflow-tooltip>
+      <el-table-column
+        :label="t('cloud.recycle.columns.name')"
+        min-width="250"
+        show-overflow-tooltip
+      >
         <template #default="{ row }">
           <div class="file-name-cell">
             <Icon
@@ -52,35 +70,47 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="类型" width="100">
+      <el-table-column :label="t('cloud.recycle.columns.type')" width="100">
         <template #default="{ row }">
-          {{ row.resourceType === RESOURCE_TYPE.FOLDER ? '文件夹' : '文件' }}
+          {{
+            row.resourceType === RESOURCE_TYPE.FOLDER
+              ? t('cloud.recycle.typeFolder')
+              : t('cloud.recycle.typeFile')
+          }}
         </template>
       </el-table-column>
-      <el-table-column label="大小" width="120" align="right">
+      <el-table-column :label="t('cloud.recycle.columns.size')" width="120" align="right">
         <template #default="{ row }">
           {{ row.resourceType === RESOURCE_TYPE.FOLDER ? '-' : formatFileSize(row.size) }}
         </template>
       </el-table-column>
-      <el-table-column label="原位置" min-width="200" show-overflow-tooltip>
+      <el-table-column
+        :label="t('cloud.recycle.columns.originalPath')"
+        min-width="200"
+        show-overflow-tooltip
+      >
         <template #default="{ row }">
           {{ row.originalPath || '/' }}
         </template>
       </el-table-column>
-      <el-table-column label="删除时间" width="180">
+      <el-table-column :label="t('cloud.recycle.columns.deletedTime')" width="180">
         <template #default="{ row }">
           {{ formatDate(row.deletedTime) }}
         </template>
       </el-table-column>
-      <el-table-column label="删除者" width="120">
+      <el-table-column :label="t('cloud.recycle.columns.deletedBy')" width="120">
         <template #default="{ row }">
           {{ row.deletedByName || '-' }}
         </template>
       </el-table-column>
-      <el-table-column label="操作" width="150" fixed="right">
+      <el-table-column :label="t('cloud.recycle.columns.actions')" width="150" fixed="right">
         <template #default="{ row }">
-          <el-button link type="primary" @click="handleRestore(row)">恢复</el-button>
-          <el-button link type="danger" @click="handlePermanentDelete(row)">彻底删除</el-button>
+          <el-button link type="primary" @click="handleRestore(row)">
+            {{ t('cloud.recycle.columns.restore') }}
+          </el-button>
+          <el-button link type="danger" @click="handlePermanentDelete(row)">
+            {{ t('cloud.recycle.columns.delete') }}
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -96,7 +126,7 @@
     <!-- 空状态 -->
     <div v-if="!loading && list.length === 0" class="empty-state">
       <Icon icon="ep:delete" :size="64" color="#C0C4CC" />
-      <p>回收站为空</p>
+      <p>{{ t('cloud.recycle.empty') }}</p>
     </div>
   </ContentWrap>
 </template>
@@ -109,8 +139,11 @@ import * as CloudRecycleApi from '@/api/infra/cloud/recycle'
 import { SPACE_TYPE, RESOURCE_TYPE, formatFileSize } from '@/utils/cloudDrive/constants'
 import { getFileIcon, getFileColor } from '@/utils/cloudDrive/icons'
 import { formatDate } from '@/utils/formatTime'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'CloudRecycle' })
+
+const { t } = useI18n()
 
 // 空间类型
 const spaceType = ref(SPACE_TYPE.PERSONAL)
@@ -180,12 +213,16 @@ const handleSelectionChange = (selection: CloudRecycleItemVO[]) => {
 // 恢复
 const handleRestore = async (row: CloudRecycleItemVO) => {
   try {
-    await ElMessageBox.confirm(`确定要恢复"${row.resourceName}"吗？`, '提示', { type: 'info' })
+    await ElMessageBox.confirm(
+      t('cloud.recycle.restoreConfirm', { name: row.resourceName }),
+      t('common.confirmTitle'),
+      { type: 'info' }
+    )
     await CloudRecycleApi.restoreCloudRecycleItem({
       resourceType: row.resourceType,
       resourceIds: [row.resourceId]
     })
-    ElMessage.success('恢复成功')
+    ElMessage.success(t('cloud.recycle.restoreSuccess'))
     getList()
   } catch (error: any) {
     if (error !== 'cancel') console.error(error)
@@ -197,7 +234,11 @@ const handleBatchRestore = async () => {
   if (selectedItems.value.length === 0) return
 
   try {
-    await ElMessageBox.confirm(`确定要恢复选中的 ${selectedItems.value.length} 项吗？`, '提示', { type: 'info' })
+    await ElMessageBox.confirm(
+      t('cloud.recycle.restoreBatchConfirm', { count: selectedItems.value.length }),
+      t('common.confirmTitle'),
+      { type: 'info' }
+    )
 
     // 按类型分组恢复
     const fileItems = selectedItems.value.filter((i) => i.resourceType === RESOURCE_TYPE.FILE)
@@ -216,7 +257,7 @@ const handleBatchRestore = async () => {
       })
     }
 
-    ElMessage.success('恢复成功')
+    ElMessage.success(t('cloud.recycle.restoreSuccess'))
     selectedItems.value = []
     getList()
   } catch (error: any) {
@@ -228,15 +269,15 @@ const handleBatchRestore = async () => {
 const handlePermanentDelete = async (row: CloudRecycleItemVO) => {
   try {
     await ElMessageBox.confirm(
-      `确定要彻底删除"${row.resourceName}"吗？删除后将无法恢复！`,
-      '警告',
+      t('cloud.recycle.deleteConfirm', { name: row.resourceName }),
+      t('common.confirmTitle'),
       { type: 'error' }
     )
     await CloudRecycleApi.permanentDeleteCloudRecycleItem({
       resourceType: row.resourceType,
       resourceIds: [row.resourceId]
     })
-    ElMessage.success('删除成功')
+    ElMessage.success(t('cloud.recycle.deleteSuccess'))
     getList()
   } catch (error: any) {
     if (error !== 'cancel') console.error(error)
@@ -249,8 +290,8 @@ const handleBatchPermanentDelete = async () => {
 
   try {
     await ElMessageBox.confirm(
-      `确定要彻底删除选中的 ${selectedItems.value.length} 项吗？删除后将无法恢复！`,
-      '警告',
+      t('cloud.recycle.deleteBatchConfirm', { count: selectedItems.value.length }),
+      t('common.confirmTitle'),
       { type: 'error' }
     )
 
@@ -270,7 +311,7 @@ const handleBatchPermanentDelete = async () => {
       })
     }
 
-    ElMessage.success('删除成功')
+    ElMessage.success(t('cloud.recycle.deleteSuccess'))
     selectedItems.value = []
     getList()
   } catch (error: any) {
@@ -281,12 +322,12 @@ const handleBatchPermanentDelete = async () => {
 // 清空回收站
 const handleClearRecycle = async () => {
   try {
-    await ElMessageBox.confirm('确定要清空回收站吗？此操作不可逆！', '警告', {
+    await ElMessageBox.confirm(t('cloud.recycle.clearConfirm'), t('common.confirmTitle'), {
       type: 'error',
-      confirmButtonText: '确定清空'
+      confirmButtonText: t('cloud.recycle.clearConfirmButton')
     })
     await CloudRecycleApi.clearCloudRecycle(spaceType.value)
-    ElMessage.success('回收站已清空')
+    ElMessage.success(t('cloud.recycle.clearSuccess'))
     getList()
   } catch (error: any) {
     if (error !== 'cancel') console.error(error)

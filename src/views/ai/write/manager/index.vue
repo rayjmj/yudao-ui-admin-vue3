@@ -8,11 +8,11 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="用户编号" prop="userId">
+      <el-form-item :label="t('ai.write.manager.userId')" prop="userId">
         <el-select
           v-model="queryParams.userId"
           clearable
-          placeholder="请输入用户编号"
+          :placeholder="t('ai.write.manager.userIdPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -23,10 +23,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="写作类型" prop="type">
+      <el-form-item :label="t('ai.write.manager.type')" prop="type">
         <el-select
           v-model="queryParams.type"
-          placeholder="请选择写作类型"
+          :placeholder="t('ai.write.manager.typePlaceholder')"
           clearable
           class="!w-240px"
         >
@@ -38,10 +38,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="平台" prop="platform">
+      <el-form-item :label="t('ai.write.manager.platform')" prop="platform">
         <el-select
           v-model="queryParams.platform"
-          placeholder="请选择平台"
+          :placeholder="t('ai.write.manager.platformPlaceholder')"
           clearable
           class="!w-240px"
         >
@@ -53,20 +53,20 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item :label="t('ai.write.manager.createTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          :start-placeholder="t('ai.write.manager.createTimeStartPlaceholder')"
+          :end-placeholder="t('ai.write.manager.createTimeEndPlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -74,61 +74,61 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="编号" align="center" prop="id" width="120" fixed="left" />
-      <el-table-column label="用户" align="center" prop="userId" width="180">
+      <el-table-column :label="t('ai.write.manager.table.id')" align="center" prop="id" width="120" fixed="left" />
+      <el-table-column :label="t('ai.write.manager.table.user')" align="center" prop="userId" width="180">
         <template #default="scope">
           <span>{{ userList.find((item) => item.id === scope.row.userId)?.nickname }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="写作类型" align="center" prop="type">
+      <el-table-column :label="t('ai.write.manager.table.type')" align="center" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.AI_WRITE_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="平台" align="center" prop="platform" width="120">
+      <el-table-column :label="t('ai.write.manager.table.platform')" align="center" prop="platform" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.AI_PLATFORM" :value="scope.row.platform" />
         </template>
       </el-table-column>
-      <el-table-column label="模型" align="center" prop="model" width="180" />
+      <el-table-column :label="t('ai.write.manager.table.model')" align="center" prop="model" width="180" />
       <el-table-column
-        label="生成内容提示"
+        :label="t('ai.write.manager.table.prompt')"
         align="center"
         prop="prompt"
         width="180"
         show-overflow-tooltip
       />
-      <el-table-column label="生成的内容" align="center" prop="generatedContent" width="180" />
-      <el-table-column label="原文" align="center" prop="originalContent" width="180" />
-      <el-table-column label="长度" align="center" prop="length">
+      <el-table-column :label="t('ai.write.manager.table.generatedContent')" align="center" prop="generatedContent" width="180" />
+      <el-table-column :label="t('ai.write.manager.table.originalContent')" align="center" prop="originalContent" width="180" />
+      <el-table-column :label="t('ai.write.manager.table.length')" align="center" prop="length">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.AI_WRITE_LENGTH" :value="scope.row.length" />
         </template>
       </el-table-column>
-      <el-table-column label="格式" align="center" prop="format">
+      <el-table-column :label="t('ai.write.manager.table.format')" align="center" prop="format">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.AI_WRITE_FORMAT" :value="scope.row.format" />
         </template>
       </el-table-column>
-      <el-table-column label="语气" align="center" prop="tone">
+      <el-table-column :label="t('ai.write.manager.table.tone')" align="center" prop="tone">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.AI_WRITE_TONE" :value="scope.row.tone" />
         </template>
       </el-table-column>
-      <el-table-column label="语言" align="center" prop="language">
+      <el-table-column :label="t('ai.write.manager.table.language')" align="center" prop="language">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.AI_WRITE_LANGUAGE" :value="scope.row.language" />
         </template>
       </el-table-column>
       <el-table-column
-        label="创建时间"
+        :label="t('ai.write.manager.table.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="错误信息" align="center" prop="errorMessage" />
-      <el-table-column label="操作" align="center">
+      <el-table-column :label="t('ai.write.manager.table.errorMessage')" align="center" prop="errorMessage" />
+      <el-table-column :label="t('ai.write.manager.table.actions')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -136,7 +136,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['ai:write:delete']"
           >
-            删除
+            {{ t('ai.write.manager.table.delete') }}
           </el-button>
         </template>
       </el-table-column>

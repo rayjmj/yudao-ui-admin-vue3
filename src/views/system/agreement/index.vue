@@ -8,40 +8,40 @@
       :inline="true"
       label-width="80px"
     >
-      <el-form-item label="协议标题" prop="title">
+      <el-form-item :label="t('agreement.title')" prop="title">
         <el-input
           v-model="queryParams.title"
-          placeholder="请输入协议标题"
+          :placeholder="t('agreement.titlePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="协议类型" prop="type">
+      <el-form-item :label="t('agreement.type')" prop="type">
         <el-select
           v-model="queryParams.type"
-          placeholder="请选择协议类型"
+          :placeholder="t('agreement.typePlaceholder')"
           clearable
           class="!w-240px"
         >
-          <el-option label="软件许可及服务协议" value="software_agreement" />
-          <el-option label="隐私政策" value="privacy_policy" />
-          <el-option label="联系人权限" value="privacy_contacts" />
-          <el-option label="个人信息与权限" value="privacy_info" />
-          <el-option label="个人信息收集清单" value="privacy_collection" />
-          <el-option label="第三方信息共享清单" value="privacy_third_party" />
+          <el-option :label="t('agreement.typeSoftware')" value="software_agreement" />
+          <el-option :label="t('agreement.typePrivacy')" value="privacy_policy" />
+          <el-option :label="t('agreement.typeContacts')" value="privacy_contacts" />
+          <el-option :label="t('agreement.typeInfo')" value="privacy_info" />
+          <el-option :label="t('agreement.typeCollection')" value="privacy_collection" />
+          <el-option :label="t('agreement.typeThirdParty')" value="privacy_third_party" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['system:agreement:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('action.add') }}
         </el-button>
         <el-button
           type="danger"
@@ -50,7 +50,7 @@
           @click="handleDeleteBatch"
           v-hasPermi="['system:agreement:delete']"
         >
-          <Icon icon="ep:delete" class="mr-5px" /> 批量删除
+          <Icon icon="ep:delete" class="mr-5px" /> {{ t('common.batchDelete') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -60,22 +60,22 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
-      <el-table-column label="编号" align="center" prop="id" width="80" />
-      <el-table-column label="协议类型" align="center" prop="type" width="180">
+      <el-table-column :label="t('agreement.id')" align="center" prop="id" width="80" />
+      <el-table-column :label="t('agreement.type')" align="center" prop="type" width="180">
         <template #default="scope">
-          {{ AGREEMENT_TYPE_LABELS[scope.row.type] ?? scope.row.type }}
+          {{ getTypeLabel(scope.row.type) }}
         </template>
       </el-table-column>
-      <el-table-column label="协议标题" align="center" prop="title" />
-      <el-table-column label="版本号" align="center" prop="version" width="100" />
+      <el-table-column :label="t('agreement.title')" align="center" prop="title" />
+      <el-table-column :label="t('agreement.version')" align="center" prop="version" width="100" />
       <el-table-column
-        label="创建时间"
+        :label="t('common.createTime')"
         align="center"
         prop="createTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column label="操作" align="center" width="180">
+      <el-table-column :label="t('common.operate')" align="center" width="180">
         <template #default="scope">
           <el-button
             link
@@ -83,7 +83,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['system:agreement:update']"
           >
-            编辑
+            {{ t('agreement.edit') }}
           </el-button>
           <el-button
             link
@@ -91,7 +91,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['system:agreement:delete']"
           >
-            删除
+            {{ t('agreement.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -115,17 +115,18 @@ import AgreementForm from './AgreementForm.vue'
 
 defineOptions({ name: 'SystemAgreement' })
 
-const AGREEMENT_TYPE_LABELS: Record<string, string> = {
-  software_agreement: '软件许可及服务协议',
-  privacy_policy: '隐私政策',
-  privacy_contacts: '联系人权限',
-  privacy_info: '个人信息与权限',
-  privacy_collection: '个人信息收集清单',
-  privacy_third_party: '第三方信息共享清单'
-}
-
 const message = useMessage()
 const { t } = useI18n()
+
+const TYPE_KEYS: Record<string, string> = {
+  software_agreement: 'agreement.typeSoftware',
+  privacy_policy: 'agreement.typePrivacy',
+  privacy_contacts: 'agreement.typeContacts',
+  privacy_info: 'agreement.typeInfo',
+  privacy_collection: 'agreement.typeCollection',
+  privacy_third_party: 'agreement.typeThirdParty'
+}
+const getTypeLabel = (type: string) => t(TYPE_KEYS[type] || type)
 
 const loading = ref(true)
 const total = ref(0)

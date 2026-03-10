@@ -2,7 +2,7 @@
   <!-- 操作栏 -->
   <ContentWrap>
     <el-button type="primary" plain @click="openForm()">
-      <Icon icon="ep:plus" class="mr-5px" /> IP 查询
+      <Icon icon="ep:plus" class="mr-5px" /> {{ t('system.area.queryIp') }}
     </el-button>
   </ContentWrap>
 
@@ -36,21 +36,23 @@ import * as AreaApi from '@/api/system/area'
 
 defineOptions({ name: 'SystemArea' })
 
-// 表格的 column 字段
-const columns: Column[] = [
+const { t } = useI18n()
+
+// 表格的 column 字段（computed 以响应语言切换）
+const columns = computed<Column[]>(() => [
   {
-    dataKey: 'id', // 需要渲染当前列的数据字段
-    title: '编号', // 显示在单元格表头的文本
-    width: 400, // 当前列的宽度，必须设置
-    fixed: true, // 是否固定列
-    key: 'id' // 树形展开对应的 key
+    dataKey: 'id',
+    title: t('system.area.id'),
+    width: 400,
+    fixed: true,
+    key: 'id'
   },
   {
     dataKey: 'name',
-    title: '地名',
+    title: t('system.area.placeName'),
     width: 200
   }
-]
+])
 const loading = ref(true) // 列表的加载中
 const list = ref([]) // 表格的数据
 

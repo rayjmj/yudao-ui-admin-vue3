@@ -20,26 +20,42 @@ import { UploadRequestOptions } from 'element-plus/es/components/upload/src/uplo
 
 defineOptions({ name: 'UserAvatar' })
 
-defineProps({
+const props = defineProps({
   img: propTypes.string.def('')
 })
 
 const userStore = useUserStore()
+const emit = defineEmits<{
+  (e: 'success', avatar: string): void
+}>()
+const { t } = useI18n()
+const message = useMessage()
 
-const cropperRef = ref()
-const handelUpload = async ({ data }) => {
-  const { httpRequest } = useUpload()
-  const avatar = (
-    (await httpRequest({
+const cropperRef = ref<InstanceType<typeof CropperAvatar> | null>(null)
+
+const handelUpload = async ({ data }: { data: Blob }) => {
+  try {
+    const { httpRequest } = useUpload()
+    const res = (await httpRequest({
       file: data,
       filename: 'avatar.png'
     } as UploadRequestOptions)) as unknown as { data: string }
-  ).data
-  await updateUserProfile({ avatar })
 
-  // 关闭弹窗，并更新 userStore
-  cropperRef.value.close()
-  await userStore.setUserAvatarAction(avatar)
+    const avatar = res.data
+
+    await updateUserProfile({ avatar })
+    await userStore.setUserAvatarAction(avatar)
+
+    // 通知父组件刷新本地头像
+    emit('success', avatar)
+
+    // 关闭弹窗
+    cropperRef.value?.close()
+    message.success(t('common.updateSuccess'))
+  } catch (error) {
+    console.error(error)
+    message.error(t('common.updateFail'))
+  }
 }
 </script>
 

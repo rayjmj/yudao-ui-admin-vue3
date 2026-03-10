@@ -2,12 +2,12 @@
   <!-- 嵌入页铺满视口：自适应、不裁剪(contain)、留白用深色与内容融合 -->
   <div class="h-full w-full min-h-0 min-w-0 flex flex-col embed-viewer-root bg-[#0d1b2a]">
     <div v-if="loading" class="h-full w-full flex items-center justify-center">
-      <el-result icon="info" title="正在加载" sub-title="请稍候..." />
+      <el-result icon="info" :title="t('dataease.embed.loadingTitle')" :sub-title="t('dataease.embed.loadingSubTitle')" />
     </div>
     <div v-else-if="error" class="h-full w-full flex items-center justify-center">
-      <el-result icon="error" title="加载失败" :sub-title="error">
+      <el-result icon="error" :title="t('dataease.embed.loadFailedTitle')" :sub-title="error">
         <template #extra>
-          <el-button type="primary" @click="loadEmbed">重试</el-button>
+          <el-button type="primary" @click="loadEmbed">{{ t('dataease.embed.retry') }}</el-button>
         </template>
       </el-result>
     </div>
@@ -49,13 +49,13 @@
           href="javascript:void(0)"
           class="text-12px text-white/70 hover:text-white"
           @click.prevent="switchToDivMode"
-        >内容未显示？切换 DIV 模式</a>
+        >{{ t('dataease.embed.switchToDivModeTip') }}</a>
         <a
           v-if="!route.query.noProxy"
           href="javascript:void(0)"
           class="text-12px text-white/70 hover:text-white"
           @click.prevent="switchToNoProxy"
-        >尝试直连 DataEase</a>
+        >{{ t('dataease.embed.tryDirectDataEase') }}</a>
       </div>
     </template>
   </div>
@@ -66,6 +66,8 @@ import { nextTick } from 'vue'
 import { getDataEaseEmbedToken } from '@/api/dataease'
 
 defineOptions({ name: 'DataEaseEmbedViewer' })
+
+const { t } = useI18n() // 国际化
 
 const route = useRoute()
 const router = useRouter()
@@ -149,7 +151,7 @@ function loadDataEaseScript(baseUrl: string): Promise<void> {
       const wait = () => ((window as any).DataEaseBi ? resolve() : setTimeout(wait, 50))
       wait()
     }
-    script.onerror = () => reject(new Error('DataEase DIV JS 加载失败'))
+    script.onerror = () => reject(new Error(t('dataease.embed.divJsLoadFailed')))
     document.head.appendChild(script)
   })
 }
@@ -157,13 +159,13 @@ function loadDataEaseScript(baseUrl: string): Promise<void> {
 const loadEmbed = async () => {
   const directLink = (route.query.link as string) || ''
   if (directLink && (directLink.startsWith('http://') || directLink.startsWith('https://'))) {
-    error.value = 'DIV 嵌入需使用 dvId 参数，link 模式仅支持 iframe'
+    error.value = t('dataease.embed.divRequiresDvId')
     loading.value = false
     return
   }
 
   if (!dvId.value) {
-    error.value = '缺少 dvId 参数'
+    error.value = t('dataease.embed.missingDvId')
     loading.value = false
     return
   }
@@ -191,7 +193,9 @@ const loadEmbed = async () => {
     const embeddedToken = payload?.embeddedToken
     const embedUrl = payload?.embedUrl
     if (!embeddedToken || !embedUrl) {
-      throw new Error(`未获取到嵌入信息，请检查 BI 访问配置中的 app-id/app-secret。原始响应: ${JSON.stringify(res ?? {}).slice(0, 200)}`)
+      throw new Error(
+        t('dataease.embed.missingEmbedInfo', { response: JSON.stringify(res ?? {}).slice(0, 200) })
+      )
     }
 
     const useProxy = import.meta.env.VITE_USE_DATAEASE_PROXY === 'true'
@@ -242,7 +246,7 @@ const loadEmbed = async () => {
 
       const DataEaseBi = (window as any).DataEaseBi
       if (!DataEaseBi) {
-        throw new Error('DataEaseBi 未加载，请检查 div_import JS 或改用 ?embedMode=iframe')
+        throw new Error(t('dataease.embed.dataEaseBiNotLoaded'))
       }
 
       dataeaseInstance = new DataEaseBi('Dashboard', {
@@ -270,7 +274,7 @@ const loadEmbed = async () => {
       ;(dataeaseInstance as any).initialize({ container: '#dataease-embed-container' })
     }
   } catch (e: any) {
-    error.value = e?.message || '加载失败，请稍后重试'
+    error.value = e?.message || t('dataease.embed.loadFailedPleaseRetry')
   } finally {
     loading.value = false
   }

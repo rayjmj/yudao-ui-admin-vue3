@@ -4,15 +4,19 @@
     <div class="transfer-toolbar">
       <div class="toolbar-left">
         <el-radio-group v-model="subTab">
-          <el-radio-button value="download">下载记录</el-radio-button>
-          <el-radio-button value="upload">上传记录</el-radio-button>
+          <el-radio-button value="download">
+            {{ t('cloud.transfer.tabDownload') }}
+          </el-radio-button>
+          <el-radio-button value="upload">
+            {{ t('cloud.transfer.tabUpload') }}
+          </el-radio-button>
         </el-radio-group>
       </div>
       <div class="toolbar-right">
         <!-- 搜索（与 CloudFileList 同款） -->
         <el-input
           v-model="searchKeyword"
-          placeholder="搜索文件名"
+          :placeholder="t('cloud.transfer.searchPlaceholder')"
           clearable
           style="width: 200px"
           @keyup.enter="handleSearch"
@@ -31,11 +35,23 @@
         class="empty-state"
       >
         <Icon icon="ep:download" :size="80" color="var(--el-text-color-placeholder)" class="empty-icon" />
-        <div class="empty-text">{{ searchKeyword ? '未找到匹配的下载记录' : '暂无下载记录' }}</div>
-        <div v-if="!searchKeyword" class="empty-hint">在文件列表点击「下载」后，记录将显示在此</div>
+        <div class="empty-text">
+          {{
+            searchKeyword
+              ? t('cloud.transfer.emptyDownloadFiltered')
+              : t('cloud.transfer.emptyDownloadTitle')
+          }}
+        </div>
+        <div v-if="!searchKeyword" class="empty-hint">
+          {{ t('cloud.transfer.emptyDownloadHint') }}
+        </div>
       </div>
       <el-table v-else :data="filteredDownloadTasks" style="width: 100%">
-        <el-table-column label="名称" min-width="220" show-overflow-tooltip>
+        <el-table-column
+          :label="t('cloud.transfer.columnName')"
+          min-width="220"
+          show-overflow-tooltip
+        >
           <template #default="{ row }">
             <div class="file-name-cell">
               <Icon
@@ -47,22 +63,26 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="大小" width="120" align="right">
+        <el-table-column
+          :label="t('cloud.transfer.columnSize')"
+          width="120"
+          align="right"
+        >
           <template #default="{ row }">
             {{ row.fileSize != null ? formatFileSize(row.fileSize) : '-' }}
           </template>
         </el-table-column>
-        <el-table-column label="修改时间" width="180">
+        <el-table-column :label="t('cloud.transfer.columnTime')" width="180">
           <template #default="{ row }">
             {{ formatDate(row.addTime) }}
           </template>
         </el-table-column>
-        <el-table-column label="创建者" width="120">
+        <el-table-column :label="t('cloud.transfer.columnCreator')" width="120">
           <template #default="{ row }">
             {{ row.creator || '-' }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="80" fixed="right">
+        <el-table-column :label="t('common.operate')" width="80" fixed="right">
           <template #default="{ row }">
             <el-button
               v-if="row.status === 'done' || row.status === 'failed'"
@@ -70,14 +90,14 @@
               type="primary"
               @click="handleDownload(row)"
             >
-              下载
+              {{ t('cloud.fileList.download') }}
             </el-button>
           </template>
         </el-table-column>
       </el-table>
       <div v-if="filteredDownloadTasks.length > 0" class="transfer-clear">
         <el-button link type="primary" @click="transferStore.clearDownloadTasks()">
-          清空下载记录
+          {{ t('cloud.transfer.clearDownload') }}
         </el-button>
       </div>
     </div>
@@ -89,11 +109,23 @@
         class="empty-state"
       >
         <Icon icon="ep:upload-filled" :size="80" color="var(--el-text-color-placeholder)" class="empty-icon" />
-        <div class="empty-text">{{ searchKeyword ? '未找到匹配的上传记录' : '暂无上传记录' }}</div>
-        <div v-if="!searchKeyword" class="empty-hint">上传照片或文件后，记录将显示在此</div>
+        <div class="empty-text">
+          {{
+            searchKeyword
+              ? t('cloud.transfer.emptyUploadFiltered')
+              : t('cloud.transfer.emptyUploadTitle')
+          }}
+        </div>
+        <div v-if="!searchKeyword" class="empty-hint">
+          {{ t('cloud.transfer.emptyUploadHint') }}
+        </div>
       </div>
       <el-table v-else :data="filteredUploadTasks" style="width: 100%">
-        <el-table-column label="名称" min-width="220" show-overflow-tooltip>
+        <el-table-column
+          :label="t('cloud.transfer.columnName')"
+          min-width="220"
+          show-overflow-tooltip
+        >
           <template #default="{ row }">
             <div class="file-name-cell">
               <Icon
@@ -111,32 +143,48 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="大小" width="120" align="right">
+        <el-table-column
+          :label="t('cloud.transfer.columnSize')"
+          width="120"
+          align="right"
+        >
           <template #default="{ row }">
-            {{ row.fileSize != null ? formatFileSize(row.fileSize) : (row.status === 'uploading' ? '上传中...' : '-') }}
+            {{
+              row.fileSize != null
+                ? formatFileSize(row.fileSize)
+                : row.status === 'uploading'
+                  ? t('cloud.transfer.statusUploading')
+                  : '-'
+            }}
           </template>
         </el-table-column>
-        <el-table-column label="修改时间" width="180">
+        <el-table-column :label="t('cloud.transfer.columnTime')" width="180">
           <template #default="{ row }">
             {{ row.createTime ? formatDate(row.createTime) : formatDate(row.addTime) }}
           </template>
         </el-table-column>
-        <el-table-column label="创建者" width="120">
+        <el-table-column :label="t('cloud.transfer.columnCreator')" width="120">
           <template #default="{ row }">
             {{ row.creator || '-' }}
           </template>
         </el-table-column>
-        <el-table-column label="状态" width="100">
+        <el-table-column :label="t('cloud.transfer.columnStatus')" width="100">
           <template #default="{ row }">
-            <span v-if="row.status === 'uploading'" style="color: #1890ff">上传中</span>
-            <span v-else-if="row.status === 'done'" style="color: #52c41a">已完成</span>
-            <span v-else style="color: #ff4d4f">失败</span>
+            <span v-if="row.status === 'uploading'" style="color: #1890ff">
+              {{ t('cloud.transfer.statusUploading') }}
+            </span>
+            <span v-else-if="row.status === 'done'" style="color: #52c41a">
+              {{ t('cloud.transfer.statusDone') }}
+            </span>
+            <span v-else style="color: #ff4d4f">
+              {{ t('cloud.transfer.statusFailed') }}
+            </span>
           </template>
         </el-table-column>
       </el-table>
       <div v-if="filteredUploadTasks.length > 0" class="transfer-clear">
         <el-button link type="primary" @click="transferStore.clearUploadTasks()">
-          清空上传记录
+          {{ t('cloud.transfer.clearUpload') }}
         </el-button>
       </div>
     </div>
@@ -151,8 +199,11 @@ import { formatFileSize } from '@/utils/cloudDrive/constants'
 import { getFileIcon, getFileColor } from '@/utils/cloudDrive/icons'
 import { formatDate } from '@/utils/formatTime'
 import { ElMessage } from 'element-plus'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'CloudTransfer' })
+
+const { t } = useI18n()
 
 const transferStore = useCloudTransferStore()
 const subTab = ref<'download' | 'upload'>('download')
@@ -186,9 +237,9 @@ const handleSearch = () => {
 const handleDownload = async (row: { fileId: number; fileName: string }) => {
   try {
     await CloudFileApi.downloadCloudFile(row.fileId, row.fileName)
-    ElMessage.success('开始下载')
+    ElMessage.success(t('cloud.messages.downloadStart'))
   } catch (e) {
-    ElMessage.error('下载失败')
+    ElMessage.error(t('cloud.messages.downloadFail'))
   }
 }
 
@@ -196,9 +247,9 @@ const handleDownloadUpload = async (row: { fileId?: number; fileName: string }) 
   if (!row.fileId) return
   try {
     await CloudFileApi.downloadCloudFile(row.fileId, row.fileName)
-    ElMessage.success('开始下载')
+    ElMessage.success(t('cloud.messages.downloadStart'))
   } catch (e) {
-    ElMessage.error('下载失败')
+    ElMessage.error(t('cloud.messages.downloadFail'))
   }
 }
 </script>

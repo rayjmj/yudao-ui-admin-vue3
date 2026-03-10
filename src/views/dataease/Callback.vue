@@ -6,7 +6,7 @@
       :sub-title="statusSubTitle"
     >
       <template #extra>
-        <el-button type="primary" @click="goNext">继续</el-button>
+        <el-button type="primary" @click="goNext">{{ t('dataease.callback.continue') }}</el-button>
       </template>
     </el-result>
   </div>
@@ -18,6 +18,8 @@ import { callbackLogin } from '@/api/dataease'
 
 defineOptions({ name: 'DataEaseCallback' })
 
+const { t } = useI18n() // 国际化
+
 const route = useRoute()
 const router = useRouter()
 const loading = ref(false)
@@ -28,12 +30,12 @@ const OIDC_POST_LOGIN_PATH_KEY = 'dataease:oidc:post_login_path'
 
 const hasError = computed(() => Boolean(route.query.error) || Boolean(callbackError.value))
 const statusIcon = computed(() => (hasError.value ? 'error' : 'success'))
-const statusTitle = computed(() => (hasError.value ? '分析平台登录失败' : '分析平台登录成功'))
+const statusTitle = computed(() => (hasError.value ? t('dataease.callback.loginFailedTitle') : t('dataease.callback.loginSuccessTitle')))
 const statusSubTitle = computed(() => {
-  if (loading.value) return '正在校验登录状态...'
-  if (!hasError.value) return '正在为你跳转...'
+  if (loading.value) return t('dataease.callback.verifyingLogin')
+  if (!hasError.value) return t('dataease.callback.redirecting')
   if (callbackError.value) return callbackError.value
-  return String(route.query.error_description || route.query.error || '请稍后重试')
+  return String(route.query.error_description || route.query.error || t('dataease.callback.pleaseRetryLater'))
 })
 
 const goNext = () => {
@@ -59,13 +61,13 @@ const doCallbackLogin = async () => {
     const expectedNonce = sessionStorage.getItem(OIDC_NONCE_KEY)
     const nonce = expectedNonce || (route.query.nonce as string) || ''
     if (expectedState && expectedState !== state) {
-      throw new Error('state 校验失败，请重新进入分析平台')
+      throw new Error(t('dataease.callback.stateMismatch'))
     }
     if (!nonce) {
-      throw new Error('nonce 缺失，请重新进入分析平台')
+      throw new Error(t('dataease.callback.nonceMissing'))
     }
     if (expectedNonce && expectedNonce !== nonce) {
-      throw new Error('nonce 校验失败，请重新进入分析平台')
+      throw new Error(t('dataease.callback.nonceMismatch'))
     }
     const redirectUri = `${window.location.origin}/dataease-callback`
     const resp = await callbackLogin({ code, state, nonce, redirectUri })
@@ -79,7 +81,7 @@ const doCallbackLogin = async () => {
     sessionStorage.removeItem(OIDC_STATE_KEY)
     sessionStorage.removeItem(OIDC_NONCE_KEY)
   } catch (error: any) {
-    callbackError.value = String(error?.message || '回调登录失败')
+    callbackError.value = String(error?.message || t('dataease.callback.callbackLoginFailed'))
   } finally {
     loading.value = false
   }

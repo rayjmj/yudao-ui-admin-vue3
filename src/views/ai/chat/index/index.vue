@@ -15,7 +15,7 @@
         class="flex flex-row items-center justify-between bg-[var(--el-bg-color-page)] shadow-[0_0_0_0_var(--el-border-color-light)]"
       >
         <div class="text-18px font-bold">
-          {{ activeConversation?.title ? activeConversation?.title : '对话' }}
+          {{ activeConversation?.title ? activeConversation?.title : t('ai.chat.title') }}
           <span v-if="activeMessageList.length">({{ activeMessageList.length }})</span>
         </div>
         <div class="flex w-300px flex-row justify-end" v-if="activeConversation">
@@ -82,16 +82,20 @@
             @input="handlePromptInput"
             @compositionstart="onCompositionstart"
             @compositionend="onCompositionend"
-            placeholder="问我任何问题...（Shift+Enter 换行，按下 Enter 发送）"
+            :placeholder="t('ai.chat.inputPlaceholder')"
           >
           </textarea>
           <div class="flex justify-between pb-0 pt-5px">
             <div class="flex items-center">
               <MessageFileUpload v-model="uploadFiles" :limit="5" :max-size="10" class="mr-10px" />
               <el-switch v-model="enableContext" />
-              <span class="ml-5px mr-15px text-14px text-#8f8f8f">上下文</span>
+              <span class="ml-5px mr-15px text-14px text-#8f8f8f">
+                {{ t('ai.chat.contextLabel') }}
+              </span>
               <el-switch v-model="enableWebSearch" />
-              <span class="ml-5px text-14px text-#8f8f8f">联网搜索</span>
+              <span class="ml-5px text-14px text-#8f8f8f">
+                {{ t('ai.chat.webSearchLabel') }}
+              </span>
             </div>
             <el-button
               type="primary"
@@ -100,7 +104,11 @@
               :loading="conversationInProgress"
               v-if="conversationInProgress == false"
             >
-              {{ conversationInProgress ? '进行中' : '发送' }}
+              {{
+                conversationInProgress
+                  ? t('ai.chat.sending')
+                  : t('ai.chat.send')
+              }}
             </el-button>
             <el-button
               type="danger"
@@ -108,7 +116,7 @@
               @click="stopStream()"
               v-if="conversationInProgress == true"
             >
-              停止
+              {{ t('ai.chat.stop') }}
             </el-button>
           </div>
         </form>
@@ -137,6 +145,7 @@ import MessageFileUpload from './components/message/MessageFileUpload.vue'
 /** AI 聊天对话 列表 */
 defineOptions({ name: 'AiChat' })
 
+const { t } = useI18n() // 国际化
 const route = useRoute() // 路由
 const message = useMessage() // 消息弹窗
 
@@ -191,7 +200,7 @@ const getConversation = async (id: number | null) => {
 const handleConversationClick = async (conversation: ChatConversationVO) => {
   // 对话进行中，不允许切换
   if (conversationInProgress.value) {
-    message.alert('对话中，不允许切换!')
+    message.alert(t('ai.chat.inProgressNoSwitch'))
     return false
   }
 
@@ -220,7 +229,7 @@ const handlerConversationDelete = async (delConversation: ChatConversationVO) =>
 const handleConversationClear = async () => {
   // 对话进行中，不允许切换
   if (conversationInProgress.value) {
-    message.alert('对话中，不允许切换!')
+    message.alert(t('ai.chat.inProgressNoSwitch'))
     return false
   }
   activeConversationId.value = null
@@ -316,7 +325,7 @@ const messageList = computed(() => {
 /** 处理删除 message 消息 */
 const handleMessageDelete = () => {
   if (conversationInProgress.value) {
-    message.alert('回答中，不能删除!')
+    message.alert(t('ai.chat.inProgressNoDelete'))
     return
   }
   // 刷新 message 列表
@@ -330,7 +339,7 @@ const handlerMessageClear = async () => {
   }
   try {
     // 确认提示
-    await message.delConfirm('确认清空对话消息？')
+    await message.delConfirm(t('ai.chat.clearConfirm'))
     // 清空对话
     await ChatMessageApi.deleteByConversationId(activeConversationId.value)
     // 刷新 message 列表
@@ -408,11 +417,11 @@ const onCompositionend = () => {
 const doSendMessage = async (content: string) => {
   // 校验
   if (content.length < 1) {
-    message.error('发送失败，原因：内容为空！')
+    message.error(t('ai.chat.sendEmptyError'))
     return
   }
   if (activeConversationId.value == null) {
-    message.error('还没创建对话，不能发送!')
+    message.error(t('ai.chat.noConversationError'))
     return
   }
 
@@ -454,7 +463,7 @@ const doSendMessageStream = async (userMessage: ChatMessageVO) => {
       id: -2,
       conversationId: activeConversationId.value,
       type: 'assistant',
-      content: '思考中...',
+      content: t('ai.chat.thinking'),
       reasoningContent: '',
       createTime: new Date()
     } as ChatMessageVO)
@@ -475,7 +484,7 @@ const doSendMessageStream = async (userMessage: ChatMessageVO) => {
       async (res) => {
         const { code, data, msg } = JSON.parse(res.data)
         if (code !== 0) {
-          message.alert(`对话异常! ${msg}`)
+          message.alert(t('ai.chat.exceptionWithMsg', { msg }))
           // 如果未接收到消息，则进行删除
           if (receiveMessageFullText.value === '') {
             activeMessageList.value.pop()
@@ -516,7 +525,7 @@ const doSendMessageStream = async (userMessage: ChatMessageVO) => {
       },
       (error: any) => {
         // 异常提示，并停止流
-        message.alert(`对话异常！`)
+        message.alert(t('ai.chat.exception'))
         stopStream()
         // 需要抛出异常，禁止重试
         throw error

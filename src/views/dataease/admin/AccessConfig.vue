@@ -3,33 +3,51 @@
     <el-card shadow="never" class="mb-12px">
       <template #header>
         <div class="flex items-center justify-between">
-          <span class="font-600">访问配置</span>
-          <el-button @click="loadConfig">刷新</el-button>
+          <span class="font-600">{{ t('dataease.access.accessConfig') }}</span>
+          <el-button @click="loadConfig">{{ t('common.reload') }}</el-button>
         </div>
       </template>
       <el-descriptions :column="2" border v-loading="loading">
-        <el-descriptions-item label="集成状态">
+        <el-descriptions-item :label="t('dataease.access.integrationStatus')">
           <el-tag :type="config.integrationStatus === 'UP' ? 'success' : 'danger'">
             {{ config.integrationStatus || '-' }}
           </el-tag>
         </el-descriptions-item>
-        <el-descriptions-item label="启用状态">{{ config.enabled ? '已启用' : '未启用' }}</el-descriptions-item>
+        <el-descriptions-item :label="t('dataease.access.enabledStatus')">
+          {{ config.enabled ? t('common.enabled') : t('common.disabled') }}
+        </el-descriptions-item>
         <el-descriptions-item label="BaseUrl">{{ config.baseUrl || '-' }}</el-descriptions-item>
         <el-descriptions-item label="ApiBaseUrl">{{ config.apiBaseUrl || config.baseUrl || '-' }}</el-descriptions-item>
         <el-descriptions-item label="HealthPath">{{ config.healthPath || '-' }}</el-descriptions-item>
         <el-descriptions-item label="SyncMode">{{ config.syncMode || '-' }}</el-descriptions-item>
-        <el-descriptions-item label="默认组织ID">{{ config.orgDefaultId ?? '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="t('dataease.access.defaultOrgId')">{{ config.orgDefaultId ?? '-' }}</el-descriptions-item>
         <el-descriptions-item label="FullSyncPath">{{ config.fullSyncPath || '-' }}</el-descriptions-item>
         <el-descriptions-item label="IncrementSyncPath">{{ config.incrementSyncPath || '-' }}</el-descriptions-item>
         <el-descriptions-item label="SwitchOrgPath">{{ config.switchOrgPath || '-' }}</el-descriptions-item>
         <el-descriptions-item label="SwitchOrgMethod">{{ config.switchOrgMethod || '-' }}</el-descriptions-item>
-        <el-descriptions-item label="用户更新">{{ config.userUpdateEnabled === true ? '已启用' : config.userUpdateEnabled === false ? '未启用' : '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="t('dataease.access.userUpdate')">
+          {{
+            config.userUpdateEnabled === true
+              ? t('common.enabled')
+              : config.userUpdateEnabled === false
+                ? t('common.disabled')
+                : '-'
+          }}
+        </el-descriptions-item>
         <el-descriptions-item label="UserUpdatePath">{{ config.userUpdatePath || '-' }}</el-descriptions-item>
         <el-descriptions-item label="ApiContextPath">{{ config.apiContextPath || '-' }}</el-descriptions-item>
         <el-descriptions-item label="ApiBaseHost">{{ config.apiBaseHost || '-' }}</el-descriptions-item>
-        <el-descriptions-item label="数据权限过滤">{{ config.dataFilterEnabled === true ? '已启用' : config.dataFilterEnabled === false ? '未启用' : '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="t('dataease.access.dataFilter')">
+          {{
+            config.dataFilterEnabled === true
+              ? t('common.enabled')
+              : config.dataFilterEnabled === false
+                ? t('common.disabled')
+                : '-'
+          }}
+        </el-descriptions-item>
         <el-descriptions-item label="OIDC SocialType">{{ config.oidcSocialType ?? '-' }}</el-descriptions-item>
-        <el-descriptions-item label="Redirect 白名单">
+        <el-descriptions-item :label="t('dataease.access.redirectWhitelist')">
           <el-tag
             v-for="item in config.oidcRedirectWhitelist || []"
             :key="item"
@@ -39,7 +57,7 @@
           </el-tag>
           <span v-if="!(config.oidcRedirectWhitelist?.length)">-</span>
         </el-descriptions-item>
-        <el-descriptions-item label="检查信息" :span="2">
+        <el-descriptions-item :label="t('dataease.access.checkMessage')" :span="2">
           {{ config.integrationMessage || '-' }}
         </el-descriptions-item>
       </el-descriptions>
@@ -48,8 +66,8 @@
     <el-card shadow="never">
       <template #header>
         <div class="flex items-center justify-between">
-          <span class="font-600">Embed 嵌入配置</span>
-          <el-button type="primary" :loading="embedSaving" @click="saveEmbedConfig">保存</el-button>
+          <span class="font-600">{{ t('dataease.access.embedConfig') }}</span>
+          <el-button type="primary" :loading="embedSaving" @click="saveEmbedConfig">{{ t('common.save') }}</el-button>
         </div>
       </template>
       <el-form
@@ -60,7 +78,7 @@
         <el-form-item label="APP ID">
           <el-input
             v-model="embedForm.appId"
-            placeholder="DataEase 系统设置 → 嵌入式管理 中获取"
+            :placeholder="t('dataease.access.appIdPlaceholder')"
             clearable
           />
         </el-form-item>
@@ -68,19 +86,19 @@
           <el-input
             v-model="embedForm.appSecret"
             type="password"
-            :placeholder="embedForm.appSecretConfigured ? '留空则保留原值' : '请输入 APP Secret'"
+            :placeholder="embedForm.appSecretConfigured ? t('dataease.access.keepOriginalIfEmpty') : t('dataease.access.appSecretPlaceholder')"
             show-password
             clearable
             autocomplete="new-password"
           />
         </el-form-item>
-        <el-form-item label="嵌入入口路径">
+        <el-form-item :label="t('dataease.access.embedEntryPath')">
           <el-input
             v-model="embedForm.chartViewPath"
-            placeholder="/#/chart-view（DataEase hash 路由，须含 #）"
+            :placeholder="t('dataease.access.chartViewPathPlaceholder')"
             clearable
           />
-          <div class="text-gray-500 text-12px mt-4px">官网推荐固定为 /#/chart-view，仪表板与数据大屏均通过 postMessage 传 dvId</div>
+          <div class="text-gray-500 text-12px mt-4px">{{ t('dataease.access.chartViewPathHelp') }}</div>
         </el-form-item>
       </el-form>
     </el-card>
@@ -97,6 +115,8 @@ import {
 import { ElMessage } from 'element-plus'
 
 defineOptions({ name: 'DataEaseAccessConfig' })
+
+const { t } = useI18n() // 国际化
 
 const loading = ref(false)
 const embedSaving = ref(false)
@@ -144,13 +164,13 @@ const loadEmbedConfig = async () => {
       embedForm.appSecret = ''
     }
   } catch (e) {
-    ElMessage.error((e as Error)?.message || '加载嵌入配置失败')
+    ElMessage.error((e as Error)?.message || t('dataease.access.loadEmbedConfigFailed'))
   }
 }
 
 const saveEmbedConfig = async () => {
   if (!embedForm.appId?.trim()) {
-    ElMessage.warning('请填写 APP ID')
+    ElMessage.warning(t('dataease.access.appIdRequired'))
     return
   }
   embedSaving.value = true
@@ -163,17 +183,17 @@ const saveEmbedConfig = async () => {
       data.appSecret = embedForm.appSecret.trim()
     }
     await saveDataEaseEmbedConfig(data)
-    ElMessage.success('保存成功')
+    ElMessage.success(t('dataease.access.saveSuccess'))
     await loadEmbedConfig()
   } catch (e) {
-    ElMessage.error((e as Error)?.message || '保存失败')
+    ElMessage.error((e as Error)?.message || t('dataease.access.saveFailed'))
   } finally {
     embedSaving.value = false
   }
 }
 
 onMounted(() => {
-  loadConfig().catch((e) => ElMessage.error(e?.message || '加载失败'))
+  loadConfig().catch((e) => ElMessage.error(e?.message || t('dataease.access.loadFailed')))
   loadEmbedConfig().catch(() => {})
 })
 </script>

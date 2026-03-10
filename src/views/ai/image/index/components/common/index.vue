@@ -1,39 +1,39 @@
 <!-- dall3 -->
 <template>
   <div class="prompt">
-    <el-text tag="b">画面描述</el-text>
-    <el-text tag="p">建议使用“形容词 + 动词 + 风格”的格式，使用“，”隔开</el-text>
+    <el-text tag="b">{{ t('ai.image.common.sceneDesc') }}</el-text>
+    <el-text tag="p">{{ t('ai.image.common.sceneDescTip') }}</el-text>
     <el-input
       v-model="prompt"
       maxlength="1024"
       :rows="5"
       class="w-100% mt-15px"
       input-style="border-radius: 7px;"
-      placeholder="例如：童话里的小屋应该是什么样子？"
+      :placeholder="t('ai.image.common.scenePlaceholder')"
       show-word-limit
       type="textarea"
     />
   </div>
   <div class="flex flex-col mt-30px">
     <div>
-      <el-text tag="b">随机热词</el-text>
+      <el-text tag="b">{{ t('ai.image.common.randomHotWords') }}</el-text>
     </div>
     <el-space wrap class="flex flex-row flex-wrap justify-start mt-15px">
       <el-button
         round
         class="m-0"
-        :type="selectHotWord === hotWord ? 'primary' : 'default'"
-        v-for="hotWord in ImageHotWords"
-        :key="hotWord"
-        @click="handleHotWordClick(hotWord)"
+        :type="selectHotWord === hotWordKey ? 'primary' : 'default'"
+        v-for="hotWordKey in ImageHotWords"
+        :key="hotWordKey"
+        @click="handleHotWordClick(t(hotWordKey))"
       >
-        {{ hotWord }}
+        {{ t(hotWordKey) }}
       </el-button>
     </el-space>
   </div>
   <div class="mt-30px">
     <div>
-      <el-text tag="b">平台</el-text>
+      <el-text tag="b">{{ t('ai.image.common.platform') }}</el-text>
     </div>
     <el-space wrap class="mt-15px w-full">
       <el-select
@@ -54,7 +54,7 @@
   </div>
   <div class="mt-30px">
     <div>
-      <el-text tag="b">模型</el-text>
+      <el-text tag="b">{{ t('ai.image.common.model') }}</el-text>
     </div>
     <el-space wrap class="mt-15px w-full">
       <el-select v-model="modelId" placeholder="Select" size="large" class="!w-350px">
@@ -69,11 +69,11 @@
   </div>
   <div class="mt-30px">
     <div>
-      <el-text tag="b">图片尺寸</el-text>
+      <el-text tag="b">{{ t('ai.image.common.imageSize') }}</el-text>
     </div>
     <el-space wrap class="mt-15px w-full">
-      <el-input v-model="width" type="number" class="w-170px" placeholder="图片宽度" />
-      <el-input v-model="height" type="number" class="w-170px" placeholder="图片高度" />
+      <el-input v-model="width" type="number" class="w-170px" :placeholder="t('ai.image.common.widthPlaceholder')" />
+      <el-input v-model="height" type="number" class="w-170px" :placeholder="t('ai.image.common.heightPlaceholder')" />
     </el-space>
   </div>
   <div class="flex justify-center mt-50px">
@@ -85,16 +85,18 @@
       :disabled="prompt.length === 0"
       @click="handleGenerateImage"
     >
-      {{ drawIn ? '生成中' : '生成内容' }}
+      {{ drawIn ? t('ai.image.common.generating') : t('ai.image.common.generateBtn') }}
     </el-button>
   </div>
 </template>
 <script setup lang="ts">
 import { ImageApi, ImageDrawReqVO, ImageVO } from '@/api/ai/image'
 import { AiPlatformEnum, ImageHotWords, OtherPlatformEnum } from '@/views/ai/utils/constants'
+import { useI18n } from '@/hooks/web/useI18n'
 import { ModelVO } from '@/api/ai/model/model'
 
 const message = useMessage() // 消息弹窗
+const { t } = useI18n() // 国际化
 
 // 接收父组件传入的模型列表
 const props = defineProps({
@@ -131,8 +133,7 @@ const handleHotWordClick = async (hotWord: string) => {
 
 /** 图片生成 */
 const handleGenerateImage = async () => {
-  // 二次确认
-  await message.confirm(`确认生成内容?`)
+  await message.confirm(t('ai.image.common.confirmGenerate'))
   try {
     // 加载中
     drawIn.value = true

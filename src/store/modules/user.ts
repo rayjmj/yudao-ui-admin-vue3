@@ -70,11 +70,15 @@ export const useUserStore = defineStore('admin-user', {
       wsCache.set(CACHE_KEY.ROLE_ROUTERS, userInfo.menus)
     },
     async setUserAvatarAction(avatar: string) {
-      const userInfo = wsCache.get(CACHE_KEY.USER)
-      // NOTE: 是否需要像`setUserInfoAction`一样判断`userInfo != null`
+      // 更新当前 store 中的用户头像（立刻驱动视图更新）
       this.user.avatar = avatar
-      userInfo.user.avatar = avatar
-      wsCache.set(CACHE_KEY.USER, userInfo)
+
+      // 同步更新本地缓存（容错处理，避免 userInfo 为空时报错）
+      const userInfo = wsCache.get(CACHE_KEY.USER)
+      if (userInfo && userInfo.user) {
+        userInfo.user.avatar = avatar
+        wsCache.set(CACHE_KEY.USER, userInfo)
+      }
     },
     async setUserNicknameAction(nickname: string) {
       const userInfo = wsCache.get(CACHE_KEY.USER)

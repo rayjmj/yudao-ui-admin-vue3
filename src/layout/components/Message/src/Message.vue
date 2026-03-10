@@ -5,6 +5,7 @@ import type { NotifyMessageVO } from '@/api/system/notify/message'
 import { parseNotifyBpmParams } from '@/api/system/notify/message'
 import { useUserStoreWithOut } from '@/store/modules/user'
 import { propTypes } from '@/utils/propTypes'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'Message' })
 
@@ -12,6 +13,7 @@ defineProps({
   color: propTypes.string.def('')
 })
 
+const { t } = useI18n()
 const { push } = useRouter()
 const userStore = useUserStoreWithOut()
 const activeName = ref('notice')
@@ -105,13 +107,13 @@ onMounted(() => {
         </ElBadge>
       </template>
       <ElTabs v-model="activeName">
-        <ElTabPane label="我的站内信" name="notice">
+        <ElTabPane :label="t('common.messageCenter.myInternalMessage')" name="notice">
           <el-scrollbar v-loading="listLoading" class="message-list">
             <template v-if="list.length === 0 && !listLoading">
               <div class="message-empty">
                 <Icon icon="ep:bell" :size="48" class="empty-icon" />
-                <span>暂无未读站内信</span>
-                <span class="empty-tip">审批等通知会在此显示</span>
+                <span>{{ t('common.messageCenter.emptyTitle') }}</span>
+                <span class="empty-tip">{{ t('common.messageCenter.emptySubTitle') }}</span>
               </div>
             </template>
             <template v-else v-for="item in list" :key="item.id">
@@ -130,7 +132,8 @@ onMounted(() => {
                   </span>
                   <div v-if="getBpmParams(item)" class="message-actions" @click.stop="goToApprove(item)">
                     <el-button link type="primary" size="small">
-                      <Icon icon="ep:edit" class="mr-4px" /> 去审批
+                      <Icon icon="ep:edit" class="mr-4px" />
+                      {{ t('common.messageCenter.goToApprove') }}
                     </el-button>
                   </div>
                 </div>
@@ -141,12 +144,31 @@ onMounted(() => {
       </ElTabs>
       <!-- 更多 -->
       <div style="margin-top: 10px; text-align: right">
-        <XButton preIcon="ep:view" title="查看全部" type="primary" @click="goMyList" />
+        <XButton
+          preIcon="ep:view"
+          :title="t('common.messageCenter.viewAll')"
+          type="primary"
+          @click="goMyList"
+        />
       </div>
     </ElPopover>
   </div>
 </template>
 <style lang="scss" scoped>
+.message {
+  display: flex;
+  align-items: center;
+  height: var(--top-tool-height);
+
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+}
+
 .message-list {
   display: flex;
   min-height: 200px;

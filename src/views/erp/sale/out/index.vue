@@ -1,4 +1,5 @@
 <template>
+  <div>
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form
@@ -8,21 +9,21 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="出库单号" prop="no">
+      <el-form-item :label="t('erp.sale.out.no')" prop="no">
         <el-input
           v-model="queryParams.no"
-          placeholder="请输入出库单号"
+          :placeholder="t('erp.sale.out.noPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="产品" prop="productId">
+      <el-form-item :label="t('erp.sale.out.product')" prop="productId">
         <el-select
           v-model="queryParams.productId"
           clearable
           filterable
-          placeholder="请选择产品"
+          :placeholder="t('erp.sale.out.productPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -33,23 +34,23 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="出库时间" prop="outTime">
+      <el-form-item :label="t('erp.sale.out.outTime')" prop="outTime">
         <el-date-picker
           v-model="queryParams.outTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          :start-placeholder="t('erp.sale.out.outTimeStartPlaceholder')"
+          :end-placeholder="t('erp.sale.out.outTimeEndPlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="客户" prop="customerId">
+      <el-form-item :label="t('erp.sale.out.customer')" prop="customerId">
         <el-select
           v-model="queryParams.customerId"
           clearable
           filterable
-          placeholder="请选择供客户"
+          :placeholder="t('erp.sale.out.customerPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -60,12 +61,12 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="仓库" prop="warehouseId">
+      <el-form-item :label="t('erp.sale.out.warehouse')" prop="warehouseId">
         <el-select
           v-model="queryParams.warehouseId"
           clearable
           filterable
-          placeholder="请选择仓库"
+          :placeholder="t('erp.sale.out.warehousePlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -76,12 +77,12 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建人" prop="creator">
+      <el-form-item :label="t('erp.sale.out.creator')" prop="creator">
         <el-select
           v-model="queryParams.creator"
           clearable
           filterable
-          placeholder="请选择创建人"
+          :placeholder="t('erp.sale.out.creatorPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -92,21 +93,21 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="关联订单" prop="orderNo">
+      <el-form-item :label="t('erp.sale.out.orderNo')" prop="orderNo">
         <el-input
           v-model="queryParams.orderNo"
-          placeholder="请输入关联订单"
+          :placeholder="t('erp.sale.out.orderNoPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="结算账户" prop="accountId">
+      <el-form-item :label="t('erp.sale.out.account')" prop="accountId">
         <el-select
           v-model="queryParams.accountId"
           clearable
           filterable
-          placeholder="请选择结算账户"
+          :placeholder="t('erp.sale.out.accountPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -117,20 +118,25 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="收款状态" prop="receiptStatus">
+      <el-form-item :label="t('erp.sale.out.receiptStatus')" prop="receiptStatus">
         <el-select
           v-model="queryParams.receiptStatus"
-          placeholder="请选择有款状态"
+          :placeholder="t('erp.sale.out.receiptStatusPlaceholder')"
           clearable
           class="!w-240px"
         >
-          <el-option label="未收款" value="0" />
-          <el-option label="部分收款" value="1" />
-          <el-option label="全部收款" value="2" />
+          <el-option :label="t('erp.sale.out.receiptStatusNone')" value="0" />
+          <el-option :label="t('erp.sale.out.receiptStatusPart')" value="1" />
+          <el-option :label="t('erp.sale.out.receiptStatusAll')" value="2" />
         </el-select>
       </el-form-item>
-      <el-form-item label="审核状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
+      <el-form-item :label="t('erp.sale.out.auditStatus')" prop="status">
+        <el-select
+          v-model="queryParams.status"
+          :placeholder="t('erp.sale.out.statusPlaceholder')"
+          clearable
+          class="!w-240px"
+        >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.ERP_AUDIT_STATUS)"
             :key="dict.value"
@@ -139,25 +145,32 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
+      <el-form-item :label="t('erp.sale.out.remark')" prop="remark">
         <el-input
           v-model="queryParams.remark"
-          placeholder="请输入备注"
+          :placeholder="t('erp.sale.out.remarkPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" />
+          {{ t('common.search') }}
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" />
+          {{ t('common.reset') }}
+        </el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['erp:sale-out:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" />
+          {{ t('action.add') }}
         </el-button>
         <el-button
           type="success"
@@ -166,7 +179,8 @@
           :loading="exportLoading"
           v-hasPermi="['erp:sale-out:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" />
+          {{ t('common.export') }}
         </el-button>
         <el-button
           type="danger"
@@ -175,7 +189,8 @@
           v-hasPermi="['erp:sale-out:delete']"
           :disabled="selectionList.length === 0"
         >
-          <Icon icon="ep:delete" class="mr-5px" /> 删除
+          <Icon icon="ep:delete" class="mr-5px" />
+          {{ t('action.delete') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -190,37 +205,55 @@
       :show-overflow-tooltip="true"
       @selection-change="handleSelectionChange"
     >
-      <el-table-column width="30" label="选择" type="selection" />
-      <el-table-column min-width="180" label="出库单号" align="center" prop="no" />
-      <el-table-column label="产品信息" align="center" prop="productNames" min-width="200" />
-      <el-table-column label="客户" align="center" prop="customerName" />
+      <el-table-column width="30" :label="t('erp.sale.out.select')" type="selection" />
       <el-table-column
-        label="出库时间"
+        min-width="180"
+        :label="t('erp.sale.out.no')"
+        align="center"
+        prop="no"
+      />
+      <el-table-column
+        :label="t('erp.sale.out.productInfo')"
+        align="center"
+        prop="productNames"
+        min-width="200"
+      />
+      <el-table-column
+        :label="t('erp.sale.out.customerName')"
+        align="center"
+        prop="customerName"
+      />
+      <el-table-column
+        :label="t('erp.sale.out.outTime')"
         align="center"
         prop="outTime"
         :formatter="dateFormatter2"
         width="120px"
       />
-      <el-table-column label="创建人" align="center" prop="creatorName" />
       <el-table-column
-        label="总数量"
+        :label="t('erp.sale.out.creatorName')"
+        align="center"
+        prop="creatorName"
+      />
+      <el-table-column
+        :label="t('erp.sale.out.totalCount')"
         align="center"
         prop="totalCount"
         :formatter="erpCountTableColumnFormatter"
       />
       <el-table-column
-        label="应收金额"
+        :label="t('erp.sale.out.totalPrice')"
         align="center"
         prop="totalPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
-        label="已收金额"
+        :label="t('erp.sale.out.receiptPrice')"
         align="center"
         prop="receiptPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column label="未收金额" align="center">
+      <el-table-column :label="t('erp.sale.out.unReceiptPrice')" align="center">
         <template #default="scope">
           <span v-if="scope.row.receiptPrice === scope.row.totalPrice">0</span>
           <el-tag type="danger" v-else>
@@ -228,19 +261,25 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="审核状态" align="center" fixed="right" width="90" prop="status">
+      <el-table-column
+        :label="t('erp.sale.out.auditStatus')"
+        align="center"
+        fixed="right"
+        width="90"
+        prop="status"
+      >
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_AUDIT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" fixed="right" width="220">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="220">
         <template #default="scope">
           <el-button
             link
             @click="openForm('detail', scope.row.id)"
             v-hasPermi="['erp:sale-out:query']"
           >
-            详情
+            {{ t('common.detail') }}
           </el-button>
           <el-button
             link
@@ -249,7 +288,7 @@
             v-hasPermi="['erp:sale-out:update']"
             :disabled="scope.row.status === 20"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             link
@@ -258,7 +297,7 @@
             v-hasPermi="['erp:sale-out:update-status']"
             v-if="scope.row.status === 10"
           >
-            审批
+            {{ t('erp.sale.out.approve') }}
           </el-button>
           <el-button
             link
@@ -267,7 +306,7 @@
             v-hasPermi="['erp:sale-out:update-status']"
             v-else
           >
-            反审批
+            {{ t('erp.sale.out.unapprove') }}
           </el-button>
           <el-button
             link
@@ -275,7 +314,7 @@
             @click="handleDelete([scope.row.id])"
             v-hasPermi="['erp:sale-out:delete']"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -291,6 +330,7 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <SaleOutForm ref="formRef" @success="getList" />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -391,10 +431,18 @@ const handleDelete = async (ids: number[]) => {
 const handleUpdateStatus = async (id: number, status: number) => {
   try {
     // 审批的二次确认
-    await message.confirm(`确定${status === 20 ? '审批' : '反审批'}该出库吗？`)
+    await message.confirm(
+      t('common.confirmOperate', {
+        operate: status === 20 ? t('erp.sale.out.approve') : t('erp.sale.out.unapprove')
+      })
+    )
     // 发起审批
     await SaleOutApi.updateSaleOutStatus(id, status)
-    message.success(`${status === 20 ? '审批' : '反审批'}成功`)
+    message.success(
+      t('common.operateSuccess', {
+        operate: status === 20 ? t('erp.sale.out.approve') : t('erp.sale.out.unapprove')
+      })
+    )
     // 刷新列表
     await getList()
   } catch {}
@@ -408,7 +456,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await SaleOutApi.exportSaleOut(queryParams)
-    download.excel(data, '销售出库.xls')
+    download.excel(data, t('erp.sale.out.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

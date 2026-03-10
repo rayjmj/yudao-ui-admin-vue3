@@ -9,11 +9,11 @@
       label-width="100px"
     >
       <!-- 文件夹名（编辑权限时隐藏） -->
-      <el-form-item v-if="formType !== 'permission'" label="文件夹名" prop="name">
+      <el-form-item v-if="formType !== 'permission'" :label="t('cloud.folderForm.folderName')" prop="name">
         <el-input
           ref="inputRef"
           v-model="formData.name"
-          placeholder="请输入文件夹名称"
+          :placeholder="t('cloud.folderForm.folderNamePlaceholder')"
           maxlength="50"
           show-word-limit
           @keyup.enter="submitForm"
@@ -22,21 +22,21 @@
 
       <!-- 部门空间显示可见范围设置 -->
       <template v-if="showVisibleScope">
-        <el-form-item label="可见范围" prop="visibleScope">
+        <el-form-item :label="t('cloud.folderForm.visibleScope')" prop="visibleScope">
           <el-radio-group v-model="formData.visibleScope" @change="handleVisibleScopeChange">
-            <el-radio :label="1">全部门可见</el-radio>
-            <el-radio :label="2">指定人员可见</el-radio>
-            <el-radio :label="3">仅自己可见</el-radio>
+            <el-radio :label="1">{{ t('cloud.folderForm.visibleAllDept') }}</el-radio>
+            <el-radio :label="2">{{ t('cloud.folderForm.visibleCustomUser') }}</el-radio>
+            <el-radio :label="3">{{ t('cloud.folderForm.visibleSelf') }}</el-radio>
           </el-radio-group>
         </el-form-item>
 
         <!-- 指定人员选择 - 使用多选下拉 -->
-        <el-form-item v-if="formData.visibleScope === 2" label="选择人员" prop="visibleUserIds">
+        <el-form-item v-if="formData.visibleScope === 2" :label="t('cloud.folderForm.selectUserLabel')" prop="visibleUserIds">
           <!-- 管理员可以选择部门 -->
           <div v-if="isAdmin" class="dept-selector">
             <el-select
               v-model="selectDeptId"
-              placeholder="选择部门筛选"
+              :placeholder="t('cloud.folderForm.selectDeptPlaceholder')"
               filterable
               clearable
               style="width: 100%; margin-bottom: 8px"
@@ -54,7 +54,7 @@
             v-model="formData.visibleUserIds"
             multiple
             filterable
-            placeholder="搜索并选择人员"
+            :placeholder="t('cloud.folderForm.selectUserPlaceholder')"
             style="width: 100%"
             :filter-method="filterUsers"
             @visible-change="handleUserSelectVisibleChange"
@@ -72,7 +72,7 @@
       <!-- 子文件夹提示 -->
       <el-alert
         v-if="isSubFolder && isDeptSpace && formType === 'create'"
-        title="子文件夹将自动继承父文件夹的权限设置"
+        :title="t('cloud.folderForm.inheritTip')"
         type="info"
         :closable="false"
         show-icon
@@ -80,14 +80,15 @@
       />
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取消</el-button>
-      <el-button type="primary" :loading="formLoading" @click="submitForm">确定</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
+      <el-button type="primary" :loading="formLoading" @click="submitForm">{{ t('common.ok') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script lang="ts" setup>
 import { ref, reactive, computed, nextTick } from 'vue'
+import { ElMessage } from 'element-plus'
 import { ElForm, ElInput } from 'element-plus'
 import type { CloudFolderVO, CloudFolderCreateReqVO, CloudFolderUpdateReqVO } from '@/api/infra/cloud/types'
 import * as CloudFolderApi from '@/api/infra/cloud/folder'
@@ -95,8 +96,11 @@ import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import { SPACE_TYPE } from '@/utils/cloudDrive/constants'
 import { checkPermi } from '@/utils/permission'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'CloudFolderForm' })
+
+const { t } = useI18n()
 
 const emit = defineEmits<{
   (e: 'success'): void
@@ -156,11 +160,11 @@ const showVisibleScope = computed(() => {
 // 表单校验规则（只在提交时校验，trigger 设为空数组禁用自动校验）
 const formRules = reactive({
   name: [
-    { required: true, message: '请输入文件夹名称', trigger: [] },
-    { min: 1, max: 50, message: '文件夹名称长度为 1-50 个字符', trigger: [] },
+    { required: true, message: t('cloud.folderForm.nameRequired'), trigger: [] },
+    { min: 1, max: 50, message: t('cloud.folderForm.nameLengthLimit'), trigger: [] },
     {
       pattern: /^[^\\/:*?"<>|]+$/,
-      message: '文件夹名称不能包含 \\ / : * ? " < > |',
+      message: t('cloud.folderForm.nameInvalid'),
       trigger: []
     }
   ],
@@ -168,7 +172,7 @@ const formRules = reactive({
     {
       validator: (rule: any, value: any, callback: any) => {
         if (formData.value.visibleScope === 2 && (!value || value.length === 0)) {
-          callback(new Error('请至少选择一个人员'))
+          callback(new Error(t('cloud.folderForm.visibleUserRequired')))
         } else {
           callback()
         }
@@ -250,7 +254,7 @@ const handleSelectDeptChange = (deptId: number | null) => {
 // 打开创建对话框
 const openCreate = async (parentId: number | null, spaceType: number, deptId?: number | null) => {
   resetForm()
-  dialogTitle.value = '新建文件夹'
+  dialogTitle.value = t('cloud.folderForm.createTitle')
   formType.value = 'create'
   formData.value.parentId = parentId
   formData.value.spaceType = spaceType
@@ -279,7 +283,7 @@ const openCreate = async (parentId: number | null, spaceType: number, deptId?: n
 // 打开重命名对话框
 const openRename = (folder: CloudFolderVO) => {
   resetForm()
-  dialogTitle.value = '重命名'
+  dialogTitle.value = t('cloud.folderForm.renameTitle')
   formType.value = 'update'
   formData.value.id = folder.id
   formData.value.name = folder.name
@@ -339,14 +343,14 @@ const submitForm = async () => {
         }
       }
       await CloudFolderApi.createCloudFolder(data)
-      ElMessage.success('创建成功')
+      ElMessage.success(t('cloud.folderForm.createSuccess'))
     } else if (formType.value === 'update') {
       const data: CloudFolderUpdateReqVO = {
         id: formData.value.id,
         name: formData.value.name
       }
       await CloudFolderApi.updateCloudFolder(data)
-      ElMessage.success('重命名成功')
+      ElMessage.success(t('cloud.folderForm.renameSuccess'))
     } else if (formType.value === 'permission') {
       // 更新权限
       await CloudFolderApi.updateCloudFolderPermission({
@@ -354,7 +358,7 @@ const submitForm = async () => {
         visibleScope: formData.value.visibleScope,
         visibleUserIds: formData.value.visibleScope === 2 ? formData.value.visibleUserIds : []
       })
-      ElMessage.success('权限设置成功')
+      ElMessage.success(t('cloud.folderForm.permissionSuccess'))
     }
     dialogVisible.value = false
     emit('success')
@@ -366,7 +370,7 @@ const submitForm = async () => {
 // 打开权限编辑对话框
 const openEditPermission = async (folder: CloudFolderVO) => {
   resetForm()
-  dialogTitle.value = '权限设置'
+  dialogTitle.value = t('cloud.folderForm.permissionTitle')
   formType.value = 'permission'
   formData.value.id = folder.id
   formData.value.name = folder.name

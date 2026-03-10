@@ -2,20 +2,20 @@
   <div class="p-16px">
     <el-card shadow="never" class="mb-12px">
       <template #header>
-        <div class="font-600">映射完整性检查</div>
+        <div class="font-600">{{ t('dataease.mapping.integrityCheck') }}</div>
       </template>
       <el-descriptions :column="3" border>
-        <el-descriptions-item label="部门总数">{{ checkResp?.deptTotal ?? '-' }}</el-descriptions-item>
-        <el-descriptions-item label="部门已映射">{{ checkResp?.deptMapped ?? '-' }}</el-descriptions-item>
-        <el-descriptions-item label="部门未映射">{{ checkResp?.deptUnmapped ?? '-' }}</el-descriptions-item>
-        <el-descriptions-item label="角色总数">{{ checkResp?.roleTotal ?? '-' }}</el-descriptions-item>
-        <el-descriptions-item label="角色已映射">{{ checkResp?.roleMapped ?? '-' }}</el-descriptions-item>
-        <el-descriptions-item label="角色未映射">{{ checkResp?.roleUnmapped ?? '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="t('dataease.mapping.deptTotal')">{{ checkResp?.deptTotal ?? '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="t('dataease.mapping.deptMapped')">{{ checkResp?.deptMapped ?? '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="t('dataease.mapping.deptUnmapped')">{{ checkResp?.deptUnmapped ?? '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="t('dataease.mapping.roleTotal')">{{ checkResp?.roleTotal ?? '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="t('dataease.mapping.roleMapped')">{{ checkResp?.roleMapped ?? '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="t('dataease.mapping.roleUnmapped')">{{ checkResp?.roleUnmapped ?? '-' }}</el-descriptions-item>
       </el-descriptions>
       <div class="mt-10px">
-        <el-button type="primary" @click="loadAll">刷新检查</el-button>
+        <el-button type="primary" @click="loadAll">{{ t('dataease.mapping.refreshCheck') }}</el-button>
         <el-button type="success" @click="handleAutoGenerate" :loading="autoGenLoading">
-          自动生成映射
+          {{ t('dataease.mapping.autoGenerate') }}
         </el-button>
       </div>
     </el-card>
@@ -25,17 +25,17 @@
         <el-card shadow="never" class="mb-12px">
           <template #header>
             <div class="flex items-center justify-between">
-              <span class="font-600">组织映射</span>
-              <el-button type="primary" link @click="addOrgMapping">新增</el-button>
+              <span class="font-600">{{ t('dataease.mapping.orgMapping') }}</span>
+              <el-button type="primary" link @click="addOrgMapping">{{ t('common.add') }}</el-button>
             </div>
           </template>
           <el-table :data="orgMappings">
             <el-table-column prop="yudaoDeptId" label="yudaoDeptId" width="130" />
             <el-table-column prop="dataeaseOrgId" label="dataeaseOrgId" />
-            <el-table-column label="操作" width="180">
+            <el-table-column :label="t('common.operate')" width="180">
               <template #default="{ row }">
-                <el-button link type="primary" @click="editOrgMapping(row)">编辑</el-button>
-                <el-button link type="danger" @click="deleteOrg(row.id)">删除</el-button>
+                <el-button link type="primary" @click="editOrgMapping(row)">{{ t('common.edit') }}</el-button>
+                <el-button link type="danger" @click="deleteOrg(row.id)">{{ t('common.delete') }}</el-button>
               </template>
             </el-table-column>
           </el-table>
@@ -45,17 +45,17 @@
         <el-card shadow="never" class="mb-12px">
           <template #header>
             <div class="flex items-center justify-between">
-              <span class="font-600">角色映射</span>
-              <el-button type="primary" link @click="addRoleMapping">新增</el-button>
+              <span class="font-600">{{ t('dataease.mapping.roleMapping') }}</span>
+              <el-button type="primary" link @click="addRoleMapping">{{ t('common.add') }}</el-button>
             </div>
           </template>
           <el-table :data="roleMappings">
             <el-table-column prop="yudaoRoleId" label="yudaoRoleId" width="130" />
             <el-table-column prop="dataeaseRoleId" label="dataeaseRoleId" />
-            <el-table-column label="操作" width="180">
+            <el-table-column :label="t('common.operate')" width="180">
               <template #default="{ row }">
-                <el-button link type="primary" @click="editRoleMapping(row)">编辑</el-button>
-                <el-button link type="danger" @click="deleteRole(row.id)">删除</el-button>
+                <el-button link type="primary" @click="editRoleMapping(row)">{{ t('common.edit') }}</el-button>
+                <el-button link type="danger" @click="deleteRole(row.id)">{{ t('common.delete') }}</el-button>
               </template>
             </el-table-column>
           </el-table>
@@ -80,6 +80,8 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 
 defineOptions({ name: 'DataEaseMappingManage' })
 
+const { t } = useI18n() // 国际化
+
 const checkResp = ref<any>(null)
 const orgMappings = ref<any[]>([])
 const roleMappings = ref<any[]>([])
@@ -97,64 +99,64 @@ const loadAll = async () => {
 }
 
 const addOrgMapping = async () => {
-  const { value } = await ElMessageBox.prompt('请输入 yudaoDeptId,dataeaseOrgId', '新增组织映射', {
-    inputPlaceholder: '例如 10,org-100',
-    inputValidator: (v) => (v?.includes(',') ? true : '格式错误')
+  const { value } = await ElMessageBox.prompt(t('dataease.mapping.addOrgPrompt'), t('dataease.mapping.addOrgTitle'), {
+    inputPlaceholder: t('dataease.mapping.addOrgPlaceholder'),
+    inputValidator: (v) => (v?.includes(',') ? true : t('dataease.mapping.invalidFormat'))
   })
   const [deptId, orgId] = value.split(',')
   await saveDataEaseOrgMapping({ yudaoDeptId: Number(deptId), dataeaseOrgId: orgId.trim() })
-  ElMessage.success('保存成功')
+  ElMessage.success(t('dataease.mapping.saveSuccess'))
   await loadAll()
 }
 
 const editOrgMapping = async (row: any) => {
-  const { value } = await ElMessageBox.prompt('请输入 dataeaseOrgId', '编辑组织映射', {
+  const { value } = await ElMessageBox.prompt(t('dataease.mapping.editOrgPrompt'), t('dataease.mapping.editOrgTitle'), {
     inputValue: row.dataeaseOrgId
   })
   await saveDataEaseOrgMapping({ id: row.id, yudaoDeptId: row.yudaoDeptId, dataeaseOrgId: value })
-  ElMessage.success('保存成功')
+  ElMessage.success(t('dataease.mapping.saveSuccess'))
   await loadAll()
 }
 
 const deleteOrg = async (id: number) => {
-  await ElMessageBox.confirm('确认删除该组织映射？', '提示')
+  await ElMessageBox.confirm(t('dataease.mapping.confirmDeleteOrg'), t('common.confirmTitle'))
   await deleteDataEaseOrgMapping(id)
-  ElMessage.success('删除成功')
+  ElMessage.success(t('common.delSuccess'))
   await loadAll()
 }
 
 const addRoleMapping = async () => {
-  const { value } = await ElMessageBox.prompt('请输入 yudaoRoleId,dataeaseRoleId', '新增角色映射', {
-    inputPlaceholder: '例如 100,role-analyst',
-    inputValidator: (v) => (v?.includes(',') ? true : '格式错误')
+  const { value } = await ElMessageBox.prompt(t('dataease.mapping.addRolePrompt'), t('dataease.mapping.addRoleTitle'), {
+    inputPlaceholder: t('dataease.mapping.addRolePlaceholder'),
+    inputValidator: (v) => (v?.includes(',') ? true : t('dataease.mapping.invalidFormat'))
   })
   const [roleId, dataeaseRoleId] = value.split(',')
   await saveDataEaseRoleMapping({ yudaoRoleId: Number(roleId), dataeaseRoleId: dataeaseRoleId.trim() })
-  ElMessage.success('保存成功')
+  ElMessage.success(t('dataease.mapping.saveSuccess'))
   await loadAll()
 }
 
 const editRoleMapping = async (row: any) => {
-  const { value } = await ElMessageBox.prompt('请输入 dataeaseRoleId', '编辑角色映射', {
+  const { value } = await ElMessageBox.prompt(t('dataease.mapping.editRolePrompt'), t('dataease.mapping.editRoleTitle'), {
     inputValue: row.dataeaseRoleId
   })
   await saveDataEaseRoleMapping({ id: row.id, yudaoRoleId: row.yudaoRoleId, dataeaseRoleId: value })
-  ElMessage.success('保存成功')
+  ElMessage.success(t('dataease.mapping.saveSuccess'))
   await loadAll()
 }
 
 const deleteRole = async (id: number) => {
-  await ElMessageBox.confirm('确认删除该角色映射？', '提示')
+  await ElMessageBox.confirm(t('dataease.mapping.confirmDeleteRole'), t('common.confirmTitle'))
   await deleteDataEaseRoleMapping(id)
-  ElMessage.success('删除成功')
+  ElMessage.success(t('common.delSuccess'))
   await loadAll()
 }
 
 const handleAutoGenerate = async () => {
   try {
     await ElMessageBox.confirm(
-      '将根据当前组织架构和角色自动生成映射：部门→DataEase组织1，管理员类角色→组织管理员(ID 1)，其他角色→普通用户(ID 2)。已存在的映射会被覆盖，是否继续？',
-      '自动生成映射',
+      t('dataease.mapping.confirmAutoGenerate'),
+      t('dataease.mapping.autoGenerateTitle'),
       { type: 'info' }
     )
   } catch {
@@ -166,10 +168,15 @@ const handleAutoGenerate = async () => {
     checkResp.value = resp
     await loadAll()
     ElMessage.success(
-      `生成完成：部门 ${resp.deptMapped}/${resp.deptTotal}，角色 ${resp.roleMapped}/${resp.roleTotal}`
+      t('dataease.mapping.autoGenerateDone', {
+        deptMapped: resp.deptMapped,
+        deptTotal: resp.deptTotal,
+        roleMapped: resp.roleMapped,
+        roleTotal: resp.roleTotal
+      })
     )
   } catch (e: any) {
-    ElMessage.error(e?.message || '自动生成失败')
+    ElMessage.error(e?.message || t('dataease.mapping.autoGenerateFailed'))
   } finally {
     autoGenLoading.value = false
   }
@@ -177,7 +184,7 @@ const handleAutoGenerate = async () => {
 
 onMounted(() => {
   loadAll().catch((e) => {
-    ElMessage.error(e?.message || '加载失败')
+    ElMessage.error(e?.message || t('dataease.mapping.loadFailed'))
   })
 })
 </script>

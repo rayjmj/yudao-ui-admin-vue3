@@ -1,25 +1,25 @@
 <template>
   <div class="panel-tab__content">
     <div style="margin-top: 10px">
-      <span>类型：</span>
+      <span>{{ t('bpm.processDesigner.timeEvent.type') }}</span>
       <el-button-group>
         <el-button size="mini" :type="type === 'time' ? 'primary' : ''" @click="setType('time')"
-          >时间</el-button
+          >{{ t('bpm.processDesigner.timeEvent.typeTime') }}</el-button
         >
         <el-button
           size="mini"
           :type="type === 'duration' ? 'primary' : ''"
           @click="setType('duration')"
-          >持续</el-button
+          >{{ t('bpm.processDesigner.timeEvent.typeDuration') }}</el-button
         >
         <el-button size="mini" :type="type === 'cycle' ? 'primary' : ''" @click="setType('cycle')"
-          >循环</el-button
+          >{{ t('bpm.processDesigner.timeEvent.typeCycle') }}</el-button
         >
       </el-button-group>
       <el-icon v-if="valid" color="green" style="margin-left: 8px"><CircleCheckFilled /></el-icon>
     </div>
     <div style="margin-top: 10px; display: flex; align-items: center">
-      <span>条件：</span>
+      <span>{{ t('bpm.processDesigner.timeEvent.condition') }}</span>
       <el-input
         v-model="condition"
         :placeholder="placeholder"
@@ -29,7 +29,7 @@
         @blur="updateNode"
       >
         <template #suffix>
-          <el-tooltip v-if="!valid" content="格式错误" placement="top">
+          <el-tooltip v-if="!valid" :content="t('bpm.processDesigner.timeEvent.formatError')" placement="top">
             <el-icon color="orange"><WarningFilled /></el-icon>
           </el-tooltip>
           <el-tooltip :content="helpText" placement="top">
@@ -70,53 +70,58 @@
     <!-- 时间选择器 -->
     <el-dialog
       v-model="showDatePicker"
-      title="选择时间"
+      :title="t('bpm.processDesigner.timeEvent.selectTime')"
       width="400px"
       @close="showDatePicker = false"
     >
       <el-date-picker
         v-model="dateValue"
         type="datetime"
-        placeholder="选择日期时间"
+        :placeholder="t('bpm.processDesigner.timeEvent.selectDateTime')"
         style="width: 100%"
         @change="onDateChange"
       />
       <template #footer>
-        <el-button @click="showDatePicker = false">取消</el-button>
-        <el-button type="primary" @click="onDateConfirm">确定</el-button>
+        <el-button @click="showDatePicker = false">{{ t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="onDateConfirm">{{ t('common.ok') }}</el-button>
       </template>
     </el-dialog>
     <!-- 持续时长选择器 -->
     <el-dialog
       v-model="showDurationDialog"
-      title="时间配置"
+      :title="t('bpm.processDesigner.timeEvent.timeConfig')"
       width="600px"
       @close="showDurationDialog = false"
     >
       <DurationConfig :value="condition" @change="onDurationChange" />
       <template #footer>
-        <el-button @click="showDurationDialog = false">取消</el-button>
-        <el-button type="primary" @click="onDurationConfirm">确定</el-button>
+        <el-button @click="showDurationDialog = false">{{ t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="onDurationConfirm">{{ t('common.ok') }}</el-button>
       </template>
     </el-dialog>
     <!-- 循环配置器 -->
     <el-dialog
       v-model="showCycleDialog"
-      title="时间配置"
+      :title="t('bpm.processDesigner.timeEvent.timeConfig')"
       width="800px"
       @close="showCycleDialog = false"
     >
       <CycleConfig :value="condition" @change="onCycleChange" />
       <template #footer>
-        <el-button @click="showCycleDialog = false">取消</el-button>
-        <el-button type="primary" @click="onCycleConfirm">确定</el-button>
+        <el-button @click="showCycleDialog = false">{{ t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="onCycleConfirm">{{ t('common.ok') }}</el-button>
       </template>
     </el-dialog>
     <!-- 帮助说明 -->
-    <el-dialog v-model="showHelp" title="格式说明" width="600px" @close="showHelp = false">
+    <el-dialog
+      v-model="showHelp"
+      :title="t('bpm.processDesigner.timeEvent.formatHelpTitle')"
+      width="600px"
+      @close="showHelp = false"
+    >
       <div v-html="helpHtml"></div>
       <template #footer>
-        <el-button @click="showHelp = false">关闭</el-button>
+        <el-button @click="showHelp = false">{{ t('common.close') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -128,8 +133,10 @@ import { CircleCheckFilled, WarningFilled, QuestionFilled } from '@element-plus/
 import DurationConfig from './DurationConfig.vue'
 import CycleConfig from './CycleConfig.vue'
 import { createListenerObject, updateElementExtensions } from '../../utils'
+import { useI18n } from '@/hooks/web/useI18n'
 const bpmnInstances = () => (window as any).bpmnInstances
 const props = defineProps({ businessObject: Object })
+const { t } = useI18n()
 const type = ref('time')
 const condition = ref('')
 const valid = ref(true)
@@ -141,25 +148,23 @@ const dateValue = ref(null)
 const bpmnElement = ref(null)
 
 const placeholder = computed(() => {
-  if (type.value === 'time') return '请输入时间'
-  if (type.value === 'duration') return '请输入持续时长'
-  if (type.value === 'cycle') return '请输入循环表达式'
+  if (type.value === 'time') return t('bpm.processDesigner.timeEvent.placeholderTime')
+  if (type.value === 'duration') return t('bpm.processDesigner.timeEvent.placeholderDuration')
+  if (type.value === 'cycle') return t('bpm.processDesigner.timeEvent.placeholderCycle')
   return ''
 })
 const helpText = computed(() => {
-  if (type.value === 'time') return '选择具体时间'
-  if (type.value === 'duration') return 'ISO 8601格式，如PT1H'
-  if (type.value === 'cycle') return 'CRON表达式或ISO 8601周期'
+  if (type.value === 'time') return t('bpm.processDesigner.timeEvent.helpTime')
+  if (type.value === 'duration') return t('bpm.processDesigner.timeEvent.helpDuration')
+  if (type.value === 'cycle') return t('bpm.processDesigner.timeEvent.helpCycle')
   return ''
 })
 const helpHtml = computed(() => {
   if (type.value === 'duration') {
-    return `指定定时器之前要等待多长时间。S表示秒，M表示分，D表示天；P表示时间段，T表示精确到时间的时间段。<br>
-    时间格式依然为ISO 8601格式，一年两个月三天四小时五分六秒内，可以写成P1Y2M3DT4H5M6S。<br>
-    P是开始标记，T是时间和日期分割标记，没有日期只有时间T是不能省去的，比如1小时执行一次应写成PT1H。`
+    return t('bpm.processDesigner.timeEvent.formatHelpDurationHtml')
   }
   if (type.value === 'cycle') {
-    return `支持CRON表达式（如0 0/30 * * * ?）或ISO 8601周期（如R3/PT10M）。`
+    return t('bpm.processDesigner.timeEvent.formatHelpCycleHtml')
   }
   return ''
 })

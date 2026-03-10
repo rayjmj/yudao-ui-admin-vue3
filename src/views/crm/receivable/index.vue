@@ -8,20 +8,20 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="回款编号" prop="no">
+      <el-form-item :label="t('crm.receivable.no')" prop="no">
         <el-input
           v-model="queryParams.no"
           class="!w-240px"
           clearable
-          placeholder="请输入回款编号"
+          :placeholder="t('crm.receivable.noPlaceholder')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="客户名称" prop="customerId">
+      <el-form-item :label="t('crm.receivable.customerName')" prop="customerId">
         <el-select
           v-model="queryParams.customerId"
           class="!w-240px"
-          placeholder="请选择客户"
+          :placeholder="t('crm.receivable.customerPlaceholder')"
           @keyup.enter="handleQuery"
         >
           <el-option
@@ -35,11 +35,11 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          {{ t('common.search') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('common.reset') }}
         </el-button>
         <el-button
           v-hasPermi="['crm:receivable:create']"
@@ -48,7 +48,7 @@
           @click="openForm('create')"
         >
           <Icon class="mr-5px" icon="ep:plus" />
-          新增
+          {{ t('action.add') }}
         </el-button>
         <el-button
           v-hasPermi="['crm:receivable:export']"
@@ -58,7 +58,7 @@
           @click="handleExport"
         >
           <Icon class="mr-5px" icon="ep:download" />
-          导出
+          {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -67,19 +67,30 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-tabs v-model="activeName" @tab-click="handleTabClick">
-      <el-tab-pane label="我负责的" name="1" />
-      <el-tab-pane label="我参与的" name="2" />
-      <el-tab-pane label="下属负责的" name="3" />
+      <el-tab-pane :label="t('crm.customer.tab.mine')" name="1" />
+      <el-tab-pane :label="t('crm.customer.tab.participate')" name="2" />
+      <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="回款编号" prop="no" width="180">
+      <el-table-column
+        align="center"
+        fixed="left"
+        :label="t('crm.receivable.no')"
+        prop="no"
+        width="180"
+      >
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.no }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户名称" prop="customerName" width="120">
+      <el-table-column
+        align="center"
+        :label="t('crm.receivable.customerName')"
+        prop="customerName"
+        width="120"
+      >
         <template #default="scope">
           <el-link
             :underline="false"
@@ -90,7 +101,12 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="合同编号" prop="contractNo" width="180">
+      <el-table-column
+        align="center"
+        :label="t('crm.receivable.contractNo')"
+        prop="contractNo"
+        width="180"
+      >
         <template #default="scope">
           <el-link
             :underline="false"
@@ -104,53 +120,79 @@
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
-        label="回款日期"
+        :label="t('crm.receivable.returnTime')"
         prop="returnTime"
         width="150px"
       />
       <el-table-column
         align="center"
-        label="回款金额(元)"
+        :label="t('crm.receivable.price')"
         prop="price"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column align="center" label="回款方式" prop="returnType" width="130px">
+      <el-table-column
+        align="center"
+        :label="t('crm.receivable.returnType')"
+        prop="returnType"
+        width="130px"
+      >
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
+      <el-table-column align="center" :label="t('crm.receivable.remark')" prop="remark" width="200" />
       <el-table-column
         align="center"
-        label="合同金额（元）"
+        :label="t('crm.receivable.contractAmount')"
         prop="contract.totalPrice"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="120" />
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
+      <el-table-column
+        align="center"
+        :label="t('crm.receivable.ownerUserName')"
+        prop="ownerUserName"
+        width="120"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.receivable.ownerUserDeptName')"
+        prop="ownerUserDeptName"
+        width="100px"
+      />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="更新时间"
+        :label="t('crm.receivable.updateTime')"
         prop="updateTime"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        :label="t('crm.receivable.createTime')"
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center" fixed="right" label="回款状态" prop="auditStatus" width="120">
+      <el-table-column
+        align="center"
+        :label="t('crm.receivable.creatorName')"
+        prop="creatorName"
+        width="120"
+      />
+      <el-table-column
+        align="center"
+        fixed="right"
+        :label="t('common.status')"
+        prop="auditStatus"
+        width="120"
+      >
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="180px">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="180px">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:receivable:update']"
@@ -158,7 +200,7 @@
             type="primary"
             @click="openForm('update', scope.row.id)"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             v-if="scope.row.auditStatus === 0"
@@ -167,7 +209,7 @@
             type="primary"
             @click="handleSubmit(scope.row)"
           >
-            提交审核
+            {{ t('crm.receivable.submitAudit') }}
           </el-button>
           <el-button
             v-else
@@ -176,7 +218,7 @@
             type="primary"
             @click="handleProcessDetail(scope.row)"
           >
-            查看审批
+            {{ t('crm.receivable.viewApproval') }}
           </el-button>
           <el-button
             v-hasPermi="['crm:receivable:delete']"
@@ -184,7 +226,7 @@
             type="danger"
             @click="handleDelete(scope.row.id)"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -281,9 +323,13 @@ const handleDelete = async (id: number) => {
 
 /** 提交审核 **/
 const handleSubmit = async (row: ReceivableApi.ReceivableVO) => {
-  await message.confirm(`您确定提交编号为【${row.no}】的回款审核吗？`)
+  await message.confirm(
+    t('crm.receivable.submitAuditConfirm', {
+      no: row.no
+    })
+  )
   await ReceivableApi.submitReceivable(row.id)
-  message.success('提交审核成功！')
+  message.success(t('crm.receivable.submitAuditSuccess'))
   await getList()
 }
 
@@ -316,7 +362,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await ReceivableApi.exportReceivable(queryParams)
-    download.excel(data, '回款.xls')
+    download.excel(data, t('crm.receivable.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

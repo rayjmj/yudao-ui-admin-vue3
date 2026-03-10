@@ -30,3 +30,15 @@ const toggleFullscreen = () => {
     />
   </div>
 </template>
+
+<style scoped lang="scss">
+$prefix-cls: #{$namespace}-screenfull;
+
+.#{$prefix-cls} {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+</style>

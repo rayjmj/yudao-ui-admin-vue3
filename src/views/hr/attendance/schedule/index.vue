@@ -8,10 +8,10 @@
       :inline="true"
       label-width="80px"
     >
-      <el-form-item label="考勤组" prop="groupId">
+      <el-form-item :label="t('hr.attendance.common.group')" prop="groupId">
         <el-select
           v-model="queryParams.groupId"
-          placeholder="请选择考勤组"
+          :placeholder="t('hr.attendance.schedule.groupPlaceholder')"
           clearable
           class="!w-240px"
           @change="handleGroupChange"
@@ -24,18 +24,20 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="月份" prop="month">
+      <el-form-item :label="t('hr.attendance.common.month')" prop="month">
         <el-date-picker
           v-model="queryParams.month"
           type="month"
-          placeholder="选择月份"
+          :placeholder="t('hr.attendance.schedule.monthPlaceholder')"
           value-format="YYYY-MM"
           class="!w-200px"
           @change="loadSchedule"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="loadSchedule"><Icon icon="ep:search" class="mr-5px" /> 查询</el-button>
+        <el-button @click="loadSchedule">
+          <Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}
+        </el-button>
         <el-button
           type="primary"
           plain
@@ -43,7 +45,7 @@
           v-hasPermi="['attendance:schedule:create']"
           :disabled="!queryParams.groupId"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 批量排班
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('hr.attendance.schedule.batchTitle') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -53,10 +55,10 @@
   <ContentWrap>
     <div v-loading="loading">
       <div v-if="!queryParams.groupId" class="text-center text-gray-400 py-40px">
-        请先选择考勤组
+        {{ t('hr.attendance.schedule.needGroupTip') }}
       </div>
-      <el-table v-else :data="scheduleRows" border :show-overflow-tooltip="true">
-        <el-table-column label="员工" prop="userName" width="120" fixed />
+        <el-table v-else :data="scheduleRows" border :show-overflow-tooltip="true">
+        <el-table-column :label="t('hr.attendance.record.user')" prop="userName" width="120" fixed />
         <el-table-column
           v-for="day in monthDays"
           :key="day"
@@ -81,20 +83,24 @@
   </ContentWrap>
 
   <!-- 批量排班弹窗 -->
-  <Dialog title="批量排班" v-model="batchVisible" width="600px">
+  <Dialog :title="t('hr.attendance.schedule.batchTitle')" v-model="batchVisible" width="600px">
     <el-form ref="batchFormRef" :model="batchForm" :rules="batchRules" label-width="100px">
-      <el-form-item label="日期范围" prop="dateRange">
+      <el-form-item :label="t('hr.attendance.schedule.dateRange')" prop="dateRange">
         <el-date-picker
           v-model="batchForm.dateRange"
           type="daterange"
           value-format="YYYY-MM-DD"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          :start-placeholder="t('hr.attendance.schedule.dateStartPlaceholder')"
+          :end-placeholder="t('hr.attendance.schedule.dateEndPlaceholder')"
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item label="班次" prop="shiftId">
-        <el-select v-model="batchForm.shiftId" placeholder="请选择班次" class="!w-1/1">
+      <el-form-item :label="t('hr.attendance.schedule.shift')" prop="shiftId">
+        <el-select
+          v-model="batchForm.shiftId"
+          :placeholder="t('hr.attendance.schedule.shiftPlaceholder')"
+          class="!w-1/1"
+        >
           <el-option
             v-for="item in shiftList"
             :key="item.id"
@@ -103,16 +109,20 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="适用人员" prop="userIds">
+      <el-form-item :label="t('hr.attendance.schedule.users')" prop="userIds">
         <el-input
           v-model="batchForm.userIdsStr"
-          placeholder="请输入人员 ID，用逗号分隔"
+          :placeholder="t('hr.attendance.schedule.userIdsPlaceholder')"
         />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitBatch" type="primary" :loading="batchLoading">确 定</el-button>
-      <el-button @click="batchVisible = false">取 消</el-button>
+      <el-button @click="submitBatch" type="primary" :loading="batchLoading">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="batchVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -125,6 +135,7 @@ import { AttendanceShiftApi, AttendanceShiftVO } from '@/api/attendance/shift'
 defineOptions({ name: 'AttendanceSchedule' })
 
 const message = useMessage()
+const { t } = useI18n()
 
 const loading = ref(false)
 const groupList = ref<any[]>([])
@@ -196,8 +207,8 @@ const batchForm = reactive({
   userIdsStr: ''
 })
 const batchRules = reactive({
-  dateRange: [{ required: true, message: '请选择日期范围', trigger: 'change' }],
-  shiftId: [{ required: true, message: '请选择班次', trigger: 'change' }]
+  dateRange: [{ required: true, message: t('hr.attendance.schedule.dateRangeRequired'), trigger: 'change' }],
+  shiftId: [{ required: true, message: t('hr.attendance.schedule.shiftRequired'), trigger: 'change' }]
 })
 const batchFormRef = ref()
 
@@ -231,7 +242,7 @@ const submitBatch = async () => {
       })
     }
     await AttendanceScheduleApi.batchCreateSchedule(records)
-    message.success('排班成功')
+    message.success(t('hr.attendance.schedule.batchSuccess'))
     batchVisible.value = false
     await loadSchedule()
   } finally {

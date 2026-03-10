@@ -1,6 +1,6 @@
 <template>
   <!-- 创建分享弹窗 -->
-  <Dialog v-model="dialogVisible" title="分享" width="500px">
+  <Dialog v-model="dialogVisible" :title="t('cloud.share.dialogTitle')" width="500px">
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -30,71 +30,71 @@
         style="margin-bottom: 20px"
       >
         <template #title>
-          内部分享：分享链接仅系统用户登录后可访问，且需要对该文件有查看权限
+          {{ t('cloud.share.internalShareTip') }}
         </template>
       </el-alert>
 
       <!-- 提取码设置 -->
-      <el-form-item label="提取码">
+      <el-form-item :label="t('cloud.share.passwordLabel')">
         <el-input
           v-model="formData.password"
-          placeholder="留空则无需提取码"
+          :placeholder="t('cloud.share.passwordPlaceholder')"
           style="width: 200px"
           maxlength="8"
         >
           <template #append>
-            <el-button @click="generatePassword">随机</el-button>
+            <el-button @click="generatePassword">{{ t('cloud.share.passwordRandom') }}</el-button>
           </template>
         </el-input>
       </el-form-item>
 
       <!-- 有效期设置 -->
-      <el-form-item label="有效期">
+      <el-form-item :label="t('cloud.share.expireLabel')">
         <el-radio-group v-model="expireType" @change="handleExpireTypeChange">
-          <el-radio value="forever">永久有效</el-radio>
-          <el-radio value="7days">7天</el-radio>
-          <el-radio value="30days">30天</el-radio>
-          <el-radio value="custom">自定义</el-radio>
+          <el-radio value="forever">{{ t('cloud.share.expireForever') }}</el-radio>
+          <el-radio value="7days">{{ t('cloud.share.expire7Days') }}</el-radio>
+          <el-radio value="30days">{{ t('cloud.share.expire30Days') }}</el-radio>
+          <el-radio value="custom">{{ t('cloud.share.expireCustom') }}</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item v-if="expireType === 'custom'" label="">
         <el-date-picker
           v-model="formData.expireTime"
           type="datetime"
-          placeholder="选择过期时间"
+          :placeholder="t('cloud.share.expireCustomPlaceholder')"
           :disabled-date="disabledDate"
         />
       </el-form-item>
     </el-form>
 
     <template #footer>
-      <el-button @click="dialogVisible = false">取消</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
       <el-button type="primary" :loading="formLoading" @click="submitForm">
-        创建分享
+        {{ t('cloud.share.createShare') }}
       </el-button>
     </template>
   </Dialog>
 
   <!-- 分享结果弹窗 -->
-  <Dialog v-model="resultDialogVisible" title="分享成功" width="500px">
+  <Dialog v-model="resultDialogVisible" :title="t('cloud.share.shareSuccessTitle')" width="500px">
     <div class="share-result-dialog">
       <div class="success-icon">
         <Icon icon="ep:circle-check-filled" :size="48" color="#67C23A" />
       </div>
-      <p class="success-text">分享链接已创建</p>
+      <p class="success-text">{{ t('cloud.share.shareSuccessText') }}</p>
 
       <el-form label-width="80px">
-        <el-form-item label="分享链接">
+        <el-form-item :label="t('cloud.share.shareLinkLabel')">
           <el-input v-model="shareResult.link" readonly>
             <template #append>
-              <el-button @click="copyLink">复制</el-button>
+              <el-button @click="copyLink">{{ t('cloud.share.copy') }}</el-button>
             </template>
           </el-input>
         </el-form-item>
-        <el-form-item v-if="shareResult.password" label="提取码">
+        <el-form-item v-if="shareResult.password" :label="t('cloud.share.passwordCopyLabel')">
           <el-input v-model="shareResult.password" readonly style="width: 150px">
             <template #append>
-              <el-button @click="copyPassword">复制</el-button>
+              <el-button @click="copyPassword">{{ t('cloud.share.copy') }}</el-button>
             </template>
           </el-input>
         </el-form-item>
@@ -102,27 +102,31 @@
 
       <div class="copy-all-btn">
         <el-button type="primary" size="large" @click="copyAll">
-          复制链接{{ shareResult.password ? '和提取码' : '' }}
+          {{ shareResult.password ? t('cloud.share.copyAll') : t('cloud.share.copyAllLinkOnly') }}
         </el-button>
       </div>
     </div>
 
     <template #footer>
-      <el-button type="primary" @click="resultDialogVisible = false">完成</el-button>
+      <el-button type="primary" @click="resultDialogVisible = false">{{ t('cloud.share.done') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script lang="ts" setup>
 import { ref, reactive, computed } from 'vue'
+import { ElMessage } from 'element-plus'
 import { ElForm } from 'element-plus'
 import type { CloudListItemVO, CloudShareCreateReqVO } from '@/api/infra/cloud/types'
 import * as CloudShareApi from '@/api/infra/cloud/share'
 import { SHARE_TYPE, RESOURCE_TYPE, generateSharePassword } from '@/utils/cloudDrive/constants'
 import { getFileIcon, getFileColor, FOLDER_ICON } from '@/utils/cloudDrive/icons'
 import { useClipboard } from '@vueuse/core'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'CloudShareDialog' })
+
+const { t } = useI18n()
 
 const emit = defineEmits<{
   (e: 'success'): void
@@ -152,7 +156,7 @@ const resourceInfo = computed(() => {
     name: resource.value.name,
     icon: isFolder ? FOLDER_ICON : getFileIcon(resource.value.extension || ''),
     color: isFolder ? '#E6A23C' : getFileColor(resource.value.extension || ''),
-    typeLabel: isFolder ? '文件夹' : '文件'
+    typeLabel: isFolder ? t('cloud.share.resourceTypeFolder') : t('cloud.share.resourceTypeFile')
   }
 })
 
@@ -259,14 +263,14 @@ const submitForm = async () => {
 // 复制链接
 const copyLink = async () => {
   await copy(shareResult.link)
-  ElMessage.success('链接已复制')
+  ElMessage.success(t('cloud.share.copyLinkSuccess'))
 }
 
 // 复制提取码
 const copyPassword = async () => {
   if (shareResult.password) {
     await copy(shareResult.password)
-    ElMessage.success('提取码已复制')
+    ElMessage.success(t('cloud.share.copyPasswordSuccess'))
   }
 }
 
@@ -274,10 +278,10 @@ const copyPassword = async () => {
 const copyAll = async () => {
   let text = shareResult.link
   if (shareResult.password) {
-    text += `\n提取码: ${shareResult.password}`
+    text += `\n${t('cloud.share.passwordCopyLabel')}: ${shareResult.password}`
   }
   await copy(text)
-  ElMessage.success('已复制到剪贴板')
+  ElMessage.success(t('cloud.share.copyAllSuccess'))
 }
 
 // 暴露方法

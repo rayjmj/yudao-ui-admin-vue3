@@ -9,37 +9,52 @@
     >
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入名称" />
+          <el-form-item :label="t('erp.sale.customer.name')" prop="name">
+            <el-input
+              v-model="formData.name"
+              :placeholder="t('erp.sale.customer.namePlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="联系人" prop="contact">
-            <el-input v-model="formData.contact" placeholder="请输入联系人" />
+          <el-form-item :label="t('erp.sale.customer.contact')" prop="contact">
+            <el-input
+              v-model="formData.contact"
+              :placeholder="t('erp.sale.customer.contactPlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="手机号码" prop="mobile">
-            <el-input v-model="formData.mobile" placeholder="请输入手机号码" />
+          <el-form-item :label="t('erp.sale.customer.mobile')" prop="mobile">
+            <el-input
+              v-model="formData.mobile"
+              :placeholder="t('erp.sale.customer.mobilePlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="联系电话" prop="telephone">
-            <el-input v-model="formData.telephone" placeholder="请输入联系电话" />
+          <el-form-item :label="t('erp.sale.customer.telephone')" prop="telephone">
+            <el-input
+              v-model="formData.telephone"
+              :placeholder="t('erp.sale.customer.telephonePlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="电子邮箱" prop="email">
-            <el-input v-model="formData.email" placeholder="请输入电子邮箱" />
+          <el-form-item :label="t('erp.sale.customer.email')" prop="email">
+            <el-input
+              v-model="formData.email"
+              :placeholder="t('erp.sale.customer.emailPlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="传真" prop="fax">
-            <el-input v-model="formData.fax" placeholder="请输入传真" />
+          <el-form-item :label="t('erp.sale.customer.fax')" prop="fax">
+            <el-input v-model="formData.fax" :placeholder="t('erp.sale.customer.faxPlaceholder')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="开启状态" prop="status">
+          <el-form-item :label="t('erp.sale.customer.status')" prop="status">
             <el-radio-group v-model="formData.status">
               <el-radio
                 v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -52,56 +67,76 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="排序" prop="sort">
+          <el-form-item :label="t('erp.sale.customer.sort')" prop="sort">
             <el-input-number
               v-model="formData.sort"
-              placeholder="请输入排序"
+              :placeholder="t('erp.sale.customer.sortPlaceholder')"
               class="!w-1/1"
               :precision="0"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="纳税人识别号" prop="taxNo">
-            <el-input v-model="formData.taxNo" placeholder="请输入纳税人识别号" />
+          <el-form-item :label="t('erp.sale.customer.taxNo')" prop="taxNo">
+            <el-input
+              v-model="formData.taxNo"
+              :placeholder="t('erp.sale.customer.taxNoPlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="税率(%)" prop="taxPercent">
+          <el-form-item :label="t('erp.sale.customer.taxPercent')" prop="taxPercent">
             <el-input-number
               v-model="formData.taxPercent"
               :min="0"
               :precision="2"
-              placeholder="请输入税率"
+              :placeholder="t('erp.sale.customer.taxPercentPlaceholder')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="开户行" prop="bankName">
-            <el-input v-model="formData.bankName" placeholder="请输入开户行" />
+          <el-form-item :label="t('erp.sale.customer.bankName')" prop="bankName">
+            <el-input
+              v-model="formData.bankName"
+              :placeholder="t('erp.sale.customer.bankNamePlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="开户账号" prop="bankAccount">
-            <el-input v-model="formData.bankAccount" placeholder="请输入开户账号" />
+          <el-form-item :label="t('erp.sale.customer.bankAccount')" prop="bankAccount">
+            <el-input
+              v-model="formData.bankAccount"
+              :placeholder="t('erp.sale.customer.bankAccountPlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="开户地址" prop="bankAddress">
-            <el-input v-model="formData.bankAddress" placeholder="请输入开户地址" />
+          <el-form-item :label="t('erp.sale.customer.bankAddress')" prop="bankAddress">
+            <el-input
+              v-model="formData.bankAddress"
+              :placeholder="t('erp.sale.customer.bankAddressPlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="24">
-          <el-form-item label="备注" prop="remark">
-            <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
+          <el-form-item :label="t('erp.sale.customer.remark')" prop="remark">
+            <el-input
+              type="textarea"
+              v-model="formData.remark"
+              :placeholder="t('erp.sale.customer.remarkPlaceholder')"
+            />
           </el-form-item>
         </el-col>
       </el-row>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -138,9 +173,9 @@ const formData = ref({
   bankAddress: undefined
 })
 const formRules = reactive({
-  name: [{ required: true, message: '客户名称不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '开启状态不能为空', trigger: 'blur' }],
-  sort: [{ required: true, message: '排序不能为空', trigger: 'blur' }]
+  name: [{ required: true, message: t('erp.sale.customer.nameRequired'), trigger: 'blur' }],
+  status: [{ required: true, message: t('erp.sale.customer.statusRequired'), trigger: 'blur' }],
+  sort: [{ required: true, message: t('erp.sale.customer.sortRequired'), trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 

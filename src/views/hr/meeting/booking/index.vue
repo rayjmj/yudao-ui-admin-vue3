@@ -2,7 +2,7 @@
   <ContentWrap class="meeting-merged">
     <!-- 顶部标题栏 -->
     <div class="meeting-header">
-      <span class="meeting-title">会议室</span>
+      <span class="meeting-title">{{ t('hr.meeting.meetingRoom') }}</span>
     </div>
 
     <!-- 日期选择：月年 + 左右箭头 + 星期 + 日期条 -->
@@ -17,8 +17,8 @@
           <Icon icon="ep:arrow-left" />
         </el-button>
         <div class="month-year">
-          <span class="month">{{ selectedMonth }}月</span>
-          <span class="year">{{ selectedYear }}年</span>
+          <span class="month">{{ selectedMonth }}{{ t('hr.meeting.month') }}</span>
+          <span class="year">{{ selectedYear }}{{ t('hr.meeting.year') }}</span>
         </div>
         <el-button
           link
@@ -51,21 +51,23 @@
 
     <!-- 预订状态图例 -->
     <div class="legend">
-      <span class="legend-item"><i class="box available"></i> 可预约</span>
-      <span class="legend-item"><i class="box booked"></i> 已预定</span>
-      <span class="legend-item"><i class="box pending"></i> 审核中</span>
-      <span class="legend-item"><i class="box mine"></i> 我的预定</span>
+      <span class="legend-item"><i class="box available"></i> {{ t('hr.meeting.legendAvailable') }}</span>
+      <span class="legend-item"><i class="box booked"></i> {{ t('hr.meeting.legendBooked') }}</span>
+      <span class="legend-item"><i class="box pending"></i> {{ t('hr.meeting.legendPending') }}</span>
+      <span class="legend-item"><i class="box mine"></i> {{ t('hr.meeting.legendMine') }}</span>
     </div>
 
     <el-tabs v-model="activeTab" class="meeting-tabs">
       <!-- Tab：会议室（时间轴列表） -->
-      <el-tab-pane label="会议室" name="rooms">
+      <el-tab-pane :label="t('hr.meeting.meetingRoom')" name="rooms">
         <div v-loading="loadingRooms" class="room-list">
           <div v-for="room in roomList" :key="room.id" class="room-card">
             <div class="room-head">
               <span class="room-name">
                 {{ room.name }}
-                <el-tag v-if="room.needApproval" type="warning" class="ml-2">审核</el-tag>
+                <el-tag v-if="room.needApproval" type="warning" class="ml-2">
+                  {{ t('hr.meeting.pending') }}
+                </el-tag>
               </span>
               <span class="room-status">
                 <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="room.status" />
@@ -77,12 +79,12 @@
                 class="book-btn" 
                 @click="openBookDialog(room)"
               >
-                立即预定
+                {{ t('hr.meeting.nowBooking') }}
               </el-button>
             </div>
             <div class="room-meta">
               <Icon icon="ep:user" class="meta-icon" />
-              <span>可容纳 {{ room.capacity ?? 0 }} 人</span>
+              <span>{{ t('hr.meeting.canHold', { count: room.capacity ?? 0 }) }}</span>
             </div>
             <!-- 当日时间轴 8:00-23:00 -->
             <div class="timeline-wrap">
@@ -92,7 +94,7 @@
                 <span>18:00</span>
                 <span>23:00</span>
               </div>
-              <div class="timeline-bar" title="灰色为可预约时段">
+              <div class="timeline-bar" :title="t('hr.meeting.timeAxisTips')">
                 <div
                   v-for="seg in getRoomSegments(room.id)"
                   :key="seg.id"
@@ -108,7 +110,9 @@
                   >
                     <template #content>
                       <div class="segment-tooltip">
-                        <div class="segment-tooltip-title">{{ seg.title || '预约' }}</div>
+                        <div class="segment-tooltip-title">
+                          {{ seg.title || t('hr.meeting.nowBooking') }}
+                        </div>
                         <div class="segment-tooltip-time">{{ seg.timeText }}</div>
                         <div class="segment-tooltip-who">{{ seg.typeLabel }}</div>
                         <div v-if="seg.bookerName" class="segment-tooltip-booker">{{ seg.bookerName }}</div>
@@ -120,24 +124,41 @@
               </div>
             </div>
           </div>
-          <div v-if="roomList.length === 0 && !loadingRooms" class="empty-tip">暂无会议室</div>
+          <div v-if="roomList.length === 0 && !loadingRooms" class="empty-tip">
+            {{ t('hr.meeting.noRoomToday') }}
+          </div>
         </div>
       </el-tab-pane>
 
       <!-- Tab：我的预约 -->
-      <el-tab-pane label="我的预约" name="mine">
+      <el-tab-pane :label="t('hr.meeting.myBooking')" name="mine">
         <div class="my-list-wrap">
           <el-table v-loading="loadingMine" :data="listMine" stripe>
-            <el-table-column label="会议室" prop="roomName" width="120" />
-            <el-table-column label="会议主题" prop="title" min-width="140" show-overflow-tooltip />
-            <el-table-column label="开始时间" prop="startTime" :formatter="dateFormatter" width="180" />
-            <el-table-column label="结束时间" prop="endTime" :formatter="dateFormatter" width="180" />
-            <el-table-column label="状态" prop="status" width="90">
+            <el-table-column :label="t('hr.meeting.mineTab.room')" prop="roomName" width="120" />
+            <el-table-column
+              :label="t('hr.meeting.mineTab.subject')"
+              prop="title"
+              min-width="140"
+              show-overflow-tooltip
+            />
+            <el-table-column
+              :label="t('hr.meeting.mineTab.startTime')"
+              prop="startTime"
+              :formatter="dateFormatter"
+              width="180"
+            />
+            <el-table-column
+              :label="t('hr.meeting.mineTab.endTime')"
+              prop="endTime"
+              :formatter="dateFormatter"
+              width="180"
+            />
+            <el-table-column :label="t('hr.meeting.mineTab.status')" prop="status" width="90">
               <template #default="scope">
                 <el-tag :type="getStatusTagType(getEffectiveStatus(scope.row))">{{ getStatusLabel(getEffectiveStatus(scope.row)) }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column label="操作" width="140" fixed="right">
+            <el-table-column :label="t('common.operate')" width="140" fixed="right">
               <template #default="scope">
                 <el-button
                   v-if="canSignIn(scope.row)"
@@ -145,7 +166,7 @@
                   type="primary"
                   @click="handleSignInMine(scope.row)"
                 >
-                  签到
+                  {{ t('hr.meeting.mineTab.signIn') }}
                 </el-button>
                 <el-button
                   v-else-if="canCancel(scope.row)"
@@ -153,7 +174,7 @@
                   type="danger"
                   @click="handleCancelMine(scope.row)"
                 >
-                  取消
+                  {{ t('hr.meeting.mineTab.cancel') }}
                 </el-button>
                 <span v-else>-</span>
               </template>
@@ -170,62 +191,78 @@
     </el-tabs>
 
     <!-- 立即预定 弹窗 -->
-    <Dialog v-model="bookDialogVisible" title="立即预定" width="550px">
+    <Dialog v-model="bookDialogVisible" :title="t('hr.meeting.bookingDialogTitle')" width="550px">
       <el-form ref="bookFormRef" :model="bookForm" :rules="bookRules" label-width="90px">
-        <el-form-item label="会议室">
+        <el-form-item :label="t('hr.meeting.bookingForm.room')">
           <span>{{ bookForm.roomName }}</span>
         </el-form-item>
-        <el-form-item label="日期">
+        <el-form-item :label="t('hr.meeting.bookingForm.date')">
           <span>{{ bookForm.bookingDate }}</span>
         </el-form-item>
         
         <!-- 已占用时间段提示 -->
-        <el-form-item v-if="occupiedSlots.length > 0" label="已占用">
+        <el-form-item v-if="occupiedSlots.length > 0" :label="t('hr.meeting.bookedSlotsLabel')">
           <div class="occupied-slots-info">
             <div v-for="(slot, idx) in occupiedSlots" :key="idx" class="slot-item">
               <el-tag type="warning" size="small">
                 {{ formatTimeOnly(slot.startTime) }} - {{ formatTimeOnly(slot.endTime) }}
               </el-tag>
-              <span class="slot-title">{{ slot.title || '会议' }}</span>
+              <span class="slot-title">{{ slot.title || t('hr.meeting.defaultTitle') }}</span>
             </div>
           </div>
         </el-form-item>
-        <el-form-item v-else label="可预订">
-          <span style="color: #67c23a; font-size: 13px;">✓ 全天可预订</span>
+        <el-form-item v-else :label="t('hr.meeting.available')">
+          <span style="color: #67c23a; font-size: 13px;">
+            {{ t('hr.meeting.allDayAvailable') }}
+          </span>
         </el-form-item>
         
-        <el-form-item label="会议主题" prop="title">
-          <el-input v-model="bookForm.title" placeholder="请输入会议主题" maxlength="128" show-word-limit />
+        <el-form-item :label="t('hr.meeting.bookingForm.title')" prop="title">
+          <el-input
+            v-model="bookForm.title"
+            :placeholder="t('hr.meeting.bookingForm.titlePlaceholder')"
+            maxlength="128"
+            show-word-limit
+          />
         </el-form-item>
-        <el-form-item label="开始时间" prop="startTime">
+        <el-form-item :label="t('hr.meeting.bookingForm.startTime')" prop="startTime">
           <el-time-picker
             v-model="bookForm.startTime"
             value-format="HH:mm:ss"
             format="HH:mm"
-            placeholder="开始时间"
+            :placeholder="t('hr.meeting.bookingForm.startTimePlaceholder')"
             class="!w-full"
             :disabled-hours="disabledHours"
             :disabled-minutes="disabledMinutesStart"
           />
         </el-form-item>
-        <el-form-item label="结束时间" prop="endTime">
+        <el-form-item :label="t('hr.meeting.bookingForm.endTime')" prop="endTime">
           <el-time-picker
             v-model="bookForm.endTime"
             value-format="HH:mm:ss"
             format="HH:mm"
-            placeholder="结束时间"
+            :placeholder="t('hr.meeting.bookingForm.endTimePlaceholder')"
             class="!w-full"
             :disabled-hours="disabledHours"
             :disabled-minutes="disabledMinutesEnd"
           />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="bookForm.remark" type="textarea" placeholder="选填" :rows="2" />
+        <el-form-item :label="t('hr.meeting.bookingForm.remark')" prop="remark">
+          <el-input
+            v-model="bookForm.remark"
+            type="textarea"
+            :placeholder="t('hr.meeting.bookingForm.remarkPlaceholder')"
+            :rows="2"
+          />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="bookDialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="bookSubmitting" @click="submitBook">确定</el-button>
+        <el-button @click="bookDialogVisible = false">
+          {{ t('common.cancel') }}
+        </el-button>
+        <el-button type="primary" :loading="bookSubmitting" @click="submitBook">
+          {{ t('common.ok') }}
+        </el-button>
       </template>
     </Dialog>
   </ContentWrap>
@@ -247,8 +284,9 @@ defineOptions({ name: 'HrMeetingMerged' })
 const message = useMessage()
 const userStore = useUserStore()
 const currentUserId = computed(() => userStore.getUser?.id ?? 0)
+const { t } = useI18n()
 
-const weekdays = ['日', '一', '二', '三', '四', '五', '六']
+const weekdays = computed(() => (t('hr.meeting.weekdays') as unknown as string[]) || ['日', '一', '二', '三', '四', '五', '六'])
 
 const selectedDate = ref(formatDateForPicker(new Date()))
 const selectedMonth = computed(() => {
@@ -344,7 +382,11 @@ function formatSegmentTime(start: string, end: string): string {
 
 function getRoomSegments(roomId: number) {
   const list = bookingsByRoom.value[roomId] ?? []
-  const typeLabels: Record<string, string> = { mine: '我的预定', pending: '审核中', booked: '已预定' }
+  const typeLabels: Record<string, string> = {
+    mine: t('hr.meeting.mine'),
+    pending: t('hr.meeting.pending'),
+    booked: t('hr.meeting.booked')
+  }
   let idx = 0
   return list
     .filter((b) => b.status !== 0)
@@ -431,9 +473,9 @@ const bookForm = ref({
   remark: ''
 })
 const bookRules = {
-  title: [{ required: true, message: '请输入会议主题', trigger: 'blur' }],
-  startTime: [{ required: true, message: '请选择开始时间', trigger: 'change' }],
-  endTime: [{ required: true, message: '请选择结束时间', trigger: 'change' }]
+  title: [{ required: true, message: t('hr.meeting.bookingForm.titleRequired'), trigger: 'blur' }],
+  startTime: [{ required: true, message: t('hr.meeting.bookingForm.startTimeRequired'), trigger: 'change' }],
+  endTime: [{ required: true, message: t('hr.meeting.bookingForm.endTimeRequired'), trigger: 'change' }]
 }
 
 const occupiedSlots = computed(() => {
@@ -442,7 +484,7 @@ const occupiedSlots = computed(() => {
   return list.filter(b => b.status !== 0).map(b => ({
     startTime: b.startTime,
     endTime: b.endTime,
-    title: b.title || '会议'
+    title: b.title || t('hr.meeting.mineTab.subject')
   }))
 })
 
@@ -503,7 +545,7 @@ async function submitBook() {
   await bookFormRef.value?.validate()
   const v = bookForm.value
   if (!v.roomId || !v.bookingDate || !v.startTime || !v.endTime) {
-    console.error('表单数据不完整:', v)
+    console.error('form data incomplete:', v)
     return
   }
   
@@ -514,18 +556,18 @@ async function submitBook() {
   const now = new Date()
   
   if (startTime < now) {
-    message.error('不能预约过去的时间')
+    message.error(t('hr.meeting.booking.cannotBookPast'))
     return
   }
   
-  console.log('提交预订参数:', { roomId: v.roomId, title: v.title, startTime: startStr, endTime: endStr })
+  console.log('submit booking params:', { roomId: v.roomId, title: v.title, startTime: startStr, endTime: endStr })
   
   // 转换为时间戳（毫秒）- 后端期望接收时间戳格式
   const startTimestamp = startTime.getTime()
   const endTimestamp = new Date(endStr).getTime()
   
   if (endTimestamp <= startTimestamp) {
-    message.error('结束时间须晚于开始时间')
+    message.error(t('hr.meeting.booking.endTimeAfterStart'))
     return
   }
   bookSubmitting.value = true
@@ -537,16 +579,16 @@ async function submitBook() {
       endTime: endTimestamp,      // 发送时间戳
       remark: v.remark?.trim() || undefined
     }
-    console.log('请求创建预约（时间戳格式）:', payload)
+    console.log('create booking payload:', payload)
     const result = await MeetingBookingApi.create(payload)
-    console.log('创建预约成功，返回:', result)
-    message.success('预订成功')
+    console.log('create booking success:', result)
+    message.success(t('hr.meeting.booking.success'))
     bookDialogVisible.value = false
     await loadRoomsAndBookings()
     await getListMine()
   } catch (e: any) {
-    console.error('预订失败:', e)
-    message.error(e?.message || e?.msg || '预订失败')
+    console.error('booking failed:', e)
+    message.error(e?.message || e?.msg || t('hr.meeting.booking.fail'))
   } finally {
     bookSubmitting.value = false
   }
@@ -558,13 +600,13 @@ const totalMine = ref(0)
 const queryParamsMine = reactive({ pageNo: 1, pageSize: 10 })
 
 const BOOKING_STATUS_OPTIONS = [
-  { label: '已取消', value: 0 },
-  { label: '已预约', value: 1 },
-  { label: '已签到', value: 2 },
-  { label: '已结束', value: 3 }
+  { label: t('hr.meeting.bookingStatus.canceled'), value: 0 },
+  { label: t('hr.meeting.bookingStatus.booked'), value: 1 },
+  { label: t('hr.meeting.bookingStatus.signedIn'), value: 2 },
+  { label: t('hr.meeting.bookingStatus.finished'), value: 3 }
 ]
 const getStatusLabel = (status: number) =>
-  BOOKING_STATUS_OPTIONS.find((o) => o.value === status)?.label ?? '未知'
+  BOOKING_STATUS_OPTIONS.find((o) => o.value === status)?.label ?? t('hr.meeting.bookingStatus.unknown')
 const getStatusTagType = (status: number): '' | 'success' | 'warning' | 'info' | 'danger' => {
   const m: Record<number, '' | 'success' | 'warning' | 'info' | 'danger'> = {
     0: 'info',
@@ -625,9 +667,9 @@ const getListMine = async () => {
 const handleCancelMine = async (row: MeetingBookingVO) => {
   if (!canCancel(row)) return
   try {
-    await message.delConfirm('确定取消该预约吗？')
+    await message.delConfirm(t('hr.meeting.mineTab.confirmCancel'))
     await MeetingBookingApi.cancel(row.id!)
-    message.success('已取消')
+    message.success(t('hr.meeting.mineTab.cancelSuccess'))
     await getListMine()
     if (activeTab.value === 'rooms') await loadRoomsAndBookings()
   } catch {}
@@ -637,11 +679,11 @@ const handleSignInMine = async (row: MeetingBookingVO) => {
   if (!canSignIn(row)) return
   try {
     await MeetingBookingApi.signIn(row.id!)
-    message.success('签到成功')
+    message.success(t('hr.meeting.mineTab.signInSuccess'))
     await getListMine()
     if (activeTab.value === 'rooms') await loadRoomsAndBookings()
   } catch (e: any) {
-    message.error(e?.message || e?.msg || '签到失败')
+    message.error(e?.message || e?.msg || t('hr.meeting.mineTab.signInFail'))
   }
 }
 

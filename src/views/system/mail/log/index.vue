@@ -91,8 +91,8 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button
           type="success"
           plain
@@ -198,6 +198,7 @@ import MailLogDetail from './MailLogDetail.vue'
 defineOptions({ name: 'SystemMailLog' })
 
 const message = useMessage() // 消息弹窗
+const { t } = useI18n()
 
 const loading = ref(false) // 列表的加载中
 const total = ref(0) // 列表的总页数
@@ -249,7 +250,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await MailLogApi.exportMailLog(queryParams)
-    download.excel(data, '邮件日志.xls')
+    download.excel(data, t('system.mail.log.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

@@ -8,26 +8,32 @@
       label-width="120px"
     >
       <el-alert
-        title="Z Night角膜塑形镜订单"
+        :title="t('crm.order.znight.formAlertTitle')"
         type="success"
-        description="夜戴型角膜塑形镜，用于近视矫正，需要精确的验配参数"
+        :description="t('crm.order.znight.formAlertDesc')"
         show-icon
         :closable="false"
         class="mb-15px"
       />
       <el-row>
         <el-col :span="8">
-          <el-form-item label="订单编号" prop="no">
-            <el-input disabled v-model="formData.no" placeholder="保存时自动生成" />
+          <el-form-item :label="t('crm.order.no')" prop="no">
+            <el-input
+              disabled
+              v-model="formData.no"
+              :placeholder="t('crm.order.form.noPlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="订单类型" prop="type">
-            <el-tag type="success" size="large">Z Night订单</el-tag>
+          <el-form-item :label="t('crm.order.type')" prop="type">
+            <el-tag type="success" size="large">
+              {{ t('crm.order.typeZNight') }}
+            </el-tag>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="负责人" prop="ownerUserId">
+          <el-form-item :label="t('crm.order.ownerUserName')" prop="ownerUserId">
             <el-select
               v-model="formData.ownerUserId"
               :disabled="formType !== 'create'"
@@ -45,10 +51,10 @@
       </el-row>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="客户名称" prop="customerId">
+          <el-form-item :label="t('crm.order.customerName')" prop="customerId">
             <el-select
               v-model="formData.customerId"
-              placeholder="请选择客户"
+              :placeholder="t('crm.order.customerNamePlaceholder')"
               class="w-1/1"
               filterable
               @change="handleCustomerChange"
@@ -63,11 +69,11 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="联系人" prop="contactId">
+          <el-form-item :label="t('crm.order.contactName')" prop="contactId">
             <el-select
               v-model="formData.contactId"
               :disabled="!formData.customerId"
-              placeholder="请选择联系人"
+              :placeholder="t('crm.order.form.contactPlaceholder')"
               class="w-1/1"
             >
               <el-option
@@ -80,10 +86,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="下单日期" prop="orderDate">
+          <el-form-item :label="t('crm.order.orderDate')" prop="orderDate">
             <el-date-picker
               v-model="formData.orderDate"
-              placeholder="选择下单日期"
+              :placeholder="t('crm.order.form.orderDatePlaceholder')"
               type="date"
               value-format="x"
               class="!w-1/1"
@@ -93,10 +99,10 @@
       </el-row>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="交货日期" prop="deliveryDate">
+          <el-form-item :label="t('crm.order.deliveryDate')" prop="deliveryDate">
             <el-date-picker
               v-model="formData.deliveryDate"
-              placeholder="选择交货日期"
+              :placeholder="t('crm.order.form.deliveryDatePlaceholder')"
               type="date"
               value-format="x"
               class="!w-1/1"
@@ -104,22 +110,30 @@
           </el-form-item>
         </el-col>
         <el-col :span="16">
-          <el-form-item label="收货地址" prop="deliveryAddress">
-            <el-input v-model="formData.deliveryAddress" placeholder="请输入收货地址" />
+          <el-form-item :label="t('crm.order.form.deliveryAddress')" prop="deliveryAddress">
+            <el-input
+              v-model="formData.deliveryAddress"
+              :placeholder="t('crm.order.form.deliveryAddressPlaceholder')"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">
-          <el-form-item label="备注" prop="remark">
-            <el-input v-model="formData.remark" placeholder="请输入备注" type="textarea" :rows="2" />
+          <el-form-item :label="t('crm.order.remark')" prop="remark">
+            <el-input
+              v-model="formData.remark"
+              :placeholder="t('crm.order.form.remarkPlaceholder')"
+              type="textarea"
+              :rows="2"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <!-- 产品列表 - Z Night特殊参数 -->
       <ContentWrap>
         <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane label="Z Night镜片参数" name="product">
+          <el-tab-pane :label="t('crm.order.znight.productTab')" name="product">
             <ZNightProductForm
               ref="productFormRef"
               :products="formData.products"
@@ -130,7 +144,7 @@
       </ContentWrap>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="产品总金额" prop="totalProductPrice">
+          <el-form-item :label="t('crm.order.form.totalProductPrice')" prop="totalProductPrice">
             <el-input
               disabled
               v-model="formData.totalProductPrice"
@@ -139,10 +153,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="整单折扣（%）" prop="discountPercent">
+          <el-form-item :label="t('crm.order.form.discountPercent')" prop="discountPercent">
             <el-input-number
               v-model="formData.discountPercent"
-              placeholder="请输入整单折扣"
+              :placeholder="t('crm.order.form.discountPercentPlaceholder')"
               controls-position="right"
               :min="0"
               :max="100"
@@ -152,7 +166,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="订单总金额" prop="totalPrice">
+          <el-form-item :label="t('crm.order.totalPrice')" prop="totalPrice">
             <el-input
               disabled
               v-model="formData.totalPrice"
@@ -163,8 +177,12 @@
       </el-row>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">保存</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">
+        {{ t('common.save') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -202,9 +220,15 @@ const formData = ref({
   products: []
 })
 const formRules = reactive({
-  customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
-  orderDate: [{ required: true, message: '下单日期不能为空', trigger: 'blur' }],
-  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }]
+  customerId: [
+    { required: true, message: t('crm.order.form.rules.customerRequired'), trigger: 'blur' }
+  ],
+  orderDate: [
+    { required: true, message: t('crm.order.form.rules.orderDateRequired'), trigger: 'blur' }
+  ],
+  ownerUserId: [
+    { required: true, message: t('crm.order.form.rules.ownerRequired'), trigger: 'blur' }
+  ]
 })
 const formRef = ref()
 const userOptions = ref<UserApi.UserVO[]>([])
@@ -232,7 +256,8 @@ watch(
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
-  dialogTitle.value = type === 'create' ? '新增Z Night订单' : '编辑Z Night订单'
+  dialogTitle.value =
+    type === 'create' ? t('crm.order.znight.dialogTitleCreate') : t('crm.order.znight.dialogTitleUpdate')
   formType.value = type
   resetForm()
   if (id) {

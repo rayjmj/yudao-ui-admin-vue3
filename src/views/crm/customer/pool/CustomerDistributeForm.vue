@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" title="分配客户">
+  <Dialog v-model="dialogVisible" :title="t('crm.customer.distribute.title')">
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -7,7 +7,7 @@
       :rules="formRules"
       label-width="100px"
     >
-      <el-form-item label="负责人" prop="ownerUserId">
+      <el-form-item :label="t('crm.customer.ownerUserName')" prop="ownerUserId">
         <el-select v-model="formData.ownerUserId" class="w-1/1">
           <el-option
             v-for="item in userOptions"
@@ -19,8 +19,12 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -40,7 +44,13 @@ const formData = ref({
   ownerUserId: undefined
 })
 const formRules = reactive({
-  ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }]
+  ownerUserId: [
+    {
+      required: true,
+      message: t('crm.customer.ownerUserRequired'),
+      trigger: 'blur'
+    }
+  ]
 })
 const formRef = ref() // 表单 Ref
 
@@ -65,7 +75,7 @@ const submitForm = async () => {
   formLoading.value = true
   try {
     await CustomerApi.distributeCustomer([formData.value.id], formData.value.ownerUserId)
-    message.success('分配客户成功')
+    message.success(t('crm.customer.distribute.success'))
     dialogVisible.value = false
     // 发送操作成功的事件
     emit('success')

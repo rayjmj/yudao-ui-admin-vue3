@@ -4,7 +4,9 @@
       <div>
         <el-col>
           <el-row>
-            <span class="text-xl font-bold">第 {{ receivablePlan.period }} 期</span>
+            <span class="text-xl font-bold">
+              {{ t('crm.receivablePlan.headerTitle', { period: receivablePlan.period }) }}
+            </span>
           </el-row>
         </el-col>
       </div>
@@ -16,17 +18,19 @@
   </div>
   <ContentWrap class="mt-10px">
     <el-descriptions :column="5" direction="vertical">
-      <el-descriptions-item label="客户名称">
+      <el-descriptions-item :label="t('crm.receivablePlan.customerName')">
         {{ receivablePlan.customerName }}
       </el-descriptions-item>
-      <el-descriptions-item label="合同编号">{{ receivablePlan.contractNo }}</el-descriptions-item>
-      <el-descriptions-item label="计划回款金额">
+      <el-descriptions-item :label="t('crm.receivablePlan.contractNo')">
+        {{ receivablePlan.contractNo }}
+      </el-descriptions-item>
+      <el-descriptions-item :label="t('crm.receivablePlan.planAmount')">
         {{ erpPriceInputFormatter(receivablePlan.price) }}
       </el-descriptions-item>
-      <el-descriptions-item label="计划回款日期">
+      <el-descriptions-item :label="t('crm.receivablePlan.planReturnTime')">
         {{ formatDate(receivablePlan.returnTime) }}
       </el-descriptions-item>
-      <el-descriptions-item label="实际回款金额">
+      <el-descriptions-item :label="t('crm.receivablePlan.actualAmount')">
         <el-text v-if="receivablePlan.receivable">
           {{ erpPriceInputFormatter(receivablePlan.receivable.price) }}
         </el-text>
@@ -39,6 +43,8 @@
 import * as ReceivablePlanApi from '@/api/crm/receivable/plan'
 import { formatDate } from '@/utils/formatTime'
 import { erpPriceInputFormatter } from '@/utils'
+
+const { t } = useI18n()
 
 const { receivablePlan } = defineProps<{ receivablePlan: ReceivablePlanApi.ReceivablePlanVO }>()
 </script>

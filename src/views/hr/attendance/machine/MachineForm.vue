@@ -8,17 +8,29 @@
       v-loading="formLoading"
     >
       <!-- 基本信息 -->
-      <el-divider content-position="left">基本信息</el-divider>
-      <el-form-item label="设备名称" prop="name">
-        <el-input v-model="formData.name" placeholder="如：前台人脸识别机" />
+      <el-divider content-position="left">{{ t('hr.attendance.machine.form.baseInfo') }}</el-divider>
+      <el-form-item :label="t('hr.attendance.machine.form.deviceName')" prop="name">
+        <el-input
+          v-model="formData.name"
+          :placeholder="t('hr.attendance.machine.form.deviceNamePlaceholder')"
+        />
       </el-form-item>
-      <el-form-item label="设备序列号" prop="serialNumber">
-        <el-input v-model="formData.serialNumber" placeholder="设备出厂 SN 编号" :disabled="formType === 'update'" />
+      <el-form-item :label="t('hr.attendance.machine.form.deviceSerial')" prop="serialNumber">
+        <el-input
+          v-model="formData.serialNumber"
+          :placeholder="t('hr.attendance.machine.form.deviceSerialPlaceholder')"
+          :disabled="formType === 'update'"
+        />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="设备品牌" prop="brand">
-            <el-select v-model="formData.brand" placeholder="请选择品牌" class="!w-1/1" @change="onBrandChange">
+          <el-form-item :label="t('hr.attendance.machine.form.deviceBrand')" prop="brand">
+            <el-select
+              v-model="formData.brand"
+              :placeholder="t('common.selectText')"
+              class="!w-1/1"
+              @change="onBrandChange"
+            >
               <el-option
                 v-for="dict in getStrDictOptions(DICT_TYPE.ATTENDANCE_MACHINE_BRAND)"
                 :key="dict.value"
@@ -29,8 +41,12 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="设备类型" prop="deviceType">
-            <el-select v-model="formData.deviceType" placeholder="请选择类型" class="!w-1/1">
+          <el-form-item :label="t('hr.attendance.machine.form.deviceType')" prop="deviceType">
+            <el-select
+              v-model="formData.deviceType"
+              :placeholder="t('common.selectText')"
+              class="!w-1/1"
+            >
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.ATTENDANCE_MACHINE_TYPE)"
                 :key="dict.value"
@@ -41,16 +57,25 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="所属考勤组" prop="groupId">
-        <el-select v-model="formData.groupId" placeholder="请选择考勤组" clearable class="!w-1/1">
+      <el-form-item :label="t('hr.attendance.machine.form.group')" prop="groupId">
+        <el-select
+          v-model="formData.groupId"
+          :placeholder="t('hr.attendance.machine.form.groupPlaceholder')"
+          clearable
+          class="!w-1/1"
+        >
           <el-option v-for="item in groupList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
 
       <!-- 数据同步配置 -->
-      <el-divider content-position="left">数据同步配置</el-divider>
-      <el-form-item label="同步协议" prop="syncProtocol">
-        <el-select v-model="formData.syncProtocol" placeholder="请选择同步协议" class="!w-1/1">
+      <el-divider content-position="left">{{ t('hr.attendance.machine.form.syncConfig') }}</el-divider>
+      <el-form-item :label="t('hr.attendance.machine.form.syncProtocol')" prop="syncProtocol">
+        <el-select
+          v-model="formData.syncProtocol"
+          :placeholder="t('hr.attendance.machine.form.syncProtocol')"
+          class="!w-1/1"
+        >
           <el-option v-for="opt in protocolOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
         </el-select>
       </el-form-item>
@@ -62,56 +87,79 @@
 
       <el-row :gutter="20" v-if="showDeviceConnection">
         <el-col :span="14">
-          <el-form-item label="设备地址" prop="deviceAddress">
-            <el-input v-model="formData.deviceAddress" placeholder="设备 IP 地址" />
+          <el-form-item :label="t('hr.attendance.machine.form.deviceAddress')" prop="deviceAddress">
+            <el-input
+              v-model="formData.deviceAddress"
+              :placeholder="t('hr.attendance.machine.form.deviceAddressPlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="10">
-          <el-form-item label="端口" prop="devicePort">
+          <el-form-item :label="t('hr.attendance.machine.form.devicePort')" prop="devicePort">
             <el-input-number v-model="formData.devicePort" :min="1" :max="65535" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item v-if="showDeviceConnection" label="通信密码" prop="commPassword">
-        <el-input v-model="formData.commPassword" placeholder="设备通信密钥（中控默认为 0）" />
+      <el-form-item v-if="showDeviceConnection" :label="t('hr.attendance.machine.form.commPassword')" prop="commPassword">
+        <el-input
+          v-model="formData.commPassword"
+          :placeholder="t('hr.attendance.machine.form.commPasswordPlaceholder')"
+        />
       </el-form-item>
-      <el-form-item label="员工映射" prop="userMappingType">
+      <el-form-item :label="t('hr.attendance.machine.form.userMapping')" prop="userMappingType">
         <el-radio-group v-model="formData.userMappingType">
-          <el-radio value="user_id">用户 ID（设备上录入系统用户 ID）</el-radio>
-          <el-radio value="work_no">工号（设备上录入员工工号）</el-radio>
+          <el-radio value="user_id">{{ t('hr.attendance.machine.form.mappingUserId') }}</el-radio>
+          <el-radio value="work_no">{{ t('hr.attendance.machine.form.mappingWorkNo') }}</el-radio>
         </el-radio-group>
       </el-form-item>
 
       <!-- 安装信息 -->
-      <el-divider content-position="left">安装信息</el-divider>
-      <el-form-item label="安装位置" prop="location">
-        <el-input v-model="formData.location" placeholder="如：A栋1楼大厅前台" />
+      <el-divider content-position="left">{{ t('hr.attendance.machine.form.installInfo') }}</el-divider>
+      <el-form-item :label="t('hr.attendance.machine.form.installLocation')" prop="location">
+        <el-input
+          v-model="formData.location"
+          :placeholder="t('hr.attendance.machine.form.installLocationPlaceholder')"
+        />
       </el-form-item>
-      <el-form-item label="IP 地址" prop="ipAddress">
-        <el-input v-model="formData.ipAddress" placeholder="设备局域网 IP 地址" />
+      <el-form-item :label="t('hr.attendance.machine.form.ipAddress')" prop="ipAddress">
+        <el-input
+          v-model="formData.ipAddress"
+          :placeholder="t('hr.attendance.machine.form.ipAddressPlaceholder')"
+        />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="经度" prop="longitude">
+          <el-form-item :label="t('hr.attendance.machine.form.longitude')" prop="longitude">
             <el-input-number v-model="formData.longitude" :precision="6" :step="0.000001" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="纬度" prop="latitude">
+          <el-form-item :label="t('hr.attendance.machine.form.latitude')" prop="latitude">
             <el-input-number v-model="formData.latitude" :precision="6" :step="0.000001" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="固件版本" prop="firmwareVersion">
-        <el-input v-model="formData.firmwareVersion" placeholder="设备固件版本号" />
+      <el-form-item :label="t('hr.attendance.machine.form.firmwareVersion')" prop="firmwareVersion">
+        <el-input
+          v-model="formData.firmwareVersion"
+          :placeholder="t('hr.attendance.machine.form.firmwareVersionPlaceholder')"
+        />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" placeholder="请输入备注" />
+      <el-form-item :label="t('hr.attendance.machine.form.remark')" prop="remark">
+        <el-input
+          v-model="formData.remark"
+          type="textarea"
+          :placeholder="t('hr.attendance.machine.form.remark')"
+        />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -150,10 +198,10 @@ const formData = ref<any>({
   remark: undefined
 })
 const formRules = reactive({
-  name: [{ required: true, message: '设备名称不能为空', trigger: 'blur' }],
-  serialNumber: [{ required: true, message: '设备序列号不能为空', trigger: 'blur' }],
-  deviceType: [{ required: true, message: '设备类型不能为空', trigger: 'change' }],
-  brand: [{ required: true, message: '设备品牌不能为空', trigger: 'change' }]
+  name: [{ required: true, message: t('hr.attendance.machine.form.nameRequired'), trigger: 'blur' }],
+  serialNumber: [{ required: true, message: t('hr.attendance.machine.form.serialRequired'), trigger: 'blur' }],
+  deviceType: [{ required: true, message: t('hr.attendance.machine.form.typeRequired'), trigger: 'change' }],
+  brand: [{ required: true, message: t('hr.attendance.machine.form.brandRequired'), trigger: 'change' }]
 })
 const formRef = ref()
 const groupList = ref<any[]>([])

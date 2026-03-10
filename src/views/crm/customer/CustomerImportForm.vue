@@ -1,8 +1,8 @@
 <!-- 客户导入窗口 -->
 <template>
-  <Dialog v-model="dialogVisible" title="客户导入" width="400">
+  <Dialog v-model="dialogVisible" :title="t('crm.customer.import.title')" width="400">
     <div class="flex items-center my-10px">
-      <span class="mr-10px">负责人</span>
+      <span class="mr-10px">{{ t('crm.customer.ownerUserName') }}</span>
       <el-select v-model="ownerUserId" class="!w-240px" clearable>
         <el-option
           v-for="item in userOptions"
@@ -24,28 +24,35 @@
       drag
     >
       <Icon icon="ep:upload" />
-      <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+      <div class="el-upload__text">
+        {{ t('crm.customer.import.uploadDragText') }}
+        <em>{{ t('crm.customer.import.uploadClickText') }}</em>
+      </div>
       <template #tip>
         <div class="el-upload__tip text-center">
           <div class="el-upload__tip">
             <el-checkbox v-model="updateSupport" />
-            是否更新已经存在的客户数据（“客户名称”重复）
+            {{ t('crm.customer.import.updateSupportLabel') }}
           </div>
-          <span>仅允许导入 xls、xlsx 格式文件。</span>
+          <span>{{ t('crm.customer.import.fileTypeLimit') }}</span>
           <el-link
             :underline="false"
             style="font-size: 12px; vertical-align: baseline"
             type="primary"
             @click="importTemplate"
           >
-            下载模板
+            {{ t('crm.customer.import.downloadTemplate') }}
           </el-link>
         </div>
       </template>
     </el-upload>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -58,6 +65,7 @@ import { useUserStore } from '@/store/modules/user'
 
 defineOptions({ name: 'CrmCustomerImportForm' })
 
+const { t } = useI18n()
 const message = useMessage() // 消息弹窗
 
 const dialogVisible = ref(false) // 弹窗的是否展示
@@ -81,7 +89,7 @@ defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 /** 提交表单 */
 const submitForm = async () => {
   if (fileList.value.length == 0) {
-    message.error('请上传文件')
+    message.error(t('crm.customer.import.uploadRequired'))
     return
   }
 
@@ -110,15 +118,21 @@ const submitFormSuccess = (response: any) => {
   }
   // 拼接提示语
   const data = response.data
-  let text = '上传成功数量：' + data.createCustomerNames.length + ';'
+  let text = t('crm.customer.import.createSuccessCount', {
+    count: data.createCustomerNames.length
+  })
   for (let customerName of data.createCustomerNames) {
     text += '< ' + customerName + ' >'
   }
-  text += '更新成功数量：' + data.updateCustomerNames.length + ';'
+  text += t('crm.customer.import.updateSuccessCount', {
+    count: data.updateCustomerNames.length
+  })
   for (const customerName of data.updateCustomerNames) {
     text += '< ' + customerName + ' >'
   }
-  text += '更新失败数量：' + Object.keys(data.failureCustomerNames).length + ';'
+  text += t('crm.customer.import.updateFailureCount', {
+    count: Object.keys(data.failureCustomerNames).length
+  })
   for (const customerName in data.failureCustomerNames) {
     text += '< ' + customerName + ': ' + data.failureCustomerNames[customerName] + ' >'
   }
@@ -131,7 +145,7 @@ const submitFormSuccess = (response: any) => {
 
 /** 上传错误提示 */
 const submitFormError = (): void => {
-  message.error('上传失败，请您重新上传！')
+  message.error(t('crm.customer.import.uploadFailed'))
   formLoading.value = false
 }
 
@@ -147,12 +161,12 @@ const resetForm = async () => {
 
 /** 文件数超出提示 */
 const handleExceed = (): void => {
-  message.error('最多只能上传一个文件！')
+  message.error(t('crm.customer.import.fileLimit'))
 }
 
 /** 下载模板操作 */
 const importTemplate = async () => {
   const res = await CustomerApi.importCustomerTemplate()
-  download.excel(res, '客户导入模版.xls')
+  download.excel(res, t('crm.customer.import.templateFileName'))
 }
 </script>

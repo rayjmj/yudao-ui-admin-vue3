@@ -35,8 +35,8 @@
       </template>
     </el-upload>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -48,6 +48,7 @@ import download from '@/utils/download'
 defineOptions({ name: 'SystemUserImportForm' })
 
 const message = useMessage() // 消息弹窗
+const { t } = useI18n()
 
 const dialogVisible = ref(false) // 弹窗的是否展示
 const formLoading = ref(false) // 表单的加载中
@@ -70,7 +71,7 @@ defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 /** 提交表单 */
 const submitForm = async () => {
   if (fileList.value.length == 0) {
-    message.error('请上传文件')
+    message.error(t('system.user.import.uploadRequired'))
     return
   }
   // 提交请求
@@ -92,15 +93,15 @@ const submitFormSuccess = (response: any) => {
   }
   // 拼接提示语
   const data = response.data
-  let text = '上传成功数量：' + data.createUsernames.length + ';'
+  let text = t('system.user.import.uploadSuccessPrefix') + data.createUsernames.length + ';'
   for (let username of data.createUsernames) {
     text += '< ' + username + ' >'
   }
-  text += '更新成功数量：' + data.updateUsernames.length + ';'
+  text += t('system.user.import.updateSuccessPrefix') + data.updateUsernames.length + ';'
   for (const username of data.updateUsernames) {
     text += '< ' + username + ' >'
   }
-  text += '更新失败数量：' + Object.keys(data.failureUsernames).length + ';'
+  text += t('system.user.import.updateFailurePrefix') + Object.keys(data.failureUsernames).length + ';'
   for (const username in data.failureUsernames) {
     text += '< ' + username + ': ' + data.failureUsernames[username] + ' >'
   }
@@ -113,7 +114,7 @@ const submitFormSuccess = (response: any) => {
 
 /** 上传错误提示 */
 const submitFormError = (): void => {
-  message.error('上传失败，请您重新上传！')
+  message.error(t('system.user.import.uploadError'))
   formLoading.value = false
 }
 
@@ -127,12 +128,12 @@ const resetForm = async (): Promise<void> => {
 
 /** 文件数超出提示 */
 const handleExceed = (): void => {
-  message.error('最多只能上传一个文件！')
+  message.error(t('system.user.import.uploadExceed'))
 }
 
 /** 下载模板操作 */
 const importTemplate = async () => {
   const res = await UserApi.importUserTemplate()
-  download.excel(res, '用户导入模版.xls')
+  download.excel(res, t('system.user.import.templateFileName'))
 }
 </script>

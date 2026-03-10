@@ -234,7 +234,8 @@ const clear = () => {
           '#ee4f12',
           '#0096c7',
           '#9c27b0',
-          '#ff9800'
+          '#ff9800',
+          '#a3c8ff'
         ]"
         @change="setSystemTheme"
       />
@@ -251,7 +252,8 @@ const clear = () => {
           '#24292e',
           '#394664',
           '#009688',
-          '#383f45'
+          '#383f45',
+          '#dbe9ff'
         ]"
         @change="setHeaderTheme"
       />
@@ -269,7 +271,8 @@ const clear = () => {
             '#191b24',
             '#383f45',
             '#001628',
-            '#344058'
+            '#344058',
+            '#dbe9ff'
           ]"
           @change="setMenuTheme"
         />

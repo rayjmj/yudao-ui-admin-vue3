@@ -8,27 +8,27 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="商机名称" prop="name">
+      <el-form-item :label="t('crm.business.name')" prop="name">
         <el-input
           v-model="queryParams.name"
           class="!w-240px"
           clearable
-          placeholder="请输入商机名称"
+          :placeholder="t('crm.business.namePlaceholder')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          {{ t('common.search') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('common.reset') }}
         </el-button>
         <el-button v-hasPermi="['crm:business:create']" type="primary" @click="openForm('create')">
           <Icon class="mr-5px" icon="ep:plus" />
-          新增
+          {{ t('action.add') }}
         </el-button>
         <el-button
           v-hasPermi="['crm:business:export']"
@@ -38,7 +38,7 @@
           @click="handleExport"
         >
           <Icon class="mr-5px" icon="ep:download" />
-          导出
+          {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -47,19 +47,31 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-tabs v-model="activeName" @tab-click="handleTabClick">
-      <el-tab-pane label="我负责的" name="1" />
-      <el-tab-pane label="我参与的" name="2" />
-      <el-tab-pane label="下属负责的" name="3" />
+      <el-tab-pane :label="t('crm.customer.tab.mine')" name="1" />
+      <el-tab-pane :label="t('crm.customer.tab.participate')" name="2" />
+      <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="商机名称" prop="name" width="160">
+      <el-table-column
+        align="center"
+        fixed="left"
+        :label="t('crm.business.name')"
+        prop="name"
+        width="160"
+      >
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="left" label="客户名称" prop="customerName" width="120">
+      <el-table-column
+        align="center"
+        fixed="left"
+        :label="t('crm.customer.name')"
+        prop="customerName"
+        width="120"
+      >
         <template #default="scope">
           <el-link
             :underline="false"
@@ -73,64 +85,79 @@
       <el-table-column
         :formatter="erpPriceTableColumnFormatter"
         align="center"
-        label="商机金额（元）"
+        :label="t('crm.business.amount')"
         prop="totalPrice"
         width="140"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="预计成交日期"
+        :label="t('crm.business.expectedDealDate')"
         prop="dealTime"
         width="180px"
       />
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
+      <el-table-column align="center" :label="t('crm.business.remark')" prop="remark" width="200" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="下次联系时间"
+        :label="t('crm.business.nextContactTime')"
         prop="contactNextTime"
         width="180px"
       />
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="100px" />
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
+      <el-table-column
+        align="center"
+        :label="t('crm.business.ownerUserName')"
+        prop="ownerUserName"
+        width="100px"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.business.ownerUserDeptName')"
+        prop="ownerUserDeptName"
+        width="100px"
+      />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="最后跟进时间"
+        :label="t('crm.business.lastFollowUpTime')"
         prop="contactLastTime"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="更新时间"
+        :label="t('crm.business.updateTime')"
         prop="updateTime"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        :label="t('crm.business.createTime')"
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
+      <el-table-column
+        align="center"
+        :label="t('crm.business.creatorName')"
+        prop="creatorName"
+        width="100px"
+      />
       <el-table-column
         align="center"
         fixed="right"
-        label="商机状态组"
+        :label="t('crm.business.statusTypeName')"
         prop="statusTypeName"
         width="140"
       />
       <el-table-column
         align="center"
         fixed="right"
-        label="商机阶段"
+        :label="t('crm.business.statusName')"
         prop="statusName"
         width="120"
       />
-      <el-table-column align="center" fixed="right" label="操作" width="130px">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="130px">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:business:update']"
@@ -138,7 +165,7 @@
             type="primary"
             @click="openForm('update', scope.row.id)"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             v-hasPermi="['crm:business:delete']"
@@ -146,7 +173,7 @@
             type="danger"
             @click="handleDelete(scope.row.id)"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -258,7 +285,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await BusinessApi.exportBusiness(queryParams)
-    download.excel(data, '商机.xls')
+    download.excel(data, t('crm.business.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

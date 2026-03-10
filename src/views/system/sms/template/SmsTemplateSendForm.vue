@@ -31,8 +31,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -42,6 +42,7 @@ import * as SmsTemplateApi from '@/api/system/sms/smsTemplate'
 defineOptions({ name: 'SystemSmsTemplateSendForm' })
 
 const message = useMessage() // 消息弹窗
+const { t } = useI18n()
 
 const dialogVisible = ref(false) // 弹窗的是否展示
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
@@ -76,10 +77,17 @@ const open = async (id: number) => {
       obj[item] = '' // 给每个动态属性赋值，避免无法读取
       return obj
     }, {})
-    formRules.templateParams = data.params.reduce((obj, item) => {
-      obj[item] = { required: true, message: '参数 ' + item + ' 不能为空', trigger: 'blur' }
-      return obj
-    }, {})
+  formRules.templateParams = data.params.reduce((obj, item) => {
+    obj[item] = {
+      required: true,
+      message:
+        t('system.notify.send.paramRequiredPrefix') +
+        item +
+        t('system.notify.send.paramRequiredSuffix'),
+      trigger: 'blur'
+    }
+    return obj
+  }, {})
   } finally {
     formLoading.value = false
   }
@@ -98,7 +106,10 @@ const submitForm = async () => {
     const data = formData.value as SmsTemplateApi.SendSmsReqVO
     const logId = await SmsTemplateApi.sendSms(data)
     if (logId) {
-      message.success('提交发送成功！发送结果，见发送日志编号：' + logId)
+      message.success(
+        t('system.notify.send.sendSuccessWithLogIdPrefix') +
+          logId
+      )
     }
     dialogVisible.value = false
   } finally {

@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" title="IP 查询">
+  <Dialog v-model="dialogVisible" :title="t('system.area.queryIp')">
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -7,16 +7,16 @@
       :rules="formRules"
       label-width="80px"
     >
-      <el-form-item label="IP" prop="ip">
-        <el-input v-model="formData.ip" placeholder="请输入 IP 地址" />
+      <el-form-item :label="t('system.area.form.ip')" prop="ip">
+        <el-input v-model="formData.ip" :placeholder="t('system.area.form.ipPlaceholder')" />
       </el-form-item>
-      <el-form-item label="地址" prop="result">
-        <el-input v-model="formData.result" placeholder="展示查询 IP 结果" readonly />
+      <el-form-item :label="t('system.area.form.address')" prop="result">
+        <el-input v-model="formData.result" :placeholder="t('system.area.form.resultPlaceholder')" readonly />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -25,6 +25,7 @@ import * as AreaApi from '@/api/system/area'
 
 defineOptions({ name: 'SystemAreaForm' })
 
+const { t } = useI18n()
 const message = useMessage() // 消息弹窗
 
 const dialogVisible = ref(false) // 弹窗的是否展示
@@ -34,7 +35,7 @@ const formData = ref({
   result: undefined
 })
 const formRules = reactive({
-  ip: [{ required: true, message: 'IP 地址不能为空', trigger: 'blur' }]
+  ip: [{ required: true, message: () => t('system.area.form.ipRequired'), trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 
@@ -55,7 +56,7 @@ const submitForm = async () => {
   formLoading.value = true
   try {
     formData.value.result = await AreaApi.getAreaByIp(formData.value.ip!.trim())
-    message.success('查询成功')
+    message.success(t('system.area.form.querySuccess'))
   } finally {
     formLoading.value = false
   }

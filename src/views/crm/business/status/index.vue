@@ -15,7 +15,7 @@
           @click="openForm('create')"
           v-hasPermi="['crm:business-status:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('action.add') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -24,24 +24,24 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="状态组名" align="center" prop="name" />
-      <el-table-column label="应用部门" align="center" prop="deptNames">
+      <el-table-column :label="t('crm.businessStatus.name')" align="center" prop="name" />
+      <el-table-column :label="t('crm.businessStatus.deptNames')" align="center" prop="deptNames">
         <template #default="scope">
           <span v-if="scope.row?.deptNames?.length > 0">
             {{ scope.row.deptNames.join(' ') }}
           </span>
-          <span v-else>全公司</span>
+          <span v-else>{{ t('crm.businessStatus.allDept') }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator" />
+      <el-table-column :label="t('crm.businessStatus.creator')" align="center" prop="creator" />
       <el-table-column
-        label="创建时间"
+        :label="t('crm.businessStatus.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center">
+      <el-table-column :label="t('common.operate')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -49,7 +49,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['crm:business-status:update']"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             link
@@ -57,7 +57,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['crm:business-status:delete']"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>

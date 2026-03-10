@@ -8,10 +8,10 @@
       :inline="true"
       label-width="80px"
     >
-      <el-form-item label="考勤组" prop="groupId">
+      <el-form-item :label="t('hr.attendance.common.group')" prop="groupId">
         <el-select
           v-model="queryParams.groupId"
-          placeholder="请选择考勤组"
+          :placeholder="t('hr.attendance.common.group')"
           clearable
           class="!w-200px"
         >
@@ -23,18 +23,22 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="月份" prop="month">
+      <el-form-item :label="t('hr.attendance.common.month')" prop="month">
         <el-date-picker
           v-model="queryParams.month"
           type="month"
-          placeholder="选择月份"
+          :placeholder="t('hr.attendance.report.monthPlaceholder')"
           value-format="YYYY-MM"
           class="!w-200px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 查询</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}
+        </el-button>
         <el-button
           type="success"
           plain
@@ -42,7 +46,7 @@
           v-hasPermi="['attendance:report:export']"
           :loading="exportLoading"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('hr.attendance.common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -55,38 +59,38 @@
       border
       :show-overflow-tooltip="true"
     >
-      <el-table-column label="员工" prop="userName" width="120" fixed />
-      <el-table-column label="部门" prop="deptName" width="120" />
-      <el-table-column label="应出勤(天)" align="center" prop="shouldDays" width="100" />
-      <el-table-column label="实出勤(天)" align="center" prop="actualDays" width="100" />
-      <el-table-column label="迟到(次)" align="center" prop="lateTimes" width="90">
+      <el-table-column :label="t('hr.attendance.report.user')" prop="userName" width="120" fixed />
+      <el-table-column :label="t('hr.attendance.report.dept')" prop="deptName" width="120" />
+      <el-table-column :label="t('hr.attendance.report.shouldDays')" align="center" prop="shouldDays" width="100" />
+      <el-table-column :label="t('hr.attendance.report.actualDays')" align="center" prop="actualDays" width="100" />
+      <el-table-column :label="t('hr.attendance.report.lateTimes')" align="center" prop="lateTimes" width="90">
         <template #default="scope">
           <span :class="{ 'text-red-500': scope.row.lateTimes > 0 }">{{ scope.row.lateTimes }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="早退(次)" align="center" prop="earlyTimes" width="90">
+      <el-table-column :label="t('hr.attendance.report.earlyTimes')" align="center" prop="earlyTimes" width="90">
         <template #default="scope">
           <span :class="{ 'text-red-500': scope.row.earlyTimes > 0 }">{{ scope.row.earlyTimes }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="缺卡(次)" align="center" prop="missTimes" width="90">
+      <el-table-column :label="t('hr.attendance.report.missTimes')" align="center" prop="missTimes" width="90">
         <template #default="scope">
           <span :class="{ 'text-red-500': scope.row.missTimes > 0 }">{{ scope.row.missTimes }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="旷工(天)" align="center" prop="absentDays" width="90">
+      <el-table-column :label="t('hr.attendance.report.absentDays')" align="center" prop="absentDays" width="90">
         <template #default="scope">
           <span :class="{ 'text-red-500': scope.row.absentDays > 0 }">{{ scope.row.absentDays }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="补卡(次)" align="center" prop="correctionTimes" width="90" />
-      <el-table-column label="外勤(次)" align="center" prop="outsideTimes" width="90" />
-      <el-table-column label="加班(h)" align="center" prop="overtimeHours" width="90" />
-      <el-table-column label="工作时长(h)" align="center" prop="totalWorkHours" width="110" />
-      <el-table-column label="出勤率" align="center" width="100">
+      <el-table-column :label="t('hr.attendance.report.correctionTimes')" align="center" prop="correctionTimes" width="90" />
+      <el-table-column :label="t('hr.attendance.report.outsideTimes')" align="center" prop="outsideTimes" width="90" />
+      <el-table-column :label="t('hr.attendance.report.overtimeHours')" align="center" prop="overtimeHours" width="90" />
+      <el-table-column :label="t('hr.attendance.report.workHours')" align="center" prop="totalWorkHours" width="110" />
+      <el-table-column :label="t('hr.attendance.report.attendanceRate')" align="center" width="100">
         <template #default="scope">
           <el-progress
-            :percentage="scope.row.shouldDays > 0 ? Math.round(scope.row.actualDays / scope.row.shouldDays * 100) : 0"
+            :percentage="scope.row.shouldDays > 0 ? Math.round((scope.row.actualDays / scope.row.shouldDays) * 100) : 0"
             :stroke-width="6"
             :color="scope.row.shouldDays > 0 && scope.row.actualDays / scope.row.shouldDays < 0.9 ? '#F56C6C' : '#67C23A'"
           />
@@ -104,6 +108,7 @@ import download from '@/utils/download'
 defineOptions({ name: 'AttendanceReport' })
 
 const message = useMessage()
+const { t } = useI18n()
 
 const loading = ref(false)
 const exportLoading = ref(false)
@@ -142,7 +147,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     exportLoading.value = true
     const data = await AttendanceDailyApi.exportDaily(queryParams)
-    download.excel(data, `考勤月报_${queryParams.month}.xls`)
+    download.excel(data, t('hr.attendance.report.exportFileName', { month: queryParams.month }))
   } catch {
   } finally {
     exportLoading.value = false

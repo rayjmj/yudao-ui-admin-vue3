@@ -8,11 +8,11 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="用户编号" prop="userId">
+      <el-form-item :label="t('ai.music.manager.userId')" prop="userId">
         <el-select
           v-model="queryParams.userId"
           clearable
-          placeholder="请输入用户编号"
+          :placeholder="t('ai.music.manager.userIdPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -23,19 +23,19 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="音乐名称" prop="title">
+      <el-form-item :label="t('ai.music.manager.title')" prop="title">
         <el-input
           v-model="queryParams.title"
-          placeholder="请输入音乐名称"
+          :placeholder="t('ai.music.manager.titlePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="音乐状态" prop="status">
+      <el-form-item :label="t('ai.music.manager.status')" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择音乐状态"
+          :placeholder="t('ai.music.manager.statusPlaceholder')"
           clearable
           class="!w-240px"
         >
@@ -47,10 +47,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="生成模式" prop="generateMode">
+      <el-form-item :label="t('ai.music.manager.generateMode')" prop="generateMode">
         <el-select
           v-model="queryParams.generateMode"
-          placeholder="请选择生成模式"
+          :placeholder="t('ai.music.manager.generateModePlaceholder')"
           clearable
           class="!w-240px"
         >
@@ -62,21 +62,21 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item :label="t('ai.music.manager.createTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          :start-placeholder="t('ai.music.manager.createTimeStartPlaceholder')"
+          :end-placeholder="t('ai.music.manager.createTimeEndPlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="是否发布" prop="publicStatus">
+      <el-form-item :label="t('ai.music.manager.publicStatus')" prop="publicStatus">
         <el-select
           v-model="queryParams.publicStatus"
-          placeholder="请选择是否发布"
+          :placeholder="t('ai.music.manager.publicStatusPlaceholder')"
           clearable
           class="!w-240px"
         >
@@ -89,8 +89,12 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}
+        </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -98,20 +102,20 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="编号" align="center" prop="id" width="180" fixed="left" />
-      <el-table-column label="音乐名称" align="center" prop="title" width="180px" fixed="left" />
-      <el-table-column label="用户" align="center" prop="userId" width="180">
+      <el-table-column :label="t('ai.music.manager.table.id')" align="center" prop="id" width="180" fixed="left" />
+      <el-table-column :label="t('ai.music.manager.table.title')" align="center" prop="title" width="180px" fixed="left" />
+      <el-table-column :label="t('ai.music.manager.table.user')" align="center" prop="userId" width="180">
         <template #default="scope">
           <span>{{ userList.find((item) => item.id === scope.row.userId)?.nickname }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="音乐状态" align="center" prop="status" width="100">
+      <el-table-column :label="t('ai.music.manager.table.status')" align="center" prop="status" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.AI_MUSIC_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="模型" align="center" prop="model" width="180" />
-      <el-table-column label="内容" align="center" width="180">
+      <el-table-column :label="t('ai.music.manager.table.model')" align="center" prop="model" width="180" />
+      <el-table-column :label="t('ai.music.manager.table.content')" align="center" width="180">
         <template #default="{ row }">
           <el-link
             v-if="row.audioUrl?.length > 0"
@@ -119,7 +123,7 @@
             :href="row.audioUrl"
             target="_blank"
           >
-            音乐
+            {{ t('ai.music.manager.table.audio') }}
           </el-link>
           <el-link
             v-if="row.videoUrl?.length > 0"
@@ -128,7 +132,7 @@
             target="_blank"
             class="!pl-5px"
           >
-            视频
+            {{ t('ai.music.manager.table.video') }}
           </el-link>
           <el-link
             v-if="row.imageUrl?.length > 0"
@@ -137,27 +141,27 @@
             target="_blank"
             class="!pl-5px"
           >
-            封面
+            {{ t('ai.music.manager.table.cover') }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column label="时长（秒）" align="center" prop="duration" width="100" />
-      <el-table-column label="提示词" align="center" prop="prompt" width="180" />
-      <el-table-column label="歌词" align="center" prop="lyric" width="180" />
-      <el-table-column label="描述" align="center" prop="gptDescriptionPrompt" width="180" />
-      <el-table-column label="生成模式" align="center" prop="generateMode" width="100">
+      <el-table-column :label="t('ai.music.manager.table.duration')" align="center" prop="duration" width="100" />
+      <el-table-column :label="t('ai.music.manager.table.prompt')" align="center" prop="prompt" width="180" />
+      <el-table-column :label="t('ai.music.manager.table.lyric')" align="center" prop="lyric" width="180" />
+      <el-table-column :label="t('ai.music.manager.table.description')" align="center" prop="gptDescriptionPrompt" width="180" />
+      <el-table-column :label="t('ai.music.manager.table.generateMode')" align="center" prop="generateMode" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.AI_GENERATE_MODE" :value="scope.row.generateMode" />
         </template>
       </el-table-column>
-      <el-table-column label="风格标签" align="center" prop="tags" width="180">
+      <el-table-column :label="t('ai.music.manager.table.tags')" align="center" prop="tags" width="180">
         <template #default="scope">
           <el-tag v-for="tag in scope.row.tags" :key="tag" round class="ml-2px">
             {{ tag }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="是否发布" align="center" prop="publicStatus">
+      <el-table-column :label="t('ai.music.manager.table.publicStatus')" align="center" prop="publicStatus">
         <template #default="scope">
           <el-switch
             v-model="scope.row.publicStatus"
@@ -168,16 +172,16 @@
           />
         </template>
       </el-table-column>
-      <el-table-column label="任务编号" align="center" prop="taskId" width="180" />
-      <el-table-column label="错误信息" align="center" prop="errorMessage" />
+      <el-table-column :label="t('ai.music.manager.table.taskId')" align="center" prop="taskId" width="180" />
+      <el-table-column :label="t('ai.music.manager.table.errorMessage')" align="center" prop="errorMessage" />
       <el-table-column
-        label="创建时间"
+        :label="t('ai.music.manager.table.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" width="100" fixed="right">
+      <el-table-column :label="t('ai.music.manager.table.actions')" align="center" width="100" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -185,7 +189,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['ai:music:delete']"
           >
-            删除
+            {{ t('ai.music.manager.table.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -270,8 +274,8 @@ const handleDelete = async (id: number) => {
 const handleUpdatePublicStatusChange = async (row: MusicVO) => {
   try {
     // 修改状态的二次确认
-    const text = row.publicStatus ? '公开' : '私有'
-    await message.confirm('确认要"' + text + '"该音乐吗?')
+    const text = row.publicStatus ? t('ai.music.manager.public') : t('ai.music.manager.private')
+    await message.confirm(t('ai.music.manager.confirmUpdatePublicStatus', { text }))
     // 发起修改状态
     await MusicApi.updateMusic({
       id: row.id,

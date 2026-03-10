@@ -9,8 +9,13 @@
     :disabled="disabled"
   >
     <el-table :data="formData" show-summary :summary-method="getSummaries" class="-mt-10px">
-      <el-table-column label="序号" type="index" align="center" width="60" />
-      <el-table-column label="产品名称" min-width="180">
+      <el-table-column
+        :label="t('erp.sale.order.item.index')"
+        type="index"
+        align="center"
+        width="60"
+      />
+      <el-table-column :label="t('erp.sale.order.item.productName')" min-width="180">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productId`" :rules="formRules.productId" class="mb-0px!">
             <el-select
@@ -18,7 +23,7 @@
               clearable
               filterable
               @change="onChangeProduct($event, row)"
-              placeholder="请选择产品"
+              :placeholder="t('erp.sale.order.item.productPlaceholder')"
             >
               <el-option
                 v-for="item in productList"
@@ -30,28 +35,33 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="库存" min-width="100">
+      <el-table-column :label="t('erp.sale.order.item.stockCount')" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.stockCount" :formatter="erpCountInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="条码" min-width="150">
+      <el-table-column :label="t('erp.sale.order.item.barCode')" min-width="150">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.productBarCode" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="单位" min-width="80">
+      <el-table-column :label="t('erp.sale.order.item.unitName')" min-width="80">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.productUnitName" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="数量" prop="count" fixed="right" min-width="140">
+      <el-table-column
+        :label="t('erp.sale.order.item.count')"
+        prop="count"
+        fixed="right"
+        min-width="140"
+      >
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.count`" :rules="formRules.count" class="mb-0px!">
             <el-input-number
@@ -64,7 +74,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="产品单价" fixed="right" min-width="120">
+      <el-table-column :label="t('erp.sale.order.item.productPrice')" fixed="right" min-width="120">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productPrice`" class="mb-0px!">
             <el-input-number
@@ -77,7 +87,12 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="金额" prop="totalProductPrice" fixed="right" min-width="100">
+      <el-table-column
+        :label="t('erp.sale.order.item.totalProductPrice')"
+        prop="totalProductPrice"
+        fixed="right"
+        min-width="100"
+      >
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalProductPrice`" class="mb-0px!">
             <el-input
@@ -88,7 +103,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="税率（%）" fixed="right" min-width="115">
+      <el-table-column :label="t('erp.sale.order.item.taxPercent')" fixed="right" min-width="115">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.taxPercent`" class="mb-0px!">
             <el-input-number
@@ -101,7 +116,12 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="税额" prop="taxPrice" fixed="right" min-width="120">
+      <el-table-column
+        :label="t('erp.sale.order.item.taxPrice')"
+        prop="taxPrice"
+        fixed="right"
+        min-width="120"
+      >
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.taxPrice`" class="mb-0px!">
             <el-form-item :prop="`${$index}.taxPrice`" class="mb-0px!">
@@ -110,21 +130,29 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="税额合计" prop="totalPrice" fixed="right" min-width="100">
+      <el-table-column
+        :label="t('erp.sale.order.item.totalPrice')"
+        prop="totalPrice"
+        fixed="right"
+        min-width="100"
+      >
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalPrice`" class="mb-0px!">
             <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="备注" min-width="150">
+      <el-table-column :label="t('erp.sale.order.item.remark')" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.remark`" class="mb-0px!">
-            <el-input v-model="row.remark" placeholder="请输入备注" />
+            <el-input
+              v-model="row.remark"
+              :placeholder="t('erp.sale.order.item.remarkPlaceholder')"
+            />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="60">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
         </template>
@@ -132,7 +160,9 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleAdd" round>+ 添加销售产品</el-button>
+    <el-button @click="handleAdd" round>
+      + {{ t('erp.sale.order.item.add') }}
+    </el-button>
   </el-row>
 </template>
 <script setup lang="ts">
@@ -149,11 +179,16 @@ const props = defineProps<{
   items: undefined
   disabled: false
 }>()
+const { t } = useI18n() // 国际化
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({
-  productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
-  count: [{ required: true, message: '产品数量不能为空', trigger: 'blur' }]
+  productId: [
+    { required: true, message: t('erp.sale.order.item.rules.productRequired'), trigger: 'blur' }
+  ],
+  count: [
+    { required: true, message: t('erp.sale.order.item.rules.countRequired'), trigger: 'blur' }
+  ]
 })
 const formRef = ref([]) // 表单 Ref
 const productList = ref<ProductVO[]>([]) // 产品列表
@@ -194,7 +229,7 @@ const getSummaries = (param: SummaryMethodProps) => {
   const sums: string[] = []
   columns.forEach((column, index: number) => {
     if (index === 0) {
-      sums[index] = '合计'
+      sums[index] = t('erp.sale.order.item.summaryLabel')
       return
     }
     if (['count', 'totalProductPrice', 'taxPrice', 'totalPrice'].includes(column.property)) {

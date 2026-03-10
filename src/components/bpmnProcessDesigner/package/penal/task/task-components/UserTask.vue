@@ -1,6 +1,6 @@
 <template>
   <el-form label-width="120px">
-    <el-form-item label="规则类型" prop="candidateStrategy">
+    <el-form-item :label="t('bpm.processDesigner.userTask.ruleType')" prop="candidateStrategy">
       <el-select
         v-model="userTaskForm.candidateStrategy"
         clearable
@@ -17,7 +17,7 @@
     </el-form-item>
     <el-form-item
       v-if="userTaskForm.candidateStrategy == CandidateStrategy.ROLE"
-      label="指定角色"
+      :label="t('bpm.processDesigner.userTask.assignRole')"
       prop="candidateParam"
     >
       <el-select
@@ -36,7 +36,7 @@
         userTaskForm.candidateStrategy == CandidateStrategy.DEPT_LEADER ||
         userTaskForm.candidateStrategy == CandidateStrategy.MULTI_LEVEL_DEPT_LEADER
       "
-      label="指定部门"
+      :label="t('bpm.processDesigner.userTask.assignDept')"
       prop="candidateParam"
       span="24"
     >
@@ -45,7 +45,7 @@
         v-model="userTaskForm.candidateParam"
         :data="deptTreeOptions"
         :props="defaultProps"
-        empty-text="加载中，请稍后"
+        :empty-text="t('common.loading')"
         multiple
         node-key="id"
         show-checkbox
@@ -54,7 +54,7 @@
     </el-form-item>
     <el-form-item
       v-if="userTaskForm.candidateStrategy == CandidateStrategy.POST"
-      label="指定岗位"
+      :label="t('bpm.processDesigner.userTask.assignPost')"
       prop="candidateParam"
       span="24"
     >
@@ -70,7 +70,7 @@
     </el-form-item>
     <el-form-item
       v-if="userTaskForm.candidateStrategy == CandidateStrategy.USER"
-      label="指定用户"
+      :label="t('bpm.processDesigner.userTask.assignUser')"
       prop="candidateParam"
       span="24"
     >
@@ -91,7 +91,7 @@
     </el-form-item>
     <el-form-item
       v-if="userTaskForm.candidateStrategy === CandidateStrategy.USER_GROUP"
-      label="指定用户组"
+      :label="t('bpm.processDesigner.userTask.assignUserGroup')"
       prop="candidateParam"
     >
       <el-select
@@ -111,7 +111,7 @@
     </el-form-item>
     <el-form-item
       v-if="userTaskForm.candidateStrategy === CandidateStrategy.FORM_USER"
-      label="表单内用户字段"
+      :label="t('bpm.processDesigner.userTask.formUserField')"
       prop="formUser"
     >
       <el-select
@@ -131,7 +131,7 @@
     </el-form-item>
     <el-form-item
       v-if="userTaskForm.candidateStrategy === CandidateStrategy.FORM_DEPT_LEADER"
-      label="表单内部门字段"
+      :label="t('bpm.processDesigner.userTask.formDeptField')"
       prop="formDept"
     >
       <el-select
@@ -171,7 +171,7 @@
     </el-form-item>
     <el-form-item
       v-if="userTaskForm.candidateStrategy === CandidateStrategy.EXPRESSION"
-      label="流程表达式"
+      :label="t('bpm.processDesigner.userTask.expression')"
       prop="candidateParam"
     >
       <el-input
@@ -185,7 +185,7 @@
         class="!w-1/1 mt-5px"
         type="success"
         preIcon="ep:select"
-        title="选择表达式"
+        :title="t('bpm.processDesigner.userTask.selectExpression')"
         size="small"
         @click="openProcessExpressionDialog"
       />
@@ -193,7 +193,7 @@
       <ProcessExpressionDialog ref="processExpressionDialogRef" @select="selectProcessExpression" />
     </el-form-item>
 
-    <el-form-item label="跳过表达式" prop="skipExpression">
+    <el-form-item :label="t('bpm.processDesigner.userTask.skipExpression')" prop="skipExpression">
       <el-input
         type="textarea"
         v-model="userTaskForm.skipExpression"
@@ -221,6 +221,7 @@ import * as UserGroupApi from '@/api/bpm/userGroup'
 import ProcessExpressionDialog from './ProcessExpressionDialog.vue'
 import { ProcessExpressionVO } from '@/api/bpm/processExpression'
 import { useFormFieldsPermission } from '@/components/SimpleProcessDesignerV2/src/node'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'UserTask' })
 const props = defineProps({
@@ -242,6 +243,8 @@ const postOptions = ref<PostApi.PostVO[]>([]) // 岗位列表
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const userGroupOptions = ref<UserGroupApi.UserGroupVO[]>([]) // 用户组列表
 
+const { t } = useI18n()
+
 const { formFieldOptions } = useFormFieldsPermission(FieldPermissionType.READ)
 // 表单内用户字段选项, 必须是必填和用户选择器
 const userFieldOnFormOptions = computed(() => {
@@ -254,15 +257,13 @@ const deptFieldOnFormOptions = computed(() => {
 
 const deptLevel = ref(1)
 const deptLevelLabel = computed(() => {
-  let label = '部门负责人来源'
   if (userTaskForm.value.candidateStrategy == CandidateStrategy.MULTI_LEVEL_DEPT_LEADER) {
-    label = label + '(指定部门向上)'
-  } else if (userTaskForm.value.candidateStrategy == CandidateStrategy.FORM_DEPT_LEADER) {
-    label = label + '(表单内部门向上)'
-  } else {
-    label = label + '(发起人部门向上)'
+    return t('bpm.processDesigner.userTask.deptLeaderSourceMultiLevel')
   }
-  return label
+  if (userTaskForm.value.candidateStrategy == CandidateStrategy.FORM_DEPT_LEADER) {
+    return t('bpm.processDesigner.userTask.deptLeaderSourceForm')
+  }
+  return t('bpm.processDesigner.userTask.deptLeaderSourceStartUser')
 })
 
 const otherExtensions = ref()

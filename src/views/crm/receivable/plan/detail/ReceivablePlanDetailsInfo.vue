@@ -3,64 +3,72 @@
     <el-collapse v-model="activeNames">
       <el-collapse-item name="basicInfo">
         <template #title>
-          <span class="text-base font-bold">基本信息</span>
+          <span class="text-base font-bold">
+            {{ t('crm.receivablePlan.detail.basicInfoTitle') }}
+          </span>
         </template>
         <el-descriptions :column="4">
-          <el-descriptions-item label="期数">{{ receivablePlan.period }}</el-descriptions-item>
-          <el-descriptions-item label="客户名称">
+          <el-descriptions-item :label="t('crm.receivablePlan.period')">
+            {{ receivablePlan.period }}
+          </el-descriptions-item>
+          <el-descriptions-item :label="t('crm.receivablePlan.customerName')">
             {{ receivablePlan.customerName }}
           </el-descriptions-item>
-          <el-descriptions-item label="合同编号">
+          <el-descriptions-item :label="t('crm.receivablePlan.contractNo')">
             {{ receivablePlan.contractNo }}
           </el-descriptions-item>
-          <el-descriptions-item label="计划回款金额">
+          <el-descriptions-item :label="t('crm.receivablePlan.planAmount')">
             {{ erpPriceInputFormatter(receivablePlan.price) }}
           </el-descriptions-item>
-          <el-descriptions-item label="计划回款日期">
+          <el-descriptions-item :label="t('crm.receivablePlan.planReturnTime')">
             {{ formatDate(receivablePlan.returnTime, 'YYYY-MM-DD') }}
           </el-descriptions-item>
-          <el-descriptions-item label="计划回款方式">
+          <el-descriptions-item :label="t('crm.receivablePlan.returnType')">
             <dict-tag
               :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE"
               :value="receivablePlan.returnType"
             />
           </el-descriptions-item>
-          <el-descriptions-item label="提前几天提醒">
+          <el-descriptions-item :label="t('crm.receivablePlan.remindDays')">
             {{ receivablePlan.remindDays }}
           </el-descriptions-item>
-          <el-descriptions-item label="备注">{{ receivablePlan.remark }}</el-descriptions-item>
-          <el-descriptions-item label="实际回款金额">
+          <el-descriptions-item :label="t('crm.receivablePlan.remark')">
+            {{ receivablePlan.remark }}
+          </el-descriptions-item>
+          <el-descriptions-item :label="t('crm.receivablePlan.actualAmount')">
             <el-text v-if="receivablePlan.receivable">
               {{ erpPriceInputFormatter(receivablePlan.receivable.price) }}
             </el-text>
             <el-text v-else>{{ erpPriceInputFormatter(0) }}</el-text>
           </el-descriptions-item>
-          <el-descriptions-item label="未回款金额">
+          <el-descriptions-item :label="t('crm.receivablePlan.unreturnedAmount')">
             <el-text v-if="receivablePlan.receivable">
               {{ erpPriceInputFormatter(receivablePlan.price - receivablePlan.receivable.price) }}
             </el-text>
             <el-text v-else>{{ erpPriceInputFormatter(receivablePlan.price) }}</el-text>
           </el-descriptions-item>
-          <el-descriptions-item label="实际回款日期">
+          <el-descriptions-item :label="t('crm.receivablePlan.actualReturnTime')">
             {{ formatDate(receivablePlan.receivable?.returnTime, 'YYYY-MM-DD') }}
           </el-descriptions-item>
         </el-descriptions>
       </el-collapse-item>
       <el-collapse-item name="systemInfo">
         <template #title>
-          <span class="text-base font-bold">系统信息</span>
+          <span class="text-base font-bold">
+            {{ t('crm.receivablePlan.detail.systemInfoTitle') }}
+          </span>
         </template>
         <el-descriptions :column="4">
-          <el-descriptions-item label="负责人">
+          <el-descriptions-item :label="t('crm.receivablePlan.ownerUserName')">
             {{ receivablePlan.ownerUserName }}
           </el-descriptions-item>
-          <el-descriptions-item label="创建人">
+          <el-descriptions-item :label="t('crm.receivablePlan.creatorName')">
             {{ receivablePlan.creatorName }}
           </el-descriptions-item>
-          <el-descriptions-item label="创建时间">
+          <el-descriptions-item :label="t('crm.receivablePlan.createTime')">
             {{ formatDate(receivablePlan.createTime) }}
           </el-descriptions-item>
-          <el-descriptions-item label="更新时间">
+          <el-descriptions-item :label="t('crm.receivablePlan.updateTime')">
             {{ formatDate(receivablePlan.updateTime) }}
           </el-descriptions-item>
         </el-descriptions>
@@ -73,6 +81,8 @@ import * as ReceivablePlanApi from '@/api/crm/receivable/plan'
 import { DICT_TYPE } from '@/utils/dict'
 import { formatDate } from '@/utils/formatTime'
 import { erpPriceInputFormatter } from '@/utils'
+
+const { t } = useI18n()
 
 const { receivablePlan } = defineProps<{
   receivablePlan: ReceivablePlanApi.ReceivablePlanVO

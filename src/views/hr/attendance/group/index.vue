@@ -8,17 +8,22 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="名称" prop="name">
+      <el-form-item :label="t('hr.attendance.group.name')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入考勤组名称"
+          :placeholder="t('hr.attendance.group.searchNamePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="类型" prop="type">
-        <el-select v-model="queryParams.type" placeholder="请选择类型" clearable class="!w-240px">
+      <el-form-item :label="t('hr.attendance.group.type')" prop="type">
+        <el-select
+          v-model="queryParams.type"
+          :placeholder="t('hr.attendance.group.typePlaceholder')"
+          clearable
+          class="!w-240px"
+        >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.ATTENDANCE_GROUP_TYPE)"
             :key="dict.value"
@@ -27,8 +32,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
+      <el-form-item :label="t('hr.attendance.group.status')" prop="status">
+        <el-select
+          v-model="queryParams.status"
+          :placeholder="t('hr.attendance.group.statusPlaceholder')"
+          clearable
+          class="!w-240px"
+        >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="dict.value"
@@ -38,15 +48,19 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}
+        </el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['attendance:group:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('hr.attendance.group.add') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -55,31 +69,31 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="编号" align="center" prop="id" width="80" />
-      <el-table-column label="考勤组名称" align="center" prop="name" />
-      <el-table-column label="打卡类型" align="center" prop="type">
+      <el-table-column :label="t('common.index')" align="center" prop="id" width="80" />
+      <el-table-column :label="t('hr.attendance.group.name')" align="center" prop="name" />
+      <el-table-column :label="t('hr.attendance.group.type')" align="center" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ATTENDANCE_GROUP_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="适用人数" align="center">
+      <el-table-column :label="t('hr.attendance.group.memberCount')" align="center">
         <template #default="scope">
           {{ (scope.row.memberUserIds?.length || 0) + (scope.row.memberDeptIds?.length || 0) }}
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status">
+      <el-table-column :label="t('hr.attendance.group.status')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column
-        label="创建时间"
+        :label="t('common.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" width="160">
+      <el-table-column :label="t('common.operate')" align="center" width="160">
         <template #default="scope">
           <el-button
             link
@@ -87,7 +101,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['attendance:group:update']"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             link
@@ -95,7 +109,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['attendance:group:delete']"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>

@@ -4,41 +4,41 @@
       <!-- 基本信息 -->
       <el-col :span="24" class="card-box" shadow="hover">
         <el-card>
-          <el-descriptions title="基本信息" :column="6" border>
-            <el-descriptions-item label="Redis版本 :">
+          <el-descriptions :title="t('infra.redis.baseInfo')" :column="6" border>
+            <el-descriptions-item :label="t('infra.redis.redisVersion')">
               {{ cache?.info?.redis_version }}
             </el-descriptions-item>
-            <el-descriptions-item label="运行模式 :">
-              {{ cache?.info?.redis_mode == 'standalone' ? '单机' : '集群' }}
+            <el-descriptions-item :label="t('infra.redis.runMode')">
+              {{ cache?.info?.redis_mode == 'standalone' ? t('infra.redis.runModeStandalone') : t('infra.redis.runModeCluster') }}
             </el-descriptions-item>
-            <el-descriptions-item label="端口 :">
+            <el-descriptions-item :label="t('infra.redis.port')">
               {{ cache?.info?.tcp_port }}
             </el-descriptions-item>
-            <el-descriptions-item label="客户端数 :">
+            <el-descriptions-item :label="t('infra.redis.clientCount')">
               {{ cache?.info?.connected_clients }}
             </el-descriptions-item>
-            <el-descriptions-item label="运行时间(天) :">
+            <el-descriptions-item :label="t('infra.redis.uptimeDays')">
               {{ cache?.info?.uptime_in_days }}
             </el-descriptions-item>
-            <el-descriptions-item label="使用内存 :">
+            <el-descriptions-item :label="t('infra.redis.usedMemory')">
               {{ cache?.info?.used_memory_human }}
             </el-descriptions-item>
-            <el-descriptions-item label="使用CPU :">
+            <el-descriptions-item :label="t('infra.redis.usedCpu')">
               {{ cache?.info ? parseFloat(cache?.info?.used_cpu_user_children).toFixed(2) : '' }}
             </el-descriptions-item>
-            <el-descriptions-item label="内存配置 :">
+            <el-descriptions-item :label="t('infra.redis.maxMemory')">
               {{ cache?.info?.maxmemory_human }}
             </el-descriptions-item>
-            <el-descriptions-item label="AOF是否开启 :">
-              {{ cache?.info?.aof_enabled == '0' ? '否' : '是' }}
+            <el-descriptions-item :label="t('infra.redis.aofEnabled')">
+              {{ cache?.info?.aof_enabled == '0' ? t('infra.redis.no') : t('infra.redis.yes') }}
             </el-descriptions-item>
-            <el-descriptions-item label="RDB是否成功 :">
+            <el-descriptions-item :label="t('infra.redis.rdbSuccess')">
               {{ cache?.info?.rdb_last_bgsave_status }}
             </el-descriptions-item>
-            <el-descriptions-item label="Key数量 :">
+            <el-descriptions-item :label="t('infra.redis.keyCount')">
               {{ cache?.dbSize }}
             </el-descriptions-item>
-            <el-descriptions-item label="网络入口/出口 :">
+            <el-descriptions-item :label="t('infra.redis.networkInOut')">
               {{ cache?.info?.instantaneous_input_kbps }}kps/
               {{ cache?.info?.instantaneous_output_kbps }}kps
             </el-descriptions-item>
@@ -64,6 +64,7 @@
 import * as RedisApi from '@/api/infra/redis'
 import { RedisMonitorInfoVO } from '@/api/infra/redis/types'
 const cache = ref<RedisMonitorInfoVO>()
+const { t } = useI18n()
 
 // 基本信息
 const readRedisInfo = async () => {
@@ -75,7 +76,7 @@ const readRedisInfo = async () => {
 const usedmemoryEchartChika = reactive<any>({
   title: {
     // 仪表盘标题。
-    text: '内存使用情况',
+    text: t('infra.redis.memoryUsage'),
     left: 'center',
     show: true, // 是否显示标题,默认 true。
     offsetCenter: [0, '20%'], //相对于仪表盘中心的偏移位置，数组第一项是水平方向的偏移，第二项是垂直方向的偏移。可以是绝对的数值，也可以是相对于仪表盘半径的百分比。
@@ -91,7 +92,7 @@ const usedmemoryEchartChika = reactive<any>({
   },
   series: [
     {
-      name: '峰值',
+      name: t('infra.redis.peak'),
       type: 'gauge',
       min: 0,
       max: 50,
@@ -161,7 +162,7 @@ const usedmemoryEchartChika = reactive<any>({
 // 指令使用情况
 const commandStatsRefChika = reactive({
   title: {
-    text: '命令统计',
+    text: t('infra.redis.commandStats'),
     left: 'center'
   },
   tooltip: {
@@ -181,7 +182,7 @@ const commandStatsRefChika = reactive({
   },
   series: [
     {
-      name: '命令',
+      name: t('infra.redis.command'),
       type: 'pie',
       radius: [20, 120],
       center: ['40%', '60%'],
@@ -247,7 +248,7 @@ const usedMemoryInstance = async () => {
 
     usedmemoryEchartChika.series[0].data[0] = {
       value: cache.value!.info.used_memory_human,
-      name: '内存消耗'
+      name: t('infra.redis.memoryConsumption')
     }
     console.log(cache.value!.info)
     usedmemoryEchartChika.tooltip = {

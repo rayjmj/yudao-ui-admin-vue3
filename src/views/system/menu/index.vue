@@ -8,21 +8,21 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="菜单名称" prop="name">
+      <el-form-item :label="t('system.menu.name')" prop="name">
         <el-input
           v-model="queryParams.name"
           class="!w-240px"
           clearable
-          placeholder="请输入菜单名称"
+          :placeholder="t('system.menu.namePlaceholder')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('common.status')" prop="status">
         <el-select
           v-model="queryParams.status"
           class="!w-240px"
           clearable
-          placeholder="请选择菜单状态"
+          :placeholder="t('system.menu.statusPlaceholder')"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -35,11 +35,11 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          {{ t('common.search') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('common.reset') }}
         </el-button>
         <el-button
           v-hasPermi="['system:menu:create']"
@@ -48,15 +48,15 @@
           @click="openForm('create')"
         >
           <Icon class="mr-5px" icon="ep:plus" />
-          新增
+          {{ t('common.add') }}
         </el-button>
         <el-button plain type="danger" @click="toggleExpandAll">
           <Icon class="mr-5px" icon="ep:sort" />
-          展开/折叠
+          {{ t('system.menu.expandCollapse') }}
         </el-button>
         <el-button plain @click="refreshMenu">
           <Icon class="mr-5px" icon="ep:refresh" />
-          刷新菜单缓存
+          {{ t('system.menu.refreshMenuCache') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -98,18 +98,21 @@ import { CACHE_KEY, useCache } from '@/hooks/web/useCache'
 
 defineOptions({ name: 'SystemMenu' })
 
+const { t } = useI18n()
+const message = useMessage()
+
 // 虚拟列表表格
-const columns = [
+const columns = computed(() => [
   {
     key: 'name',
-    title: '菜单名称',
+    title: t('system.menu.name'),
     dataKey: 'name',
     width: 250,
     fixed: TableV2FixedDir.LEFT
   },
   {
     key: 'icon',
-    title: '图标',
+    title: t('system.menu.icon'),
     dataKey: 'icon',
     width: 100,
     align: 'center',
@@ -117,31 +120,31 @@ const columns = [
   },
   {
     key: 'sort',
-    title: '排序',
+    title: t('system.menu.sort'),
     dataKey: 'sort',
     width: 60
   },
   {
     key: 'permission',
-    title: '权限标识',
+    title: t('system.menu.permission'),
     dataKey: 'permission',
     width: 300
   },
   {
     key: 'component',
-    title: '组件路径',
+    title: t('system.menu.component'),
     dataKey: 'component',
     width: 500
   },
   {
     key: 'componentName',
-    title: '组件名称',
+    title: t('system.menu.componentName'),
     dataKey: 'componentName',
     width: 200
   },
   {
     key: 'status',
-    title: '状态',
+    title: t('common.status'),
     dataKey: 'status',
     width: 60,
     fixed: TableV2FixedDir.RIGHT,
@@ -166,7 +169,7 @@ const columns = [
   },
   {
     key: 'operations',
-    title: '操作',
+    title: t('common.operate'),
     align: 'center',
     width: 160,
     fixed: TableV2FixedDir.RIGHT,
@@ -178,7 +181,7 @@ const columns = [
       if (checkPermi(['system:menu:update'])) {
         buttons.push(
           <ElButton key="edit" link type="primary" onClick={() => openForm('update', rowData.id)}>
-            修改
+            {t('common.edit')}
           </ElButton>
         )
       }
@@ -190,14 +193,14 @@ const columns = [
             type="primary"
             onClick={() => openForm('create', undefined, rowData.id)}
           >
-            新增
+            {t('common.add')}
           </ElButton>
         )
       }
       if (checkPermi(['system:menu:delete'])) {
         buttons.push(
           <ElButton key="delete" link type="danger" onClick={() => handleDelete(rowData.id)}>
-            删除
+            {t('common.delete')}
           </ElButton>
         )
       }
@@ -209,11 +212,9 @@ const columns = [
       return <>{buttons}</>
     }
   }
-]
+])
 
 const { wsCache } = useCache()
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
 
 const loading = ref(true) // 列表的加载中
 const list = ref<any[]>([]) // 列表的数据
@@ -271,7 +272,7 @@ const toggleExpandAll = () => {
 /** 刷新菜单缓存按钮操作 */
 const refreshMenu = async () => {
   try {
-    await message.confirm('即将更新缓存刷新浏览器！', '刷新菜单缓存')
+    await message.confirm(t('system.menu.refreshMenuCacheConfirm'), t('system.menu.refreshMenuCacheTitle'))
     // 清空，从而触发刷新
     wsCache.delete(CACHE_KEY.USER)
     wsCache.delete(CACHE_KEY.ROLE_ROUTERS)

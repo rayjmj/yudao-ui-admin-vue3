@@ -44,6 +44,8 @@ import * as ReceivablePlanApi from '@/api/crm/receivable/plan'
 
 defineOptions({ name: 'CrmBacklog' })
 
+const { t } = useI18n()
+
 const leftMenu = ref('customerTodayContact')
 
 const clueFollowCount = ref(0)
@@ -55,44 +57,44 @@ const contractRemindCount = ref(0)
 const receivableAuditCount = ref(0)
 const receivablePlanRemindCount = ref(0)
 
-const leftSides = ref([
+const leftSides = computed(() => [
   {
-    name: '今日需联系客户',
+    name: t('crm.backlog.customerTodayContact'),
     menu: 'customerTodayContact',
     count: customerTodayContactCount
   },
   {
-    name: '分配给我的线索',
+    name: t('crm.backlog.clueFollow'),
     menu: 'clueFollow',
     count: clueFollowCount
   },
   {
-    name: '分配给我的客户',
+    name: t('crm.backlog.customerFollow'),
     menu: 'customerFollow',
     count: customerFollowCount
   },
   {
-    name: '待进入公海的客户',
+    name: t('crm.backlog.customerPutPoolRemind'),
     menu: 'customerPutPoolRemind',
     count: customerPutPoolRemindCount
   },
   {
-    name: '待审核合同',
+    name: t('crm.backlog.contractAudit'),
     menu: 'contractAudit',
     count: contractAuditCount
   },
   {
-    name: '待审核回款',
+    name: t('crm.backlog.receivableAudit'),
     menu: 'receivableAudit',
     count: receivableAuditCount
   },
   {
-    name: '待回款提醒',
+    name: t('crm.backlog.receivablePlanRemind'),
     menu: 'receivablePlanRemind',
     count: receivablePlanRemindCount
   },
   {
-    name: '即将到期的合同',
+    name: t('crm.backlog.contractRemind'),
     menu: 'contractRemind',
     count: contractRemindCount
   }

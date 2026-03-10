@@ -58,8 +58,11 @@ import { ElTree } from 'element-plus'
 import type { CloudFolderVO } from '@/api/infra/cloud/types'
 import * as CloudFolderApi from '@/api/infra/cloud/folder'
 import { SPACE_TYPE } from '@/utils/cloudDrive/constants'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'CloudFolderTree' })
+
+const { t } = useI18n()
 
 const props = withDefaults(
   defineProps<{
@@ -112,25 +115,25 @@ const contextMenuNode = ref<CloudFolderVO | null>(null)
 const contextMenuItems = computed(() => [
   {
     action: 'create',
-    label: '新建文件夹',
+    label: t('cloud.folderTree.contextNewFolder'),
     icon: 'ep:folder-add',
     disabled: false
   },
   {
     action: 'rename',
-    label: '重命名',
+    label: t('cloud.folderTree.contextRename'),
     icon: 'ep:edit',
     disabled: !contextMenuNode.value
   },
   {
     action: 'delete',
-    label: '删除',
+    label: t('cloud.folderTree.contextDelete'),
     icon: 'ep:delete',
     disabled: !contextMenuNode.value || !contextMenuNode.value.parentId
   },
   {
     action: 'permission',
-    label: '权限设置',
+    label: t('cloud.folderTree.contextPermission'),
     icon: 'ep:setting',
     disabled: !contextMenuNode.value || props.spaceType === SPACE_TYPE.PERSONAL
   }

@@ -3,33 +3,33 @@
     <!-- 加载中 -->
     <div v-if="loading" class="loading-wrapper">
       <el-icon class="loading-icon" :size="48"><Loading /></el-icon>
-      <p>正在加载分享内容...</p>
+      <p>{{ t('cloud.shareAccess.loadingText') }}</p>
     </div>
 
     <!-- 需要登录 -->
     <div v-else-if="needLogin" class="error-wrapper">
       <Icon icon="ep:user" :size="64" color="#409EFF" />
-      <h2>请先登录</h2>
-      <p>访问此分享链接需要登录系统</p>
-      <el-button type="primary" @click="goLogin">去登录</el-button>
+      <h2>{{ t('cloud.shareAccess.needLoginTitle') }}</h2>
+      <p>{{ t('cloud.shareAccess.needLoginDesc') }}</p>
+      <el-button type="primary" @click="goLogin">{{ t('cloud.shareAccess.goLogin') }}</el-button>
     </div>
 
     <!-- 需要输入提取码 -->
     <div v-else-if="needPassword" class="password-wrapper">
       <div class="share-card">
         <Icon icon="ep:lock" :size="64" color="#409EFF" />
-        <h2>{{ basicShareInfo?.resourceName || '分享文件' }}</h2>
-        <p class="share-info">该分享需要提取码才能访问</p>
+        <h2>{{ basicShareInfo?.resourceName || t('cloud.shareAccess.passwordTitleFallback') }}</h2>
+        <p class="share-info">{{ t('cloud.shareAccess.passwordDesc') }}</p>
         <el-form @submit.prevent="submitPassword" class="password-form">
           <el-input
             v-model="passwordInput"
-            placeholder="请输入提取码"
+            :placeholder="t('cloud.shareAccess.passwordPlaceholder')"
             size="large"
             :maxlength="10"
             @keyup.enter="submitPassword"
           />
           <el-button type="primary" size="large" @click="submitPassword" :loading="verifying">
-            验证
+            {{ t('cloud.shareAccess.passwordVerify') }}
           </el-button>
         </el-form>
         <p v-if="passwordError" class="password-error">{{ passwordError }}</p>
@@ -40,7 +40,7 @@
     <div v-else-if="error" class="error-wrapper">
       <Icon icon="ep:warning-filled" :size="64" color="#E6A23C" />
       <h2>{{ errorMessage }}</h2>
-      <el-button type="primary" @click="goHome">返回首页</el-button>
+      <el-button type="primary" @click="goHome">{{ t('cloud.shareAccess.goHome') }}</el-button>
     </div>
 
     <!-- 分享内容 -->
@@ -55,25 +55,25 @@
           <h2>{{ shareData.resourceName }}</h2>
         </div>
         <div class="share-meta">
-          <span>分享者: {{ shareData.creatorName || '匿名' }}</span>
-          <span v-if="shareData.expireTime">有效期至: {{ formatDate(shareData.expireTime) }}</span>
-          <span v-else>永久有效</span>
+          <span>{{ t('cloud.shareAccess.shareBy', { name: shareData.creatorName || '-' }) }}</span>
+          <span v-if="shareData.expireTime">{{ t('cloud.shareAccess.expireAt', { time: formatDate(shareData.expireTime) }) }}</span>
+          <span v-else>{{ t('cloud.shareAccess.expireForever') }}</span>
         </div>
       </div>
 
       <div class="share-actions">
         <el-button type="primary" size="large" @click="handleDownload">
           <Icon icon="ep:download" class="mr-5px" />
-          下载文件
+          {{ t('cloud.shareAccess.downloadButton') }}
         </el-button>
       </div>
 
       <!-- 文件预览 -->
       <div v-if="!isFolder && previewUrl" class="preview-wrapper">
-        <img v-if="isImage" :src="previewUrl" alt="预览" class="preview-image" />
+        <img v-if="isImage" :src="previewUrl" alt="preview" class="preview-image" />
         <div v-else class="no-preview">
           <Icon icon="ep:document" :size="64" color="#909399" />
-          <p>该文件类型不支持预览</p>
+          <p>{{ t('cloud.shareAccess.fileNoPreview') }}</p>
         </div>
       </div>
     </div>
@@ -82,13 +82,17 @@
 
 <script lang="ts" setup>
 import { ref, computed, onMounted } from 'vue'
+import { ElMessage } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
 import { Loading } from '@element-plus/icons-vue'
 import * as CloudShareApi from '@/api/infra/cloud/share'
 import { getFileIcon, getFileColor } from '@/utils/cloudDrive/icons'
 import { formatDate } from '@/utils/formatTime'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'CloudShareAccess' })
+
+const { t } = useI18n()
 
 const route = useRoute()
 const router = useRouter()
@@ -137,7 +141,7 @@ const loadShareInfo = async () => {
     
     if (!data) {
       error.value = true
-      errorMessage.value = '分享不存在或已被取消'
+      errorMessage.value = t('cloud.shareAccess.shareNotFound')
       return
     }
 
@@ -157,10 +161,10 @@ const loadShareInfo = async () => {
       needLogin.value = true
     } else if (err.code === 1_001_008_008 || err.message?.includes('无权限')) {
       error.value = true
-      errorMessage.value = '您没有权限访问此分享'
+      errorMessage.value = t('cloud.shareAccess.noPermission')
     } else {
       error.value = true
-      errorMessage.value = err.message || '加载分享失败'
+      errorMessage.value = err.message || t('cloud.shareAccess.loadFail')
     }
   } finally {
     loading.value = false
@@ -170,7 +174,7 @@ const loadShareInfo = async () => {
 // 提交密码验证
 const submitPassword = async () => {
   if (!passwordInput.value) {
-    passwordError.value = '请输入提取码'
+    passwordError.value = t('cloud.shareAccess.passwordRequired')
     return
   }
 
@@ -189,9 +193,9 @@ const submitPassword = async () => {
     await loadShareContent()
   } catch (err: any) {
     if (err.message?.includes('密码') || err.message?.includes('提取码')) {
-      passwordError.value = '提取码错误，请重新输入'
+      passwordError.value = t('cloud.shareAccess.passwordError')
     } else {
-      passwordError.value = err.message || '验证失败'
+      passwordError.value = err.message || t('cloud.shareAccess.verifyFail')
     }
   } finally {
     verifying.value = false
@@ -227,9 +231,9 @@ const handleDownload = async () => {
     link.click()
     document.body.removeChild(link)
     
-    ElMessage.success('下载已开始')
+    ElMessage.success(t('cloud.shareAccess.downloadStart'))
   } catch (err: any) {
-    ElMessage.error(err.message || '下载失败')
+    ElMessage.error(err.message || t('cloud.shareAccess.downloadFail'))
   }
 }
 
@@ -252,7 +256,7 @@ onMounted(() => {
     loadShareInfo()
   } else {
     error.value = true
-    errorMessage.value = '无效的分享链接'
+    errorMessage.value = t('cloud.shareAccess.invalidLink')
     loading.value = false
   }
 })

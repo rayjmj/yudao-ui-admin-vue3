@@ -9,10 +9,10 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="关联订单" prop="orderId">
+          <el-form-item :label="t('crm.orderReturn.form.order')" prop="orderId">
             <el-select
               v-model="formData.orderId"
-              placeholder="请选择订单"
+              :placeholder="t('crm.orderReturn.form.orderPlaceholder')"
               filterable
               class="!w-full"
               @change="handleOrderChange"
@@ -27,12 +27,12 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="退货日期" prop="returnDate">
+          <el-form-item :label="t('crm.orderReturn.returnDate')" prop="returnDate">
             <el-date-picker
               v-model="formData.returnDate"
               type="date"
               value-format="YYYY-MM-DD"
-              placeholder="请选择退货日期"
+              :placeholder="t('crm.orderReturn.returnDatePlaceholder')"
               class="!w-full"
             />
           </el-form-item>
@@ -40,29 +40,39 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="退货类型" prop="returnType">
-            <el-select v-model="formData.returnType" placeholder="请选择退货类型" class="!w-full">
-              <el-option label="质量问题" :value="1" />
-              <el-option label="订单错误" :value="2" />
-              <el-option label="客户原因" :value="3" />
-              <el-option label="其他" :value="4" />
+          <el-form-item :label="t('crm.orderReturn.returnType')" prop="returnType">
+            <el-select
+              v-model="formData.returnType"
+              :placeholder="t('crm.orderReturn.returnTypePlaceholder')"
+              class="!w-full"
+            >
+              <el-option :label="t('crm.orderReturn.typeQuality')" :value="1" />
+              <el-option :label="t('crm.orderReturn.typeOrderError')" :value="2" />
+              <el-option :label="t('crm.orderReturn.typeCustomer')" :value="3" />
+              <el-option :label="t('crm.orderReturn.typeOther')" :value="4" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="退货渠道" prop="returnChannel">
-            <el-input v-model="formData.returnChannel" placeholder="请输入退货渠道" />
+          <el-form-item :label="t('crm.orderReturn.returnChannel')" prop="returnChannel">
+            <el-input
+              v-model="formData.returnChannel"
+              :placeholder="t('crm.orderReturn.returnChannelPlaceholder')"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="单据分类" prop="returnCategory">
-            <el-input v-model="formData.returnCategory" placeholder="请输入单据分类" />
+          <el-form-item :label="t('crm.orderReturn.returnCategory')" prop="returnCategory">
+            <el-input
+              v-model="formData.returnCategory"
+              :placeholder="t('crm.orderReturn.returnCategoryPlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="退货金额">
+          <el-form-item :label="t('crm.orderReturn.returnAmount')">
             <el-input-number
               v-model="formData.returnAmount"
               :precision="2"
@@ -73,31 +83,37 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="退货原因" prop="returnReason">
+      <el-form-item :label="t('crm.orderReturn.returnReason')" prop="returnReason">
         <el-input
           v-model="formData.returnReason"
           type="textarea"
           :rows="2"
-          placeholder="请输入退货原因"
+          :placeholder="t('crm.orderReturn.returnReasonPlaceholder')"
         />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
+      <el-form-item :label="t('crm.orderReturn.remark')" prop="remark">
         <el-input
           v-model="formData.remark"
           type="textarea"
           :rows="2"
-          placeholder="请输入备注"
+          :placeholder="t('crm.orderReturn.remarkPlaceholder')"
         />
       </el-form-item>
 
       <!-- 退货产品列表 -->
-      <el-divider content-position="left">退货产品</el-divider>
+      <el-divider :content-position="'left'">
+        {{ t('crm.orderReturn.productTitle') }}
+      </el-divider>
       <el-table :data="formData.products" border class="mb-4">
-        <el-table-column label="产品名称" prop="productName" min-width="150">
+        <el-table-column
+          :label="t('crm.orderReturn.productName')"
+          prop="productName"
+          min-width="150"
+        >
           <template #default="scope">
             <el-select
               v-model="scope.row.productId"
-              placeholder="选择产品"
+              :placeholder="t('crm.orderReturn.productPlaceholder')"
               filterable
               class="!w-full"
               @change="(val: any) => handleProductChange(scope.$index, val)"
@@ -111,9 +127,21 @@
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="产品编号" prop="productNo" width="120" />
-        <el-table-column label="规格型号" prop="specModel" width="120" />
-        <el-table-column label="退货数量" prop="returnCount" width="120">
+        <el-table-column
+          :label="t('crm.orderReturn.productNo')"
+          prop="productNo"
+          width="120"
+        />
+        <el-table-column
+          :label="t('crm.orderReturn.specModel')"
+          prop="specModel"
+          width="120"
+        />
+        <el-table-column
+          :label="t('crm.orderReturn.productReturnCount')"
+          prop="returnCount"
+          width="120"
+        >
           <template #default="scope">
             <el-input-number
               v-model="scope.row.returnCount"
@@ -125,7 +153,11 @@
             />
           </template>
         </el-table-column>
-        <el-table-column label="退货单价" prop="returnPrice" width="120">
+        <el-table-column
+          :label="t('crm.orderReturn.productReturnPrice')"
+          prop="returnPrice"
+          width="120"
+        >
           <template #default="scope">
             <el-input-number
               v-model="scope.row.returnPrice"
@@ -137,30 +169,42 @@
             />
           </template>
         </el-table-column>
-        <el-table-column label="退货总价" prop="returnTotalPrice" width="120">
+        <el-table-column
+          :label="t('crm.orderReturn.productReturnTotalPrice')"
+          prop="returnTotalPrice"
+          width="120"
+        >
           <template #default="scope">
             <span class="text-red-500">{{ scope.row.returnTotalPrice?.toFixed(2) }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="80" align="center">
+        <el-table-column :label="t('common.operate')" width="80" align="center">
           <template #default="scope">
-            <el-button link type="danger" @click="removeProduct(scope.$index)">删除</el-button>
+            <el-button link type="danger" @click="removeProduct(scope.$index)">
+              {{ t('action.delete') }}
+            </el-button>
           </template>
         </el-table-column>
       </el-table>
       <el-button type="primary" plain @click="addProduct">
-        <Icon icon="ep:plus" class="mr-5px" /> 添加产品
+        <Icon icon="ep:plus" class="mr-5px" />
+        {{ t('crm.orderReturn.addProduct') }}
       </el-button>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取消</el-button>
-      <el-button type="primary" @click="submitForm" :disabled="formLoading">确定</el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
+      <el-button type="primary" @click="submitForm" :disabled="formLoading">
+        {{ t('common.ok') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
 import { ref, reactive, computed, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import * as OrderReturnApi from '@/api/crm/order/return'
 import * as OrderApi from '@/api/crm/order'
@@ -168,6 +212,7 @@ import * as OrderApi from '@/api/crm/order'
 defineOptions({ name: 'OrderReturnForm' })
 
 const emit = defineEmits(['success'])
+const { t } = useI18n()
 
 const dialogVisible = ref(false)
 const dialogTitle = ref('')
@@ -197,14 +242,17 @@ const formData = reactive<OrderReturnApi.OrderReturnVO & { returnAmount?: number
 
 // 表单验证规则
 const formRules = {
-  orderId: [{ required: true, message: '请选择关联订单', trigger: 'change' }],
-  returnType: [{ required: true, message: '请选择退货类型', trigger: 'change' }]
+  orderId: [{ required: true, message: t('crm.orderReturn.rules.orderRequired'), trigger: 'change' }],
+  returnType: [
+    { required: true, message: t('crm.orderReturn.rules.returnTypeRequired'), trigger: 'change' }
+  ]
 }
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
-  dialogTitle.value = type === 'create' ? '新增退货单' : '编辑退货单'
+  dialogTitle.value =
+    type === 'create' ? t('crm.orderReturn.dialogTitleCreate') : t('crm.orderReturn.dialogTitleUpdate')
   formType.value = type
   resetForm()
 
@@ -312,10 +360,10 @@ const submitForm = async () => {
     const data = { ...formData }
     if (formType.value === 'create') {
       await OrderReturnApi.createOrderReturn(data)
-      ElMessage.success('新增成功')
+      ElMessage.success(t('common.addSuccess'))
     } else {
       await OrderReturnApi.updateOrderReturn(data)
-      ElMessage.success('修改成功')
+      ElMessage.success(t('common.updateSuccess'))
     }
     dialogVisible.value = false
     emit('success')

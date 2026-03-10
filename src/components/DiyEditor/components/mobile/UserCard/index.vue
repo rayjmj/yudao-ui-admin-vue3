@@ -9,20 +9,22 @@
       </div>
       <Icon icon="tdesign:qrcode" :size="20" />
     </div>
-    <div
-      class="flex items-center justify-between justify-between bg-white p-x-20px p-y-8px text-12px"
-    >
-      <span class="color-#ff690d">点击绑定手机号</span>
-      <span class="rounded-26px bg-#ff6100 p-x-8px p-y-5px color-white">去绑定</span>
+    <div class="flex items-center justify-between justify-between bg-white p-x-20px p-y-8px text-12px">
+      <span class="color-#ff690d">{{ t('diy.userCard.bindMobileTip') }}</span>
+      <span class="rounded-26px bg-#ff6100 p-x-8px p-y-5px color-white">
+        {{ t('diy.userCard.goBind') }}
+      </span>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 import { UserCardProperty } from './config'
+import { useI18n } from '@/hooks/web/useI18n'
 
 /** 用户卡片 */
 defineOptions({ name: 'UserCard' })
 // 定义属性
+const { t } = useI18n()
 defineProps<{ property: UserCardProperty }>()
 </script>
 

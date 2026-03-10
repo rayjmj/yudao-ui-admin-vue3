@@ -80,20 +80,13 @@ export enum AiWriteTypeEnum {
 
 // 表格展示对照map
 export const AiWriteTypeTableRender = {
-  [AiWriteTypeEnum.WRITING]: '撰写',
-  [AiWriteTypeEnum.REPLY]: '回复'
+  [AiWriteTypeEnum.WRITING]: 'ai.write.type.writing',
+  [AiWriteTypeEnum.REPLY]: 'ai.write.type.reply'
 }
 
 // ========== 【图片 UI】相关的枚举 ==========
 
-export const ImageHotWords = [
-  '中国旗袍',
-  '古装美女',
-  '卡通头像',
-  '机甲战士',
-  '童话小屋',
-  '中国长城'
-] // 图片热词
+export const ImageHotWords = ['ai.image.hotWords.cheongsam', 'ai.image.hotWords.ancientBeauty', 'ai.image.hotWords.cartoonAvatar', 'ai.image.hotWords.mechWarrior', 'ai.image.hotWords.fairyCottage', 'ai.image.hotWords.greatWall'] // 图片热词
 
 export const ImageHotEnglishWords = [
   'Chinese Cheongsam',

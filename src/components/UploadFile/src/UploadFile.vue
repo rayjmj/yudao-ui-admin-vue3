@@ -22,7 +22,7 @@
     >
       <el-button type="primary">
         <Icon icon="ep:upload-filled" />
-        选取文件
+        {{ t('cloud.fileList.uploadFile') }}
       </el-button>
       <template v-if="isShowTip" #tip>
         <div style="font-size: 8px">
@@ -75,6 +75,7 @@ import { UploadFile } from 'element-plus/es/components/upload/src/upload'
 
 defineOptions({ name: 'UploadFile' })
 
+const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 const emit = defineEmits(['update:modelValue'])
 

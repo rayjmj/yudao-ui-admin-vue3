@@ -40,15 +40,16 @@ export const useUpload = (directory?: string) => {
       // 重写 el-upload httpRequest 文件上传成功会走成功的钩子，失败走失败的钩子
       return new Promise((resolve, reject) => {
         FileApi.updateFile({ file: options.file, directory })
-          .then((res) => {
-            if (res.code === 0) {
-              resolve(res)
+          .then((res: any) => {
+            // 后端统一返回 { code, data, msg }，其中 data 为文件访问 URL
+            if (res && (res.code === 200 || res.code === 0 || res.code === undefined)) {
+              resolve({ data: res.data })
             } else {
               reject(res)
             }
           })
-          .catch((res) => {
-            reject(res)
+          .catch((err) => {
+            reject(err)
           })
       })
     }

@@ -128,7 +128,7 @@ export function useFormFieldsAndStartUser() {
   // 添加发起人
   formFields.unshift({
     field: ProcessVariableEnum.START_USER_ID,
-    title: '发起人',
+    title: window.i18n?.global?.t('bpm.simpleProcess.startUser') ?? '发起人',
     required: true
   })
   return formFields
@@ -265,11 +265,11 @@ export function useNodeForm(nodeType: NodeType) {
           }
         })
         if (configForm.value.candidateStrategy === CandidateStrategy.DEPT_MEMBER) {
-          showText = `部门成员：${candidateNames.join(',')}`
+          showText = `${window.i18n?.global?.t('bpm.simpleProcess.deptMembers') ?? '部门成员'}：${candidateNames.join(',')}`
         } else if (configForm.value.candidateStrategy === CandidateStrategy.DEPT_LEADER) {
-          showText = `部门的负责人：${candidateNames.join(',')}`
+          showText = `${window.i18n?.global?.t('bpm.simpleProcess.deptLeaders') ?? '部门的负责人'}：${candidateNames.join(',')}`
         } else {
-          showText = `多级部门的负责人：${candidateNames.join(',')}`
+          showText = `${window.i18n?.global?.t('bpm.simpleProcess.multiLevelDeptLeaders') ?? '多级部门的负责人'}：${candidateNames.join(',')}`
         }
       }
     }
@@ -283,7 +283,7 @@ export function useNodeForm(nodeType: NodeType) {
             candidateNames.push(item.name)
           }
         })
-        showText = `指定岗位: ${candidateNames.join(',')}`
+        showText = `${window.i18n?.global?.t('bpm.simpleProcess.assignPost') ?? '指定岗位'}: ${candidateNames.join(',')}`
       }
     }
     // 指定用户组
@@ -295,7 +295,7 @@ export function useNodeForm(nodeType: NodeType) {
             candidateNames.push(item.name)
           }
         })
-        showText = `指定用户组: ${candidateNames.join(',')}`
+        showText = `${window.i18n?.global?.t('bpm.simpleProcess.assignUserGroup') ?? '指定用户组'}: ${candidateNames.join(',')}`
       }
     }
 
@@ -303,40 +303,43 @@ export function useNodeForm(nodeType: NodeType) {
     if (configForm.value?.candidateStrategy === CandidateStrategy.FORM_USER) {
       const formFieldOptions = parseFormCreateFields(unref(formFields))
       const item = formFieldOptions.find((item) => item.field === configForm.value?.formUser)
-      showText = `表单用户：${item?.title}`
+      const prefix = window.i18n?.global?.t('bpm.simpleProcess.formUser') ?? '表单用户'
+      showText = `${prefix}：${item?.title}`
     }
 
     // 表单内部门负责人
     if (configForm.value?.candidateStrategy === CandidateStrategy.FORM_DEPT_LEADER) {
-      showText = `表单内部门负责人`
+      showText = window.i18n?.global?.t('bpm.simpleProcess.formDeptLeader') ?? '表单内部门负责人'
     }
 
     // 审批人自选
     if (configForm.value?.candidateStrategy === CandidateStrategy.APPROVE_USER_SELECT) {
-      showText = `审批人自选`
+      showText = window.i18n?.global?.t('bpm.simpleProcess.approverSelect') ?? '审批人自选'
     }
 
     // 发起人自选
     if (configForm.value?.candidateStrategy === CandidateStrategy.START_USER_SELECT) {
-      showText = `发起人自选`
+      showText = window.i18n?.global?.t('bpm.simpleProcess.startUserSelect') ?? '发起人自选'
     }
     // 发起人自己
     if (configForm.value?.candidateStrategy === CandidateStrategy.START_USER) {
-      showText = `发起人自己`
+      showText = window.i18n?.global?.t('bpm.simpleProcess.startUserSelf') ?? '发起人自己'
     }
     // 发起人的部门负责人
     if (configForm.value?.candidateStrategy === CandidateStrategy.START_USER_DEPT_LEADER) {
-      showText = `发起人的部门负责人`
+      showText = window.i18n?.global?.t('bpm.simpleProcess.startUserDeptLeader') ?? '发起人的部门负责人'
     }
     // 发起人的部门负责人
     if (
       configForm.value?.candidateStrategy === CandidateStrategy.START_USER_MULTI_LEVEL_DEPT_LEADER
     ) {
-      showText = `发起人连续部门负责人`
+      showText =
+        window.i18n?.global?.t('bpm.simpleProcess.startUserMultiDeptLeader') ?? '发起人连续部门负责人'
     }
     // 流程表达式
     if (configForm.value?.candidateStrategy === CandidateStrategy.EXPRESSION) {
-      showText = `流程表达式：${configForm.value.expression}`
+      const prefix = window.i18n?.global?.t('bpm.simpleProcess.expression') ?? '流程表达式'
+      showText = `${prefix}：${configForm.value.expression}`
     }
     return showText
   }
@@ -565,7 +568,8 @@ export function getConditionShowText(
   let showText = ''
   if (conditionType === ConditionType.EXPRESSION) {
     if (conditionExpression) {
-      showText = `表达式：${conditionExpression}`
+      const prefix = window.i18n?.global?.t('bpm.simpleProcess.expression') ?? '表达式'
+      showText = `${prefix}：${conditionExpression}`
     }
   }
   if (conditionType === ConditionType.RULE) {
@@ -587,18 +591,23 @@ export function getConditionShowText(
               )
             } else {
               // 有一条规则不完善。提示错误
-              warningMessage = '请完善条件规则'
+              warningMessage =
+                window.i18n?.global?.t('bpm.simpleProcess.completeConditionRule') ?? '请完善条件规则'
               return ''
             }
           })
-          .join(item.and ? ' 且 ' : ' 或 ') +
+          .join(item.and ? ` ${window.i18n?.global?.t('bpm.simpleProcess.and') ?? '且'} ` : ` ${window.i18n?.global?.t('bpm.simpleProcess.or') ?? '或'} `) +
         ' ) '
       )
     })
     if (warningMessage) {
       showText = ''
     } else {
-      showText = conditionGroup!.join(groupAnd ? ' 且 ' : ' 或 ')
+      showText = conditionGroup!.join(
+        groupAnd
+          ? ` ${window.i18n?.global?.t('bpm.simpleProcess.and') ?? '且'} `
+          : ` ${window.i18n?.global?.t('bpm.simpleProcess.or') ?? '或'} `
+      )
     }
   }
   return showText

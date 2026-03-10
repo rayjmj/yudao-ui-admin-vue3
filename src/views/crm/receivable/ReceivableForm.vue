@@ -9,12 +9,16 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="回款编号" prop="no">
-            <el-input v-model="formData.no" disabled placeholder="保存时自动生成" />
+          <el-form-item :label="t('crm.receivable.form.no')" prop="no">
+            <el-input
+              v-model="formData.no"
+              disabled
+              :placeholder="t('crm.receivable.form.noPlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="负责人" prop="ownerUserId">
+          <el-form-item :label="t('crm.receivable.ownerUserName')" prop="ownerUserId">
             <el-select
               v-model="formData.ownerUserId"
               :disabled="formType !== 'create'"
@@ -32,13 +36,13 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="客户名称" prop="customerId">
+          <el-form-item :label="t('crm.receivable.customerName')" prop="customerId">
             <el-select
               v-model="formData.customerId"
               :disabled="formType !== 'create'"
               class="w-1/1"
               filterable
-              placeholder="请选择客户"
+              :placeholder="t('crm.receivable.customerPlaceholder')"
               @change="handleCustomerChange"
             >
               <el-option
@@ -51,13 +55,13 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="合同名称" prop="contractId">
+          <el-form-item :label="t('crm.receivable.form.contractName')" prop="contractId">
             <el-select
               v-model="formData.contractId"
               :disabled="formType !== 'create' || !formData.customerId"
               class="w-1/1"
               filterable
-              placeholder="请选择合同"
+              :placeholder="t('crm.receivable.form.contractPlaceholder')"
               @change="handleContractChange"
             >
               <el-option
@@ -73,27 +77,31 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="回款期数" prop="planId">
+          <el-form-item :label="t('crm.receivable.form.plan')" prop="planId">
             <el-select
               v-model="formData.planId"
               :disabled="formType !== 'create' || !formData.contractId"
               class="!w-1/1"
-              placeholder="请选择回款期数"
+              :placeholder="t('crm.receivable.form.planPlaceholder')"
               @change="handleReceivablePlanChange"
             >
               <el-option
                 v-for="data in receivablePlanList"
                 :key="data.id"
                 :disabled="data.receivableId"
-                :label="'第 ' + data.period + ' 期'"
+                :label="t('crm.receivable.form.planOption', { period: data.period })"
                 :value="data.id!"
               />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="回款方式" prop="returnType">
-            <el-select v-model="formData.returnType" class="w-1/1" placeholder="请选择回款方式">
+          <el-form-item :label="t('crm.receivable.returnType')" prop="returnType">
+            <el-select
+              v-model="formData.returnType"
+              class="w-1/1"
+              :placeholder="t('crm.receivable.form.returnTypePlaceholder')"
+            >
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE)"
                 :key="dict.value"
@@ -106,22 +114,22 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="回款金额" prop="price">
+          <el-form-item :label="t('crm.receivable.price')" prop="price">
             <el-input-number
               v-model="formData.price"
               :min="0.01"
               :precision="2"
               class="!w-100%"
               controls-position="right"
-              placeholder="请输入回款金额"
+              :placeholder="t('crm.receivable.form.pricePlaceholder')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="回款日期" prop="returnTime">
+          <el-form-item :label="t('crm.receivable.returnTime')" prop="returnTime">
             <el-date-picker
               v-model="formData.returnTime"
-              placeholder="选择回款日期"
+              :placeholder="t('crm.receivable.form.returnTimePlaceholder')"
               type="date"
               value-format="x"
               class="!w-100%"
@@ -131,15 +139,23 @@
       </el-row>
       <el-row>
         <el-col :span="24">
-          <el-form-item label="备注" prop="remark">
-            <el-input v-model="formData.remark" placeholder="请输入备注" type="textarea" />
+          <el-form-item :label="t('crm.receivable.remark')" prop="remark">
+            <el-input
+              v-model="formData.remark"
+              :placeholder="t('crm.receivable.form.remarkPlaceholder')"
+              type="textarea"
+            />
           </el-form-item>
         </el-col>
       </el-row>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -162,10 +178,18 @@ const formLoading = ref(false) // 表单的加载中：1）修改时的数据加
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const formData = ref<ReceivableApi.ReceivableVO>({} as ReceivableApi.ReceivableVO)
 const formRules = reactive({
-  customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
-  contractId: [{ required: true, message: '合同不能为空', trigger: 'blur' }],
-  returnTime: [{ required: true, message: '回款日期不能为空', trigger: 'blur' }],
-  price: [{ required: true, message: '回款金额不能为空', trigger: 'blur' }]
+  customerId: [
+    { required: true, message: t('crm.receivable.form.rules.customerRequired'), trigger: 'blur' }
+  ],
+  contractId: [
+    { required: true, message: t('crm.receivable.form.rules.contractRequired'), trigger: 'blur' }
+  ],
+  returnTime: [
+    { required: true, message: t('crm.receivable.form.rules.returnTimeRequired'), trigger: 'blur' }
+  ],
+  price: [
+    { required: true, message: t('crm.receivable.form.rules.priceRequired'), trigger: 'blur' }
+  ]
 })
 const formRef = ref() // 表单 Ref
 const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表

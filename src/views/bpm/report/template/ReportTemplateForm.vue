@@ -9,13 +9,20 @@
     >
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="模板名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入模板名称" />
+          <el-form-item :label="t('bpm.reportTemplate.form.name')" prop="name">
+            <el-input
+              v-model="formData.name"
+              :placeholder="t('bpm.reportTemplate.form.namePlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="类型" prop="type">
-            <el-select v-model="formData.type" placeholder="请选择类型" class="!w-full">
+          <el-form-item :label="t('bpm.reportTemplate.form.type')" prop="type">
+            <el-select
+              v-model="formData.type"
+              :placeholder="t('bpm.reportTemplate.form.typePlaceholder')"
+              class="!w-full"
+            >
               <el-option
                 v-for="item in typeOptions"
                 :key="item.value"
@@ -28,107 +35,128 @@
       </el-row>
       <el-row :gutter="20">
         <el-col :span="24">
-          <el-form-item label="多语言-模板名称(JSON)" prop="nameI18n">
+          <el-form-item :label="t('bpm.reportTemplate.form.nameI18nLabel')" prop="nameI18n">
             <el-input
               v-model="formData.nameI18n"
               type="textarea"
               :rows="2"
-              placeholder='{"zh":"日报","en":"Daily Report","ja":"日報"}'
+              :placeholder="t('bpm.reportTemplate.form.nameI18nPlaceholder')"
             />
-            <div class="text-gray-500 text-12px mt-1">选填，App 等多端按语言展示；zh/en/ja 键</div>
+            <div class="text-gray-500 text-12px mt-1">
+              {{ t('bpm.reportTemplate.form.nameI18nTip') }}
+            </div>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="图标标识" prop="icon">
-            <el-input v-model="formData.icon" placeholder="如 daily / weekly" />
+          <el-form-item :label="t('bpm.reportTemplate.form.icon')" prop="icon">
+            <el-input
+              v-model="formData.icon"
+              :placeholder="t('bpm.reportTemplate.form.iconPlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="6">
-          <el-form-item label="排序" prop="sort">
-            <el-input-number v-model="formData.sort" :min="0" controls-position="right" class="!w-full" />
+          <el-form-item :label="t('bpm.reportTemplate.form.sort')" prop="sort">
+            <el-input-number
+              v-model="formData.sort"
+              :min="0"
+              controls-position="right"
+              class="!w-full"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="6">
-          <el-form-item label="状态" prop="status">
+          <el-form-item :label="t('bpm.reportTemplate.form.status')" prop="status">
             <el-radio-group v-model="formData.status">
-              <el-radio :value="0">启用</el-radio>
-              <el-radio :value="1">禁用</el-radio>
+              <el-radio :value="0">{{ t('bpm.reportTemplate.form.statusEnabled') }}</el-radio>
+              <el-radio :value="1">{{ t('bpm.reportTemplate.form.statusDisabled') }}</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="模板说明" prop="description">
-        <el-input v-model="formData.description" type="textarea" :rows="2" placeholder="请输入模板说明" />
+      <el-form-item :label="t('bpm.reportTemplate.form.description')" prop="description">
+        <el-input
+          v-model="formData.description"
+          type="textarea"
+          :rows="2"
+          :placeholder="t('bpm.reportTemplate.form.descriptionPlaceholder')"
+        />
       </el-form-item>
-      <el-form-item label="多语言-模板说明(JSON)" prop="descriptionI18n">
+      <el-form-item :label="t('bpm.reportTemplate.form.descriptionI18nLabel')" prop="descriptionI18n">
         <el-input
           v-model="formData.descriptionI18n"
           type="textarea"
           :rows="2"
-          placeholder='{"zh":"每日工作汇报","en":"Daily work report","ja":"日次業務報告"}'
+          :placeholder="t('bpm.reportTemplate.form.descriptionI18nPlaceholder')"
         />
-        <div class="text-gray-500 text-12px mt-1">选填，用于 App 等多端按语言展示；zh/en/ja 键</div>
+        <div class="text-gray-500 text-12px mt-1">
+          {{ t('bpm.reportTemplate.form.descriptionI18nTip') }}
+        </div>
       </el-form-item>
 
       <!-- 字段设计器 -->
-      <el-form-item label="模板字段" prop="fields">
+      <el-form-item :label="t('bpm.reportTemplate.field.title')" prop="fields">
         <div class="w-full">
           <el-table :data="formData.fields" border size="small" class="mb-10px">
-            <el-table-column label="字段标识" width="140">
+            <el-table-column :label="t('bpm.reportTemplate.field.key')" width="140">
               <template #default="{ row }">
                 <el-input v-model="row.key" placeholder="key" size="small" />
               </template>
             </el-table-column>
-            <el-table-column label="字段名称" width="140">
+            <el-table-column :label="t('bpm.reportTemplate.field.label')" width="140">
               <template #default="{ row }">
-                <el-input v-model="row.label" placeholder="显示名称" size="small" />
+                <el-input v-model="row.label" :placeholder="t('bpm.reportTemplate.field.label')" size="small" />
               </template>
             </el-table-column>
-            <el-table-column label="类型" width="120">
+            <el-table-column :label="t('bpm.reportTemplate.field.type')" width="120">
               <template #default="{ row }">
-                <el-select v-model="row.type" placeholder="类型" size="small">
-                  <el-option label="多行文本" value="textarea" />
-                  <el-option label="单行文本" value="text" />
-                  <el-option label="数字" value="number" />
-                  <el-option label="图片" value="images" />
-                  <el-option label="日期" value="date" />
+                <el-select
+                  v-model="row.type"
+                  :placeholder="t('bpm.reportTemplate.field.typePlaceholder')"
+                  size="small"
+                >
+                  <el-option :label="t('bpm.reportTemplate.field.typeTextarea')" value="textarea" />
+                  <el-option :label="t('bpm.reportTemplate.field.typeText')" value="text" />
+                  <el-option :label="t('bpm.reportTemplate.field.typeNumber')" value="number" />
+                  <el-option :label="t('bpm.reportTemplate.field.typeImages')" value="images" />
+                  <el-option :label="t('bpm.reportTemplate.field.typeDate')" value="date" />
                 </el-select>
               </template>
             </el-table-column>
-            <el-table-column label="必填" width="60" align="center">
+            <el-table-column :label="t('bpm.reportTemplate.field.required')" width="60" align="center">
               <template #default="{ row }">
                 <el-checkbox v-model="row.required" />
               </template>
             </el-table-column>
-            <el-table-column label="占位提示" min-width="140">
+            <el-table-column :label="t('bpm.reportTemplate.field.placeholder')" min-width="140">
               <template #default="{ row }">
                 <el-input v-model="row.placeholder" placeholder="placeholder" size="small" />
               </template>
             </el-table-column>
-            <el-table-column label="字段名多语言(JSON)" min-width="160">
+            <el-table-column :label="t('bpm.reportTemplate.field.labelI18n')" min-width="160">
               <template #default="{ row }">
                 <el-input v-model="row.labelI18n" type="textarea" :autosize="{ minRows: 1, maxRows: 2 }" placeholder='{"zh":"","en":"","ja":""}' size="small" />
               </template>
             </el-table-column>
-            <el-table-column label="占位多语言(JSON)" min-width="160">
+            <el-table-column :label="t('bpm.reportTemplate.field.placeholderI18n')" min-width="160">
               <template #default="{ row }">
                 <el-input v-model="row.placeholderI18n" type="textarea" :autosize="{ minRows: 1, maxRows: 2 }" placeholder='{"zh":"","en":"","ja":""}' size="small" />
               </template>
             </el-table-column>
-            <el-table-column label="单位" width="80">
+            <el-table-column :label="t('bpm.reportTemplate.field.unit')" width="80">
               <template #default="{ row }">
                 <el-input
                   v-model="row.unit"
-                  placeholder="单位"
+                  :placeholder="t('bpm.reportTemplate.field.unitPlaceholder')"
                   size="small"
                   v-if="row.type === 'number'"
                 />
                 <span v-else>-</span>
               </template>
             </el-table-column>
-            <el-table-column label="操作" width="80" align="center">
+            <el-table-column :label="t('bpm.reportTemplate.field.actions')" width="80" align="center">
               <template #default="{ $index }">
                 <el-button link type="primary" size="small" @click="moveFieldUp($index)" :disabled="$index === 0">
                   <Icon icon="ep:top" />
@@ -140,35 +168,41 @@
             </el-table-column>
           </el-table>
           <el-button type="primary" plain size="small" @click="addField">
-            <Icon icon="ep:plus" class="mr-3px" />添加字段
+            <Icon icon="ep:plus" class="mr-3px" />{{ t('bpm.reportTemplate.field.add') }}
           </el-button>
         </div>
       </el-form-item>
 
       <!-- 提醒设置 -->
-      <el-divider content-position="left">提醒设置</el-divider>
+      <el-divider content-position="left">
+        {{ t('bpm.reportTemplate.remind.sectionTitle') }}
+      </el-divider>
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item label="定时提醒" prop="remindEnabled">
+          <el-form-item :label="t('bpm.reportTemplate.remind.enabled')" prop="remindEnabled">
             <el-switch v-model="formData.remindEnabled" />
           </el-form-item>
         </el-col>
         <el-col :span="8" v-if="formData.remindEnabled">
-          <el-form-item label="提醒时间">
+          <el-form-item :label="t('bpm.reportTemplate.remind.time')">
             <el-time-select
               v-model="formData.remindTime"
               :start="'06:00'"
               :step="'00:30'"
               :end="'23:30'"
-              placeholder="选择时间"
+              :placeholder="t('bpm.reportTemplate.remind.timePlaceholder')"
             />
           </el-form-item>
         </el-col>
       </el-row>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -202,21 +236,21 @@ const formData = ref<ReportTemplateVO>({
   sort: 0
 })
 const formRules = reactive({
-  name: [{ required: true, message: '模板名称不能为空', trigger: 'blur' }],
-  type: [{ required: true, message: '类型不能为空', trigger: 'change' }],
-  status: [{ required: true, message: '状态不能为空', trigger: 'change' }],
-  sort: [{ required: true, message: '排序不能为空', trigger: 'blur' }]
+  name: [{ required: true, message: t('bpm.reportTemplate.form.nameRequired'), trigger: 'blur' }],
+  type: [{ required: true, message: t('bpm.reportTemplate.form.typeRequired'), trigger: 'change' }],
+  status: [{ required: true, message: t('bpm.reportTemplate.form.statusRequired'), trigger: 'change' }],
+  sort: [{ required: true, message: t('bpm.reportTemplate.form.sortRequired'), trigger: 'blur' }]
 })
 const formRef = ref()
 
 /** 类型选项 */
 const typeOptions = [
-  { label: '日报', value: 1 },
-  { label: '周报', value: 2 },
-  { label: '月报', value: 3 },
-  { label: '自主汇报', value: 4 },
-  { label: '营业报告', value: 5 },
-  { label: '销售业绩', value: 6 }
+  { label: t('bpm.reportTemplate.type.daily'), value: 1 },
+  { label: t('bpm.reportTemplate.type.weekly'), value: 2 },
+  { label: t('bpm.reportTemplate.type.monthly'), value: 3 },
+  { label: t('bpm.reportTemplate.type.custom'), value: 4 },
+  { label: t('bpm.reportTemplate.type.business'), value: 5 },
+  { label: t('bpm.reportTemplate.type.sales'), value: 6 }
 ]
 
 /** 添加字段 */
@@ -287,7 +321,10 @@ function normalizeI18nForSubmit(data: ReportTemplateVO) {
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
-  dialogTitle.value = type === 'create' ? '新增汇报模板' : '编辑汇报模板'
+  dialogTitle.value =
+    type === 'create'
+      ? t('bpm.reportTemplate.dialog.createTitle')
+      : t('bpm.reportTemplate.dialog.updateTitle')
   formType.value = type
   resetForm()
   if (id) {

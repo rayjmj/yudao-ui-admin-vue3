@@ -2,11 +2,11 @@
   <div class="h-full w-full flex items-center justify-center">
     <el-result
       icon="info"
-      title="正在进入分析平台"
-      sub-title="如果未自动跳转，请点击下方按钮重试"
+      :title="t('dataease.entry.enteringTitle')"
+      :sub-title="t('dataease.entry.enteringSubTitle')"
     >
       <template #extra>
-        <el-button type="primary" @click="goDataEase">进入 DataEase</el-button>
+        <el-button type="primary" @click="goDataEase">{{ t('dataease.entry.enterButton') }}</el-button>
       </template>
     </el-result>
   </div>
@@ -16,6 +16,8 @@
 import { ElMessage } from 'element-plus'
 
 defineOptions({ name: 'DataEaseEntry' })
+
+const { t } = useI18n() // 国际化
 
 const route = useRoute()
 const router = useRouter()
@@ -32,7 +34,7 @@ const goDataEase = async () => {
       await router.replace(`/dataease/container?target=${encodeURIComponent(target)}`)
     }
   } catch (error: any) {
-    ElMessage.error(error?.message || '进入 DataEase 失败，请稍后重试')
+    ElMessage.error(error?.message || t('dataease.entry.enterFailed'))
   } finally {
     loading.value = false
   }

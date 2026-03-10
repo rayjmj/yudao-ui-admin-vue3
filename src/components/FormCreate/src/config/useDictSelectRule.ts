@@ -12,7 +12,8 @@ export const useDictSelectRule = () => {
   const name = 'DictSelect'
   const rules = cloneDeep(selectRule)
   const dictOptions = ref<{ label: string; value: string }[]>([]) // 字典类型下拉数据
-  onMounted(async () => {
+
+  const loadDictOptions = async () => {
     const data = await DictDataApi.getSimpleDictTypeList()
     if (!data || data.length === 0) {
       return
@@ -22,8 +23,10 @@ export const useDictSelectRule = () => {
         label: item.name,
         value: item.type
       })) ?? []
-  })
+  }
+
   return {
+    loadDictOptions,
     icon: 'icon-doc-text',
     label,
     name,

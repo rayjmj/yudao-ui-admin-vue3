@@ -20,8 +20,12 @@ import { apiSelectRule } from '@/components/FormCreate/src/config/selectRule'
  * - 用户选择器
  * - 部门选择器
  * - 富文本
+ *
+ * 说明：不在此处直接使用 onMounted，避免在组件实例之外调用该 hook 时
+ * 出现 “onMounted is called when there is no active component instance” 警告。
+ * 由组件在自己的 onMounted 中调用返回的 init 方法完成初始化。
  */
-export const useFormCreateDesigner = async (designer: Ref) => {
+export const useFormCreateDesigner = (designer: Ref) => {
   const editorRule = useEditorRule()
   const uploadFileRule = useUploadFileRule()
   const uploadImgRule = useUploadImgRule()
@@ -58,7 +62,7 @@ export const useFormCreateDesigner = async (designer: Ref) => {
     label: '部门选择器',
     icon: 'icon-address-card-o'
   })
-  const dictSelectRule = useDictSelectRule()
+  const { loadDictOptions, ...dictSelectRule } = useDictSelectRule()
   const apiSelectRule0 = useSelectRule({
     name: 'ApiSelect',
     label: '接口选择器',
@@ -93,9 +97,14 @@ export const useFormCreateDesigner = async (designer: Ref) => {
     designer.value?.addMenu(menu)
   }
 
-  onMounted(async () => {
+  const init = async () => {
+    await loadDictOptions()
     await nextTick()
     buildFormComponents()
     buildSystemMenu()
-  })
+  }
+
+  return {
+    init
+  }
 }

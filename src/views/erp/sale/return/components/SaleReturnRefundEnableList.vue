@@ -1,7 +1,7 @@
 <!-- 可退款的销售退货单列表 -->
 <template>
   <Dialog
-    title="选择销售退货（仅展示可退款）"
+    :title="t('erp.sale.return.refundList.title')"
     v-model="dialogVisible"
     :appendToBody="true"
     :scroll="true"
@@ -16,21 +16,21 @@
         :inline="true"
         label-width="68px"
       >
-        <el-form-item label="退货单号" prop="no">
+        <el-form-item :label="t('erp.sale.return.refundList.no')" prop="no">
           <el-input
             v-model="queryParams.no"
-            placeholder="请输入退货单号"
+            :placeholder="t('erp.sale.return.refundList.noPlaceholder')"
             clearable
             @keyup.enter="handleQuery"
             class="!w-160px"
           />
         </el-form-item>
-        <el-form-item label="产品" prop="productId">
+        <el-form-item :label="t('erp.sale.return.refundList.product')" prop="productId">
           <el-select
             v-model="queryParams.productId"
             clearable
             filterable
-            placeholder="请选择产品"
+            :placeholder="t('erp.sale.return.refundList.productPlaceholder')"
             class="!w-160px"
           >
             <el-option
@@ -41,20 +41,26 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="退货时间" prop="orderTime">
+        <el-form-item :label="t('erp.sale.return.refundList.returnTime')" prop="orderTime">
           <el-date-picker
             v-model="queryParams.returnTime"
             value-format="YYYY-MM-DD HH:mm:ss"
             type="daterange"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
+            :start-placeholder="t('erp.sale.return.refundList.returnTimeStartPlaceholder')"
+            :end-placeholder="t('erp.sale.return.refundList.returnTimeEndPlaceholder')"
             :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
             class="!w-160px"
           />
         </el-form-item>
         <el-form-item>
-          <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-          <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+          <el-button @click="handleQuery">
+            <Icon icon="ep:search" class="mr-5px" />
+            {{ t('common.search') }}
+          </el-button>
+          <el-button @click="resetQuery">
+            <Icon icon="ep:refresh" class="mr-5px" />
+            {{ t('common.reset') }}
+          </el-button>
         </el-form-item>
       </el-form>
     </ContentWrap>
@@ -67,31 +73,53 @@
         :stripe="true"
         @selection-change="handleSelectionChange"
       >
-        <el-table-column width="30" label="选择" type="selection" />
-        <el-table-column min-width="180" label="退货单号" align="center" prop="no" />
-        <el-table-column label="客户" align="center" prop="customerName" />
-        <el-table-column label="产品信息" align="center" prop="productNames" min-width="200" />
         <el-table-column
-          label="退货时间"
+          width="30"
+          :label="t('erp.sale.return.refundList.select')"
+          type="selection"
+        />
+        <el-table-column
+          min-width="180"
+          :label="t('erp.sale.return.refundList.no')"
+          align="center"
+          prop="no"
+        />
+        <el-table-column
+          :label="t('erp.sale.return.refundList.customerName')"
+          align="center"
+          prop="customerName"
+        />
+        <el-table-column
+          :label="t('erp.sale.return.refundList.productInfo')"
+          align="center"
+          prop="productNames"
+          min-width="200"
+        />
+        <el-table-column
+          :label="t('erp.sale.return.refundList.returnTime')"
           align="center"
           prop="returnTime"
           :formatter="dateFormatter2"
           width="120px"
         />
-        <el-table-column label="创建人" align="center" prop="creatorName" />
         <el-table-column
-          label="应退金额"
+          :label="t('erp.sale.return.refundList.creatorName')"
+          align="center"
+          prop="creatorName"
+        />
+        <el-table-column
+          :label="t('erp.sale.return.refundList.totalPrice')"
           align="center"
           prop="totalPrice"
           :formatter="erpPriceTableColumnFormatter"
         />
         <el-table-column
-          label="已退金额"
+          :label="t('erp.sale.return.refundList.refundPrice')"
           align="center"
           prop="refundPrice"
           :formatter="erpPriceTableColumnFormatter"
         />
-        <el-table-column label="未退金额" align="center">
+        <el-table-column :label="t('erp.sale.return.refundList.unRefundPrice')" align="center">
           <template #default="scope">
             <span v-if="scope.row.refundPrice === scope.row.totalPrice">0</span>
             <el-tag type="danger" v-else>
@@ -110,9 +138,9 @@
     </ContentWrap>
     <template #footer>
       <el-button :disabled="!selectionList.length" type="primary" @click="submitForm">
-        确 定
+        {{ t('common.confirm') }}
       </el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -122,8 +150,11 @@ import { dateFormatter2 } from '@/utils/formatTime'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
 import { ProductApi, ProductVO } from '@/api/erp/product/product'
 import { SaleReturnApi, SaleReturnVO } from '@/api/erp/sale/return'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'SaleReturnPaymentEnableList' })
+
+const { t } = useI18n() // 国际化
 
 const list = ref<SaleReturnVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数

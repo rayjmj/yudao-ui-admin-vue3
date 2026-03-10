@@ -1,4 +1,5 @@
 <template>
+  <div>
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form
@@ -8,43 +9,50 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="名称" prop="name">
+      <el-form-item :label="t('erp.sale.customer.name')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入名称"
+          :placeholder="t('erp.sale.customer.namePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="手机号码" prop="mobile">
+      <el-form-item :label="t('erp.sale.customer.mobile')" prop="mobile">
         <el-input
           v-model="queryParams.mobile"
-          placeholder="请输入手机号码"
+          :placeholder="t('erp.sale.customer.mobilePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="联系电话" prop="telephone">
+      <el-form-item :label="t('erp.sale.customer.telephone')" prop="telephone">
         <el-input
           v-model="queryParams.telephone"
-          placeholder="请输入联系电话"
+          :placeholder="t('erp.sale.customer.telephonePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" />
+          {{ t('common.search') }}
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" />
+          {{ t('common.reset') }}
+        </el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['erp:customer:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" />
+          {{ t('action.add') }}
         </el-button>
         <el-button
           type="success"
@@ -53,7 +61,8 @@
           :loading="exportLoading"
           v-hasPermi="['erp:customer:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" />
+          {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -62,19 +71,19 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="名称" align="center" prop="name" />
-      <el-table-column label="联系人" align="center" prop="contact" />
-      <el-table-column label="手机号码" align="center" prop="mobile" />
-      <el-table-column label="联系电话" align="center" prop="telephone" />
-      <el-table-column label="电子邮箱" align="center" prop="email" />
-      <el-table-column label="备注" align="center" prop="remark" />
-      <el-table-column label="排序" align="center" prop="sort" />
-      <el-table-column label="状态" align="center" prop="status">
+      <el-table-column :label="t('erp.sale.customer.name')" align="center" prop="name" />
+      <el-table-column :label="t('erp.sale.customer.contact')" align="center" prop="contact" />
+      <el-table-column :label="t('erp.sale.customer.mobile')" align="center" prop="mobile" />
+      <el-table-column :label="t('erp.sale.customer.telephone')" align="center" prop="telephone" />
+      <el-table-column :label="t('erp.sale.customer.email')" align="center" prop="email" />
+      <el-table-column :label="t('erp.sale.customer.remark')" align="center" prop="remark" />
+      <el-table-column :label="t('erp.sale.customer.sort')" align="center" prop="sort" />
+      <el-table-column :label="t('common.status')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center">
+      <el-table-column :label="t('common.operate')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -82,7 +91,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['erp:customer:update']"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             link
@@ -90,7 +99,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['erp:customer:delete']"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -106,6 +115,7 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <CustomerForm ref="formRef" @success="getList" />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -185,7 +195,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await CustomerApi.exportCustomer(queryParams)
-    download.excel(data, '客户.xls')
+    download.excel(data, t('erp.sale.customer.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

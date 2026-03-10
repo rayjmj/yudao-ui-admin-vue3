@@ -52,7 +52,9 @@ import StableDiffusion from './components/stableDiffusion/index.vue'
 import Common from './components/common/index.vue'
 import { ModelApi, ModelVO } from '@/api/ai/model/model'
 import { AiModelTypeEnum } from '@/views/ai/utils/constants'
+import { useI18n } from '@/hooks/web/useI18n'
 
+const { t } = useI18n()
 const imageListRef = ref<any>() // image 列表 ref
 const dall3Ref = ref<any>() // dall3(openai) ref
 const midjourneyRef = ref<any>() // midjourney ref
@@ -61,24 +63,24 @@ const commonRef = ref<any>() // stable diffusion ref
 
 // 定义属性
 const selectPlatform = ref('common') // 选中的平台
-const platformOptions = [
+const platformOptions = computed(() => [
   {
-    label: '通用',
+    label: t('ai.image.tabCommon'),
     value: 'common'
   },
   {
-    label: 'DALL3 绘画',
+    label: t('ai.image.tabDall3'),
     value: AiPlatformEnum.OPENAI
   },
   {
-    label: 'MJ 绘画',
+    label: t('ai.image.tabMj'),
     value: AiPlatformEnum.MIDJOURNEY
   },
   {
-    label: 'SD 绘图',
+    label: t('ai.image.tabSd'),
     value: AiPlatformEnum.STABLE_DIFFUSION
   }
-]
+])
 
 const models = ref<ModelVO[]>([]) // 模型列表
 

@@ -6,26 +6,26 @@ import { AiWriteTypeEnum } from '@/views/ai/utils/constants'
 import request from '@/config/axios'
 
 export interface WriteVO {
-  type: AiWriteTypeEnum.WRITING | AiWriteTypeEnum.REPLY // 1:撰写 2:回复
-  prompt: string // 写作内容提示 1。撰写 2回复
-  originalContent: string // 原文
-  length: number // 长度
-  format: number // 格式
-  tone: number // 语气
-  language: number // 语言
-  userId?: number // 用户编号
-  platform?: string // 平台
-  model?: string // 模型
-  generatedContent?: string // 生成的内容
-  errorMessage?: string // 错误信息
-  createTime?: Date // 创建时间
+  type: AiWriteTypeEnum.WRITING | AiWriteTypeEnum.REPLY // 1:writing 2:reply
+  prompt: string // prompt content
+  originalContent: string // original content
+  length: number // length
+  format: number // format
+  tone: number // tone
+  language: number // language
+  userId?: number
+  platform?: string
+  model?: string
+  generatedContent?: string
+  errorMessage?: string
+  createTime?: Date
 }
 
 export interface AiWritePageReqVO extends PageParam {
-  userId?: number // 用户编号
-  type?: AiWriteTypeEnum //  写作类型
-  platform?: string // 平台
-  createTime?: [string, string] // 创建时间
+  userId?: number
+  type?: AiWriteTypeEnum
+  platform?: string
+  createTime?: [string, string]
 }
 
 export interface AiWriteRespVo {
@@ -74,11 +74,9 @@ export const WriteApi = {
       signal: ctrl.signal
     })
   },
-  // 获取写作列表
   getWritePage: (params: AiWritePageReqVO) => {
     return request.get<PageResult<AiWriteRespVo[]>>({ url: `/ai/write/page`, params })
   },
-  // 删除写作
   deleteWrite(id: number) {
     return request.delete({ url: `/ai/write/delete`, params: { id } })
   }

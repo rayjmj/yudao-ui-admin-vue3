@@ -1,7 +1,7 @@
 <!-- 可退货的订单列表 -->
 <template>
   <Dialog
-    title="选择采购订单（仅展示可退货）"
+    :title="t('erp.purchase.order.returnEnable.title')"
     v-model="dialogVisible"
     :appendToBody="true"
     :scroll="true"
@@ -16,21 +16,21 @@
         :inline="true"
         label-width="68px"
       >
-        <el-form-item label="订单单号" prop="no">
+        <el-form-item :label="t('erp.purchase.order.no')" prop="no">
           <el-input
             v-model="queryParams.no"
-            placeholder="请输入订单单号"
+            :placeholder="t('erp.purchase.order.noPlaceholder')"
             clearable
             @keyup.enter="handleQuery"
             class="!w-160px"
           />
         </el-form-item>
-        <el-form-item label="产品" prop="productId">
+        <el-form-item :label="t('erp.purchase.order.product')" prop="productId">
           <el-select
             v-model="queryParams.productId"
             clearable
             filterable
-            placeholder="请选择产品"
+            :placeholder="t('erp.purchase.order.productPlaceholder')"
             class="!w-160px"
           >
             <el-option
@@ -41,20 +41,26 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="订单时间" prop="orderTime">
+        <el-form-item :label="t('erp.purchase.order.orderTime')" prop="orderTime">
           <el-date-picker
             v-model="queryParams.orderTime"
             value-format="YYYY-MM-DD HH:mm:ss"
             type="daterange"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
+            :start-placeholder="t('erp.purchase.order.orderTimeStartPlaceholder')"
+            :end-placeholder="t('erp.purchase.order.orderTimeEndPlaceholder')"
             :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
             class="!w-160px"
           />
         </el-form-item>
         <el-form-item>
-          <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-          <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+          <el-button @click="handleQuery">
+            <Icon icon="ep:search" class="mr-5px" />
+            {{ t('common.search') }}
+          </el-button>
+          <el-button @click="resetQuery">
+            <Icon icon="ep:refresh" class="mr-5px" />
+            {{ t('common.reset') }}
+          </el-button>
         </el-form-item>
       </el-form>
     </ContentWrap>
@@ -72,43 +78,61 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column min-width="180" label="订单单号" align="center" prop="no" />
-        <el-table-column label="供应商" align="center" prop="supplierName" />
-        <el-table-column label="产品信息" align="center" prop="productNames" min-width="200" />
         <el-table-column
-          label="订单时间"
+          min-width="180"
+          :label="t('erp.purchase.order.no')"
+          align="center"
+          prop="no"
+        />
+        <el-table-column
+          :label="t('erp.purchase.order.supplierName')"
+          align="center"
+          prop="supplierName"
+        />
+        <el-table-column
+          :label="t('erp.purchase.order.productInfo')"
+          align="center"
+          prop="productNames"
+          min-width="200"
+        />
+        <el-table-column
+          :label="t('erp.purchase.order.orderTime')"
           align="center"
           prop="orderTime"
           :formatter="dateFormatter2"
           width="120px"
         />
-        <el-table-column label="创建人" align="center" prop="creatorName" />
         <el-table-column
-          label="总数量"
+          :label="t('erp.purchase.order.creatorName')"
+          align="center"
+          prop="creatorName"
+        />
+        <el-table-column
+          :label="t('erp.purchase.order.totalCount')"
           align="center"
           prop="totalCount"
           :formatter="erpCountTableColumnFormatter"
         />
         <el-table-column
-          label="入库数量"
+          :label="t('erp.purchase.order.inCount')"
           align="center"
           prop="inCount"
           :formatter="erpCountTableColumnFormatter"
         />
         <el-table-column
-          label="退货数量"
+          :label="t('erp.purchase.order.returnCount')"
           align="center"
           prop="returnCount"
           :formatter="erpCountTableColumnFormatter"
         />
         <el-table-column
-          label="金额合计"
+          :label="t('erp.purchase.order.totalProductPrice')"
           align="center"
           prop="totalProductPrice"
           :formatter="erpPriceTableColumnFormatter"
         />
         <el-table-column
-          label="含税金额"
+          :label="t('erp.purchase.order.totalPrice')"
           align="center"
           prop="totalPrice"
           :formatter="erpPriceTableColumnFormatter"
@@ -137,6 +161,8 @@ import { erpCountTableColumnFormatter, erpPriceTableColumnFormatter } from '@/ut
 import { ProductApi, ProductVO } from '@/api/erp/product/product'
 
 defineOptions({ name: 'PurchaseOrderReturnEnableList' })
+
+const { t } = useI18n() // 国际化
 
 const list = ref<PurchaseOrderVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数

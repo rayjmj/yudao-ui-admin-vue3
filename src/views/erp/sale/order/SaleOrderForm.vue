@@ -10,28 +10,32 @@
     >
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item label="订单单号" prop="no">
-            <el-input disabled v-model="formData.no" placeholder="保存时自动生成" />
+          <el-form-item :label="t('erp.sale.order.no')" prop="no">
+            <el-input
+              disabled
+              v-model="formData.no"
+              :placeholder="t('erp.sale.order.form.noPlaceholder')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="订单时间" prop="orderTime">
+          <el-form-item :label="t('erp.sale.order.form.orderTime')" prop="orderTime">
             <el-date-picker
               v-model="formData.orderTime"
               type="date"
               value-format="x"
-              placeholder="选择订单时间"
+              :placeholder="t('erp.sale.order.form.orderTimePlaceholder')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="客户" prop="customerId">
+          <el-form-item :label="t('erp.sale.order.form.customer')" prop="customerId">
             <el-select
               v-model="formData.customerId"
               clearable
               filterable
-              placeholder="请选择客户"
+              :placeholder="t('erp.sale.order.form.customerPlaceholder')"
               class="!w-1/1"
             >
               <el-option
@@ -44,12 +48,12 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="销售人员" prop="saleUserId">
+          <el-form-item :label="t('erp.sale.order.form.saleUser')" prop="saleUserId">
             <el-select
               v-model="formData.saleUserId"
               clearable
               filterable
-              placeholder="请选择销售人员"
+              :placeholder="t('erp.sale.order.form.saleUserPlaceholder')"
               class="!w-1/1"
             >
               <el-option
@@ -62,17 +66,17 @@
           </el-form-item>
         </el-col>
         <el-col :span="16">
-          <el-form-item label="备注" prop="remark">
+          <el-form-item :label="t('erp.sale.order.form.remark')" prop="remark">
             <el-input
               type="textarea"
               v-model="formData.remark"
               :rows="1"
-              placeholder="请输入备注"
+              :placeholder="t('erp.sale.order.form.remarkPlaceholder')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="附件" prop="fileUrl">
+          <el-form-item :label="t('erp.sale.order.form.attachment')" prop="fileUrl">
             <UploadFile :is-show-tip="false" v-model="formData.fileUrl" :limit="1" />
           </el-form-item>
         </el-col>
@@ -80,26 +84,26 @@
       <!-- 子表的表单 -->
       <ContentWrap>
         <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane label="订单产品清单" name="item">
+          <el-tab-pane :label="t('erp.sale.order.form.itemTab')" name="item">
             <SaleOrderItemForm ref="itemFormRef" :items="formData.items" :disabled="disabled" />
           </el-tab-pane>
         </el-tabs>
       </ContentWrap>
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item label="优惠率（%）" prop="discountPercent">
+          <el-form-item :label="t('erp.sale.order.form.discountPercent')" prop="discountPercent">
             <el-input-number
               v-model="formData.discountPercent"
               controls-position="right"
               :min="0"
               :precision="2"
-              placeholder="请输入优惠率"
+              :placeholder="t('erp.sale.order.form.discountPercentPlaceholder')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="收款优惠" prop="discountPrice">
+          <el-form-item :label="t('erp.sale.order.form.discountPrice')" prop="discountPrice">
             <el-input
               disabled
               v-model="formData.discountPrice"
@@ -108,17 +112,17 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="优惠后金额">
+          <el-form-item :label="t('erp.sale.order.form.totalPrice')">
             <el-input disabled v-model="formData.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="结算账户" prop="accountId">
+          <el-form-item :label="t('erp.sale.order.form.account')" prop="accountId">
             <el-select
               v-model="formData.accountId"
               clearable
               filterable
-              placeholder="请选择结算账户"
+              :placeholder="t('erp.sale.order.form.accountPlaceholder')"
               class="!w-1/1"
             >
               <el-option
@@ -131,13 +135,13 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="收取订金" prop="depositPrice">
+          <el-form-item :label="t('erp.sale.order.form.depositPrice')" prop="depositPrice">
             <el-input-number
               v-model="formData.depositPrice"
               controls-position="right"
               :min="0"
               :precision="2"
-              placeholder="请输入收取订金"
+              :placeholder="t('erp.sale.order.form.depositPricePlaceholder')"
               class="!w-1/1"
             />
           </el-form-item>
@@ -146,9 +150,11 @@
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading" v-if="!disabled">
-        确 定
+        {{ t('common.ok') }}
       </el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -186,8 +192,8 @@ const formData = ref({
   no: undefined // 订单单号，后端返回
 })
 const formRules = reactive({
-  customerId: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
-  orderTime: [{ required: true, message: '订单时间不能为空', trigger: 'blur' }]
+  customerId: [{ required: true, message: t('erp.sale.order.rules.customerRequired'), trigger: 'blur' }],
+  orderTime: [{ required: true, message: t('erp.sale.order.rules.orderTimeRequired'), trigger: 'blur' }]
 })
 const disabled = computed(() => formType.value === 'detail')
 const formRef = ref() // 表单 Ref
@@ -226,6 +232,9 @@ const open = async (type: string, id?: number) => {
     formLoading.value = true
     try {
       formData.value = await SaleOrderApi.getSaleOrder(id)
+      if (formData.value.fileUrl == null) {
+        formData.value.fileUrl = ''
+      }
     } finally {
       formLoading.value = false
     }
@@ -277,7 +286,7 @@ const resetForm = () => {
     saleUserId: undefined,
     orderTime: undefined,
     remark: undefined,
-    fileUrl: undefined,
+    fileUrl: '',
     discountPercent: 0,
     discountPrice: 0,
     totalPrice: 0,

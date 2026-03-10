@@ -221,7 +221,7 @@ const handleLogin = async (params: any) => {
     }
     loading.value = ElLoading.service({
       lock: true,
-      text: '正在加载系统中...',
+      text: t('login.loadingText'),
       background: 'rgba(0, 0, 0, 0.7)'
     })
     if (loginDataLoginForm.rememberMe) {
@@ -248,7 +248,7 @@ const handleLogin = async (params: any) => {
 // 社交登录
 const doSocialLogin = async (type: number) => {
   if (type === 0) {
-    message.error('此方式未配置')
+    message.error(t('login.socialNotConfigured'))
   } else {
     loginLoading.value = true
     if (loginData.tenantEnable === 'true') {
@@ -257,7 +257,7 @@ const doSocialLogin = async (type: number) => {
       // 如果获取不到，则需要弹出提示，进行处理
       if (!authUtil.getTenantId()) {
         try {
-          const data = await message.prompt('请输入租户名称', t('common.reminder'))
+          const data = await message.prompt(t('login.tenantNamePlaceholder'), t('common.reminder'))
           if (data?.action !== 'confirm') throw 'cancel'
           const res = await LoginApi.getTenantIdByName(data.value)
           authUtil.setTenantId(res)

@@ -6,7 +6,7 @@
       class="inline-block w-1/2 rounded-full cursor-pointer text-center leading-[30px] relative z-1 text-[5C6370] hover:text-black"
       @click="itemClick"
     >
-      {{ text }}
+      {{ t(text) }}
     </span>
   </DefineTab>
   <!-- 定义 label 组件：长度/格式/语气/语言等 -->
@@ -49,51 +49,51 @@
     >
       <div>
         <template v-if="selectedTab === 1">
-          <ReuseLabel :hint-click="() => example('write')" hint="示例" label="写作内容" />
+          <ReuseLabel :hint-click="() => example('write')" :hint="t('ai.write.form.hintExample')" :label="t('ai.write.form.promptLabel')" />
           <el-input
             v-model="formData.prompt"
             :maxlength="500"
             :rows="5"
-            placeholder="请输入写作内容"
+            :placeholder="t('ai.write.form.promptPlaceholder')"
             showWordLimit
             type="textarea"
           />
         </template>
 
         <template v-else>
-          <ReuseLabel :hint-click="() => example('reply')" hint="示例" label="原文" />
+          <ReuseLabel :hint-click="() => example('reply')" :hint="t('ai.write.form.hintExample')" :label="t('ai.write.form.originalContentLabel')" />
           <el-input
             v-model="formData.originalContent"
             :maxlength="500"
             :rows="5"
-            placeholder="请输入原文"
+            :placeholder="t('ai.write.form.originalPlaceholder')"
             showWordLimit
             type="textarea"
           />
 
-          <ReuseLabel label="回复内容" />
+          <ReuseLabel :label="t('ai.write.form.replyContentLabel')" />
           <el-input
             v-model="formData.prompt"
             :maxlength="500"
             :rows="5"
-            placeholder="请输入回复内容"
+            :placeholder="t('ai.write.form.replyPlaceholder')"
             showWordLimit
             type="textarea"
           />
         </template>
 
-        <ReuseLabel label="长度" />
+        <ReuseLabel :label="t('ai.write.form.length')" />
         <Tag v-model="formData.length" :tags="getIntDictOptions(DICT_TYPE.AI_WRITE_LENGTH)" />
-        <ReuseLabel label="格式" />
+        <ReuseLabel :label="t('ai.write.form.format')" />
         <Tag v-model="formData.format" :tags="getIntDictOptions(DICT_TYPE.AI_WRITE_FORMAT)" />
-        <ReuseLabel label="语气" />
+        <ReuseLabel :label="t('ai.write.form.tone')" />
         <Tag v-model="formData.tone" :tags="getIntDictOptions(DICT_TYPE.AI_WRITE_TONE)" />
-        <ReuseLabel label="语言" />
+        <ReuseLabel :label="t('ai.write.form.language')" />
         <Tag v-model="formData.language" :tags="getIntDictOptions(DICT_TYPE.AI_WRITE_LANGUAGE)" />
 
         <div class="flex items-center justify-center mt-3">
-          <el-button :disabled="isWriting" @click="reset">重置</el-button>
-          <el-button :loading="isWriting" color="#846af7" @click="submit">生成</el-button>
+          <el-button :disabled="isWriting" @click="reset">{{ t('ai.write.form.reset') }}</el-button>
+          <el-button :loading="isWriting" color="#846af7" @click="submit">{{ t('ai.write.form.generate') }}</el-button>
         </div>
       </div>
     </div>
@@ -108,10 +108,12 @@ import { WriteVO } from '@/api/ai/write'
 import { omit } from 'lodash-es'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { AiWriteTypeEnum, WriteExample } from '@/views/ai/utils/constants'
+import { useI18n } from '@/hooks/web/useI18n'
 
 type TabType = WriteVO['type']
 
 const message = useMessage() // 消息弹窗
+const { t } = useI18n()
 
 defineProps<{
   isWriting: boolean
@@ -143,8 +145,8 @@ const tabs: {
   text: string
   value: TabType
 }[] = [
-  { text: '撰写', value: AiWriteTypeEnum.WRITING },
-  { text: '回复', value: AiWriteTypeEnum.REPLY }
+  { text: 'ai.write.type.writing', value: AiWriteTypeEnum.WRITING },
+  { text: 'ai.write.type.reply', value: AiWriteTypeEnum.REPLY }
 ]
 const [DefineTab, ReuseTab] = createReusableTemplate<{
   active?: boolean
@@ -196,11 +198,11 @@ const switchTab = (value: TabType) => {
 /** 提交写作 */
 const submit = () => {
   if (selectedTab.value === 2 && !formData.value.originalContent) {
-    message.warning('请输入原文')
+    message.warning(t('ai.write.form.warningOriginal'))
     return
   }
   if (!formData.value.prompt) {
-    message.warning(`请输入${selectedTab.value === 1 ? '写作' : '回复'}内容`)
+    message.warning(selectedTab.value === 1 ? t('ai.write.form.warningPrompt') : t('ai.write.form.warningReply'))
     return
   }
   emits('submit', {

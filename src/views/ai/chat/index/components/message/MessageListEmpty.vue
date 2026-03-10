@@ -18,14 +18,16 @@
   </div>
 </template>
 <script setup lang="ts">
-const promptList = [
+const { t } = useI18n()
+
+const promptList = computed(() => [
   {
-    prompt: '今天气怎么样?'
+    prompt: t('ai.chat.emptyPromptWeather')
   },
   {
-    prompt: '写一首好听的诗歌?'
+    prompt: t('ai.chat.emptyPromptPoem')
   }
-] // prompt 列表
+]) // prompt 列表
 
 const emits = defineEmits(['onPrompt'])
 

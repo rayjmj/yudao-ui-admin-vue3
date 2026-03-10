@@ -1,24 +1,33 @@
 <template>
   <ContentWrap class="w-300px h-full mb-[0!important]">
     <el-radio-group v-model="generateMode" class="mb-15px">
-      <el-radio-button value="desc"> 描述模式 </el-radio-button>
-      <el-radio-button value="lyric"> 歌词模式 </el-radio-button>
+      <el-radio-button value="desc">
+        {{ t('ai.music.generate.modeDesc') }}
+      </el-radio-button>
+      <el-radio-button value="lyric">
+        {{ t('ai.music.generate.modeLyric') }}
+      </el-radio-button>
     </el-radio-group>
 
     <!-- 描述模式/歌词模式 切换 -->
     <component :is="generateMode === 'desc' ? desc : lyric" ref="modeRef" />
 
-    <el-button type="primary" round class="w-full" @click="generateMusic"> 创作音乐 </el-button>
+    <el-button type="primary" round class="w-full" @click="generateMusic">
+      {{ t('ai.music.generate.generateButton') }}
+    </el-button>
   </ContentWrap>
 </template>
 
 <script lang="ts" setup>
 import desc from './desc.vue'
 import lyric from './lyric.vue'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'Index' })
 
 const emits = defineEmits(['generate-music'])
+
+const { t } = useI18n()
 
 const generateMode = ref('lyric')
 

@@ -1,4 +1,5 @@
 <template>
+  <div>
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form
@@ -8,21 +9,21 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="入库单号" prop="no">
+      <el-form-item :label="t('erp.purchase.in.no')" prop="no">
         <el-input
           v-model="queryParams.no"
-          placeholder="请输入入库单号"
+          :placeholder="t('erp.purchase.in.noPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="产品" prop="productId">
+      <el-form-item :label="t('erp.purchase.in.product')" prop="productId">
         <el-select
           v-model="queryParams.productId"
           clearable
           filterable
-          placeholder="请选择产品"
+          :placeholder="t('erp.purchase.in.productPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -33,23 +34,23 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="入库时间" prop="inTime">
+      <el-form-item :label="t('erp.purchase.in.inTime')" prop="inTime">
         <el-date-picker
           v-model="queryParams.inTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          :start-placeholder="t('erp.purchase.in.inTimeStartPlaceholder')"
+          :end-placeholder="t('erp.purchase.in.inTimeEndPlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="供应商" prop="supplierId">
+      <el-form-item :label="t('erp.purchase.in.supplier')" prop="supplierId">
         <el-select
           v-model="queryParams.supplierId"
           clearable
           filterable
-          placeholder="请选择供供应商"
+          :placeholder="t('erp.purchase.in.supplierPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -60,12 +61,12 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="仓库" prop="warehouseId">
+      <el-form-item :label="t('erp.purchase.in.warehouse')" prop="warehouseId">
         <el-select
           v-model="queryParams.warehouseId"
           clearable
           filterable
-          placeholder="请选择仓库"
+          :placeholder="t('erp.purchase.in.warehousePlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -76,12 +77,12 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建人" prop="creator">
+      <el-form-item :label="t('erp.purchase.in.creator')" prop="creator">
         <el-select
           v-model="queryParams.creator"
           clearable
           filterable
-          placeholder="请选择创建人"
+          :placeholder="t('erp.purchase.in.creatorPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -92,21 +93,21 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="关联订单" prop="orderNo">
+      <el-form-item :label="t('erp.purchase.in.orderNo')" prop="orderNo">
         <el-input
           v-model="queryParams.orderNo"
-          placeholder="请输入关联订单"
+          :placeholder="t('erp.purchase.in.orderNoPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="结算账户" prop="accountId">
+      <el-form-item :label="t('erp.purchase.in.account')" prop="accountId">
         <el-select
           v-model="queryParams.accountId"
           clearable
           filterable
-          placeholder="请选择结算账户"
+          :placeholder="t('erp.purchase.in.accountPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -117,22 +118,22 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="付款状态" prop="paymentStatus">
+      <el-form-item :label="t('erp.purchase.in.paymentStatus')" prop="paymentStatus">
         <el-select
           v-model="queryParams.paymentStatus"
-          placeholder="请选择有款状态"
+          :placeholder="t('erp.purchase.in.paymentStatusPlaceholder')"
           clearable
           class="!w-240px"
         >
-          <el-option label="未付款" value="0" />
-          <el-option label="部分付款" value="1" />
-          <el-option label="全部付款" value="2" />
+          <el-option :label="t('erp.purchase.in.paymentStatusNone')" value="0" />
+          <el-option :label="t('erp.purchase.in.paymentStatusPart')" value="1" />
+          <el-option :label="t('erp.purchase.in.paymentStatusAll')" value="2" />
         </el-select>
       </el-form-item>
-      <el-form-item label="审核状态" prop="status">
+      <el-form-item :label="t('erp.purchase.in.status')" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择审核状态"
+          :placeholder="t('erp.purchase.in.statusPlaceholder')"
           clearable
           class="!w-240px"
         >
@@ -144,25 +145,32 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
+      <el-form-item :label="t('erp.purchase.in.remark')" prop="remark">
         <el-input
           v-model="queryParams.remark"
-          placeholder="请输入备注"
+          :placeholder="t('erp.purchase.in.remarkPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" />
+          {{ t('common.search') }}
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" />
+          {{ t('common.reset') }}
+        </el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['erp:purchase-in:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" />
+          {{ t('action.add') }}
         </el-button>
         <el-button
           type="success"
@@ -171,7 +179,8 @@
           :loading="exportLoading"
           v-hasPermi="['erp:purchase-in:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" />
+          {{ t('common.export') }}
         </el-button>
         <el-button
           type="danger"
@@ -180,7 +189,8 @@
           v-hasPermi="['erp:purchase-in:delete']"
           :disabled="selectionList.length === 0"
         >
-          <Icon icon="ep:delete" class="mr-5px" /> 删除
+          <Icon icon="ep:delete" class="mr-5px" />
+          {{ t('action.delete') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -195,37 +205,55 @@
       :show-overflow-tooltip="true"
       @selection-change="handleSelectionChange"
     >
-      <el-table-column width="30" label="选择" type="selection" />
-      <el-table-column min-width="180" label="入库单号" align="center" prop="no" />
-      <el-table-column label="产品信息" align="center" prop="productNames" min-width="200" />
-      <el-table-column label="供应商" align="center" prop="supplierName" />
+      <el-table-column width="30" :label="t('erp.purchase.in.select')" type="selection" />
       <el-table-column
-        label="入库时间"
+        min-width="180"
+        :label="t('erp.purchase.in.no')"
+        align="center"
+        prop="no"
+      />
+      <el-table-column
+        :label="t('erp.purchase.in.productInfo')"
+        align="center"
+        prop="productNames"
+        min-width="200"
+      />
+      <el-table-column
+        :label="t('erp.purchase.in.supplierName')"
+        align="center"
+        prop="supplierName"
+      />
+      <el-table-column
+        :label="t('erp.purchase.in.inTime')"
         align="center"
         prop="inTime"
         :formatter="dateFormatter2"
         width="120px"
       />
-      <el-table-column label="创建人" align="center" prop="creatorName" />
       <el-table-column
-        label="总数量"
+        :label="t('erp.purchase.in.creatorName')"
+        align="center"
+        prop="creatorName"
+      />
+      <el-table-column
+        :label="t('erp.purchase.in.totalCount')"
         align="center"
         prop="totalCount"
         :formatter="erpCountTableColumnFormatter"
       />
       <el-table-column
-        label="应付金额"
+        :label="t('erp.purchase.in.totalPrice')"
         align="center"
         prop="totalPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
-        label="已付金额"
+        :label="t('erp.purchase.in.paymentPrice')"
         align="center"
         prop="paymentPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column label="未付金额" align="center">
+      <el-table-column :label="t('erp.purchase.in.unPaymentPrice')" align="center">
         <template #default="scope">
           <span v-if="scope.row.paymentPrice === scope.row.totalPrice">0</span>
           <el-tag type="danger" v-else>
@@ -233,19 +261,25 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="审核状态" align="center" fixed="right" width="90" prop="status">
+      <el-table-column
+        :label="t('erp.purchase.in.status')"
+        align="center"
+        fixed="right"
+        width="90"
+        prop="status"
+      >
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_AUDIT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" fixed="right" width="220">
+      <el-table-column :label="t('erp.purchase.in.operate')" align="center" fixed="right" width="220">
         <template #default="scope">
           <el-button
             link
             @click="openForm('detail', scope.row.id)"
             v-hasPermi="['erp:purchase-in:query']"
           >
-            详情
+            {{ t('common.detail') }}
           </el-button>
           <el-button
             link
@@ -254,7 +288,7 @@
             v-hasPermi="['erp:purchase-in:update']"
             :disabled="scope.row.status === 20"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             link
@@ -263,7 +297,7 @@
             v-hasPermi="['erp:purchase-in:update-status']"
             v-if="scope.row.status === 10"
           >
-            审批
+            {{ t('erp.purchase.in.approve') }}
           </el-button>
           <el-button
             link
@@ -272,7 +306,7 @@
             v-hasPermi="['erp:purchase-in:update-status']"
             v-else
           >
-            反审批
+            {{ t('erp.purchase.in.unapprove') }}
           </el-button>
           <el-button
             link
@@ -280,7 +314,7 @@
             @click="handleDelete([scope.row.id])"
             v-hasPermi="['erp:purchase-in:delete']"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -296,6 +330,7 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <PurchaseInForm ref="formRef" @success="getList" />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -375,7 +410,8 @@ const resetQuery = () => {
 /** 添加/修改操作 */
 const formRef = ref()
 const openForm = (type: string, id?: number) => {
-  formRef.value.open(type, id)
+  // 防御：ref 还未挂载时不执行，避免报错
+  formRef.value?.open(type, id)
 }
 
 /** 删除按钮操作 */
@@ -396,10 +432,18 @@ const handleDelete = async (ids: number[]) => {
 const handleUpdateStatus = async (id: number, status: number) => {
   try {
     // 审批的二次确认
-    await message.confirm(`确定${status === 20 ? '审批' : '反审批'}该入库吗？`)
+    await message.confirm(
+      t('common.confirmOperate', {
+        operate: status === 20 ? t('erp.purchase.in.approve') : t('erp.purchase.in.unapprove')
+      })
+    )
     // 发起审批
     await PurchaseInApi.updatePurchaseInStatus(id, status)
-    message.success(`${status === 20 ? '审批' : '反审批'}成功`)
+    message.success(
+      t('common.operateSuccess', {
+        operate: status === 20 ? t('erp.purchase.in.approve') : t('erp.purchase.in.unapprove')
+      })
+    )
     // 刷新列表
     await getList()
   } catch {}
@@ -413,7 +457,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await PurchaseInApi.exportPurchaseIn(queryParams)
-    download.excel(data, '销售入库.xls')
+    download.excel(data, t('erp.purchase.in.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

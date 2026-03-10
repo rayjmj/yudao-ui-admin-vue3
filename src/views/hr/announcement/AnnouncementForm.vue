@@ -1,28 +1,28 @@
 <template>
   <Dialog v-model="dialogVisible" :title="dialogTitle" width="900" align-center>
     <el-form ref="formRef" v-loading="formLoading" :model="formData" :rules="formRules" label-width="80px">
-      <el-form-item label="公告标题" prop="title">
+      <el-form-item :label="t('hr.announcement.title')" prop="title">
         <el-input
           v-model="formData.title"
-          placeholder="请输入公告标题（限200字，列表与App单行展示）"
+          :placeholder="t('hr.announcement.form.titleRequired')"
           maxlength="200"
           show-word-limit
         />
       </el-form-item>
-      <el-form-item label="公告内容" prop="content">
+      <el-form-item :label="t('hr.announcement.form.content')" prop="content">
         <Editor v-model="formData.content" height="400px" />
-        <div class="form-tip">内容限 2 万字以内，便于 App 端加载与排版</div>
+        <div class="form-tip">{{ t('hr.announcement.form.contentTip') }}</div>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="formData.status" placeholder="请选择状态" class="!w-full">
-          <el-option label="开启" :value="1" />
-          <el-option label="关闭" :value="0" />
+      <el-form-item :label="t('hr.announcement.status')" prop="status">
+        <el-select v-model="formData.status" :placeholder="t('hr.announcement.statusPlaceholder')" class="!w-full">
+          <el-option :label="t('hr.announcement.statusEnabled')" :value="1" />
+          <el-option :label="t('hr.announcement.statusDisabled')" :value="0" />
         </el-select>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
+      <el-form-item :label="t('hr.announcement.form.remark')" prop="remark">
         <el-input
           v-model="formData.remark"
-          placeholder="请输入备注（选填，限500字）"
+          :placeholder="t('hr.announcement.form.remark')"
           type="textarea"
           :rows="2"
           maxlength="500"
@@ -31,8 +31,12 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -63,16 +67,20 @@ const CONTENT_MAX = 20000
 
 const formRules = reactive({
   title: [
-    { required: true, message: '公告标题不能为空', trigger: 'blur' },
-    { max: TITLE_MAX, message: `标题长度不能超过 ${TITLE_MAX} 个字符`, trigger: 'blur' }
+    { required: true, message: t('hr.announcement.form.titleRequired'), trigger: 'blur' },
+    {
+      max: TITLE_MAX,
+      message: t('hr.announcement.form.titleTooLong', { max: TITLE_MAX }),
+      trigger: 'blur'
+    }
   ],
-  status: [{ required: true, message: '状态不能为空', trigger: 'change' }],
+  status: [{ required: true, message: t('hr.announcement.form.statusRequired'), trigger: 'change' }],
   content: [
-    { required: true, message: '公告内容不能为空', trigger: 'blur' },
+    { required: true, message: t('hr.announcement.form.contentRequired'), trigger: 'blur' },
     {
       validator: (_rule: any, value: string, callback: (e?: Error) => void) => {
         if (value && value.length > CONTENT_MAX) {
-          callback(new Error(`内容长度不能超过 ${CONTENT_MAX} 个字符`))
+          callback(new Error(t('hr.announcement.form.contentTooLong', { max: CONTENT_MAX })))
         } else {
           callback()
         }
@@ -80,13 +88,19 @@ const formRules = reactive({
       trigger: 'blur'
     }
   ],
-  remark: [{ max: REMARK_MAX, message: `备注长度不能超过 ${REMARK_MAX} 个字符`, trigger: 'blur' }]
+  remark: [
+    {
+      max: REMARK_MAX,
+      message: t('hr.announcement.form.remarkTooLong', { max: REMARK_MAX }),
+      trigger: 'blur'
+    }
+  ]
 })
 const formRef = ref()
 
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
-  dialogTitle.value = type === 'create' ? '新增公告' : '编辑公告'
+  dialogTitle.value = type === 'create' ? t('hr.announcement.add') : t('hr.announcement.edit')
   formType.value = type
   resetForm()
   if (id) {

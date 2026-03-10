@@ -3,19 +3,33 @@
   <el-row justify="end">
     <el-button @click="openForm('create', undefined)">
       <Icon class="mr-5px" icon="icon-park:income" />
-      创建回款计划
+      {{ t('crm.receivablePlanList.createPlan') }}
     </el-button>
   </el-row>
 
   <!-- 列表 -->
   <ContentWrap class="mt-10px">
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" label="客户名称" prop="customerName" width="150px" />
-      <el-table-column align="center" label="合同编号" prop="contractNo" width="200px" />
-      <el-table-column align="center" label="期数" prop="period" />
       <el-table-column
         align="center"
-        label="计划回款(元)"
+        :label="t('crm.receivablePlan.customerName')"
+        prop="customerName"
+        width="150px"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.receivablePlan.contractNo')"
+        prop="contractNo"
+        width="200px"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.receivablePlan.period')"
+        prop="period"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.receivablePlan.planAmount')"
         prop="price"
         width="120"
         :formatter="erpPriceTableColumnFormatter"
@@ -23,21 +37,30 @@
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
-        label="计划回款日期"
+        :label="t('crm.receivablePlan.planReturnTime')"
         prop="returnTime"
         width="180px"
       />
-      <el-table-column align="center" label="提前几天提醒" prop="remindDays" width="150" />
+      <el-table-column
+        align="center"
+        :label="t('crm.receivablePlan.remindDays')"
+        prop="remindDays"
+        width="150"
+      />
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
-        label="提醒日期"
+        :label="t('crm.receivablePlan.remindTime')"
         prop="remindTime"
         width="180px"
       />
-      <el-table-column label="负责人" prop="ownerUserName" width="120" />
-      <el-table-column align="center" label="备注" prop="remark" />
-      <el-table-column align="center" fixed="right" label="操作" width="200px">
+      <el-table-column
+        :label="t('crm.receivablePlan.ownerUserName')"
+        prop="ownerUserName"
+        width="120"
+      />
+      <el-table-column align="center" :label="t('crm.receivablePlan.remark')" prop="remark" />
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="200px">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:receivable:create']"
@@ -46,7 +69,7 @@
             @click="createReceivable(scope.row)"
             :disabled="scope.row.receivableId"
           >
-            创建回款
+            {{ t('crm.receivablePlan.createReceivable') }}
           </el-button>
           <el-button
             v-hasPermi="['crm:receivable-plan:update']"
@@ -54,7 +77,7 @@
             type="primary"
             @click="openForm('update', scope.row.id)"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             v-hasPermi="['crm:receivable-plan:delete']"
@@ -62,7 +85,7 @@
             type="danger"
             @click="handleDelete(scope.row.id)"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>

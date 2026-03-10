@@ -7,10 +7,13 @@
       label-width="120px"
       v-loading="formLoading"
     >
-      <el-form-item label="考勤组名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入考勤组名称" />
+      <el-form-item :label="t('hr.attendance.group.name')" prop="name">
+        <el-input
+          v-model="formData.name"
+          :placeholder="t('hr.attendance.group.form.nameRequired')"
+        />
       </el-form-item>
-      <el-form-item label="打卡类型" prop="type">
+      <el-form-item :label="t('hr.attendance.group.type')" prop="type">
         <el-radio-group v-model="formData.type">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.ATTENDANCE_GROUP_TYPE)"
@@ -21,7 +24,7 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="适用部门" prop="memberDeptIds">
+      <el-form-item :label="t('hr.attendance.group.form.deptPlaceholder')" prop="memberDeptIds">
         <el-tree-select
           v-model="formData.memberDeptIds"
           :data="deptTree"
@@ -29,14 +32,17 @@
           multiple
           filterable
           check-strictly
-          placeholder="请选择适用部门"
+          :placeholder="t('hr.attendance.group.form.deptPlaceholder')"
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item label="考勤负责人" prop="leaderUserIds">
-        <el-input v-model="leaderUserIdsStr" placeholder="请输入负责人 ID，用逗号分隔" />
+      <el-form-item :label="t('hr.attendance.group.form.leadersPlaceholder')" prop="leaderUserIds">
+        <el-input
+          v-model="leaderUserIdsStr"
+          :placeholder="t('hr.attendance.group.form.leadersPlaceholder')"
+        />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('hr.attendance.group.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -47,13 +53,21 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" placeholder="请输入备注" />
+      <el-form-item :label="t('hr.attendance.group.form.remark')" prop="remark">
+        <el-input
+          v-model="formData.remark"
+          type="textarea"
+          :placeholder="t('hr.attendance.group.form.remarkPlaceholder')"
+        />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -84,9 +98,9 @@ const formData = ref<any>({
   remark: undefined
 })
 const formRules = reactive({
-  name: [{ required: true, message: '考勤组名称不能为空', trigger: 'blur' }],
-  type: [{ required: true, message: '打卡类型不能为空', trigger: 'change' }],
-  status: [{ required: true, message: '状态不能为空', trigger: 'change' }]
+  name: [{ required: true, message: t('hr.attendance.group.form.nameRequired'), trigger: 'blur' }],
+  type: [{ required: true, message: t('hr.attendance.group.form.typeRequired'), trigger: 'change' }],
+  status: [{ required: true, message: t('hr.attendance.group.form.statusRequired'), trigger: 'change' }]
 })
 const formRef = ref()
 const deptTree = ref<any[]>([])

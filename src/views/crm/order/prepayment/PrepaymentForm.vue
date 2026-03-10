@@ -9,10 +9,10 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="客户" prop="customerId">
+          <el-form-item :label="t('crm.orderPrepayment.customerName')" prop="customerId">
             <el-select
               v-model="formData.customerId"
-              placeholder="请选择客户"
+              :placeholder="t('crm.orderPrepayment.customerNamePlaceholder')"
               filterable
               class="!w-full"
             >
@@ -26,77 +26,92 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="金额类型" prop="paymentType">
-            <el-select v-model="formData.paymentType" placeholder="请选择金额类型" class="!w-full">
-              <el-option label="预付款" :value="1" />
-              <el-option label="镜片款" :value="2" />
+          <el-form-item :label="t('crm.orderPrepayment.paymentType')" prop="paymentType">
+            <el-select
+              v-model="formData.paymentType"
+              :placeholder="t('crm.orderPrepayment.paymentTypePlaceholder')"
+              class="!w-full"
+            >
+              <el-option :label="t('crm.orderPrepayment.typeAdvance')" :value="1" />
+              <el-option :label="t('crm.orderPrepayment.typeLens')" :value="2" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="单据金额" prop="paymentAmount">
+          <el-form-item :label="t('crm.orderPrepayment.paymentAmount')" prop="paymentAmount">
             <el-input-number
               v-model="formData.paymentAmount"
               :precision="2"
               :min="0"
               class="!w-full"
-              placeholder="请输入单据金额"
+              :placeholder="t('crm.orderPrepayment.paymentAmountPlaceholder')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="预留前金额" prop="advanceAmount">
+          <el-form-item :label="t('crm.orderPrepayment.advanceAmount')" prop="advanceAmount">
             <el-input-number
               v-model="formData.advanceAmount"
               :precision="2"
               :min="0"
               class="!w-full"
-              placeholder="请输入预留前金额"
+              :placeholder="t('crm.orderPrepayment.advanceAmountPlaceholder')"
             />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="支付方式" prop="paymentMethod">
-            <el-select v-model="formData.paymentMethod" placeholder="请选择支付方式" class="!w-full">
-              <el-option label="银行转账" :value="1" />
-              <el-option label="支付宝" :value="2" />
-              <el-option label="微信" :value="3" />
-              <el-option label="现金" :value="4" />
-              <el-option label="其他" :value="5" />
+          <el-form-item :label="t('crm.orderPrepayment.paymentMethod')" prop="paymentMethod">
+            <el-select
+              v-model="formData.paymentMethod"
+              :placeholder="t('crm.orderPrepayment.paymentMethodPlaceholder')"
+              class="!w-full"
+            >
+              <el-option :label="t('crm.orderPrepayment.methodBank')" :value="1" />
+              <el-option :label="t('crm.orderPrepayment.methodAlipay')" :value="2" />
+              <el-option :label="t('crm.orderPrepayment.methodWechat')" :value="3" />
+              <el-option :label="t('crm.orderPrepayment.methodCash')" :value="4" />
+              <el-option :label="t('crm.orderPrepayment.methodOther')" :value="5" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="付款日期" prop="paymentDate">
+          <el-form-item :label="t('crm.orderPrepayment.paymentDate')" prop="paymentDate">
             <el-date-picker
               v-model="formData.paymentDate"
               type="date"
               value-format="YYYY-MM-DD"
-              placeholder="请选择付款日期"
+              :placeholder="t('crm.orderPrepayment.paymentDatePlaceholder')"
               class="!w-full"
             />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="支付截图" prop="paymentImages">
-        <el-input v-model="formData.paymentImages" placeholder="请输入支付截图URL" />
+      <el-form-item :label="t('crm.orderPrepayment.paymentImages')" prop="paymentImages">
+        <el-input
+          v-model="formData.paymentImages"
+          :placeholder="t('crm.orderPrepayment.paymentImagesPlaceholder')"
+        />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
+      <el-form-item :label="t('crm.orderPrepayment.remark')" prop="remark">
         <el-input
           v-model="formData.remark"
           type="textarea"
           :rows="3"
-          placeholder="请输入备注"
+          :placeholder="t('crm.orderPrepayment.remarkPlaceholder')"
         />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取消</el-button>
-      <el-button type="primary" @click="submitForm" :disabled="formLoading">确定</el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
+      <el-button type="primary" @click="submitForm" :disabled="formLoading">
+        {{ t('common.confirm') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -108,6 +123,8 @@ import * as PrepaymentApi from '@/api/crm/order/prepayment'
 import * as CustomerApi from '@/api/crm/customer'
 
 defineOptions({ name: 'PrepaymentForm' })
+
+const { t } = useI18n()
 
 const emit = defineEmits(['success'])
 
@@ -135,15 +152,24 @@ const formData = reactive<PrepaymentApi.OrderPrepaymentVO>({
 
 // 表单验证规则
 const formRules = {
-  customerId: [{ required: true, message: '请选择客户', trigger: 'change' }],
-  paymentType: [{ required: true, message: '请选择金额类型', trigger: 'change' }],
-  paymentAmount: [{ required: true, message: '请输入单据金额', trigger: 'blur' }]
+  customerId: [
+    { required: true, message: t('crm.orderPrepayment.customerNamePlaceholder'), trigger: 'change' }
+  ],
+  paymentType: [
+    { required: true, message: t('crm.orderPrepayment.paymentTypePlaceholder'), trigger: 'change' }
+  ],
+  paymentAmount: [
+    { required: true, message: t('crm.orderPrepayment.paymentAmountPlaceholder'), trigger: 'blur' }
+  ]
 }
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
-  dialogTitle.value = type === 'create' ? '新增预付款' : '编辑预付款'
+  dialogTitle.value =
+    type === 'create'
+      ? t('crm.orderPrepayment.createTitle')
+      : t('crm.orderPrepayment.updateTitle')
   formType.value = type
   resetForm()
 
@@ -177,10 +203,10 @@ const submitForm = async () => {
     const data = { ...formData }
     if (formType.value === 'create') {
       await PrepaymentApi.createOrderPrepayment(data)
-      ElMessage.success('新增成功')
+      ElMessage.success(t('crm.orderPrepayment.createSuccess'))
     } else {
       await PrepaymentApi.updateOrderPrepayment(data)
-      ElMessage.success('修改成功')
+      ElMessage.success(t('crm.orderPrepayment.updateSuccess'))
     }
     dialogVisible.value = false
     emit('success')

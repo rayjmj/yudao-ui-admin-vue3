@@ -7,34 +7,34 @@
       :rules="formRules"
       label-width="100px"
     >
-      <el-form-item label="协议类型" prop="type">
+      <el-form-item :label="t('agreement.type')" prop="type">
         <el-select
           v-model="formData.type"
-          placeholder="请选择协议类型"
+          :placeholder="t('agreement.typePlaceholder')"
           :disabled="formType === 'update'"
           class="w-full"
         >
-          <el-option label="软件许可及服务协议" value="software_agreement" />
-          <el-option label="隐私政策" value="privacy_policy" />
-          <el-option label="联系人权限" value="privacy_contacts" />
-          <el-option label="个人信息与权限" value="privacy_info" />
-          <el-option label="个人信息收集清单" value="privacy_collection" />
-          <el-option label="第三方信息共享清单" value="privacy_third_party" />
+          <el-option :label="t('agreement.typeSoftware')" value="software_agreement" />
+          <el-option :label="t('agreement.typePrivacy')" value="privacy_policy" />
+          <el-option :label="t('agreement.typeContacts')" value="privacy_contacts" />
+          <el-option :label="t('agreement.typeInfo')" value="privacy_info" />
+          <el-option :label="t('agreement.typeCollection')" value="privacy_collection" />
+          <el-option :label="t('agreement.typeThirdParty')" value="privacy_third_party" />
         </el-select>
       </el-form-item>
-      <el-form-item label="协议标题" prop="title">
-        <el-input v-model="formData.title" placeholder="请输入协议标题" />
+      <el-form-item :label="t('agreement.title')" prop="title">
+        <el-input v-model="formData.title" :placeholder="t('agreement.titlePlaceholder')" />
       </el-form-item>
-      <el-form-item label="协议内容" prop="content">
+      <el-form-item :label="t('agreement.content')" prop="content">
         <Editor v-model="formData.content" height="300px" />
       </el-form-item>
-      <el-form-item label="版本号" prop="version">
-        <el-input v-model="formData.version" placeholder="请输入版本号，如 1.0" />
+      <el-form-item :label="t('agreement.version')" prop="version">
+        <el-input v-model="formData.version" :placeholder="t('agreement.versionPlaceholder')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -59,10 +59,14 @@ const formData = ref({
   version: '1.0'
 })
 const formRules = reactive({
-  type: [{ required: true, message: '协议类型不能为空', trigger: 'change' }],
-  title: [{ required: true, message: '协议标题不能为空', trigger: 'blur' }],
-  content: [{ required: true, message: '协议内容不能为空', trigger: 'blur' }]
+  type: [{ required: true, message: '', trigger: 'change' }],
+  title: [{ required: true, message: '', trigger: 'blur' }],
+  content: [{ required: true, message: '', trigger: 'blur' }]
 })
+// 注入校验文案（reactive 后 t 可用）
+formRules.type[0].message = t('agreement.typeRequired')
+formRules.title[0].message = t('agreement.titleRequired')
+formRules.content[0].message = t('agreement.contentRequired')
 const formRef = ref()
 
 const open = async (type: string, id?: number) => {

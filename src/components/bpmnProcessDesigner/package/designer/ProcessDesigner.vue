@@ -4,44 +4,67 @@
       <slot name="control-header"></slot>
       <template v-if="!$slots['control-header']">
         <ElButtonGroup key="file-control">
-          <XButton preIcon="ep:folder-opened" title="打开文件" @click="refFile.click()" />
+          <XButton
+            preIcon="ep:folder-opened"
+            :title="t('bpm.processDesigner.openFile')"
+            @click="refFile.click()"
+          />
           <el-tooltip effect="light" placement="bottom">
             <template #content>
               <div style="color: #409eff">
                 <!-- <el-button link @click="downloadProcessAsXml()">下载为XML文件</el-button> -->
-                <XTextButton title="下载为XML文件" @click="downloadProcessAsXml()" />
+                <XTextButton
+                  :title="t('bpm.processDesigner.downloadXml')"
+                  @click="downloadProcessAsXml()"
+                />
                 <br />
 
                 <!-- <el-button link @click="downloadProcessAsSvg()">下载为SVG文件</el-button> -->
-                <XTextButton title="下载为SVG文件" @click="downloadProcessAsSvg()" />
+                <XTextButton
+                  :title="t('bpm.processDesigner.downloadSvg')"
+                  @click="downloadProcessAsSvg()"
+                />
                 <br />
 
                 <!-- <el-button link @click="downloadProcessAsBpmn()">下载为BPMN文件</el-button> -->
-                <XTextButton title="下载为BPMN文件" @click="downloadProcessAsBpmn()" />
+                <XTextButton
+                  :title="t('bpm.processDesigner.downloadBpmn')"
+                  @click="downloadProcessAsBpmn()"
+                />
               </div>
             </template>
-            <XButton title="下载文件" preIcon="ep:download" />
+            <XButton :title="t('bpm.processDesigner.downloadFile')" preIcon="ep:download" />
           </el-tooltip>
           <el-tooltip effect="light">
-            <XButton preIcon="ep:view" title="浏览" />
+            <XButton preIcon="ep:view" :title="t('bpm.processDesigner.preview')" />
             <template #content>
               <!-- <el-button link @click="previewProcessXML">预览XML</el-button> -->
-              <XTextButton title="预览XML" @click="previewProcessXML" />
+              <XTextButton
+                :title="t('bpm.processDesigner.previewXml')"
+                @click="previewProcessXML"
+              />
               <br />
               <!-- <el-button link @click="previewProcessJson">预览JSON</el-button> -->
-              <XTextButton title="预览JSON" @click="previewProcessJson" />
+              <XTextButton
+                :title="t('bpm.processDesigner.previewJson')"
+                @click="previewProcessJson"
+              />
             </template>
           </el-tooltip>
           <el-tooltip
             v-if="props.simulation"
             effect="light"
-            :content="simulationStatus ? '退出模拟' : '开启模拟'"
+            :content="
+              simulationStatus
+                ? t('bpm.processDesigner.simulationExit')
+                : t('bpm.processDesigner.simulationStart')
+            "
           >
-            <XButton preIcon="ep:cpu" title="模拟" @click="processSimulation" />
+            <XButton preIcon="ep:cpu" :title="t('bpm.processDesigner.simulation')" @click="processSimulation" />
           </el-tooltip>
         </ElButtonGroup>
         <ElButtonGroup key="align-control">
-          <el-tooltip effect="light" content="向左对齐">
+          <el-tooltip effect="light" :content="t('bpm.processDesigner.alignLeft')">
             <!-- <el-button
               class="align align-left"
               icon="el-icon-s-data"
@@ -53,7 +76,7 @@
               @click="elementsAlign('left')"
             />
           </el-tooltip>
-          <el-tooltip effect="light" content="向右对齐">
+          <el-tooltip effect="light" :content="t('bpm.processDesigner.alignRight')">
             <!-- <el-button
               class="align align-right"
               icon="el-icon-s-data"
@@ -65,7 +88,7 @@
               @click="elementsAlign('right')"
             />
           </el-tooltip>
-          <el-tooltip effect="light" content="向上对齐">
+          <el-tooltip effect="light" :content="t('bpm.processDesigner.alignTop')">
             <!-- <el-button
               class="align align-top"
               icon="el-icon-s-data"
@@ -77,7 +100,7 @@
               @click="elementsAlign('top')"
             />
           </el-tooltip>
-          <el-tooltip effect="light" content="向下对齐">
+          <el-tooltip effect="light" :content="t('bpm.processDesigner.alignBottom')">
             <!-- <el-button
               class="align align-bottom"
               icon="el-icon-s-data"
@@ -89,7 +112,7 @@
               @click="elementsAlign('bottom')"
             />
           </el-tooltip>
-          <el-tooltip effect="light" content="水平居中">
+          <el-tooltip effect="light" :content="t('bpm.processDesigner.alignCenter')">
             <!-- <el-button
               class="align align-center"
               icon="el-icon-s-data"
@@ -102,7 +125,7 @@
               @click="elementsAlign('center')"
             />
           </el-tooltip>
-          <el-tooltip effect="light" content="垂直居中">
+          <el-tooltip effect="light" :content="t('bpm.processDesigner.alignMiddle')">
             <!-- <el-button
               class="align align-middle"
               icon="el-icon-s-data"
@@ -116,7 +139,7 @@
           </el-tooltip>
         </ElButtonGroup>
         <ElButtonGroup key="scale-control">
-          <el-tooltip effect="light" content="缩小视图">
+          <el-tooltip effect="light" :content="t('bpm.processDesigner.zoomOut')">
             <!-- <el-button
               :disabled="defaultZoom < 0.2"
               icon="el-icon-zoom-out"
@@ -129,7 +152,7 @@
             />
           </el-tooltip>
           <el-button>{{ Math.floor(defaultZoom * 10 * 10) + '%' }}</el-button>
-          <el-tooltip effect="light" content="放大视图">
+          <el-tooltip effect="light" :content="t('bpm.processDesigner.zoomIn')">
             <!-- <el-button
               :disabled="defaultZoom > 4"
               icon="el-icon-zoom-in"
@@ -137,17 +160,17 @@
             /> -->
             <XButton preIcon="ep:zoom-in" @click="processZoomIn()" :disabled="defaultZoom > 4" />
           </el-tooltip>
-          <el-tooltip effect="light" content="重置视图并居中">
+          <el-tooltip effect="light" :content="t('bpm.processDesigner.resetView')">
             <!-- <el-button icon="el-icon-c-scale-to-original" @click="processReZoom()" /> -->
             <XButton preIcon="ep:scale-to-original" @click="processReZoom()" />
           </el-tooltip>
         </ElButtonGroup>
         <ElButtonGroup key="stack-control">
-          <el-tooltip effect="light" content="撤销">
+          <el-tooltip effect="light" :content="t('bpm.processDesigner.undo')">
             <!-- <el-button :disabled="!revocable" icon="el-icon-refresh-left" @click="processUndo()" /> -->
             <XButton preIcon="ep:refresh-left" @click="processUndo()" :disabled="!revocable" />
           </el-tooltip>
-          <el-tooltip effect="light" content="恢复">
+          <el-tooltip effect="light" :content="t('bpm.processDesigner.redo')">
             <!-- <el-button
               :disabled="!recoverable"
               icon="el-icon-refresh-right"
@@ -155,7 +178,7 @@
             /> -->
             <XButton preIcon="ep:refresh-right" @click="processRedo()" :disabled="!recoverable" />
           </el-tooltip>
-          <el-tooltip effect="light" content="重新绘制">
+          <el-tooltip effect="light" :content="t('bpm.processDesigner.restart')">
             <!-- <el-button icon="el-icon-refresh" @click="processRestart" /> -->
             <XButton preIcon="ep:refresh" @click="processRestart()" />
           </el-tooltip>
@@ -182,7 +205,7 @@
       <!-- <div class="my-process-designer__canvas" ref="bpmn-canvas"></div> -->
     </div>
     <Dialog
-      title="预览"
+      :title="t('bpm.processDesigner.previewDialogTitle')"
       v-model="previewModelVisible"
       width="80%"
       :scroll="true"
@@ -202,6 +225,7 @@
 // import 'bpmn-js/dist/assets/bpmn-font/css/bpmn-embedded.css'
 // import 'bpmn-js-properties-panel/dist/assets/bpmn-js-properties-panel.css' // 右侧框样式
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { useI18n } from '@/hooks/web/useI18n'
 import BpmnModeler from 'bpmn-js/lib/Modeler'
 import DefaultEmptyXML from './plugins/defaultEmpty'
 // 翻译方法
@@ -237,6 +261,8 @@ import hljs from 'highlight.js' // 导入代码高亮文件
 import 'highlight.js/styles/github.css' // 导入代码高亮样式
 
 defineOptions({ name: 'MyProcessDesigner' })
+
+const { t } = useI18n()
 
 const bpmnCanvas = ref()
 const refFile = ref()
@@ -638,15 +664,19 @@ const elementsAlign = (align) => {
   const Selection = bpmnModeler.get('selection')
   const SelectedElements = Selection.get()
   if (!SelectedElements || SelectedElements.length <= 1) {
-    ElMessage.warning('请按住 Shift 键选择多个元素对齐')
+    ElMessage.warning(t('bpm.processDesigner.alignShiftTip'))
     // alert('请按住 Ctrl 键选择多个元素对齐
     return
   }
-  ElMessageBox.confirm('自动对齐可能造成图形变形，是否继续？', '警告', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
+  ElMessageBox.confirm(
+    t('bpm.processDesigner.autoAlignConfirm'),
+    t('bpm.processDesigner.warningTitle'),
+    {
+      confirmButtonText: t('common.ok'),
+      cancelButtonText: t('common.cancel'),
     type: 'warning'
-  }).then(() => {
+    }
+  ).then(() => {
     Align.trigger(SelectedElements, align)
   })
 }

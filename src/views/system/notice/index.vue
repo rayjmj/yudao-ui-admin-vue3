@@ -33,8 +33,8 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
@@ -204,10 +204,10 @@ const handleDeleteBatch = async () => {
 const handlePush = async (id: number) => {
   try {
     // 推送的二次确认
-    await message.confirm('是否推送所选中通知？')
+    await message.confirm(t('system.notice.pushConfirm'))
     // 发起推送
     await NoticeApi.pushNotice(id)
-    message.success(t('推送成功'))
+    message.success(t('system.notice.pushSuccess'))
   } catch {}
 }
 

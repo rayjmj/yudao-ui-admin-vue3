@@ -8,32 +8,32 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="付款单号" prop="no">
+      <el-form-item :label="t('erp.finance.payment.no')" prop="no">
         <el-input
           v-model="queryParams.no"
-          placeholder="请输入付款单号"
+          :placeholder="t('erp.finance.payment.noPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="付款时间" prop="paymentTime">
+      <el-form-item :label="t('erp.finance.payment.paymentTime')" prop="paymentTime">
         <el-date-picker
           v-model="queryParams.paymentTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          :start-placeholder="t('erp.finance.payment.paymentTimeStartPlaceholder')"
+          :end-placeholder="t('erp.finance.payment.paymentTimeEndPlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="供应商" prop="supplierId">
+      <el-form-item :label="t('erp.finance.payment.supplier')" prop="supplierId">
         <el-select
           v-model="queryParams.supplierId"
           clearable
           filterable
-          placeholder="请选择供供应商"
+          :placeholder="t('erp.finance.payment.supplierPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -44,12 +44,12 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建人" prop="creator">
+      <el-form-item :label="t('erp.finance.payment.creator')" prop="creator">
         <el-select
           v-model="queryParams.creator"
           clearable
           filterable
-          placeholder="请选择创建人"
+          :placeholder="t('erp.finance.payment.creatorPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -60,12 +60,12 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="财务人员" prop="financeUserId">
+      <el-form-item :label="t('erp.finance.payment.financeUser')" prop="financeUserId">
         <el-select
           v-model="queryParams.financeUserId"
           clearable
           filterable
-          placeholder="请选择财务人员"
+          :placeholder="t('erp.finance.payment.financeUserPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -76,12 +76,12 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="付款账户" prop="accountId">
+      <el-form-item :label="t('erp.finance.payment.account')" prop="accountId">
         <el-select
           v-model="queryParams.accountId"
           clearable
           filterable
-          placeholder="请选择付款账户"
+          :placeholder="t('erp.finance.payment.accountPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -92,8 +92,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
+      <el-form-item :label="t('erp.finance.payment.status')" prop="status">
+        <el-select
+          v-model="queryParams.status"
+          :placeholder="t('erp.finance.payment.statusPlaceholder')"
+          clearable
+          class="!w-240px"
+        >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.ERP_AUDIT_STATUS)"
             :key="dict.value"
@@ -102,34 +107,34 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
+      <el-form-item :label="t('erp.finance.payment.remark')" prop="remark">
         <el-input
           v-model="queryParams.remark"
-          placeholder="请输入备注"
+          :placeholder="t('erp.finance.payment.remarkPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="采购单号" prop="bizNo">
+      <el-form-item :label="t('erp.finance.payment.bizNo')" prop="bizNo">
         <el-input
           v-model="queryParams.bizNo"
-          placeholder="请输入采购单号"
+          :placeholder="t('erp.finance.payment.bizNoPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['erp:finance-payment:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('action.add') }}
         </el-button>
         <el-button
           type="success"
@@ -138,7 +143,7 @@
           :loading="exportLoading"
           v-hasPermi="['erp:finance-payment:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('common.export') }}
         </el-button>
         <el-button
           type="danger"
@@ -147,7 +152,7 @@
           v-hasPermi="['erp:finance-payment:delete']"
           :disabled="selectionList.length === 0"
         >
-          <Icon icon="ep:delete" class="mr-5px" /> 删除
+          <Icon icon="ep:delete" class="mr-5px" /> {{ t('action.delete') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -162,50 +167,65 @@
       :show-overflow-tooltip="true"
       @selection-change="handleSelectionChange"
     >
-      <el-table-column width="30" label="选择" type="selection" />
-      <el-table-column min-width="180" label="付款单号" align="center" prop="no" />
-      <el-table-column label="供应商" align="center" prop="supplierName" />
+      <el-table-column width="30" :label="t('erp.finance.payment.select')" type="selection" />
       <el-table-column
-        label="付款时间"
+        min-width="180"
+        :label="t('erp.finance.payment.no')"
+        align="center"
+        prop="no"
+      />
+      <el-table-column :label="t('erp.finance.payment.supplier')" align="center" prop="supplierName" />
+      <el-table-column
+        :label="t('erp.finance.payment.paymentTime')"
         align="center"
         prop="paymentTime"
         :formatter="dateFormatter2"
         width="120px"
       />
-      <el-table-column label="创建人" align="center" prop="creatorName" />
-      <el-table-column label="财务人员" align="center" prop="financeUserName" />
-      <el-table-column label="付款账户" align="center" prop="accountName" />
+      <el-table-column :label="t('erp.finance.payment.creator')" align="center" prop="creatorName" />
       <el-table-column
-        label="合计付款"
+        :label="t('erp.finance.payment.financeUser')"
+        align="center"
+        prop="financeUserName"
+      />
+      <el-table-column :label="t('erp.finance.payment.account')" align="center" prop="accountName" />
+      <el-table-column
+        :label="t('erp.finance.payment.amountTotal')"
         align="center"
         prop="totalPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
-        label="优惠金额"
+        :label="t('erp.finance.payment.discountPrice')"
         align="center"
         prop="discountPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
-        label="实际付款"
+        :label="t('erp.finance.payment.paymentPrice')"
         align="center"
         prop="paymentPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column label="状态" align="center" fixed="right" width="90" prop="status">
+      <el-table-column
+        :label="t('erp.finance.payment.status')"
+        align="center"
+        fixed="right"
+        width="90"
+        prop="status"
+      >
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_AUDIT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" fixed="right" width="220">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="220">
         <template #default="scope">
           <el-button
             link
             @click="openForm('detail', scope.row.id)"
             v-hasPermi="['erp:finance-payment:query']"
           >
-            详情
+            {{ t('common.detail') }}
           </el-button>
           <el-button
             link
@@ -214,7 +234,7 @@
             v-hasPermi="['erp:finance-payment:update']"
             :disabled="scope.row.status === 20"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             link
@@ -346,10 +366,18 @@ const handleDelete = async (ids: number[]) => {
 const handleUpdateStatus = async (id: number, status: number) => {
   try {
     // 审批的二次确认
-    await message.confirm(`确定${status === 20 ? '审批' : '反审批'}该付款单吗？`)
+    await message.confirm(
+      status === 20
+        ? t('erp.finance.payment.approveConfirm')
+        : t('erp.finance.payment.unapproveConfirm')
+    )
     // 发起审批
     await FinancePaymentApi.updateFinancePaymentStatus(id, status)
-    message.success(`${status === 20 ? '审批' : '反审批'}成功`)
+    message.success(
+      status === 20
+        ? t('erp.finance.payment.approveSuccess')
+        : t('erp.finance.payment.unapproveSuccess')
+    )
     // 刷新列表
     await getList()
   } catch {}
@@ -363,7 +391,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await FinancePaymentApi.exportFinancePayment(queryParams)
-    download.excel(data, '付款单.xls')
+    download.excel(data, t('erp.finance.payment.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

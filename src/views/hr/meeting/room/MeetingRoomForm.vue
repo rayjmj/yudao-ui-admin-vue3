@@ -7,28 +7,40 @@
       label-width="80px"
       v-loading="formLoading"
     >
-      <el-form-item label="名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入会议室名称" />
+      <el-form-item :label="t('hr.meeting.form.name')" prop="name">
+        <el-input
+          v-model="formData.name"
+          :placeholder="t('hr.meeting.form.namePlaceholder')"
+        />
       </el-form-item>
-      <el-form-item label="位置" prop="location">
-        <el-input v-model="formData.location" placeholder="如：3楼A区" />
+      <el-form-item :label="t('hr.meeting.form.location')" prop="location">
+        <el-input
+          v-model="formData.location"
+          :placeholder="t('hr.meeting.form.locationPlaceholder')"
+        />
       </el-form-item>
-      <el-form-item label="容量" prop="capacity">
-        <el-input-number v-model="formData.capacity" :min="1" :max="500" placeholder="人数" />
+      <el-form-item :label="t('hr.meeting.form.capacity')" prop="capacity">
+        <el-input-number v-model="formData.capacity" :min="1" :max="500" />
       </el-form-item>
-      <el-form-item label="设备" prop="equipment">
-        <el-input v-model="formData.equipment" type="textarea" placeholder="如：投影、白板、电话" />
+      <el-form-item :label="t('hr.meeting.form.equipment')" prop="equipment">
+        <el-input
+          v-model="formData.equipment"
+          type="textarea"
+          :placeholder="t('hr.meeting.form.equipmentPlaceholder')"
+        />
       </el-form-item>
-      <el-form-item label="需要审批" prop="needApproval">
+      <el-form-item :label="t('hr.meeting.form.needApproval')" prop="needApproval">
         <div class="flex items-center">
           <el-radio-group v-model="formData.needApproval">
-            <el-radio :value="false">否</el-radio>
-            <el-radio :value="true">是</el-radio>
+            <el-radio :value="false">{{ t('common.no') }}</el-radio>
+            <el-radio :value="true">{{ t('common.yes') }}</el-radio>
           </el-radio-group>
-          <span class="text-xs text-gray-400 ml-4">开启后，预订此会议室需要审批</span>
+          <span class="text-xs text-gray-400 ml-4">
+            {{ t('hr.meeting.form.needApprovalTip') }}
+          </span>
         </div>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('hr.meeting.roomStatus')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -39,16 +51,24 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="排序" prop="sort">
+      <el-form-item :label="t('common.sort')" prop="sort">
         <el-input-number v-model="formData.sort" :min="0" controls-position="right" />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" placeholder="请输入备注" />
+      <el-form-item :label="t('hr.attendance.group.form.remark')" prop="remark">
+        <el-input
+          v-model="formData.remark"
+          type="textarea"
+          :placeholder="t('hr.attendance.group.form.remarkPlaceholder')"
+        />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -78,14 +98,14 @@ const formData = ref<MeetingRoomVO>({
   remark: ''
 })
 const formRules = reactive({
-  name: [{ required: true, message: '会议室名称不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '请选择状态', trigger: 'change' }]
+  name: [{ required: true, message: t('hr.meeting.form.nameRequired'), trigger: 'blur' }],
+  status: [{ required: true, message: t('hr.meeting.form.statusRequired'), trigger: 'change' }]
 })
 const formRef = ref()
 
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
-  dialogTitle.value = type === 'create' ? '新增会议室' : '编辑会议室'
+  dialogTitle.value = type === 'create' ? t('hr.meeting.form.add') : t('hr.meeting.form.edit')
   resetForm()
   if (id) {
     formLoading.value = true

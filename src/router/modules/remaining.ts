@@ -178,6 +178,27 @@ const remainingRouter: AppRouteRecordRaw[] = [
         }
       },
       {
+        path: 'announcement/list',
+        component: () => import('@/views/hr/announcement/AnnouncementList.vue'),
+        name: 'HrAnnouncementList',
+        meta: {
+          title: 'hr.announcement.listPageTitle',
+          noCache: true,
+          hidden: true,
+          canTo: true
+        }
+      },
+      {
+        path: 'announcement/detail',
+        component: () => import('@/views/hr/announcement/Detail.vue'),
+        name: 'HrAnnouncementDetail',
+        meta: {
+          title: 'sys.menu.announcement',
+          noCache: true,
+          hidden: true
+        }
+      },
+      {
         path: 'news',
         component: () => import('@/views/hr/news/index.vue'),
         name: 'HrNews',
@@ -188,6 +209,27 @@ const remainingRouter: AppRouteRecordRaw[] = [
           canTo: true,
           icon: 'ep:document',
           activeMenu: '/hr/news'
+        }
+      },
+      {
+        path: 'news/list',
+        component: () => import('@/views/hr/news/NewsList.vue'),
+        name: 'HrNewsList',
+        meta: {
+          title: 'hr.news.listPageTitle',
+          noCache: true,
+          hidden: true,
+          canTo: true
+        }
+      },
+      {
+        path: 'news/detail',
+        component: () => import('@/views/hr/news/Detail.vue'),
+        name: 'HrNewsDetail',
+        meta: {
+          title: 'sys.menu.news',
+          noCache: true,
+          hidden: true
         }
       },
     ]

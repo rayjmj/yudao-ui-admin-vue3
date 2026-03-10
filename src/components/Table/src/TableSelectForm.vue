@@ -1,7 +1,13 @@
 <!-- 列表选择通用组件，参考 ProductList 组件使用 -->
 <!-- TODO 可能会移除 -->
 <template>
-  <Dialog v-model="dialogVisible" :appendToBody="true" :scroll="true" :title="title" width="60%">
+  <Dialog
+    v-model="dialogVisible"
+    :appendToBody="true"
+    :scroll="true"
+    :title="title || t('component.tableSelectForm.defaultTitle')"
+    width="60%"
+  >
     <el-table
       ref="multipleTableRef"
       v-loading="loading"
@@ -21,8 +27,12 @@
       @pagination="getList"
     />
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -30,13 +40,15 @@
 <script lang="ts" setup>
 import { ElTable } from 'element-plus'
 
+const { t } = useI18n()
+
 defineOptions({ name: 'TableSelectForm' })
 withDefaults(
   defineProps<{
     modelValue: any[]
     title: string
   }>(),
-  { modelValue: () => [], title: '选择' }
+  { modelValue: () => [], title: '' }
 )
 const list = ref([]) // 列表的数据
 const total = ref(0) // 列表的总页数

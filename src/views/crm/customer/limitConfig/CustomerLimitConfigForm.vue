@@ -7,7 +7,7 @@
       label-width="200px"
       v-loading="formLoading"
     >
-      <el-form-item label="规则适用人群" prop="userIds">
+      <el-form-item :label="t('crm.customer.limitConfig.targetUsers')" prop="userIds">
         <el-select multiple filterable v-model="formData.userIds">
           <el-option
             v-for="item in userOptions"
@@ -17,7 +17,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="规则适用部门" prop="deptIds">
+      <el-form-item :label="t('crm.customer.limitConfig.targetDepts')" prop="deptIds">
         <el-tree-select
           v-model="formData.deptIds"
           :data="deptTree"
@@ -26,21 +26,24 @@
           filterable
           check-strictly
           node-key="id"
-          placeholder="请选择规则适用部门"
+          :placeholder="t('crm.customer.limitConfig.selectTargetDeptPlaceholder')"
         />
       </el-form-item>
       <el-form-item
         :label="
           formData.type === LimitConfType.CUSTOMER_QUANTITY_LIMIT
-            ? '拥有客户数上限'
-            : '锁定客户数上限'
+            ? t('crm.customer.limitConfig.maxOwnCount')
+            : t('crm.customer.limitConfig.maxLockCount')
         "
         prop="maxCount"
       >
-        <el-input-number v-model="formData.maxCount" placeholder="请输入数量上限" />
+        <el-input-number
+          v-model="formData.maxCount"
+          :placeholder="t('crm.customer.limitConfig.maxCountPlaceholder')"
+        />
       </el-form-item>
       <el-form-item
-        label="成交客户是否占用拥有客户数"
+        :label="t('crm.customer.limitConfig.dealCountEnabled')"
         v-if="formData.type === LimitConfType.CUSTOMER_QUANTITY_LIMIT"
         prop="dealCountEnabled"
       >
@@ -48,8 +51,12 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -78,8 +85,20 @@ const formData = ref({
   dealCountEnabled: false
 })
 const formRules = reactive({
-  type: [{ required: true, message: '规则类型不能为空', trigger: 'change' }],
-  maxCount: [{ required: true, message: '数量上限不能为空', trigger: 'blur' }]
+  type: [
+    {
+      required: true,
+      message: t('crm.customer.limitConfig.typeRequired'),
+      trigger: 'change'
+    }
+  ],
+  maxCount: [
+    {
+      required: true,
+      message: t('crm.customer.limitConfig.maxCountRequired'),
+      trigger: 'blur'
+    }
+  ]
 })
 const formRef = ref() // 表单 Ref
 const deptTree = ref() // 部门树形结构

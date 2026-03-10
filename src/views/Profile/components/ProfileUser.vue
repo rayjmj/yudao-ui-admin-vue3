@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="text-center">
-      <UserAvatar :img="userInfo?.avatar" />
+      <UserAvatar :img="userInfo?.avatar" @success="handleAvatarSuccess" />
     </div>
     <ul class="list-group list-group-striped">
       <li class="list-group-item">
@@ -64,9 +64,15 @@ const getUserInfo = async () => {
   userInfo.value = users
 }
 
-// 监听 userStore 中头像的变化，同步更新本地 userInfo
+const handleAvatarSuccess = (avatar: string) => {
+  if (userInfo.value) {
+    userInfo.value.avatar = avatar
+  }
+}
+
+// 监听 userStore 中头像的变化，同步更新本地 userInfo（兜底逻辑）
 watch(
-  () => userStore.getUser.avatar,
+  () => userStore.user.avatar,
   (newAvatar) => {
     if (newAvatar && userInfo.value) {
       userInfo.value.avatar = newAvatar
@@ -89,6 +95,7 @@ onMounted(async () => {
   position: relative;
   height: 120px;
   text-align: center;
+  margin-bottom: 24px;
 }
 
 .list-group-striped > .list-group-item {

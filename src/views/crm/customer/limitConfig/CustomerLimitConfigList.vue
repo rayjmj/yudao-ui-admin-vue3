@@ -1,12 +1,16 @@
 <template>
-  <el-button plain @click="handleQuery"> <Icon icon="ep:refresh" class="mr-5px" /> 刷新 </el-button>
+  <el-button plain @click="handleQuery">
+    <Icon icon="ep:refresh" class="mr-5px" />
+    {{ t('common.reload') }}
+  </el-button>
   <el-button
     type="primary"
     plain
     @click="openForm('create')"
     v-hasPermi="['crm:customer-limit-config:create']"
   >
-    <Icon icon="ep:plus" class="mr-5px" /> 新增
+    <Icon icon="ep:plus" class="mr-5px" />
+    {{ t('action.add') }}
   </el-button>
   <el-table
     v-loading="loading"
@@ -15,27 +19,29 @@
     :show-overflow-tooltip="true"
     class="mt-4"
   >
-    <el-table-column label="编号" align="center" prop="id" />
+    <el-table-column :label="t('crm.customer.limitConfig.id')" align="center" prop="id" />
     <el-table-column
-      label="规则适用人群"
+      :label="t('crm.customer.limitConfig.targetUsers')"
       align="center"
       :formatter="(row) => row.users?.map((user: any) => user.nickname).join('，')"
     />
     <el-table-column
-      label="规则适用部门"
+      :label="t('crm.customer.limitConfig.targetDepts')"
       align="center"
       :formatter="(row) => row.depts?.map((dept: any) => dept.name).join('，')"
     />
     <el-table-column
       :label="
-        confType === LimitConfType.CUSTOMER_QUANTITY_LIMIT ? '拥有客户数上限' : '锁定客户数上限'
+        confType === LimitConfType.CUSTOMER_QUANTITY_LIMIT
+          ? t('crm.customer.limitConfig.maxOwnCount')
+          : t('crm.customer.limitConfig.maxLockCount')
       "
       align="center"
       prop="maxCount"
     />
     <el-table-column
       v-if="confType === LimitConfType.CUSTOMER_QUANTITY_LIMIT"
-      label="成交客户是否占用拥有客户数"
+      :label="t('crm.customer.limitConfig.dealCountEnabled')"
       align="center"
       prop="dealCountEnabled"
       min-width="100"
@@ -45,13 +51,18 @@
       </template>
     </el-table-column>
     <el-table-column
-      label="创建时间"
+      :label="t('common.createTime')"
       align="center"
       prop="createTime"
       :formatter="dateFormatter"
       width="180px"
     />
-    <el-table-column label="操作" align="center" min-width="110" fixed="right">
+    <el-table-column
+      :label="t('common.operate')"
+      align="center"
+      min-width="110"
+      fixed="right"
+    >
       <template #default="scope">
         <el-button
           link
@@ -59,7 +70,7 @@
           @click="openForm('update', scope.row.id)"
           v-hasPermi="['crm:customer-limit-config:update']"
         >
-          编辑
+          {{ t('action.edit') }}
         </el-button>
         <el-button
           link
@@ -67,7 +78,7 @@
           @click="handleDelete(scope.row.id)"
           v-hasPermi="['crm:customer-limit-config:delete']"
         >
-          删除
+          {{ t('action.delete') }}
         </el-button>
       </template>
     </el-table-column>

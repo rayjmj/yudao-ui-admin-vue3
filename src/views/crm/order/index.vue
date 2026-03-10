@@ -8,54 +8,64 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="订单编号" prop="no">
+      <el-form-item :label="t('crm.order.no')" prop="no">
         <el-input
           v-model="queryParams.no"
           class="!w-240px"
           clearable
-          placeholder="请输入订单编号"
+          :placeholder="t('crm.order.noPlaceholder')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="订单类型" prop="type">
-        <el-select v-model="queryParams.type" class="!w-240px" clearable placeholder="请选择订单类型">
-          <el-option label="普通订单" :value="1" />
-          <el-option label="RGP订单" :value="2" />
-          <el-option label="Z Night订单" :value="3" />
+      <el-form-item :label="t('crm.order.type')" prop="type">
+        <el-select
+          v-model="queryParams.type"
+          class="!w-240px"
+          clearable
+          :placeholder="t('crm.order.typePlaceholder')"
+        >
+          <el-option :label="t('crm.order.typeNormal')" :value="1" />
+          <el-option :label="t('crm.order.typeRgp')" :value="2" />
+          <el-option :label="t('crm.order.typeZNight')" :value="3" />
         </el-select>
       </el-form-item>
-      <el-form-item label="客户名称" prop="customerName">
+      <el-form-item :label="t('crm.order.customerName')" prop="customerName">
         <el-input
           v-model="queryParams.customerName"
           class="!w-240px"
           clearable
-          placeholder="请输入客户名称"
+          :placeholder="t('crm.order.customerNamePlaceholder')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="订单状态" prop="status">
-        <el-select v-model="queryParams.status" class="!w-240px" clearable placeholder="请选择订单状态">
-          <el-option label="已保存" :value="1" />
-          <el-option label="已提交" :value="2" />
-          <el-option label="待签收" :value="3" />
-          <el-option label="已签收" :value="4" />
-          <el-option label="退货中" :value="5" />
-          <el-option label="已退货" :value="6" />
-          <el-option label="已取消" :value="7" />
+      <el-form-item :label="t('crm.order.status')" prop="status">
+        <el-select
+          v-model="queryParams.status"
+          class="!w-240px"
+          clearable
+          :placeholder="t('crm.order.statusPlaceholder')"
+        >
+          <el-option :label="t('crm.order.statusSaved')" :value="1" />
+          <el-option :label="t('crm.order.statusSubmitted')" :value="2" />
+          <el-option :label="t('crm.order.statusToSign')" :value="3" />
+          <el-option :label="t('crm.order.statusSigned')" :value="4" />
+          <el-option :label="t('crm.order.statusReturning')" :value="5" />
+          <el-option :label="t('crm.order.statusReturned')" :value="6" />
+          <el-option :label="t('crm.order.statusCanceled')" :value="7" />
         </el-select>
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          {{ t('common.search') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('common.reset') }}
         </el-button>
         <el-button v-hasPermi="['crm:order:create']" type="primary" @click="openForm('create')">
           <Icon class="mr-5px" icon="ep:plus" />
-          新增
+          {{ t('action.add') }}
         </el-button>
         <el-button
           v-hasPermi="['crm:order:export']"
@@ -65,7 +75,7 @@
           @click="handleExport"
         >
           <Icon class="mr-5px" icon="ep:download" />
-          导出
+          {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -74,21 +84,43 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="订单编号" prop="no" width="180">
+      <el-table-column
+        align="center"
+        fixed="left"
+        :label="t('crm.order.no')"
+        prop="no"
+        width="180"
+      >
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.no }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="订单类型" prop="type" width="100">
+      <el-table-column
+        align="center"
+        :label="t('crm.order.type')"
+        prop="type"
+        width="100"
+      >
         <template #default="scope">
-          <el-tag v-if="scope.row.type === 1">普通订单</el-tag>
-          <el-tag v-else-if="scope.row.type === 2" type="warning">RGP订单</el-tag>
-          <el-tag v-else-if="scope.row.type === 3" type="success">Z Night订单</el-tag>
+          <el-tag v-if="scope.row.type === 1">
+            {{ t('crm.order.typeNormal') }}
+          </el-tag>
+          <el-tag v-else-if="scope.row.type === 2" type="warning">
+            {{ t('crm.order.typeRgp') }}
+          </el-tag>
+          <el-tag v-else-if="scope.row.type === 3" type="success">
+            {{ t('crm.order.typeZNight') }}
+          </el-tag>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户名称" prop="customerName" width="150">
+      <el-table-column
+        align="center"
+        :label="t('crm.order.customerName')"
+        prop="customerName"
+        width="150"
+      >
         <template #default="scope">
           <el-link
             :underline="false"
@@ -99,66 +131,116 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="联系人" prop="contactName" width="100" />
-      <el-table-column align="center" label="联系电话" prop="contactMobile" width="120" />
       <el-table-column
         align="center"
-        label="订单金额（元）"
+        :label="t('crm.order.contactName')"
+        prop="contactName"
+        width="100"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.order.contactMobile')"
+        prop="contactMobile"
+        width="120"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.order.totalPrice')"
         prop="totalPrice"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
         align="center"
-        label="已付金额（元）"
+        :label="t('crm.order.paidAmount')"
         prop="paidAmount"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
         align="center"
-        label="未付金额（元）"
+        :label="t('crm.order.unpaidAmount')"
         prop="unpaidAmount"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
         align="center"
-        label="下单日期"
+        :label="t('crm.order.orderDate')"
         prop="orderDate"
         width="120"
         :formatter="dateFormatter2"
       />
       <el-table-column
         align="center"
-        label="交货日期"
+        :label="t('crm.order.deliveryDate')"
         prop="deliveryDate"
         width="120"
         :formatter="dateFormatter2"
       />
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="100" />
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100" />
-      <el-table-column align="center" label="物流单号" prop="logisticsNo" width="150" />
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
+      <el-table-column
+        align="center"
+        :label="t('crm.order.ownerUserName')"
+        prop="ownerUserName"
+        width="100"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.order.ownerUserDeptName')"
+        prop="ownerUserDeptName"
+        width="100"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.order.logisticsNo')"
+        prop="logisticsNo"
+        width="150"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.order.remark')"
+        prop="remark"
+        width="200"
+      />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        :label="t('crm.order.createTime')"
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" fixed="right" label="订单状态" prop="status" width="100">
+      <el-table-column
+        align="center"
+        fixed="right"
+        :label="t('crm.order.status')"
+        prop="status"
+        width="100"
+      >
         <template #default="scope">
-          <el-tag v-if="scope.row.status === 1">已保存</el-tag>
-          <el-tag v-else-if="scope.row.status === 2" type="info">已提交</el-tag>
-          <el-tag v-else-if="scope.row.status === 3" type="warning">待签收</el-tag>
-          <el-tag v-else-if="scope.row.status === 4" type="success">已签收</el-tag>
-          <el-tag v-else-if="scope.row.status === 5" type="danger">退货中</el-tag>
-          <el-tag v-else-if="scope.row.status === 6" type="danger">已退货</el-tag>
-          <el-tag v-else-if="scope.row.status === 7" type="info">已取消</el-tag>
+          <el-tag v-if="scope.row.status === 1">
+            {{ t('crm.order.statusSaved') }}
+          </el-tag>
+          <el-tag v-else-if="scope.row.status === 2" type="info">
+            {{ t('crm.order.statusSubmitted') }}
+          </el-tag>
+          <el-tag v-else-if="scope.row.status === 3" type="warning">
+            {{ t('crm.order.statusToSign') }}
+          </el-tag>
+          <el-tag v-else-if="scope.row.status === 4" type="success">
+            {{ t('crm.order.statusSigned') }}
+          </el-tag>
+          <el-tag v-else-if="scope.row.status === 5" type="danger">
+            {{ t('crm.order.statusReturning') }}
+          </el-tag>
+          <el-tag v-else-if="scope.row.status === 6" type="danger">
+            {{ t('crm.order.statusReturned') }}
+          </el-tag>
+          <el-tag v-else-if="scope.row.status === 7" type="info">
+            {{ t('crm.order.statusCanceled') }}
+          </el-tag>
         </template>
       </el-table-column>
-      <el-table-column fixed="right" label="操作" width="200">
+      <el-table-column fixed="right" :label="t('common.operate')" width="200">
         <template #default="scope">
           <el-button
             v-if="scope.row.status === 1"
@@ -167,7 +249,7 @@
             type="primary"
             @click="openForm('update', scope.row.id)"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             v-if="scope.row.status === 1"
@@ -176,7 +258,7 @@
             type="primary"
             @click="handleSubmit(scope.row)"
           >
-            提交
+            {{ t('crm.order.submit') }}
           </el-button>
           <el-button
             v-hasPermi="['crm:order:query']"
@@ -184,7 +266,7 @@
             type="primary"
             @click="openDetail(scope.row.id)"
           >
-            详情
+            {{ t('common.detail') }}
           </el-button>
           <el-button
             v-if="scope.row.status === 1"
@@ -193,7 +275,7 @@
             type="danger"
             @click="handleDelete(scope.row.id)"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
           <el-button
             v-if="scope.row.status !== 7 && scope.row.status !== 6"
@@ -202,7 +284,7 @@
             type="danger"
             @click="handleCancel(scope.row.id)"
           >
-            取消
+            {{ t('crm.order.cancel') }}
           </el-button>
         </template>
       </el-table-column>
@@ -290,17 +372,17 @@ const handleDelete = async (id: number) => {
 
 /** 提交订单 **/
 const handleSubmit = async (row: OrderApi.OrderVO) => {
-  await message.confirm(`您确定提交订单【${row.no}】吗？`)
+  await message.confirm(t('crm.order.confirmSubmit', { no: row.no }))
   await OrderApi.submitOrder(row.id)
-  message.success('提交成功！')
+  message.success(t('crm.order.submitSuccess'))
   await getList()
 }
 
 /** 取消订单 **/
 const handleCancel = async (id: number) => {
-  await message.confirm(`您确定取消该订单吗？`)
+  await message.confirm(t('crm.order.confirmCancel'))
   await OrderApi.cancelOrder(id)
-  message.success('取消成功！')
+  message.success(t('crm.order.cancelSuccess'))
   await getList()
 }
 
@@ -312,7 +394,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await OrderApi.exportOrder(queryParams)
-    download.excel(data, '订单.xls')
+    download.excel(data, t('crm.order.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

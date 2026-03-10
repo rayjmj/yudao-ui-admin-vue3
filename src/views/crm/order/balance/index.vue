@@ -8,39 +8,45 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="客户名称" prop="customerName">
+      <el-form-item :label="t('crm.orderBalance.customerName')" prop="customerName">
         <el-input
           v-model="queryParams.customerName"
-          placeholder="请输入客户名称"
+          :placeholder="t('crm.orderBalance.customerNamePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="单据编码" prop="sourceNo">
+      <el-form-item :label="t('crm.orderBalance.sourceNo')" prop="sourceNo">
         <el-input
           v-model="queryParams.sourceNo"
-          placeholder="请输入本源单据编码"
+          :placeholder="t('crm.orderBalance.sourceNoPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="流水类型" prop="recordType">
+      <el-form-item :label="t('crm.orderBalance.recordType')" prop="recordType">
         <el-select
           v-model="queryParams.recordType"
-          placeholder="请选择流水类型"
+          :placeholder="t('crm.orderBalance.recordTypePlaceholder')"
           clearable
           class="!w-240px"
         >
-          <el-option label="定金收取" :value="1" />
-          <el-option label="单据调整" :value="2" />
-          <el-option label="其他" :value="3" />
+          <el-option :label="t('crm.orderBalance.typeDeposit')" :value="1" />
+          <el-option :label="t('crm.orderBalance.typeAdjust')" :value="2" />
+          <el-option :label="t('crm.orderBalance.typeOther')" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" />
+          {{ t('common.search') }}
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" />
+          {{ t('common.reset') }}
+        </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -48,38 +54,99 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="客户名称" align="center" prop="customerName" width="150" />
-      <el-table-column label="本源单据编码" align="center" prop="sourceNo" width="160" />
-      <el-table-column label="本源单据名称" align="center" prop="sourceName" width="120" />
-      <el-table-column label="流水类型" align="center" prop="recordType" width="100">
+      <el-table-column
+        :label="t('crm.orderBalance.customerName')"
+        align="center"
+        prop="customerName"
+        width="150"
+      />
+      <el-table-column
+        :label="t('crm.orderBalance.sourceNo')"
+        align="center"
+        prop="sourceNo"
+        width="160"
+      />
+      <el-table-column
+        :label="t('crm.orderBalance.sourceName')"
+        align="center"
+        prop="sourceName"
+        width="120"
+      />
+      <el-table-column
+        :label="t('crm.orderBalance.recordType')"
+        align="center"
+        prop="recordType"
+        width="100"
+      >
         <template #default="scope">
-          <el-tag v-if="scope.row.recordType === 1" type="success">定金收取</el-tag>
-          <el-tag v-else-if="scope.row.recordType === 2" type="warning">单据调整</el-tag>
-          <el-tag v-else type="info">其他</el-tag>
+          <el-tag v-if="scope.row.recordType === 1" type="success">
+            {{ t('crm.orderBalance.typeDeposit') }}
+          </el-tag>
+          <el-tag v-else-if="scope.row.recordType === 2" type="warning">
+            {{ t('crm.orderBalance.typeAdjust') }}
+          </el-tag>
+          <el-tag v-else type="info">
+            {{ t('crm.orderBalance.typeOther') }}
+          </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="更新事项" align="center" prop="updateEvent" width="150" />
-      <el-table-column label="原始余额" align="center" prop="originalAmount" width="120">
+      <el-table-column
+        :label="t('crm.orderBalance.updateEvent')"
+        align="center"
+        prop="updateEvent"
+        width="150"
+      />
+      <el-table-column
+        :label="t('crm.orderBalance.originalAmount')"
+        align="center"
+        prop="originalAmount"
+        width="120"
+      >
         <template #default="scope">
           {{ scope.row.originalAmount?.toFixed(2) }}
         </template>
       </el-table-column>
-      <el-table-column label="变动金额" align="center" prop="changeAmount" width="120">
+      <el-table-column
+        :label="t('crm.orderBalance.changeAmount')"
+        align="center"
+        prop="changeAmount"
+        width="120"
+      >
         <template #default="scope">
           <span :class="scope.row.changeAmount >= 0 ? 'text-green-500' : 'text-red-500'">
             {{ scope.row.changeAmount >= 0 ? '+' : '' }}{{ scope.row.changeAmount?.toFixed(2) }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column label="变动后余额" align="center" prop="balanceAmount" width="120">
+      <el-table-column
+        :label="t('crm.orderBalance.balanceAmount')"
+        align="center"
+        prop="balanceAmount"
+        width="120"
+      >
         <template #default="scope">
           <span class="text-blue-500 font-bold">{{ scope.row.balanceAmount?.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="流水发生时间" align="center" prop="flowTime" width="170" />
-      <el-table-column label="备注" align="center" prop="remark" width="150" />
-      <el-table-column label="创建时间" align="center" prop="createTime" width="170" />
-      <el-table-column label="操作" align="center" fixed="right" width="80">
+      <el-table-column
+        :label="t('crm.orderBalance.flowTime')"
+        align="center"
+        prop="flowTime"
+        width="170"
+      />
+      <el-table-column
+        :label="t('crm.orderBalance.remark')"
+        align="center"
+        prop="remark"
+        width="150"
+      />
+      <el-table-column
+        :label="t('crm.orderBalance.createTime')"
+        align="center"
+        prop="createTime"
+        width="170"
+      />
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="80">
         <template #default="scope">
           <el-button
             link
@@ -87,7 +154,7 @@
             @click="openDetail(scope.row.id)"
             v-hasPermi="['crm:balance-record:query']"
           >
-            详情
+            {{ t('common.detail') }}
           </el-button>
         </template>
       </el-table-column>
@@ -102,32 +169,60 @@
   </ContentWrap>
 
   <!-- 详情弹窗 -->
-  <el-dialog v-model="detailVisible" title="余额流水详情" width="600px">
+  <el-dialog
+    v-model="detailVisible"
+    :title="t('crm.orderBalance.detailTitle')"
+    width="600px"
+  >
     <el-descriptions :column="2" border v-if="detailData">
-      <el-descriptions-item label="客户名称">{{ detailData.customerName }}</el-descriptions-item>
-      <el-descriptions-item label="流水类型">
-        <el-tag v-if="detailData.recordType === 1" type="success">定金收取</el-tag>
-        <el-tag v-else-if="detailData.recordType === 2" type="warning">单据调整</el-tag>
-        <el-tag v-else type="info">其他</el-tag>
+      <el-descriptions-item :label="t('crm.orderBalance.customerName')">
+        {{ detailData.customerName }}
       </el-descriptions-item>
-      <el-descriptions-item label="本源单据编码">{{ detailData.sourceNo }}</el-descriptions-item>
-      <el-descriptions-item label="本源单据名称">{{ detailData.sourceName }}</el-descriptions-item>
-      <el-descriptions-item label="更新事项" :span="2">{{ detailData.updateEvent }}</el-descriptions-item>
-      <el-descriptions-item label="原始余额">{{ detailData.originalAmount?.toFixed(2) }}</el-descriptions-item>
-      <el-descriptions-item label="变动金额">
+      <el-descriptions-item :label="t('crm.orderBalance.recordType')">
+        <el-tag v-if="detailData.recordType === 1" type="success">
+          {{ t('crm.orderBalance.typeDeposit') }}
+        </el-tag>
+        <el-tag v-else-if="detailData.recordType === 2" type="warning">
+          {{ t('crm.orderBalance.typeAdjust') }}
+        </el-tag>
+        <el-tag v-else type="info">
+          {{ t('crm.orderBalance.typeOther') }}
+        </el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item :label="t('crm.orderBalance.sourceNo')">
+        {{ detailData.sourceNo }}
+      </el-descriptions-item>
+      <el-descriptions-item :label="t('crm.orderBalance.sourceName')">
+        {{ detailData.sourceName }}
+      </el-descriptions-item>
+      <el-descriptions-item :label="t('crm.orderBalance.updateEvent')" :span="2">
+        {{ detailData.updateEvent }}
+      </el-descriptions-item>
+      <el-descriptions-item :label="t('crm.orderBalance.originalAmount')">
+        {{ detailData.originalAmount?.toFixed(2) }}
+      </el-descriptions-item>
+      <el-descriptions-item :label="t('crm.orderBalance.changeAmount')">
         <span :class="(detailData.changeAmount ?? 0) >= 0 ? 'text-green-500' : 'text-red-500'">
           {{ (detailData.changeAmount ?? 0) >= 0 ? '+' : '' }}{{ detailData.changeAmount?.toFixed(2) }}
         </span>
       </el-descriptions-item>
-      <el-descriptions-item label="变动后余额">
+      <el-descriptions-item :label="t('crm.orderBalance.balanceAmount')">
         <span class="text-blue-500 font-bold">{{ detailData.balanceAmount?.toFixed(2) }}</span>
       </el-descriptions-item>
-      <el-descriptions-item label="流水发生时间">{{ detailData.flowTime }}</el-descriptions-item>
-      <el-descriptions-item label="备注" :span="2">{{ detailData.remark }}</el-descriptions-item>
-      <el-descriptions-item label="创建时间">{{ detailData.createTime }}</el-descriptions-item>
+      <el-descriptions-item :label="t('crm.orderBalance.flowTime')">
+        {{ detailData.flowTime }}
+      </el-descriptions-item>
+      <el-descriptions-item :label="t('crm.orderBalance.remark')" :span="2">
+        {{ detailData.remark }}
+      </el-descriptions-item>
+      <el-descriptions-item :label="t('crm.orderBalance.createTime')">
+        {{ detailData.createTime }}
+      </el-descriptions-item>
     </el-descriptions>
     <template #footer>
-      <el-button @click="detailVisible = false">关闭</el-button>
+      <el-button @click="detailVisible = false">
+        {{ t('common.close') }}
+      </el-button>
     </template>
   </el-dialog>
 </template>
@@ -137,6 +232,8 @@ import { ref, reactive, onMounted } from 'vue'
 import * as BalanceApi from '@/api/crm/order/balance'
 
 defineOptions({ name: 'CrmBalanceRecord' })
+
+const { t } = useI18n()
 
 const loading = ref(false)
 const list = ref([])

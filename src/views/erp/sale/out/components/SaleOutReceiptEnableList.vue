@@ -1,7 +1,7 @@
 <!-- 可收款的销售出库单列表 -->
 <template>
   <Dialog
-    title="选择销售出库（仅展示可收款）"
+    :title="t('erp.sale.out.receiptList.title')"
     v-model="dialogVisible"
     :appendToBody="true"
     :scroll="true"
@@ -16,21 +16,21 @@
         :inline="true"
         label-width="68px"
       >
-        <el-form-item label="出库单号" prop="no">
+        <el-form-item :label="t('erp.sale.out.receiptList.no')" prop="no">
           <el-input
             v-model="queryParams.no"
-            placeholder="请输入出库单号"
+            :placeholder="t('erp.sale.out.receiptList.noPlaceholder')"
             clearable
             @keyup.enter="handleQuery"
             class="!w-160px"
           />
         </el-form-item>
-        <el-form-item label="产品" prop="productId">
+        <el-form-item :label="t('erp.sale.out.receiptList.product')" prop="productId">
           <el-select
             v-model="queryParams.productId"
             clearable
             filterable
-            placeholder="请选择产品"
+            :placeholder="t('erp.sale.out.receiptList.productPlaceholder')"
             class="!w-160px"
           >
             <el-option
@@ -41,20 +41,26 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="出库时间" prop="orderTime">
+        <el-form-item :label="t('erp.sale.out.receiptList.outTime')" prop="orderTime">
           <el-date-picker
             v-model="queryParams.outTime"
             value-format="YYYY-MM-DD HH:mm:ss"
             type="daterange"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
+            :start-placeholder="t('erp.sale.out.receiptList.outTimeStartPlaceholder')"
+            :end-placeholder="t('erp.sale.out.receiptList.outTimeEndPlaceholder')"
             :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
             class="!w-160px"
           />
         </el-form-item>
         <el-form-item>
-          <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-          <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+          <el-button @click="handleQuery">
+            <Icon icon="ep:search" class="mr-5px" />
+            {{ t('common.search') }}
+          </el-button>
+          <el-button @click="resetQuery">
+            <Icon icon="ep:refresh" class="mr-5px" />
+            {{ t('common.reset') }}
+          </el-button>
         </el-form-item>
       </el-form>
     </ContentWrap>
@@ -67,31 +73,49 @@
         :stripe="true"
         @selection-change="handleSelectionChange"
       >
-        <el-table-column width="30" label="选择" type="selection" />
-        <el-table-column min-width="180" label="出库单号" align="center" prop="no" />
-        <el-table-column label="客户" align="center" prop="customerName" />
-        <el-table-column label="产品信息" align="center" prop="productNames" min-width="200" />
+        <el-table-column width="30" :label="t('erp.sale.out.receiptList.select')" type="selection" />
         <el-table-column
-          label="出库时间"
+          min-width="180"
+          :label="t('erp.sale.out.receiptList.no')"
+          align="center"
+          prop="no"
+        />
+        <el-table-column
+          :label="t('erp.sale.out.receiptList.customerName')"
+          align="center"
+          prop="customerName"
+        />
+        <el-table-column
+          :label="t('erp.sale.out.receiptList.productInfo')"
+          align="center"
+          prop="productNames"
+          min-width="200"
+        />
+        <el-table-column
+          :label="t('erp.sale.out.receiptList.outTime')"
           align="center"
           prop="outTime"
           :formatter="dateFormatter2"
           width="120px"
         />
-        <el-table-column label="创建人" align="center" prop="creatorName" />
         <el-table-column
-          label="应收金额"
+          :label="t('erp.sale.out.receiptList.creatorName')"
+          align="center"
+          prop="creatorName"
+        />
+        <el-table-column
+          :label="t('erp.sale.out.receiptList.totalPrice')"
           align="center"
           prop="totalPrice"
           :formatter="erpPriceTableColumnFormatter"
         />
         <el-table-column
-          label="已收金额"
+          :label="t('erp.sale.out.receiptList.receiptPrice')"
           align="center"
           prop="receiptPrice"
           :formatter="erpPriceTableColumnFormatter"
         />
-        <el-table-column label="未收金额" align="center">
+        <el-table-column :label="t('erp.sale.out.receiptList.unReceiptPrice')" align="center">
           <template #default="scope">
             <span v-if="scope.row.receiptPrice === scope.row.totalPrice">0</span>
             <el-tag type="danger" v-else>
@@ -110,9 +134,11 @@
     </ContentWrap>
     <template #footer>
       <el-button :disabled="!selectionList.length" type="primary" @click="submitForm">
-        确 定
+        {{ t('common.ok') }}
       </el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -124,6 +150,8 @@ import { ProductApi, ProductVO } from '@/api/erp/product/product'
 import { SaleOutApi, SaleOutVO } from '@/api/erp/sale/out'
 
 defineOptions({ name: 'SaleOutReceiptEnableList' })
+
+const { t } = useI18n()
 
 const list = ref<SaleOutVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数

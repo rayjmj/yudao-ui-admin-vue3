@@ -3,7 +3,7 @@
     <!-- 左侧文件夹树 -->
     <div class="folder-tree-panel">
       <div class="panel-header">
-        <span class="panel-title">我的云盘</span>
+        <span class="panel-title">{{ t('cloud.nav.myDrive') }}</span>
       </div>
       <div class="tree-wrapper">
         <!-- 全部文件按钮 -->
@@ -13,7 +13,7 @@
           @click="handleSelectAllFiles"
         >
           <Icon icon="ep:files" class="item-icon" />
-          <span>全部文件</span>
+          <span>{{ t('cloud.nav.allFiles') }}</span>
         </div>
         <!-- 文件夹树 -->
         <CloudFolderTree
@@ -35,7 +35,7 @@
       <CloudBreadcrumb
         :path="breadcrumbPath"
         :space-type="SPACE_TYPE.PERSONAL"
-        root-label="我的云盘"
+        :root-label="t('cloud.nav.myDrive')"
         @navigate="handleBreadcrumbNavigate"
       />
 
@@ -77,7 +77,7 @@
     <CloudFilePreview ref="filePreviewRef" />
 
     <!-- 移动/复制对话框 -->
-    <Dialog v-model="moveDialogVisible" title="移动到" width="400px">
+    <Dialog v-model="moveDialogVisible" :title="t('cloud.moveDialog.title')" width="400px">
       <div class="move-dialog">
         <el-tree
           ref="moveTreeRef"
@@ -98,19 +98,21 @@
         </el-tree>
       </div>
       <template #footer>
-        <el-button @click="moveDialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="moveLoading" @click="confirmMove">确定</el-button>
+        <el-button @click="moveDialogVisible = false">{{ t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="moveLoading" @click="confirmMove">
+          {{ t('common.ok') }}
+        </el-button>
       </template>
     </Dialog>
 
     <!-- 重命名对话框 -->
-    <Dialog v-model="renameDialogVisible" title="重命名" width="400px">
+    <Dialog v-model="renameDialogVisible" :title="t('cloud.renameDialog.title')" width="400px">
       <el-form ref="renameFormRef" :model="renameForm" :rules="renameRules" label-width="0">
         <el-form-item prop="name">
           <el-input
             ref="renameInputRef"
             v-model="renameForm.name"
-            placeholder="请输入新名称"
+            :placeholder="t('cloud.renameDialog.namePlaceholder')"
             maxlength="100"
             show-word-limit
             @keyup.enter="confirmRename"
@@ -118,8 +120,10 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="renameDialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="renameLoading" @click="confirmRename">确定</el-button>
+        <el-button @click="renameDialogVisible = false">{{ t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="renameLoading" @click="confirmRename">
+          {{ t('common.ok') }}
+        </el-button>
       </template>
     </Dialog>
   </div>
@@ -142,8 +146,11 @@ import {
   CloudFilePreview
 } from '../components'
 import { useCloudTransferStore } from '@/store/modules/cloudTransfer'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'CloudDriveMy' })
+
+const { t } = useI18n()
 
 // 组件引用
 const folderTreeRef = ref<InstanceType<typeof CloudFolderTree>>()
@@ -186,8 +193,8 @@ const renameInputRef = ref<InstanceType<typeof ElInput>>()
 const renameForm = reactive({ name: '' })
 const renameRules = {
   name: [
-    { required: true, message: '请输入名称', trigger: 'blur' },
-    { min: 1, max: 100, message: '名称长度为 1-100 个字符', trigger: 'blur' }
+    { required: true, message: t('cloud.folderForm.nameRequired'), trigger: 'blur' },
+    { min: 1, max: 100, message: t('cloud.folderForm.nameLengthLimit'), trigger: 'blur' }
   ]
 }
 const renameLoading = ref(false)
@@ -306,11 +313,15 @@ const handleRenameFolder = (folder: CloudFolderVO) => {
 // 删除文件夹（从树右键菜单）
 const handleDeleteFolder = async (folder: CloudFolderVO) => {
   try {
-    await ElMessageBox.confirm(`确定要删除文件夹"${folder.name}"吗？`, '提示', {
-      type: 'warning'
-    })
+    await ElMessageBox.confirm(
+      t('cloud.messages.deleteFolderConfirm', { name: folder.name }),
+      t('common.confirmTitle'),
+      {
+        type: 'warning'
+      }
+    )
     await CloudFolderApi.deleteCloudFolder(folder.id)
-    ElMessage.success('删除成功')
+    ElMessage.success(t('common.delSuccess'))
     refreshList()
   } catch (error: any) {
     if (error !== 'cancel') {
@@ -339,13 +350,13 @@ const handleDownload = async (items: CloudListItemVO[]) => {
 
   if (folders.length > 0 && files.length === 0) {
     // 只选择了文件夹
-    ElMessage.warning('暂不支持下载文件夹，请进入文件夹选择文件下载')
+    ElMessage.warning(t('cloud.messages.downloadFolderNotSupported'))
     return
   }
 
   if (folders.length > 0 && files.length > 0) {
     // 混合选择
-    ElMessage.info('文件夹将被跳过，仅下载选中的文件')
+    ElMessage.info(t('cloud.messages.downloadFolderSkipped'))
   }
 
   if (files.length === 0) return
@@ -369,10 +380,10 @@ const handleDownload = async (items: CloudListItemVO[]) => {
         await new Promise((r) => setTimeout(r, 300))
       }
     }
-    ElMessage.success('开始下载')
+    ElMessage.success(t('cloud.messages.downloadStart'))
   } catch (error) {
     console.error('下载失败:', error)
-    ElMessage.error('下载失败')
+    ElMessage.error(t('cloud.messages.downloadFail'))
   }
 }
 
@@ -447,7 +458,7 @@ const handleMove = async (items: CloudListItemVO[]) => {
 const handleCopy = async (items: CloudListItemVO[]) => {
   moveItems.value = items.filter((i) => i.type === 'file')
   if (moveItems.value.length === 0) {
-    ElMessage.warning('只能复制文件')
+    ElMessage.warning(t('cloud.messages.copyFileOnly'))
     return
   }
   moveAction.value = 'copy'
@@ -482,7 +493,7 @@ const handleMoveTargetClick = (data: CloudFolderVO) => {
 // 确认移动/复制
 const confirmMove = async () => {
   if (!moveTargetSelected.value) {
-    ElMessage.warning('请选择目标文件夹')
+    ElMessage.warning(t('cloud.moveDialog.selectTarget'))
     return
   }
 
@@ -494,7 +505,7 @@ const confirmMove = async () => {
     if (moveAction.value === 'move') {
       // 校验：不能将文件夹移动到自身
       if (folderIds.includes(moveTargetFolderId.value as number)) {
-        ElMessage.error('不能将文件夹移动到自身')
+        ElMessage.error(t('cloud.messages.moveCannotToSelf'))
         return
       }
       // 移动文件
@@ -511,13 +522,13 @@ const confirmMove = async () => {
           targetFolderId: moveTargetFolderId.value
         })
       }
-      ElMessage.success('移动成功')
+      ElMessage.success(t('cloud.messages.moveSuccess'))
     } else {
       // 复制文件
       if (fileIds.length > 0) {
         await CloudFileApi.copyCloudFile(fileIds, moveTargetFolderId.value || 0)
       }
-      ElMessage.success('复制成功')
+      ElMessage.success(t('cloud.messages.copySuccess'))
     }
 
     moveDialogVisible.value = false
@@ -533,9 +544,13 @@ const handleDelete = async (items: CloudListItemVO[]) => {
 
   try {
     const names = items.map((i) => i.name).join('、')
-    await ElMessageBox.confirm(`确定要删除"${names}"吗？删除后可在回收站恢复`, '提示', {
-      type: 'warning'
-    })
+    await ElMessageBox.confirm(
+      t('cloud.messages.deleteItemsConfirm', { names }),
+      t('common.confirmTitle'),
+      {
+        type: 'warning'
+      }
+    )
 
     const fileIds = items.filter((i) => i.type === 'file').map((i) => i.id)
     const folderIds = items.filter((i) => i.type === 'folder').map((i) => i.id)
@@ -549,7 +564,7 @@ const handleDelete = async (items: CloudListItemVO[]) => {
       await CloudFolderApi.deleteCloudFolderBatch(folderIds)
     }
 
-    ElMessage.success('删除成功')
+    ElMessage.success(t('common.delSuccess'))
     fileListRef.value?.clearSelection()
     refreshList()
   } catch (error: any) {
@@ -581,7 +596,7 @@ const handleSearch = async (keyword: string) => {
     files.value = result || []
   } catch (error) {
     console.error('搜索失败:', error)
-    ElMessage.error('搜索失败')
+    ElMessage.error(t('cloud.messages.searchFail'))
   } finally {
     loading.value = false
   }

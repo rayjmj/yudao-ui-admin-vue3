@@ -8,42 +8,42 @@
       :inline="true"
       label-width="80px"
     >
-      <el-form-item label="名称" prop="name">
+      <el-form-item :label="t('hr.attendance.machine.name')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入设备名称"
+          :placeholder="t('hr.attendance.machine.name')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-200px"
         />
       </el-form-item>
-      <el-form-item label="序列号" prop="serialNumber">
+      <el-form-item :label="t('hr.attendance.machine.serialNumber')" prop="serialNumber">
         <el-input
           v-model="queryParams.serialNumber"
-          placeholder="请输入序列号"
+          :placeholder="t('hr.attendance.machine.serialNumber')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-200px"
         />
       </el-form-item>
-      <el-form-item label="设备类型" prop="deviceType">
-        <el-select v-model="queryParams.deviceType" placeholder="请选择" clearable class="!w-140px">
+      <el-form-item :label="t('hr.attendance.machine.type')" prop="deviceType">
+        <el-select v-model="queryParams.deviceType" :placeholder="t('common.selectText')" clearable class="!w-140px">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.ATTENDANCE_MACHINE_TYPE)"
             :key="dict.value" :label="dict.label" :value="dict.value"
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="品牌" prop="brand">
-        <el-select v-model="queryParams.brand" placeholder="请选择" clearable class="!w-140px">
+      <el-form-item :label="t('hr.attendance.machine.brand')" prop="brand">
+        <el-select v-model="queryParams.brand" :placeholder="t('common.selectText')" clearable class="!w-140px">
           <el-option
             v-for="dict in getStrDictOptions(DICT_TYPE.ATTENDANCE_MACHINE_BRAND)"
             :key="dict.value" :label="dict.label" :value="dict.value"
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择" clearable class="!w-120px">
+      <el-form-item :label="t('hr.attendance.machine.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('common.selectText')" clearable class="!w-120px">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.ATTENDANCE_MACHINE_STATUS)"
             :key="dict.value" :label="dict.label" :value="dict.value"
@@ -51,10 +51,14 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}
+        </el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['attendance:machine:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('action.add') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -63,49 +67,49 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="设备名称" align="center" prop="name" min-width="120" />
-      <el-table-column label="序列号" align="center" prop="serialNumber" width="150" />
-      <el-table-column label="品牌" align="center" prop="brand" width="100">
+      <el-table-column :label="t('hr.attendance.machine.name')" align="center" prop="name" min-width="120" />
+      <el-table-column :label="t('hr.attendance.machine.serialNumber')" align="center" prop="serialNumber" width="150" />
+      <el-table-column :label="t('hr.attendance.machine.brand')" align="center" prop="brand" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ATTENDANCE_MACHINE_BRAND" :value="scope.row.brand" />
         </template>
       </el-table-column>
-      <el-table-column label="设备类型" align="center" prop="deviceType" width="110">
+      <el-table-column :label="t('hr.attendance.machine.type')" align="center" prop="deviceType" width="110">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ATTENDANCE_MACHINE_TYPE" :value="scope.row.deviceType" />
         </template>
       </el-table-column>
-      <el-table-column label="同步协议" align="center" prop="syncProtocol" width="100">
+      <el-table-column :label="t('hr.attendance.machine.syncProtocol')" align="center" prop="syncProtocol" width="100">
         <template #default="scope">
           <el-tag size="small" type="info">{{ scope.row.syncProtocol || '-' }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="安装位置" align="center" prop="location" min-width="120" />
-      <el-table-column label="状态" align="center" prop="status" width="80">
+      <el-table-column :label="t('hr.attendance.machine.location')" align="center" prop="location" min-width="120" />
+      <el-table-column :label="t('hr.attendance.machine.status')" align="center" prop="status" width="80">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ATTENDANCE_MACHINE_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="最后心跳" align="center" prop="lastHeartbeatTime" :formatter="dateFormatter" width="170" />
-      <el-table-column label="最后同步" align="center" width="170">
+      <el-table-column :label="t('hr.attendance.machine.lastHeartbeatTime')" align="center" prop="lastHeartbeatTime" :formatter="dateFormatter" width="170" />
+      <el-table-column :label="t('hr.attendance.machine.lastSyncTime')" align="center" width="170">
         <template #default="scope">
           <div v-if="scope.row.lastSyncTime">
             <div>{{ formatDate(scope.row.lastSyncTime) }}</div>
             <div class="text-xs text-gray-400">{{ scope.row.lastSyncResult }}</div>
           </div>
-          <span v-else class="text-gray-300">未同步</span>
+          <span v-else class="text-gray-300">{{ t('hr.attendance.machine.notSynced') }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="200" fixed="right">
+      <el-table-column :label="t('common.operate')" align="center" width="200" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['attendance:machine:update']">
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button link type="primary" @click="openSecretDialog(scope.row)">
-            密钥
+            {{ t('hr.attendance.machine.secret') }}
           </el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['attendance:machine:delete']">
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -117,49 +121,63 @@
   <MachineForm ref="formRef" @success="getList" />
 
   <!-- 设备密钥 + 对接信息弹窗 -->
-  <Dialog title="设备对接信息" v-model="secretVisible" width="600px">
+  <Dialog :title="t('hr.attendance.machine.secretTitle')" v-model="secretVisible" width="600px">
     <el-descriptions :column="1" border>
-      <el-descriptions-item label="设备名称">{{ currentMachine?.name }}</el-descriptions-item>
-      <el-descriptions-item label="品牌">
+      <el-descriptions-item :label="t('hr.attendance.machine.name')">
+        {{ currentMachine?.name }}
+      </el-descriptions-item>
+      <el-descriptions-item :label="t('hr.attendance.machine.brand')">
         <dict-tag :type="DICT_TYPE.ATTENDANCE_MACHINE_BRAND" :value="currentMachine?.brand" />
       </el-descriptions-item>
-      <el-descriptions-item label="序列号">{{ currentMachine?.serialNumber }}</el-descriptions-item>
-      <el-descriptions-item label="设备密钥">
+      <el-descriptions-item :label="t('hr.attendance.machine.serialNumber')">
+        {{ currentMachine?.serialNumber }}
+      </el-descriptions-item>
+      <el-descriptions-item :label="t('hr.attendance.machine.secret')">
         <div class="flex items-center">
           <el-input v-model="currentMachine.deviceSecret" readonly class="mr-10px" />
-          <el-button type="primary" @click="copySecret">复制</el-button>
+          <el-button type="primary" @click="copySecret">
+            {{ t('hr.attendance.machine.copy') }}
+          </el-button>
         </div>
       </el-descriptions-item>
-      <el-descriptions-item label="同步协议">{{ currentMachine?.syncProtocol }}</el-descriptions-item>
+      <el-descriptions-item :label="t('hr.attendance.machine.syncProtocol')">
+        {{ currentMachine?.syncProtocol }}
+      </el-descriptions-item>
     </el-descriptions>
 
     <!-- 根据品牌/协议展示对接地址 -->
     <div class="mt-16px">
       <el-alert v-if="currentMachine?.syncProtocol === 'adms'" type="success" :closable="false" show-icon>
-        <template #title>中控 ADMS 对接地址</template>
+        <template #title>{{ t('hr.attendance.machine.admsTitle') }}</template>
         <template #default>
-          <p class="mt-4px">在考勤机上配置云服务器地址为：</p>
+          <p class="mt-4px">{{ t('hr.attendance.machine.admsDesc') }}</p>
           <el-input :model-value="admsUrl" readonly class="mt-4px" />
         </template>
       </el-alert>
       <el-alert v-else-if="currentMachine?.syncProtocol === 'webhook'" type="success" :closable="false" show-icon>
-        <template #title>Webhook 回调地址</template>
+        <template #title>{{ t('hr.attendance.machine.webhookTitle') }}</template>
         <template #default>
-          <p class="mt-4px">在设备 Web 管理页面配置回调地址为：</p>
+          <p class="mt-4px">{{ t('hr.attendance.machine.webhookDesc') }}</p>
           <el-input :model-value="webhookUrl" readonly class="mt-4px" />
         </template>
       </el-alert>
       <el-alert v-else type="info" :closable="false" show-icon>
-        <template #title>标准 API 接口</template>
+        <template #title>{{ t('hr.attendance.machine.apiTitle') }}</template>
         <template #default>
-          <p class="mt-4px">推送接口：POST {{ apiBaseUrl }}/attendance/machine-open/push</p>
-          <p class="mt-4px">心跳接口：POST {{ apiBaseUrl }}/attendance/machine-open/heartbeat</p>
+          <p class="mt-4px">
+            {{ t('hr.attendance.machine.apiPush', { url: apiBaseUrl }) }}
+          </p>
+          <p class="mt-4px">
+            {{ t('hr.attendance.machine.apiHeartbeat', { url: apiBaseUrl }) }}
+          </p>
         </template>
       </el-alert>
     </div>
 
     <template #footer>
-      <el-button @click="secretVisible = false">关 闭</el-button>
+      <el-button @click="secretVisible = false">
+        {{ t('hr.attendance.machine.close') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -225,7 +243,12 @@ const webhookUrl = computed(() => `${apiBaseUrl}/attendance/webhook/${currentMac
 const openSecretDialog = (row: AttendanceMachineVO) => { currentMachine.value = { ...row }; secretVisible.value = true }
 const { copy } = useClipboard()
 const copySecret = async () => {
-  try { await copy(currentMachine.value.deviceSecret); message.success('已复制') } catch { message.error('复制失败') }
+  try {
+    await copy(currentMachine.value.deviceSecret)
+    message.success(t('hr.attendance.machine.copySuccess'))
+  } catch {
+    message.error(t('hr.attendance.machine.copyFail'))
+  }
 }
 
 onMounted(async () => {

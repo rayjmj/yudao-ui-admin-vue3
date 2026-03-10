@@ -86,7 +86,7 @@ function startPoll() {
         }
         ElLoading.service({
           lock: true,
-          text: '正在加载系统中...',
+          text: t('login.loadingText'),
           background: 'rgba(0, 0, 0, 0.7)'
         })
         setToken({ accessToken: res.accessToken, refreshToken: res.refreshToken })

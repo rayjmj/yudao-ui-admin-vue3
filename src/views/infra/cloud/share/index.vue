@@ -2,8 +2,8 @@
   <ContentWrap>
     <!-- 搜索 -->
     <el-form :model="queryParams" ref="queryFormRef" :inline="true" class="search-form">
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="全部" clearable style="width: 120px">
+      <el-form-item :label="t('cloud.shareManage.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('cloud.shareManage.searchStatusPlaceholder')" clearable style="width: 120px">
           <el-option
             v-for="opt in SHARE_STATUS_OPTIONS"
             :key="opt.value"
@@ -14,10 +14,10 @@
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="handleQuery">
-          <Icon icon="ep:search" class="mr-5px" /> 搜索
+          <Icon icon="ep:search" class="mr-5px" /> {{ t('cloud.shareManage.search') }}
         </el-button>
         <el-button @click="resetQuery">
-          <Icon icon="ep:refresh" class="mr-5px" /> 重置
+          <Icon icon="ep:refresh" class="mr-5px" /> {{ t('cloud.shareManage.reset') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -31,7 +31,7 @@
         :disabled="selectedIds.length === 0"
         @click="handleBatchCancel"
       >
-        <Icon icon="ep:close" class="mr-5px" /> 批量取消分享
+        <Icon icon="ep:close" class="mr-5px" /> {{ t('cloud.shareManage.batchCancel') }}
       </el-button>
     </div>
 
@@ -42,7 +42,7 @@
       @selection-change="handleSelectionChange"
     >
       <el-table-column type="selection" width="50" :selectable="checkSelectable" />
-      <el-table-column label="资源名称" min-width="200" show-overflow-tooltip>
+      <el-table-column :label="t('cloud.shareManage.columnResourceName')" min-width="200" show-overflow-tooltip>
         <template #default="{ row }">
           <div class="resource-cell">
             <Icon
@@ -54,29 +54,29 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="状态" width="100">
+      <el-table-column :label="t('cloud.shareManage.columnStatus')" width="100">
         <template #default="{ row }">
           <el-tag :type="getStatusType(row.status)">
             {{ getStatusLabel(row.status) }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="访问/下载" width="100">
+      <el-table-column :label="t('cloud.shareManage.columnViewDownload')" width="100">
         <template #default="{ row }">
           {{ row.viewCount }} / {{ row.downloadCount }}
         </template>
       </el-table-column>
-      <el-table-column label="过期时间" width="180">
+      <el-table-column :label="t('cloud.shareManage.columnExpireTime')" width="180">
         <template #default="{ row }">
-          {{ row.expireTime ? formatDate(row.expireTime) : '永久有效' }}
+          {{ row.expireTime ? formatDate(row.expireTime) : t('cloud.share.expireForever') }}
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" width="180">
+      <el-table-column :label="t('cloud.shareManage.columnCreateTime')" width="180">
         <template #default="{ row }">
           {{ formatDate(row.createTime) }}
         </template>
       </el-table-column>
-      <el-table-column label="操作" width="250" fixed="right">
+      <el-table-column :label="t('cloud.shareManage.columnActions')" width="250" fixed="right">
         <template #default="{ row }">
           <div class="action-buttons">
             <el-button
@@ -85,7 +85,7 @@
               type="primary"
               @click="handleCopyLink(row)"
             >
-              复制链接
+              {{ t('cloud.shareManage.copyLink') }}
             </el-button>
             <el-button
               v-if="row.status === SHARE_STATUS.ACTIVE"
@@ -93,7 +93,7 @@
               type="primary"
               @click="handleEdit(row)"
             >
-              编辑
+              {{ t('cloud.shareManage.edit') }}
             </el-button>
             <el-button
               v-if="row.status === SHARE_STATUS.ACTIVE"
@@ -101,7 +101,7 @@
               type="danger"
               @click="handleCancel(row)"
             >
-              取消分享
+              {{ t('cloud.shareManage.cancelShare') }}
             </el-button>
           </div>
         </template>
@@ -118,33 +118,33 @@
   </ContentWrap>
 
   <!-- 编辑对话框 -->
-  <Dialog v-model="editDialogVisible" title="编辑分享" width="500px">
+  <Dialog v-model="editDialogVisible" :title="t('cloud.shareManage.editDialogTitle')" width="500px">
     <el-form ref="editFormRef" :model="editForm" label-width="100px">
-      <el-form-item label="提取码">
-        <el-input v-model="editForm.password" placeholder="留空则无需提取码" style="width: 200px">
+      <el-form-item :label="t('cloud.share.passwordLabel')">
+        <el-input v-model="editForm.password" :placeholder="t('cloud.shareManage.editPasswordPlaceholder')" style="width: 200px">
           <template #append>
-            <el-button @click="editForm.password = generateSharePassword()">随机</el-button>
+            <el-button @click="editForm.password = generateSharePassword()">{{ t('cloud.share.passwordRandom') }}</el-button>
           </template>
         </el-input>
       </el-form-item>
-      <el-form-item label="有效期">
-        <el-date-picker v-model="editForm.expireTime" type="datetime" placeholder="永久有效" />
+      <el-form-item :label="t('cloud.share.expireLabel')">
+        <el-date-picker v-model="editForm.expireTime" type="datetime" :placeholder="t('cloud.shareManage.editExpirePlaceholder')" />
       </el-form-item>
-      <el-form-item label="下载次数">
+      <el-form-item :label="t('cloud.shareManage.editDownloadLimit')">
         <el-input-number v-model="editForm.maxDownloadCount" :min="0" />
-        <span class="ml-8px text-gray-400">0 表示不限制</span>
+        <span class="ml-8px text-gray-400">{{ t('cloud.shareManage.editDownloadLimitTip') }}</span>
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="editDialogVisible = false">取消</el-button>
-      <el-button type="primary" :loading="editLoading" @click="submitEdit">确定</el-button>
+      <el-button @click="editDialogVisible = false">{{ t('common.cancel') }}</el-button>
+      <el-button type="primary" :loading="editLoading" @click="submitEdit">{{ t('cloud.shareManage.editConfirm') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script lang="ts" setup>
 import { ref, reactive, onMounted } from 'vue'
-import { ElMessageBox, ElForm } from 'element-plus'
+import { ElMessage, ElMessageBox, ElForm } from 'element-plus'
 import type { CloudShareVO } from '@/api/infra/cloud/types'
 import * as CloudShareApi from '@/api/infra/cloud/share'
 import {
@@ -156,9 +156,11 @@ import {
 import { getFileIcon, getFileColor } from '@/utils/cloudDrive/icons'
 import { formatDate } from '@/utils/formatTime'
 import { useClipboard } from '@vueuse/core'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'CloudShareManage' })
 
+const { t } = useI18n()
 const { copy } = useClipboard()
 
 // 查询参数
@@ -205,9 +207,9 @@ const getStatusType = (status: number) => {
 // 获取状态标签
 const getStatusLabel = (status: number) => {
   switch (status) {
-    case SHARE_STATUS.ACTIVE: return '正常'
-    case SHARE_STATUS.EXPIRED: return '已过期'
-    case SHARE_STATUS.CANCELLED: return '已取消'
+    case SHARE_STATUS.ACTIVE: return t('cloud.shareManage.statusActive')
+    case SHARE_STATUS.EXPIRED: return t('cloud.shareManage.statusExpired')
+    case SHARE_STATUS.CANCELLED: return t('cloud.shareManage.statusCancelled')
     default: return ''
   }
 }
@@ -254,7 +256,7 @@ const handleCopyLink = async (row: CloudShareVO) => {
     text += `\n提取码: ${row.password}`
   }
   await copy(text)
-  ElMessage.success('已复制到剪贴板')
+  ElMessage.success(t('cloud.shareManage.copyToClipboardSuccess'))
 }
 
 // 编辑
@@ -282,7 +284,7 @@ const submitEdit = async () => {
       expireTime: expireTime,
       maxDownloadCount: editForm.maxDownloadCount || null
     })
-    ElMessage.success('更新成功')
+    ElMessage.success(t('cloud.shareManage.updateSuccess'))
     editDialogVisible.value = false
     getList()
   } finally {
@@ -293,9 +295,9 @@ const submitEdit = async () => {
 // 取消分享
 const handleCancel = async (row: CloudShareVO) => {
   try {
-    await ElMessageBox.confirm('确定要取消该分享吗？取消后链接将失效', '提示', { type: 'warning' })
+    await ElMessageBox.confirm(t('cloud.shareManage.cancelConfirm'), t('common.confirmTitle'), { type: 'warning' })
     await CloudShareApi.cancelCloudShare(row.id)
-    ElMessage.success('取消成功')
+    ElMessage.success(t('cloud.shareManage.cancelSuccess'))
     getList()
   } catch (error: any) {
     if (error !== 'cancel') console.error(error)
@@ -306,9 +308,9 @@ const handleCancel = async (row: CloudShareVO) => {
 const handleBatchCancel = async () => {
   if (selectedIds.value.length === 0) return
   try {
-    await ElMessageBox.confirm(`确定要取消选中的 ${selectedIds.value.length} 个分享吗？`, '提示', { type: 'warning' })
+    await ElMessageBox.confirm(t('cloud.shareManage.cancelBatchConfirm', { count: selectedIds.value.length }), t('common.confirmTitle'), { type: 'warning' })
     await CloudShareApi.batchCancelCloudShare(selectedIds.value)
-    ElMessage.success('取消成功')
+    ElMessage.success(t('cloud.shareManage.cancelSuccess'))
     selectedIds.value = []
     getList()
   } catch (error: any) {

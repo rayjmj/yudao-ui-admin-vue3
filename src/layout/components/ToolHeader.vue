@@ -5,9 +5,7 @@ import { Collapse } from '@/layout/components/Collapse'
 import { UserInfo } from '@/layout/components/UserInfo'
 import { Screenfull } from '@/layout/components/Screenfull'
 import { Breadcrumb } from '@/layout/components/Breadcrumb'
-import { SizeDropdown } from '@/layout/components/SizeDropdown'
 import { LocaleDropdown } from '@/layout/components/LocaleDropdown'
-import RouterSearch from '@/components/RouterSearch/index.vue'
 import TenantVisit from '@/layout/components/TenantVisit/index.vue'
 import { useAppStore } from '@/store/modules/app'
 import { useDesign } from '@/hooks/web/useDesign'
@@ -27,12 +25,6 @@ const hamburger = computed(() => appStore.getHamburger)
 
 // 全屏图标
 const screenfull = computed(() => appStore.getScreenfull)
-
-// 搜索图片
-const search = computed(() => appStore.search)
-
-// 尺寸图标
-const size = computed(() => appStore.getSize)
 
 // 布局
 const layout = computed(() => appStore.getLayout)
@@ -71,22 +63,23 @@ export default defineComponent({
         <div class="h-full flex items-center">
           {hasTenantVisitPermission.value ? <TenantVisit /> : undefined}
           {screenfull.value ? (
-            <Screenfull class="custom-hover" color="var(--top-header-text-color)"></Screenfull>
-          ) : undefined}
-          {search.value ? <RouterSearch isModal={false} color="var(--top-header-text-color)"/> : undefined}
-          {size.value ? (
-            <SizeDropdown class="custom-hover" color="var(--top-header-text-color)"></SizeDropdown>
+            <div class="header-icon-wrap custom-hover">
+              <Screenfull color="var(--top-header-text-color)"></Screenfull>
+            </div>
           ) : undefined}
           {locale.value ? (
-            <LocaleDropdown
-              class="custom-hover"
-              color="var(--top-header-text-color)"
-            ></LocaleDropdown>
+            <div class="header-icon-wrap custom-hover">
+              <LocaleDropdown color="var(--top-header-text-color)"></LocaleDropdown>
+            </div>
           ) : undefined}
           {message.value ? (
-            <Message class="custom-hover" color="var(--top-header-text-color)"></Message>
+            <div class="header-icon-wrap custom-hover">
+              <Message color="var(--top-header-text-color)"></Message>
+            </div>
           ) : undefined}
-          <UserInfo></UserInfo>
+          <div class="header-icon-wrap user-info-wrap">
+            <UserInfo></UserInfo>
+          </div>
         </div>
       </div>
     )
@@ -99,5 +92,17 @@ $prefix-cls: #{$namespace}-tool-header;
 
 .#{$prefix-cls} {
   transition: left var(--transition-time-02);
+
+  .header-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--top-tool-height);
+    padding: 0 10px;
+  }
+
+  .user-info-wrap {
+    padding-right: 0;
+  }
 }
 </style>

@@ -8,30 +8,30 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="客户名称" prop="name">
+      <el-form-item :label="t('crm.customer.name')" prop="name">
         <el-input
           v-model="queryParams.name"
           class="!w-240px"
           clearable
-          placeholder="请输入客户名称"
+          :placeholder="t('crm.customer.namePlaceholder')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="手机" prop="mobile">
+      <el-form-item :label="t('crm.customer.mobile')" prop="mobile">
         <el-input
           v-model="queryParams.mobile"
           class="!w-240px"
           clearable
-          placeholder="请输入手机"
+          :placeholder="t('crm.customer.mobilePlaceholder')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="所属行业" prop="industryId">
+      <el-form-item :label="t('crm.customer.industry')" prop="industryId">
         <el-select
           v-model="queryParams.industryId"
           class="!w-240px"
           clearable
-          placeholder="请选择所属行业"
+          :placeholder="t('crm.customer.industryPlaceholder')"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY)"
@@ -41,12 +41,12 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="客户级别" prop="level">
+      <el-form-item :label="t('crm.customer.level')" prop="level">
         <el-select
           v-model="queryParams.level"
           class="!w-240px"
           clearable
-          placeholder="请选择客户级别"
+          :placeholder="t('crm.customer.levelPlaceholder')"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_LEVEL)"
@@ -56,12 +56,12 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="客户来源" prop="source">
+      <el-form-item :label="t('crm.customer.source')" prop="source">
         <el-select
           v-model="queryParams.source"
           class="!w-240px"
           clearable
-          placeholder="请选择客户来源"
+          :placeholder="t('crm.customer.sourcePlaceholder')"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_SOURCE)"
@@ -74,19 +74,19 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          {{ t('common.search') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('common.reset') }}
         </el-button>
         <el-button v-hasPermi="['crm:customer:create']" type="primary" @click="openForm('create')">
           <Icon class="mr-5px" icon="ep:plus" />
-          新增
+          {{ t('action.add') }}
         </el-button>
         <el-button v-hasPermi="['crm:customer:import']" plain type="warning" @click="handleImport">
           <Icon icon="ep:upload" />
-          导入
+          {{ t('common.import') }}
         </el-button>
         <el-button
           v-hasPermi="['crm:customer:export']"
@@ -96,7 +96,7 @@
           @click="handleExport"
         >
           <Icon class="mr-5px" icon="ep:download" />
-          导出
+          {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -105,32 +105,68 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-tabs v-model="activeName" @tab-click="handleTabClick">
-      <el-tab-pane label="我负责的" name="1" />
-      <el-tab-pane label="我参与的" name="2" />
-      <el-tab-pane label="下属负责的" name="3" />
+      <el-tab-pane :label="t('crm.customer.tab.mine')" name="1" />
+      <el-tab-pane :label="t('crm.customer.tab.participate')" name="2" />
+      <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="客户名称" prop="name" width="160">
+      <el-table-column
+        align="center"
+        fixed="left"
+        :label="t('crm.customer.name')"
+        prop="name"
+        width="160"
+      >
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户来源" prop="source" width="100">
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.source')"
+        prop="source"
+        width="100"
+      >
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="手机" prop="mobile" width="120" />
-      <el-table-column align="center" label="电话" prop="telephone" width="130" />
-      <el-table-column align="center" label="邮箱" prop="email" width="180" />
-      <el-table-column align="center" label="客户级别" prop="level" width="135">
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.mobile')"
+        prop="mobile"
+        width="120"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.telephone')"
+        prop="telephone"
+        width="130"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.email')"
+        prop="email"
+        width="180"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.level')"
+        prop="level"
+        width="135"
+      >
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户行业" prop="industryId" width="100">
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.industry')"
+        prop="industryId"
+        width="100"
+      >
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
@@ -138,17 +174,22 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="下次联系时间"
+        :label="t('crm.customer.nextContactTime')"
         prop="contactNextTime"
         width="180px"
       />
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
-      <el-table-column align="center" label="锁定状态" prop="lockStatus">
+      <el-table-column
+        align="center"
+        :label="t('common.remark')"
+        prop="remark"
+        width="200"
+      />
+      <el-table-column align="center" :label="t('crm.customer.lockStatus')" prop="lockStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.lockStatus" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="成交状态" prop="dealStatus">
+      <el-table-column align="center" :label="t('crm.customer.dealStatus')" prop="dealStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.dealStatus" />
         </template>
@@ -156,33 +197,70 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="最后跟进时间"
+        :label="t('crm.customer.lastFollowUpTime')"
         prop="contactLastTime"
         width="180px"
       />
-      <el-table-column align="center" label="最后跟进记录" prop="contactLastContent" width="200" />
-      <el-table-column align="center" label="地址" prop="detailAddress" width="180" />
-      <el-table-column align="center" label="距离进入公海天数" prop="poolDay" width="140">
-        <template #default="scope"> {{ scope.row.poolDay }} 天</template>
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.lastFollowUpContent')"
+        prop="contactLastContent"
+        width="200"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.address')"
+        prop="detailAddress"
+        width="180"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.poolDay')"
+        prop="poolDay"
+        width="140"
+      >
+        <template #default="scope">
+          {{ t('crm.customer.poolDayValue', { day: scope.row.poolDay }) }}
+        </template>
       </el-table-column>
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="100px" />
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.ownerUserName')"
+        prop="ownerUserName"
+        width="100px"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.ownerUserDeptName')"
+        prop="ownerUserDeptName"
+        width="100px"
+      />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="更新时间"
+        :label="t('common.updateTime')"
         prop="updateTime"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        :label="t('common.createTime')"
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
-      <el-table-column align="center" fixed="right" label="操作" min-width="150">
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.creatorName')"
+        prop="creatorName"
+        width="100px"
+      />
+      <el-table-column
+        align="center"
+        fixed="right"
+        :label="t('common.operate')"
+        min-width="150"
+      >
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:customer:update']"
@@ -190,7 +268,7 @@
             type="primary"
             @click="openForm('update', scope.row.id)"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             v-hasPermi="['crm:customer:delete']"
@@ -198,7 +276,7 @@
             type="danger"
             @click="handleDelete(scope.row.id)"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -318,7 +396,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await CustomerApi.exportCustomer(queryParams)
-    download.excel(data, '客户.xls')
+    download.excel(data, t('crm.customer.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

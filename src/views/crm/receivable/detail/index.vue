@@ -1,18 +1,18 @@
 <template>
   <ReceivableDetailsHeader v-loading="loading" :receivable="receivable">
     <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', receivable.id)">
-      编辑
+      {{ t('action.edit') }}
     </el-button>
   </ReceivableDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane label="详细资料">
+      <el-tab-pane :label="t('crm.receivable.detailTab.info')">
         <ReceivableDetailsInfo :receivable="receivable" />
       </el-tab-pane>
-      <el-tab-pane label="操作日志">
+      <el-tab-pane :label="t('crm.receivable.detailTab.operateLog')">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
-      <el-tab-pane label="团队成员">
+      <el-tab-pane :label="t('crm.receivable.detailTab.team')">
         <PermissionList
           ref="permissionListRef"
           :biz-id="receivable.id!"
@@ -43,6 +43,7 @@ const props = defineProps<{ id?: number }>()
 
 const route = useRoute()
 const message = useMessage()
+const { t } = useI18n()
 const receivableId = ref(0) // 回款编号
 const loading = ref(true) // 加载中
 const receivable = ref<ReceivableApi.ReceivableVO>({} as ReceivableApi.ReceivableVO) // 回款详情
@@ -90,7 +91,7 @@ const { params } = useRoute()
 onMounted(async () => {
   const id = props.id || route.params.id
   if (!id) {
-    message.warning('参数错误，回款不能为空！')
+    message.warning(t('crm.receivable.paramError'))
     close()
     return
   }

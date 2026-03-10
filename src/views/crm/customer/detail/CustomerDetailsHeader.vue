@@ -17,14 +17,18 @@
   </div>
   <ContentWrap class="mt-10px">
     <el-descriptions :column="5" direction="vertical">
-      <el-descriptions-item label="客户级别">
+      <el-descriptions-item :label="t('crm.customer.level')">
         <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="customer.level" />
       </el-descriptions-item>
-      <el-descriptions-item label="成交状态">
-        {{ customer.dealStatus ? '已成交' : '未成交' }}
+      <el-descriptions-item :label="t('crm.customer.dealStatus')">
+        {{
+          customer.dealStatus ? t('crm.customer.dealStatusDone') : t('crm.customer.dealStatusUndone')
+        }}
       </el-descriptions-item>
-      <el-descriptions-item label="负责人">{{ customer.ownerUserName }}</el-descriptions-item>
-      <el-descriptions-item label="创建时间">
+      <el-descriptions-item :label="t('crm.customer.ownerUserName')">
+        {{ customer.ownerUserName }}
+      </el-descriptions-item>
+      <el-descriptions-item :label="t('common.createTime')">
         {{ formatDate(customer.createTime) }}
       </el-descriptions-item>
     </el-descriptions>
@@ -36,6 +40,7 @@ import * as CustomerApi from '@/api/crm/customer'
 import { formatDate } from '@/utils/formatTime'
 
 defineOptions({ name: 'CrmCustomerDetailsHeader' })
+const { t } = useI18n()
 defineProps<{
   customer: CustomerApi.CustomerVO // 客户信息
   loading: boolean // 加载中

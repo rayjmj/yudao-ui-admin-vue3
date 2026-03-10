@@ -4,31 +4,38 @@
     <div class="toolbar">
       <div class="toolbar-left">
         <el-button type="primary" @click="handleUpload" v-hasPermi="['infra:cloud:file:create']">
-          <Icon icon="ep:upload" class="mr-5px" /> 上传文件
+          <Icon icon="ep:upload" class="mr-5px" />
+          {{ t('cloud.fileList.uploadFile') }}
         </el-button>
         <el-button @click="handleNewFolder" v-hasPermi="['infra:cloud:folder:create']">
-          <Icon icon="ep:folder-add" class="mr-5px" /> 新建文件夹
+          <Icon icon="ep:folder-add" class="mr-5px" />
+          {{ t('cloud.fileList.newFolder') }}
         </el-button>
         <!-- 批量操作按钮 -->
         <template v-if="selectedItems.length > 0">
           <el-divider direction="vertical" />
           <el-button @click="handleBatchDownload">
-            <Icon icon="ep:download" class="mr-5px" /> 下载
+            <Icon icon="ep:download" class="mr-5px" />
+            {{ t('cloud.fileList.download') }}
           </el-button>
           <el-button @click="handleBatchMove">
-            <Icon icon="ep:rank" class="mr-5px" /> 移动
+            <Icon icon="ep:rank" class="mr-5px" />
+            {{ t('cloud.fileList.move') }}
           </el-button>
           <el-button type="danger" @click="handleBatchDelete">
-            <Icon icon="ep:delete" class="mr-5px" /> 删除
+            <Icon icon="ep:delete" class="mr-5px" />
+            {{ t('cloud.fileList.delete') }}
           </el-button>
-          <span class="selected-count">已选择 {{ selectedItems.length }} 项</span>
+          <span class="selected-count">
+            {{ t('cloud.fileList.selectedCount', { count: selectedItems.length }) }}
+          </span>
         </template>
       </div>
       <div class="toolbar-right">
         <!-- 搜索 -->
         <el-input
           v-model="searchKeyword"
-          placeholder="搜索文件"
+          :placeholder="t('cloud.fileList.searchPlaceholder')"
           clearable
           style="width: 200px"
           @keyup.enter="handleSearch"
@@ -78,7 +85,7 @@
         height="100%"
       >
         <el-table-column type="selection" width="50" />
-        <el-table-column label="名称" min-width="300" show-overflow-tooltip>
+        <el-table-column :label="t('cloud.recycle.columns.name')" min-width="300" show-overflow-tooltip>
           <template #default="{ row }">
             <div class="file-name-cell" @click="handleItemClick(row)" @dblclick.stop>
               <Icon
@@ -90,14 +97,14 @@
               <!-- 权限标识 -->
               <el-tooltip
                 v-if="row.type === 'folder' && row.permission === 3"
-                content="仅自己可见"
+                :content="t('cloud.fileList.onlySelfVisible')"
                 placement="top"
               >
                 <Icon icon="ep:lock" class="permission-icon" color="#909399" />
               </el-tooltip>
               <el-tooltip
                 v-else-if="row.type === 'folder' && row.permission === 2"
-                content="指定人员可见"
+                :content="t('cloud.fileList.customVisible')"
                 placement="top"
               >
                 <Icon icon="ep:user" class="permission-icon" color="#909399" />
@@ -105,22 +112,22 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="大小" width="120" align="right">
+        <el-table-column :label="t('cloud.recycle.columns.size')" width="120" align="right">
           <template #default="{ row }">
             {{ row.size ? formatFileSize(row.size) : '-' }}
           </template>
         </el-table-column>
-        <el-table-column label="修改时间" width="180">
+        <el-table-column :label="t('cloud.transfer.columnTime')" width="180">
           <template #default="{ row }">
             {{ formatDate(row.updateTime) }}
           </template>
         </el-table-column>
-        <el-table-column label="创建者" width="120" show-overflow-tooltip>
+        <el-table-column :label="t('cloud.transfer.columnCreator')" width="120" show-overflow-tooltip>
           <template #default="{ row }">
             {{ row.userName || '-' }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="280" fixed="right">
+        <el-table-column :label="t('common.operate')" width="280" fixed="right">
           <template #default="{ row }">
             <el-button
               v-if="row.type === 'file'"
@@ -128,13 +135,13 @@
               type="primary"
               @click="handlePreview(row)"
             >
-              预览
+              {{ t('action.preview') }}
             </el-button>
             <el-button v-if="row.type === 'file'" link type="primary" @click="handleDownload(row)">
-              下载
+              {{ t('cloud.fileList.download') }}
             </el-button>
             <el-button v-if="row.type === 'file'" link type="primary" @click="handleShare(row)">
-              分享
+              {{ t('cloud.fileList.share') }}
             </el-button>
             <!-- 文件夹操作：重命名、移动、权限 -->
             <el-button
@@ -143,7 +150,7 @@
               type="primary"
               @click="handleRename(row)"
             >
-              重命名
+              {{ t('cloud.fileList.rename') }}
             </el-button>
             <el-button
               v-if="row.type === 'folder'"
@@ -151,7 +158,7 @@
               type="primary"
               @click="handleMove(row)"
             >
-              移动
+              {{ t('cloud.fileList.move') }}
             </el-button>
             <el-button
               v-if="row.type === 'folder' && isDeptSpace"
@@ -159,7 +166,7 @@
               type="primary"
               @click="handlePermission(row)"
             >
-              权限
+              {{ t('cloud.fileList.permission') }}
             </el-button>
             <el-dropdown trigger="click" @command="(cmd) => handleMoreAction(cmd, row)">
               <el-button link type="primary">
@@ -168,10 +175,14 @@
               <template #dropdown>
                 <el-dropdown-menu>
                   <!-- 文件的重命名和移动在下拉菜单中 -->
-                  <el-dropdown-item v-if="row.type === 'file'" command="rename">重命名</el-dropdown-item>
-                  <el-dropdown-item v-if="row.type === 'file'" command="move">移动</el-dropdown-item>
+                  <el-dropdown-item v-if="row.type === 'file'" command="rename">
+                    {{ t('cloud.fileList.rename') }}
+                  </el-dropdown-item>
+                  <el-dropdown-item v-if="row.type === 'file'" command="move">
+                    {{ t('cloud.fileList.move') }}
+                  </el-dropdown-item>
                   <el-dropdown-item command="delete" :divided="row.type === 'file'">
-                    <span class="text-danger">删除</span>
+                    <span class="text-danger">{{ t('cloud.fileList.delete') }}</span>
                   </el-dropdown-item>
                 </el-dropdown-menu>
               </template>
@@ -214,7 +225,7 @@
           <!-- 权限标识（网格视图） -->
           <el-tooltip
             v-if="item.type === 'folder' && item.permission === 3"
-            content="仅自己可见"
+            :content="t('cloud.fileList.onlySelfVisible')"
             placement="top"
           >
             <div class="permission-badge">
@@ -223,7 +234,7 @@
           </el-tooltip>
           <el-tooltip
             v-else-if="item.type === 'folder' && item.permission === 2"
-            content="指定人员可见"
+            :content="t('cloud.fileList.customVisible')"
             placement="top"
           >
             <div class="permission-badge permission-badge-user">
@@ -239,7 +250,7 @@
       <!-- 空状态 -->
       <div v-if="displayList.length === 0 && !loading" class="empty-state">
         <Icon icon="ep:folder-opened" :size="64" color="#C0C4CC" />
-        <p>暂无文件</p>
+        <p>{{ t('cloud.fileList.empty') }}</p>
       </div>
     </div>
 
@@ -252,28 +263,28 @@
     >
       <div class="context-menu-item" @click="handleContextAction('open')">
         <Icon icon="ep:folder-opened" class="menu-icon" />
-        <span>打开</span>
+        <span>{{ t('cloud.fileList.open') }}</span>
       </div>
       <div class="context-menu-item" @click="handleContextAction('download')">
         <Icon icon="ep:download" class="menu-icon" />
-        <span>下载</span>
+        <span>{{ t('cloud.fileList.download') }}</span>
       </div>
       <div v-if="contextMenuItem?.type === 'file'" class="context-menu-item" @click="handleContextAction('share')">
         <Icon icon="ep:share" class="menu-icon" />
-        <span>分享</span>
+        <span>{{ t('cloud.fileList.share') }}</span>
       </div>
       <div class="context-menu-divider"></div>
       <div class="context-menu-item" @click="handleContextAction('rename')">
         <Icon icon="ep:edit" class="menu-icon" />
-        <span>重命名</span>
+        <span>{{ t('cloud.fileList.rename') }}</span>
       </div>
       <div class="context-menu-item" @click="handleContextAction('move')">
         <Icon icon="ep:rank" class="menu-icon" />
-        <span>移动到</span>
+        <span>{{ t('cloud.fileList.moveTo') }}</span>
       </div>
       <div class="context-menu-item" @click="handleContextAction('delete')">
         <Icon icon="ep:delete" class="menu-icon text-danger" />
-        <span class="text-danger">删除</span>
+        <span class="text-danger">{{ t('cloud.fileList.delete') }}</span>
       </div>
     </div>
   </div>
@@ -291,8 +302,11 @@ import {
 } from '@/utils/cloudDrive/constants'
 import { getFileIcon, getFileColor } from '@/utils/cloudDrive/icons'
 import { formatDate } from '@/utils/formatTime'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'CloudFileList' })
+
+const { t } = useI18n()
 
 const props = withDefaults(
   defineProps<{
@@ -333,7 +347,8 @@ const sortOptions = SORT_FIELD_OPTIONS
 
 const currentSortLabel = computed(() => {
   const option = sortOptions.find((o) => o.value === sortField.value)
-  return option ? option.label : '名称'
+  if (option) return option.label
+  return t('cloud.fileList.sortByName')
 })
 
 // 搜索

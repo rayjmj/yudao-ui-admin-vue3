@@ -8,44 +8,51 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="线索名称" prop="name">
+      <el-form-item :label="t('crm.clue.name')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入线索名称"
+          :placeholder="t('crm.clue.namePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="转化状态" prop="transformStatus">
+      <el-form-item :label="t('crm.clue.transformStatus')" prop="transformStatus">
         <el-select v-model="queryParams.transformStatus" class="!w-240px">
-          <el-option :value="false" label="未转化" />
-          <el-option :value="true" label="已转化" />
+          <el-option :value="false" :label="t('crm.clue.transformStatusUntransformed')" />
+          <el-option :value="true" :label="t('crm.clue.transformStatusTransformed')" />
         </el-select>
       </el-form-item>
-      <el-form-item label="手机号" prop="mobile">
+      <el-form-item :label="t('crm.customer.mobile')" prop="mobile">
         <el-input
           v-model="queryParams.mobile"
-          placeholder="请输入手机号"
+          :placeholder="t('crm.clue.mobilePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="电话" prop="telephone">
+      <el-form-item :label="t('crm.customer.telephone')" prop="telephone">
         <el-input
           v-model="queryParams.telephone"
-          placeholder="请输入电话"
+          :placeholder="t('crm.clue.telephonePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" />
+          {{ t('common.search') }}
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" />
+          {{ t('common.reset') }}
+        </el-button>
         <el-button type="primary" @click="openForm('create')" v-hasPermi="['crm:clue:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" />
+          {{ t('action.add') }}
         </el-button>
         <el-button
           type="success"
@@ -54,7 +61,8 @@
           :loading="exportLoading"
           v-hasPermi="['crm:clue:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" />
+          {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -63,33 +71,33 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-tabs v-model="activeName" @tab-click="handleTabClick">
-      <el-tab-pane label="我负责的" name="1" />
-      <el-tab-pane label="我参与的" name="2" />
-      <el-tab-pane label="下属负责的" name="3" />
+      <el-tab-pane :label="t('crm.customer.tab.mine')" name="1" />
+      <el-tab-pane :label="t('crm.customer.tab.participate')" name="2" />
+      <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="线索名称" align="center" prop="name" fixed="left" width="160">
+      <el-table-column :label="t('crm.clue.name')" align="center" prop="name" fixed="left" width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column label="线索来源" align="center" prop="source" width="100">
+      <el-table-column :label="t('crm.clue.source')" align="center" prop="source" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column label="手机" align="center" prop="mobile" width="120" />
-      <el-table-column label="电话" align="center" prop="telephone" width="130" />
-      <el-table-column label="邮箱" align="center" prop="email" width="180" />
-      <el-table-column label="地址" align="center" prop="detailAddress" width="180" />
-      <el-table-column align="center" label="客户行业" prop="industryId" width="100">
+      <el-table-column :label="t('crm.customer.mobile')" align="center" prop="mobile" width="120" />
+      <el-table-column :label="t('crm.customer.telephone')" align="center" prop="telephone" width="130" />
+      <el-table-column :label="t('crm.customer.email')" align="center" prop="email" width="180" />
+      <el-table-column :label="t('crm.customer.address')" align="center" prop="detailAddress" width="180" />
+      <el-table-column align="center" :label="t('crm.customer.industry')" prop="industryId" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户级别" prop="level" width="135">
+      <el-table-column align="center" :label="t('crm.customer.level')" prop="level" width="135">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
@@ -97,37 +105,57 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="下次联系时间"
+        :label="t('crm.customer.nextContactTime')"
         prop="contactNextTime"
         width="180px"
       />
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
+      <el-table-column align="center" :label="t('common.remark')" prop="remark" width="200" />
       <el-table-column
-        label="最后跟进时间"
+        :label="t('crm.customer.lastFollowUpTime')"
         align="center"
         prop="contactLastTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column align="center" label="最后跟进记录" prop="contactLastContent" width="200" />
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="100px" />
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100" />
       <el-table-column
-        label="更新时间"
+        align="center"
+        :label="t('crm.customer.lastFollowUpContent')"
+        prop="contactLastContent"
+        width="200"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.ownerUserName')"
+        prop="ownerUserName"
+        width="100px"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.ownerUserDeptName')"
+        prop="ownerUserDeptName"
+        width="100"
+      />
+      <el-table-column
+        :label="t('common.updateTime')"
         align="center"
         prop="updateTime"
         :formatter="dateFormatter"
         width="180px"
       />
       <el-table-column
-        label="创建时间"
+        :label="t('common.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
-      <el-table-column label="操作" align="center" min-width="110" fixed="right">
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.creatorName')"
+        prop="creatorName"
+        width="100px"
+      />
+      <el-table-column :label="t('common.operate')" align="center" min-width="110" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -135,7 +163,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['crm:clue:update']"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             link
@@ -143,7 +171,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['crm:clue:delete']"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>

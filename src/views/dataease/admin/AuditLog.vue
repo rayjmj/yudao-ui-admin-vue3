@@ -3,20 +3,20 @@
     <el-card shadow="never">
       <template #header>
         <div class="flex items-center justify-between">
-          <span class="font-600">审计日志</span>
+          <span class="font-600">{{ t('dataease.audit.auditLog') }}</span>
           <el-input
             v-model="eventType"
             style="width: 220px"
             clearable
-            placeholder="按事件类型过滤"
+            :placeholder="t('dataease.audit.filterByEventType')"
             @keyup.enter="reload"
           />
         </div>
       </template>
       <el-table :data="list" v-loading="loading">
-        <el-table-column prop="eventType" label="事件类型" width="220" />
-        <el-table-column prop="detail" label="详情" min-width="360" show-overflow-tooltip />
-        <el-table-column prop="createTime" label="时间" width="180" :formatter="dateFormatter" />
+        <el-table-column prop="eventType" :label="t('dataease.audit.eventType')" width="220" />
+        <el-table-column prop="detail" :label="t('common.detail')" min-width="360" show-overflow-tooltip />
+        <el-table-column prop="createTime" :label="t('dataease.audit.time')" width="180" :formatter="dateFormatter" />
       </el-table>
       <Pagination
         :total="total"
@@ -34,6 +34,8 @@ import { dateFormatter } from '@/utils/formatTime'
 import { ElMessage } from 'element-plus'
 
 defineOptions({ name: 'DataEaseAuditLog' })
+
+const { t } = useI18n() // 国际化
 
 const loading = ref(false)
 const eventType = ref('')
@@ -65,6 +67,6 @@ const reload = async () => {
 }
 
 onMounted(() => {
-  loadPage().catch((e) => ElMessage.error(e?.message || '加载失败'))
+  loadPage().catch((e) => ElMessage.error(e?.message || t('dataease.audit.loadFailed')))
 })
 </script>

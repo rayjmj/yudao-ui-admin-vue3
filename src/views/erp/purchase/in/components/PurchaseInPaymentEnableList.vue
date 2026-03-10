@@ -1,7 +1,7 @@
 <!-- 可付款的采购入库单列表 -->
 <template>
   <Dialog
-    title="选择采购入库（仅展示可付款）"
+    :title="t('erp.purchase.in.paymentList.title')"
     v-model="dialogVisible"
     :appendToBody="true"
     :scroll="true"
@@ -16,21 +16,21 @@
         :inline="true"
         label-width="68px"
       >
-        <el-form-item label="入库单号" prop="no">
+        <el-form-item :label="t('erp.purchase.in.paymentList.no')" prop="no">
           <el-input
             v-model="queryParams.no"
-            placeholder="请输入入库单号"
+            :placeholder="t('erp.purchase.in.paymentList.noPlaceholder')"
             clearable
             @keyup.enter="handleQuery"
             class="!w-160px"
           />
         </el-form-item>
-        <el-form-item label="产品" prop="productId">
+        <el-form-item :label="t('erp.purchase.in.paymentList.product')" prop="productId">
           <el-select
             v-model="queryParams.productId"
             clearable
             filterable
-            placeholder="请选择产品"
+            :placeholder="t('erp.purchase.in.paymentList.productPlaceholder')"
             class="!w-160px"
           >
             <el-option
@@ -41,20 +41,26 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="入库时间" prop="orderTime">
+        <el-form-item :label="t('erp.purchase.in.paymentList.inTime')" prop="orderTime">
           <el-date-picker
             v-model="queryParams.inTime"
             value-format="YYYY-MM-DD HH:mm:ss"
             type="daterange"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
+            :start-placeholder="t('erp.purchase.in.paymentList.inTimeStartPlaceholder')"
+            :end-placeholder="t('erp.purchase.in.paymentList.inTimeEndPlaceholder')"
             :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
             class="!w-160px"
           />
         </el-form-item>
         <el-form-item>
-          <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-          <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+          <el-button @click="handleQuery">
+            <Icon icon="ep:search" class="mr-5px" />
+            {{ t('common.search') }}
+          </el-button>
+          <el-button @click="resetQuery">
+            <Icon icon="ep:refresh" class="mr-5px" />
+            {{ t('common.reset') }}
+          </el-button>
         </el-form-item>
       </el-form>
     </ContentWrap>
@@ -67,31 +73,53 @@
         :stripe="true"
         @selection-change="handleSelectionChange"
       >
-        <el-table-column width="30" label="选择" type="selection" />
-        <el-table-column min-width="180" label="入库单号" align="center" prop="no" />
-        <el-table-column label="供应商" align="center" prop="supplierName" />
-        <el-table-column label="产品信息" align="center" prop="productNames" min-width="200" />
         <el-table-column
-          label="入库时间"
+          width="30"
+          :label="t('erp.purchase.in.paymentList.select')"
+          type="selection"
+        />
+        <el-table-column
+          min-width="180"
+          :label="t('erp.purchase.in.paymentList.no')"
+          align="center"
+          prop="no"
+        />
+        <el-table-column
+          :label="t('erp.purchase.in.paymentList.supplierName')"
+          align="center"
+          prop="supplierName"
+        />
+        <el-table-column
+          :label="t('erp.purchase.in.paymentList.productInfo')"
+          align="center"
+          prop="productNames"
+          min-width="200"
+        />
+        <el-table-column
+          :label="t('erp.purchase.in.paymentList.inTime')"
           align="center"
           prop="inTime"
           :formatter="dateFormatter2"
           width="120px"
         />
-        <el-table-column label="创建人" align="center" prop="creatorName" />
         <el-table-column
-          label="应付金额"
+          :label="t('erp.purchase.in.paymentList.creatorName')"
+          align="center"
+          prop="creatorName"
+        />
+        <el-table-column
+          :label="t('erp.purchase.in.paymentList.totalPrice')"
           align="center"
           prop="totalPrice"
           :formatter="erpPriceTableColumnFormatter"
         />
         <el-table-column
-          label="已付金额"
+          :label="t('erp.purchase.in.paymentList.paymentPrice')"
           align="center"
           prop="paymentPrice"
           :formatter="erpPriceTableColumnFormatter"
         />
-        <el-table-column label="未付金额" align="center">
+        <el-table-column :label="t('erp.purchase.in.paymentList.unPaymentPrice')" align="center">
           <template #default="scope">
             <span v-if="scope.row.paymentPrice === scope.row.totalPrice">0</span>
             <el-tag type="danger" v-else>
@@ -110,9 +138,9 @@
     </ContentWrap>
     <template #footer>
       <el-button :disabled="!selectionList.length" type="primary" @click="submitForm">
-        确 定
+        {{ t('common.confirm') }}
       </el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -122,8 +150,11 @@ import { dateFormatter2 } from '@/utils/formatTime'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
 import { ProductApi, ProductVO } from '@/api/erp/product/product'
 import { PurchaseInApi, PurchaseInVO } from '@/api/erp/purchase/in'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'PurchaseInPaymentEnableList' })
+
+const { t } = useI18n() // 国际化
 
 const list = ref<PurchaseInVO[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数

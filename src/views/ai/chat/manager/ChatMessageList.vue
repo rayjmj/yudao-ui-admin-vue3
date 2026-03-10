@@ -8,20 +8,20 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="对话编号" prop="conversationId">
+      <el-form-item :label="t('ai.chat.manager.conversationId')" prop="conversationId">
         <el-input
           v-model="queryParams.conversationId"
-          placeholder="请输入对话编号"
+          :placeholder="t('ai.chat.manager.conversationIdPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="用户编号" prop="userId">
+      <el-form-item :label="t('ai.chat.manager.userId')" prop="userId">
         <el-select
           v-model="queryParams.userId"
           clearable
-          placeholder="请输入用户编号"
+          :placeholder="t('ai.chat.manager.userIdPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -32,20 +32,20 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item :label="t('common.createTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          :start-placeholder="t('common.startDate')"
+          :end-placeholder="t('common.endDate')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -53,37 +53,37 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="消息编号" align="center" prop="id" width="180" fixed="left" />
+      <el-table-column :label="t('ai.chat.manager.messageId')" align="center" prop="id" width="180" fixed="left" />
       <el-table-column
-        label="对话编号"
+        :label="t('ai.chat.manager.conversationId')"
         align="center"
         prop="conversationId"
         width="180"
         fixed="left"
       />
-      <el-table-column label="用户" align="center" prop="userId" width="180">
+      <el-table-column :label="t('ai.chat.manager.user')" align="center" prop="userId" width="180">
         <template #default="scope">
           <span>{{ userList.find((item) => item.id === scope.row.userId)?.nickname }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="角色" align="center" prop="roleName" width="180" />
-      <el-table-column label="消息类型" align="center" prop="type" width="100" />
-      <el-table-column label="模型标识" align="center" prop="model" width="180" />
-      <el-table-column label="消息内容" align="center" prop="content" width="300" />
+      <el-table-column :label="t('ai.chat.manager.role')" align="center" prop="roleName" width="180" />
+      <el-table-column :label="t('ai.chat.manager.messageType')" align="center" prop="type" width="100" />
+      <el-table-column :label="t('ai.chat.manager.model')" align="center" prop="model" width="180" />
+      <el-table-column :label="t('ai.chat.manager.content')" align="center" prop="content" width="300" />
       <el-table-column
-        label="创建时间"
+        :label="t('common.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="回复消息编号" align="center" prop="replyId" width="180" />
-      <el-table-column label="携带上下文" align="center" prop="useContext" width="100">
+      <el-table-column :label="t('ai.chat.manager.replyId')" align="center" prop="replyId" width="180" />
+      <el-table-column :label="t('ai.chat.manager.useContext')" align="center" prop="useContext" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.useContext" />
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" fixed="right">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -91,7 +91,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['ai:chat-message:delete']"
           >
-            删除
+            {{ t('common.delete') }}
           </el-button>
         </template>
       </el-table-column>

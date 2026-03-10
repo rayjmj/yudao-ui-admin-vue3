@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" title="上传文件" width="500px">
+  <Dialog v-model="dialogVisible" :title="t('cloud.uploadDialog.title')" width="500px">
     <div class="upload-dialog">
       <el-upload
         ref="uploadRef"
@@ -15,10 +15,10 @@
         <div class="upload-content">
           <Icon icon="ep:upload-filled" :size="48" color="#C0C4CC" />
           <div class="el-upload__text">
-            将文件拖到此处，或<em>点击上传</em>
+            {{ t('cloud.uploadDialog.dragTip') }}<em>{{ t('cloud.uploadDialog.dragTipEm') }}</em>
           </div>
           <div class="el-upload__tip">
-            支持上传任意类型文件，单个文件最大 {{ maxSizeText }}
+            {{ t('cloud.uploadDialog.limitTip', { size: maxSizeText }) }}
           </div>
         </div>
       </el-upload>
@@ -26,7 +26,7 @@
       <!-- 上传进度 -->
       <div v-if="uploading" class="upload-progress">
         <div class="progress-header">
-          <span>正在上传 {{ uploadedCount }}/{{ totalCount }}</span>
+          <span>{{ t('cloud.uploadDialog.progressText', { uploaded: uploadedCount, total: totalCount }) }}</span>
           <span>{{ uploadProgress }}%</span>
         </div>
         <el-progress :percentage="uploadProgress" :show-text="false" />
@@ -34,14 +34,14 @@
     </div>
 
     <template #footer>
-      <el-button @click="dialogVisible = false">取消</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
       <el-button
         type="primary"
         :loading="uploading"
         :disabled="fileList.length === 0"
         @click="handleUpload"
       >
-        {{ uploading ? '上传中...' : '开始上传' }}
+        {{ uploading ? t('cloud.uploadDialog.uploading') : t('cloud.uploadDialog.startUpload') }}
       </el-button>
     </template>
   </Dialog>
@@ -53,9 +53,11 @@ import { ElMessage } from 'element-plus'
 import { ElUpload, UploadFile, UploadFiles } from 'element-plus'
 import * as CloudFileApi from '@/api/infra/cloud/file'
 import { useCloudTransferStore } from '@/store/modules/cloudTransfer'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'CloudUploadDialog' })
 
+const { t } = useI18n()
 const transferStore = useCloudTransferStore()
 
 const props = withDefaults(
@@ -105,7 +107,7 @@ const uploadProgress = computed(() => {
 const handleChange = (file: UploadFile, files: UploadFiles) => {
   // 验证文件大小
   if (file.raw && file.raw.size > props.maxSize * 1024 * 1024) {
-    ElMessage.warning(`文件 ${file.name} 超过最大限制 ${maxSizeText.value}`)
+    ElMessage.warning(t('cloud.uploadDialog.fileExceed', { name: file.name, size: maxSizeText.value }))
     const index = fileList.value.findIndex((f) => f.uid === file.uid)
     if (index > -1) {
       fileList.value.splice(index, 1)
@@ -163,11 +165,11 @@ const handleUpload = async () => {
       } catch (error) {
         retryCount++
         if (retryCount > maxRetries) {
-          console.error(`上传文件 ${file.name} 失败:`, error)
+          console.error(`upload failed: ${file.name}`, error)
           failedFiles.push(file.name)
           transferStore.updateUploadTask(taskId, {
             status: 'failed',
-            error: (error as Error)?.message || '上传失败'
+            error: (error as Error)?.message || t('cloud.uploadDialog.uploadFail', { files: file.name })
           })
         } else {
           // 重试前等待一小段时间
@@ -181,10 +183,10 @@ const handleUpload = async () => {
 
   // 显示结果
   if (failedFiles.length > 0) {
-    ElMessage.error(`上传失败: ${failedFiles.join(', ')}`)
+    ElMessage.error(t('cloud.uploadDialog.uploadFail', { files: failedFiles.join(', ') }))
   }
   if (successCount > 0) {
-    ElMessage.success(`成功上传 ${successCount} 个文件`)
+    ElMessage.success(t('cloud.uploadDialog.uploadSuccess', { count: successCount }))
     emit('success')
   }
 

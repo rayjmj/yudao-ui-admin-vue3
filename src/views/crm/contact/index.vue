@@ -8,13 +8,13 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="客户" prop="customerId">
+      <el-form-item :label="t('crm.customer.name')" prop="customerId">
         <el-select
           v-model="queryParams.customerId"
           class="!w-240px"
           clearable
           lable-key="name"
-          placeholder="请选择客户"
+          :placeholder="t('crm.customer.namePlaceholder')"
           value-key="id"
           @keyup.enter="handleQuery"
         >
@@ -26,63 +26,63 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="姓名" prop="name">
+      <el-form-item :label="t('crm.contact.name')" prop="name">
         <el-input
           v-model="queryParams.name"
           class="!w-240px"
           clearable
-          placeholder="请输入姓名"
+          :placeholder="t('crm.contact.namePlaceholder')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="手机号" prop="mobile">
+      <el-form-item :label="t('crm.customer.mobile')" prop="mobile">
         <el-input
           v-model="queryParams.mobile"
           class="!w-240px"
           clearable
-          placeholder="请输入手机号"
+          :placeholder="t('crm.contact.mobilePlaceholder')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="电话" prop="telephone">
+      <el-form-item :label="t('crm.customer.telephone')" prop="telephone">
         <el-input
           v-model="queryParams.telephone"
           class="!w-240px"
           clearable
-          placeholder="请输入电话"
+          :placeholder="t('crm.contact.telephonePlaceholder')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="微信" prop="wechat">
+      <el-form-item :label="t('crm.customer.wechat')" prop="wechat">
         <el-input
           v-model="queryParams.wechat"
           class="!w-240px"
           clearable
-          placeholder="请输入微信"
+          :placeholder="t('crm.contact.wechatPlaceholder')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="电子邮箱" prop="email">
+      <el-form-item :label="t('crm.customer.email')" prop="email">
         <el-input
           v-model="queryParams.email"
           class="!w-240px"
           clearable
-          placeholder="请输入电子邮箱"
+          :placeholder="t('crm.contact.emailPlaceholder')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          {{ t('common.search') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('common.reset') }}
         </el-button>
         <el-button v-hasPermi="['crm:contact:create']" type="primary" @click="openForm('create')">
           <Icon class="mr-5px" icon="ep:plus" />
-          新增
+          {{ t('action.add') }}
         </el-button>
         <el-button
           v-hasPermi="['crm:contact:export']"
@@ -92,7 +92,7 @@
           @click="handleExport"
         >
           <Icon class="mr-5px" icon="ep:download" />
-          导出
+          {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -101,19 +101,31 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-tabs v-model="activeName" @tab-click="handleTabClick">
-      <el-tab-pane label="我负责的" name="1" />
-      <el-tab-pane label="我参与的" name="2" />
-      <el-tab-pane label="下属负责的" name="3" />
+      <el-tab-pane :label="t('crm.customer.tab.mine')" name="1" />
+      <el-tab-pane :label="t('crm.customer.tab.participate')" name="2" />
+      <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="联系人姓名" prop="name" width="160">
+      <el-table-column
+        align="center"
+        fixed="left"
+        :label="t('crm.contact.name')"
+        prop="name"
+        width="160"
+      >
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="left" label="客户名称" prop="customerName" width="120">
+      <el-table-column
+        align="center"
+        fixed="left"
+        :label="t('crm.customer.name')"
+        prop="customerName"
+        width="120"
+      >
         <template #default="scope">
           <el-link
             :underline="false"
@@ -124,62 +136,112 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="手机" prop="mobile" width="120" />
-      <el-table-column align="center" label="电话" prop="telephone" width="130" />
-      <el-table-column align="center" label="邮箱" prop="email" width="180" />
-      <el-table-column align="center" label="职位" prop="post" width="120" />
-      <el-table-column align="center" label="地址" prop="detailAddress" width="120" />
-      <el-table-column align="center" label="关键决策人" prop="master" width="100">
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.mobile')"
+        prop="mobile"
+        width="120"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.telephone')"
+        prop="telephone"
+        width="130"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.email')"
+        prop="email"
+        width="180"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.contact.position')"
+        prop="post"
+        width="120"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.contact.address')"
+        prop="detailAddress"
+        width="120"
+      />
+      <el-table-column align="center" :label="t('crm.contact.master')" prop="master" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.master" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="直属上级" prop="parentName" width="160">
+      <el-table-column
+        align="center"
+        :label="t('crm.contact.parentName')"
+        prop="parentName"
+        width="160"
+      >
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.parentId)">
             {{ scope.row.parentName }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column label="地址" align="center" prop="detailAddress" width="180" />
+      <el-table-column
+        :label="t('crm.contact.address')"
+        align="center"
+        prop="detailAddress"
+        width="180"
+      />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="下次联系时间"
+        :label="t('crm.customer.nextContactTime')"
         prop="contactNextTime"
         width="180px"
       />
-      <el-table-column align="center" label="性别" prop="sex">
+      <el-table-column align="center" :label="t('crm.contact.sex')" prop="sex">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_USER_SEX" :value="scope.row.sex" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="备注" prop="remark" />
+      <el-table-column align="center" :label="t('common.remark')" prop="remark" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="最后跟进时间"
+        :label="t('crm.customer.lastFollowUpTime')"
         prop="contactLastTime"
         width="180px"
       />
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="120" />
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100" />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.ownerUserName')"
+        prop="ownerUserName"
+        width="120"
+      />
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.ownerUserDeptName')"
+        prop="ownerUserDeptName"
+        width="100"
+      />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="更新时间"
+        :label="t('common.updateTime')"
         prop="updateTime"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        :label="t('common.createTime')"
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center" fixed="right" label="操作" width="200">
+      <el-table-column
+        align="center"
+        :label="t('crm.customer.creatorName')"
+        prop="creatorName"
+        width="120"
+      />
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="200">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:contact:update']"
@@ -187,7 +249,7 @@
             type="primary"
             @click="openForm('update', scope.row.id)"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             v-hasPermi="['crm:contact:delete']"
@@ -195,7 +257,7 @@
             type="danger"
             @click="handleDelete(scope.row.id)"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -303,7 +365,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await ContactApi.exportContact(queryParams)
-    download.excel(data, '联系人.xls')
+    download.excel(data, t('crm.contact.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

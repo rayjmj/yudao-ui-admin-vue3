@@ -8,12 +8,12 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="操作人" prop="userId">
+      <el-form-item :label="t('system.operatelog.user')" prop="userId">
         <el-select
           v-model="queryParams.userId"
           clearable
           filterable
-          placeholder="请输入操作人员"
+          :placeholder="t('system.operatelog.userPlaceholder')"
           class="!w-240px"
         >
           <el-option
@@ -24,56 +24,56 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="操作模块" prop="type">
+      <el-form-item :label="t('system.operatelog.module')" prop="type">
         <el-input
           v-model="queryParams.type"
-          placeholder="请输入操作模块"
+          :placeholder="t('system.operatelog.modulePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="操作名" prop="subType">
+      <el-form-item :label="t('system.operatelog.operationName')" prop="subType">
         <el-input
           v-model="queryParams.subType"
-          placeholder="请输入操作名"
+          :placeholder="t('system.operatelog.operationNamePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="操作内容" prop="action">
+      <el-form-item :label="t('system.operatelog.content')" prop="action">
         <el-input
           v-model="queryParams.action"
-          placeholder="请输入操作名"
+          :placeholder="t('system.operatelog.contentPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="操作时间" prop="createTime">
+      <el-form-item :label="t('system.operatelog.time')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          :start-placeholder="t('common.startDate')"
+          :end-placeholder="t('common.endDate')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="业务编号" prop="bizId">
+      <el-form-item :label="t('system.operatelog.bizId')" prop="bizId">
         <el-input
           v-model="queryParams.bizId"
-          placeholder="请输入业务编号"
+          :placeholder="t('system.operatelog.bizIdPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button
           type="success"
           plain
@@ -81,7 +81,7 @@
           :loading="exportLoading"
           v-hasPermi="['system:operate-log:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -90,21 +90,21 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="日志编号" align="center" prop="id" width="100" />
-      <el-table-column label="操作人" align="center" prop="userName" width="120" />
-      <el-table-column label="操作模块" align="center" prop="type" width="120" />
-      <el-table-column label="操作名" align="center" prop="subType" width="160" />
-      <el-table-column label="操作内容" align="center" prop="action" />
+      <el-table-column :label="t('system.operatelog.logId')" align="center" prop="id" width="100" />
+      <el-table-column :label="t('system.operatelog.user')" align="center" prop="userName" width="120" />
+      <el-table-column :label="t('system.operatelog.module')" align="center" prop="type" width="120" />
+      <el-table-column :label="t('system.operatelog.operationName')" align="center" prop="subType" width="160" />
+      <el-table-column :label="t('system.operatelog.content')" align="center" prop="action" />
       <el-table-column
-        label="操作时间"
+        :label="t('system.operatelog.time')"
         align="center"
         prop="createTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column label="业务编号" align="center" prop="bizId" width="120" />
-      <el-table-column label="操作 IP" align="center" prop="userIp" width="120" />
-      <el-table-column label="操作" align="center" fixed="right" width="60">
+      <el-table-column :label="t('system.operatelog.bizId')" align="center" prop="bizId" width="120" />
+      <el-table-column :label="t('system.operatelog.ip')" align="center" prop="userIp" width="120" />
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="60">
         <template #default="scope">
           <el-button
             link
@@ -112,7 +112,7 @@
             @click="openDetail(scope.row)"
             v-hasPermi="['system:operate-log:query']"
           >
-            详情
+            {{ t('common.detail') }}
           </el-button>
         </template>
       </el-table-column>
@@ -139,6 +139,7 @@ const userList = ref<UserApi.UserVO[]>([]) // 用户列表
 
 defineOptions({ name: 'SystemOperateLog' })
 
+const { t } = useI18n()
 const message = useMessage() // 消息弹窗
 
 const loading = ref(true) // 列表的加载中
@@ -195,7 +196,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await OperateLogApi.exportOperateLog(queryParams)
-    download.excel(data, '操作日志.xls')
+    download.excel(data, t('system.operatelog.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

@@ -34,7 +34,7 @@
             <template #error>
               <div class="image-error">
                 <Icon icon="ep:picture-filled" :size="60" color="#909399" />
-                <div class="error-text">图片加载失败</div>
+                <div class="error-text">{{ t('cloud.preview.imageLoadError') }}</div>
                 <div class="error-url">{{ fileUrl }}</div>
               </div>
             </template>
@@ -51,7 +51,7 @@
       <template v-else-if="previewType === 'video'">
         <div class="video-preview">
           <video :src="fileUrl" controls autoplay class="video-player">
-            您的浏览器不支持视频播放
+            {{ t('cloud.preview.videoNotSupported') }}
           </video>
         </div>
       </template>
@@ -62,7 +62,7 @@
           <Icon icon="mdi:music-circle" :size="120" color="#409EFF" />
           <div class="audio-name">{{ file?.name }}</div>
           <audio :src="fileUrl" controls autoplay class="audio-player">
-            您的浏览器不支持音频播放
+            {{ t('cloud.preview.audioNotSupported') }}
           </audio>
         </div>
       </template>
@@ -84,10 +84,10 @@
           />
           <div class="file-name">{{ file?.name }}</div>
           <div class="file-size">{{ formatFileSize(file?.size || 0) }}</div>
-          <div class="unsupported-tip">该文件类型暂不支持预览</div>
+          <div class="unsupported-tip">{{ t('cloud.preview.unsupportedTip') }}</div>
           <el-button type="primary" @click="handleDownload">
             <Icon icon="ep:download" class="mr-5px" />
-            下载文件
+            {{ t('cloud.preview.downloadFile') }}
           </el-button>
         </div>
       </template>
@@ -96,11 +96,11 @@
     <!-- 底部信息栏 -->
     <div class="preview-footer">
       <div class="file-info">
-        <span>大小：{{ formatFileSize(file?.size || 0) }}</span>
+        <span>{{ t('cloud.preview.sizeLabel', { size: formatFileSize(file?.size || 0) }) }}</span>
         <el-divider direction="vertical" />
-        <span>上传者：{{ file?.userName || '-' }}</span>
+        <span>{{ t('cloud.preview.uploaderLabel', { name: file?.userName || '-' }) }}</span>
         <el-divider direction="vertical" />
-        <span>上传时间：{{ formatDate(file?.createTime) }}</span>
+        <span>{{ t('cloud.preview.uploadTimeLabel', { time: formatDate(file?.createTime) }) }}</span>
       </div>
     </div>
   </Dialog>
@@ -121,8 +121,11 @@ import { getFileIcon, getFileColor } from '@/utils/cloudDrive/icons'
 import { downloadFile } from '@/utils/cloudDrive/download'
 import { formatDate } from '@/utils/formatTime'
 import { useCloudTransferStore } from '@/store/modules/cloudTransfer'
+import { useI18n } from '@/hooks/web/useI18n'
 
 defineOptions({ name: 'CloudFilePreview' })
+
+const { t } = useI18n()
 
 // 对话框状态
 const dialogVisible = ref(false)
@@ -135,7 +138,7 @@ const fileUrl = ref('')
 const textContent = ref('')
 
 // 预览标题
-const previewTitle = computed(() => file.value?.name || '文件预览')
+const previewTitle = computed(() => file.value?.name || t('cloud.preview.title'))
 
 // 预览类型
 const previewType = computed(() => {
@@ -173,7 +176,7 @@ const open = async (fileData: CloudFileVO) => {
         textContent.value = await response.text()
       } catch (error) {
         console.error('加载文本内容失败:', error)
-        textContent.value = '加载失败'
+        textContent.value = t('cloud.preview.textLoadFail')
       }
     }
   } catch (error) {
@@ -201,7 +204,7 @@ const handleDownload = async () => {
   } catch (err) {
     transferStore.updateDownloadTask(taskId, {
       status: 'failed',
-      error: (err as Error)?.message || '下载失败'
+      error: (err as Error)?.message || t('cloud.messages.downloadFail')
     })
     throw err
   }

@@ -1,38 +1,38 @@
 <template>
   <Dialog v-model="dialogVisible" :title="dialogTitle" width="900" align-center>
     <el-form ref="formRef" v-loading="formLoading" :model="formData" :rules="formRules" label-width="80px">
-      <el-form-item label="新闻标题" prop="title">
+      <el-form-item :label="t('hr.news.title')" prop="title">
         <el-input
           v-model="formData.title"
-          placeholder="请输入新闻标题（限200字，列表与App单行展示）"
+          :placeholder="t('hr.news.form.titleRequired')"
           maxlength="200"
           show-word-limit
         />
       </el-form-item>
-      <el-form-item label="摘要" prop="summary">
+      <el-form-item :label="t('hr.news.summary')" prop="summary">
         <el-input
           v-model="formData.summary"
-          placeholder="请输入摘要（选填，限500字）"
+          :placeholder="t('hr.news.summary')"
           type="textarea"
           :rows="2"
           maxlength="500"
           show-word-limit
         />
       </el-form-item>
-      <el-form-item label="新闻内容" prop="content">
+      <el-form-item :label="t('hr.news.form.content')" prop="content">
         <Editor v-model="formData.content" height="400px" />
-        <div class="form-tip">内容限 2 万字以内，便于 App 端加载与排版</div>
+        <div class="form-tip">{{ t('hr.news.form.contentTip') }}</div>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="formData.status" placeholder="请选择状态" class="!w-full">
-          <el-option label="开启" :value="1" />
-          <el-option label="关闭" :value="0" />
+      <el-form-item :label="t('hr.news.status')" prop="status">
+        <el-select v-model="formData.status" :placeholder="t('hr.news.statusPlaceholder')" class="!w-full">
+          <el-option :label="t('hr.news.statusEnabled')" :value="1" />
+          <el-option :label="t('hr.news.statusDisabled')" :value="0" />
         </el-select>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
+      <el-form-item :label="t('hr.news.form.remark')" prop="remark">
         <el-input
           v-model="formData.remark"
-          placeholder="请输入备注（选填，限500字）"
+          :placeholder="t('hr.news.form.remark')"
           type="textarea"
           :rows="2"
           maxlength="500"
@@ -41,8 +41,12 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -75,17 +79,27 @@ const CONTENT_MAX = 20000
 
 const formRules = reactive({
   title: [
-    { required: true, message: '新闻标题不能为空', trigger: 'blur' },
-    { max: TITLE_MAX, message: `标题长度不能超过 ${TITLE_MAX} 个字符`, trigger: 'blur' }
+    { required: true, message: t('hr.news.form.titleRequired'), trigger: 'blur' },
+    {
+      max: TITLE_MAX,
+      message: t('hr.news.form.titleTooLong', { max: TITLE_MAX }),
+      trigger: 'blur'
+    }
   ],
-  summary: [{ max: SUMMARY_MAX, message: `摘要长度不能超过 ${SUMMARY_MAX} 个字符`, trigger: 'blur' }],
-  status: [{ required: true, message: '状态不能为空', trigger: 'change' }],
+  summary: [
+    {
+      max: SUMMARY_MAX,
+      message: t('hr.news.form.summaryTooLong', { max: SUMMARY_MAX }),
+      trigger: 'blur'
+    }
+  ],
+  status: [{ required: true, message: t('hr.news.form.statusRequired'), trigger: 'change' }],
   content: [
-    { required: true, message: '新闻内容不能为空', trigger: 'blur' },
+    { required: true, message: t('hr.news.form.contentRequired'), trigger: 'blur' },
     {
       validator: (_rule: any, value: string, callback: (e?: Error) => void) => {
         if (value && value.length > CONTENT_MAX) {
-          callback(new Error(`内容长度不能超过 ${CONTENT_MAX} 个字符`))
+          callback(new Error(t('hr.news.form.contentTooLong', { max: CONTENT_MAX })))
         } else {
           callback()
         }
@@ -93,13 +107,19 @@ const formRules = reactive({
       trigger: 'blur'
     }
   ],
-  remark: [{ max: REMARK_MAX, message: `备注长度不能超过 ${REMARK_MAX} 个字符`, trigger: 'blur' }]
+  remark: [
+    {
+      max: REMARK_MAX,
+      message: t('hr.news.form.remarkTooLong', { max: REMARK_MAX }),
+      trigger: 'blur'
+    }
+  ]
 })
 const formRef = ref()
 
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
-  dialogTitle.value = type === 'create' ? '新增新闻' : '编辑新闻'
+  dialogTitle.value = type === 'create' ? t('hr.news.add') : t('hr.news.edit')
   formType.value = type
   resetForm()
   if (id) {

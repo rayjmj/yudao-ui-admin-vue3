@@ -58,7 +58,7 @@
                     {{ t('login.getSmsCode') }}
                   </span>
                   <span v-if="mobileCodeTimer > 0" class="getMobileCode" style="cursor: pointer">
-                    {{ mobileCodeTimer }}秒后可重新获取
+                    {{ t('login.resendAfterSeconds', { seconds: mobileCodeTimer }) }}
                   </span>
                 </template>
               </el-input>

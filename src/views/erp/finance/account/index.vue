@@ -8,43 +8,43 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="名称" prop="name">
+      <el-form-item :label="t('erp.finance.account.name')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入名称"
+          :placeholder="t('erp.finance.account.namePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="编码" prop="no">
+      <el-form-item :label="t('erp.finance.account.no')" prop="no">
         <el-input
           v-model="queryParams.no"
-          placeholder="请输入编码"
+          :placeholder="t('erp.finance.account.noPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
+      <el-form-item :label="t('erp.finance.account.remark')" prop="remark">
         <el-input
           v-model="queryParams.remark"
-          placeholder="请输入备注"
+          :placeholder="t('erp.finance.account.remarkPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['erp:account:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('action.add') }}
         </el-button>
         <el-button
           type="success"
@@ -53,7 +53,7 @@
           :loading="exportLoading"
           v-hasPermi="['erp:account:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -62,16 +62,16 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="名称" align="center" prop="name" />
-      <el-table-column label="编码" align="center" prop="no" />
-      <el-table-column label="备注" align="center" prop="remark" />
-      <el-table-column label="状态" align="center" prop="status">
+      <el-table-column :label="t('erp.finance.account.name')" align="center" prop="name" />
+      <el-table-column :label="t('erp.finance.account.no')" align="center" prop="no" />
+      <el-table-column :label="t('erp.finance.account.remark')" align="center" prop="remark" />
+      <el-table-column :label="t('common.status')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="排序" align="center" prop="sort" />
-      <el-table-column label="是否默认" align="center" prop="defaultStatus">
+      <el-table-column :label="t('erp.finance.account.sort')" align="center" prop="sort" />
+      <el-table-column :label="t('erp.finance.account.defaultStatus')" align="center" prop="defaultStatus">
         <template #default="scope">
           <el-switch
             v-model="scope.row.defaultStatus"
@@ -82,13 +82,13 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="创建时间"
+        :label="t('erp.finance.account.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center">
+      <el-table-column :label="t('common.operate')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -96,7 +96,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['erp:account:update']"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             link
@@ -104,7 +104,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['erp:account:delete']"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -196,8 +196,15 @@ const handleDelete = async (id: number) => {
 const handleDefaultStatusChange = async (row: WarehouseVO) => {
   try {
     // 修改状态的二次确认
-    const text = row.defaultStatus ? '设置' : '取消'
-    await message.confirm('确认要' + text + '"' + row.name + '"默认吗?')
+    const action = row.defaultStatus
+      ? t('erp.finance.account.setDefaultActionSet')
+      : t('erp.finance.account.setDefaultActionCancel')
+    await message.confirm(
+      t('erp.finance.account.setDefaultConfirm', {
+        action,
+        name: row.name
+      })
+    )
     // 发起修改状态
     await AccountApi.updateAccountDefaultStatus(row.id, row.defaultStatus)
     // 刷新列表
@@ -216,7 +223,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await AccountApi.exportAccount(queryParams)
-    download.excel(data, 'ERP 结算账户.xls')
+    download.excel(data, t('erp.finance.account.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

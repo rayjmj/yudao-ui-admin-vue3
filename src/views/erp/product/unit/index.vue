@@ -8,19 +8,19 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="单位名字" prop="name">
+      <el-form-item :label="t('erp.product.unit.name')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入单位名字"
+          :placeholder="t('erp.product.unit.namePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="单位状态" prop="status">
+      <el-form-item :label="t('erp.product.unit.status')" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择单位状态"
+          :placeholder="t('erp.product.unit.statusPlaceholder')"
           clearable
           class="!w-240px"
         >
@@ -33,15 +33,22 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" />
+          {{ t('common.search') }}
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" />
+          {{ t('common.reset') }}
+        </el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['erp:product-unit:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" />
+          {{ t('action.add') }}
         </el-button>
         <el-button
           type="success"
@@ -50,7 +57,8 @@
           :loading="exportLoading"
           v-hasPermi="['erp:product-unit:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" />
+          {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -59,20 +67,20 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="名字" align="center" prop="name" />
-      <el-table-column label="状态" align="center" prop="status">
+      <el-table-column :label="t('erp.product.unit.name')" align="center" prop="name" />
+      <el-table-column :label="t('common.status')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column
-        label="创建时间"
+        :label="t('common.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center">
+      <el-table-column :label="t('common.operate')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -80,7 +88,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['erp:product-unit:update']"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             link
@@ -88,7 +96,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['erp:product-unit:delete']"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -182,7 +190,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await ProductUnitApi.exportProductUnit(queryParams)
-    download.excel(data, '产品单位.xls')
+    download.excel(data, t('erp.product.unit.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

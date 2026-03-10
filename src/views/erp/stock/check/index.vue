@@ -96,8 +96,8 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
@@ -311,10 +311,18 @@ const handleDelete = async (ids: number[]) => {
 const handleUpdateStatus = async (id: number, status: number) => {
   try {
     // 审批的二次确认
-    await message.confirm(`确定${status === 20 ? '审批' : '反审批'}该盘点单吗？`)
+    await message.confirm(
+      status === 20
+        ? t('erp.stock.check.approveConfirm')
+        : t('erp.stock.check.unapproveConfirm')
+    )
     // 发起审批
     await StockCheckApi.updateStockCheckStatus(id, status)
-    message.success(`${status === 20 ? '审批' : '反审批'}成功`)
+    message.success(
+      status === 20
+        ? t('erp.stock.check.approveSuccess')
+        : t('erp.stock.check.unapproveSuccess')
+    )
     // 刷新列表
     await getList()
   } catch {}
@@ -328,7 +336,7 @@ const handleExport = async () => {
     // 发起导出
     exportLoading.value = true
     const data = await StockCheckApi.exportStockCheck(queryParams)
-    download.excel(data, '其它盘点单.xls')
+    download.excel(data, t('erp.stock.check.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false

@@ -78,7 +78,7 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formType = ref(-1) // 表单的类型：0 - 生成 JSON；1 - 生成 Options；2 - 生成组件
 const formData = ref('') // 表单数据
-useFormCreateDesigner(designer) // 表单设计器增强
+const { init } = useFormCreateDesigner(designer) // 表单设计器增强
 
 /** 打开弹窗 */
 const openModel = (title: string) => {
@@ -167,6 +167,7 @@ const highlightedCode = (code: string) => {
 
 /** 初始化 **/
 onMounted(async () => {
+  await init()
   // 注册代码高亮的各种语言
   hljs.registerLanguage('xml', xml)
   hljs.registerLanguage('json', json)

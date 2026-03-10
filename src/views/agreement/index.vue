@@ -1,14 +1,14 @@
 <template>
   <div class="agreement-page">
     <div class="agreement-container">
-      <h1 class="agreement-title">{{ agreement?.title || '加载中...' }}</h1>
-      <div v-if="loading" class="loading">加载中...</div>
+      <h1 class="agreement-title">{{ agreement?.title || t('agreement.loading') }}</h1>
+      <div v-if="loading" class="loading">{{ t('agreement.loading') }}</div>
       <div
         v-else-if="agreement?.content"
         class="agreement-content"
         v-html="agreement.content"
-      ></div>
-      <div v-else class="error">暂无协议内容</div>
+      />
+      <div v-else class="error">{{ t('agreement.noContent') }}</div>
     </div>
   </div>
 </template>
@@ -16,6 +16,8 @@
 import { getAgreementByType } from '@/api/system/agreement'
 
 defineOptions({ name: 'AgreementView' })
+
+const { t } = useI18n()
 
 const route = useRoute()
 

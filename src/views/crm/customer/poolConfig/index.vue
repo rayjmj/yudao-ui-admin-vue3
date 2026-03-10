@@ -11,43 +11,49 @@
         <!-- 操作 -->
         <template #header>
           <div class="flex items-center justify-between">
-            <CardTitle title="客户公海规则设置" />
+            <CardTitle :title="t('crm.customer.poolConfig.title')" />
             <el-button
               type="primary"
               @click="onSubmit"
               v-hasPermi="['crm:customer-pool-config:update']"
             >
-              保存
+              {{ t('common.save') }}
             </el-button>
           </div>
         </template>
         <!-- 表单 -->
-        <el-form-item label="客户公海规则设置" prop="enabled">
+        <el-form-item :label="t('crm.customer.poolConfig.enabled')" prop="enabled">
           <el-radio-group v-model="formData.enabled" @change="changeEnable" class="ml-4">
-            <el-radio :value="false" size="large">不启用</el-radio>
-            <el-radio :value="true" size="large">启用</el-radio>
+            <el-radio :value="false" size="large">{{ t('common.disabled') }}</el-radio>
+            <el-radio :value="true" size="large">{{ t('common.enabled') }}</el-radio>
           </el-radio-group>
         </el-form-item>
         <div v-if="formData.enabled">
           <el-form-item>
             <el-input-number class="mr-2" v-model="formData.contactExpireDays" />
-            天不跟进或
+            {{ t('crm.customer.poolConfig.contactExpireLabel') }}
             <el-input-number class="mx-2" v-model="formData.dealExpireDays" />
-            天未成交
+            {{ t('crm.customer.poolConfig.dealExpireLabel') }}
           </el-form-item>
-          <el-form-item label="提前提醒设置" prop="notifyEnabled">
+          <el-form-item :label="t('crm.customer.poolConfig.notifyEnabled')" prop="notifyEnabled">
             <el-radio-group
               v-model="formData.notifyEnabled"
               @change="changeNotifyEnable"
               class="ml-4"
             >
-              <el-radio :value="false" size="large">不提醒</el-radio>
-              <el-radio :value="true" size="large">提醒</el-radio>
+              <el-radio :value="false" size="large">
+                {{ t('crm.customer.poolConfig.notifyDisabled') }}
+              </el-radio>
+              <el-radio :value="true" size="large">
+                {{ t('crm.customer.poolConfig.notifyEnabledLabel') }}
+              </el-radio>
             </el-radio-group>
           </el-form-item>
           <div v-if="formData.notifyEnabled">
             <el-form-item>
-              提前 <el-input-number class="mx-2" v-model="formData.notifyDays" /> 天提醒
+              {{ t('crm.customer.poolConfig.notifyDaysPrefix') }}
+              <el-input-number class="mx-2" v-model="formData.notifyDays" />
+              {{ t('crm.customer.poolConfig.notifyDaysSuffix') }}
             </el-form-item>
           </div>
         </div>
@@ -73,7 +79,13 @@ const formData = ref({
   notifyDays: undefined
 })
 const formRules = reactive({
-  enabled: [{ required: true, message: '是否启用客户公海不能为空', trigger: 'blur' }]
+  enabled: [
+    {
+      required: true,
+      message: t('crm.customer.poolConfig.enabledRequired'),
+      trigger: 'blur'
+    }
+  ]
 })
 const formRef = ref() // 表单 Ref
 

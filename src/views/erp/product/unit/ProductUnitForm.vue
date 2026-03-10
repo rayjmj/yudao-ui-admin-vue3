@@ -7,10 +7,13 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="单位名字" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入单位名字" />
+      <el-form-item :label="t('erp.product.unit.name')" prop="name">
+        <el-input
+          v-model="formData.name"
+          :placeholder="t('erp.product.unit.namePlaceholder')"
+        />
       </el-form-item>
-      <el-form-item label="单位状态" prop="status">
+      <el-form-item :label="t('erp.product.unit.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -23,8 +26,12 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">
+        {{ t('common.ok') }}
+      </el-button>
+      <el-button @click="dialogVisible = false">
+        {{ t('common.cancel') }}
+      </el-button>
     </template>
   </Dialog>
 </template>
@@ -49,8 +56,8 @@ const formData = ref({
   status: undefined
 })
 const formRules = reactive({
-  name: [{ required: true, message: '单位名字不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '单位状态不能为空', trigger: 'blur' }]
+  name: [{ required: true, message: t('erp.product.unit.nameRequired'), trigger: 'blur' }],
+  status: [{ required: true, message: t('erp.product.unit.statusRequired'), trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
 
