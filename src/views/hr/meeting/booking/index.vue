@@ -286,7 +286,9 @@ const userStore = useUserStore()
 const currentUserId = computed(() => userStore.getUser?.id ?? 0)
 const { t } = useI18n()
 
-const weekdays = computed(() => (t('hr.meeting.weekdays') as unknown as string[]) || ['日', '一', '二', '三', '四', '五', '六'])
+const weekdays = computed(() =>
+  [0, 1, 2, 3, 4, 5, 6].map((i) => t(`hr.meeting.weekday${i}`))
+)
 
 const selectedDate = ref(formatDateForPicker(new Date()))
 const selectedMonth = computed(() => {

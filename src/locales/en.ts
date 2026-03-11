@@ -1637,6 +1637,46 @@ export default {
       loadError: 'Failed to load process instance list',
       recreateError: 'Recreate failed: this process uses business form and does not support recreate'
     },
+    processDetail: {
+      tabs: {
+        detail: 'Approval Detail',
+        diagram: 'Process Diagram',
+        record: 'Flow History',
+        comment: 'Comments'
+      },
+      timeline: {
+        viewChildProcess: 'View Sub-process',
+        addUserTooltip: 'Add user',
+        approvalComment: 'Comment',
+        sign: 'Signature'
+      },
+      print: {
+        printUser: 'Printed by',
+        printTime: 'Print Time',
+        startUser: 'Initiator',
+        startDept: 'Department',
+        startTime: 'Start Time',
+        status: 'Status',
+        formTitle: 'Form Content',
+        nodeTitle: 'Process Nodes'
+      },
+      message: {
+        loadApprovalDetailError: 'Failed to load approval detail',
+        loadProcessInfoError: 'Failed to load process information'
+      },
+      buttons: {
+        approve: 'Approve',
+        reject: 'Reject',
+        copy: 'CC',
+        transfer: 'Transfer',
+        delegate: 'Delegate',
+        addSign: 'Add Signer',
+        return: 'Return',
+        cancel: 'Cancel',
+        deleteSign: 'Remove Signer',
+        recreate: 'Resubmit'
+      }
+    },
     task: {
       categoryPlaceholder: 'Select process category',
       processDefinition: 'Process Definition',
@@ -2080,6 +2120,13 @@ export default {
       legendPending: 'Pending',
       legendMine: 'My booking',
       weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      weekday0: 'Sun',
+      weekday1: 'Mon',
+      weekday2: 'Tue',
+      weekday3: 'Wed',
+      weekday4: 'Thu',
+      weekday5: 'Fri',
+      weekday6: 'Sat',
       timeAxisTips: 'Grey area means available slots',
       bookingDialogTitle: 'Book Meeting Room',
       bookedSlotsLabel: 'Occupied',

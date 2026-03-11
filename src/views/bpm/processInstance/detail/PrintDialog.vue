@@ -6,6 +6,7 @@ import { DICT_TYPE, getDictLabel } from '@/utils/dict'
 import { decodeFields } from '@/utils/formCreate'
 
 const userStore = useUserStore()
+const { t } = useI18n()
 
 const visible = ref(false)
 const loading = ref(false)
@@ -146,23 +147,22 @@ const printObj = ref({
       <div v-if="printData.printTemplateEnable" v-html="getPrintTemplateHTML()"></div>
       <div v-else>
         <h2 class="text-center">{{ printData.processInstance.name }}</h2>
-        <div class="text-right text-15px">{{ '打印人员: ' + userName }}</div>
-        <div class="flex justify-between">
-          <div class="text-15px">{{ '流程编号: ' + printData.processInstance.id }}</div>
-          <div class="text-15px">{{ '打印时间: ' + printTime }}</div>
+        <div class="flex justify-between text-15px">
+          <div>{{ t('bpm.processDetail.print.printTime') + ': ' + printTime }}</div>
+          <div>{{ t('bpm.processDetail.print.printUser') + ': ' + userName }}</div>
         </div>
         <table class="mt-20px w-100%" border="1" style="border-collapse: collapse">
           <tbody>
             <tr>
-              <td class="p-5px w-25%">发起人</td>
+              <td class="p-5px w-25%">{{ t('bpm.processDetail.print.startUser') }}</td>
               <td class="p-5px w-25%">{{ printData.processInstance.startUser.nickname }}</td>
-              <td class="p-5px w-25%">发起时间</td>
+              <td class="p-5px w-25%">{{ t('bpm.processDetail.print.startTime') }}</td>
               <td class="p-5px w-25%">{{ formatDate(printData.processInstance.startTime) }}</td>
             </tr>
             <tr>
-              <td class="p-5px w-25%">所属部门</td>
+              <td class="p-5px w-25%">{{ t('bpm.processDetail.print.startDept') }}</td>
               <td class="p-5px w-25%">{{ printData.processInstance.startUser.deptName }}</td>
-              <td class="p-5px w-25%">流程状态</td>
+              <td class="p-5px w-25%">{{ t('bpm.processDetail.print.status') }}</td>
               <td class="p-5px w-25%">
                 {{
                   getDictLabel(
@@ -174,7 +174,7 @@ const printObj = ref({
             </tr>
             <tr>
               <td class="p-5px w-100% text-center" colspan="4">
-                <h4>表单内容</h4>
+                <h4>{{ t('bpm.processDetail.print.formTitle') }}</h4>
               </td>
             </tr>
             <tr v-for="item in formFields" :key="item.id">
@@ -187,7 +187,7 @@ const printObj = ref({
             </tr>
             <tr>
               <td class="p-5px w-100% text-center" colspan="4">
-                <h4>流程节点</h4>
+                <h4>{{ t('bpm.processDetail.print.nodeTitle') }}</h4>
               </td>
             </tr>
             <tr v-for="item in printData.tasks" :key="item.id">

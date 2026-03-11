@@ -1629,6 +1629,46 @@ export default {
       loadError: '加载流程实例列表失败',
       recreateError: '重新发起失败：该流程使用业务表单，不支持重新发起'
     },
+    processDetail: {
+      tabs: {
+        detail: '审批详情',
+        diagram: '流程图',
+        record: '流转记录',
+        comment: '流转评论'
+      },
+      timeline: {
+        viewChildProcess: '查看子流程',
+        addUserTooltip: '添加用户',
+        approvalComment: '审批意见',
+        sign: '签名'
+      },
+      print: {
+        printUser: '打印人员',
+        printTime: '打印时间',
+        startUser: '发起人',
+        startDept: '所属部门',
+        startTime: '发起时间',
+        status: '流程状态',
+        formTitle: '表单内容',
+        nodeTitle: '流程节点'
+      },
+      message: {
+        loadApprovalDetailError: '查询不到审批详情信息！',
+        loadProcessInfoError: '查询不到流程信息！'
+      },
+      buttons: {
+        approve: '通过',
+        reject: '拒绝',
+        copy: '抄送',
+        transfer: '转办',
+        delegate: '委派',
+        addSign: '加签',
+        return: '退回',
+        cancel: '取消',
+        deleteSign: '减签',
+        recreate: '再次提交'
+      }
+    },
     task: {
       categoryPlaceholder: '请选择流程分类',
       processDefinition: '流程定义',
@@ -2072,6 +2112,13 @@ export default {
       legendPending: '待确认',
       legendMine: '我的预定',
       weekdays: ['日', '一', '二', '三', '四', '五', '六'],
+      weekday0: '日',
+      weekday1: '一',
+      weekday2: '二',
+      weekday3: '三',
+      weekday4: '四',
+      weekday5: '五',
+      weekday6: '六',
       timeAxisTips: '灰色区域表示可用时间段',
       bookingDialogTitle: '预定会议室',
       bookedSlotsLabel: '已占用',

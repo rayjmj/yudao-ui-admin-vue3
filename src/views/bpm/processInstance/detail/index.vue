@@ -3,14 +3,13 @@
     <div class="processInstance-wrap-main">
       <el-scrollbar>
         <img
-          class="position-absolute right-20px"
+          class="position-absolute right-20px status-stamp"
           width="150"
           :src="auditIconsMap[processInstance.status]"
           alt=""
         />
-        <div class="flex">
-          <div class="text-#878c93 h-15px">编号：{{ id }}</div>
-          <Icon icon="ep:printer" class="ml-15px cursor-pointer" @click="handlePrint" />
+        <div class="flex justify-end">
+          <Icon icon="ep:printer" class="cursor-pointer" @click="handlePrint" />
         </div>
         <el-divider class="!my-8px" />
         <div class="flex items-center gap-5 mb-10px h-40px">
@@ -41,7 +40,7 @@
 
         <el-tabs v-model="activeTab">
           <!-- 表单信息 -->
-          <el-tab-pane label="审批详情" name="form">
+          <el-tab-pane :label="t('bpm.processDetail.tabs.detail')" name="form">
             <div class="form-scroll-area">
               <el-scrollbar>
                 <el-row>
@@ -76,7 +75,7 @@
           </el-tab-pane>
 
           <!-- 流程图 -->
-          <el-tab-pane label="流程图" name="diagram">
+          <el-tab-pane :label="t('bpm.processDetail.tabs.diagram')" name="diagram">
             <div class="form-scroll-area">
               <ProcessInstanceSimpleViewer
                 v-show="
@@ -96,7 +95,7 @@
           </el-tab-pane>
 
           <!-- 流转记录 -->
-          <el-tab-pane label="流转记录" name="record">
+          <el-tab-pane :label="t('bpm.processDetail.tabs.record')" name="record">
             <div class="form-scroll-area">
               <el-scrollbar>
                 <ProcessInstanceTaskList :loading="processInstanceLoading" :id="id" />
@@ -105,7 +104,7 @@
           </el-tab-pane>
 
           <!-- 流转评论 TODO 待开发 -->
-          <el-tab-pane label="流转评论" name="comment" v-if="false">
+          <el-tab-pane :label="t('bpm.processDetail.tabs.comment')" name="comment" v-if="false">
             <div class="form-scroll-area">
               <el-scrollbar> 流转评论 </el-scrollbar>
             </div>
@@ -155,6 +154,8 @@ import cancelSvg from '@/assets/svgs/bpm/cancel.svg'
 import PrintDialog from './PrintDialog.vue'
 
 defineOptions({ name: 'BpmProcessInstanceDetail' })
+const { t } = useI18n()
+
 const props = defineProps<{
   id: string // 流程实例的编号
   taskId?: string // 任务编号
@@ -205,11 +206,11 @@ const getApprovalDetail = async () => {
     }
     const data = await ProcessInstanceApi.getApprovalDetail(param)
     if (!data) {
-      message.error('查询不到审批详情信息！')
+      message.error(t('bpm.processDetail.message.loadApprovalDetailError'))
       return
     }
     if (!data.processDefinition || !data.processInstance) {
-      message.error('查询不到流程信息！')
+      message.error(t('bpm.processDetail.message.loadProcessInfoError'))
       return
     }
     processInstance.value = data.processInstance
@@ -353,6 +354,10 @@ $process-header-height: 194px;
       }
     }
   }
+}
+
+.status-stamp {
+  top: 40px;
 }
 
 .form-box {

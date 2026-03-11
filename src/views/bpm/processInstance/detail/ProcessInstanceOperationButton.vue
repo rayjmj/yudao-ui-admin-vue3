@@ -25,17 +25,7 @@
           :rules="approveReasonRule"
           label-width="100px"
         >
-          <el-card v-if="runningTask?.formId > 0" class="mb-15px !-mt-10px">
-            <template #header>
-              <span class="el-icon-picture-outline"> 填写表单【{{ runningTask?.formName }}】 </span>
-            </template>
-            <form-create
-              v-model="approveForm.value"
-              v-model:api="approveFormFApi"
-              :option="approveForm.option"
-              :rule="approveForm.rule"
-            />
-          </el-card>
+          <!-- 通过时的补充表单在页面上已有展示，这里不再重复显示 -->
           <el-form-item :label="`${nodeTypeName}意见`" prop="reason">
             <el-input
               v-model="approveReasonForm.reason"
@@ -81,7 +71,7 @@
             >
               {{ getButtonDisplayName(OperationButtonType.APPROVE) }}
             </el-button>
-            <el-button @click="closePopover('approve', approveFormRef)"> 取消 </el-button>
+            <el-button @click="closePopover('approve', approveFormRef)">{{ t('bpm.processDetail.buttons.cancel') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -126,7 +116,7 @@
             >
               {{ getButtonDisplayName(OperationButtonType.REJECT) }}
             </el-button>
-            <el-button @click="closePopover('reject', rejectFormRef)"> 取消 </el-button>
+            <el-button @click="closePopover('reject', rejectFormRef)">{{ t('bpm.processDetail.buttons.cancel') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -184,7 +174,7 @@
             <el-button :disabled="formLoading" type="primary" @click="handleCopy">
               {{ getButtonDisplayName(OperationButtonType.COPY) }}
             </el-button>
-            <el-button @click="closePopover('copy', copyFormRef)"> 取消 </el-button>
+            <el-button @click="closePopover('copy', copyFormRef)">{{ t('bpm.processDetail.buttons.cancel') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -236,7 +226,7 @@
             <el-button :disabled="formLoading" type="primary" @click="handleTransfer()">
               {{ getButtonDisplayName(OperationButtonType.TRANSFER) }}
             </el-button>
-            <el-button @click="closePopover('transfer', transferFormRef)"> 取消 </el-button>
+            <el-button @click="closePopover('transfer', transferFormRef)">{{ t('bpm.processDetail.buttons.cancel') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -288,7 +278,7 @@
             <el-button :disabled="formLoading" type="primary" @click="handleDelegate()">
               {{ getButtonDisplayName(OperationButtonType.DELEGATE) }}
             </el-button>
-            <el-button @click="closePopover('delegate', delegateFormRef)"> 取消 </el-button>
+            <el-button @click="closePopover('delegate', delegateFormRef)">{{ t('bpm.processDetail.buttons.cancel') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -343,7 +333,7 @@
             <el-button :disabled="formLoading" type="primary" @click="handlerAddSign('after')">
               向后{{ getButtonDisplayName(OperationButtonType.ADD_SIGN) }}
             </el-button>
-            <el-button @click="closePopover('addSign', addSignFormRef)"> 取消 </el-button>
+            <el-button @click="closePopover('addSign', addSignFormRef)">{{ t('bpm.processDetail.buttons.cancel') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -359,7 +349,7 @@
     >
       <template #reference>
         <div @click="openPopover('deleteSign')" class="hover-bg-gray-100 rounded-xl p-6px">
-          <Icon :size="14" icon="ep:semi-select" />&nbsp; 减签
+          <Icon :size="14" icon="ep:semi-select" />&nbsp; {{ t('bpm.processDetail.buttons.deleteSign') }}
         </div>
       </template>
       <div class="flex flex-col flex-1 pt-20px px-20px" v-loading="formLoading">
@@ -392,9 +382,9 @@
           </el-form-item>
           <el-form-item>
             <el-button :disabled="formLoading" type="primary" @click="handlerDeleteSign()">
-              减签
+              {{ t('bpm.processDetail.buttons.deleteSign') }}
             </el-button>
-            <el-button @click="closePopover('deleteSign', deleteSignFormRef)"> 取消 </el-button>
+            <el-button @click="closePopover('deleteSign', deleteSignFormRef)">{{ t('bpm.processDetail.buttons.cancel') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -446,7 +436,7 @@
             <el-button :disabled="formLoading" type="primary" @click="handleReturn()">
               {{ getButtonDisplayName(OperationButtonType.RETURN) }}
             </el-button>
-            <el-button @click="closePopover('return', returnFormRef)"> 取消 </el-button>
+            <el-button @click="closePopover('return', returnFormRef)">{{ t('bpm.processDetail.buttons.cancel') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -464,7 +454,7 @@
     >
       <template #reference>
         <div @click="openPopover('cancel')" class="hover-bg-gray-100 rounded-xl p-6px">
-          <Icon :size="14" icon="fa:mail-reply" />&nbsp; 取消
+          <Icon :size="14" icon="fa:mail-reply" />&nbsp; {{ t('bpm.processDetail.buttons.cancel') }}
         </div>
       </template>
       <div class="flex flex-col flex-1 pt-20px px-20px" v-loading="formLoading">
@@ -490,7 +480,7 @@
             <el-button :disabled="formLoading" type="primary" @click="handleCancel()">
               确认
             </el-button>
-            <el-button @click="closePopover('cancel', cancelFormRef)"> 取消 </el-button>
+            <el-button @click="closePopover('cancel', cancelFormRef)">{{ t('bpm.processDetail.buttons.cancel') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -505,7 +495,7 @@
         processDefinition?.formType === 10
       "
     >
-      <Icon :size="14" icon="ep:refresh" />&nbsp; 再次提交
+      <Icon :size="14" icon="ep:refresh" />&nbsp; {{ t('bpm.processDetail.buttons.recreate') }}
     </div>
   </div>
 
@@ -520,7 +510,6 @@ import * as ProcessInstanceApi from '@/api/bpm/processInstance'
 import * as UserApi from '@/api/system/user'
 import {
   NodeType,
-  OPERATION_BUTTON_NAME,
   OperationButtonType,
   CandidateStrategy
 } from '@/components/SimpleProcessDesignerV2/src/consts'
@@ -532,8 +521,19 @@ import { isEmpty } from '@/utils/is'
 
 defineOptions({ name: 'ProcessInstanceBtnContainer' })
 
+const { t } = useI18n()
 const router = useRouter() // 路由
 const message = useMessage() // 消息弹窗
+
+const BUTTON_I18N_KEYS: Record<OperationButtonType, string> = {
+  [OperationButtonType.APPROVE]: 'bpm.processDetail.buttons.approve',
+  [OperationButtonType.REJECT]: 'bpm.processDetail.buttons.reject',
+  [OperationButtonType.TRANSFER]: 'bpm.processDetail.buttons.transfer',
+  [OperationButtonType.DELEGATE]: 'bpm.processDetail.buttons.delegate',
+  [OperationButtonType.ADD_SIGN]: 'bpm.processDetail.buttons.addSign',
+  [OperationButtonType.RETURN]: 'bpm.processDetail.buttons.return',
+  [OperationButtonType.COPY]: 'bpm.processDetail.buttons.copy'
+}
 
 const userId = useUserStoreWithOut().getUser.id // 当前登录的编号
 const emit = defineEmits(['success']) // 定义 success 事件，用于操作成功后的回调
@@ -1062,13 +1062,11 @@ const isShowButton = (btnType: OperationButtonType): boolean => {
   return isShow
 }
 
-/** 获取按钮的显示名称 */
+/** 获取按钮的显示名称（优先使用节点配置的自定义名称，否则走 i18n） */
 const getButtonDisplayName = (btnType: OperationButtonType) => {
-  let displayName = OPERATION_BUTTON_NAME.get(btnType)
-  if (runningTask.value?.buttonsSetting && runningTask.value?.buttonsSetting[btnType]) {
-    displayName = runningTask.value.buttonsSetting[btnType].displayName
-  }
-  return displayName
+  const custom = runningTask.value?.buttonsSetting?.[btnType]?.displayName
+  if (custom) return custom
+  return t(BUTTON_I18N_KEYS[btnType])
 }
 
 const loadTodoTask = (task: any) => {

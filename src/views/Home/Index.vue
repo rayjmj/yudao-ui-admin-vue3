@@ -352,16 +352,16 @@ onMounted(() => {
 
   .shortcut-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-    gap: 12px 16px;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 2px 4px;
   }
 
   .shortcut-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
-    padding: 12px 8px;
+    gap: 2px;
+    padding: 6px 2px;
     border-radius: 8px;
     cursor: pointer;
     transition: background 0.2s;

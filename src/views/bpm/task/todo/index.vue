@@ -100,8 +100,8 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" :label="t('bpm.task.todo.process')" prop="processInstance.name" width="180" />
-      <el-table-column :label="t('bpm.task.todo.summary')" prop="processInstance.summary" width="180">
+      <el-table-column align="center" :label="t('bpm.task.todo.process')" prop="processInstance.name" min-width="120" />
+      <el-table-column :label="t('bpm.task.todo.summary')" prop="processInstance.summary" min-width="200">
         <template #default="scope">
           <div
             class="flex flex-col"
@@ -117,30 +117,23 @@
         align="center"
         :label="t('bpm.task.todo.startUser')"
         prop="processInstance.startUser.nickname"
-        width="100"
+        min-width="100"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('bpm.task.todo.startTime')"
         prop="processInstance.createTime"
-        width="180"
+        min-width="160"
       />
-      <el-table-column align="center" :label="t('bpm.task.todo.currentTask')" prop="name" width="180" />
+      <el-table-column align="center" :label="t('bpm.task.todo.currentTask')" prop="name" min-width="120" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('bpm.task.todo.taskTime')"
         prop="createTime"
-        width="180"
+        min-width="160"
       />
-      <el-table-column
-        align="center"
-        :label="t('bpm.task.todo.processId')"
-        prop="processInstanceId"
-        :show-overflow-tooltip="true"
-      />
-      <el-table-column align="center" :label="t('bpm.task.todo.taskId')" prop="id" :show-overflow-tooltip="true" />
       <el-table-column align="center" :label="t('common.operate')" fixed="right" width="80">
         <template #default="scope">
           <el-button link type="primary" @click="handleAudit(scope.row)">{{ t('bpm.task.todo.audit') }}</el-button>
