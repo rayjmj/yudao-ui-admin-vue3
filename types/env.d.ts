@@ -26,6 +26,8 @@ interface ImportMetaEnv {
   readonly VITE_SOURCEMAP: string
   readonly VITE_OUT_DIR: string
   readonly VITE_GOVIEW_URL: string
+  /** LiveKit WebSocket URL 覆盖（当后端返回的 serverUrl 不可用时） */
+  readonly VITE_LIVEKIT_WS_URL: string
   // API 加解密相关配置
   readonly VITE_APP_API_ENCRYPT_ENABLE: string
   readonly VITE_APP_API_ENCRYPT_HEADER: string

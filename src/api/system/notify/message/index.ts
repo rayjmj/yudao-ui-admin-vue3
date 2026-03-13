@@ -27,12 +27,13 @@ export interface NotifyBpmJumpParams {
   activityId?: string
 }
 
-/** 工作通知分类：审批 / 打卡 / 汇报 / 其他（全部纳入统计） */
-export type NotifyCategory = 'approval' | 'attendance' | 'report' | 'other'
+/** 工作通知分类：审批 / 打卡 / 汇报 / 会议 / 其他（全部纳入统计） */
+export type NotifyCategory = 'approval' | 'attendance' | 'report' | 'meeting' | 'other'
 
 const APPROVAL_KEYWORDS = ['bpm_', '审批', '流程']
 const ATTENDANCE_KEYWORDS = ['attendance', 'clock', 'punch', '考勤', '打卡']
 const REPORT_KEYWORDS = ['report', '汇报']
+const MEETING_KEYWORDS = ['meeting', '会议', 'meeting_invite', 'meeting_schedule']
 
 function matchCategory(text: string, keywords: string[]): boolean {
   if (!text) return false
@@ -50,6 +51,7 @@ export function getNotifyCategory(msg: NotifyMessageVO): NotifyCategory {
   if (matchCategory(combined, APPROVAL_KEYWORDS) || businessType === 'bpm_task') return 'approval'
   if (matchCategory(combined, ATTENDANCE_KEYWORDS)) return 'attendance'
   if (matchCategory(combined, REPORT_KEYWORDS)) return 'report'
+  if (matchCategory(combined, MEETING_KEYWORDS) || businessType === 'meeting_invite') return 'meeting'
   return 'other'
 }
 
@@ -58,7 +60,34 @@ export const NOTIFY_CATEGORY_LABELS: Record<NotifyCategory, string> = {
   approval: '审批',
   attendance: '打卡',
   report: '汇报',
+  meeting: '会议',
   other: '其他'
+}
+
+/** 会议邀请跳转参数 */
+export interface NotifyMeetingJumpParams {
+  meetingId: number
+}
+
+/** 解析会议类站内信的跳转参数 */
+export function parseNotifyMeetingParams(msg: NotifyMessageVO): NotifyMeetingJumpParams | null {
+  if (msg.businessType === 'meeting_invite' && msg.businessId) {
+    try {
+      const obj = typeof msg.businessId === 'string' ? JSON.parse(msg.businessId) : msg.businessId
+      if (obj?.meetingId) return { meetingId: Number(obj.meetingId) }
+    } catch {
+      // ignore
+    }
+  }
+  if (msg.templateParams) {
+    try {
+      const params = typeof msg.templateParams === 'string' ? JSON.parse(msg.templateParams) : msg.templateParams
+      if (params?.meetingId) return { meetingId: Number(params.meetingId) }
+    } catch {
+      // ignore
+    }
+  }
+  return null
 }
 
 /** 判断是否为审批类站内信，并解析跳转参数 */

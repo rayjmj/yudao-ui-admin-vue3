@@ -2,7 +2,7 @@
 import { formatDate } from '@/utils/formatTime'
 import * as NotifyMessageApi from '@/api/system/notify/message'
 import type { NotifyMessageVO } from '@/api/system/notify/message'
-import { parseNotifyBpmParams } from '@/api/system/notify/message'
+import { parseNotifyBpmParams, parseNotifyMeetingParams } from '@/api/system/notify/message'
 import { useUserStoreWithOut } from '@/store/modules/user'
 import { propTypes } from '@/utils/propTypes'
 import { useI18n } from '@/hooks/web/useI18n'
@@ -14,7 +14,7 @@ defineProps({
 })
 
 const { t } = useI18n()
-const { push } = useRouter()
+const router = useRouter()
 const userStore = useUserStoreWithOut()
 const activeName = ref('notice')
 const unreadCount = ref(0) // 未读消息数量
@@ -41,7 +41,7 @@ const getUnreadCount = async () => {
 
 // 跳转我的站内信
 const goMyList = () => {
-  push({ name: 'MyNotifyMessage' })
+  router.push({ name: 'MyNotifyMessage' })
 }
 
 // 是否为审批类消息（可跳转流程详情）
@@ -55,7 +55,7 @@ const handleMessageClick = async (item: NotifyMessageVO) => {
   }
   const bpm = getBpmParams(item)
   if (bpm) {
-    push({
+    router.push({
       name: 'BpmProcessInstanceDetail',
       query: {
         id: bpm.processInstanceId,
@@ -70,7 +70,7 @@ const handleMessageClick = async (item: NotifyMessageVO) => {
 const goToApprove = (item: NotifyMessageVO) => {
   const bpm = getBpmParams(item)
   if (bpm) {
-    push({
+    router.push({
       name: 'BpmProcessInstanceDetail',
       query: {
         id: bpm.processInstanceId,
@@ -78,6 +78,32 @@ const goToApprove = (item: NotifyMessageVO) => {
         ...(bpm.activityId && { activityId: bpm.activityId })
       }
     })
+  }
+}
+
+// 会议邀请：加入会议
+const getMeetingParams = (item: NotifyMessageVO) => parseNotifyMeetingParams(item)
+const goToJoinMeeting = async (item: NotifyMessageVO) => {
+  const params = getMeetingParams(item)
+  if (!params?.meetingId) return
+  try {
+    const { OnlineMeetingApi } = await import('@/api/hr/onlineMeeting')
+    const tokenResp = await OnlineMeetingApi.getToken(params.meetingId)
+    const wsUrl = tokenResp.serverUrl?.replace(/^http/, 'ws') || ''
+    const meeting = await OnlineMeetingApi.get(params.meetingId)
+    const resolved = router.resolve({
+      path: '/hr/meeting/online-room',
+      query: {
+        roomName: tokenResp.roomName,
+        token: tokenResp.token,
+        serverUrl: wsUrl,
+        title: meeting?.title || '会议',
+        meetingId: params.meetingId
+      }
+    })
+    window.open(resolved.href, '_blank')
+  } catch {
+    // error handled
   }
 }
 
@@ -130,10 +156,26 @@ onMounted(() => {
                   <span class="message-date">
                     {{ formatDate(item.createTime) }}
                   </span>
-                  <div v-if="getBpmParams(item)" class="message-actions" @click.stop="goToApprove(item)">
-                    <el-button link type="primary" size="small">
+                  <div class="message-actions">
+                    <el-button
+                      v-if="getBpmParams(item)"
+                      link
+                      type="primary"
+                      size="small"
+                      @click.stop="goToApprove(item)"
+                    >
                       <Icon icon="ep:edit" class="mr-4px" />
                       {{ t('common.messageCenter.goToApprove') }}
+                    </el-button>
+                    <el-button
+                      v-if="getMeetingParams(item)"
+                      link
+                      type="success"
+                      size="small"
+                      @click.stop="goToJoinMeeting(item)"
+                    >
+                      <Icon icon="ep:video-camera" class="mr-4px" />
+                      加入会议
                     </el-button>
                   </div>
                 </div>

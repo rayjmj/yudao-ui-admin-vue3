@@ -26,6 +26,12 @@
           <el-badge :value="counts.report" :max="99" class="tab-badge" />
         </template>
       </el-tab-pane>
+      <el-tab-pane label="会议" name="meeting">
+        <template #label>
+          <span>会议</span>
+          <el-badge :value="counts.meeting" :max="99" class="tab-badge" />
+        </template>
+      </el-tab-pane>
     </el-tabs>
 
     <!-- 搜索工作栏 -->
@@ -138,6 +144,14 @@
           >
             去审批
           </el-button>
+          <el-button
+            v-if="parseNotifyMeetingParams(scope.row)"
+            link
+            type="success"
+            @click="goToJoinMeeting(scope.row)"
+          >
+            加入会议
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -160,6 +174,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import * as NotifyMessageApi from '@/api/system/notify/message'
 import {
   parseNotifyBpmParams,
+  parseNotifyMeetingParams,
   getNotifyCategory,
   NOTIFY_CATEGORY_LABELS,
   type NotifyMessageVO
@@ -170,12 +185,12 @@ defineOptions({ name: 'SystemMyNotify' })
 
 const message = useMessage() // 消息
 const { t } = useI18n()
-const { push } = useRouter()
+const router = useRouter()
 
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数
 const list = ref<NotifyMessageVO[]>([]) // 列表的数据（已加载的全部，用于分类统计）
-const activeTab = ref<'all' | 'approval' | 'attendance' | 'report'>('all')
+const activeTab = ref<'all' | 'approval' | 'attendance' | 'report' | 'meeting'>('all')
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -212,17 +227,20 @@ const counts = computed(() => {
   let approval = 0
   let attendance = 0
   let report = 0
+  let meeting = 0
   all.forEach((row) => {
     const cat = getNotifyCategory(row)
     if (cat === 'approval') approval++
     else if (cat === 'attendance') attendance++
     else if (cat === 'report') report++
+    else if (cat === 'meeting') meeting++
   })
   return {
     all: all.length,
     approval,
     attendance,
-    report
+    report,
+    meeting
   }
 })
 
@@ -284,7 +302,7 @@ const handleReadOne = async (id: number) => {
 const goToApprove = (row: NotifyMessageApi.NotifyMessageVO) => {
   const bpm = parseNotifyBpmParams(row)
   if (bpm) {
-    push({
+    router.push({
       name: 'BpmProcessInstanceDetail',
       query: {
         id: bpm.processInstanceId,
@@ -292,6 +310,31 @@ const goToApprove = (row: NotifyMessageApi.NotifyMessageVO) => {
         ...(bpm.activityId && { activityId: bpm.activityId })
       }
     })
+  }
+}
+
+/** 加入会议（会议邀请类站内信） */
+const goToJoinMeeting = async (row: NotifyMessageApi.NotifyMessageVO) => {
+  const params = parseNotifyMeetingParams(row)
+  if (!params?.meetingId) return
+  try {
+    const { OnlineMeetingApi } = await import('@/api/hr/onlineMeeting')
+    const tokenResp = await OnlineMeetingApi.getToken(params.meetingId)
+    const wsUrl = tokenResp.serverUrl?.replace(/^http/, 'ws') || ''
+    const meeting = await OnlineMeetingApi.get(params.meetingId)
+    const resolved = router.resolve({
+      path: '/hr/meeting/online-room',
+      query: {
+        roomName: tokenResp.roomName,
+        token: tokenResp.token,
+        serverUrl: wsUrl,
+        title: meeting?.title || '会议',
+        meetingId: params.meetingId
+      }
+    })
+    window.open(resolved.href, '_blank')
+  } catch {
+    message.error('加入会议失败')
   }
 }
 

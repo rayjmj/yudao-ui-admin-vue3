@@ -20,9 +20,12 @@
         {{ detailData.templateContent }}
       </el-descriptions-item>
     </el-descriptions>
-    <template v-if="bpmParams" #footer>
-      <el-button type="primary" @click="goToApprove">
+    <template #footer>
+      <el-button v-if="bpmParams" type="primary" @click="goToApprove">
         <Icon icon="ep:edit" class="mr-4px" /> 去审批
+      </el-button>
+      <el-button v-if="meetingParams" type="success" @click="goToJoinMeeting">
+        <Icon icon="ep:video-camera" class="mr-4px" /> 加入会议
       </el-button>
     </template>
   </Dialog>
@@ -31,22 +34,23 @@
 import { DICT_TYPE } from '@/utils/dict'
 import { formatDate } from '@/utils/formatTime'
 import * as NotifyMessageApi from '@/api/system/notify/message'
-import { parseNotifyBpmParams } from '@/api/system/notify/message'
+import { parseNotifyBpmParams, parseNotifyMeetingParams } from '@/api/system/notify/message'
 
 defineOptions({ name: 'MyNotifyMessageDetailDetail' })
 
-const { push } = useRouter()
+const router = useRouter()
 const dialogVisible = ref(false) // 弹窗的是否展示
 const detailLoading = ref(false) // 表单的加载中
 const detailData = ref({} as NotifyMessageApi.NotifyMessageVO) // 详情数据
 
 const bpmParams = computed(() => parseNotifyBpmParams(detailData.value))
+const meetingParams = computed(() => parseNotifyMeetingParams(detailData.value))
 
 const goToApprove = () => {
   const bpm = bpmParams.value
   if (bpm) {
     dialogVisible.value = false
-    push({
+    router.push({
       name: 'BpmProcessInstanceDetail',
       query: {
         id: bpm.processInstanceId,
@@ -54,6 +58,31 @@ const goToApprove = () => {
         ...(bpm.activityId && { activityId: bpm.activityId })
       }
     })
+  }
+}
+
+const goToJoinMeeting = async () => {
+  const params = meetingParams.value
+  if (!params?.meetingId) return
+  try {
+    const { OnlineMeetingApi } = await import('@/api/hr/onlineMeeting')
+    const tokenResp = await OnlineMeetingApi.getToken(params.meetingId)
+    const wsUrl = tokenResp.serverUrl?.replace(/^http/, 'ws') || ''
+    const meeting = await OnlineMeetingApi.get(params.meetingId)
+    const resolved = router.resolve({
+      path: '/hr/meeting/online-room',
+      query: {
+        roomName: tokenResp.roomName,
+        token: tokenResp.token,
+        serverUrl: wsUrl,
+        title: meeting?.title || '会议',
+        meetingId: params.meetingId
+      }
+    })
+    dialogVisible.value = false
+    window.open(resolved.href, '_blank')
+  } catch {
+    // error handled
   }
 }
 

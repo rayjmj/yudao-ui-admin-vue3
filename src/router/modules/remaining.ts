@@ -1,4 +1,5 @@
 import { Layout } from '@/utils/routerHelper'
+import OnlineMeetingSummary from '@/views/hr/meeting/online-summary/index.vue'
 
 /**
  * title 使用 i18n key，由 useRenderMenuTitle 的 t(title) 解析多语言
@@ -35,6 +36,19 @@ import { Layout } from '@/utils/routerHelper'
  }
  **/
 const remainingRouter: AppRouteRecordRaw[] = [
+  // 在线会议室：全屏页面，不使用 Layout（无侧边栏）
+  {
+    path: '/hr/meeting/online-room',
+    component: () => import('@/views/hr/meeting/online-room/index.vue'),
+    name: 'HrMeetingOnlineRoom',
+    meta: {
+      title: 'hr.meeting.onlineRoom',
+      noCache: true,
+      hidden: true,
+      canTo: true,
+      noTagsView: true
+    }
+  },
   {
     path: '/redirect',
     component: Layout,
@@ -139,6 +153,19 @@ const remainingRouter: AppRouteRecordRaw[] = [
     },
     children: [
       {
+        path: 'meeting/online',
+        component: () => import('@/views/hr/meeting/online/index.vue'),
+        name: 'HrMeetingOnline',
+        meta: {
+          title: 'hr.meeting.onlineTitle',
+          noCache: false,
+          hidden: false,
+          canTo: true,
+          icon: 'ep:video-camera',
+          activeMenu: '/hr/meeting'
+        }
+      },
+      {
         path: 'meeting/meeting-room',
         component: () => import('@/views/hr/meeting/room/index.vue'),
         name: 'HrMeetingRoom',
@@ -149,6 +176,17 @@ const remainingRouter: AppRouteRecordRaw[] = [
           canTo: true,
           icon: 'ep:office-building',
           activeMenu: '/hr/meeting'
+        }
+      },
+      {
+        path: 'meeting/online-summary/:id',
+        component: OnlineMeetingSummary,
+        name: 'HrMeetingOnlineSummary',
+        meta: {
+          title: 'hr.meeting.summary',
+          noCache: true,
+          hidden: true,
+          canTo: true
         }
       },
       {
