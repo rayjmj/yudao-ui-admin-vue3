@@ -790,14 +790,22 @@ function applySelectiveSubscription() {
   if (!r) return
   const wantVideo = getIdentitiesToSubscribeVideo()
 
-  const processParticipant = (participant: { identity: string; videoTrackPublications: Map<string, { source: string; setSubscribed: (v: boolean) => void }; audioTrackPublications: Map<string, { setSubscribed: (v: boolean) => void }> }) => {
+  const processParticipant = (participant: {
+    identity: string
+    videoTrackPublications: Map<string, { source: string; setSubscribed: (v: boolean) => void }>
+    audioTrackPublications: Map<string, { setSubscribed: (v: boolean) => void }>
+  }) => {
     participant.audioTrackPublications?.forEach((pub) => {
-      try { pub.setSubscribed(true) } catch {}
+      try {
+        pub.setSubscribed(true)
+      } catch {}
     })
     participant.videoTrackPublications?.forEach((pub) => {
       const isScreenShare = pub.source === Track.Source.ScreenShare
       const shouldSub = isScreenShare || wantVideo.has(participant.identity)
-      try { pub.setSubscribed(shouldSub) } catch {}
+      try {
+        pub.setSubscribed(shouldSub)
+      } catch {}
     })
   }
 
