@@ -156,6 +156,7 @@ export const runDataEaseIncrementSync = () => {
 export interface DataEaseSysVariablesSyncReqVO {
   variables?: Array<{
     name: string
+    type?: string // text | num | time
     defaultValue?: string
   }>
 }

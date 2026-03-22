@@ -2578,6 +2578,7 @@ export default {
       sysVarDialogTip: '可自定义要同步到 DataEase 的系统变量。变量将在 DataEase 侧创建，用于 SQL 数据权限过滤。',
       variableName: '变量名',
       variableNamePlaceholder: '如 dept_id',
+      variableType: '类型',
       variableDefaultValue: '默认值',
       variableDefaultValuePlaceholder: '可选',
       addVariable: '添加变量',

@@ -2579,6 +2579,7 @@ export default {
       sysVarDialogTip: 'DataEase に同期するシステム変数をカスタマイズできます。変数は DataEase 側で作成され、SQL レベルのデータ権限フィルタリングに使用されます。',
       variableName: '変数名',
       variableNamePlaceholder: '例: dept_id',
+      variableType: 'タイプ',
       variableDefaultValue: 'デフォルト値',
       variableDefaultValuePlaceholder: '任意',
       addVariable: '変数を追加',

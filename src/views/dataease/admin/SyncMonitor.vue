@@ -101,12 +101,21 @@
         </template>
       </el-alert>
       <el-table :data="sysVarList" border size="small">
-        <el-table-column :label="t('dataease.sync.variableName')" min-width="180">
+        <el-table-column :label="t('dataease.sync.variableName')" min-width="160">
           <template #default="{ row }">
             <el-input v-model="row.name" size="small" :placeholder="t('dataease.sync.variableNamePlaceholder')" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('dataease.sync.variableDefaultValue')" min-width="160">
+        <el-table-column :label="t('dataease.sync.variableType')" width="140">
+          <template #default="{ row }">
+            <el-select v-model="row.type" size="small">
+              <el-option label="text" value="text" />
+              <el-option label="num" value="num" />
+              <el-option label="time" value="time" />
+            </el-select>
+          </template>
+        </el-table-column>
+        <el-table-column :label="t('dataease.sync.variableDefaultValue')" min-width="140">
           <template #default="{ row }">
             <el-input v-model="row.defaultValue" size="small" :placeholder="t('dataease.sync.variableDefaultValuePlaceholder')" />
           </template>
@@ -181,22 +190,21 @@ const sysVarDialogVisible = ref(false)
 const sysVarSyncing = ref(false)
 
 const DEFAULT_SYS_VARS = [
-  { name: 'dept_id', defaultValue: '' },
-  { name: 'data_scope', defaultValue: '' },
-  { name: 'data_scope_dept_ids', defaultValue: '' },
-  { name: 'user_id', defaultValue: '' }
+  { name: 'dept_id', type: 'num', defaultValue: '0' },
+  { name: 'data_scope', type: 'num', defaultValue: '1' },
+  { name: 'data_scope_dept_ids', type: 'text', defaultValue: '-' },
+  { name: 'user_id', type: 'num', defaultValue: '0' }
 ]
 
-const sysVarList = ref<Array<{ name: string; defaultValue: string }>>([])
+const sysVarList = ref<Array<{ name: string; type: string; defaultValue: string }>>([])
 
 const openSysVarDialog = () => {
-  // 每次打开时重置为默认预设，用户可自由增删改
   sysVarList.value = DEFAULT_SYS_VARS.map((v) => ({ ...v }))
   sysVarDialogVisible.value = true
 }
 
 const addSysVar = () => {
-  sysVarList.value.push({ name: '', defaultValue: '' })
+  sysVarList.value.push({ name: '', type: 'text', defaultValue: '' })
 }
 
 const loadLogs = async () => {

@@ -2586,6 +2586,7 @@ export default {
       sysVarDialogTip: 'Customize the system variables to sync to DataEase. Variables will be created in DataEase for SQL-level data permission filtering.',
       variableName: 'Variable Name',
       variableNamePlaceholder: 'e.g. dept_id',
+      variableType: 'Type',
       variableDefaultValue: 'Default Value',
       variableDefaultValuePlaceholder: 'Optional',
       addVariable: 'Add Variable',
