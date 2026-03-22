@@ -88,9 +88,6 @@
             <el-link type="primary" @click="setLoginState(LoginStateEnum.QR_CODE)">
               {{ t('login.btnQRCode') }}
             </el-link>
-            <el-link type="primary" @click="setLoginState(LoginStateEnum.WECHAT_QR_CODE)">
-              {{ t('login.btnWechatQr') }}
-            </el-link>
           </div>
         </el-form-item>
       </el-col>

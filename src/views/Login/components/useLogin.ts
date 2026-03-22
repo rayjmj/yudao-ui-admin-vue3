@@ -6,7 +6,6 @@ export enum LoginStateEnum {
   RESET_PASSWORD,
   MOBILE,
   QR_CODE,
-  WECHAT_QR_CODE,
   SSO
 }
 

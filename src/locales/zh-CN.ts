@@ -2573,7 +2573,16 @@ export default {
       incrementSyncRequestFailed: '增量同步请求失败',
       systemVariablesSyncDone: '系统变量同步完成',
       systemVariablesSyncFailed: '系统变量同步失败，请查看提示',
-      systemVariablesSyncRequestFailed: '系统变量同步请求失败'
+      systemVariablesSyncRequestFailed: '系统变量同步请求失败',
+      sysVarDialogTitle: '配置同步系统变量',
+      sysVarDialogTip: '可自定义要同步到 DataEase 的系统变量。变量将在 DataEase 侧创建，用于 SQL 数据权限过滤。',
+      variableName: '变量名',
+      variableNamePlaceholder: '如 dept_id',
+      variableDefaultValue: '默认值',
+      variableDefaultValuePlaceholder: '可选',
+      addVariable: '添加变量',
+      confirmSync: '确认同步',
+      atLeastOneVariable: '请至少配置一个变量'
     },
     access: {
       accessConfig: '接入配置',

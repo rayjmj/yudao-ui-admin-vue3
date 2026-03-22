@@ -3,7 +3,6 @@ import MobileForm from './MobileForm.vue'
 import LoginFormTitle from './LoginFormTitle.vue'
 import RegisterForm from './RegisterForm.vue'
 import QrCodeForm from './QrCodeForm.vue'
-import WeChatQrCodeForm from './WeChatQrCodeForm.vue'
 import SSOLoginVue from './SSOLogin.vue'
 import ForgetPasswordForm from './ForgetPasswordForm.vue'
 
@@ -13,7 +12,6 @@ export {
   LoginFormTitle,
   RegisterForm,
   QrCodeForm,
-  WeChatQrCodeForm,
   SSOLoginVue,
   ForgetPasswordForm
 }

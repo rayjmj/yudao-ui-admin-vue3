@@ -76,13 +76,6 @@ export const socialAuthRedirect = (type: number, redirectUri: string) => {
   })
 }
 
-/** 微信扫码登录：获取用于生成二维码的授权 URL（需后端实现 /system/auth/wechat-qr-login-url） */
-export const getWechatQrLoginUrl = (redirectUri: string) => {
-  return request.get<{ url: string }>({
-    url: '/system/auth/wechat-qr-login-url',
-    params: { redirectUri }
-  })
-}
 // 获取验证图片以及 token
 export const getCode = (data: any) => {
   return request.postOriginal({ url: 'system/captcha/get', data })

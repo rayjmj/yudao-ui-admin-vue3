@@ -8,7 +8,7 @@
         <el-button @click="doCheck" :loading="checkLoading">{{ t('dataease.sync.connectivityCheck') }}</el-button>
         <el-button @click="doProbe">{{ t('dataease.sync.probeSwitch') }}</el-button>
         <el-button @click="doProbeCreate">{{ t('dataease.sync.probeCreate') }}</el-button>
-        <el-button @click="doSyncSysVariables">{{ t('dataease.sync.syncSystemVariables') }}</el-button>
+        <el-button @click="openSysVarDialog">{{ t('dataease.sync.syncSystemVariables') }}</el-button>
         <el-button type="primary" @click="doFullSync">{{ t('dataease.sync.runFullSync') }}</el-button>
         <el-button type="warning" @click="doIncrementSync">{{ t('dataease.sync.runIncrementSync') }}</el-button>
       </div>
@@ -87,12 +87,53 @@
         @pagination="loadLogs"
       />
     </el-card>
+
+    <!-- 同步系统变量对话框 -->
+    <el-dialog
+      v-model="sysVarDialogVisible"
+      :title="t('dataease.sync.sysVarDialogTitle')"
+      width="600px"
+      :close-on-click-modal="false"
+    >
+      <el-alert type="info" :closable="false" class="mb-12px">
+        <template #default>
+          {{ t('dataease.sync.sysVarDialogTip') }}
+        </template>
+      </el-alert>
+      <el-table :data="sysVarList" border size="small">
+        <el-table-column :label="t('dataease.sync.variableName')" min-width="180">
+          <template #default="{ row }">
+            <el-input v-model="row.name" size="small" :placeholder="t('dataease.sync.variableNamePlaceholder')" />
+          </template>
+        </el-table-column>
+        <el-table-column :label="t('dataease.sync.variableDefaultValue')" min-width="160">
+          <template #default="{ row }">
+            <el-input v-model="row.defaultValue" size="small" :placeholder="t('dataease.sync.variableDefaultValuePlaceholder')" />
+          </template>
+        </el-table-column>
+        <el-table-column :label="t('table.action')" width="80" align="center">
+          <template #default="{ $index }">
+            <el-button link type="danger" size="small" @click="sysVarList.splice($index, 1)">
+              {{ t('action.del') }}
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <el-button class="mt-10px" @click="addSysVar">+ {{ t('dataease.sync.addVariable') }}</el-button>
+      <template #footer>
+        <el-button @click="sysVarDialogVisible = false">{{ t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="sysVarSyncing" @click="doSyncSysVariables">
+          {{ t('dataease.sync.confirmSync') }}
+        </el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script lang="ts" setup>
 import {
   checkDataEaseSync,
+  getDataEaseConfig,
   getDataEaseProbeCreate,
   getDataEaseProbeSwitch,
   getDataEaseSyncLogPage,
@@ -119,6 +160,44 @@ const query = reactive({
   pageNo: 1,
   pageSize: 10
 })
+
+// 动态 orgId，从配置中读取
+const orgDefaultId = ref<string>('1')
+
+const loadConfig = async () => {
+  try {
+    const res = await getDataEaseConfig()
+    const data = (res as any)?.data ?? res
+    if (data?.orgDefaultId != null) {
+      orgDefaultId.value = String(data.orgDefaultId)
+    }
+  } catch (_) {
+    // 加载失败时保持默认值
+  }
+}
+
+// 系统变量对话框
+const sysVarDialogVisible = ref(false)
+const sysVarSyncing = ref(false)
+
+const DEFAULT_SYS_VARS = [
+  { name: 'dept_id', defaultValue: '' },
+  { name: 'data_scope', defaultValue: '' },
+  { name: 'data_scope_dept_ids', defaultValue: '' },
+  { name: 'user_id', defaultValue: '' }
+]
+
+const sysVarList = ref<Array<{ name: string; defaultValue: string }>>([])
+
+const openSysVarDialog = () => {
+  // 每次打开时重置为默认预设，用户可自由增删改
+  sysVarList.value = DEFAULT_SYS_VARS.map((v) => ({ ...v }))
+  sysVarDialogVisible.value = true
+}
+
+const addSysVar = () => {
+  sysVarList.value.push({ name: '', defaultValue: '' })
+}
 
 const loadLogs = async () => {
   loading.value = true
@@ -158,7 +237,7 @@ const doCheck = async () => {
 
 const doProbe = async () => {
   try {
-    const res = await getDataEaseProbeSwitch({ orgId: '1' })
+    const res = await getDataEaseProbeSwitch({ orgId: orgDefaultId.value })
     probeResult.value = { ...((res as any)?.data ?? res), probeType: 'switch' }
     ElMessage.success(
       probeResult.value?.success ? t('dataease.sync.probeSwitchSuccess') : t('dataease.sync.probeSwitchFailed')
@@ -171,7 +250,7 @@ const doProbe = async () => {
 
 const doProbeCreate = async () => {
   try {
-    const res = await getDataEaseProbeCreate({ orgId: '1' })
+    const res = await getDataEaseProbeCreate({ orgId: orgDefaultId.value })
     probeResult.value = { ...((res as any)?.data ?? res), probeType: 'create' }
     ElMessage.success(
       probeResult.value?.success ? t('dataease.sync.probeCreateSuccess') : t('dataease.sync.probeCreateFailed')
@@ -206,32 +285,37 @@ const doIncrementSync = async () => {
 
 const formatCreatedIds = (ids: Record<string, string>) => {
   if (!ids || !Object.keys(ids).length) return ''
-  const m: Record<string, string> = {
-    dept_id: 'dept-id-variable-id',
-    data_scope: 'data-scope-variable-id',
-    data_scope_dept_ids: 'data-scope-dept-ids-variable-id',
-    user_id: 'user-id-variable-id'
-  }
   return Object.entries(ids)
-    .map(([name, id]) => `  ${m[name] || name}: '${id}'`)
+    .map(([name, id]) => `  ${name}: '${id}'`)
     .join('\n')
 }
 
 const doSyncSysVariables = async () => {
+  // 过滤掉空变量名
+  const variables = sysVarList.value.filter((v) => v.name.trim())
+  if (!variables.length) {
+    ElMessage.warning(t('dataease.sync.atLeastOneVariable'))
+    return
+  }
+  sysVarSyncing.value = true
   try {
-    const res = await syncDataEaseSystemVariables()
+    const res = await syncDataEaseSystemVariables({ variables })
     const data = (res as any)?.data ?? res
     sysVarResult.value = data
     ElMessage.success(
       data?.success ? t('dataease.sync.systemVariablesSyncDone') : t('dataease.sync.systemVariablesSyncFailed')
     )
+    sysVarDialogVisible.value = false
   } catch (e: any) {
     ElMessage.error(e?.message || t('dataease.sync.systemVariablesSyncRequestFailed'))
     sysVarResult.value = { success: false, message: e?.message }
+  } finally {
+    sysVarSyncing.value = false
   }
 }
 
 onMounted(() => {
+  loadConfig()
   doCheck().catch((e) => ElMessage.error(e?.message || t('dataease.sync.loadFailed')))
 })
 </script>

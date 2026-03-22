@@ -2574,7 +2574,16 @@ export default {
       incrementSyncRequestFailed: '増分同期リクエストに失敗しました',
       systemVariablesSyncDone: 'システム変数を同期しました',
       systemVariablesSyncFailed: 'システム変数の同期に失敗しました。ヒントを確認してください',
-      systemVariablesSyncRequestFailed: 'システム変数同期リクエストに失敗しました'
+      systemVariablesSyncRequestFailed: 'システム変数同期リクエストに失敗しました',
+      sysVarDialogTitle: '同期するシステム変数の設定',
+      sysVarDialogTip: 'DataEase に同期するシステム変数をカスタマイズできます。変数は DataEase 側で作成され、SQL レベルのデータ権限フィルタリングに使用されます。',
+      variableName: '変数名',
+      variableNamePlaceholder: '例: dept_id',
+      variableDefaultValue: 'デフォルト値',
+      variableDefaultValuePlaceholder: '任意',
+      addVariable: '変数を追加',
+      confirmSync: '同期を実行',
+      atLeastOneVariable: '少なくとも1つの変数を設定してください'
     },
     access: {
       accessConfig: 'アクセス設定',

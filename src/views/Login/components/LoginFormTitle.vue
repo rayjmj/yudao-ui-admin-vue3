@@ -19,7 +19,6 @@ const getFormTitle = computed(() => {
     [LoginStateEnum.REGISTER]: t('sys.login.signUpFormTitle'),
     [LoginStateEnum.MOBILE]: t('sys.login.mobileSignInFormTitle'),
     [LoginStateEnum.QR_CODE]: t('sys.login.qrSignInFormTitle'),
-    [LoginStateEnum.WECHAT_QR_CODE]: t('sys.login.wechatQrSignInFormTitle'),
     [LoginStateEnum.SSO]: t('sys.login.ssoFormTitle')
   }
   return titleObj[unref(getLoginState)] ?? t('sys.login.signInFormTitle')

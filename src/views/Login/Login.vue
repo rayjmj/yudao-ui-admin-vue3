@@ -55,8 +55,6 @@
             <MobileForm class="mx-auto w-full max-w-[380px] h-auto p-20px lt-xl:(rounded-3xl light:bg-white)" />
             <!-- 二维码登录 -->
             <QrCodeForm class="mx-auto w-full max-w-[380px] h-auto p-20px lt-xl:(rounded-3xl light:bg-white)" />
-            <!-- 微信扫码登录 -->
-            <WeChatQrCodeForm class="mx-auto w-full max-w-[380px] h-auto p-20px lt-xl:(rounded-3xl light:bg-white)" />
             <!-- 注册 -->
             <RegisterForm class="mx-auto w-full max-w-[380px] h-auto p-20px lt-xl:(rounded-3xl light:bg-white)" />
             <!-- 三方登录 -->
@@ -81,7 +79,6 @@ import {
   LoginForm,
   MobileForm,
   QrCodeForm,
-  WeChatQrCodeForm,
   RegisterForm,
   SSOLoginVue,
   ForgetPasswordForm

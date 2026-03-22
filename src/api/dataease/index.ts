@@ -152,7 +152,15 @@ export const runDataEaseIncrementSync = () => {
   })
 }
 
-/** 同步系统变量：在 DataEase 创建 dept_id、data_scope、data_scope_dept_ids、user_id */
+/** 同步系统变量请求 */
+export interface DataEaseSysVariablesSyncReqVO {
+  variables?: Array<{
+    name: string
+    defaultValue?: string
+  }>
+}
+
+/** 同步系统变量响应 */
 export interface DataEaseSysVariablesSyncRespVO {
   success: boolean
   message: string
@@ -160,9 +168,10 @@ export interface DataEaseSysVariablesSyncRespVO {
   existingVariableNames: string[]
 }
 
-export const syncDataEaseSystemVariables = () => {
+export const syncDataEaseSystemVariables = (data?: DataEaseSysVariablesSyncReqVO) => {
   return request.post<DataEaseSysVariablesSyncRespVO>({
-    url: '/system/dataease/sync/sys-variables'
+    url: '/system/dataease/sync/sys-variables',
+    data: data || {}
   })
 }
 

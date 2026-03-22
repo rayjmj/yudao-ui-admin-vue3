@@ -2581,7 +2581,16 @@ export default {
       incrementSyncRequestFailed: 'Incremental sync request failed',
       systemVariablesSyncDone: 'System variables synced',
       systemVariablesSyncFailed: 'System variables sync failed, see hint',
-      systemVariablesSyncRequestFailed: 'System variables sync request failed'
+      systemVariablesSyncRequestFailed: 'System variables sync request failed',
+      sysVarDialogTitle: 'Configure System Variables to Sync',
+      sysVarDialogTip: 'Customize the system variables to sync to DataEase. Variables will be created in DataEase for SQL-level data permission filtering.',
+      variableName: 'Variable Name',
+      variableNamePlaceholder: 'e.g. dept_id',
+      variableDefaultValue: 'Default Value',
+      variableDefaultValuePlaceholder: 'Optional',
+      addVariable: 'Add Variable',
+      confirmSync: 'Confirm Sync',
+      atLeastOneVariable: 'Please configure at least one variable'
     },
     access: {
       accessConfig: 'Access config',
