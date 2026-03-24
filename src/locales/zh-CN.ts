@@ -985,7 +985,7 @@ export default {
       inheritTip: '子文件夹将自动继承父文件夹的权限',
       nameRequired: '文件夹名称不能为空',
       nameLengthLimit: '文件夹名称长度需在 1-50 个字符之间',
-      nameInvalid: '文件夹名称不能包含 \\\\ / : * ? " < > |',
+      nameInvalid: "文件夹名称不能包含 \\\\ / : * ? \" < > {'|'}",
       visibleUserRequired: '请至少选择一个用户',
       createSuccess: '创建成功',
       renameSuccess: '重命名成功',
