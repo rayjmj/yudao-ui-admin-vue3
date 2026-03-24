@@ -192,7 +192,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useCloudTransferStore } from '@/store/modules/cloudTransfer'
 import * as CloudFileApi from '@/api/infra/cloud/file'
 import { formatFileSize } from '@/utils/cloudDrive/constants'
@@ -208,6 +208,11 @@ const { t } = useI18n()
 const transferStore = useCloudTransferStore()
 const subTab = ref<'download' | 'upload'>('download')
 const searchKeyword = ref('')
+
+// 页面挂载时从后端加载历史记录
+onMounted(() => {
+  transferStore.loadHistory()
+})
 
 const getExtension = (name: string) => {
   const parts = name.split('.')
