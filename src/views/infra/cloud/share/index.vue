@@ -66,7 +66,7 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('cloud.shareManage.columnViewDownload')" width="100">
+      <el-table-column :label="t('cloud.shareManage.columnViewDownload')" width="140">
         <template #default="{ row }">
           {{ row.viewCount }} / {{ row.downloadCount }}
         </template>
