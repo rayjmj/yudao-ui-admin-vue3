@@ -1010,6 +1010,9 @@ export default {
       deleteSuccess: '删除成功'
     },
     recycle: {
+      searchLabel: '名称',
+      searchPlaceholder: '请输入文件名/文件夹名',
+      spaceTypeLabel: '空间类型',
       spacePersonal: '个人网盘',
       spaceDept: '部门网盘',
       spaceEnterprise: '企业网盘',
@@ -1103,6 +1106,8 @@ export default {
       copyAllSuccess: '已复制到剪贴板'
     },
     shareManage: {
+      resourceName: '资源名称',
+      resourceNamePlaceholder: '请输入文件名/文件夹名',
       status: '状态',
       searchStatusPlaceholder: '全部',
       search: '搜索',

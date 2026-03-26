@@ -1011,6 +1011,9 @@ export default {
       deleteSuccess: '削除に成功しました'
     },
     recycle: {
+      searchLabel: '名前',
+      searchPlaceholder: 'ファイル名/フォルダ名を入力',
+      spaceTypeLabel: 'スペースタイプ',
       spacePersonal: '個人ドライブ',
       spaceDept: '部門ドライブ',
       spaceEnterprise: '企業ドライブ',
@@ -1104,6 +1107,8 @@ export default {
       copyAllSuccess: 'クリップボードにコピーしました'
     },
     shareManage: {
+      resourceName: 'リソース名',
+      resourceNamePlaceholder: 'ファイル名/フォルダ名を入力',
       status: '状態',
       searchStatusPlaceholder: 'すべて',
       search: '検索',

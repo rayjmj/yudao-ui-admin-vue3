@@ -1,7 +1,16 @@
 <template>
   <ContentWrap>
     <!-- 搜索 -->
-    <el-form :model="queryParams" ref="queryFormRef" :inline="true" class="search-form">
+    <el-form :model="queryParams" ref="queryFormRef" :inline="true" class="-mb-15px">
+      <el-form-item :label="t('cloud.shareManage.resourceName')" prop="resourceName">
+        <el-input
+          v-model="queryParams.resourceName"
+          :placeholder="t('cloud.shareManage.resourceNamePlaceholder')"
+          clearable
+          style="width: 200px"
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
       <el-form-item :label="t('cloud.shareManage.status')" prop="status">
         <el-select v-model="queryParams.status" :placeholder="t('cloud.shareManage.searchStatusPlaceholder')" clearable style="width: 120px">
           <el-option
@@ -19,22 +28,18 @@
         <el-button @click="resetQuery">
           <Icon icon="ep:refresh" class="mr-5px" /> {{ t('cloud.shareManage.reset') }}
         </el-button>
+        <el-button
+          type="danger"
+          :disabled="selectedIds.length === 0"
+          @click="handleBatchCancel"
+        >
+          <Icon icon="ep:close" class="mr-5px" /> {{ t('cloud.shareManage.batchCancel') }}
+        </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <ContentWrap>
-    <!-- 操作按钮 -->
-    <div class="mb-16px">
-      <el-button
-        type="danger"
-        :disabled="selectedIds.length === 0"
-        @click="handleBatchCancel"
-      >
-        <Icon icon="ep:close" class="mr-5px" /> {{ t('cloud.shareManage.batchCancel') }}
-      </el-button>
-    </div>
-
     <!-- 分享列表 -->
     <el-table
       v-loading="loading"
@@ -167,7 +172,8 @@ const { copy } = useClipboard()
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 20,
-  status: undefined
+  status: undefined,
+  resourceName: undefined
 })
 const queryFormRef = ref<InstanceType<typeof ElForm>>()
 

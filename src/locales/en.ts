@@ -1012,6 +1012,9 @@ export default {
       deleteSuccess: 'Deleted successfully'
     },
     recycle: {
+      searchLabel: 'Name',
+      searchPlaceholder: 'Enter file/folder name',
+      spaceTypeLabel: 'Space type',
       spacePersonal: 'Personal Drive',
       spaceDept: 'Department Drive',
       spaceEnterprise: 'Enterprise Drive',
@@ -1105,6 +1108,8 @@ export default {
       copyAllSuccess: 'Copied to clipboard'
     },
     shareManage: {
+      resourceName: 'Resource name',
+      resourceNamePlaceholder: 'Enter file/folder name',
       status: 'Status',
       searchStatusPlaceholder: 'All',
       search: 'Search',

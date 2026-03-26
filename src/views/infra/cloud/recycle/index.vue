@@ -1,52 +1,55 @@
 <template>
   <ContentWrap>
-    <!-- 空间类型切换 -->
-    <div class="space-tabs mb-16px">
-      <el-radio-group v-model="spaceType" @change="handleSpaceTypeChange">
-        <el-radio-button :value="SPACE_TYPE.PERSONAL">
-          {{ t('cloud.recycle.spacePersonal') }}
-        </el-radio-button>
-        <el-radio-button :value="SPACE_TYPE.DEPARTMENT">
-          {{ t('cloud.recycle.spaceDept') }}
-        </el-radio-button>
-        <el-radio-button :value="SPACE_TYPE.ENTERPRISE">
-          {{ t('cloud.recycle.spaceEnterprise') }}
-        </el-radio-button>
-      </el-radio-group>
-    </div>
+    <!-- 搜索 -->
+    <el-form :model="queryParams" ref="queryFormRef" :inline="true" class="-mb-15px">
+      <el-form-item :label="t('cloud.recycle.searchLabel')" prop="resourceName">
+        <el-input
+          v-model="queryParams.resourceName"
+          :placeholder="t('cloud.recycle.searchPlaceholder')"
+          clearable
+          style="width: 200px"
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item :label="t('cloud.recycle.spaceTypeLabel')" prop="spaceType">
+        <el-select v-model="spaceType" style="width: 140px">
+          <el-option :label="t('cloud.recycle.spacePersonal')" :value="SPACE_TYPE.PERSONAL" />
+          <el-option :label="t('cloud.recycle.spaceDept')" :value="SPACE_TYPE.DEPARTMENT" />
+          <el-option :label="t('cloud.recycle.spaceEnterprise')" :value="SPACE_TYPE.ENTERPRISE" />
+        </el-select>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="handleQuery">
+          <Icon icon="ep:search" class="mr-5px" /> {{ t('cloud.shareManage.search') }}
+        </el-button>
+        <el-button @click="resetQuery">
+          <Icon icon="ep:refresh" class="mr-5px" /> {{ t('cloud.shareManage.reset') }}
+        </el-button>
+        <el-button
+          type="primary"
+          :disabled="selectedItems.length === 0"
+          @click="handleBatchRestore"
+        >
+          <Icon icon="ep:refresh-left" class="mr-5px" />
+          {{ t('cloud.recycle.restoreSelected') }}
+        </el-button>
+        <el-button
+          type="danger"
+          :disabled="selectedItems.length === 0"
+          @click="handleBatchPermanentDelete"
+        >
+          <Icon icon="ep:delete" class="mr-5px" />
+          {{ t('cloud.recycle.deleteSelected') }}
+        </el-button>
+        <el-button type="danger" plain @click="handleClearRecycle">
+          <Icon icon="ep:delete-filled" class="mr-5px" />
+          {{ t('cloud.recycle.clear') }}
+        </el-button>
+      </el-form-item>
+    </el-form>
+  </ContentWrap>
 
-    <!-- 操作按钮 -->
-    <div class="action-bar mb-16px">
-      <el-button
-        type="primary"
-        :disabled="selectedItems.length === 0"
-        @click="handleBatchRestore"
-      >
-        <Icon icon="ep:refresh-left" class="mr-5px" />
-        {{ t('cloud.recycle.restoreSelected') }}
-      </el-button>
-      <el-button
-        type="danger"
-        :disabled="selectedItems.length === 0"
-        @click="handleBatchPermanentDelete"
-      >
-        <Icon icon="ep:delete" class="mr-5px" />
-        {{ t('cloud.recycle.deleteSelected') }}
-      </el-button>
-      <el-button type="danger" plain @click="handleClearRecycle">
-        <Icon icon="ep:delete-filled" class="mr-5px" />
-        {{ t('cloud.recycle.clear') }}
-      </el-button>
-      <span class="stats-info" v-if="recycleStats">
-        {{
-          t('cloud.recycle.stats', {
-            count: recycleStats.count,
-            size: formatFileSize(recycleStats.size)
-          })
-        }}
-      </span>
-    </div>
-
+  <ContentWrap>
     <!-- 回收站列表 -->
     <el-table
       v-loading="loading"
@@ -133,7 +136,7 @@
 
 <script lang="ts" setup>
 import { ref, reactive, onMounted } from 'vue'
-import { ElMessageBox } from 'element-plus'
+import { ElMessageBox, ElForm } from 'element-plus'
 import type { CloudRecycleItemVO } from '@/api/infra/cloud/types'
 import * as CloudRecycleApi from '@/api/infra/cloud/recycle'
 import { SPACE_TYPE, RESOURCE_TYPE, formatFileSize } from '@/utils/cloudDrive/constants'
@@ -151,17 +154,16 @@ const spaceType = ref(SPACE_TYPE.PERSONAL)
 // 查询参数
 const queryParams = reactive({
   pageNo: 1,
-  pageSize: 20
+  pageSize: 20,
+  resourceName: undefined as string | undefined
 })
+const queryFormRef = ref<InstanceType<typeof ElForm>>()
 
 // 列表数据
 const loading = ref(false)
 const list = ref<CloudRecycleItemVO[]>([])
 const total = ref(0)
 const selectedItems = ref<CloudRecycleItemVO[]>([])
-
-// 统计信息
-const recycleStats = ref<{ count: number; size: number } | null>(null)
 
 // 获取扩展名
 const getExtension = (name: string) => {
@@ -174,35 +176,28 @@ const getList = async () => {
   loading.value = true
   try {
     const data = await CloudRecycleApi.getCloudRecycleList({
-      spaceType: spaceType.value
+      spaceType: spaceType.value,
+      resourceName: queryParams.resourceName
     })
     list.value = data || []
     total.value = data?.length || 0
-    // 从列表数据计算统计信息
-    updateStats()
   } finally {
     loading.value = false
   }
 }
 
-// 从列表数据计算统计信息
-const updateStats = () => {
-  if (list.value.length === 0) {
-    recycleStats.value = null
-    return
-  }
-  const totalSize = list.value.reduce((sum, item) => sum + (item.size || 0), 0)
-  recycleStats.value = {
-    count: list.value.length,
-    size: totalSize
-  }
-}
-
-// 空间类型变化
-const handleSpaceTypeChange = () => {
+// 搜索
+const handleQuery = () => {
   queryParams.pageNo = 1
   selectedItems.value = []
   getList()
+}
+
+// 重置
+const resetQuery = () => {
+  queryFormRef.value?.resetFields()
+  spaceType.value = SPACE_TYPE.PERSONAL
+  handleQuery()
 }
 
 // 选择变化
@@ -340,25 +335,6 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-.space-tabs {
-  .el-radio-group {
-    display: flex;
-    gap: 0;
-  }
-}
-
-.action-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  .stats-info {
-    margin-left: auto;
-    font-size: 13px;
-    color: var(--el-text-color-secondary);
-  }
-}
-
 .file-name-cell {
   display: flex;
   align-items: center;
