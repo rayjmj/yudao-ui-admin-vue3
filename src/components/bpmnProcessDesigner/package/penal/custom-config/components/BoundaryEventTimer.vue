@@ -132,7 +132,6 @@ const resetElement = () => {
       const timeStr = eventDefinition.value.timeCycle.body
       const maxRemindCountStr = timeStr.split('/')[0]
       const timeDurationStr = timeStr.split('/')[1]
-      console.log(maxRemindCountStr)
       maxRemindCount.value = parseInt(maxRemindCountStr.slice(1))
       timeDuration.value = parseInt(timeDurationStr.slice(2, timeDurationStr.length - 1))
       timeUnit.value = convertTimeUnit(timeDurationStr.slice(timeDurationStr.length - 1))

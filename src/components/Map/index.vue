@@ -93,11 +93,8 @@ const loadMap = () => {
     // TODO @super：这里加一行注释
     if (props.clickMap) {
       state.map.addEventListener('click', (e: any) => {
-        console.log(e)
         const point = e.latlng
-        console.log(point)
         state.lonLat = point.lng + ',' + point.lat
-        console.log(state.lonLat)
         regeoCode(state.lonLat)
       })
     }

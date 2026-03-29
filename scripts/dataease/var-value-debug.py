@@ -167,7 +167,7 @@ def main():
     print("\n=== 说明 ===")
     print("数据库存的是【变量 ID】正确，过滤时：变量 ID 标识 dept_id/data_scope 等，")
     print("全量同步时按用户传具体值（如 dept_id=123）。编辑页空白是因变量下没有「变量值」记录。")
-    print("若某接口返回 code:0，可将该路径配到芋道或修 DataEaseNativeSyncHelper 的 PATH_SYS_VARIABLE_VALUE_ADD。")
+    print("若某接口返回 code:0，可将该路径配或修 DataEaseNativeSyncHelper 的 PATH_SYS_VARIABLE_VALUE_ADD。")
 
 
 if __name__ == "__main__":

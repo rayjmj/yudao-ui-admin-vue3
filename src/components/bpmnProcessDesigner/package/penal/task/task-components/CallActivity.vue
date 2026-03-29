@@ -176,7 +176,6 @@ const otherExtensionList = ref()
 
 const initCallActivity = () => {
   bpmnElement.value = bpmnInstances().bpmnElement
-  console.log(bpmnElement.value.businessObject, 'callActivity')
 
   // 初始化所有配置项
   Object.keys(formData.value).forEach((key) => {

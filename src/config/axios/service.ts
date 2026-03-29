@@ -114,7 +114,6 @@ service.interceptors.request.use(
   },
   (error: AxiosError) => {
     // Do something with request error
-    console.log(error) // for debug
     return Promise.reject(error)
   }
 )
@@ -223,7 +222,6 @@ service.interceptors.response.use(
     } else if (code !== 200) {
       if (msg === '无效的刷新令牌') {
         // hard coding：忽略这个提示，直接登出
-        console.log(msg)
         return handleAuthorized()
       } else {
         ElNotification.error({ title: msg })
@@ -234,7 +232,6 @@ service.interceptors.response.use(
     }
   },
   (error: AxiosError) => {
-    console.log('err' + error) // for debug
     let { message } = error
     const { t } = useI18n()
     if (message === 'Network Error') {

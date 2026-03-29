@@ -138,16 +138,12 @@ const editorConfig = computed((): IEditorConfig => {
             return file
           },
           // 上传进度的回调函数
-          onProgress(progress: number) {
-            // progress 是 0-100 的数字
-            console.log('progress', progress)
+          onProgress(_progress: number) {
           },
-          onSuccess(file: File, res: any) {
-            console.log('onSuccess', file, res)
+          onSuccess(_file: File, _res: any) {
           },
           onFailed(file: File, res: any) {
             alert(res.message)
-            console.log('onFailed', file, res)
           },
           onError(file: File, err: any, res: any) {
             alert(err.message)
@@ -186,16 +182,12 @@ const editorConfig = computed((): IEditorConfig => {
             return file
           },
           // 上传进度的回调函数
-          onProgress(progress: number) {
-            // progress 是 0-100 的数字
-            console.log('progress', progress)
+          onProgress(_progress: number) {
           },
-          onSuccess(file: File, res: any) {
-            console.log('onSuccess', file, res)
+          onSuccess(_file: File, _res: any) {
           },
           onFailed(file: File, res: any) {
             alert(res.message)
-            console.log('onFailed', file, res)
           },
           onError(file: File, err: any, res: any) {
             alert(err.message)

@@ -152,7 +152,6 @@ const openForm = (type: string, id?: number) => {
       type
     }
   }
-  console.log(typeof id)
   // 表单新建的时候id传的是event需要排除
   if (typeof id === 'number' || typeof id === 'string') {
     toRouter.query.id = id

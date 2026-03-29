@@ -1,4 +1,4 @@
-# 芋道管理后台（Vue3 Web 前端）
+# 管理后台（Vue3 Web 前端）
 
 基于 **Vue 3 + Vite + Element Plus + TypeScript** 的企业管理后台前端，与 [yudao-cloud](https://github.com/YunaiV/ruoyi-vue-pro) 后端对接。涵盖系统管理、BPM 审批工作流、考勤、IM 即时通讯、会议、CRM、ERP、AI 大模型、数据报表等功能模块。
 

@@ -54,7 +54,6 @@ provide('currentSong', currentSong)
  *@Date: 2024-06-27 17:06:44
 */
 function generateMusic (formData: Recordable) {
-  console.log(formData);
   loading.value = true
   setTimeout(() => {
     mySongList.value = Array.from({ length: 20 }, (_, index) => {

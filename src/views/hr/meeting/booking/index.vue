@@ -437,7 +437,6 @@ const loadRoomsAndBookings = async () => {
             list = raw.list
           }
           map[r.id] = list
-          console.log(`[会议室${r.id}] ${dateStr} 预约数据:`, list)
           if (list.length > 0 && (list[0].startTime === 0 || list[0].endTime === 0)) {
             console.error('⚠️⚠️⚠️ 后端数据错误：时间字段为 0！这是后端问题，需要后端修复！', list[0])
           }
@@ -562,8 +561,6 @@ async function submitBook() {
     return
   }
   
-  console.log('submit booking params:', { roomId: v.roomId, title: v.title, startTime: startStr, endTime: endStr })
-  
   // 转换为时间戳（毫秒）- 后端期望接收时间戳格式
   const startTimestamp = startTime.getTime()
   const endTimestamp = new Date(endStr).getTime()
@@ -581,9 +578,7 @@ async function submitBook() {
       endTime: endTimestamp,      // 发送时间戳
       remark: v.remark?.trim() || undefined
     }
-    console.log('create booking payload:', payload)
-    const result = await MeetingBookingApi.create(payload)
-    console.log('create booking success:', result)
+    await MeetingBookingApi.create(payload)
     message.success(t('hr.meeting.booking.success'))
     bookDialogVisible.value = false
     await loadRoomsAndBookings()
@@ -646,19 +641,6 @@ const getListMine = async () => {
   loadingMine.value = true
   try {
     const data = await MeetingBookingApi.getMyPage(queryParamsMine)
-    console.log('【我的预约】API 返回:', data)
-    if (data?.list?.length > 0) {
-      const first = data.list[0]
-      console.log('【我的预约】第一条记录:', first)
-      if (!first.startTime || !first.endTime) {
-        console.error('⚠️ 警告：预约记录缺少时间字段！', {
-          id: first.id,
-          startTime: first.startTime,
-          endTime: first.endTime,
-          完整记录: first
-        })
-      }
-    }
     listMine.value = data?.list ?? []
     totalMine.value = data?.total ?? 0
   } finally {

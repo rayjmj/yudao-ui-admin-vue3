@@ -103,7 +103,6 @@ const openAttributesForm = (attr, index) => {
   })
 }
 const removeAttributes = (attr, index) => {
-  console.log(attr, 'attr')
   ElMessageBox.confirm('确认移除该属性吗？', '提示', {
     confirmButtonText: '确 认',
     cancelButtonText: '取 消'
@@ -121,7 +120,6 @@ const removeAttributes = (attr, index) => {
     .catch(() => console.info('操作取消'))
 }
 const saveAttribute = () => {
-  console.log(propertyForm.value, 'propertyForm.value')
   const { name, value } = propertyForm.value
   if (editingPropertyIndex.value !== -1) {
     bpmnInstances().modeling.updateModdleProperties(

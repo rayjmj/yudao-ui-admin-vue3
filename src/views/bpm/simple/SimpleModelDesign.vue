@@ -30,7 +30,6 @@ const designerRef = ref()
 
 // 修改成功回调
 const handleSuccess = (data?: any) => {
-  console.info('handleSuccess', data)
   if (data) {
     emit('success', data)
   }

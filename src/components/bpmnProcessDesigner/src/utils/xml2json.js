@@ -33,13 +33,11 @@ function xml2json(xml) {
     }
     return obj
   } catch (e) {
-    console.log(e.message)
   }
 }
 
 function xmlObj2json(xml) {
   const xmlObj = xmlStr2XmlObj(xml)
-  console.log(xmlObj)
   let jsonObj = {}
   if (xmlObj.childNodes.length > 0) {
     jsonObj = xml2json(xmlObj)

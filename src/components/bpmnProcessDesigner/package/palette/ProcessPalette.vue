@@ -15,16 +15,12 @@ const addTask = (event, options: any = {}) => {
   const ElementFactory = bpmnInstances().elementFactory
   const create = bpmnInstances().modeler.get('create')
 
-  console.log(ElementFactory, create)
-
   const shape = ElementFactory.createShape(assign({ type: 'bpmn:UserTask' }, options))
 
   if (options) {
     shape.businessObject.di.isExpanded = options.isExpanded
   }
 
-  console.log(event, 'event')
-  console.log(shape, 'shape')
   create.start(event, shape)
 }
 </script>

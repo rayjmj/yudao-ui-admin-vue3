@@ -264,9 +264,6 @@ const loadEmbed = async () => {
       const container = document.getElementById('dataease-embed-container')
       if (container) {
         const rect = container.getBoundingClientRect()
-        if (import.meta.env.DEV) {
-          console.log('[DataEase DIV] 设计尺寸:', designWidth.value, 'x', designHeight.value, 'scale:', scale.value)
-        }
         if (rect.width < 10 || rect.height < 10) {
           console.warn('[DataEase DIV] 容器尺寸过小，请检查父级布局')
         }

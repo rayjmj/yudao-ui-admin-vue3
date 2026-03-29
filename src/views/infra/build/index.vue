@@ -156,7 +156,6 @@ const highlightedCode = (code: string) => {
   if (formType.value === 2) {
     language = 'xml'
   }
-  // debugger
   if (!isString(code)) {
     code = JSON.stringify(code, null, 2)
   }

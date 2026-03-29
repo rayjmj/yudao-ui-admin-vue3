@@ -57,9 +57,6 @@ const rules = reactive({
 
 const bpmnInstances = () => (window as any)?.bpmnInstances
 const resetBaseInfo = () => {
-  console.log(window, 'window')
-  console.log(bpmnElement.value, 'bpmnElement')
-
   bpmnElement.value = bpmnInstances()?.bpmnElement
   // console.log(bpmnElement.value, 'resetBaseInfo11111111111')
   elementBaseInfo.value = bpmnElement.value.businessObject
@@ -75,10 +72,8 @@ const handleKeyUpdate = (value) => {
     return
   }
   if (!value.match(/[a-zA-Z_][\-_.0-9a-zA-Z$]*/)) {
-    console.log('key 不满足 XML NCName 规则，所以不进行赋值')
     return
   }
-  console.log('key 满足 XML NCName 规则，所以进行赋值')
 
   // 在 BPMN 的 XML 中，流程标识 key，其实对应的是 id 节点
   elementBaseInfo.value['id'] = value
@@ -88,7 +83,6 @@ const handleKeyUpdate = (value) => {
   }, 100)
 }
 const handleNameUpdate = (value) => {
-  console.log(elementBaseInfo, 'elementBaseInfo')
   if (!value) {
     return
   }
@@ -104,7 +98,6 @@ const handleNameUpdate = (value) => {
 // this.updateBaseInfo('documentation');
 // }
 const updateBaseInfo = (key) => {
-  console.log(key, 'key')
   // 触发 elementBaseInfo 对应的字段
   const attrObj = Object.create(null)
   // console.log(attrObj, 'attrObj')
@@ -118,16 +111,11 @@ const updateBaseInfo = (key) => {
   needProps.value = { ...elementBaseInfo.value, ...needProps.value }
 
   if (key === 'id') {
-    // console.log('jinru')
-    console.log(window, 'window')
-    console.log(bpmnElement.value, 'bpmnElement')
-    console.log(toRaw(bpmnElement.value), 'bpmnElement')
     bpmnInstances().modeling.updateProperties(toRaw(bpmnElement.value), {
       id: elementBaseInfo.value[key],
       di: { id: `${elementBaseInfo.value[key]}_di` }
     })
   } else {
-    console.log(attrObj, 'attrObj')
     bpmnInstances().modeling.updateProperties(toRaw(bpmnElement.value), attrObj)
   }
 }

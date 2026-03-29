@@ -163,9 +163,7 @@ const handleRemove = (file: UploadFile) => {
     emitUpdateModelValue()
   }
 }
-const handlePreview: UploadProps['onPreview'] = (uploadFile) => {
-  console.log(uploadFile)
-}
+const handlePreview: UploadProps['onPreview'] = (_uploadFile) => {}
 
 // 监听模型绑定值变动
 watch(

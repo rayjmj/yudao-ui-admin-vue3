@@ -171,7 +171,6 @@ const unwatchBpmn = watch(
   async () => {
     // 避免加载时 流程图 并未加载完成
     if (!props.bpmnModeler) {
-      console.log('缺少props.bpmnModeler')
       return
     }
 
@@ -200,7 +199,6 @@ const getActiveElement = () => {
   // 初始第一个选中元素 bpmn:Process
   initFormOnChanged(null)
   props.bpmnModeler.on('import.done', (e) => {
-    console.log(e, 'eeeee')
     initFormOnChanged(null)
   })
   // 监听选择事件，修改当前激活的元素以及表单
@@ -228,14 +226,6 @@ const initFormOnChanged = (element) => {
   if (!activatedElement) return
 
   try {
-    console.log(`
-                ----------
-        select element changed:
-                  id:  ${activatedElement.id}
-                type:  ${activatedElement.businessObject.$type}
-                ----------
-                `)
-    console.log('businessObject: ', activatedElement.businessObject)
     bpmnInstances().bpmnElement = activatedElement
     bpmnElement.value = activatedElement
     elementId.value = activatedElement.id

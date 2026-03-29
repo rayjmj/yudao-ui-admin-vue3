@@ -442,7 +442,6 @@ const removeFieldOptionItem = (option, index, type) => {
 }
 // 移除 字段
 const removeField = (field, index) => {
-  console.log(field, 'field')
   fieldList.value.splice(index, 1)
   formData.value.fields.splice(index, 1)
   updateElementExtensions()

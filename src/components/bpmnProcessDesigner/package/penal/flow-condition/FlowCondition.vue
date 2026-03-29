@@ -179,7 +179,6 @@ onBeforeUnmount(() => {
 watch(
   () => props.businessObject,
   (val) => {
-    console.log(val, 'val')
     nextTick(() => {
       resetFlowCondition()
     })
