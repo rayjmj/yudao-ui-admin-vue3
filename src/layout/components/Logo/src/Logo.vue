@@ -62,13 +62,13 @@ watch(
       :class="[
         prefixCls,
         layout !== 'classic' ? `${prefixCls}__Top` : '',
-        'flex !h-[var(--logo-height)] items-center cursor-pointer pl-8px relative decoration-none overflow-hidden'
+        'flex !h-[var(--logo-height)] items-center cursor-pointer pl-20px relative decoration-none overflow-hidden'
       ]"
       to="/"
     >
       <img
-        class="h-[calc(var(--logo-height)-10px)] w-[calc(var(--logo-height)-10px)]"
-        src="@/assets/imgs/iot/device.png"
+        class="h-[calc(var(--logo-height)-18px)] w-[calc(var(--logo-height)-18px)] rounded-full"
+        src="@/assets/imgs/logo.png"
       />
       <div
         v-if="show"
