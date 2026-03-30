@@ -2319,7 +2319,9 @@ export default {
         dateEndPlaceholder: 'End date',
         exportFileName: 'AttendanceRecord.xls',
         sourceApp: 'App',
-        sourceMachine: 'Machine'
+        sourceMachine: 'Machine',
+        sourceCorrection: 'Correction',
+        sourceSystem: 'System'
       },
       /** Daily attendance */
       daily: {

@@ -2312,7 +2312,9 @@ export default {
         dateEndPlaceholder: '終了日',
         exportFileName: '勤怠記録.xls',
         sourceApp: 'アプリ',
-        sourceMachine: '打刻機'
+        sourceMachine: '打刻機',
+        sourceCorrection: '補正',
+        sourceSystem: 'システム'
       },
       /** Daily attendance */
       daily: {

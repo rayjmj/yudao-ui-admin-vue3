@@ -2311,7 +2311,9 @@ export default {
         dateEndPlaceholder: '结束日期',
         exportFileName: '考勤记录.xls',
         sourceApp: '应用',
-        sourceMachine: '考勤机'
+        sourceMachine: '考勤机',
+        sourceCorrection: '补卡',
+        sourceSystem: '系统'
       },
       /** Daily attendance */
       daily: {

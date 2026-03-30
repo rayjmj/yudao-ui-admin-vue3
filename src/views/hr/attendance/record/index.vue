@@ -216,11 +216,13 @@ function formatCheckTime(val: number | string | null | undefined): string {
   return dateFormatter(null, null, val)
 }
 
-/** 打卡来源：仅区分 App 与 打卡机，避免字典未加载显示异常 */
+/** 打卡来源 */
 function formatRecordSource(source: number | null | undefined): string {
   if (source == null || source === undefined) return '-'
   if (source === 0) return t('hr.attendance.record.sourceApp')
   if (source === 1) return t('hr.attendance.record.sourceMachine')
+  if (source === 2) return t('hr.attendance.record.sourceCorrection')
+  if (source === 3) return t('hr.attendance.record.sourceSystem')
   return t('hr.attendance.record.sourceApp')
 }
 
