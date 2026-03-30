@@ -603,10 +603,10 @@ onMounted(() => {
 }
 
 .folder-tree-panel {
-  width: 240px;
   display: flex;
-  flex-direction: column;
+  width: 240px;
   border-right: 1px solid var(--el-border-color-lighter);
+  flex-direction: column;
 
   .panel-header {
     padding: 16px;
@@ -619,9 +619,9 @@ onMounted(() => {
   }
 
   .tree-wrapper {
-    flex: 1;
-    overflow-y: auto;
     padding: 8px;
+    overflow-y: auto;
+    flex: 1;
   }
 
   .all-files-item {
@@ -638,8 +638,8 @@ onMounted(() => {
     }
 
     &.active {
-      background-color: var(--el-color-primary-light-9);
       color: var(--el-color-primary);
+      background-color: var(--el-color-primary-light-9);
     }
 
     .item-icon {

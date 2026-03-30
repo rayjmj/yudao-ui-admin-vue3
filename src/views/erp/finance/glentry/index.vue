@@ -1,0 +1,141 @@
+<template>
+  <ContentWrap>
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
+      <el-form-item label="科目" prop="accountId">
+        <el-select v-model="queryParams.accountId" placeholder="请选择科目" clearable filterable class="!w-240px">
+          <el-option v-for="item in accountList" :key="item.id" :label="`${item.accountCode} - ${item.accountName}`" :value="item.id" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="凭证类型" prop="voucherType">
+        <el-select v-model="queryParams.voucherType" placeholder="请选择凭证类型" clearable class="!w-150px">
+          <el-option label="记账凭证" value="journal" />
+          <el-option label="银行转账" value="transfer" />
+          <el-option label="付款单" value="payment" />
+          <el-option label="收款单" value="receipt" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="过账日期" prop="postingDate">
+        <el-date-picker v-model="postingDateRange" type="daterange" value-format="YYYY-MM-DD"
+          start-placeholder="开始日期" end-placeholder="结束日期" class="!w-240px" />
+      </el-form-item>
+      <el-form-item label="会计年度" prop="fiscalYearId">
+        <el-select v-model="queryParams.fiscalYearId" placeholder="请选择" clearable filterable class="!w-200px"
+          @change="onYearChange">
+          <el-option v-for="item in yearList" :key="item.id" :label="item.name" :value="item.id" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="会计期间" prop="fiscalPeriodId">
+        <el-select v-model="queryParams.fiscalPeriodId" placeholder="请选择" clearable class="!w-200px">
+          <el-option v-for="item in periodList" :key="item.id" :label="item.name" :value="item.id" />
+        </el-select>
+      </el-form-item>
+      <el-form-item>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+      </el-form-item>
+    </el-form>
+  </ContentWrap>
+
+  <ContentWrap>
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" show-summary :summary-method="getSummary">
+      <el-table-column label="过账日期" align="center" prop="postingDate" width="110" />
+      <el-table-column label="凭证号" align="center" prop="voucherNo" width="140" />
+      <el-table-column label="凭证类型" align="center" prop="voucherType" width="100">
+        <template #default="scope">
+          <el-tag v-if="scope.row.voucherType === 'journal'">记账凭证</el-tag>
+          <el-tag v-else-if="scope.row.voucherType === 'transfer'" type="warning">银行转账</el-tag>
+          <el-tag v-else-if="scope.row.voucherType === 'payment'" type="danger">付款单</el-tag>
+          <el-tag v-else-if="scope.row.voucherType === 'receipt'" type="success">收款单</el-tag>
+          <el-tag v-else type="info">{{ scope.row.voucherType }}</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column label="科目编码" align="center" prop="accountCode" width="110" />
+      <el-table-column label="科目名称" align="center" prop="accountName" min-width="140" />
+      <el-table-column label="摘要" align="center" prop="remark" min-width="160" />
+      <el-table-column label="借方金额" align="right" prop="debitAmount" width="120">
+        <template #default="scope">
+          <span v-if="scope.row.debitAmount > 0">{{ scope.row.debitAmount.toFixed(2) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="贷方金额" align="right" prop="creditAmount" width="120">
+        <template #default="scope">
+          <span v-if="scope.row.creditAmount > 0">{{ scope.row.creditAmount.toFixed(2) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
+    </el-table>
+    <Pagination :total="total" v-model:page="queryParams.pageNo" v-model:limit="queryParams.pageSize" @pagination="getList" />
+  </ContentWrap>
+</template>
+
+<script setup lang="ts">
+import { dateFormatter } from '@/utils/formatTime'
+import { GlEntryApi, GlEntryVO } from '@/api/erp/finance/glentry'
+import { ChartOfAccountApi } from '@/api/erp/finance/chartofaccount'
+import { FiscalYearApi } from '@/api/erp/finance/fiscalyear'
+
+defineOptions({ name: 'ErpGlEntry' })
+
+const loading = ref(true)
+const list = ref<GlEntryVO[]>([])
+const total = ref(0)
+const accountList = ref<any[]>([])
+const yearList = ref<any[]>([])
+const periodList = ref<any[]>([])
+const postingDateRange = ref<string[]>([])
+const queryParams = reactive({
+  pageNo: 1, pageSize: 10, accountId: undefined, voucherType: undefined,
+  fiscalYearId: undefined as any, fiscalPeriodId: undefined as any,
+  postingDateStart: undefined as string | undefined,
+  postingDateEnd: undefined as string | undefined
+})
+const queryFormRef = ref()
+
+const onYearChange = async (yearId: number) => {
+  queryParams.fiscalPeriodId = undefined
+  if (yearId) { periodList.value = await FiscalYearApi.getPeriodList(yearId) }
+  else { periodList.value = [] }
+}
+
+const getList = async () => {
+  loading.value = true
+  try {
+    if (postingDateRange.value && postingDateRange.value.length === 2) {
+      queryParams.postingDateStart = postingDateRange.value[0]
+      queryParams.postingDateEnd = postingDateRange.value[1]
+    } else {
+      queryParams.postingDateStart = undefined
+      queryParams.postingDateEnd = undefined
+    }
+    const data = await GlEntryApi.getGlEntryPage(queryParams)
+    list.value = data.list
+    total.value = data.total
+  } finally { loading.value = false }
+}
+
+const handleQuery = () => { queryParams.pageNo = 1; getList() }
+const resetQuery = () => {
+  queryFormRef.value.resetFields()
+  postingDateRange.value = []
+  handleQuery()
+}
+
+/** 合计行 */
+const getSummary = ({ columns, data }: any) => {
+  const sums: string[] = []
+  columns.forEach((column: any, index: number) => {
+    if (index === 0) { sums[index] = '本页合计'; return }
+    const field = column.property
+    if (field === 'debitAmount' || field === 'creditAmount') {
+      sums[index] = data.reduce((sum: number, row: any) => sum + (row[field] || 0), 0).toFixed(2)
+    } else { sums[index] = '' }
+  })
+  return sums
+}
+
+onMounted(async () => {
+  accountList.value = await ChartOfAccountApi.getChartOfAccountSimpleList()
+  yearList.value = await FiscalYearApi.getFiscalYearSimpleList()
+  getList()
+})
+</script>
