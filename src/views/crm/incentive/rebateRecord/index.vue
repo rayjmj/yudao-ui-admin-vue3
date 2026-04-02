@@ -1,0 +1,111 @@
+<template>
+  <ContentWrap>
+    <el-form class="-mb-15px" :model="queryParams" :inline="true" label-width="68px">
+      <el-form-item label="经销商ID" prop="dealerId">
+        <el-input-number v-model="queryParams.dealerId" placeholder="请输入" clearable class="!w-200px" />
+      </el-form-item>
+      <el-form-item label="周期值" prop="periodValue">
+        <el-input v-model="queryParams.periodValue" placeholder="如2026、2026-Q1" clearable class="!w-200px" />
+      </el-form-item>
+      <el-form-item label="审核状态" prop="auditStatus">
+        <el-select v-model="queryParams.auditStatus" placeholder="请选择" clearable class="!w-200px">
+          <el-option label="待审核" :value="0" />
+          <el-option label="审核中" :value="1" />
+          <el-option label="已通过" :value="2" />
+          <el-option label="已驳回" :value="3" />
+        </el-select>
+      </el-form-item>
+      <el-form-item>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />搜索</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />重置</el-button>
+        <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['crm:incentive:create']">
+          <Icon icon="ep:plus" class="mr-5px" />新增
+        </el-button>
+      </el-form-item>
+    </el-form>
+  </ContentWrap>
+  <ContentWrap>
+    <el-table v-loading="loading" :data="list" :stripe="true">
+      <el-table-column label="ID" align="center" prop="id" width="60" />
+      <el-table-column label="经销商ID" align="center" prop="dealerId" width="100" />
+      <el-table-column label="周期" align="center" prop="periodValue" width="100" />
+      <el-table-column label="采购金额" align="right" prop="purchaseAmount" width="130">
+        <template #default="{ row }">{{ row.purchaseAmount?.toFixed(2) }}</template>
+      </el-table-column>
+      <el-table-column label="返利金额" align="right" prop="rebateAmount" width="130">
+        <template #default="{ row }">
+          <span style="color: #67C23A; font-weight: bold">{{ row.rebateAmount?.toFixed(2) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="结算方式" align="center" prop="settleType" width="100">
+        <template #default="{ row }">
+          <el-tag v-if="row.settleType === 1">现金</el-tag>
+          <el-tag v-else type="warning">抵扣货款</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column label="审核状态" align="center" prop="auditStatus" width="100">
+        <template #default="{ row }">
+          <el-tag v-if="row.auditStatus === 0" type="info">待审核</el-tag>
+          <el-tag v-else-if="row.auditStatus === 1" type="warning">审核中</el-tag>
+          <el-tag v-else-if="row.auditStatus === 2" type="success">已通过</el-tag>
+          <el-tag v-else type="danger">已驳回</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
+      <el-table-column label="操作" align="center" width="150" fixed="right">
+        <template #default="scope">
+          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:incentive:update']">编辑</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:incentive:delete']">删除</el-button>
+        </template>
+      </el-table-column>
+    </el-table>
+    <Pagination :total="total" v-model:page="queryParams.pageNo" v-model:limit="queryParams.pageSize" @pagination="getList" />
+  </ContentWrap>
+  <RebateRecordForm ref="formRef" @success="getList" />
+</template>
+
+<script setup lang="ts">
+import { dateFormatter } from '@/utils/formatTime'
+import { RebateRecordApi, RebateRecordVO } from '@/api/crm/incentive'
+import RebateRecordForm from './RebateRecordForm.vue'
+
+defineOptions({ name: 'CrmRebateRecord' })
+
+const message = useMessage()
+const { t } = useI18n()
+const loading = ref(true)
+const total = ref(0)
+const list = ref<RebateRecordVO[]>([])
+const queryParams = reactive({
+  pageNo: 1, pageSize: 10, dealerId: undefined, periodValue: undefined, auditStatus: undefined
+})
+
+const getList = async () => {
+  loading.value = true
+  try {
+    const data = await RebateRecordApi.getPage(queryParams)
+    list.value = data.list
+    total.value = data.total
+  } finally { loading.value = false }
+}
+
+const handleQuery = () => { queryParams.pageNo = 1; getList() }
+const resetQuery = () => {
+  queryParams.dealerId = undefined; queryParams.periodValue = undefined; queryParams.auditStatus = undefined
+  handleQuery()
+}
+
+const formRef = ref()
+const openForm = (type: string, id?: number) => { formRef.value.open(type, id) }
+
+const handleDelete = async (id: number) => {
+  try {
+    await message.delConfirm()
+    await RebateRecordApi.delete(id)
+    message.success(t('common.delSuccess'))
+    await getList()
+  } catch {}
+}
+
+onMounted(() => getList())
+</script>

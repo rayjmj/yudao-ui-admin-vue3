@@ -1,0 +1,132 @@
+<template>
+  <ContentWrap>
+    <el-form class="-mb-15px" :model="queryParams" :inline="true" label-width="68px">
+      <el-form-item label="维度类型" prop="dimensionType">
+        <el-select v-model="queryParams.dimensionType" placeholder="请选择" clearable class="!w-200px">
+          <el-option label="公司" :value="1" />
+          <el-option label="大区" :value="2" />
+          <el-option label="个人" :value="3" />
+          <el-option label="经销商" :value="4" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="周期类型" prop="periodType">
+        <el-select v-model="queryParams.periodType" placeholder="请选择" clearable class="!w-200px">
+          <el-option label="年度" :value="1" />
+          <el-option label="季度" :value="2" />
+          <el-option label="月度" :value="3" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="周期值" prop="periodValue">
+        <el-input v-model="queryParams.periodValue" placeholder="如2026、2026-Q1" clearable class="!w-200px" />
+      </el-form-item>
+      <el-form-item>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />搜索</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />重置</el-button>
+        <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['crm:incentive:create']">
+          <Icon icon="ep:plus" class="mr-5px" />新增
+        </el-button>
+      </el-form-item>
+    </el-form>
+  </ContentWrap>
+  <ContentWrap>
+    <el-table v-loading="loading" :data="list" :stripe="true">
+      <el-table-column label="ID" align="center" prop="id" width="60" />
+      <el-table-column label="维度类型" align="center" prop="dimensionType" width="100">
+        <template #default="{ row }">
+          <el-tag v-if="row.dimensionType === 1">公司</el-tag>
+          <el-tag v-else-if="row.dimensionType === 2" type="success">大区</el-tag>
+          <el-tag v-else-if="row.dimensionType === 3" type="warning">个人</el-tag>
+          <el-tag v-else-if="row.dimensionType === 4" type="info">经销商</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column label="产品线" align="center" prop="productLine" width="100">
+        <template #default="{ row }">
+          <span v-if="row.productLine === 0">全部</span>
+          <span v-else-if="row.productLine === 1">OK镜</span>
+          <span v-else-if="row.productLine === 2">RGP</span>
+          <span v-else-if="row.productLine === 3">护理液</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="周期类型" align="center" prop="periodType" width="80">
+        <template #default="{ row }">
+          <span v-if="row.periodType === 1">年度</span>
+          <span v-else-if="row.periodType === 2">季度</span>
+          <span v-else>月度</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="周期值" align="center" prop="periodValue" width="120" />
+      <el-table-column label="目标金额" align="right" prop="targetAmount" width="130">
+        <template #default="{ row }">{{ row.targetAmount?.toFixed(2) }}</template>
+      </el-table-column>
+      <el-table-column label="实际金额" align="right" prop="actualAmount" width="130">
+        <template #default="{ row }">{{ row.actualAmount?.toFixed(2) }}</template>
+      </el-table-column>
+      <el-table-column label="完成率" align="center" prop="completionRate" width="120">
+        <template #default="{ row }">
+          <el-progress :percentage="row.completionRate || 0" :color="row.completionRate >= 100 ? '#67C23A' : '#E6A23C'" />
+        </template>
+      </el-table-column>
+      <el-table-column label="备注" align="center" prop="remark" show-overflow-tooltip />
+      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
+      <el-table-column label="操作" align="center" width="150" fixed="right">
+        <template #default="scope">
+          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:incentive:update']">编辑</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:incentive:delete']">删除</el-button>
+        </template>
+      </el-table-column>
+    </el-table>
+    <Pagination :total="total" v-model:page="queryParams.pageNo" v-model:limit="queryParams.pageSize" @pagination="getList" />
+  </ContentWrap>
+  <SalesTargetForm ref="formRef" @success="getList" />
+</template>
+
+<script setup lang="ts">
+import { dateFormatter } from '@/utils/formatTime'
+import { SalesTargetApi, SalesTargetVO } from '@/api/crm/incentive'
+import SalesTargetForm from './SalesTargetForm.vue'
+
+defineOptions({ name: 'CrmSalesTarget' })
+
+const message = useMessage()
+const { t } = useI18n()
+const loading = ref(true)
+const total = ref(0)
+const list = ref<SalesTargetVO[]>([])
+const queryParams = reactive({
+  pageNo: 1, pageSize: 10,
+  dimensionType: undefined, periodType: undefined, periodValue: undefined
+})
+
+const getList = async () => {
+  loading.value = true
+  try {
+    const data = await SalesTargetApi.getPage(queryParams)
+    list.value = data.list
+    total.value = data.total
+  } finally {
+    loading.value = false
+  }
+}
+
+const handleQuery = () => { queryParams.pageNo = 1; getList() }
+const resetQuery = () => {
+  queryParams.dimensionType = undefined
+  queryParams.periodType = undefined
+  queryParams.periodValue = undefined
+  handleQuery()
+}
+
+const formRef = ref()
+const openForm = (type: string, id?: number) => { formRef.value.open(type, id) }
+
+const handleDelete = async (id: number) => {
+  try {
+    await message.delConfirm()
+    await SalesTargetApi.delete(id)
+    message.success(t('common.delSuccess'))
+    await getList()
+  } catch {}
+}
+
+onMounted(() => getList())
+</script>

@@ -35,6 +35,26 @@
           <el-descriptions-item label="合同状态">
             <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="contract.auditStatus" />
           </el-descriptions-item>
+          <el-descriptions-item label="电子签署状态">
+            <el-tag v-if="contract.signStatus === 0" type="info">未发起</el-tag>
+            <el-tag v-else-if="contract.signStatus === 1" type="warning">签署中</el-tag>
+            <el-tag v-else-if="contract.signStatus === 2" type="success">已签署</el-tag>
+            <el-tag v-else-if="contract.signStatus === 3" type="danger">已拒签</el-tag>
+            <el-tag v-else-if="contract.signStatus === 4" type="info">已撤回</el-tag>
+            <span v-else>-</span>
+          </el-descriptions-item>
+          <el-descriptions-item label="签署文件">
+            <el-link
+              v-if="contract.signedFileUrl"
+              :href="contract.signedFileUrl"
+              target="_blank"
+              type="primary"
+              :underline="false"
+            >
+              查看签署件
+            </el-link>
+            <span v-else>-</span>
+          </el-descriptions-item>
         </el-descriptions>
       </el-collapse-item>
       <el-collapse-item name="systemInfo">

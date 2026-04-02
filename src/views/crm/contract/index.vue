@@ -239,6 +239,15 @@
         prop="creatorName"
         width="120"
       />
+      <el-table-column align="center" fixed="right" label="签署状态" prop="signStatus" width="120">
+        <template #default="scope">
+          <el-tag v-if="scope.row.signStatus === 0" type="info">未发起</el-tag>
+          <el-tag v-else-if="scope.row.signStatus === 1" type="warning">签署中</el-tag>
+          <el-tag v-else-if="scope.row.signStatus === 2" type="success">已签署</el-tag>
+          <el-tag v-else-if="scope.row.signStatus === 3" type="danger">已拒签</el-tag>
+          <el-tag v-else-if="scope.row.signStatus === 4" type="info">已撤回</el-tag>
+        </template>
+      </el-table-column>
       <el-table-column
         align="center"
         fixed="right"
