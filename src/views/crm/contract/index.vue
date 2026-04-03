@@ -25,24 +25,22 @@
           :placeholder="t('crm.contract.namePlaceholder')"
           @keyup.enter="handleQuery"
         />
-        <el-form-item :label="t('crm.contract.customerName')" prop="customerId">
-          <el-select
-            v-model="queryParams.customerId"
-            class="!w-240px"
-            clearable
-            lable-key="name"
-            :placeholder="t('crm.contract.customerPlaceholder')"
-            value-key="id"
-            @keyup.enter="handleQuery"
-          >
-            <el-option
-              v-for="item in customerList"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id!"
-            />
-          </el-select>
-        </el-form-item>
+      </el-form-item>
+      <el-form-item :label="t('crm.contract.customerName')" prop="customerId">
+        <el-select
+          v-model="queryParams.customerId"
+          class="!w-240px"
+          clearable
+          :placeholder="t('crm.contract.customerPlaceholder')"
+          @keyup.enter="handleQuery"
+        >
+          <el-option
+            v-for="item in customerList"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id!"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
@@ -80,14 +78,12 @@
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <el-table-column
-        align="center"
         fixed="left"
         :label="t('crm.contract.no')"
         prop="no"
         width="180"
       />
       <el-table-column
-        align="center"
         fixed="left"
         :label="t('crm.contract.name')"
         prop="name"
@@ -100,7 +96,6 @@
         </template>
       </el-table-column>
       <el-table-column
-        align="center"
         :label="t('crm.contract.customerName')"
         prop="customerName"
         width="120"
@@ -116,7 +111,6 @@
         </template>
       </el-table-column>
       <el-table-column
-        align="center"
         :label="t('crm.contract.businessName')"
         prop="businessName"
         width="130"
@@ -132,7 +126,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        align="center"
+        align="right"
         :label="t('crm.contract.amount')"
         prop="totalPrice"
         width="140"
@@ -160,7 +154,6 @@
         :formatter="dateFormatter2"
       />
       <el-table-column
-        align="center"
         :label="t('crm.contract.contactName')"
         prop="contactName"
         width="130"
@@ -176,21 +169,20 @@
         </template>
       </el-table-column>
       <el-table-column
-        align="center"
         :label="t('crm.contract.signUserName')"
         prop="signUserName"
         width="130"
       />
-      <el-table-column align="center" :label="t('crm.contract.remark')" prop="remark" width="200" />
+      <el-table-column :label="t('crm.contract.remark')" prop="remark" width="200" />
       <el-table-column
-        align="center"
+        align="right"
         :label="t('crm.contract.receivedAmount')"
         prop="totalReceivablePrice"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
-        align="center"
+        align="right"
         :label="t('crm.contract.unreceivedAmount')"
         prop="totalReceivablePrice"
         width="140"
@@ -208,13 +200,11 @@
         width="180px"
       />
       <el-table-column
-        align="center"
         :label="t('crm.contract.ownerUserName')"
         prop="ownerUserName"
         width="120"
       />
       <el-table-column
-        align="center"
         :label="t('crm.contract.ownerUserDeptName')"
         prop="ownerUserDeptName"
         width="100px"
@@ -234,7 +224,6 @@
         width="180px"
       />
       <el-table-column
-        align="center"
         :label="t('crm.contract.creatorName')"
         prop="creatorName"
         width="120"

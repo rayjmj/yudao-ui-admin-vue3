@@ -111,7 +111,6 @@
     </el-tabs>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <el-table-column
-        align="center"
         fixed="left"
         :label="t('crm.customer.name')"
         prop="name"
@@ -134,19 +133,16 @@
         </template>
       </el-table-column>
       <el-table-column
-        align="center"
         :label="t('crm.customer.mobile')"
         prop="mobile"
         width="120"
       />
       <el-table-column
-        align="center"
         :label="t('crm.customer.telephone')"
         prop="telephone"
         width="130"
       />
       <el-table-column
-        align="center"
         :label="t('crm.customer.email')"
         prop="email"
         width="180"
@@ -179,7 +175,6 @@
         width="180px"
       />
       <el-table-column
-        align="center"
         :label="t('common.remark')"
         prop="remark"
         width="200"
@@ -202,19 +197,17 @@
         width="180px"
       />
       <el-table-column
-        align="center"
         :label="t('crm.customer.lastFollowUpContent')"
         prop="contactLastContent"
         width="200"
       />
       <el-table-column
-        align="center"
         :label="t('crm.customer.address')"
         prop="detailAddress"
         width="180"
       />
       <el-table-column
-        align="center"
+        align="right"
         :label="t('crm.customer.poolDay')"
         prop="poolDay"
         width="140"
@@ -224,13 +217,11 @@
         </template>
       </el-table-column>
       <el-table-column
-        align="center"
         :label="t('crm.customer.ownerUserName')"
         prop="ownerUserName"
         width="100px"
       />
       <el-table-column
-        align="center"
         :label="t('crm.customer.ownerUserDeptName')"
         prop="ownerUserDeptName"
         width="100px"
@@ -250,7 +241,6 @@
         width="180px"
       />
       <el-table-column
-        align="center"
         :label="t('crm.customer.creatorName')"
         prop="creatorName"
         width="100px"

@@ -60,7 +60,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="仓库" prop="warehouseId">
+      <el-form-item v-show="showAdvanced" label="仓库" prop="warehouseId">
         <el-select
           v-model="queryParams.warehouseId"
           clearable
@@ -76,7 +76,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建人" prop="creator">
+      <el-form-item v-show="showAdvanced" label="创建人" prop="creator">
         <el-select
           v-model="queryParams.creator"
           clearable
@@ -92,7 +92,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item v-show="showAdvanced" label="状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.ERP_AUDIT_STATUS)"
@@ -102,7 +102,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
+      <el-form-item v-show="showAdvanced" label="备注" prop="remark">
         <el-input
           v-model="queryParams.remark"
           placeholder="请输入备注"
@@ -114,6 +114,10 @@
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
+        <el-button link type="primary" @click="showAdvanced = !showAdvanced">
+          {{ showAdvanced ? '收起' : '展开' }}
+          <Icon :icon="showAdvanced ? 'ep:arrow-up' : 'ep:arrow-down'" class="ml-5px" />
+        </el-button>
         <el-button
           type="primary"
           plain
@@ -154,9 +158,9 @@
       @selection-change="handleSelectionChange"
     >
       <el-table-column width="30" label="选择" type="selection" />
-      <el-table-column min-width="180" label="入库单号" align="center" prop="no" />
-      <el-table-column label="产品信息" align="center" prop="productNames" min-width="200" />
-      <el-table-column label="供应商" align="center" prop="supplierName" />
+      <el-table-column min-width="180" label="入库单号" prop="no" />
+      <el-table-column label="产品信息" prop="productNames" min-width="200" />
+      <el-table-column label="供应商" prop="supplierName" />
       <el-table-column
         label="入库时间"
         align="center"
@@ -164,16 +168,16 @@
         :formatter="dateFormatter2"
         width="120px"
       />
-      <el-table-column label="创建人" align="center" prop="creatorName" />
+      <el-table-column label="创建人" prop="creatorName" />
       <el-table-column
         label="数量"
-        align="center"
+        align="right"
         prop="totalCount"
         :formatter="erpCountTableColumnFormatter"
       />
       <el-table-column
         label="金额"
-        align="center"
+        align="right"
         prop="totalPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
@@ -277,6 +281,7 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
+const showAdvanced = ref(false) // 高级搜索展开/收起
 const productList = ref<ProductVO[]>([]) // 产品列表
 const warehouseList = ref<WarehouseVO[]>([]) // 仓库列表
 const supplierList = ref<SupplierVO[]>([]) // 供应商列表

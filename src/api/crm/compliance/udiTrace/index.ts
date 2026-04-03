@@ -19,18 +19,18 @@ export interface UdiTraceVO {
 
 export const UdiTraceApi = {
   getPage: async (params: any) => {
-    return await request.get({ url: '/crm/udi-trace/page', params })
+    return await request.get({ url: '/crm/compliance/udi-trace/page', params })
   },
   get: async (id: number) => {
-    return await request.get({ url: '/crm/udi-trace/get?id=' + id })
+    return await request.get({ url: '/crm/compliance/udi-trace/get?id=' + id })
   },
   create: async (data: UdiTraceVO) => {
-    return await request.post({ url: '/crm/udi-trace/create', data })
+    return await request.post({ url: '/crm/compliance/udi-trace/create', data })
   },
   update: async (data: UdiTraceVO) => {
-    return await request.put({ url: '/crm/udi-trace/update', data })
+    return await request.put({ url: '/crm/compliance/udi-trace/update', data })
   },
   delete: async (id: number) => {
-    return await request.delete({ url: '/crm/udi-trace/delete?id=' + id })
+    return await request.delete({ url: '/crm/compliance/udi-trace/delete?id=' + id })
   }
 }

@@ -61,7 +61,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.sale.order.creator')" prop="creator">
+      <el-form-item v-show="showAdvanced" :label="t('erp.sale.order.creator')" prop="creator">
         <el-select
           v-model="queryParams.creator"
           clearable
@@ -77,7 +77,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.sale.order.status')" prop="status">
+      <el-form-item v-show="showAdvanced" :label="t('erp.sale.order.status')" prop="status">
         <el-select
           v-model="queryParams.status"
           :placeholder="t('erp.sale.order.statusPlaceholder')"
@@ -92,7 +92,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.sale.order.remark')" prop="remark">
+      <el-form-item v-show="showAdvanced" :label="t('erp.sale.order.remark')" prop="remark">
         <el-input
           v-model="queryParams.remark"
           :placeholder="t('erp.sale.order.remarkPlaceholder')"
@@ -101,7 +101,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.sale.order.outStatus')" prop="outStatus">
+      <el-form-item v-show="showAdvanced" :label="t('erp.sale.order.outStatus')" prop="outStatus">
         <el-select
           v-model="queryParams.outStatus"
           :placeholder="t('erp.sale.order.outStatusPlaceholder')"
@@ -113,7 +113,7 @@
           <el-option :label="t('erp.sale.order.outStatusAll')" value="2" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.sale.order.returnStatus')" prop="returnStatus">
+      <el-form-item v-show="showAdvanced" :label="t('erp.sale.order.returnStatus')" prop="returnStatus">
         <el-select
           v-model="queryParams.returnStatus"
           :placeholder="t('erp.sale.order.returnStatusPlaceholder')"
@@ -133,6 +133,10 @@
         <el-button @click="resetQuery">
           <Icon icon="ep:refresh" class="mr-5px" />
           {{ t('common.reset') }}
+        </el-button>
+        <el-button link type="primary" @click="showAdvanced = !showAdvanced">
+          {{ showAdvanced ? '收起' : '展开' }}
+          <Icon :icon="showAdvanced ? 'ep:arrow-up' : 'ep:arrow-down'" class="ml-5px" />
         </el-button>
         <el-button
           type="primary"
@@ -180,18 +184,15 @@
       <el-table-column
         min-width="180"
         :label="t('erp.sale.order.no')"
-        align="center"
         prop="no"
       />
       <el-table-column
         :label="t('erp.sale.order.productInfo')"
-        align="center"
         prop="productNames"
         min-width="200"
       />
       <el-table-column
         :label="t('erp.sale.order.customerName')"
-        align="center"
         prop="customerName"
       />
       <el-table-column
@@ -203,42 +204,41 @@
       />
       <el-table-column
         :label="t('erp.sale.order.creatorName')"
-        align="center"
         prop="creatorName"
       />
       <el-table-column
         :label="t('erp.sale.order.totalCount')"
-        align="center"
+        align="right"
         prop="totalCount"
         :formatter="erpCountTableColumnFormatter"
       />
       <el-table-column
         :label="t('erp.sale.order.outCount')"
-        align="center"
+        align="right"
         prop="outCount"
         :formatter="erpCountTableColumnFormatter"
       />
       <el-table-column
         :label="t('erp.sale.order.returnCount')"
-        align="center"
+        align="right"
         prop="returnCount"
         :formatter="erpCountTableColumnFormatter"
       />
       <el-table-column
         :label="t('erp.sale.order.totalProductPrice')"
-        align="center"
+        align="right"
         prop="totalProductPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
         :label="t('erp.sale.order.totalPrice')"
-        align="center"
+        align="right"
         prop="totalPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
         :label="t('erp.sale.order.depositPrice')"
-        align="center"
+        align="right"
         prop="depositPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
@@ -350,6 +350,7 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
+const showAdvanced = ref(false) // 高级搜索展开/收起
 const productList = ref<ProductVO[]>([]) // 产品列表
 const customerList = ref<CustomerVO[]>([]) // 客户列表
 const userList = ref<UserVO[]>([]) // 用户列表

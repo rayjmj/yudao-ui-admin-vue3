@@ -14,18 +14,18 @@ export interface DealerQualificationVO {
 
 export const DealerQualificationApi = {
   getPage: async (params: any) => {
-    return await request.get({ url: '/crm/dealer-qualification/page', params })
+    return await request.get({ url: '/crm/compliance/dealer-qualification/page', params })
   },
   get: async (id: number) => {
-    return await request.get({ url: '/crm/dealer-qualification/get?id=' + id })
+    return await request.get({ url: '/crm/compliance/dealer-qualification/get?id=' + id })
   },
   create: async (data: DealerQualificationVO) => {
-    return await request.post({ url: '/crm/dealer-qualification/create', data })
+    return await request.post({ url: '/crm/compliance/dealer-qualification/create', data })
   },
   update: async (data: DealerQualificationVO) => {
-    return await request.put({ url: '/crm/dealer-qualification/update', data })
+    return await request.put({ url: '/crm/compliance/dealer-qualification/update', data })
   },
   delete: async (id: number) => {
-    return await request.delete({ url: '/crm/dealer-qualification/delete?id=' + id })
+    return await request.delete({ url: '/crm/compliance/dealer-qualification/delete?id=' + id })
   }
 }

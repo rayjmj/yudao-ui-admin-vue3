@@ -21,6 +21,7 @@
         <el-select
           v-model="queryParams.customerId"
           class="!w-240px"
+          clearable
           :placeholder="t('crm.receivable.customerPlaceholder')"
           @keyup.enter="handleQuery"
         >

@@ -76,7 +76,7 @@
       <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.clue.name')" align="center" prop="name" fixed="left" width="160">
+      <el-table-column :label="t('crm.clue.name')" prop="name" fixed="left" width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
@@ -88,10 +88,10 @@
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.customer.mobile')" align="center" prop="mobile" width="120" />
-      <el-table-column :label="t('crm.customer.telephone')" align="center" prop="telephone" width="130" />
-      <el-table-column :label="t('crm.customer.email')" align="center" prop="email" width="180" />
-      <el-table-column :label="t('crm.customer.address')" align="center" prop="detailAddress" width="180" />
+      <el-table-column :label="t('crm.customer.mobile')" prop="mobile" width="120" />
+      <el-table-column :label="t('crm.customer.telephone')" prop="telephone" width="130" />
+      <el-table-column :label="t('crm.customer.email')" prop="email" width="180" />
+      <el-table-column :label="t('crm.customer.address')" prop="detailAddress" width="180" />
       <el-table-column align="center" :label="t('crm.customer.industry')" prop="industryId" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
@@ -109,7 +109,7 @@
         prop="contactNextTime"
         width="180px"
       />
-      <el-table-column align="center" :label="t('common.remark')" prop="remark" width="200" />
+      <el-table-column :label="t('common.remark')" prop="remark" width="200" />
       <el-table-column
         :label="t('crm.customer.lastFollowUpTime')"
         align="center"
@@ -118,19 +118,16 @@
         width="180px"
       />
       <el-table-column
-        align="center"
         :label="t('crm.customer.lastFollowUpContent')"
         prop="contactLastContent"
         width="200"
       />
       <el-table-column
-        align="center"
         :label="t('crm.customer.ownerUserName')"
         prop="ownerUserName"
         width="100px"
       />
       <el-table-column
-        align="center"
         :label="t('crm.customer.ownerUserDeptName')"
         prop="ownerUserDeptName"
         width="100"
@@ -150,7 +147,6 @@
         width="180px"
       />
       <el-table-column
-        align="center"
         :label="t('crm.customer.creatorName')"
         prop="creatorName"
         width="100px"

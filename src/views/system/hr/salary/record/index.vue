@@ -4,8 +4,17 @@
       <el-form-item label="薪资月份" prop="salaryMonth">
         <el-input v-model="queryParams.salaryMonth" placeholder="如：2026-03" clearable class="!w-200px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="部门ID" prop="deptId">
-        <el-input-number v-model="queryParams.deptId" placeholder="部门ID" clearable class="!w-200px" />
+      <el-form-item label="部门" prop="deptId">
+        <el-tree-select
+          v-model="queryParams.deptId"
+          :data="deptList"
+          :props="defaultProps"
+          check-strictly
+          node-key="id"
+          placeholder="请选择部门"
+          clearable
+          class="!w-200px"
+        />
       </el-form-item>
       <el-form-item label="状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="请选择" clearable class="!w-200px">
@@ -28,21 +37,21 @@
     <el-table v-loading="loading" :data="list" :stripe="true">
       <el-table-column label="ID" align="center" prop="id" width="60" />
       <el-table-column label="薪资月份" align="center" prop="salaryMonth" width="100" />
-      <el-table-column label="应发人数" align="center" prop="totalEmployees" width="90" />
-      <el-table-column label="应发合计" align="center" prop="totalGross" width="110">
+      <el-table-column label="应发人数" align="right" prop="totalEmployees" width="90" />
+      <el-table-column label="应发合计" align="right" prop="totalGross" width="110">
         <template #default="{ row }">
-          <span style="color: #67C23A; font-weight: bold;">{{ row.totalGross?.toFixed(2) }}</span>
+          <span class="text-[var(--el-color-success)] font-bold">{{ row.totalGross?.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="扣款合计" align="center" prop="totalDeduction" width="110">
+      <el-table-column label="扣款合计" align="right" prop="totalDeduction" width="110">
         <template #default="{ row }">{{ row.totalDeduction?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column label="实发合计" align="center" prop="totalNet" width="110">
+      <el-table-column label="实发合计" align="right" prop="totalNet" width="110">
         <template #default="{ row }">
-          <span style="color: #E6A23C; font-weight: bold;">{{ row.totalNet?.toFixed(2) }}</span>
+          <span class="text-[var(--el-color-warning)] font-bold">{{ row.totalNet?.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="单位承担" align="center" prop="totalCompanyCost" width="110">
+      <el-table-column label="单位承担" align="right" prop="totalCompanyCost" width="110">
         <template #default="{ row }">{{ row.totalCompanyCost?.toFixed(2) }}</template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" width="90">
@@ -70,6 +79,8 @@
 import { dateFormatter } from '@/utils/formatTime'
 import { SalaryRecordApi, SalaryRecordVO } from '@/api/system/hr/salary'
 import RecordForm from './RecordForm.vue'
+import * as DeptApi from '@/api/system/dept'
+import { defaultProps, handleTree } from '@/utils/tree'
 
 defineOptions({ name: 'SystemHrSalaryRecord' })
 const message = useMessage()
@@ -77,6 +88,7 @@ const { t } = useI18n()
 const loading = ref(true)
 const total = ref(0)
 const list = ref<SalaryRecordVO[]>([])
+const deptList = ref<Tree[]>([])
 const queryParams = reactive({ pageNo: 1, pageSize: 10, salaryMonth: undefined, deptId: undefined, status: undefined })
 
 const getList = async () => { loading.value = true; try { const data = await SalaryRecordApi.getPage(queryParams); list.value = data.list; total.value = data.total } finally { loading.value = false } }
@@ -85,5 +97,8 @@ const resetQuery = () => { queryParams.salaryMonth = undefined; queryParams.dept
 const formRef = ref()
 const openForm = (type: string, id?: number) => { formRef.value.open(type, id) }
 const handleDelete = async (id: number) => { try { await message.delConfirm(); await SalaryRecordApi.delete(id); message.success(t('common.delSuccess')); await getList() } catch {} }
-onMounted(() => getList())
+onMounted(async () => {
+  await getList()
+  deptList.value = handleTree(await DeptApi.getSimpleDeptList())
+})
 </script>

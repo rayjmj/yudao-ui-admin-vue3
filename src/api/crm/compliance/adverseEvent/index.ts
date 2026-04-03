@@ -18,18 +18,18 @@ export interface AdverseEventVO {
 
 export const AdverseEventApi = {
   getPage: async (params: any) => {
-    return await request.get({ url: '/crm/adverse-event/page', params })
+    return await request.get({ url: '/crm/compliance/adverse-event/page', params })
   },
   get: async (id: number) => {
-    return await request.get({ url: '/crm/adverse-event/get?id=' + id })
+    return await request.get({ url: '/crm/compliance/adverse-event/get?id=' + id })
   },
   create: async (data: AdverseEventVO) => {
-    return await request.post({ url: '/crm/adverse-event/create', data })
+    return await request.post({ url: '/crm/compliance/adverse-event/create', data })
   },
   update: async (data: AdverseEventVO) => {
-    return await request.put({ url: '/crm/adverse-event/update', data })
+    return await request.put({ url: '/crm/compliance/adverse-event/update', data })
   },
   delete: async (id: number) => {
-    return await request.delete({ url: '/crm/adverse-event/delete?id=' + id })
+    return await request.delete({ url: '/crm/compliance/adverse-event/delete?id=' + id })
   }
 }

@@ -61,7 +61,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.purchase.order.creator')" prop="creator">
+      <el-form-item v-show="showAdvanced" :label="t('erp.purchase.order.creator')" prop="creator">
         <el-select
           v-model="queryParams.creator"
           clearable
@@ -77,7 +77,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.purchase.order.status')" prop="status">
+      <el-form-item v-show="showAdvanced" :label="t('erp.purchase.order.status')" prop="status">
         <el-select
           v-model="queryParams.status"
           :placeholder="t('erp.purchase.order.statusPlaceholder')"
@@ -92,7 +92,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.purchase.order.remark')" prop="remark">
+      <el-form-item v-show="showAdvanced" :label="t('erp.purchase.order.remark')" prop="remark">
         <el-input
           v-model="queryParams.remark"
           :placeholder="t('erp.purchase.order.remarkPlaceholder')"
@@ -101,7 +101,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.purchase.order.inStatus')" prop="inStatus">
+      <el-form-item v-show="showAdvanced" :label="t('erp.purchase.order.inStatus')" prop="inStatus">
         <el-select
           v-model="queryParams.inStatus"
           :placeholder="t('erp.purchase.order.inStatusPlaceholder')"
@@ -113,7 +113,7 @@
           <el-option :label="t('erp.purchase.order.inStatusAll')" value="2" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.purchase.order.returnStatus')" prop="returnStatus">
+      <el-form-item v-show="showAdvanced" :label="t('erp.purchase.order.returnStatus')" prop="returnStatus">
         <el-select
           v-model="queryParams.returnStatus"
           :placeholder="t('erp.purchase.order.returnStatusPlaceholder')"
@@ -133,6 +133,10 @@
         <el-button @click="resetQuery">
           <Icon icon="ep:refresh" class="mr-5px" />
           {{ t('common.reset') }}
+        </el-button>
+        <el-button link type="primary" @click="showAdvanced = !showAdvanced">
+          {{ showAdvanced ? '收起' : '展开' }}
+          <Icon :icon="showAdvanced ? 'ep:arrow-up' : 'ep:arrow-down'" class="ml-5px" />
         </el-button>
         <el-button
           type="primary"
@@ -350,6 +354,7 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
+const showAdvanced = ref(false) // 高级搜索展开/收起
 const productList = ref<ProductVO[]>([]) // 产品列表
 const supplierList = ref<SupplierVO[]>([]) // 供应商列表
 const userList = ref<UserVO[]>([]) // 用户列表
