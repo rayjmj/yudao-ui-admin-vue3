@@ -36,6 +36,10 @@ import CustomPaletteProvider from '@/components/bpmnProcessDesigner/package/desi
 import * as ModelApi from '@/api/bpm/model'
 import { BpmModelFormType } from '@/utils/constants'
 import * as FormApi from '@/api/bpm/form'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'BpmModelEditor' })
 

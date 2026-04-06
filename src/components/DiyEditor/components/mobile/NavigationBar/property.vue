@@ -1,6 +1,6 @@
 <template>
   <el-form label-width="80px" :model="formData" :rules="rules">
-    <el-form-item label="样式" prop="styleType">
+    <el-form-item :label="t('pageLabels.p393a6c9117')" prop="styleType">
       <el-radio-group v-model="formData!.styleType">
         <el-radio value="normal">标准</el-radio>
         <el-tooltip
@@ -11,7 +11,7 @@
         </el-tooltip>
       </el-radio-group>
     </el-form-item>
-    <el-form-item label="常驻显示" prop="alwaysShow" v-if="formData.styleType === 'inner'">
+    <el-form-item :label="t('pageLabels.p09b030bf80')" prop="alwaysShow" v-if="formData.styleType === 'inner'">
       <el-radio-group v-model="formData!.alwaysShow">
         <el-radio :value="false">关闭</el-radio>
         <el-tooltip content="常驻显示关闭后,头部小组件将在页面滑动时淡入" placement="top">
@@ -19,16 +19,16 @@
         </el-tooltip>
       </el-radio-group>
     </el-form-item>
-    <el-form-item label="背景类型" prop="bgType">
+    <el-form-item :label="t('pageLabels.p99b01ada87')" prop="bgType">
       <el-radio-group v-model="formData.bgType">
         <el-radio value="color">纯色</el-radio>
         <el-radio value="img">图片</el-radio>
       </el-radio-group>
     </el-form-item>
-    <el-form-item label="背景颜色" prop="bgColor" v-if="formData.bgType === 'color'">
+    <el-form-item :label="t('pageLabels.p4a2d8a284c')" prop="bgColor" v-if="formData.bgType === 'color'">
       <ColorInput v-model="formData.bgColor" />
     </el-form-item>
-    <el-form-item label="背景图片" prop="bgImg" v-else>
+    <el-form-item :label="t('pageLabels.p8c84186614')" prop="bgImg" v-else>
       <div class="flex items-center">
         <UploadImg v-model="formData.bgImg" :limit="1" width="56px" height="56px" />
         <span class="text-xs text-gray-400 ml-2 mb-2">建议宽度：750</span>
@@ -73,6 +73,10 @@
 import { NavigationBarProperty } from './config'
 import { useVModel } from '@vueuse/core'
 import NavigationBarCellProperty from '@/components/DiyEditor/components/mobile/NavigationBar/components/CellProperty.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 // 导航栏属性面板
 defineOptions({ name: 'NavigationBarProperty' })
 // 表单校验

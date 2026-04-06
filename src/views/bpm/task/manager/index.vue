@@ -8,22 +8,22 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="任务名称" prop="name">
+      <el-form-item :label="t('pageLabels.p2e30469899')" prop="name">
         <el-input
           v-model="queryParams.name"
           class="!w-240px"
           clearable
-          placeholder="请输入任务名称"
+          :placeholder="t('pageLabels.p5169b9ecce')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
-          end-placeholder="结束日期"
-          start-placeholder="开始日期"
+          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('pageLabels.p1f29196891')"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
@@ -31,11 +31,11 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          {{ t('pageLabels.pf04090805c') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('pageLabels.p3d81345303') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -44,57 +44,57 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" label="流程" prop="processInstance.name" width="180" />
+      <el-table-column align="center" :label="t('pageLabels.p09d316b965')" prop="processInstance.name" width="180" />
       <el-table-column
         align="center"
-        label="发起人"
+        :label="t('pageLabels.p89d282d2fa')"
         prop="processInstance.startUser.nickname"
         width="100"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="发起时间"
+        :label="t('pageLabels.p44042ce0bc')"
         prop="createTime"
         width="180"
       />
-      <el-table-column align="center" label="当前任务" prop="name" width="180" />
+      <el-table-column align="center" :label="t('pageLabels.pe94d425276')" prop="name" width="180" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="任务开始时间"
+        :label="t('pageLabels.p5c82fdcd1c')"
         prop="createTime"
         width="180"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="任务结束时间"
+        :label="t('pageLabels.p1dd1dfcdb1')"
         prop="endTime"
         width="180"
       />
-      <el-table-column align="center" label="审批人" prop="assigneeUser.nickname" width="100" />
-      <el-table-column align="center" label="审批状态" prop="status" width="120">
+      <el-table-column align="center" :label="t('pageLabels.p9b446de324')" prop="assigneeUser.nickname" width="100" />
+      <el-table-column align="center" :label="t('pageLabels.p9362372551')" prop="status" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.BPM_TASK_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="审批建议" prop="reason" min-width="180" />
-      <el-table-column align="center" label="耗时" prop="durationInMillis" width="160">
+      <el-table-column align="center" :label="t('pageLabels.pd7a83bfde0')" prop="reason" min-width="180" />
+      <el-table-column align="center" :label="t('pageLabels.pa9704e1997')" prop="durationInMillis" width="160">
         <template #default="scope">
           {{ formatPast2(scope.row.durationInMillis) }}
         </template>
       </el-table-column>
       <el-table-column
         align="center"
-        label="流程编号"
+        :label="t('pageLabels.pa11dfb553c')"
         prop="processInstanceId"
         :show-overflow-tooltip="true"
       />
-      <el-table-column align="center" label="任务编号" prop="id" :show-overflow-tooltip="true" />
-      <el-table-column align="center" label="操作" fixed="right" width="80">
+      <el-table-column align="center" :label="t('pageLabels.p017af56cd5')" prop="id" :show-overflow-tooltip="true" />
+      <el-table-column align="center" :label="t('pageLabels.pf3ea6d345e')" fixed="right" width="80">
         <template #default="scope">
-          <el-button link type="primary" @click="handleAudit(scope.row)">历史</el-button>
+          <el-button link type="primary" @click="handleAudit(scope.row)">{{ t('pageLabels.pbe78b20585') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -111,6 +111,10 @@
 import { DICT_TYPE } from '@/utils/dict'
 import { dateFormatter, formatPast2 } from '@/utils/formatTime'
 import * as TaskApi from '@/api/bpm/task'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 它和【待办任务】【已办任务】的差异是，该菜单可以看全部的流程任务
 defineOptions({ name: 'BpmManagerTask' })

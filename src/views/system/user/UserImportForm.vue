@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" title="用户导入" width="400">
+  <Dialog v-model="dialogVisible" :title="t('pageLabels.pecbdcea9d0')" width="400">
     <el-upload
       ref="uploadRef"
       v-model:file-list="fileList"

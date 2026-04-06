@@ -3,57 +3,62 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading" :disabled="disabled">
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item label="凭证号" prop="no">
-            <el-input disabled v-model="formData.no" placeholder="保存时自动生成" />
+          <el-form-item :label="t('erp.ui.finance.glentry.list.lbl21ae45')" prop="no">
+            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.lbla47d06')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="凭证类型" prop="voucherType">
-            <el-select v-model="formData.voucherType" placeholder="请选择凭证类型" class="!w-full">
-              <el-option label="记账凭证" :value="1" />
-              <el-option label="收款凭证" :value="2" />
-              <el-option label="付款凭证" :value="3" />
-              <el-option label="转账凭证" :value="4" />
-              <el-option label="借项通知单" :value="5" />
-              <el-option label="贷项通知单" :value="6" />
+          <el-form-item :label="t('erp.ui.finance.bankstatement.list.lblc93172')" prop="voucherType">
+            <el-select v-model="formData.voucherType" :placeholder="t('erp.ui.finance.bankstatement.list.lblbf2232')" class="!w-full">
+              <el-option :label="t('erp.ui.finance.glentry.list.lbl8b55f1')" :value="1" />
+              <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl0d619f')" :value="2" />
+              <el-option :label="t('erp.ui.finance.journal.journalEntry.lbld8f190')" :value="3" />
+              <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl1c8148')" :value="4" />
+              <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl110340')" :value="5" />
+              <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl221228')" :value="6" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="记账日期" prop="postingDate">
+          <el-form-item :label="t('erp.ui.finance.journal.journalEntry.lblce5ed1')" prop="postingDate">
             <el-date-picker v-model="formData.postingDate" type="date" value-format="YYYY-MM-DD"
-              placeholder="选择记账日期" class="!w-full" />
+              :placeholder="t('erp.ui.finance.journal.journalEntry.lbl00c5f1')" class="!w-full" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="会计年度" prop="fiscalYearId">
-            <el-select v-model="formData.fiscalYearId" placeholder="请选择会计年度" class="!w-full"
+          <el-form-item :label="t('erp.ui.finance.budget.budget.lbleb5d71')" prop="fiscalYearId">
+            <el-select v-model="formData.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.lblbad322')" class="!w-full"
               @change="onYearChange">
               <el-option v-for="item in yearList" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="会计期间" prop="fiscalPeriodId">
-            <el-select v-model="formData.fiscalPeriodId" placeholder="请选择会计期间" class="!w-full">
+          <el-form-item :label="t('erp.ui.finance.closing.list.lbl9f27e7')" prop="fiscalPeriodId">
+            <el-select v-model="formData.fiscalPeriodId" :placeholder="t('erp.ui.finance.closing.list.lblec1d8c')" class="!w-full">
               <el-option v-for="item in periodList" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="制单人" prop="financeUserId">
-            <el-select v-model="formData.financeUserId" clearable filterable placeholder="请选择制单人" class="!w-full">
-              <el-option v-for="item in userList" :key="item.id" :label="item.nickname" :value="item.id" />
-            </el-select>
+          <el-form-item :label="t('erp.ui.finance.journal.journalEntry.lbl4b70a9')" prop="financeUserId">
+            <GenericRemoteIdSelect
+              v-model="formData.financeUserId"
+              :placeholder="t('erp.ui.finance.journal.journalEntry.lbl94e8f0')"
+              :build-params="(kw) => ({ keyword: kw || undefined })"
+              :load-page="UserApi.getUserPage"
+              :load-one="UserApi.getUser"
+              :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="16">
-          <el-form-item label="备注" prop="remark">
-            <el-input type="textarea" v-model="formData.remark" :rows="1" placeholder="请输入备注" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+            <el-input type="textarea" v-model="formData.remark" :rows="1" :placeholder="t('crm.ui.business.business.lbl09d957')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="附件" prop="attachmentUrl">
+          <el-form-item :label="t('crm.ui.followup.list.lblfe6c41')" prop="attachmentUrl">
             <UploadFile :is-show-tip="false" v-model="formData.attachmentUrl" :limit="1" />
           </el-form-item>
         </el-col>
@@ -62,43 +67,43 @@
       <ContentWrap>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px">
           <span style="font-weight: bold">分录明细</span>
-          <el-button type="primary" size="small" @click="addItem" v-if="!disabled">添加行</el-button>
+          <el-button type="primary" size="small" @click="addItem" v-if="!disabled">{{ t('erp.ui.finance.journal.journalEntry.lbl9eefe6') }}</el-button>
         </div>
         <el-table :data="formData.items" :stripe="true" show-summary :summary-method="getItemSummary">
-          <el-table-column label="序号" type="index" width="55" align="center" />
-          <el-table-column label="摘要" min-width="160">
-            <template #default="{ row }"><el-input v-model="row.summary" placeholder="摘要" /></template>
+          <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" width="55" align="center" />
+          <el-table-column :label="t('erp.ui.finance.glentry.list.lblc1b4e4')" min-width="160">
+            <template #default="{ row }"><el-input v-model="row.summary" :placeholder="t('erp.ui.finance.glentry.list.lblc1b4e4')" /></template>
           </el-table-column>
-          <el-table-column label="会计科目" min-width="200">
+          <el-table-column :label="t('erp.ui.finance.budget.budget.lbl7a3c49')" min-width="200">
             <template #default="{ row }">
-              <el-select v-model="row.accountId" placeholder="选择科目" filterable class="!w-full">
+              <el-select v-model="row.accountId" :placeholder="t('erp.ui.finance.journal.journalEntry.lbl261378')" filterable class="!w-full">
                 <el-option v-for="item in accountList" :key="item.id"
                   :label="`${item.accountCode} - ${item.accountName}`" :value="item.id" />
               </el-select>
             </template>
           </el-table-column>
-          <el-table-column label="成本中心" min-width="140">
+          <el-table-column :label="t('erp.ui.finance.budget.budget.lbl04047b')" min-width="140">
             <template #default="{ row }">
-              <el-select v-model="row.costCenterId" placeholder="成本中心" clearable filterable class="!w-full">
+              <el-select v-model="row.costCenterId" :placeholder="t('erp.ui.finance.budget.budget.lbl04047b')" clearable filterable class="!w-full">
                 <el-option v-for="item in centerList" :key="item.id" :label="item.name" :value="item.id" />
               </el-select>
             </template>
           </el-table-column>
-          <el-table-column label="借方金额" width="140" align="right">
+          <el-table-column :label="t('erp.ui.finance.glentry.list.lblfd1c60')" width="140" align="right">
             <template #default="{ row }">
               <el-input-number v-model="row.debitAmount" :precision="2" :min="0" :controls="false"
                 @change="onDebitChange(row)" class="!w-full" />
             </template>
           </el-table-column>
-          <el-table-column label="贷方金额" width="140" align="right">
+          <el-table-column :label="t('erp.ui.finance.glentry.list.lbl9c9a9c')" width="140" align="right">
             <template #default="{ row }">
               <el-input-number v-model="row.creditAmount" :precision="2" :min="0" :controls="false"
                 @change="onCreditChange(row)" class="!w-full" />
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="80" align="center" v-if="!disabled">
+          <el-table-column :label="t('common.operate')" width="80" align="center" v-if="!disabled">
             <template #default="{ $index }">
-              <el-button link type="danger" @click="removeItem($index)">删除</el-button>
+              <el-button link type="danger" @click="removeItem($index)">{{ t('common.delete') }}</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -106,13 +111,13 @@
       <!-- 借贷平衡提示 -->
       <el-row :gutter="20" style="margin-top: 10px">
         <el-col :span="8">
-          <el-statistic title="借方合计" :value="totalDebit" :precision="2" />
+          <el-statistic :title="t('erp.ui.finance.journal.journalEntry.lblc63e1c')" :value="totalDebit" :precision="2" />
         </el-col>
         <el-col :span="8">
-          <el-statistic title="贷方合计" :value="totalCredit" :precision="2" />
+          <el-statistic :title="t('erp.ui.finance.journal.journalEntry.lbl4aac33')" :value="totalCredit" :precision="2" />
         </el-col>
         <el-col :span="8">
-          <el-statistic title="差额">
+          <el-statistic :title="t('erp.ui.finance.journal.journalEntry.lblb67b44')">
             <template #value>
               <span :style="{ color: Math.abs(totalDebit - totalCredit) > 0.01 ? '#F56C6C' : '#67C23A' }">
                 {{ (totalDebit - totalCredit).toFixed(2) }}
@@ -123,7 +128,7 @@
       </el-row>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading" v-if="!disabled">确 定</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading" v-if="!disabled">{{ t('common.ok') }}</el-button>
       <el-button @click="dialogVisible = false">{{ disabled ? '关闭' : '取消' }}</el-button>
     </template>
   </Dialog>
@@ -134,6 +139,7 @@ import { ChartOfAccountApi } from '@/api/erp/finance/chartofaccount'
 import { FiscalYearApi } from '@/api/erp/finance/fiscalyear'
 import { CostCenterApi } from '@/api/erp/finance/costcenter'
 import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 defineOptions({ name: 'JournalEntryForm' })
 
@@ -150,7 +156,6 @@ const accountList = ref<any[]>([])
 const yearList = ref<any[]>([])
 const periodList = ref<any[]>([])
 const centerList = ref<any[]>([])
-const userList = ref<UserApi.UserVO[]>([])
 
 const formData = ref({
   id: undefined as any,
@@ -216,7 +221,6 @@ const open = async (type: string, id?: number) => {
   accountList.value = await ChartOfAccountApi.getChartOfAccountSimpleList()
   yearList.value = await FiscalYearApi.getFiscalYearSimpleList()
   centerList.value = await CostCenterApi.getCostCenterSimpleList()
-  userList.value = await UserApi.getSimpleUserList()
   if (id) {
     formLoading.value = true
     try {

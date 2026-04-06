@@ -1,25 +1,25 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="600px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="结构名称" prop="name">
-        <el-input v-model="formData.name" placeholder="如：标准薪资结构" />
+      <el-form-item :label="t('hr.salary.structure.structureName')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('hr.salary.structure.schemePlaceholder')" />
       </el-form-item>
-      <el-form-item label="适用岗位" prop="applyPostIds">
-        <el-input v-model="formData.applyPostIds" placeholder="JSON格式如: [1,2,3]" />
+      <el-form-item :label="t('hr.salary.structure.applyPost')" prop="applyPostIds">
+        <el-input v-model="formData.applyPostIds" :placeholder="t('hr.salary.structure.applyPostPlaceholder')" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('common.status')" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio :value="0">启用</el-radio>
-          <el-radio :value="1">停用</el-radio>
+          <el-radio :value="0">{{ t('hr.salary.structure.statusEnabled') }}</el-radio>
+          <el-radio :value="1">{{ t('hr.salary.structure.statusDisabled') }}</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
+      <el-form-item :label="t('common.remark')" prop="remark">
         <el-input v-model="formData.remark" type="textarea" :rows="3" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取 消</el-button>
-      <el-button type="primary" @click="submitForm" :disabled="formLoading">确 定</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
+      <el-button type="primary" @click="submitForm" :disabled="formLoading">{{ t('common.ok') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -34,11 +34,11 @@ const dialogTitle = ref('')
 const formLoading = ref(false)
 const formType = ref('')
 const formData = ref<Partial<SalaryStructureVO>>({})
-const formRules = reactive({ name: [{ required: true, message: '结构名称不能为空', trigger: 'blur' }] })
+const formRules = reactive({ name: [{ required: true, message: t('hr.salary.structure.nameRequired'), trigger: 'blur' }] })
 const formRef = ref()
 
 const open = async (type: string, id?: number) => {
-  dialogVisible.value = true; dialogTitle.value = type === 'create' ? '新增薪资结构' : '编辑薪资结构'; formType.value = type
+  dialogVisible.value = true; dialogTitle.value = type === 'create' ? t('hr.salary.structure.createTitle') : t('hr.salary.structure.editTitle'); formType.value = type
   formData.value = { status: 0 }
   if (id) { formLoading.value = true; try { formData.value = await SalaryStructureApi.get(id) } finally { formLoading.value = false } }
 }

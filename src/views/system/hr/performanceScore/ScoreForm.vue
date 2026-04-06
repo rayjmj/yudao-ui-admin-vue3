@@ -1,20 +1,34 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="600px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="绩效方案ID" prop="schemeId">
-        <el-input-number v-model="formData.schemeId" :min="1" class="!w-full" />
+      <el-form-item :label="t('hr.performance.score.schemeId')" prop="schemeId">
+        <GenericRemoteIdSelect
+          v-model="formData.schemeId"
+          :placeholder="t('hr.performance.score.selectPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="PerformanceSchemeApi.getPage"
+          :load-one="PerformanceSchemeApi.get"
+          :label-formatter="(s) => s.name"
+        />
       </el-form-item>
-      <el-form-item label="被考核人ID" prop="userId">
-        <el-input-number v-model="formData.userId" :min="1" class="!w-full" />
+      <el-form-item :label="t('hr.performance.score.employeeId')" prop="userId">
+        <GenericRemoteIdSelect
+          v-model="formData.userId"
+          :placeholder="t('hr.performance.score.employeeIdPlaceholder')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username} #${u.id}）`"
+        />
       </el-form-item>
-      <el-form-item label="考核期间" prop="periodValue">
-        <el-input v-model="formData.periodValue" placeholder="如2026-Q1" />
+      <el-form-item :label="t('hr.performance.score.period')" prop="periodValue">
+        <el-input v-model="formData.periodValue" :placeholder="t('hr.performance.score.periodValuePlaceholder')" />
       </el-form-item>
-      <el-form-item label="总分" prop="totalScore">
+      <el-form-item :label="t('hr.performance.score.totalScore')" prop="totalScore">
         <el-input-number v-model="formData.totalScore" :precision="2" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item label="等级" prop="grade">
-        <el-select v-model="formData.grade" placeholder="请选择">
+      <el-form-item :label="t('hr.performance.score.grade')" prop="grade">
+        <el-select v-model="formData.grade" :placeholder="t('hr.performance.score.selectPlaceholder')">
           <el-option label="S" value="S" />
           <el-option label="A" value="A" />
           <el-option label="B" value="B" />
@@ -22,30 +36,33 @@
           <el-option label="D" value="D" />
         </el-select>
       </el-form-item>
-      <el-form-item label="自评" prop="selfComment">
+      <el-form-item :label="t('hr.performance.score.selfComment')" prop="selfComment">
         <el-input v-model="formData.selfComment" type="textarea" :rows="3" />
       </el-form-item>
-      <el-form-item label="上级评语" prop="managerComment">
+      <el-form-item :label="t('hr.performance.score.managerComment')" prop="managerComment">
         <el-input v-model="formData.managerComment" type="textarea" :rows="3" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="formData.status" placeholder="请选择">
-          <el-option label="待自评" :value="0" />
-          <el-option label="待上级评" :value="1" />
-          <el-option label="待HR确认" :value="2" />
-          <el-option label="已完成" :value="3" />
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="formData.status" :placeholder="t('hr.performance.score.selectPlaceholder')">
+          <el-option :label="t('hr.performance.score.statusSelfEval')" :value="0" />
+          <el-option :label="t('hr.performance.score.statusManagerEval')" :value="1" />
+          <el-option :label="t('hr.performance.score.statusHrConfirm')" :value="2" />
+          <el-option :label="t('hr.performance.score.statusCompleted')" :value="3" />
         </el-select>
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取 消</el-button>
-      <el-button type="primary" @click="submitForm" :disabled="formLoading">确 定</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
+      <el-button type="primary" @click="submitForm" :disabled="formLoading">{{ t('common.ok') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
-import { PerformanceScoreApi, PerformanceScoreVO } from '@/api/system/hr/performance'
+import { PerformanceSchemeApi, PerformanceScoreApi, PerformanceScoreVO } from '@/api/system/hr/performance'
+import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
+
 defineOptions({ name: 'ScoreForm' })
 const { t } = useI18n()
 const message = useMessage()
@@ -55,16 +72,22 @@ const formLoading = ref(false)
 const formType = ref('')
 const formData = ref<Partial<PerformanceScoreVO>>({})
 const formRules = reactive({
-  schemeId: [{ required: true, message: '绩效方案不能为空', trigger: 'blur' }],
-  userId: [{ required: true, message: '被考核人不能为空', trigger: 'blur' }],
-  periodValue: [{ required: true, message: '考核期间不能为空', trigger: 'blur' }]
+  schemeId: [{ required: true, message: t('hr.performance.score.schemeRequired'), trigger: 'blur' }],
+  userId: [{ required: true, message: t('hr.performance.score.employeeRequired'), trigger: 'blur' }],
+  periodValue: [{ required: true, message: t('hr.performance.score.periodRequired'), trigger: 'blur' }]
 })
 const formRef = ref()
-
 const open = async (type: string, id?: number) => {
-  dialogVisible.value = true; dialogTitle.value = type === 'create' ? '新增绩效评分' : '编辑绩效评分'; formType.value = type
+  dialogVisible.value = true; dialogTitle.value = type === 'create' ? t('hr.performance.score.createTitle') : t('hr.performance.score.editTitle'); formType.value = type
   formData.value = { status: 0, totalScore: 0 }
-  if (id) { formLoading.value = true; try { formData.value = await PerformanceScoreApi.get(id) } finally { formLoading.value = false } }
+  if (id) {
+    formLoading.value = true
+    try {
+      formData.value = await PerformanceScoreApi.get(id)
+    } finally {
+      formLoading.value = false
+    }
+  }
 }
 defineExpose({ open })
 

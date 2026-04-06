@@ -17,5 +17,6 @@ export const ExpenseApi = {
   get: (id: number) => request.get({ url: '/bpm/oa/expense/get', params: { id } }),
   create: (data: ExpenseVO) => request.post({ url: '/bpm/oa/expense/create', data }),
   update: (data: ExpenseVO) => request.put({ url: '/bpm/oa/expense/update', data }),
-  delete: (id: number) => request.delete({ url: '/bpm/oa/expense/delete', params: { id } })
+  delete: (id: number) => request.delete({ url: '/bpm/oa/expense/delete', params: { id } }),
+  submit: (id: number) => request.put({ url: '/bpm/oa/expense/submit', params: { id } })
 }

@@ -15,6 +15,10 @@
 </template>
 <script setup lang="ts">
 import { PropType } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 定义属性
 defineProps({

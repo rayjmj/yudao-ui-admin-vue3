@@ -8,12 +8,12 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="请假类型" prop="type">
+      <el-form-item :label="t('pageLabels.p1509ea5aa3')" prop="type">
         <el-select
           v-model="queryParams.type"
           class="!w-240px"
           clearable
-          placeholder="请选择请假类型"
+          :placeholder="t('pageLabels.p770d5b5dd0')"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.BPM_OA_LEAVE_TYPE)"
@@ -23,23 +23,23 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="申请时间" prop="createTime">
+      <el-form-item :label="t('pageLabels.pe85ad6ea52')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
-          end-placeholder="结束日期"
-          start-placeholder="开始日期"
+          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('pageLabels.p1f29196891')"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
       </el-form-item>
-      <el-form-item label="审批结果" prop="status">
+      <el-form-item :label="t('pageLabels.p3fbd049184')" prop="status">
         <el-select
           v-model="queryParams.status"
           class="!w-240px"
           clearable
-          placeholder="请选择审批结果"
+          :placeholder="t('pageLabels.p4d553a6318')"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS)"
@@ -49,27 +49,27 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="原因" prop="reason">
+      <el-form-item :label="t('pageLabels.p1ff9c3d001')" prop="reason">
         <el-input
           v-model="queryParams.reason"
           class="!w-240px"
           clearable
-          placeholder="请输入原因"
+          :placeholder="t('pageLabels.p6faa6ebc76')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          {{ t('pageLabels.pf04090805c') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('pageLabels.p3d81345303') }}
         </el-button>
         <el-button plain type="primary" @click="handleCreate()">
           <Icon class="mr-5px" icon="ep:plus" />
-          发起请假
+          {{ t('pageLabels.p071d5a3c3a') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -78,8 +78,8 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" label="申请编号" prop="id" />
-      <el-table-column align="center" label="状态" prop="status">
+      <el-table-column align="center" :label="t('pageLabels.p4d2ae683c6')" prop="id" />
+      <el-table-column align="center" :label="t('pageLabels.p62e951a692')" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS" :value="scope.row.status" />
         </template>
@@ -87,31 +87,31 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="开始时间"
+        :label="t('pageLabels.pe8868af6eb')"
         prop="startTime"
         width="180"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="结束时间"
+        :label="t('pageLabels.pa0bb9f49ab')"
         prop="endTime"
         width="180"
       />
-      <el-table-column align="center" label="请假类型" prop="type">
+      <el-table-column align="center" :label="t('pageLabels.p1509ea5aa3')" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.BPM_OA_LEAVE_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="原因" prop="reason" />
+      <el-table-column align="center" :label="t('pageLabels.p1ff9c3d001')" prop="reason" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="申请时间"
+        :label="t('pageLabels.pe85ad6ea52')"
         prop="createTime"
         width="180"
       />
-      <el-table-column align="center" label="操作" width="200">
+      <el-table-column align="center" :label="t('pageLabels.pf3ea6d345e')" width="200">
         <template #default="scope">
           <el-button
             v-hasPermi="['bpm:oa-leave:query']"
@@ -119,7 +119,7 @@
             type="primary"
             @click="handleDetail(scope.row)"
           >
-            详情
+            {{ t('pageLabels.p4f55ee1e68') }}
           </el-button>
           <el-button
             v-hasPermi="['bpm:oa-leave:query']"
@@ -127,7 +127,7 @@
             type="primary"
             @click="handleProcessDetail(scope.row)"
           >
-            进度
+            {{ t('pageLabels.pacf014bff8') }}
           </el-button>
           <el-button
             v-if="scope.row.result === 1"
@@ -136,7 +136,7 @@
             type="danger"
             @click="cancelLeave(scope.row)"
           >
-            取消
+            {{ t('pageLabels.p4d0b4688c7') }}
           </el-button>
         </template>
       </el-table-column>

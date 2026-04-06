@@ -3,37 +3,51 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="产品ID" prop="productId">
-            <el-input-number v-model="formData.productId" :min="1" class="!w-1/1" />
+          <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+            <GenericRemoteIdSelect
+              v-model="formData.productId"
+              :placeholder="t('crm.ui.marketing.demoStock.demoStock.lbl0d130b')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="getProductPage"
+              :load-one="getProduct"
+              :label-formatter="(p) => `${p.name}（${p.no}）`"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="召回批次" prop="batchNo">
-            <el-input v-model="formData.batchNo" placeholder="请输入召回批次号" />
+          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lblefda21')" prop="batchNo">
+            <el-input v-model="formData.batchNo" :placeholder="t('crm.ui.serviceQuality.recall.recall.lbl1646a6')" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="召回原因" prop="reason">
-        <el-input type="textarea" v-model="formData.reason" placeholder="请输入召回原因" :rows="3" />
+      <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbl68dad9')" prop="reason">
+        <el-input type="textarea" v-model="formData.reason" :placeholder="t('crm.ui.serviceQuality.recall.recall.lbl37b07a')" :rows="3" />
       </el-form-item>
-      <el-form-item label="不良事件ID" prop="adverseEventId">
-        <el-input-number v-model="formData.adverseEventId" :min="1" class="!w-240px" placeholder="关联不良事件" />
+      <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbl0b1010')" prop="adverseEventId">
+        <GenericRemoteIdSelect
+          v-model="formData.adverseEventId"
+          :placeholder="t('crm.ui.serviceQuality.recall.recall.lbldcca63')"
+          :build-params="(kw) => ({ eventNo: kw || undefined })"
+          :load-page="AdverseEventApi.getPage"
+          :load-one="AdverseEventApi.get"
+          :label-formatter="(e) => `${e.eventNo}（#${e.id}）`"
+        />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="应回收数量" prop="recallCount">
+          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbld88bd0')" prop="recallCount">
             <el-input-number v-model="formData.recallCount" :min="0" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="已回收数量" prop="returnedCount">
+          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbl4c4cfe')" prop="returnedCount">
             <el-input-number v-model="formData.returnedCount" :min="0" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="通知状态" prop="notifyStatus">
+          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbl8a700e')" prop="notifyStatus">
             <el-radio-group v-model="formData.notifyStatus">
               <el-radio :value="0">未通知</el-radio>
               <el-radio :value="1">已通知</el-radio>
@@ -41,7 +55,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="召回状态" prop="status">
+          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbl74038d')" prop="status">
             <el-radio-group v-model="formData.status">
               <el-radio :value="0">进行中</el-radio>
               <el-radio :value="1">已完成</el-radio>
@@ -49,22 +63,25 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="涉及经销商" prop="affectedDealerIds">
-        <el-input v-model="formData.affectedDealerIds" placeholder="JSON格式经销商ID列表" />
+      <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbl0a1fb5')" prop="affectedDealerIds">
+        <el-input v-model="formData.affectedDealerIds" :placeholder="t('crm.ui.serviceQuality.recall.recall.jSONID')" />
       </el-form-item>
-      <el-form-item label="涉及医院" prop="affectedCustomerIds">
-        <el-input v-model="formData.affectedCustomerIds" placeholder="JSON格式医院ID列表" />
+      <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lblbea7f2')" prop="affectedCustomerIds">
+        <el-input v-model="formData.affectedCustomerIds" :placeholder="t('crm.ui.serviceQuality.recall.recall.jSONID2')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
 import { ProductRecallApi, ProductRecallVO } from '@/api/crm/serviceQuality/recall'
+import { getProductPage, getProduct } from '@/api/crm/product'
+import { AdverseEventApi } from '@/api/crm/compliance/adverseEvent'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 defineOptions({ name: 'RecallForm' })
 const { t } = useI18n()
@@ -79,7 +96,7 @@ const formData = ref({
   notifyStatus: 0, recallCount: 0, returnedCount: 0, status: 0
 })
 const formRules = reactive({
-  productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
+  productId: [{ required: true, message: '请选择产品', trigger: 'change' }],
   batchNo: [{ required: true, message: '召回批次不能为空', trigger: 'blur' }],
   reason: [{ required: true, message: '召回原因不能为空', trigger: 'blur' }]
 })
@@ -92,7 +109,11 @@ const open = async (type: string, id?: number) => {
   resetForm()
   if (id) {
     formLoading.value = true
-    try { formData.value = await ProductRecallApi.get(id) } finally { formLoading.value = false }
+    try {
+      formData.value = await ProductRecallApi.get(id)
+    } finally {
+      formLoading.value = false
+    }
   }
 }
 defineExpose({ open })

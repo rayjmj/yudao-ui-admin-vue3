@@ -8,28 +8,28 @@
       :inline="true"
       label-width="150px"
     >
-      <el-form-item label="模板编码" prop="code">
+      <el-form-item :label="t('pageLabels.p5695a64926')" prop="code">
         <el-input
           v-model="queryParams.code"
-          placeholder="请输入模板编码"
+          :placeholder="t('pageLabels.pefa5df04c0')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="模板名称" prop="name">
+      <el-form-item :label="t('pageLabels.pbbc511d06d')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入模板名称"
+          :placeholder="t('pageLabels.p86bd4450ee')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="邮箱账号" prop="accountId">
+      <el-form-item :label="t('pageLabels.pfa8cbad280')" prop="accountId">
         <el-select
           v-model="queryParams.accountId"
-          placeholder="请选择邮箱账号"
+          :placeholder="t('pageLabels.p99effe1332')"
           clearable
           class="!w-240px"
         >
@@ -41,10 +41,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="开启状态" prop="status">
+      <el-form-item :label="t('pageLabels.p6bbda1b1be')" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择开启状态"
+          :placeholder="t('pageLabels.p312f531061')"
           clearable
           class="!w-240px"
         >
@@ -56,26 +56,26 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-:placeholder="t('pageLabels.p1f29196891')"
+          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['system:mail-template:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" />新增
+          <Icon icon="ep:plus" class="mr-5px" />{{ t('pageLabels.p2cd9e6ce81') }}
         </el-button>
         <el-button
           type="danger"
@@ -84,7 +84,7 @@
           @click="handleDeleteBatch"
           v-hasPermi="['system:mail-template:delete']"
         >
-          <Icon icon="ep:delete" class="mr-5px" />批量删除
+          <Icon icon="ep:delete" class="mr-5px" />{{ t('pageLabels.p362aedce37') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -95,58 +95,58 @@
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
       <el-table-column
-        label="模板编码"
+        :label="t('pageLabels.p5695a64926')"
         align="center"
         prop="code"
         width="120"
         :show-overflow-tooltip="true"
       />
       <el-table-column
-        label="模板名称"
+        :label="t('pageLabels.pbbc511d06d')"
         align="center"
         prop="name"
         width="120"
         :show-overflow-tooltip="true"
       />
       <el-table-column
-        label="模板标题"
+        :label="t('pageLabels.p778d92f75e')"
         align="center"
         prop="title"
         width="150"
         :show-overflow-tooltip="true"
       />
       <el-table-column
-        label="模板内容"
+        :label="t('pageLabels.pdc3624631e')"
         align="center"
         prop="content"
         min-width="200"
         :show-overflow-tooltip="true"
       />
-      <el-table-column label="邮箱账号" align="center" prop="accountId" width="200">
+      <el-table-column :label="t('pageLabels.pfa8cbad280')" align="center" prop="accountId" width="200">
         <template #default="scope">
           {{ getAccountMail(scope.row.accountId) }}
         </template>
       </el-table-column>
       <el-table-column
-        label="发送人名称"
+        :label="t('pageLabels.p008bf3594b')"
         align="center"
         prop="nickname"
         width="120"
         :show-overflow-tooltip="true"
       />
-      <el-table-column label="开启状态" align="center" prop="status" width="80">
+      <el-table-column :label="t('pageLabels.p6bbda1b1be')" align="center" prop="status" width="80">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column
-        label="创建时间"
+        :label="t('pageLabels.p84e3802f60')"
         align="center"
         prop="createTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column label="操作" align="center" width="210" fixed="right">
+      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" width="210" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -154,7 +154,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['system:mail-template:update']"
           >
-            修改
+            {{ t('pageLabels.pc9c77517fe') }}
           </el-button>
           <el-button
             link
@@ -162,7 +162,7 @@
             @click="openSendForm(scope.row.id)"
             v-hasPermi="['system:mail-template:send-mail']"
           >
-            测试
+            {{ t('pageLabels.p0b5d7ed54b') }}
           </el-button>
           <el-button
             link
@@ -170,7 +170,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['system:mail-template:delete']"
           >
-            删除
+            {{ t('pageLabels.p3755f56f2f') }}
           </el-button>
         </template>
       </el-table-column>

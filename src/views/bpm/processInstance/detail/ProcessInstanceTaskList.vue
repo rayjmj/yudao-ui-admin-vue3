@@ -1,7 +1,7 @@
 <template>
   <el-table :data="tasks" border header-cell-class-name="table-header-gray">
-    <el-table-column label="审批节点" prop="name" min-width="120" align="center" />
-    <el-table-column label="审批人" min-width="100" align="center">
+    <el-table-column :label="t('pageLabels.pdce0dc6970')" prop="name" min-width="120" align="center" />
+    <el-table-column :label="t('pageLabels.p9b446de324')" min-width="100" align="center">
       <template #default="scope">
         {{ scope.row.assigneeUser?.nickname || scope.row.ownerUser?.nickname }}
       </template>
@@ -9,23 +9,23 @@
     <el-table-column
       :formatter="dateFormatter"
       align="center"
-      label="开始时间"
+      :label="t('pageLabels.pe8868af6eb')"
       prop="createTime"
       min-width="140"
     />
     <el-table-column
       :formatter="dateFormatter"
       align="center"
-      label="结束时间"
+      :label="t('pageLabels.pa0bb9f49ab')"
       prop="endTime"
       min-width="140"
     />
-    <el-table-column align="center" label="审批状态" prop="status" min-width="90">
+    <el-table-column align="center" :label="t('pageLabels.p9362372551')" prop="status" min-width="90">
       <template #default="scope">
         <dict-tag :type="DICT_TYPE.BPM_TASK_STATUS" :value="scope.row.status" />
       </template>
     </el-table-column>
-    <el-table-column align="center" label="审批建议" prop="reason" min-width="200">
+    <el-table-column align="center" :label="t('pageLabels.pd7a83bfde0')" prop="reason" min-width="200">
       <template #default="scope">
         {{ scope.row.reason }}
         <el-button
@@ -34,11 +34,11 @@
           v-if="scope.row.formId > 0"
           @click="handleFormDetail(scope.row)"
         >
-          <Icon icon="ep:document" /> 查看表单
+          <Icon icon="ep:document" /> {{ t('pageLabels.p48f5186ee3') }}
         </el-button>
       </template>
     </el-table-column>
-    <el-table-column align="center" label="耗时" prop="durationInMillis" min-width="100">
+    <el-table-column align="center" :label="t('pageLabels.pa9704e1997')" prop="durationInMillis" min-width="100">
       <template #default="scope">
         {{ formatPast2(scope.row.durationInMillis) }}
       </template>
@@ -46,7 +46,7 @@
   </el-table>
 
   <!-- 弹窗：表单 -->
-  <Dialog title="表单详情" v-model="taskFormVisible" width="600">
+  <Dialog :title="t('pageLabels.pa69e761cd4')" v-model="taskFormVisible" width="600">
     <form-create
       ref="fApi"
       v-model="taskForm.value"
@@ -62,6 +62,10 @@ import { DICT_TYPE } from '@/utils/dict'
 import type { ApiAttrs } from '@form-create/element-ui/types/config'
 import { setConfAndFields2 } from '@/utils/formCreate'
 import * as TaskApi from '@/api/bpm/task'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'BpmProcessInstanceTaskList' })
 

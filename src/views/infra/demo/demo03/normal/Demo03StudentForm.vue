@@ -7,10 +7,10 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="名字" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入名字" />
+      <el-form-item :label="t('pageLabels.p364bd1bf05')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.p010c15854e')" />
       </el-form-item>
-      <el-form-item label="性别" prop="sex">
+      <el-form-item :label="t('pageLabels.pfe8aa4ef93')" prop="sex">
         <el-radio-group v-model="formData.sex">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_USER_SEX)"
@@ -21,30 +21,30 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="出生日期" prop="birthday">
+      <el-form-item :label="t('pageLabels.pa1cd13bcc5')" prop="birthday">
         <el-date-picker
           v-model="formData.birthday"
           type="date"
           value-format="x"
-          placeholder="选择出生日期"
+          :placeholder="t('pageLabels.pa38f2f3a18')"
         />
       </el-form-item>
-      <el-form-item label="简介" prop="description">
+      <el-form-item :label="t('pageLabels.p5ea2e0cde2')" prop="description">
         <Editor v-model="formData.description" height="150px" />
       </el-form-item>
     </el-form>
     <!-- 子表的表单 -->
     <el-tabs v-model="subTabsName">
-      <el-tab-pane label="学生课程" name="demo03Course">
+      <el-tab-pane :label="t('pageLabels.pbb3dc76297')" name="demo03Course">
         <Demo03CourseForm ref="demo03CourseFormRef" :student-id="formData.id" />
       </el-tab-pane>
-      <el-tab-pane label="学生班级" name="demo03Grade">
+      <el-tab-pane :label="t('pageLabels.p2d98447b82')" name="demo03Grade">
         <Demo03GradeForm ref="demo03GradeFormRef" :student-id="formData.id" />
       </el-tab-pane>
     </el-tabs>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

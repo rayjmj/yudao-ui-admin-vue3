@@ -8,17 +8,17 @@
       :inline="true"
       label-width="85px"
     >
-      <el-form-item label="名字" prop="name">
+      <el-form-item :label="t('pageLabels.p364bd1bf05')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入名字"
+          :placeholder="t('pageLabels.p010c15854e')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="类型" prop="type">
-        <el-select v-model="queryParams.type" placeholder="请选择类型" clearable class="!w-240px">
+      <el-form-item :label="t('pageLabels.pe4e46c7235')" prop="type">
+        <el-select v-model="queryParams.type" :placeholder="t('pageLabels.p97f47b7801')" clearable class="!w-240px">
           <el-option
             v-for="dict in getStrDictOptions(DICT_TYPE.BPM_PROCESS_LISTENER_TYPE)"
             :key="dict.value"
@@ -28,15 +28,15 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['bpm:process-listener:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p2cd9e6ce81') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -45,20 +45,20 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="编号" align="center" prop="id" />
-      <el-table-column label="名字" align="center" prop="name" />
-      <el-table-column label="类型" align="center" prop="type">
+      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" />
+      <el-table-column :label="t('pageLabels.p364bd1bf05')" align="center" prop="name" />
+      <el-table-column :label="t('pageLabels.pe4e46c7235')" align="center" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.BPM_PROCESS_LISTENER_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status">
+      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="事件" align="center" prop="event" />
-      <el-table-column label="值类型" align="center" prop="valueType">
+      <el-table-column :label="t('pageLabels.p550e328062')" align="center" prop="event" />
+      <el-table-column :label="t('pageLabels.p5d6dd20210')" align="center" prop="valueType">
         <template #default="scope">
           <dict-tag
             :type="DICT_TYPE.BPM_PROCESS_LISTENER_VALUE_TYPE"
@@ -66,15 +66,15 @@
           />
         </template>
       </el-table-column>
-      <el-table-column label="值" align="center" prop="value" />
+      <el-table-column :label="t('pageLabels.p321b955840')" align="center" prop="value" />
       <el-table-column
-        label="创建时间"
+        :label="t('pageLabels.p84e3802f60')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center">
+      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -82,7 +82,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['bpm:process-listener:update']"
           >
-            编辑
+            {{ t('pageLabels.pa7f814c0a4') }}
           </el-button>
           <el-button
             link
@@ -90,7 +90,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['bpm:process-listener:delete']"
           >
-            删除
+            {{ t('pageLabels.p3755f56f2f') }}
           </el-button>
         </template>
       </el-table-column>

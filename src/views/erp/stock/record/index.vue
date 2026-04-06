@@ -9,42 +9,32 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="产品" prop="productId">
-        <el-select
+      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+        <GenericRemoteIdSelect
           v-model="queryParams.productId"
-          clearable
-          filterable
-          placeholder="请选择产品"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in productList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="ProductApi.getProductPage"
+          :load-one="ProductApi.getProduct"
+          :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+        />
       </el-form-item>
-      <el-form-item label="仓库" prop="warehouseId">
-        <el-select
+      <el-form-item :label="t('erp.ui.stock.check.list.lbl4e1c50')" prop="warehouseId">
+        <GenericRemoteIdSelect
           v-model="queryParams.warehouseId"
-          clearable
-          filterable
-          placeholder="请选择仓库"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in warehouseList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.ui.stock.check.list.lbl3bbb84')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="WarehouseApi.getWarehousePage"
+          :load-one="WarehouseApi.getWarehouse"
+          :label-formatter="(w) => w.name"
+        />
       </el-form-item>
-      <el-form-item label="类型" prop="bizType">
+      <el-form-item :label="t('erp.ui.finance.tax.taxTemplate.lbl6c7235')" prop="bizType">
         <el-select
           v-model="queryParams.bizType"
-          placeholder="请选择类型"
+          :placeholder="t('erp.ui.finance.tax.taxTemplate.lbl7b7801')"
           clearable
           class="!w-240px"
         >
@@ -56,22 +46,22 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="业务单号" prop="bizNo">
+      <el-form-item :label="t('erp.ui.stock.record.list.lbl0628a7')" prop="bizNo">
         <el-input
           v-model="queryParams.bizNo"
-          placeholder="请输入业务单号"
+          :placeholder="t('erp.ui.stock.record.list.lbl8e5799')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item :label="t('common.createTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
+          end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
@@ -103,36 +93,36 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="产品名称" align="center" prop="productName" />
-      <el-table-column label="产品分类" align="center" prop="categoryName" />
-      <el-table-column label="产品单位" align="center" prop="unitName" />
-      <el-table-column label="仓库编号" align="center" prop="warehouseName" />
-      <el-table-column label="类型" align="center" prop="bizType" min-width="100">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" align="center" prop="productName" />
+      <el-table-column :label="t('erp.ui.stock.record.list.lbl0e7d02')" align="center" prop="categoryName" />
+      <el-table-column :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')" align="center" prop="unitName" />
+      <el-table-column :label="t('erp.ui.stock.record.list.lbl7bf885')" align="center" prop="warehouseName" />
+      <el-table-column :label="t('erp.ui.finance.tax.taxTemplate.lbl6c7235')" align="center" prop="bizType" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_STOCK_RECORD_BIZ_TYPE" :value="scope.row.bizType" />
         </template>
       </el-table-column>
-      <el-table-column label="出入库单号" align="center" prop="bizNo" width="200" />
+      <el-table-column :label="t('erp.ui.stock.record.list.lbl0c839d')" align="center" prop="bizNo" width="200" />
       <el-table-column
-        label="出入库日期"
+        :label="t('erp.ui.stock.record.list.lbl7f91e6')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
       <el-table-column
-        label="出入库数量"
+        :label="t('erp.ui.stock.record.list.lbla0555c')"
         align="center"
         prop="count"
         :formatter="erpCountTableColumnFormatter"
       />
       <el-table-column
-        label="库存量"
+        :label="t('erp.ui.stock.record.list.lbla10c3f')"
         align="center"
         prop="totalCount"
         :formatter="erpCountTableColumnFormatter"
       />
-      <el-table-column label="操作人" align="center" prop="creatorName" />
+      <el-table-column :label="t('erp.ui.stock.record.list.lbl8dfbbc')" align="center" prop="creatorName" />
     </el-table>
     <!-- 分页 -->
     <Pagination
@@ -149,9 +139,10 @@ import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { StockRecordApi, StockRecordVO } from '@/api/erp/stock/record'
-import { ProductApi, ProductVO } from '@/api/erp/product/product'
-import { WarehouseApi, WarehouseVO } from '@/api/erp/stock/warehouse'
+import { ProductApi } from '@/api/erp/product/product'
+import { WarehouseApi } from '@/api/erp/stock/warehouse'
 import { erpCountTableColumnFormatter } from '@/utils'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 /** ERP 产品库存明细列表 */
 defineOptions({ name: 'ErpStockRecord' })
@@ -173,9 +164,6 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
-const productList = ref<ProductVO[]>([]) // 产品列表
-const warehouseList = ref<WarehouseVO[]>([]) // 仓库列表
-
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
@@ -241,8 +229,5 @@ onActivated(() => {
 
 onMounted(async () => {
   await getList()
-  // 加载产品、仓库列表
-  productList.value = await ProductApi.getProductSimpleList()
-  warehouseList.value = await WarehouseApi.getWarehouseSimpleList()
 })
 </script>

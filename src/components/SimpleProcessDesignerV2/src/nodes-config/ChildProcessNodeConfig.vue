@@ -24,13 +24,13 @@
       </div>
     </template>
     <el-tabs type="border-card" v-model="activeTabName">
-      <el-tab-pane label="子流程" name="child">
+      <el-tab-pane :label="t('pageLabels.p9a39adcaf8')" name="child">
         <div>
           <el-form ref="formRef" :model="configForm" label-position="top" :rules="formRules">
-            <el-form-item label="是否异步" prop="async">
+            <el-form-item :label="t('pageLabels.p49c82f8891')" prop="async">
               <el-switch v-model="configForm.async" active-text="异步" inactive-text="不异步" />
             </el-form-item>
-            <el-form-item label="选择子流程" prop="calledProcessDefinitionKey">
+            <el-form-item :label="t('pageLabels.p0b341176c0')" prop="calledProcessDefinitionKey">
               <el-select
                 v-model="configForm.calledProcessDefinitionKey"
                 clearable
@@ -44,14 +44,14 @@
                 />
               </el-select>
             </el-form-item>
-            <el-form-item label="是否自动跳过子流程发起节点" prop="skipStartUserNode">
+            <el-form-item :label="t('pageLabels.pc36da88653')" prop="skipStartUserNode">
               <el-switch
                 v-model="configForm.skipStartUserNode"
                 active-text="跳过"
                 inactive-text="不跳过"
               />
             </el-form-item>
-            <el-form-item label="主→子变量传递" prop="inVariables">
+            <el-form-item :label="t('pageLabels.pd1e24a508c')" prop="inVariables">
               <div class="flex pt-2" v-for="(item, index) in configForm.inVariables" :key="index">
                 <div class="mr-2">
                   <el-form-item
@@ -100,12 +100,12 @@
                 </div>
               </div>
               <el-button type="primary" text @click="addVariable(configForm.inVariables)">
-                <Icon icon="ep:plus" class="mr-5px" />添加一行
+                <Icon icon="ep:plus" class="mr-5px" />{{ t('pageLabels.p1853048489') }}
               </el-button>
             </el-form-item>
             <el-form-item
               v-if="configForm.async === false"
-              label="子→主变量传递"
+              :label="t('pageLabels.p8e3f6e33c9')"
               prop="outVariables"
             >
               <div class="flex pt-2" v-for="(item, index) in configForm.outVariables" :key="index">
@@ -156,10 +156,10 @@
                 </div>
               </div>
               <el-button type="primary" text @click="addVariable(configForm.outVariables)">
-                <Icon icon="ep:plus" class="mr-5px" />添加一行
+                <Icon icon="ep:plus" class="mr-5px" />{{ t('pageLabels.p1853048489') }}
               </el-button>
             </el-form-item>
-            <el-form-item label="子流程发起人" prop="startUserType">
+            <el-form-item :label="t('pageLabels.pbbf4ae72b4')" prop="startUserType">
               <el-radio-group v-model="configForm.startUserType">
                 <el-radio
                   v-for="item in CHILD_PROCESS_START_USER_TYPE"
@@ -172,7 +172,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.startUserType === ChildProcessStartUserTypeEnum.FROM_FORM"
-              label="当子流程发起人为空时"
+              :label="t('pageLabels.pd6cba1cf92')"
               prop="startUserType"
             >
               <el-radio-group v-model="configForm.startUserEmptyType">
@@ -187,7 +187,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.startUserType === 2"
-              label="发起人表单"
+              :label="t('pageLabels.p0904f69d9a')"
               prop="startUserFormField"
             >
               <el-select class="w-200px!" v-model="configForm.startUserFormField">
@@ -201,7 +201,7 @@
             </el-form-item>
 
             <el-divider content-position="left">超时设置</el-divider>
-            <el-form-item label="启用开关" prop="timeoutEnable">
+            <el-form-item :label="t('pageLabels.pcd07afd26a')" prop="timeoutEnable">
               <el-switch
                 v-model="configForm.timeoutEnable"
                 active-text="开启"
@@ -247,7 +247,7 @@
                   class="mr-2"
                   v-model="configForm.dateTime"
                   type="datetime"
-                  placeholder="请选择日期和时间"
+                  :placeholder="t('pageLabels.pdd34273f5d')"
                   value-format="YYYY-MM-DDTHH:mm:ss"
                 />
                 <el-text>后进入下一节点</el-text>
@@ -255,7 +255,7 @@
             </div>
 
             <el-divider content-position="left">多实例设置</el-divider>
-            <el-form-item label="启用开关" prop="multiInstanceEnable">
+            <el-form-item :label="t('pageLabels.pcd07afd26a')" prop="multiInstanceEnable">
               <el-switch
                 v-model="configForm.multiInstanceEnable"
                 active-text="开启"
@@ -326,8 +326,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">确 定</el-button>
-        <el-button @click="closeDrawer">取 消</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
+        <el-button @click="closeDrawer">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
       </div>
     </template>
   </el-drawer>
@@ -353,6 +353,10 @@ import {
 import { useWatchNode, useDrawer, useNodeName, useFormFieldsAndStartUser } from '../node'
 import { parseFormFields } from '@/components/FormCreate/src/utils'
 import { convertTimeUnit } from '../utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({
   name: 'ChildProcessNodeConfig'
 })

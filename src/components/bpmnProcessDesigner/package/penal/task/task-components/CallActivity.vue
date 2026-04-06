@@ -1,44 +1,44 @@
 <template>
   <div>
     <el-form label-width="100px">
-      <el-form-item label="实例名称" prop="processInstanceName">
+      <el-form-item :label="t('pageLabels.p9c0531d66e')" prop="processInstanceName">
         <el-input
           v-model="formData.processInstanceName"
           clearable
-          placeholder="请输入实例名称"
+          :placeholder="t('pageLabels.pbff2afe03c')"
           @change="updateCallActivityAttr('processInstanceName')"
         />
       </el-form-item>
 
       <!-- TODO 需要可选择已存在的流程 -->
-      <el-form-item label="被调用流程" prop="calledElement">
+      <el-form-item :label="t('pageLabels.p77d03c6675')" prop="calledElement">
         <el-input
           v-model="formData.calledElement"
           clearable
-          placeholder="请输入被调用流程"
+          :placeholder="t('pageLabels.p2c3373e24c')"
           @change="updateCallActivityAttr('calledElement')"
         />
       </el-form-item>
 
-      <el-form-item label="继承变量" prop="inheritVariables">
+      <el-form-item :label="t('pageLabels.p4b7413792b')" prop="inheritVariables">
         <el-switch
           v-model="formData.inheritVariables"
           @change="updateCallActivityAttr('inheritVariables')"
         />
       </el-form-item>
 
-      <el-form-item label="继承业务键" prop="inheritBusinessKey">
+      <el-form-item :label="t('pageLabels.pa0123d0187')" prop="inheritBusinessKey">
         <el-switch
           v-model="formData.inheritBusinessKey"
           @change="updateCallActivityAttr('inheritBusinessKey')"
         />
       </el-form-item>
 
-      <el-form-item v-if="!formData.inheritBusinessKey" label="业务键表达式" prop="businessKey">
+      <el-form-item v-if="!formData.inheritBusinessKey" :label="t('pageLabels.pe6ff1a13c4')" prop="businessKey">
         <el-input
           v-model="formData.businessKey"
           clearable
-          placeholder="请输入业务键表达式"
+          :placeholder="t('pageLabels.pf998e870ed')"
           @change="updateCallActivityAttr('businessKey')"
         />
       </el-form-item>
@@ -51,18 +51,18 @@
             class="ml-auto"
             type="primary"
             preIcon="ep:plus"
-            title="添加参数"
+            :title="t('pageLabels.p4be7020cbb')"
             size="small"
             @click="openVariableForm('in', null, -1)"
           />
         </div>
         <el-table :data="inVariableList" max-height="240" fit border>
-          <el-table-column label="源" prop="source" min-width="100px" show-overflow-tooltip />
-          <el-table-column label="目标" prop="target" min-width="100px" show-overflow-tooltip />
-          <el-table-column label="操作" width="110px">
+          <el-table-column :label="t('pageLabels.p9394cdbfe1')" prop="source" min-width="100px" show-overflow-tooltip />
+          <el-table-column :label="t('pageLabels.p941f08313a')" prop="target" min-width="100px" show-overflow-tooltip />
+          <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="110px">
             <template #default="scope">
               <el-button link @click="openVariableForm('in', scope.row, scope.$index)" size="small">
-                编辑
+                {{ t('pageLabels.pa7f814c0a4') }}
               </el-button>
               <el-divider direction="vertical" />
               <el-button
@@ -71,7 +71,7 @@
                 style="color: #ff4d4f"
                 @click="removeVariable('in', scope.$index)"
               >
-                移除
+                {{ t('pageLabels.p2f752c005e') }}
               </el-button>
             </template>
           </el-table-column>
@@ -86,22 +86,22 @@
             class="ml-auto"
             type="primary"
             preIcon="ep:plus"
-            title="添加参数"
+            :title="t('pageLabels.p4be7020cbb')"
             size="small"
             @click="openVariableForm('out', null, -1)"
           />
         </div>
         <el-table :data="outVariableList" max-height="240" fit border>
-          <el-table-column label="源" prop="source" min-width="100px" show-overflow-tooltip />
-          <el-table-column label="目标" prop="target" min-width="100px" show-overflow-tooltip />
-          <el-table-column label="操作" width="110px">
+          <el-table-column :label="t('pageLabels.p9394cdbfe1')" prop="source" min-width="100px" show-overflow-tooltip />
+          <el-table-column :label="t('pageLabels.p941f08313a')" prop="target" min-width="100px" show-overflow-tooltip />
+          <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="110px">
             <template #default="scope">
               <el-button
                 link
                 @click="openVariableForm('out', scope.row, scope.$index)"
                 size="small"
               >
-                编辑
+                {{ t('pageLabels.pa7f814c0a4') }}
               </el-button>
               <el-divider direction="vertical" />
               <el-button
@@ -110,7 +110,7 @@
                 style="color: #ff4d4f"
                 @click="removeVariable('out', scope.$index)"
               >
-                移除
+                {{ t('pageLabels.p2f752c005e') }}
               </el-button>
             </template>
           </el-table-column>
@@ -121,28 +121,32 @@
     <!-- 添加或修改参数 -->
     <el-dialog
       v-model="variableDialogVisible"
-      title="参数配置"
+      :title="t('pageLabels.pb8a3cb935d')"
       width="600px"
       append-to-body
       destroy-on-close
     >
       <el-form :model="varialbeFormData" label-width="80px" ref="varialbeFormRef">
-        <el-form-item label="源：" prop="source">
+        <el-form-item :label="t('pageLabels.p016f4923c7')" prop="source">
           <el-input v-model="varialbeFormData.source" clearable />
         </el-form-item>
-        <el-form-item label="目标：" prop="target">
+        <el-form-item :label="t('pageLabels.p6470544c58')" prop="target">
           <el-input v-model="varialbeFormData.target" clearable />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="variableDialogVisible = false">取 消</el-button>
-        <el-button type="primary" @click="saveVariable">确 定</el-button>
+        <el-button @click="variableDialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+        <el-button type="primary" @click="saveVariable">{{ t('pageLabels.p31f9d85693') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({ name: 'CallActivity' })
 const props = defineProps({
   id: String,

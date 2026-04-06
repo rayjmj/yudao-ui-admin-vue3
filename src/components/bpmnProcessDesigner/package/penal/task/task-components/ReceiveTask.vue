@@ -1,6 +1,6 @@
 <template>
   <div style="margin-top: 16px">
-    <el-form-item label="消息实例">
+    <el-form-item :label="t('pageLabels.pe9aad903cf')">
       <div
         style="
           display: flex;
@@ -28,27 +28,31 @@
     <el-dialog
       v-model="messageModelVisible"
       :close-on-click-modal="false"
-      title="创建新消息"
+      :title="t('pageLabels.p79761d764f')"
       width="400px"
       append-to-body
       destroy-on-close
     >
       <el-form :model="newMessageForm" size="small" label-width="90px">
-        <el-form-item label="消息ID">
+        <el-form-item :label="t('pageLabels.pa751d49578')">
           <el-input v-model="newMessageForm.id" clearable />
         </el-form-item>
-        <el-form-item label="消息名称">
+        <el-form-item :label="t('pageLabels.p45229f4bb4')">
           <el-input v-model="newMessageForm.name" clearable />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button size="small" type="primary" @click="createNewMessage">确 认</el-button>
+        <el-button size="small" type="primary" @click="createNewMessage">{{ t('pageLabels.pee62937529') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({ name: 'ReceiveTask' })
 const props = defineProps({
   id: String,

@@ -1,9 +1,9 @@
 <template>
   <el-form label-width="80px" :model="formData">
-    <el-form-item label="高度" prop="height">
+    <el-form-item :label="t('pageLabels.peea51aa44b')" prop="height">
       <el-slider v-model="formData.height" :min="1" :max="100" show-input input-size="small" />
     </el-form-item>
-    <el-form-item label="选择样式" prop="borderType">
+    <el-form-item :label="t('pageLabels.p73d4640444')" prop="borderType">
       <el-radio-group v-model="formData!.borderType">
         <el-tooltip
           placement="top"
@@ -18,10 +18,10 @@
       </el-radio-group>
     </el-form-item>
     <template v-if="formData.borderType !== 'none'">
-      <el-form-item label="线宽" prop="lineWidth">
+      <el-form-item :label="t('pageLabels.p2db492304a')" prop="lineWidth">
         <el-slider v-model="formData.lineWidth" :min="1" :max="30" show-input input-size="small" />
       </el-form-item>
-      <el-form-item label="左右边距" prop="paddingType">
+      <el-form-item :label="t('pageLabels.pd5a5526b09')" prop="paddingType">
         <el-radio-group v-model="formData!.paddingType">
           <el-tooltip content="无边距" placement="top">
             <el-radio-button value="none">
@@ -35,7 +35,7 @@
           </el-tooltip>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="颜色">
+      <el-form-item :label="t('pageLabels.p8ef4886033')">
         <!-- 分割线颜色 -->
         <ColorInput v-model="formData.lineColor" />
       </el-form-item>
@@ -46,6 +46,10 @@
 <script setup lang="ts">
 import { DividerProperty } from './config'
 import { useVModel } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 // 导航栏属性面板
 defineOptions({ name: 'DividerProperty' })
 const props = defineProps<{ modelValue: DividerProperty }>()

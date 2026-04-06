@@ -22,20 +22,14 @@
             :rules="formRules.warehouseId"
             class="mb-0px!"
           >
-            <el-select
+            <GenericRemoteIdSelect
               v-model="row.warehouseId"
-              clearable
-              filterable
               :placeholder="t('erp.purchase.in.item.warehousePlaceholder')"
-              @change="onChangeWarehouse($event, row)"
-            >
-              <el-option
-                v-for="item in warehouseList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="WarehouseApi.getWarehousePage"
+              :load-one="WarehouseApi.getWarehouse"
+              :label-formatter="(w) => w.name"
+            />
           </el-form-item>
         </template>
       </el-table-column>
@@ -205,7 +199,8 @@ import {
   erpPriceMultiply,
   getSumValue
 } from '@/utils'
-import { WarehouseApi, WarehouseVO } from '@/api/erp/stock/warehouse'
+import { WarehouseApi } from '@/api/erp/stock/warehouse'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 const props = defineProps<{
   items: undefined
@@ -226,8 +221,7 @@ const formRules = reactive({
   ]
 })
 const formRef = ref([]) // 表单 Ref
-const warehouseList = ref<WarehouseVO[]>([]) // 仓库列表
-const defaultWarehouse = ref<WarehouseVO>(undefined) // 默认仓库
+const defaultWarehouseId = ref<number>() // 默认仓库 id（首屏分页内 defaultStatus）
 
 /** 初始化设置入库项 */
 watch(
@@ -235,7 +229,7 @@ watch(
   async (val) => {
     val.forEach((item) => {
       if (item.warehouseId == null) {
-        item.warehouseId = defaultWarehouse.value?.id
+        item.warehouseId = defaultWarehouseId.value
       }
       if (item.stockCount === null && item.warehouseId != null) {
         setStockCount(item)
@@ -329,7 +323,7 @@ defineExpose({ validate })
 
 /** 初始化 */
 onMounted(async () => {
-  warehouseList.value = await WarehouseApi.getWarehouseSimpleList()
-  defaultWarehouse.value = warehouseList.value.find((item) => item.defaultStatus)
+  const { list } = await WarehouseApi.getWarehousePage({ pageNo: 1, pageSize: 500 })
+  defaultWarehouseId.value = list.find((item) => item.defaultStatus)?.id
 })
 </script>

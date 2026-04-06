@@ -21,7 +21,7 @@
           <el-descriptions-item :label="t('crm.customer.email')">
             {{ contact.email }}
           </el-descriptions-item>
-          <el-descriptions-item label="QQ">{{ contact.qq }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.customer.qq')">{{ contact.qq }}</el-descriptions-item>
           <el-descriptions-item :label="t('crm.customer.wechat')">
             {{ contact.wechat }}
           </el-descriptions-item>
@@ -43,7 +43,7 @@
           <el-descriptions-item :label="t('crm.customer.nextContactTime')">
             {{ formatDate(contact.contactNextTime) }}
           </el-descriptions-item>
-          <el-descriptions-item :label="t('crm.customer.remarkPlaceholder')">
+          <el-descriptions-item :label="t('crm.business.remark')">
             {{ contact.remark }}
           </el-descriptions-item>
         </el-descriptions>

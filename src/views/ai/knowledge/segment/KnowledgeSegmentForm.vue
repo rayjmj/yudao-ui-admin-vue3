@@ -7,18 +7,18 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="切片内容" prop="content">
+      <el-form-item :label="t('pageLabels.p57004356be')" prop="content">
         <el-input
           v-model="formData.content"
           type="textarea"
           :rows="6"
-          placeholder="请输入切片内容"
+          :placeholder="t('pageLabels.p827d44c611')"
         />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

@@ -32,7 +32,7 @@
             <span v-if="!formLoading">同意授权</span>
             <span v-else>授 权 中...</span>
           </el-button>
-          <el-button class="w-3/10" @click.prevent="handleAuthorize(false)">拒绝</el-button>
+          <el-button class="w-3/10" @click.prevent="handleAuthorize(false)">{{ t('pageLabels.p03e210a66d') }}</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -43,6 +43,10 @@ import LoginFormTitle from './LoginFormTitle.vue'
 import * as OAuth2Api from '@/api/login/oauth2'
 import { LoginStateEnum, useLoginState } from './useLogin'
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'SSOLogin' })
 

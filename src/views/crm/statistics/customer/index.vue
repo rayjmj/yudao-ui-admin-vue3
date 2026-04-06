@@ -9,24 +9,24 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="时间范围" prop="orderDate">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl040878')" prop="orderDate">
         <el-date-picker
           v-model="queryParams.times"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           :shortcuts="defaultShortcuts"
           class="!w-240px"
-          end-placeholder="结束日期"
-          start-placeholder="开始日期"
+          end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
+          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
           @change="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="时间间隔" prop="interval">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl51a4b2')" prop="interval">
         <el-select
           v-model="queryParams.interval"
           class="!w-240px"
-          placeholder="间隔类型"
+          :placeholder="t('crm.ui.statistics.customer.list.lbl59ae7d')"
           @change="handleQuery"
         >
           <el-option
@@ -37,7 +37,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="归属部门" prop="deptId">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl5484f4')" prop="deptId">
         <el-tree-select
           v-model="queryParams.deptId"
           :data="deptList"
@@ -45,34 +45,31 @@
           check-strictly
           class="!w-240px"
           node-key="id"
-          placeholder="请选择归属部门"
+          :placeholder="t('crm.ui.business.status.businessStatus.lblefba14')"
           @change="(queryParams.userId = undefined), handleQuery()"
         />
       </el-form-item>
-      <el-form-item label="员工" prop="userId">
-        <el-select
+      <el-form-item :label="t('crm.ui.incentive.commission.list.lblf85de5')" prop="userId">
+        <GenericRemoteIdSelect
           v-model="queryParams.userId"
+          :key="String(queryParams.deptId ?? '')"
           class="!w-240px"
-          clearable
-          placeholder="员工"
-          @change="handleQuery"
-        >
-          <el-option
-            v-for="(user, index) in userListByDeptId"
-            :key="index"
-            :label="user.nickname"
-            :value="user.id"
-          />
-        </el-select>
+          :placeholder="t('crm.ui.incentive.commission.list.lblf85de5')"
+          :build-params="(kw) => ({ keyword: kw || undefined, deptId: queryParams.deptId })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+          @update:model-value="handleQuery"
+        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          查询
+          {{ t('crm.ui.statistics.customer.list.lbl63c424') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('common.reset') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -82,33 +79,33 @@
   <el-col>
     <el-tabs v-model="activeTab">
       <!-- 客户总量分析 -->
-      <el-tab-pane label="客户总量分析" lazy name="customerSummary">
+      <el-tab-pane :label="t('crm.ui.statistics.customer.list.lbl379cc0')" lazy name="customerSummary">
         <CustomerSummary ref="customerSummaryRef" :query-params="queryParams" />
       </el-tab-pane>
       <!-- 客户跟进次数分析 -->
-      <el-tab-pane label="客户跟进次数分析" lazy name="followUpSummary">
+      <el-tab-pane :label="t('crm.ui.statistics.customer.list.lblf2b2f3')" lazy name="followUpSummary">
         <CustomerFollowUpSummary ref="followUpSummaryRef" :query-params="queryParams" />
       </el-tab-pane>
       <!-- 客户跟进方式分析 -->
-      <el-tab-pane label="客户跟进方式分析" lazy name="followUpType">
+      <el-tab-pane :label="t('crm.ui.statistics.customer.list.lbld31e54')" lazy name="followUpType">
         <CustomerFollowUpType ref="followUpTypeRef" :query-params="queryParams" />
       </el-tab-pane>
       <!-- 客户转化率分析 -->
-      <el-tab-pane label="客户转化率分析" lazy name="conversionStat">
+      <el-tab-pane :label="t('crm.ui.statistics.customer.list.lblc38154')" lazy name="conversionStat">
         <CustomerConversionStat ref="conversionStatRef" :query-params="queryParams" />
       </el-tab-pane>
       <!-- 公海客户分析 -->
-      <el-tab-pane label="公海客户分析" lazy name="poolSummary">
+      <el-tab-pane :label="t('crm.ui.statistics.customer.list.lblcfa303')" lazy name="poolSummary">
         <CustomerPoolSummary ref="customerPoolSummaryRef" :query-params="queryParams" />
       </el-tab-pane>
       <!-- 成交周期分析 -->
-      <el-tab-pane label="员工客户成交周期分析" lazy name="dealCycleByUser">
+      <el-tab-pane :label="t('crm.ui.statistics.customer.list.lbl075179')" lazy name="dealCycleByUser">
         <CustomerDealCycleByUser ref="dealCycleByUserRef" :query-params="queryParams" />
       </el-tab-pane>
-      <el-tab-pane label="地区客户成交周期分析" lazy name="dealCycleByArea">
+      <el-tab-pane :label="t('crm.ui.statistics.customer.list.lbl74cec6')" lazy name="dealCycleByArea">
         <CustomerDealCycleByArea ref="dealCycleByAreaRef" :query-params="queryParams" />
       </el-tab-pane>
-      <el-tab-pane label="产品客户成交周期分析" lazy name="dealCycleByProduct">
+      <el-tab-pane :label="t('crm.ui.statistics.customer.list.lbl9a70fa')" lazy name="dealCycleByProduct">
         <CustomerDealCycleByProduct ref="dealCycleByProductRef" :query-params="queryParams" />
       </el-tab-pane>
     </el-tabs>
@@ -121,6 +118,7 @@ import * as UserApi from '@/api/system/user'
 import { useUserStore } from '@/store/modules/user'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { beginOfDay, defaultShortcuts, endOfDay, formatDate } from '@/utils/formatTime'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { defaultProps, handleTree } from '@/utils/tree'
 import CustomerConversionStat from './components/CustomerConversionStat.vue'
 import CustomerDealCycleByUser from './components/CustomerDealCycleByUser.vue'
@@ -130,6 +128,10 @@ import CustomerFollowUpSummary from './components/CustomerFollowUpSummary.vue'
 import CustomerFollowUpType from './components/CustomerFollowUpType.vue'
 import CustomerSummary from './components/CustomerSummary.vue'
 import CustomerPoolSummary from './components/CustomerPoolSummary.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmStatisticsCustomer' })
 
@@ -146,14 +148,6 @@ const queryParams = reactive({
 
 const queryFormRef = ref() // 搜索的表单
 const deptList = ref<Tree[]>([]) // 部门树形结构
-const userList = ref<UserApi.UserVO[]>([]) // 全量用户清单
-
-/** 根据选择的部门筛选员工清单 */
-const userListByDeptId = computed(() =>
-  queryParams.deptId
-    ? userList.value.filter((u: UserApi.UserVO) => u.deptId === queryParams.deptId)
-    : []
-)
 
 const activeTab = ref('customerSummary') // 活跃标签
 const customerSummaryRef = ref() // 1. 客户总量分析
@@ -209,6 +203,5 @@ const resetQuery = () => {
 /** 初始化 */
 onMounted(async () => {
   deptList.value = handleTree(await DeptApi.getSimpleDeptList())
-  userList.value = handleTree(await UserApi.getSimpleUserList())
 })
 </script>

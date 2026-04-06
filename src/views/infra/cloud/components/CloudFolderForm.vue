@@ -135,7 +135,20 @@ const userSearchKeyword = ref('')
 const isAdmin = computed(() => checkPermi(['system:dept:query']))
 const deptList = ref<any[]>([])
 const selectDeptId = ref<number | null>(null)
-const allUserList = ref<any[]>([]) // 缓存所有用户
+
+const mergeUsersById = (base: any[], extra: any[]) => {
+  const map = new Map(base.map((u) => [u.id, u]))
+  for (const u of extra) {
+    if (u && !map.has(u.id)) map.set(u.id, u)
+  }
+  return [...map.values()]
+}
+
+/** 按部门分页拉取用户（替代全量 simple-list） */
+const fetchUsersByDeptId = async (deptId: number) => {
+  const res = await UserApi.getUserPage({ pageNo: 1, pageSize: 500, deptId })
+  return res.list || []
+}
 
 // 过滤后的用户列表（用于多选下拉）
 const filteredUserList = computed(() => {
@@ -196,7 +209,6 @@ const resetForm = () => {
   // 重置管理员相关状态
   selectDeptId.value = null
   deptUserList.value = []
-  allUserList.value = []
   userSearchKeyword.value = ''
 }
 
@@ -217,12 +229,7 @@ const loadDeptUsers = async (targetDeptId?: number | null) => {
     return
   }
   try {
-    // 如果还没加载过用户列表，先加载
-    if (allUserList.value.length === 0) {
-      allUserList.value = await UserApi.getSimpleUserList()
-    }
-    // 过滤出指定部门的用户
-    deptUserList.value = allUserList.value.filter((u: any) => u.deptId === deptId)
+    deptUserList.value = await fetchUsersByDeptId(deptId)
   } catch (error) {
     console.error('加载部门用户失败:', error)
   }
@@ -239,13 +246,14 @@ const loadDeptList = async () => {
 }
 
 // 管理员选择部门变化
-const handleSelectDeptChange = (deptId: number | null) => {
-  // 切换部门时清空已选人员
+const handleSelectDeptChange = async (deptId: number | null) => {
   formData.value.visibleUserIds = []
-  
-  // 加载新部门的用户
   if (deptId) {
-    deptUserList.value = allUserList.value.filter((u: any) => u.deptId === deptId)
+    try {
+      deptUserList.value = await fetchUsersByDeptId(deptId)
+    } catch {
+      deptUserList.value = []
+    }
   } else {
     deptUserList.value = []
   }
@@ -263,9 +271,6 @@ const openCreate = async (parentId: number | null, spaceType: number, deptId?: n
 
   // 部门空间加载数据
   if (spaceType === SPACE_TYPE.DEPARTMENT) {
-    // 预加载用户列表
-    allUserList.value = await UserApi.getSimpleUserList()
-    
     if (isAdmin.value) {
       // 管理员加载部门列表
       await loadDeptList()
@@ -377,10 +382,7 @@ const openEditPermission = async (folder: CloudFolderVO) => {
   formData.value.spaceType = folder.spaceType
   formData.value.deptId = folder.deptId || null
   formData.value.visibleScope = folder.permission || 1
-  
-  // 预加载用户列表
-  allUserList.value = await UserApi.getSimpleUserList()
-  
+
   if (isAdmin.value) {
     await loadDeptList()
   }
@@ -392,21 +394,23 @@ const openEditPermission = async (folder: CloudFolderVO) => {
     
     // 获取已选用户
     if (visibleUserIds && visibleUserIds.length > 0) {
-      const selectedUsers = allUserList.value.filter((u: any) => visibleUserIds.includes(u.id))
-      
-      // 获取已选用户的部门（取第一个用户的部门）
+      const selectedUsers = (
+        await Promise.all(
+          visibleUserIds.map(async (id) => {
+            try {
+              return await UserApi.getUser(id)
+            } catch {
+              return null
+            }
+          })
+        )
+      ).filter(Boolean) as any[]
+
       const firstUserDeptId = selectedUsers[0]?.deptId
       if (isAdmin.value && firstUserDeptId) {
         selectDeptId.value = firstUserDeptId
-        // 加载该部门的用户，并合并已选用户
-        const deptUsers = allUserList.value.filter((u: any) => u.deptId === firstUserDeptId)
-        const mergedUsers = [...deptUsers]
-        selectedUsers.forEach((u: any) => {
-          if (!mergedUsers.find((m: any) => m.id === u.id)) {
-            mergedUsers.push(u)
-          }
-        })
-        deptUserList.value = mergedUsers
+        const deptUsers = await fetchUsersByDeptId(firstUserDeptId)
+        deptUserList.value = mergeUsersById(deptUsers, selectedUsers)
       } else {
         selectDeptId.value = null
         deptUserList.value = selectedUsers

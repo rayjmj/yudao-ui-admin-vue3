@@ -8,13 +8,13 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="仓库名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入仓库名称" />
+      <el-form-item :label="t('erp.ui.stock.in.components.stockInItem.lbla5a54c')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('erp.ui.stock.warehouse.warehouse.lbl233929')" />
       </el-form-item>
-      <el-form-item label="仓库地址" prop="address">
-        <el-input v-model="formData.address" placeholder="请输入仓库地址" />
+      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.lbl0c4670')" prop="address">
+        <el-input v-model="formData.address" :placeholder="t('erp.ui.stock.warehouse.warehouse.lbl511a89')" />
       </el-form-item>
-      <el-form-item label="仓库状态" prop="status">
+      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.lbl256522')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -25,42 +25,42 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="仓储费" prop="warehousePrice">
+      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.lbl32d991')" prop="warehousePrice">
         <el-input-number
           v-model="formData.warehousePrice"
-          placeholder="请输入仓储费，单位：元/天/KG"
+          :placeholder="t('erp.ui.stock.warehouse.warehouse.kG')"
           :min="0"
           :precision="2"
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item label="搬运费" prop="truckagePrice">
+      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.lbl26e499')" prop="truckagePrice">
         <el-input-number
           v-model="formData.truckagePrice"
-          placeholder="请输入搬运费，单位：元"
+          :placeholder="t('erp.ui.stock.warehouse.warehouse.lbl9e4cb4')"
           :min="0"
           :precision="2"
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item label="负责人" prop="principal">
-        <el-input v-model="formData.principal" placeholder="请输入负责人" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="principal">
+        <el-input v-model="formData.principal" :placeholder="t('erp.ui.stock.warehouse.warehouse.lbl47bfe8')" />
       </el-form-item>
-      <el-form-item label="排序" prop="sort">
+      <el-form-item :label="t('erp.ui.finance.account.account.lblaf8d69')" prop="sort">
         <el-input-number
           v-model="formData.sort"
-          placeholder="请输入排序"
+          :placeholder="t('erp.ui.finance.account.account.lbl8da12e')"
           :precision="0"
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

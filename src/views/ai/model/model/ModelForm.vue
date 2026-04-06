@@ -7,8 +7,8 @@
       label-width="130px"
       v-loading="formLoading"
     >
-      <el-form-item label="所属平台" prop="platform">
-        <el-select v-model="formData.platform" placeholder="请输入平台" clearable>
+      <el-form-item :label="t('pageLabels.p275b3ed85e')" prop="platform">
+        <el-select v-model="formData.platform" :placeholder="t('pageLabels.pe0377170d5')" clearable>
           <el-option
             v-for="dict in getStrDictOptions(DICT_TYPE.AI_PLATFORM)"
             :key="dict.value"
@@ -17,10 +17,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模型类型" prop="type">
+      <el-form-item :label="t('pageLabels.pf3d44124bc')" prop="type">
         <el-select
           v-model="formData.type"
-          placeholder="请输入模型类型"
+          :placeholder="t('pageLabels.p391ded1b42')"
           clearable
           :disabled="formData.id"
         >
@@ -32,8 +32,8 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="API 秘钥" prop="keyId">
-        <el-select v-model="formData.keyId" placeholder="请选择 API 秘钥" clearable>
+      <el-form-item :label="t('pageLabels.p0b2b2cbeb7')" prop="keyId">
+        <el-select v-model="formData.keyId" :placeholder="t('pageLabels.p15ee76c1c8')" clearable>
           <el-option
             v-for="apiKey in apiKeyList"
             :key="apiKey.id"
@@ -42,16 +42,16 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模型名字" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入模型名字" />
+      <el-form-item :label="t('pageLabels.pa11691fbef')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.p02d5516cec')" />
       </el-form-item>
-      <el-form-item label="模型标识" prop="model">
-        <el-input v-model="formData.model" placeholder="请输入模型标识" />
+      <el-form-item :label="t('pageLabels.p3a81838785')" prop="model">
+        <el-input v-model="formData.model" :placeholder="t('pageLabels.pf34bb3b2a4')" />
       </el-form-item>
-      <el-form-item label="模型排序" prop="sort">
-        <el-input-number v-model="formData.sort" placeholder="请输入模型排序" class="!w-1/1" />
+      <el-form-item :label="t('pageLabels.pc155fdb220')" prop="sort">
+        <el-input-number v-model="formData.sort" :placeholder="t('pageLabels.p6618640d95')" class="!w-1/1" />
       </el-form-item>
-      <el-form-item label="开启状态" prop="status">
+      <el-form-item :label="t('pageLabels.p6bbda1b1be')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -63,13 +63,13 @@
         </el-radio-group>
       </el-form-item>
       <el-form-item
-        label="温度参数"
+        :label="t('pageLabels.p80a0d1e00f')"
         prop="temperature"
         v-if="formData.type === AiModelTypeEnum.CHAT"
       >
         <el-input-number
           v-model="formData.temperature"
-          placeholder="请输入温度参数"
+          :placeholder="t('pageLabels.pa09e02d5a9')"
           :min="0"
           :max="2"
           :precision="2"
@@ -77,26 +77,26 @@
         />
       </el-form-item>
       <el-form-item
-        label="回复数 Token 数"
+        :label="t('pageLabels.pd27629ce31')"
         prop="maxTokens"
         v-if="formData.type === AiModelTypeEnum.CHAT"
       >
         <el-input-number
           v-model="formData.maxTokens"
-          placeholder="请输入回复数 Token 数"
+          :placeholder="t('pageLabels.pbf01445bc9')"
           :min="0"
           :max="8192"
           class="!w-1/1"
         />
       </el-form-item>
       <el-form-item
-        label="上下文数量"
+        :label="t('pageLabels.p3f4045aafd')"
         prop="maxContexts"
         v-if="formData.type === AiModelTypeEnum.CHAT"
       >
         <el-input-number
           v-model="formData.maxContexts"
-          placeholder="请输入上下文数量"
+          :placeholder="t('pageLabels.p1da1d932d0')"
           :min="0"
           :max="20"
           class="!w-1/1"
@@ -104,8 +104,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

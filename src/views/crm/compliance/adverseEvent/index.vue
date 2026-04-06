@@ -1,69 +1,75 @@
 <template>
   <ContentWrap>
-    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="80px">
-      <el-form-item label="事件编号" prop="eventNo">
-        <el-input v-model="queryParams.eventNo" placeholder="请输入事件编号" clearable class="!w-240px" @keyup.enter="handleQuery" />
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblbb9ed7')" prop="eventNo">
+        <el-input v-model="queryParams.eventNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.lblfd6607')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="严重程度" prop="severity">
-        <el-select v-model="queryParams.severity" placeholder="请选择" clearable class="!w-240px">
-          <el-option label="一般" :value="1" />
-          <el-option label="严重" :value="2" />
-          <el-option label="危急" :value="3" />
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lble4778a')" prop="severity">
+        <el-select v-model="queryParams.severity" :placeholder="t('common.selectText')" clearable class="!w-240px">
+          <el-option :label="t('crm.ui.compliance.adverseEvent.list.lblccbc0d')" :value="1" />
+          <el-option :label="t('crm.ui.compliance.adverseEvent.list.lblc6f5a4')" :value="2" />
+          <el-option :label="t('crm.ui.compliance.adverseEvent.list.lblf188a6')" :value="3" />
         </el-select>
       </el-form-item>
-      <el-form-item label="上报状态" prop="nmpaReportStatus">
-        <el-select v-model="queryParams.nmpaReportStatus" placeholder="请选择" clearable class="!w-240px">
-          <el-option label="未上报" :value="0" />
-          <el-option label="已上报" :value="1" />
-          <el-option label="反馈已收" :value="2" />
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl4cfd80')" prop="nmpaReportStatus">
+        <el-select v-model="queryParams.nmpaReportStatus" :placeholder="t('common.selectText')" clearable class="!w-240px">
+          <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl7e32e8')" :value="0" />
+          <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6da2c4')" :value="1" />
+          <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl1a3523')" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['crm:adverse-event:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="事件编号" align="center" prop="eventNo" width="160px" />
-      <el-table-column label="批次号" align="center" prop="batchNo" width="140px" />
-      <el-table-column label="来源类型" align="center" prop="sourceType" width="100px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblbb9ed7')" align="center" prop="eventNo" width="160px" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" align="center" prop="batchNo" width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl497abb')" align="center" prop="sourceType" width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.sourceType === 1">经销商</el-tag>
           <el-tag v-else-if="scope.row.sourceType === 2" type="warning">医院</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="严重程度" align="center" prop="severity" width="100px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lble4778a')" align="center" prop="severity" width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.severity === 1" type="info">一般</el-tag>
           <el-tag v-else-if="scope.row.severity === 2" type="warning">严重</el-tag>
           <el-tag v-else-if="scope.row.severity === 3" type="danger">危急</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="事件描述" align="center" prop="description" />
-      <el-table-column label="触发召回" align="center" prop="triggerRecall" width="100px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl7deb77')" align="center" prop="description" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblabb829')" align="center" prop="triggerRecall" width="100px">
         <template #default="scope">
           <el-tag :type="scope.row.triggerRecall ? 'danger' : 'info'">
             {{ scope.row.triggerRecall ? '是' : '否' }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="上报状态" align="center" prop="nmpaReportStatus" width="100px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl4cfd80')" align="center" prop="nmpaReportStatus" width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.nmpaReportStatus === 0" type="info">未上报</el-tag>
           <el-tag v-else-if="scope.row.nmpaReportStatus === 1" type="warning">已上报</el-tag>
           <el-tag v-else-if="scope.row.nmpaReportStatus === 2" type="success">反馈已收</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column label="操作" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" width="200px" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:adverse-event:update']">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:adverse-event:delete']">删除</el-button>
+          <el-button link type="warning" @click="handleSubmit(scope.row.id)"
+            v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('crm.ui.compliance.adverseEvent.list.lblbe0724') }}</el-button>
+          <el-button link type="primary" @click="openForm('update', scope.row.id)"
+            v-hasPermi="['crm:adverse-event:update']"
+            v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('common.edit') }}</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)"
+            v-hasPermi="['crm:adverse-event:delete']"
+            v-if="scope.row.status === 0">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -92,13 +98,21 @@ const getList = async () => {
     const data = await AdverseEventApi.getPage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }
 const resetQuery = () => { queryFormRef.value.resetFields(); handleQuery() }
 const formRef = ref()
 const openForm = (type: string, id?: number) => { formRef.value.open(type, id) }
+const handleSubmit = async (id: number) => {
+  try {
+    await message.confirm('确认提交审批？')
+    await AdverseEventApi.submit(id)
+    message.success('提交成功')
+    await getList()
+  } catch {}
+}
 const handleDelete = async (id: number) => {
   try {
     await message.delConfirm()

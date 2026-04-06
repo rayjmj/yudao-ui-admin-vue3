@@ -24,6 +24,7 @@ export interface CertificateVO {
   expiryDate?: Date
   issueAuthority?: string
   fileUrl?: string
+  custodianId?: number
   status?: number
   remindDays?: number
   createTime?: Date

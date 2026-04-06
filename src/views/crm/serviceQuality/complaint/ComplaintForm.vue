@@ -3,75 +3,103 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="来源类型" prop="sourceType">
-            <el-radio-group v-model="formData.sourceType">
+          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl497abb')" prop="sourceType">
+            <el-radio-group v-model="formData.sourceType" @change="formData.sourceId = undefined">
               <el-radio :value="1">经销商</el-radio>
               <el-radio :value="2">医院</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="来源ID" prop="sourceId">
-            <el-input-number v-model="formData.sourceId" :min="1" class="!w-1/1" />
+          <el-form-item ::label="t('crm.ui.serviceQuality.complaint.complaint.formDataSourceType1')" prop="sourceId">
+            <GenericRemoteIdSelect
+              v-if="formData.sourceType === 1"
+              v-model="formData.sourceId"
+              :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl516c09')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="DealerApi.getDealerPage"
+              :load-one="DealerApi.getDealer"
+              :label-formatter="(d) => `${d.name}（${d.dealerNo}）`"
+            />
+            <GenericRemoteIdSelect
+              v-else
+              v-model="formData.sourceId"
+              :placeholder="t('crm.ui.marketing.demoStock.demoStock.lbl23dd9d')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="getCustomerPage"
+              :load-one="getCustomer"
+              :label-formatter="(c) => c.name"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="产品ID" prop="productId">
-            <el-input-number v-model="formData.productId" :min="1" class="!w-1/1" />
+          <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+            <GenericRemoteIdSelect
+              v-model="formData.productId"
+              :placeholder="t('crm.ui.marketing.demoStock.demoStock.lbl0d130b')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="getProductPage"
+              :load-one="getProduct"
+              :label-formatter="(p) => `${p.name}（${p.no}）`"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="批次号" prop="batchNo">
-            <el-input v-model="formData.batchNo" placeholder="请输入批次号" />
+          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" prop="batchNo">
+            <el-input v-model="formData.batchNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl26f8c1')" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="投诉类型" prop="complaintType">
+      <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.lbl04679e')" prop="complaintType">
         <el-radio-group v-model="formData.complaintType">
           <el-radio :value="1">产品质量</el-radio>
           <el-radio :value="2">包装问题</el-radio>
           <el-radio :value="3">运输损坏</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="问题描述" prop="description">
-        <el-input type="textarea" v-model="formData.description" placeholder="请详细描述问题" :rows="4" />
+      <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.lbl5da11a')" prop="description">
+        <el-input type="textarea" v-model="formData.description" :placeholder="t('crm.ui.serviceQuality.complaint.complaint.lbl31e73f')" :rows="4" />
       </el-form-item>
-      <el-form-item label="附件地址" prop="fileUrls">
-        <el-input v-model="formData.fileUrls" placeholder="JSON格式附件URL列表" />
+      <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.lbld37b35')" prop="fileUrls">
+        <el-input v-model="formData.fileUrls" :placeholder="t('crm.ui.serviceQuality.complaint.complaint.jSONURL')" />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="处理结果" prop="handleResult">
-            <el-select v-model="formData.handleResult" placeholder="请选择" clearable class="!w-1/1">
-              <el-option label="换货" :value="1" />
-              <el-option label="退款" :value="2" />
-              <el-option label="赔偿" :value="3" />
-              <el-option label="无效投诉" :value="4" />
+          <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.lbl4c04ce')" prop="handleResult">
+            <el-select v-model="formData.handleResult" :placeholder="t('common.selectText')" clearable class="!w-1/1">
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbl8203e5')" :value="1" />
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lblf83b7f')" :value="2" />
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lblee308e')" :value="3" />
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbl977a47')" :value="4" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="状态" prop="status">
-            <el-select v-model="formData.status" placeholder="请选择" class="!w-1/1">
-              <el-option label="待处理" :value="0" />
-              <el-option label="处理中" :value="1" />
-              <el-option label="已关闭" :value="2" />
+          <el-form-item :label="t('common.status')" prop="status">
+            <el-select v-model="formData.status" :placeholder="t('common.selectText')" class="!w-1/1">
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbleb4e65')" :value="0" />
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbl79ef0b')" :value="1" />
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbl761bf5')" :value="2" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
 import { QualityComplaintApi, QualityComplaintVO } from '@/api/crm/serviceQuality/complaint'
+import { DealerApi } from '@/api/crm/dealer'
+import { getCustomerPage, getCustomer } from '@/api/crm/customer'
+import { getProductPage, getProduct } from '@/api/crm/product'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 defineOptions({ name: 'ComplaintForm' })
 const { t } = useI18n()
@@ -88,6 +116,8 @@ const formData = ref({
 })
 const formRules = reactive({
   sourceType: [{ required: true, message: '来源类型不能为空', trigger: 'change' }],
+  sourceId: [{ required: true, message: '请选择来源', trigger: 'change' }],
+  productId: [{ required: true, message: '请选择产品', trigger: 'change' }],
   complaintType: [{ required: true, message: '投诉类型不能为空', trigger: 'change' }],
   description: [{ required: true, message: '问题描述不能为空', trigger: 'blur' }]
 })
@@ -100,7 +130,11 @@ const open = async (type: string, id?: number) => {
   resetForm()
   if (id) {
     formLoading.value = true
-    try { formData.value = await QualityComplaintApi.get(id) } finally { formLoading.value = false }
+    try {
+      formData.value = await QualityComplaintApi.get(id)
+    } finally {
+      formLoading.value = false
+    }
   }
 }
 defineExpose({ open })

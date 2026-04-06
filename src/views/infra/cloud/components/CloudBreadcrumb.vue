@@ -24,6 +24,10 @@
 import { computed } from 'vue'
 import type { CloudFolderVO } from '@/api/infra/cloud/types'
 import { SPACE_TYPE } from '@/utils/cloudDrive/constants'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CloudBreadcrumb' })
 

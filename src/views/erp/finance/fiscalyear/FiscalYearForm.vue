@@ -1,22 +1,22 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="年度名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入年度名称，如 FY2025" />
+      <el-form-item :label="t('erp.ui.finance.fiscalyear.fiscalYear.lbl9a124e')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('erp.ui.finance.fiscalyear.fiscalYear.fY2025')" />
       </el-form-item>
-      <el-form-item label="开始日期" prop="startDate">
-        <el-date-picker v-model="formData.startDate" type="date" value-format="YYYY-MM-DD" placeholder="请选择开始日期" class="!w-full" />
+      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl196891')" prop="startDate">
+        <el-date-picker v-model="formData.startDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('erp.ui.finance.fiscalyear.fiscalYear.lblff912a')" class="!w-full" />
       </el-form-item>
-      <el-form-item label="结束日期" prop="endDate">
-        <el-date-picker v-model="formData.endDate" type="date" value-format="YYYY-MM-DD" placeholder="请选择结束日期" class="!w-full" />
+      <el-form-item :label="t('crm.ui.statistics.customer.list.lblb2b5de')" prop="endDate">
+        <el-date-picker v-model="formData.endDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('erp.ui.finance.fiscalyear.fiscalYear.lbldaec99')" class="!w-full" />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" placeholder="请输入备注" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.lbl09d957')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

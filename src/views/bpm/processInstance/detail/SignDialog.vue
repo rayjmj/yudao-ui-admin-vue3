@@ -1,5 +1,5 @@
 <template>
-  <el-dialog v-model="signDialogVisible" title="签名" width="935">
+  <el-dialog v-model="signDialogVisible" :title="t('pageLabels.p8ba46c43fe')" width="935">
     <div class="position-relative">
       <Vue3Signature class="b b-solid b-gray" ref="signature" w="900px" h="400px" />
       <el-button
@@ -10,13 +10,13 @@
         @click="signature.clear()"
       >
         <Icon icon="ep:delete" class="mr-5px" />
-        清除
+        {{ t('pageLabels.p7b15e5e8e7') }}
       </el-button>
     </div>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="signDialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="submit"> 提交 </el-button>
+        <el-button @click="signDialogVisible = false">{{ t('pageLabels.p4d0b4688c7') }}</el-button>
+        <el-button type="primary" @click="submit"> {{ t('pageLabels.p09cbc97ae2') }} </el-button>
       </div>
     </template>
   </el-dialog>
@@ -26,6 +26,10 @@
 import Vue3Signature from 'vue3-signature'
 import * as FileApi from '@/api/infra/file'
 import download from '@/utils/download'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const message = useMessage() // 消息弹窗
 const signDialogVisible = ref(false)

@@ -42,21 +42,16 @@
         </el-col>
         <el-col :span="8">
           <el-form-item :label="t('erp.purchase.return.form.supplier')" prop="supplierId">
-            <el-select
+            <GenericRemoteIdSelect
               v-model="formData.supplierId"
-              clearable
-              filterable
               disabled
-              :placeholder="t('erp.purchase.return.form.supplierPlaceholder')"
               class="!w-1/1"
-            >
-              <el-option
-                v-for="item in supplierList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('erp.purchase.return.form.supplierPlaceholder')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="SupplierApi.getSupplierPage"
+              :load-one="SupplierApi.getSupplier"
+              :label-formatter="(s) => s.name"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="16">
@@ -132,20 +127,15 @@
         </el-col>
         <el-col :span="8">
           <el-form-item :label="t('erp.purchase.return.form.account')" prop="accountId">
-            <el-select
+            <GenericRemoteIdSelect
               v-model="formData.accountId"
-              clearable
-              filterable
-              :placeholder="t('erp.purchase.return.form.accountPlaceholder')"
               class="!w-1/1"
-            >
-              <el-option
-                v-for="item in accountList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('erp.purchase.return.form.accountPlaceholder')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="AccountApi.getAccountPage"
+              :load-one="AccountApi.getAccount"
+              :label-formatter="(a) => (a.no ? `${a.name}（${a.no}）` : a.name)"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -172,12 +162,12 @@
 <script setup lang="ts">
 import { PurchaseReturnApi, PurchaseReturnVO } from '@/api/erp/purchase/return'
 import PurchaseReturnItemForm from './components/PurchaseReturnItemForm.vue'
-import { SupplierApi, SupplierVO } from '@/api/erp/purchase/supplier'
-import { AccountApi, AccountVO } from '@/api/erp/finance/account'
+import { SupplierApi } from '@/api/erp/purchase/supplier'
+import { AccountApi } from '@/api/erp/finance/account'
 import { erpPriceInputFormatter, erpPriceMultiply } from '@/utils'
 import PurchaseOrderReturnEnableList from '@/views/erp/purchase/order/components/PurchaseOrderReturnEnableList.vue'
 import { PurchaseOrderVO } from '@/api/erp/purchase/order'
-import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 /** ERP 采购退货表单 */
 defineOptions({ name: 'PurchaseReturnForm' })
@@ -214,10 +204,6 @@ const formRules = reactive({
 })
 const disabled = computed(() => formType.value === 'detail')
 const formRef = ref() // 表单 Ref
-const supplierList = ref<SupplierVO[]>([]) // 供应商列表
-const accountList = ref<AccountVO[]>([]) // 账户列表
-const userList = ref<UserApi.UserVO[]>([]) // 用户列表
-
 /** 子表的表单 */
 const subTabsName = ref('item')
 const itemFormRef = ref()
@@ -257,15 +243,12 @@ const open = async (type: string, id?: number) => {
       formLoading.value = false
     }
   }
-  // 加载供应商列表
-  supplierList.value = await SupplierApi.getSupplierSimpleList()
-  // 加载用户列表
-  userList.value = await UserApi.getSimpleUserList()
-  // 加载账户列表
-  accountList.value = await AccountApi.getAccountSimpleList()
-  const defaultAccount = accountList.value.find((item) => item.defaultStatus)
-  if (defaultAccount) {
-    formData.value.accountId = defaultAccount.id
+  if (!id) {
+    const { list } = await AccountApi.getAccountPage({ pageNo: 1, pageSize: 500 })
+    const defaultAccount = list.find((item) => item.defaultStatus)
+    if (defaultAccount) {
+      formData.value.accountId = defaultAccount.id
+    }
   }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗

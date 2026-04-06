@@ -1,26 +1,26 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item label="名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入名称" clearable @keyup.enter="handleQuery" class="!w-200px" />
+      <el-form-item :label="t('crm.ui.product.category.productCategory.lblae4fc2')" prop="name">
+        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.product.category.productCategory.lblb255a5')" clearable @keyup.enter="handleQuery" class="!w-200px" />
       </el-form-item>
-      <el-form-item label="类型" prop="type">
-        <el-select v-model="queryParams.type" placeholder="请选择类型" clearable class="!w-150px">
-          <el-option label="销项税" value="sales" />
-          <el-option label="进项税" value="purchase" />
+      <el-form-item :label="t('erp.ui.finance.tax.taxTemplate.lbl6c7235')" prop="type">
+        <el-select v-model="queryParams.type" :placeholder="t('erp.ui.finance.tax.taxTemplate.lbl7b7801')" clearable class="!w-150px">
+          <el-option :label="t('erp.ui.finance.tax.taxTemplate.lblb7e2ce')" value="sales" />
+          <el-option :label="t('erp.ui.finance.tax.taxTemplate.lblf5544c')" value="purchase" />
         </el-select>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-150px">
-          <el-option label="启用" :value="0" />
-          <el-option label="停用" :value="1" />
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-150px">
+          <el-option :label="t('crm.ui.incentive.commissionRule.list.lblca3dd4')" :value="0" />
+          <el-option :label="t('erp.ui.finance.dimension.dimension.lble55188')" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['erp:tax-template:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -28,30 +28,30 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column label="模板名称" prop="name" min-width="160" />
-      <el-table-column label="税率" align="right" prop="taxRate" width="100">
+      <el-table-column :label="t('erp.ui.finance.tax.taxTemplate.lbl11d06d')" prop="name" min-width="160" />
+      <el-table-column :label="t('erp.ui.finance.tax.list.lbl6ad493')" align="right" prop="taxRate" width="100">
         <template #default="scope">{{ scope.row.taxRate }}%</template>
       </el-table-column>
-      <el-table-column label="类型" align="center" prop="type" width="100">
+      <el-table-column :label="t('erp.ui.finance.tax.taxTemplate.lbl6c7235')" align="center" prop="type" width="100">
         <template #default="scope">
           <el-tag v-if="scope.row.type === 'sales'" type="success" size="small">销项税</el-tag>
           <el-tag v-else-if="scope.row.type === 'purchase'" type="warning" size="small">进项税</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" width="80">
+      <el-table-column :label="t('common.status')" align="center" prop="status" width="80">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" size="small">启用</el-tag>
           <el-tag v-else type="danger" size="small">停用</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="备注" prop="remark" min-width="140" />
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column label="操作" align="center" fixed="right" width="150">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" min-width="140" />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="150">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)"
-            v-hasPermi="['erp:tax-template:update']">编辑</el-button>
+            v-hasPermi="['erp:tax-template:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)"
-            v-hasPermi="['erp:tax-template:delete']">删除</el-button>
+            v-hasPermi="['erp:tax-template:delete']">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -83,7 +83,7 @@ const getList = async () => {
     const data = await TaxTemplateApi.getTaxTemplatePage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }

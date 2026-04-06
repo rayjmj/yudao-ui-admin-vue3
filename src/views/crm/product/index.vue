@@ -8,17 +8,17 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="产品名称" prop="name">
+      <el-form-item :label="t('crm.ui.business.components.businessProduct.lblac7995')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入产品名称"
+          :placeholder="t('crm.ui.product.product.lble9ae08')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_STATUS)"
             :key="dict.value"
@@ -28,10 +28,10 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"> <Icon icon="ep:search" class="mr-5px" /> 搜索 </el-button>
-        <el-button @click="resetQuery"> <Icon icon="ep:refresh" class="mr-5px" /> 重置 </el-button>
+        <el-button @click="handleQuery"> <Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }} </el-button>
+        <el-button @click="resetQuery"> <Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }} </el-button>
         <el-button type="primary" @click="openForm('create')" v-hasPermi="['crm:product:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
         <el-button
           type="success"
@@ -41,7 +41,7 @@
           v-hasPermi="['crm:product:export']"
         >
           <Icon icon="ep:download" class="mr-5px" />
-          导出
+          {{ t('crm.ui.product.list.lbl96795f') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -50,50 +50,50 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="产品名称" align="center" prop="name" width="160">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" align="center" prop="name" width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column label="产品类型" align="center" prop="categoryName" width="160" />
-      <el-table-column label="产品单位" align="center" prop="unit">
+      <el-table-column :label="t('crm.ui.product.product.lblf01571')" align="center" prop="categoryName" width="160" />
+      <el-table-column :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')" align="center" prop="unit">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="scope.row.unit" />
         </template>
       </el-table-column>
-      <el-table-column label="产品编码" align="center" prop="no" />
+      <el-table-column :label="t('crm.ui.product.product.lblf986bd')" align="center" prop="no" />
       <el-table-column
-        label="价格（元）"
+        :label="t('crm.ui.business.components.businessProduct.lbl3cd13e')"
         align="center"
         prop="price"
         :formatter="erpPriceTableColumnFormatter"
         width="100"
       />
-      <el-table-column label="产品描述" align="center" prop="description" width="150" />
-      <el-table-column label="上架状态" align="center" prop="status" width="120">
+      <el-table-column :label="t('crm.ui.product.product.lbl7006cd')" align="center" prop="description" width="150" />
+      <el-table-column :label="t('crm.ui.product.product.lbl46e9d2')" align="center" prop="status" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="负责人" align="center" prop="ownerUserName" width="120" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" align="center" prop="ownerUserName" width="120" />
       <el-table-column
-        label="更新时间"
+        :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')"
         align="center"
         prop="updateTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="创建人" align="center" prop="creatorName" width="120" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" align="center" prop="creatorName" width="120" />
       <el-table-column
-        label="创建时间"
+        :label="t('common.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" fixed="right" width="160">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="160">
         <template #default="scope">
           <el-button
             link
@@ -101,7 +101,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['crm:product:update']"
           >
-            编辑
+            {{ t('common.edit') }}
           </el-button>
           <el-button
             link
@@ -109,7 +109,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['crm:product:delete']"
           >
-            删除
+            {{ t('common.delete') }}
           </el-button>
         </template>
       </el-table-column>

@@ -3,7 +3,7 @@
   <el-row justify="end">
     <el-button @click="openForm">
       <Icon class="mr-5px" icon="system-uicons:contacts" />
-      创建联系人
+      {{ t('crm.contact.createContact') }}
     </el-button>
     <el-button
       v-if="queryParams.businessId"
@@ -11,7 +11,7 @@
       @click="openBusinessModal"
     >
       <Icon class="mr-5px" icon="ep:circle-plus" />
-      关联
+      {{ t('crm.contact.link') }}
     </el-button>
     <el-button
       v-if="queryParams.businessId"
@@ -19,7 +19,7 @@
       @click="deleteContactBusinessList"
     >
       <Icon class="mr-5px" icon="ep:remove" />
-      解除关联
+      {{ t('crm.contact.unlink') }}
     </el-button>
   </el-row>
 
@@ -33,17 +33,17 @@
       :stripe="true"
     >
       <el-table-column v-if="queryParams.businessId" type="selection" width="55" />
-      <el-table-column align="center" fixed="left" label="姓名" prop="name">
+      <el-table-column align="center" fixed="left" :label="t('crm.contact.listNameColumn')" prop="name">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="手机号" prop="mobile" />
-      <el-table-column align="center" label="职位" prop="post" />
-      <el-table-column align="center" label="直属上级" prop="parentName" />
-      <el-table-column align="center" label="是否关键决策人" min-width="100" prop="master">
+      <el-table-column align="center" :label="t('crm.contact.listMobileColumn')" prop="mobile" />
+      <el-table-column align="center" :label="t('crm.contact.position')" prop="post" />
+      <el-table-column align="center" :label="t('crm.contact.parentName')" prop="parentName" />
+      <el-table-column align="center" :label="t('crm.contact.keyDecisionLabel')" min-width="100" prop="master">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.master" />
         </template>
@@ -74,6 +74,10 @@ import ContactForm from './../ContactForm.vue'
 import { DICT_TYPE } from '@/utils/dict'
 import { BizTypeEnum } from '@/api/crm/permission'
 import ContactListModal from './ContactListModal.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmContactList' })
 const props = defineProps<{
@@ -154,7 +158,7 @@ const createContactBusinessList = async (contactIds: number[]) => {
   })
   await ContactApi.createContactBusinessList2(data)
   // 刷新列表
-  message.success('关联联系人成功')
+  message.success(t('crm.contact.linkToBusinessSuccess'))
   handleQuery()
 }
 
@@ -166,11 +170,11 @@ const deleteContactBusinessList = async () => {
     contactIds: contactRef.value.getSelectionRows().map((row: ContactApi.ContactVO) => row.id)
   } as ContactApi.ContactBusiness2ReqVO
   if (data.contactIds.length === 0) {
-    return message.error('未选择联系人')
+    return message.error(t('crm.contact.selectContactRequired'))
   }
   await ContactApi.deleteContactBusinessList2(data)
   // 刷新列表
-  message.success('取关联系人成功')
+  message.success(t('crm.contact.unlinkFromBusinessSuccess'))
   handleQuery()
 }
 

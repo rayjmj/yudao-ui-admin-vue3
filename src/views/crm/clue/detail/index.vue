@@ -6,29 +6,29 @@
       type="primary"
       @click="openForm"
     >
-      编辑
+      {{ t('common.edit') }}
     </el-button>
     <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
-      转移
+      {{ t('crm.ui.business.detail.list.lblae11b9') }}
     </el-button>
     <el-button
       v-if="permissionListRef?.validateOwnerUser && !clue.transformStatus"
       type="success"
       @click="handleTransform"
     >
-      转化为客户
+      {{ t('crm.ui.clue.detail.list.lbl86e08b') }}
     </el-button>
-    <el-button v-else disabled type="success">已转化客户</el-button>
+    <el-button v-else disabled type="success">{{ t('crm.ui.clue.detail.list.lbl32d59f') }}</el-button>
   </ClueDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane label="跟进记录">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl16f529')">
         <FollowUpList :biz-id="clueId" :biz-type="BizTypeEnum.CRM_CLUE" />
       </el-tab-pane>
-      <el-tab-pane label="基本信息">
+      <el-tab-pane :label="t('crm.ui.clue.detail.list.lblf813d5')">
         <ClueDetailsInfo :clue="clue" />
       </el-tab-pane>
-      <el-tab-pane label="团队成员">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl251fdd')">
         <PermissionList
           ref="permissionListRef"
           :biz-id="clue.id!"
@@ -37,7 +37,7 @@
           @quit-team="close"
         />
       </el-tab-pane>
-      <el-tab-pane label="操作日志">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl877cd2')">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
     </el-tabs>
@@ -59,6 +59,10 @@ import FollowUpList from '@/views/crm/followup/index.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
 import type { OperateLogVO } from '@/api/system/operatelog'
 import { getOperateLogPage } from '@/api/crm/operateLog'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmClueDetail' })
 

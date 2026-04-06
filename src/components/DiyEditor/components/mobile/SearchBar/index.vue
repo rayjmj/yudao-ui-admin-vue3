@@ -35,6 +35,10 @@
 
 <script setup lang="ts">
 import { SearchProperty } from './config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 /** 搜索框 */
 defineOptions({ name: 'SearchBar' })
 defineProps<{ property: SearchProperty }>()

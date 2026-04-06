@@ -5,8 +5,8 @@
     <el-row>
       <el-col :span="24">
         <el-button-group class="mb-10px">
-          <el-button type="primary" @click="handleActive(true)">客户视角</el-button>
-          <el-button type="primary" @click="handleActive(false)">动态视角</el-button>
+          <el-button type="primary" @click="handleActive(true)">{{ t('crm.ui.statistics.funnel.components.funnelBusiness.lbl9ee5f7') }}</el-button>
+          <el-button type="primary" @click="handleActive(false)">{{ t('crm.ui.statistics.funnel.components.funnelBusiness.lbld7c6e0') }}</el-button>
         </el-button-group>
         <el-skeleton :loading="loading" animated>
           <Echart :height="500" :options="echartsOption" />
@@ -18,14 +18,14 @@
   <!-- 统计列表 -->
   <el-card class="mt-16px" shadow="never">
     <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" label="序号" type="index" width="80" />
-      <el-table-column align="center" label="阶段" prop="endStatus" width="200">
+      <el-table-column align="center" :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" width="80" />
+      <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.lbl9faad0')" prop="endStatus" width="200">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_BUSINESS_END_STATUS_TYPE" :value="scope.row.endStatus" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="商机数" min-width="200" prop="businessCount" />
-      <el-table-column align="center" label="商机总金额(元)" min-width="200" prop="totalPrice" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.funnel.components.funnelBusiness.lbl649feb')" min-width="200" prop="businessCount" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.funnel.components.funnelBusiness.lbl3ea759')" min-width="200" prop="totalPrice" />
     </el-table>
   </el-card>
 </template>
@@ -33,6 +33,10 @@
 import { CrmStatisticFunnelRespVO, StatisticFunnelApi } from '@/api/crm/statistics/funnel'
 import { EChartsOption } from 'echarts'
 import { DICT_TYPE } from '@/utils/dict'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'FunnelBusiness' })
 const props = defineProps<{ queryParams: any }>() // 搜索参数

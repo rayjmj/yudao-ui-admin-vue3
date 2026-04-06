@@ -163,7 +163,7 @@
   </el-container>
 
   <!-- 预览弹框 -->
-  <Dialog v-model="previewDialogVisible" title="预览" width="700">
+  <Dialog v-model="previewDialogVisible" :title="t('pageLabels.pde61aa8e1c')" width="700">
     <div class="flex justify-around">
       <IFrame
         :src="previewUrl"
@@ -196,6 +196,10 @@ import { DiyComponent, DiyComponentLibrary, PageConfig } from '@/components/DiyE
 import { componentConfigs } from '@/components/DiyEditor/components/mobile'
 import { array, oneOfType } from 'vue-types'
 import { propTypes } from '@/utils/propTypes'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 页面装修详情页 */
 defineOptions({ name: 'DiyPageDetail' })

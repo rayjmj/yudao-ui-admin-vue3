@@ -1,29 +1,29 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="上级中心" prop="parentId">
+      <el-form-item :label="t('erp.ui.finance.costcenter.costCenter.lbl747fd4')" prop="parentId">
         <el-tree-select v-model="formData.parentId" :data="centerTree"
           :props="{ label: 'name', value: 'id', children: 'children' }"
-          placeholder="请选择上级成本中心" clearable check-strictly default-expand-all />
+          :placeholder="t('erp.ui.finance.costcenter.costCenter.lblbb4307')" clearable check-strictly default-expand-all />
       </el-form-item>
-      <el-form-item label="编码" prop="code">
-        <el-input v-model="formData.code" placeholder="请输入编码" />
+      <el-form-item :label="t('erp.ui.finance.account.account.lblaa718a')" prop="code">
+        <el-input v-model="formData.code" :placeholder="t('erp.ui.finance.account.account.lbl5b527c')" />
       </el-form-item>
-      <el-form-item label="名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入名称" />
+      <el-form-item :label="t('crm.ui.product.category.productCategory.lblae4fc2')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('crm.ui.product.category.productCategory.lblb255a5')" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('common.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" placeholder="请输入备注" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.lbl09d957')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

@@ -7,6 +7,10 @@ import { useWindowSize } from '@vueuse/core'
 import { useAppStore } from '@/store/modules/app'
 import { setCssVar } from '@/utils'
 import { useDesign } from '@/hooks/web/useDesign'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const { variables } = useDesign()
 

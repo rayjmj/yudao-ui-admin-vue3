@@ -7,7 +7,7 @@
       :rules="formRules"
       label-width="100px"
     >
-      <el-form-item label="上级菜单">
+      <el-form-item :label="t('pageLabels.pfafc8d9d72')">
         <el-tree-select
           v-model="formData.parentId"
           :data="menuTree"
@@ -17,10 +17,10 @@
           node-key="id"
         />
       </el-form-item>
-      <el-form-item label="菜单名称" prop="name">
-        <el-input v-model="formData.name" clearable placeholder="请输入菜单名称" />
+      <el-form-item :label="t('pageLabels.p2637dede68')" prop="name">
+        <el-input v-model="formData.name" clearable :placeholder="t('pageLabels.p2bde738880')" />
       </el-form-item>
-      <el-form-item label="菜单类型" prop="type">
+      <el-form-item :label="t('pageLabels.p7907c3c545')" prop="type">
         <el-radio-group v-model="formData.type">
           <el-radio-button
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_MENU_TYPE)"
@@ -31,30 +31,30 @@
           </el-radio-button>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="formData.type !== 3" label="菜单图标">
+      <el-form-item v-if="formData.type !== 3" :label="t('pageLabels.p4d908302d3')">
         <IconSelect v-model="formData.icon" clearable />
       </el-form-item>
-      <el-form-item v-if="formData.type !== 3" label="路由地址" prop="path">
+      <el-form-item v-if="formData.type !== 3" :label="t('pageLabels.p54faad116a')" prop="path">
         <template #label>
           <Tooltip
             message="访问的路由地址，如：`user`。如需外网地址时，则以 `http(s)://` 开头"
-            title="路由地址"
+            :title="t('pageLabels.p54faad116a')"
           />
         </template>
-        <el-input v-model="formData.path" clearable placeholder="请输入路由地址" />
+        <el-input v-model="formData.path" clearable :placeholder="t('pageLabels.p2f1b103cb3')" />
       </el-form-item>
-      <el-form-item v-if="formData.type === 2" label="DataEase 大屏（可选）">
+      <el-form-item v-if="formData.type === 2" :label="t('pageLabels.p8fd594d949')">
         <template #label>
           <Tooltip
             message="从 DataEase 选择大屏可自动填充 path 与组件；DataEase 不可用时请手动填写 path，如 /dataease/embed?dvId=xxx&busiFlag=dashboard"
-            title="DataEase 大屏"
+            :title="t('pageLabels.p5ae3238109')"
           />
         </template>
         <el-select
           v-if="dataeaseAvailable && dashboardList.length > 0"
           v-model="selectedDashboardKey"
           clearable
-          placeholder="选择大屏自动填充 path 和组件"
+          :placeholder="t('pageLabels.pce2b922516')"
           style="width: 100%"
           @change="onDashboardSelect"
         >
@@ -75,25 +75,25 @@
         </el-alert>
         <span v-else style="color: var(--el-text-color-secondary); font-size: 12px">加载中...</span>
       </el-form-item>
-      <el-form-item v-if="formData.type === 2" label="组件地址" prop="component">
-        <el-input v-model="formData.component" clearable placeholder="例如说：system/user/index" />
+      <el-form-item v-if="formData.type === 2" :label="t('pageLabels.p1075910458')" prop="component">
+        <el-input v-model="formData.component" clearable :placeholder="t('pageLabels.p1559b59ad1')" />
       </el-form-item>
-      <el-form-item v-if="formData.type === 2" label="组件名字" prop="componentName">
-        <el-input v-model="formData.componentName" clearable placeholder="例如说：SystemUser" />
+      <el-form-item v-if="formData.type === 2" :label="t('pageLabels.pee84d4faca')" prop="componentName">
+        <el-input v-model="formData.componentName" clearable :placeholder="t('pageLabels.p5aaa6f38ef')" />
       </el-form-item>
-      <el-form-item v-if="formData.type !== 1" label="权限标识" prop="permission">
+      <el-form-item v-if="formData.type !== 1" :label="t('pageLabels.p18a0035e57')" prop="permission">
         <template #label>
           <Tooltip
             message="Controller 方法上的权限字符，如：@PreAuthorize(`@ss.hasPermission('system:user:list')`)"
-            title="权限标识"
+            :title="t('pageLabels.p18a0035e57')"
           />
         </template>
-        <el-input v-model="formData.permission" clearable placeholder="请输入权限标识" />
+        <el-input v-model="formData.permission" clearable :placeholder="t('pageLabels.paf90bec861')" />
       </el-form-item>
-      <el-form-item label="显示排序" prop="sort">
+      <el-form-item :label="t('pageLabels.p424aaf17b7')" prop="sort">
         <el-input-number v-model="formData.sort" :min="0" clearable controls-position="right" />
       </el-form-item>
-      <el-form-item label="菜单状态" prop="status">
+      <el-form-item :label="t('pageLabels.p4460c7e44b')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -104,20 +104,20 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="formData.type !== 3" label="显示状态" prop="visible">
+      <el-form-item v-if="formData.type !== 3" :label="t('pageLabels.p111ce071af')" prop="visible">
         <template #label>
-          <Tooltip message="选择隐藏时，路由将不会出现在侧边栏，但仍然可以访问" title="显示状态" />
+          <Tooltip message="选择隐藏时，路由将不会出现在侧边栏，但仍然可以访问" :title="t('pageLabels.p111ce071af')" />
         </template>
         <el-radio-group v-model="formData.visible">
           <el-radio key="true" :value="true" border>显示</el-radio>
           <el-radio key="false" :value="false" border>隐藏</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="formData.type !== 3" label="总是显示" prop="alwaysShow">
+      <el-form-item v-if="formData.type !== 3" :label="t('pageLabels.p041b4d50dd')" prop="alwaysShow">
         <template #label>
           <Tooltip
             message="选择不是时，当该菜单只有一个子菜单时，不展示自己，直接展示子菜单"
-            title="总是显示"
+            :title="t('pageLabels.p041b4d50dd')"
           />
         </template>
         <el-radio-group v-model="formData.alwaysShow">
@@ -125,11 +125,11 @@
           <el-radio key="false" :value="false" border>不是</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="formData.type === 2" label="缓存状态" prop="keepAlive">
+      <el-form-item v-if="formData.type === 2" :label="t('pageLabels.p35350a21e8')" prop="keepAlive">
         <template #label>
           <Tooltip
             message="选择缓存时，则会被 `keep-alive` 缓存，必须填写「组件名称」字段"
-            title="缓存状态"
+            :title="t('pageLabels.p35350a21e8')"
           />
         </template>
         <el-radio-group v-model="formData.keepAlive">
@@ -139,8 +139,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

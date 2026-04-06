@@ -10,33 +10,33 @@
     >
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item label="调度单号" prop="no">
-            <el-input disabled v-model="formData.no" placeholder="保存时自动生成" />
+          <el-form-item :label="t('erp.ui.stock.move.stockMove.lbl8d919c')" prop="no">
+            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.lbla47d06')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="调度时间" prop="moveTime">
+          <el-form-item :label="t('erp.ui.stock.move.stockMove.lble1d7e7')" prop="moveTime">
             <el-date-picker
               v-model="formData.moveTime"
               type="date"
               value-format="x"
-              placeholder="选择调度时间"
+              :placeholder="t('erp.ui.stock.move.stockMove.lbl642e5e')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="16">
-          <el-form-item label="备注" prop="remark">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
             <el-input
               type="textarea"
               v-model="formData.remark"
               :rows="1"
-              placeholder="请输入备注"
+              :placeholder="t('crm.ui.business.business.lbl09d957')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="附件" prop="fileUrl">
+          <el-form-item :label="t('crm.ui.followup.list.lblfe6c41')" prop="fileUrl">
             <UploadFile :is-show-tip="false" v-model="formData.fileUrl" :limit="1" />
           </el-form-item>
         </el-col>
@@ -45,16 +45,16 @@
     <!-- 子表的表单 -->
     <ContentWrap>
       <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-        <el-tab-pane label="调度产品清单" name="item">
+        <el-tab-pane :label="t('erp.ui.stock.move.stockMove.lblc62f78')" name="item">
           <StockMoveItemForm ref="itemFormRef" :items="formData.items" :disabled="disabled" />
         </el-tab-pane>
       </el-tabs>
     </ContentWrap>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading" v-if="!disabled">
-        确 定
+        {{ t('common.ok') }}
       </el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

@@ -2,7 +2,7 @@
   <ComponentContainerProperty v-model="formData.style">
     <!-- 表单 -->
     <el-form label-width="80px" :model="formData" class="m-t-8px">
-      <el-form-item label="上传图片" prop="imgUrl">
+      <el-form-item :label="t('pageLabels.p59b308c817')" prop="imgUrl">
         <UploadImg v-model="formData.imgUrl" height="50px" width="auto" class="min-w-80px">
           <template #tip>
             <el-text type="info" size="small"> 推荐宽度 750</el-text>
@@ -12,7 +12,7 @@
     </el-form>
 
     <el-button type="primary" plain class="w-full" @click="handleOpenEditDialog">
-      设置热区
+      {{ t('pageLabels.p51c58b7857') }}
     </el-button>
   </ComponentContainerProperty>
   <!-- 热区编辑对话框 -->
@@ -23,6 +23,10 @@
 import { useVModel } from '@vueuse/core'
 import { HotZoneProperty } from '@/components/DiyEditor/components/mobile/HotZone/config'
 import HotZoneEditDialog from './components/HotZoneEditDialog/index.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 热区属性面板 */
 defineOptions({ name: 'HotZoneProperty' })

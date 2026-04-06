@@ -18,12 +18,12 @@
         </div>
         <el-form-item label-width="0">
           <el-button @click="handleAddCoupon" type="primary" plain class="m-t-8px w-full">
-            <Icon icon="ep:plus" class="mr-5px" /> 添加
+            <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p94191ce210') }}
           </el-button>
         </el-form-item>
       </el-card>
       <el-card header="优惠券样式" class="property-group" shadow="never">
-        <el-form-item label="列数" prop="type">
+        <el-form-item :label="t('pageLabels.p067f80c392')" prop="type">
           <el-radio-group v-model="formData.columns">
             <el-tooltip class="item" content="一列" placement="bottom">
               <el-radio-button :value="1">
@@ -42,19 +42,19 @@
             </el-tooltip>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="背景图片" prop="bgImg">
+        <el-form-item :label="t('pageLabels.p8c84186614')" prop="bgImg">
           <UploadImg v-model="formData.bgImg" height="80px" width="100%" class="min-w-160px" />
         </el-form-item>
-        <el-form-item label="文字颜色" prop="textColor">
+        <el-form-item :label="t('pageLabels.p07f568dada')" prop="textColor">
           <ColorInput v-model="formData.textColor" />
         </el-form-item>
-        <el-form-item label="按钮背景" prop="button.bgColor">
+        <el-form-item :label="t('pageLabels.p97ab868116')" prop="button.bgColor">
           <ColorInput v-model="formData.button.bgColor" />
         </el-form-item>
-        <el-form-item label="按钮文字" prop="button.color">
+        <el-form-item :label="t('pageLabels.p78104a8db3')" prop="button.color">
           <ColorInput v-model="formData.button.color" />
         </el-form-item>
-        <el-form-item label="间隔" prop="space">
+        <el-form-item :label="t('pageLabels.p940c88657e')" prop="space">
           <el-slider
             v-model="formData.space"
             :max="100"
@@ -83,6 +83,10 @@ import * as CouponTemplateApi from '@/api/mall/promotion/coupon/couponTemplate'
 import { floatToFixed2 } from '@/utils'
 import { CouponTemplateTakeTypeEnum, PromotionDiscountTypeEnum } from '@/utils/constants'
 import CouponSelect from '@/views/mall/promotion/coupon/components/CouponSelect.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 优惠券卡片属性面板
 defineOptions({ name: 'CouponCardProperty' })

@@ -7,17 +7,17 @@
       :rules="formRules"
       label-width="80px"
     >
-      <el-form-item label="角色名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入角色名称" />
+      <el-form-item :label="t('pageLabels.p3aa1f085b2')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.pb7c17b9e6e')" />
       </el-form-item>
-      <el-form-item label="角色标识" prop="code">
-        <el-input v-model="formData.code" placeholder="请输入角色标识" />
+      <el-form-item :label="t('pageLabels.p07f826b6e1')" prop="code">
+        <el-input v-model="formData.code" :placeholder="t('pageLabels.pc22e9173d1')" />
       </el-form-item>
-      <el-form-item label="显示顺序" prop="sort">
-        <el-input v-model="formData.sort" placeholder="请输入显示顺序" />
+      <el-form-item :label="t('pageLabels.p22efafbabb')" prop="sort">
+        <el-input v-model="formData.sort" :placeholder="t('pageLabels.p8a2977ffcf')" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="formData.status" clearable placeholder="请选择状态">
+      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
+        <el-select v-model="formData.status" clearable :placeholder="t('pageLabels.pdba277df58')">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="dict.value"
@@ -26,13 +26,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输备注" type="textarea" />
+      <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('pageLabels.p582cc3a4bb')" type="textarea" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

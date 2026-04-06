@@ -35,5 +35,8 @@ export const DealerProjectFilingApi = {
   },
   export: async (params) => {
     return await request.download({ url: `/crm/dealer-filing/export-excel`, params })
+  },
+  submit: async (id: number) => {
+    return await request.put({ url: '/crm/dealer-project-filing/submit', params: { id } })
   }
 }

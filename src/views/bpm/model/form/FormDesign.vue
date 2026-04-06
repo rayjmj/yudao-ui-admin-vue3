@@ -1,6 +1,6 @@
 <template>
   <el-form ref="formRef" :model="modelData" :rules="rules" label-width="120px" class="mt-20px">
-    <el-form-item label="表单类型" prop="formType" class="mb-20px">
+    <el-form-item :label="t('pageLabels.p496ea0cd23')" prop="formType" class="mb-20px">
       <el-radio-group v-model="modelData.formType">
         <el-radio
           v-for="dict in getIntDictOptions(DICT_TYPE.BPM_MODEL_FORM_TYPE)"
@@ -11,15 +11,15 @@
         </el-radio>
       </el-radio-group>
     </el-form-item>
-    <el-form-item v-if="modelData.formType === BpmModelFormType.NORMAL" label="流程表单" prop="formId">
+    <el-form-item v-if="modelData.formType === BpmModelFormType.NORMAL" :label="t('pageLabels.pb928cc5ca7')" prop="formId">
       <el-select v-model="modelData.formId" clearable style="width: 100%">
         <el-option v-for="form in formList" :key="form.id" :label="form.name" :value="form.id" />
       </el-select>
     </el-form-item>
-    <el-form-item v-if="modelData.formType === BpmModelFormType.CUSTOM" label="表单提交路由" prop="formCustomCreatePath">
+    <el-form-item v-if="modelData.formType === BpmModelFormType.CUSTOM" :label="t('pageLabels.p5b6c75df8c')" prop="formCustomCreatePath">
       <el-input
         v-model="modelData.formCustomCreatePath"
-        placeholder="请输入表单提交路由"
+        :placeholder="t('pageLabels.p0ee0586ec0')"
         style="width: 330px"
       />
       <el-tooltip
@@ -31,10 +31,10 @@
         <Icon icon="ep:question" class="ml-5px" />
       </el-tooltip>
     </el-form-item>
-    <el-form-item v-if="modelData.formType === BpmModelFormType.CUSTOM" label="表单查看地址" prop="formCustomViewPath">
+    <el-form-item v-if="modelData.formType === BpmModelFormType.CUSTOM" :label="t('pageLabels.p900c90622d')" prop="formCustomViewPath">
       <el-input
         v-model="modelData.formCustomViewPath"
-        placeholder="请输入表单查看的组件地址"
+        :placeholder="t('pageLabels.pa302f6b464')"
         style="width: 330px"
       />
       <el-tooltip
@@ -69,6 +69,10 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import * as FormApi from '@/api/bpm/form'
 import { setConfAndFields2 } from '@/utils/formCreate'
 import { BpmModelFormType } from '@/utils/constants'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const props = defineProps({
   formList: {

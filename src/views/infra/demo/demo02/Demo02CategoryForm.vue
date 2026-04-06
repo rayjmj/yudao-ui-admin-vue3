@@ -7,23 +7,23 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="名字" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入名字" />
+      <el-form-item :label="t('pageLabels.p364bd1bf05')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.p010c15854e')" />
       </el-form-item>
-      <el-form-item label="父级编号" prop="parentId">
+      <el-form-item :label="t('pageLabels.pf4bbdb1f21')" prop="parentId">
         <el-tree-select
           v-model="formData.parentId"
           :data="demo02CategoryTree"
           :props="defaultProps"
           check-strictly
           default-expand-all
-          placeholder="请选择父级编号"
+          :placeholder="t('pageLabels.p6d19be2a22')"
         />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

@@ -1,12 +1,12 @@
 <template>
   <el-form ref="formRef" :model="modelData" :rules="rules" label-width="120px" class="mt-20px">
-    <el-form-item label="流程标识" prop="key" class="mb-20px">
+    <el-form-item :label="t('pageLabels.p11c83e06ad')" prop="key" class="mb-20px">
       <div class="flex items-center">
         <el-input
           class="!w-440px"
           v-model="modelData.key"
           :disabled="!!modelData.id"
-          placeholder="请输入流程标识，以字母或下划线开头"
+          :placeholder="t('pageLabels.pe34b2e96c2')"
         />
         <el-tooltip
           class="item"
@@ -18,15 +18,15 @@
         </el-tooltip>
       </div>
     </el-form-item>
-    <el-form-item label="流程名称" prop="name" class="mb-20px">
+    <el-form-item :label="t('pageLabels.p323a83058b')" prop="name" class="mb-20px">
       <el-input
         v-model="modelData.name"
         :disabled="!!modelData.id"
         clearable
-        placeholder="请输入流程名称"
+        :placeholder="t('pageLabels.pe9399a1359')"
       />
     </el-form-item>
-    <el-form-item label="多语言-流程名称(JSON)" class="mb-20px">
+    <el-form-item :label="t('pageLabels.p4276f25998')" class="mb-20px">
       <el-input
         v-model="modelData.nameI18n"
         type="textarea"
@@ -35,12 +35,12 @@
       />
       <div class="text-gray-500 text-12px mt-1">选填，App 等按 lang 展示；zh/en/ja</div>
     </el-form-item>
-    <el-form-item label="流程分类" prop="category" class="mb-20px">
+    <el-form-item :label="t('pageLabels.p8377bb0196')" prop="category" class="mb-20px">
       <el-select
         class="!w-full"
         v-model="modelData.category"
         clearable
-        placeholder="请选择流程分类"
+        :placeholder="t('pageLabels.p8c96f9ce9d')"
       >
         <el-option
           v-for="category in categoryList"
@@ -50,13 +50,13 @@
         />
       </el-select>
     </el-form-item>
-    <el-form-item label="流程图标" class="mb-20px">
+    <el-form-item :label="t('pageLabels.pb46a9bd426')" class="mb-20px">
       <UploadImg v-model="modelData.icon" :limit="1" height="64px" width="64px" />
     </el-form-item>
-    <el-form-item label="流程描述" prop="description" class="mb-20px">
+    <el-form-item :label="t('pageLabels.pd344413f12')" prop="description" class="mb-20px">
       <el-input v-model="modelData.description" clearable type="textarea" />
     </el-form-item>
-    <el-form-item label="多语言-流程描述(JSON)" class="mb-20px">
+    <el-form-item :label="t('pageLabels.pc4ee2481b5')" class="mb-20px">
       <el-input
         v-model="modelData.descriptionI18n"
         type="textarea"
@@ -65,7 +65,7 @@
       />
       <div class="text-gray-500 text-12px mt-1">选填，App 等按 lang 展示；zh/en/ja</div>
     </el-form-item>
-    <el-form-item label="流程类型" prop="type" class="mb-20px">
+    <el-form-item :label="t('pageLabels.p0adccff73b')" prop="type" class="mb-20px">
       <el-radio-group v-model="modelData.type">
         <el-radio
           v-for="dict in getIntDictOptions(DICT_TYPE.BPM_MODEL_TYPE)"
@@ -76,7 +76,7 @@
         </el-radio>
       </el-radio-group>
     </el-form-item>
-    <el-form-item label="是否可见" prop="visible" class="mb-20px">
+    <el-form-item :label="t('pageLabels.pb23168b425')" prop="visible" class="mb-20px">
       <el-radio-group v-model="modelData.visible">
         <el-radio
           v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
@@ -87,15 +87,15 @@
         </el-radio>
       </el-radio-group>
     </el-form-item>
-    <el-form-item label="谁可以发起" prop="startUserType" class="mb-20px">
+    <el-form-item :label="t('pageLabels.p0c236d4d29')" prop="startUserType" class="mb-20px">
       <el-select
         v-model="modelData.startUserType"
-        placeholder="请选择谁可以发起"
+        :placeholder="t('pageLabels.p5797d15f61')"
         @change="handleStartUserTypeChange"
       >
-        <el-option label="全员" :value="0" />
-        <el-option label="指定人员" :value="1" />
-        <el-option label="指定部门" :value="2" />
+        <el-option :label="t('pageLabels.p1fc97e3989')" :value="0" />
+        <el-option :label="t('pageLabels.pe5bbfa0965')" :value="1" />
+        <el-option :label="t('pageLabels.pf14ac805e8')" :value="2" />
       </el-select>
       <div v-if="modelData.startUserType === 1" class="mt-2 flex flex-wrap gap-2">
         <div
@@ -115,7 +115,7 @@
           />
         </div>
         <el-button type="primary" link @click="openStartUserSelect">
-          <Icon icon="ep:plus" /> 选择人员
+          <Icon icon="ep:plus" /> {{ t('pageLabels.p2f9b624b49') }}
         </el-button>
       </div>
       <div v-if="modelData.startUserType === 2" class="mt-2 flex flex-wrap gap-2">
@@ -133,11 +133,11 @@
           />
         </div>
         <el-button type="primary" link @click="openStartDeptSelect">
-          <Icon icon="ep:plus" /> 选择部门
+          <Icon icon="ep:plus" /> {{ t('pageLabels.p90cdbf4891') }}
         </el-button>
       </div>
     </el-form-item>
-    <el-form-item label="流程管理员" prop="managerUserIds" class="mb-20px">
+    <el-form-item :label="t('pageLabels.pf14a5fa749')" prop="managerUserIds" class="mb-20px">
       <div class="flex flex-wrap gap-2">
         <div
           v-for="user in selectedManagerUsers"
@@ -156,7 +156,7 @@
           />
         </div>
         <el-button type="primary" link @click="openManagerUserSelect">
-          <Icon icon="ep:plus" />选择人员
+          <Icon icon="ep:plus" />{{ t('pageLabels.p2f9b624b49') }}
         </el-button>
       </div>
     </el-form-item>
@@ -175,17 +175,18 @@
 
 <script lang="ts" setup>
 import { DICT_TYPE, getBoolDictOptions, getIntDictOptions } from '@/utils/dict'
+import * as UserApi from '@/api/system/user'
 import { UserVO } from '@/api/system/user'
 import { DeptVO } from '@/api/system/dept'
 import { CategoryVO } from '@/api/bpm/category'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const props = defineProps({
   categoryList: {
     type: Array as PropType<CategoryVO[]>,
-    required: true
-  },
-  userList: {
-    type: Array,
     required: true
   },
   deptList: {
@@ -230,14 +231,27 @@ const rules = {
 // 创建本地数据副本
 const modelData = defineModel<any>()
 
+const hydrateUsersFromIds = async (ids: number[]) => {
+  if (!ids?.length) return []
+  const users = await Promise.all(
+    ids.map(async (id) => {
+      try {
+        return await UserApi.getUser(id)
+      } catch {
+        return null
+      }
+    })
+  )
+  return users.filter(Boolean) as UserVO[]
+}
+
 // 初始化选中的用户
 watch(
   () => modelData.value,
-  (newVal) => {
+  async (newVal) => {
+    if (!newVal) return
     if (newVal.startUserIds?.length) {
-      selectedStartUsers.value = props.userList.filter((user: UserVO) =>
-        newVal.startUserIds.includes(user.id)
-      ) as UserVO[]
+      selectedStartUsers.value = await hydrateUsersFromIds(newVal.startUserIds)
     } else {
       selectedStartUsers.value = []
     }
@@ -249,9 +263,7 @@ watch(
       selectedStartDepts.value = []
     }
     if (newVal.managerUserIds?.length) {
-      selectedManagerUsers.value = props.userList.filter((user: UserVO) =>
-        newVal.managerUserIds.includes(user.id)
-      ) as UserVO[]
+      selectedManagerUsers.value = await hydrateUsersFromIds(newVal.managerUserIds)
     } else {
       selectedManagerUsers.value = []
     }

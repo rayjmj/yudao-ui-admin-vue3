@@ -43,39 +43,30 @@
         </el-col>
         <el-col :span="8">
           <el-form-item :label="t('erp.sale.return.form.customer')" prop="customerId">
-            <el-select
+            <GenericRemoteIdSelect
               v-model="formData.customerId"
-              clearable
-              filterable
               disabled
-              :placeholder="t('erp.sale.return.form.customerPlaceholder')"
               class="!w-1/1"
-            >
-              <el-option
-                v-for="item in customerList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('erp.sale.return.form.customerPlaceholder')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="CustomerApi.getCustomerPage"
+              :load-one="CustomerApi.getCustomer"
+              :label-formatter="(c) => c.name"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item :label="t('erp.sale.return.form.saleUser')" prop="saleUserId">
-            <el-select
+            <GenericRemoteIdSelect
               v-model="formData.saleUserId"
-              clearable
-              filterable
-              :placeholder="t('erp.sale.return.form.saleUserPlaceholder')"
               class="!w-1/1"
-            >
-              <el-option
-                v-for="item in userList"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
+              :disabled="disabled"
+              :placeholder="t('erp.sale.return.form.saleUserPlaceholder')"
+              :build-params="(kw) => ({ keyword: kw || undefined })"
+              :load-page="getUserPage"
+              :load-one="getUser"
+              :label-formatter="(u) => u.nickname || u.username"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="16">
@@ -147,20 +138,15 @@
         </el-col>
         <el-col :span="8">
           <el-form-item :label="t('erp.sale.return.form.account')" prop="accountId">
-            <el-select
+            <GenericRemoteIdSelect
               v-model="formData.accountId"
-              clearable
-              filterable
-              :placeholder="t('erp.sale.return.form.accountPlaceholder')"
               class="!w-1/1"
-            >
-              <el-option
-                v-for="item in accountList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('erp.sale.return.form.accountPlaceholder')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="AccountApi.getAccountPage"
+              :load-one="AccountApi.getAccount"
+              :label-formatter="(a) => (a.no ? `${a.name}（${a.no}）` : a.name)"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -184,12 +170,13 @@
 <script setup lang="ts">
 import { SaleReturnApi, SaleReturnVO } from '@/api/erp/sale/return'
 import SaleReturnItemForm from './components/SaleReturnItemForm.vue'
-import { CustomerApi, CustomerVO } from '@/api/erp/sale/customer'
-import { AccountApi, AccountVO } from '@/api/erp/finance/account'
+import { CustomerApi } from '@/api/erp/sale/customer'
+import { AccountApi } from '@/api/erp/finance/account'
 import { erpPriceInputFormatter, erpPriceMultiply } from '@/utils'
 import SaleOrderReturnEnableList from '@/views/erp/sale/order/components/SaleOrderReturnEnableList.vue'
 import { SaleOrderVO } from '@/api/erp/sale/order'
-import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
+import { getUser, getUserPage } from '@/api/system/user'
 
 /** ERP 销售退货表单 */
 defineOptions({ name: 'SaleReturnForm' })
@@ -227,10 +214,6 @@ const formRules = reactive({
 })
 const disabled = computed(() => formType.value === 'detail')
 const formRef = ref() // 表单 Ref
-const customerList = ref<CustomerVO[]>([]) // 客户列表
-const accountList = ref<AccountVO[]>([]) // 账户列表
-const userList = ref<UserApi.UserVO[]>([]) // 用户列表
-
 /** 子表的表单 */
 const subTabsName = ref('item')
 const itemFormRef = ref()
@@ -269,15 +252,12 @@ const open = async (type: string, id?: number) => {
       formLoading.value = false
     }
   }
-  // 加载客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
-  // 加载用户列表
-  userList.value = await UserApi.getSimpleUserList()
-  // 加载账户列表
-  accountList.value = await AccountApi.getAccountSimpleList()
-  const defaultAccount = accountList.value.find((item) => item.defaultStatus)
-  if (defaultAccount) {
-    formData.value.accountId = defaultAccount.id
+  if (!id) {
+    const { list } = await AccountApi.getAccountPage({ pageNo: 1, pageSize: 500 })
+    const defaultAccount = list.find((item) => item.defaultStatus)
+    if (defaultAccount) {
+      formData.value.accountId = defaultAccount.id
+    }
   }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗

@@ -4,7 +4,7 @@
   <el-row class="mb-10px" justify="end">
     <el-button @click="openForm">
       <Icon class="mr-5px" icon="ep:edit" />
-      写跟进
+      {{ t('crm.ui.followup.list.lbl4c53e6') }}
     </el-button>
   </el-row>
   <!-- 列表 -->
@@ -13,18 +13,18 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        :label="t('common.createTime')"
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" label="跟进人" prop="creatorName" />
-      <el-table-column align="center" label="跟进类型" prop="type">
+      <el-table-column align="center" :label="t('crm.ui.followup.list.lblbf9afe')" prop="creatorName" />
+      <el-table-column align="center" :label="t('crm.ui.followup.list.lbl0fc8d0')" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="跟进内容" prop="content" />
-      <el-table-column label="图片" align="center">
+      <el-table-column align="center" :label="t('crm.ui.followup.list.lbl4d91c6')" prop="content" />
+      <el-table-column :label="t('crm.ui.followup.list.lbla62ea1')" align="center">
         <template #default="scope">
           <div v-if="scope.row.picUrls && scope.row.picUrls.length > 0" class="flex">
             <el-image
@@ -40,7 +40,7 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="附件" align="center">
+      <el-table-column :label="t('crm.ui.followup.list.lblfe6c41')" align="center">
         <template #default="scope">
           <div v-if="scope.row.fileUrls && scope.row.fileUrls.length > 0" class="flex flex-col">
             <el-link
@@ -59,13 +59,13 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="下次联系时间"
+        :label="t('crm.ui.backlog.components.clueFollowList.lbleb13a1')"
         prop="nextTime"
         width="180px"
       />
       <el-table-column
         align="center"
-        label="关联联系人"
+        :label="t('crm.ui.followup.list.lbl1973d3')"
         prop="contactIds"
         v-if="bizType === BizTypeEnum.CRM_CUSTOMER"
       >
@@ -84,7 +84,7 @@
       </el-table-column>
       <el-table-column
         align="center"
-        label="关联商机"
+        :label="t('crm.ui.business.components.businessListModal.lbl721e7a')"
         prop="businessIds"
         v-if="bizType === BizTypeEnum.CRM_CUSTOMER"
       >
@@ -101,9 +101,9 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="操作">
+      <el-table-column align="center" :label="t('common.operate')">
         <template #default="scope">
-          <el-button link type="danger" @click="handleDelete(scope.row.id)"> 删除 </el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)"> {{ t('common.delete') }} </el-button>
         </template>
       </el-table-column>
     </el-table>

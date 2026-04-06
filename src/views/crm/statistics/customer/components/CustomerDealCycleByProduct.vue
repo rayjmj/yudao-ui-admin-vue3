@@ -10,15 +10,15 @@
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="序号" align="center" type="index" width="80" />
-      <el-table-column label="产品名称" align="center" prop="productName" min-width="200" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" width="80" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" align="center" prop="productName" min-width="200" />
       <el-table-column
-        label="成交周期(天)"
+        :label="t('crm.ui.statistics.customer.components.customerDealCycleByArea.lblac43a9')"
         align="center"
         prop="customerDealCycle"
         min-width="200"
       />
-      <el-table-column label="成交客户数" align="center" prop="customerDealCount" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerDealCycleByArea.lble0d038')" align="center" prop="customerDealCount" min-width="200" />
     </el-table>
   </el-card>
 </template>
@@ -28,6 +28,10 @@ import {
   CrmStatisticsCustomerDealCycleByProductRespVO
 } from '@/api/crm/statistics/customer'
 import { EChartsOption } from 'echarts'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CustomerDealCycleByProduct' })
 

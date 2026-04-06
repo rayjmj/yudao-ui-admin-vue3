@@ -1,34 +1,49 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="经销商" prop="dealerId">
-        <el-select v-model="formData.dealerId" placeholder="请选择经销商" filterable class="!w-1/1">
-          <el-option v-for="d in dealerList" :key="d.id" :label="d.name" :value="d.id" />
-        </el-select>
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" prop="dealerId">
+        <GenericRemoteIdSelect
+          v-model="formData.dealerId"
+          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl99b926')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="DealerApi.getDealerPage"
+          :load-one="DealerApi.getDealer"
+          :label-formatter="(d) => `${d.name}（${d.dealerNo}）`"
+        />
       </el-form-item>
-      <el-form-item label="目标医院" prop="customerId">
-        <el-select v-model="formData.customerId" placeholder="请选择目标医院" filterable class="!w-1/1">
-          <el-option v-for="c in customerList" :key="c.id" :label="c.name" :value="c.id" />
-        </el-select>
+      <el-form-item :label="t('crm.ui.dealer.projectFiling.projectFiling.lbldaa982')" prop="customerId">
+        <GenericRemoteIdSelect
+          v-model="formData.customerId"
+          :placeholder="t('crm.ui.dealer.projectFiling.projectFiling.lblbc5c21')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="getCustomerPage"
+          :load-one="getCustomer"
+          :label-formatter="(c) => c.name"
+        />
       </el-form-item>
-      <el-form-item label="产品" prop="productId">
-        <el-select v-model="formData.productId" placeholder="请选择产品" filterable class="!w-1/1">
-          <el-option v-for="p in productList" :key="p.id" :label="p.name" :value="p.id" />
-        </el-select>
+      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+        <GenericRemoteIdSelect
+          v-model="formData.productId"
+          :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="ProductApi.getProductPage"
+          :load-one="ProductApi.getProduct"
+          :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+        />
       </el-form-item>
-      <el-form-item label="报备编号" prop="filingNo">
-        <el-input v-model="formData.filingNo" placeholder="请输入报备编号" />
+      <el-form-item :label="t('crm.ui.dealer.projectFiling.projectFiling.lbl2efda1')" prop="filingNo">
+        <el-input v-model="formData.filingNo" :placeholder="t('crm.ui.dealer.projectFiling.projectFiling.lblc6f444')" />
       </el-form-item>
-      <el-form-item label="保护期截止" prop="protectEndDate">
+      <el-form-item :label="t('crm.ui.dealer.projectFiling.projectFiling.lbl58358e')" prop="protectEndDate">
         <el-date-picker v-model="formData.protectEndDate" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -37,7 +52,8 @@
 import { DealerProjectFilingApi, DealerProjectFilingVO } from '@/api/crm/dealerProjectFiling'
 import { DealerApi } from '@/api/crm/dealer'
 import { ProductApi } from '@/api/erp/product/product'
-import * as CustomerApi from '@/api/crm/customer'
+import { getCustomerPage, getCustomer } from '@/api/crm/customer'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 defineOptions({ name: 'ProjectFilingForm' })
 const { t } = useI18n()
@@ -57,18 +73,12 @@ const formRules = reactive({
   filingNo: [{ required: true, message: '报备编号不能为空', trigger: 'blur' }]
 })
 const formRef = ref()
-const dealerList = ref<any[]>([])
-const customerList = ref<any[]>([])
-const productList = ref<any[]>([])
 
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
-  dealerList.value = await DealerApi.getDealerSimpleList()
-  productList.value = await ProductApi.getProductSimpleList()
-  try { customerList.value = await CustomerApi.getCustomerSimpleList() } catch {}
   if (id) {
     formLoading.value = true
     try { formData.value = await DealerProjectFilingApi.get(id) } finally { formLoading.value = false }

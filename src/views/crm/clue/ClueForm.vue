@@ -9,13 +9,13 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="线索名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入线索名称" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lblabcea7')" prop="name">
+            <el-input v-model="formData.name" :placeholder="t('crm.ui.clue.clue.lbl53c25f')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="客户来源" prop="source">
-            <el-select v-model="formData.source" placeholder="请选择客户来源" class="w-1/1">
+          <el-form-item :label="t('crm.ui.backlog.components.customerFollowList.lblcdaa73')" prop="source">
+            <el-select v-model="formData.source" :placeholder="t('crm.ui.clue.clue.lbl47c0fa')" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_SOURCE)"
                 :key="dict.value"
@@ -28,55 +28,52 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="手机" prop="mobile">
-            <el-input v-model="formData.mobile" placeholder="请输入手机" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lblad0911')" prop="mobile">
+            <el-input v-model="formData.mobile" :placeholder="t('crm.ui.clue.clue.lblcb2565')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="负责人" prop="ownerUserId">
-            <el-select
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserId">
+            <GenericRemoteIdSelect
               v-model="formData.ownerUserId"
               :disabled="formType !== 'create'"
-              class="w-1/1"
-            >
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('crm.ui.business.business.lbl882e62')"
+              :build-params="(kw) => ({ keyword: kw || undefined })"
+              :load-page="UserApi.getUserPage"
+              :load-one="UserApi.getUser"
+              :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="电话" prop="telephone">
-            <el-input v-model="formData.telephone" placeholder="请输入电话" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl6b629f')" prop="telephone">
+            <el-input v-model="formData.telephone" :placeholder="t('crm.ui.clue.clue.lbl7fb384')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="邮箱" prop="email">
-            <el-input v-model="formData.email" placeholder="请输入邮箱" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl27bcf6')" prop="email">
+            <el-input v-model="formData.email" :placeholder="t('crm.ui.clue.clue.lbl24deb8')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="微信" prop="wechat">
-            <el-input v-model="formData.wechat" placeholder="请输入微信" />
+          <el-form-item :label="t('crm.ui.clue.clue.lbl6df395')" prop="wechat">
+            <el-input v-model="formData.wechat" :placeholder="t('crm.ui.clue.clue.lbl083ddf')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="QQ" prop="qq">
-            <el-input v-model="formData.qq" placeholder="请输入 QQ" />
+            <el-input v-model="formData.qq" :placeholder="t('crm.ui.clue.clue.qQ')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="客户行业" prop="industryId">
-            <el-select v-model="formData.industryId" placeholder="请选择客户行业" class="w-1/1">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lblef2d17')" prop="industryId">
+            <el-select v-model="formData.industryId" :placeholder="t('crm.ui.clue.clue.lbl87f104')" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY)"
                 :key="dict.value"
@@ -87,8 +84,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="客户级别" prop="level">
-            <el-select v-model="formData.level" placeholder="请选择客户级别" class="w-1/1">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl08b846')" prop="level">
+            <el-select v-model="formData.level" :placeholder="t('crm.ui.clue.clue.lblf85fc1')" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_LEVEL)"
                 :key="dict.value"
@@ -101,7 +98,7 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="地址" prop="areaId">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbld7970f')" prop="areaId">
             <el-cascader
               v-model="formData.areaId"
               :options="areaList"
@@ -109,22 +106,22 @@
               class="w-1/1"
               clearable
               filterable
-              placeholder="请选择城市"
+              :placeholder="t('crm.ui.clue.clue.lbl54a71d')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="详细地址" prop="detailAddress">
-            <el-input v-model="formData.detailAddress" placeholder="请输入详细地址" />
+          <el-form-item :label="t('crm.ui.clue.clue.lbl453d43')" prop="detailAddress">
+            <el-input v-model="formData.detailAddress" :placeholder="t('crm.ui.clue.clue.lbl990bd9')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="下次联系时间" prop="contactNextTime">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbleb13a1')" prop="contactNextTime">
             <el-date-picker
               v-model="formData.contactNextTime"
-              placeholder="选择下次联系时间"
+              :placeholder="t('crm.ui.clue.clue.lbla71283')"
               type="datetime"
               value-format="x"
               class="!w-1/1"
@@ -132,15 +129,15 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="备注" prop="remark">
-            <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+            <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
           </el-form-item>
         </el-col>
       </el-row>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -151,6 +148,7 @@ import * as AreaApi from '@/api/system/area'
 import { defaultProps } from '@/utils/tree'
 import * as UserApi from '@/api/system/user'
 import { useUserStore } from '@/store/modules/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
@@ -160,7 +158,6 @@ const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
 const areaList = ref([]) // 地区列表
-const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const formData = ref({
   id: undefined,
   name: undefined,
@@ -201,8 +198,6 @@ const open = async (type: string, id?: number) => {
   }
   // 获得地区列表
   areaList.value = await AreaApi.getAreaTree()
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
   // 默认新建时选中自己
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id

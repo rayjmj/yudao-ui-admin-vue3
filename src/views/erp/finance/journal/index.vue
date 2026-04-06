@@ -1,46 +1,46 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item label="凭证号" prop="no">
-        <el-input v-model="queryParams.no" placeholder="请输入凭证号" clearable @keyup.enter="handleQuery" class="!w-240px" />
+      <el-form-item :label="t('erp.ui.finance.glentry.list.lbl21ae45')" prop="no">
+        <el-input v-model="queryParams.no" :placeholder="t('erp.ui.finance.journal.list.lbl7dd6bb')" clearable @keyup.enter="handleQuery" class="!w-240px" />
       </el-form-item>
-      <el-form-item label="凭证类型" prop="voucherType">
-        <el-select v-model="queryParams.voucherType" placeholder="请选择凭证类型" clearable class="!w-240px">
-          <el-option label="记账凭证" :value="1" />
-          <el-option label="收款凭证" :value="2" />
-          <el-option label="付款凭证" :value="3" />
-          <el-option label="转账凭证" :value="4" />
-          <el-option label="借项通知单" :value="5" />
-          <el-option label="贷项通知单" :value="6" />
+      <el-form-item :label="t('erp.ui.finance.bankstatement.list.lblc93172')" prop="voucherType">
+        <el-select v-model="queryParams.voucherType" :placeholder="t('erp.ui.finance.bankstatement.list.lblbf2232')" clearable class="!w-240px">
+          <el-option :label="t('erp.ui.finance.glentry.list.lbl8b55f1')" :value="1" />
+          <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl0d619f')" :value="2" />
+          <el-option :label="t('erp.ui.finance.journal.journalEntry.lbld8f190')" :value="3" />
+          <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl1c8148')" :value="4" />
+          <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl110340')" :value="5" />
+          <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl221228')" :value="6" />
         </el-select>
       </el-form-item>
-      <el-form-item label="记账日期" prop="postingDate">
+      <el-form-item :label="t('erp.ui.finance.journal.journalEntry.lblce5ed1')" prop="postingDate">
         <el-date-picker v-model="postingDateRange" type="daterange" value-format="YYYY-MM-DD"
-          start-placeholder="开始日期" end-placeholder="结束日期" class="!w-240px" />
+          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')" end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')" class="!w-240px" />
       </el-form-item>
-      <el-form-item label="会计年度" prop="fiscalYearId">
-        <el-select v-model="queryParams.fiscalYearId" placeholder="请选择会计年度" clearable filterable class="!w-240px">
+      <el-form-item :label="t('erp.ui.finance.budget.budget.lbleb5d71')" prop="fiscalYearId">
+        <el-select v-model="queryParams.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.lblbad322')" clearable filterable class="!w-240px">
           <el-option v-for="item in yearList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
-          <el-option label="未审核" :value="10" />
-          <el-option label="已审核" :value="20" />
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
+          <el-option :label="t('erp.ui.finance.journal.list.lblc292fc')" :value="10" />
+          <el-option :label="t('erp.ui.finance.journal.list.lbl8682dd')" :value="20" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['erp:journal-entry:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
         <el-button type="success" plain @click="handleExport" :loading="exportLoading" v-hasPermi="['erp:journal-entry:export']">
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.lbl96795f') }}
         </el-button>
         <el-button type="danger" plain @click="handleDelete(selectionList.map(item => item.id))"
           v-hasPermi="['erp:journal-entry:delete']" :disabled="selectionList.length === 0">
-          <Icon icon="ep:delete" class="mr-5px" /> 批量删除
+          <Icon icon="ep:delete" class="mr-5px" /> {{ t('erp.ui.finance.journal.list.lbledce37') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -49,9 +49,9 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true"
       @selection-change="handleSelectionChange">
-      <el-table-column width="30" label="选择" type="selection" />
-      <el-table-column label="凭证号" align="center" prop="no" min-width="140" />
-      <el-table-column label="凭证类型" align="center" prop="voucherType" width="100">
+      <el-table-column width="30" :label="t('crm.ui.sign.signRecord.lbl08202c')" type="selection" />
+      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl21ae45')" align="center" prop="no" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc93172')" align="center" prop="voucherType" width="100">
         <template #default="scope">
           <el-tag v-if="scope.row.voucherType === 1">记账</el-tag>
           <el-tag v-else-if="scope.row.voucherType === 2" type="success">收款</el-tag>
@@ -61,41 +61,41 @@
           <el-tag v-else-if="scope.row.voucherType === 6" type="info">贷项通知</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="记账日期" align="center" prop="postingDate" width="120" />
-      <el-table-column label="借方合计" align="right" prop="totalDebit" width="120">
+      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lblce5ed1')" align="center" prop="postingDate" width="120" />
+      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lblc63e1c')" align="right" prop="totalDebit" width="120">
         <template #default="scope">{{ scope.row.totalDebit?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column label="贷方合计" align="right" prop="totalCredit" width="120">
+      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lbl4aac33')" align="right" prop="totalCredit" width="120">
         <template #default="scope">{{ scope.row.totalCredit?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column label="制单人" align="center" prop="financeUserName" width="100" />
-      <el-table-column label="审核人" align="center" prop="auditorName" width="100" />
-      <el-table-column label="状态" align="center" fixed="right" width="90" prop="status">
+      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lbl4b70a9')" align="center" prop="financeUserName" width="100" />
+      <el-table-column :label="t('erp.ui.finance.journal.list.lbl8de62b')" align="center" prop="auditorName" width="100" />
+      <el-table-column :label="t('common.status')" align="center" fixed="right" width="90" prop="status">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 10">未审核</el-tag>
           <el-tag v-else-if="scope.row.status === 20" type="success">已审核</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" fixed="right" width="220">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="220">
         <template #default="scope">
           <el-button link @click="openForm('detail', scope.row.id)" v-hasPermi="['erp:journal-entry:query']">
-            详情
+            {{ t('erp.ui.finance.budget.list.lblee1e68') }}
           </el-button>
           <el-button link type="primary" @click="openForm('update', scope.row.id)"
             v-hasPermi="['erp:journal-entry:update']" :disabled="scope.row.status === 20">
-            编辑
+            {{ t('common.edit') }}
           </el-button>
           <el-button link type="primary" @click="handleUpdateStatus(scope.row.id, 20)"
             v-hasPermi="['erp:journal-entry:update-status']" v-if="scope.row.status === 10">
-            审核
+            {{ t('erp.ui.finance.journal.list.lbl5e5a0d') }}
           </el-button>
           <el-button link type="danger" @click="handleUpdateStatus(scope.row.id, 10)"
             v-hasPermi="['erp:journal-entry:update-status']" v-else>
-            反审核
+            {{ t('erp.ui.finance.journal.list.lblcaca3b') }}
           </el-button>
           <el-button link type="danger" @click="handleDelete([scope.row.id])"
             v-hasPermi="['erp:journal-entry:delete']">
-            删除
+            {{ t('common.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -147,7 +147,7 @@ const getList = async () => {
     const data = await JournalEntryApi.getJournalEntryPage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 /** 搜索 */

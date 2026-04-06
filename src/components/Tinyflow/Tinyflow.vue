@@ -6,6 +6,10 @@
 import { Item, Tinyflow as TinyflowNative } from './ui'
 import './ui/index.css'
 import { onMounted, onUnmounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const props = defineProps<{
   className?: string

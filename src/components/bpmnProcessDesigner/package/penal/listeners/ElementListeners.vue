@@ -1,15 +1,15 @@
 <template>
   <div class="panel-tab__content">
     <el-table :data="elementListenersList" size="small" border>
-      <el-table-column label="序号" width="50px" type="index" />
-      <el-table-column label="事件类型" min-width="100px" prop="event" />
+      <el-table-column :label="t('pageLabels.p6cd7c92cbd')" width="50px" type="index" />
+      <el-table-column :label="t('pageLabels.p5b2d75aa54')" min-width="100px" prop="event" />
       <el-table-column
-        label="监听器类型"
+        :label="t('pageLabels.pff6c93d9ee')"
         min-width="100px"
         show-overflow-tooltip
         :formatter="(row) => listenerTypeObject[row.listenerType]"
       />
-      <el-table-column label="操作" width="100px">
+      <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="100px">
         <template #default="scope">
           <el-button size="small" link @click="openListenerForm(scope.row, scope.$index)"
             >编辑</el-button
@@ -25,14 +25,14 @@
       <XButton
         type="primary"
         preIcon="ep:plus"
-        title="添加监听器"
+        :title="t('pageLabels.paa18b94b77')"
         size="small"
         @click="openListenerForm(null)"
       />
       <XButton
         type="success"
         preIcon="ep:select"
-        title="选择监听器"
+        :title="t('pageLabels.p94866ce9f8')"
         size="small"
         @click="openProcessListenerDialog"
       />
@@ -41,14 +41,14 @@
     <!-- 监听器 编辑/创建 部分 -->
     <el-drawer
       v-model="listenerFormModelVisible"
-      title="执行监听器"
+      :title="t('pageLabels.p5ff77f1352')"
       :size="`${width}px`"
       append-to-body
       destroy-on-close
     >
       <el-form :model="listenerForm" label-width="96px" ref="listenerFormRef">
         <el-form-item
-          label="事件类型"
+          :label="t('pageLabels.p5b2d75aa54')"
           prop="event"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
         >
@@ -58,7 +58,7 @@
           </el-select>
         </el-form-item>
         <el-form-item
-          label="监听器类型"
+          :label="t('pageLabels.pff6c93d9ee')"
           prop="listenerType"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
         >
@@ -73,7 +73,7 @@
         </el-form-item>
         <el-form-item
           v-if="listenerForm.listenerType === 'classListener'"
-          label="Java类"
+          :label="t('pageLabels.pfe551e73dd')"
           prop="class"
           key="listener-class"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
@@ -82,7 +82,7 @@
         </el-form-item>
         <el-form-item
           v-if="listenerForm.listenerType === 'expressionListener'"
-          label="表达式"
+          :label="t('pageLabels.p513c1c6355')"
           prop="expression"
           key="listener-expression"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
@@ -91,7 +91,7 @@
         </el-form-item>
         <el-form-item
           v-if="listenerForm.listenerType === 'delegateExpressionListener'"
-          label="代理表达式"
+          :label="t('pageLabels.pf5ed3fb9ed')"
           prop="delegateExpression"
           key="listener-delegate"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
@@ -100,7 +100,7 @@
         </el-form-item>
         <template v-if="listenerForm.listenerType === 'scriptListener'">
           <el-form-item
-            label="脚本格式"
+            :label="t('pageLabels.p360cbaed9f')"
             prop="scriptFormat"
             key="listener-script-format"
             :rules="{ required: true, trigger: ['blur', 'change'], message: '请填写脚本格式' }"
@@ -108,19 +108,19 @@
             <el-input v-model="listenerForm.scriptFormat" clearable />
           </el-form-item>
           <el-form-item
-            label="脚本类型"
+            :label="t('pageLabels.pf1574ac48f')"
             prop="scriptType"
             key="listener-script-type"
             :rules="{ required: true, trigger: ['blur', 'change'], message: '请选择脚本类型' }"
           >
             <el-select v-model="listenerForm.scriptType">
-              <el-option label="内联脚本" value="inlineScript" />
-              <el-option label="外部脚本" value="externalScript" />
+              <el-option :label="t('pageLabels.p95a5d467e5')" value="inlineScript" />
+              <el-option :label="t('pageLabels.p1725e40e7b')" value="externalScript" />
             </el-select>
           </el-form-item>
           <el-form-item
             v-if="listenerForm.scriptType === 'inlineScript'"
-            label="脚本内容"
+            :label="t('pageLabels.p2a33eaa96d')"
             prop="value"
             key="listener-script"
             :rules="{ required: true, trigger: ['blur', 'change'], message: '请填写脚本内容' }"
@@ -129,7 +129,7 @@
           </el-form-item>
           <el-form-item
             v-if="listenerForm.scriptType === 'externalScript'"
-            label="资源地址"
+            :label="t('pageLabels.p2562275559')"
             prop="resource"
             key="listener-resource"
             :rules="{ required: true, trigger: ['blur', 'change'], message: '请填写资源地址' }"
@@ -141,7 +141,7 @@
       <el-divider />
       <p class="listener-filed__title">
         <span><Icon icon="ep:menu" />注入字段：</span>
-        <XButton type="primary" @click="openListenerFieldForm(null)" title="添加字段" />
+        <XButton type="primary" @click="openListenerFieldForm(null)" :title="t('pageLabels.pf2772f08ad')" />
       </p>
       <el-table
         :data="fieldsListOfListener"
@@ -151,21 +151,21 @@
         border
         style="flex: none"
       >
-        <el-table-column label="序号" width="50px" type="index" />
-        <el-table-column label="字段名称" min-width="100px" prop="name" />
+        <el-table-column :label="t('pageLabels.p6cd7c92cbd')" width="50px" type="index" />
+        <el-table-column :label="t('pageLabels.p1c68495dd5')" min-width="100px" prop="name" />
         <el-table-column
-          label="字段类型"
+          :label="t('pageLabels.p750cc3d873')"
           min-width="80px"
           show-overflow-tooltip
           :formatter="(row) => fieldTypeObject[row.fieldType]"
         />
         <el-table-column
-          label="字段值/表达式"
+          :label="t('pageLabels.p3f2caf411d')"
           min-width="100px"
           show-overflow-tooltip
           :formatter="(row) => row.string || row.expression"
         />
-        <el-table-column label="操作" width="130px">
+        <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="130px">
           <template #default="scope">
             <el-button size="small" link @click="openListenerFieldForm(scope.row, scope.$index)"
               >编辑</el-button
@@ -183,14 +183,14 @@
       </el-table>
 
       <div class="element-drawer__button">
-        <el-button @click="listenerFormModelVisible = false">取 消</el-button>
-        <el-button type="primary" @click="saveListenerConfig">保 存</el-button>
+        <el-button @click="listenerFormModelVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+        <el-button type="primary" @click="saveListenerConfig">{{ t('pageLabels.pa36a1b46d9') }}</el-button>
       </div>
     </el-drawer>
 
     <!-- 注入西段 编辑/创建 部分 -->
     <el-dialog
-      title="字段配置"
+      :title="t('pageLabels.pe33a2514ed')"
       v-model="listenerFieldFormModelVisible"
       width="600px"
       append-to-body
@@ -203,14 +203,14 @@
         style="height: 136px"
       >
         <el-form-item
-          label="字段名称："
+          :label="t('pageLabels.p565f756978')"
           prop="name"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
         >
           <el-input v-model="listenerFieldForm.name" clearable />
         </el-form-item>
         <el-form-item
-          label="字段类型："
+          :label="t('pageLabels.pe446287b34')"
           prop="fieldType"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
         >
@@ -225,7 +225,7 @@
         </el-form-item>
         <el-form-item
           v-if="listenerFieldForm.fieldType === 'string'"
-          label="字段值："
+          :label="t('pageLabels.p755624f535')"
           prop="string"
           key="field-string"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
@@ -234,7 +234,7 @@
         </el-form-item>
         <el-form-item
           v-if="listenerFieldForm.fieldType === 'expression'"
-          label="表达式："
+          :label="t('pageLabels.pcd08ae80c5')"
           prop="expression"
           key="field-expression"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
@@ -243,8 +243,8 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button size="small" @click="listenerFieldFormModelVisible = false">取 消</el-button>
-        <el-button size="small" type="primary" @click="saveListenerFiled">确 定</el-button>
+        <el-button size="small" @click="listenerFieldFormModelVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+        <el-button size="small" type="primary" @click="saveListenerFiled">{{ t('pageLabels.p31f9d85693') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -263,6 +263,10 @@ import {
   initListenerForm2
 } from './utilSelf'
 import ProcessListenerDialog from './ProcessListenerDialog.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'ElementListeners' })
 

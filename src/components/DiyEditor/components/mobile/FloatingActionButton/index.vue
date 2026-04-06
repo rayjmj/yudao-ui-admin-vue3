@@ -37,6 +37,10 @@
 </template>
 <script setup lang="ts">
 import { FloatingActionButtonProperty } from './config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 悬浮按钮 */
 defineOptions({ name: 'FloatingActionButton' })

@@ -8,19 +8,19 @@
       :inline="true"
       label-width="95px"
     >
-      <el-form-item label="知识库名称" prop="name">
+      <el-form-item :label="t('pageLabels.p82e28f0dc2')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入知识库名称"
+          :placeholder="t('pageLabels.pfd66bc93d3')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="是否启用" prop="status">
+      <el-form-item :label="t('pageLabels.p3079bc7a69')" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择是否启用"
+          :placeholder="t('pageLabels.p40e30cc33b')"
           clearable
           class="!w-240px"
         >
@@ -32,27 +32,27 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-:placeholder="t('pageLabels.p1f29196891')"
+          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-220px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['ai:knowledge:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p2cd9e6ce81') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -61,23 +61,23 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="编号" align="center" prop="id" />
-      <el-table-column label="知识库名称" align="center" prop="name" />
-      <el-table-column label="知识库描述" align="center" prop="description" />
-      <el-table-column label="向量化模型" align="center" prop="embeddingModel" />
-      <el-table-column label="是否启用" align="center" prop="status">
+      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" />
+      <el-table-column :label="t('pageLabels.p82e28f0dc2')" align="center" prop="name" />
+      <el-table-column :label="t('pageLabels.p912ab30163')" align="center" prop="description" />
+      <el-table-column :label="t('pageLabels.pc596741c13')" align="center" prop="embeddingModel" />
+      <el-table-column :label="t('pageLabels.p3079bc7a69')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column
-        label="创建时间"
+        :label="t('pageLabels.p84e3802f60')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" min-width="120px">
+      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" min-width="120px">
         <template #default="scope">
           <el-button
             link
@@ -85,7 +85,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['ai:knowledge:update']"
           >
-            编辑
+            {{ t('pageLabels.pa7f814c0a4') }}
           </el-button>
           <el-button
             link
@@ -93,7 +93,7 @@
             @click="handleDocument(scope.row.id)"
             v-hasPermi="['ai:knowledge:query']"
           >
-            文档
+            {{ t('pageLabels.p1069127253') }}
           </el-button>
           <el-button
             link
@@ -101,7 +101,7 @@
             @click="handleRetrieval(scope.row.id)"
             v-hasPermi="['ai:knowledge:query']"
           >
-            召回测试
+            {{ t('pageLabels.p79e5957d50') }}
           </el-button>
           <el-button
             link
@@ -109,7 +109,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['ai:knowledge:delete']"
           >
-            删除
+            {{ t('pageLabels.p3755f56f2f') }}
           </el-button>
         </template>
       </el-table-column>

@@ -8,7 +8,7 @@
           <template #icon>
             <Icon icon="ph:copy-bold" />
           </template>
-          下载图片
+          {{ t('pageLabels.p8fcf8a3987') }}
         </el-button>
       </h3>
     </template>
@@ -33,6 +33,10 @@ import { Transformer } from 'markmap-lib'
 import { Toolbar } from 'markmap-toolbar'
 import markdownit from 'markdown-it'
 import download from '@/utils/download'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const md = markdownit()
 const message = useMessage() // 消息弹窗

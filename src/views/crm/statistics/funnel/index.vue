@@ -9,24 +9,24 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="时间范围" prop="orderDate">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl040878')" prop="orderDate">
         <el-date-picker
           v-model="queryParams.times"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           :shortcuts="defaultShortcuts"
           class="!w-240px"
-          end-placeholder="结束日期"
-          start-placeholder="开始日期"
+          end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
+          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
           @change="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="时间间隔" prop="interval">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl51a4b2')" prop="interval">
         <el-select
           v-model="queryParams.interval"
           class="!w-240px"
-          placeholder="间隔类型"
+          :placeholder="t('crm.ui.statistics.customer.list.lbl59ae7d')"
           @change="handleQuery"
         >
           <el-option
@@ -37,7 +37,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="归属部门" prop="deptId">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl5484f4')" prop="deptId">
         <el-tree-select
           v-model="queryParams.deptId"
           :data="deptList"
@@ -45,34 +45,31 @@
           check-strictly
           class="!w-240px"
           node-key="id"
-          placeholder="请选择归属部门"
+          :placeholder="t('crm.ui.business.status.businessStatus.lblefba14')"
           @change="(queryParams.userId = undefined), handleQuery()"
         />
       </el-form-item>
-      <el-form-item label="员工" prop="userId">
-        <el-select
+      <el-form-item :label="t('crm.ui.incentive.commission.list.lblf85de5')" prop="userId">
+        <GenericRemoteIdSelect
           v-model="queryParams.userId"
+          :key="String(queryParams.deptId ?? '')"
           class="!w-240px"
-          clearable
-          placeholder="员工"
-          @change="handleQuery"
-        >
-          <el-option
-            v-for="(user, index) in userListByDeptId"
-            :key="index"
-            :label="user.nickname"
-            :value="user.id"
-          />
-        </el-select>
+          :placeholder="t('crm.ui.incentive.commission.list.lblf85de5')"
+          :build-params="(kw) => ({ keyword: kw || undefined, deptId: queryParams.deptId })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+          @update:model-value="handleQuery"
+        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          查询
+          {{ t('crm.ui.statistics.customer.list.lbl63c424') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('common.reset') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -81,13 +78,13 @@
   <!-- 客户统计 -->
   <el-col>
     <el-tabs v-model="activeTab">
-      <el-tab-pane label="销售漏斗分析" lazy name="funnelRef">
+      <el-tab-pane :label="t('crm.ui.statistics.funnel.list.lble70165')" lazy name="funnelRef">
         <FunnelBusiness ref="funnelRef" :query-params="queryParams" />
       </el-tab-pane>
-      <el-tab-pane label="新增商机分析" lazy name="businessSummaryRef">
+      <el-tab-pane :label="t('crm.ui.statistics.funnel.list.lblba013e')" lazy name="businessSummaryRef">
         <BusinessSummary ref="businessSummaryRef" :query-params="queryParams" />
       </el-tab-pane>
-      <el-tab-pane label="商机转化率分析" lazy name="businessInversionRateSummaryRef">
+      <el-tab-pane :label="t('crm.ui.statistics.funnel.list.lbl253195')" lazy name="businessInversionRateSummaryRef">
         <BusinessInversionRateSummary
           ref="businessInversionRateSummaryRef"
           :query-params="queryParams"
@@ -102,11 +99,16 @@ import * as DeptApi from '@/api/system/dept'
 import * as UserApi from '@/api/system/user'
 import { useUserStore } from '@/store/modules/user'
 import { beginOfDay, defaultShortcuts, endOfDay, formatDate } from '@/utils/formatTime'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { defaultProps, handleTree } from '@/utils/tree'
 import FunnelBusiness from './components/FunnelBusiness.vue'
 import BusinessSummary from './components/BusinessSummary.vue'
 import BusinessInversionRateSummary from './components/BusinessInversionRateSummary.vue'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmStatisticsFunnel' })
 
@@ -123,14 +125,6 @@ const queryParams = reactive({
 
 const queryFormRef = ref() // 搜索的表单
 const deptList = ref<Tree[]>([]) // 部门树形结构
-const userList = ref<UserApi.UserVO[]>([]) // 全量用户清单
-
-/** 根据选择的部门筛选员工清单 */
-const userListByDeptId = computed(() =>
-  queryParams.deptId
-    ? userList.value.filter((u: UserApi.UserVO) => u.deptId === queryParams.deptId)
-    : []
-)
 
 const activeTab = ref('funnelRef') // 活跃标签
 const funnelRef = ref() // 销售漏斗
@@ -166,6 +160,5 @@ const resetQuery = () => {
 /** 初始化 */
 onMounted(async () => {
   deptList.value = handleTree(await DeptApi.getSimpleDeptList())
-  userList.value = handleTree(await UserApi.getSimpleUserList())
 })
 </script>

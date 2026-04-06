@@ -38,9 +38,9 @@
         header-cell-class-name="report-stat-header-cell"
         cell-class-name="report-stat-cell"
       >
-        <el-table-column label="模板名称" align="center" prop="templateName" />
-        <el-table-column label="提交数量" align="center" prop="count" />
-        <el-table-column label="占比" align="center" min-width="220">
+        <el-table-column :label="t('pageLabels.pbbc511d06d')" align="center" prop="templateName" />
+        <el-table-column :label="t('pageLabels.p60d30fd905')" align="center" prop="count" />
+        <el-table-column :label="t('pageLabels.p380a2fed3f')" align="center" min-width="220">
           <template #default="{ row }">
             <div class="progress-cell">
               <el-progress
@@ -60,6 +60,10 @@
 
 <script setup lang="ts">
 import request from '@/config/axios'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'BpmReportStatistics' })
 

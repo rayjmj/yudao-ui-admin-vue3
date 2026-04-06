@@ -19,6 +19,10 @@
 
 <script setup lang="ts">
 import { DividerProperty } from './config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 页面顶部导航栏 */
 defineOptions({ name: 'Divider' })

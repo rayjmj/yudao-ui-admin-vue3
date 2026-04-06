@@ -119,6 +119,10 @@ import { PromotionCombinationProperty } from './config'
 import * as ProductSpuApi from '@/api/mall/product/spu'
 import * as CombinationActivityApi from '@/api/mall/promotion/combination/combinationActivity'
 import { fenToYuan } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 拼团卡片 */
 defineOptions({ name: 'PromotionCombination' })

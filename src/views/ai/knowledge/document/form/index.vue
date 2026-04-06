@@ -73,6 +73,10 @@ import UploadStep from './UploadStep.vue'
 import SplitStep from './SplitStep.vue'
 import ProcessStep from './ProcessStep.vue'
 import { KnowledgeDocumentApi } from '@/api/ai/knowledge/document'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const { delView } = useTagsViewStore() // 视图操作
 const route = useRoute() // 路由

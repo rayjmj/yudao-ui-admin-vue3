@@ -28,6 +28,10 @@
 import { BpmModelType } from '@/utils/constants'
 import BpmModelEditor from './editor/index.vue'
 import SimpleModelDesign from '../../simple/SimpleModelDesign.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 创建本地数据副本
 const modelData = defineModel<any>()

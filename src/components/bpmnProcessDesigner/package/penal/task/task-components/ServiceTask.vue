@@ -1,15 +1,15 @@
 <template>
   <div>
-    <el-form-item label="执行类型" key="executeType">
+    <el-form-item :label="t('pageLabels.p72bdae5483')" key="executeType">
       <el-select v-model="serviceTaskForm.executeType">
-        <el-option label="Java类" value="class" />
-        <el-option label="表达式" value="expression" />
-        <el-option label="代理表达式" value="delegateExpression" />
+        <el-option :label="t('pageLabels.pfe551e73dd')" value="class" />
+        <el-option :label="t('pageLabels.p513c1c6355')" value="expression" />
+        <el-option :label="t('pageLabels.pf5ed3fb9ed')" value="delegateExpression" />
       </el-select>
     </el-form-item>
     <el-form-item
       v-if="serviceTaskForm.executeType === 'class'"
-      label="Java类"
+      :label="t('pageLabels.pfe551e73dd')"
       prop="class"
       key="execute-class"
     >
@@ -17,7 +17,7 @@
     </el-form-item>
     <el-form-item
       v-if="serviceTaskForm.executeType === 'expression'"
-      label="表达式"
+      :label="t('pageLabels.p513c1c6355')"
       prop="expression"
       key="execute-expression"
     >
@@ -25,7 +25,7 @@
     </el-form-item>
     <el-form-item
       v-if="serviceTaskForm.executeType === 'delegateExpression'"
-      label="代理表达式"
+      :label="t('pageLabels.pf5ed3fb9ed')"
       prop="delegateExpression"
       key="execute-delegate"
     >
@@ -35,6 +35,10 @@
 </template>
 
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({ name: 'ServiceTask' })
 const props = defineProps({
   id: String,

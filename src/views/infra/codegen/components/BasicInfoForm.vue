@@ -2,13 +2,13 @@
   <el-form ref="formRef" :model="formData" :rules="rules" label-width="120px">
     <el-row>
       <el-col :span="12">
-        <el-form-item label="表名称" prop="tableName">
-          <el-input v-model="formData.tableName" placeholder="请输入仓库名称" />
+        <el-form-item :label="t('pageLabels.p4b2d958f75')" prop="tableName">
+          <el-input v-model="formData.tableName" :placeholder="t('pageLabels.p2c2b233929')" />
         </el-form-item>
       </el-col>
       <el-col :span="12">
-        <el-form-item label="表描述" prop="tableComment">
-          <el-input v-model="formData.tableComment" placeholder="请输入" />
+        <el-form-item :label="t('pageLabels.pdef4ee41bc')" prop="tableComment">
+          <el-input v-model="formData.tableComment" :placeholder="t('pageLabels.p601816e170')" />
         </el-form-item>
       </el-col>
       <el-col :span="12">
@@ -24,16 +24,16 @@
               </el-tooltip>
             </span>
           </template>
-          <el-input v-model="formData.className" placeholder="请输入" />
+          <el-input v-model="formData.className" :placeholder="t('pageLabels.p601816e170')" />
         </el-form-item>
       </el-col>
       <el-col :span="12">
-        <el-form-item label="作者" prop="author">
-          <el-input v-model="formData.author" placeholder="请输入" />
+        <el-form-item :label="t('pageLabels.p698bea5124')" prop="author">
+          <el-input v-model="formData.author" :placeholder="t('pageLabels.p601816e170')" />
         </el-form-item>
       </el-col>
       <el-col :span="24">
-        <el-form-item label="备注" prop="remark">
+        <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
           <el-input v-model="formData.remark" :rows="3" type="textarea" />
         </el-form-item>
       </el-col>
@@ -43,6 +43,10 @@
 <script lang="ts" setup>
 import * as CodegenApi from '@/api/infra/codegen'
 import { PropType } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'InfraCodegenBasicInfoForm' })
 

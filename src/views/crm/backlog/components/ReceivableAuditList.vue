@@ -10,11 +10,11 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="合同状态" prop="auditStatus">
+      <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lblba978a')" prop="auditStatus">
         <el-select
           v-model="queryParams.auditStatus"
           class="!w-240px"
-          placeholder="状态"
+          :placeholder="t('common.status')"
           @change="handleQuery"
         >
           <el-option
@@ -30,14 +30,14 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column align="center" fixed="left" label="回款编号" prop="no" width="180">
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.receivableAuditList.lbl60f8aa')" prop="no" width="180">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.no }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户名称" prop="customerName" width="120">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" prop="customerName" width="120">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -48,7 +48,7 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="合同编号" prop="contractNo" width="180">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbl41733b')" prop="contractNo" width="180">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -62,53 +62,53 @@
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
-        label="回款日期"
+        :label="t('crm.ui.backlog.components.receivableAuditList.lbl25038c')"
         prop="returnTime"
         width="150px"
       />
       <el-table-column
         align="center"
-        label="回款金额(元)"
+        :label="t('crm.ui.backlog.components.receivableAuditList.lbld15f78')"
         prop="price"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column align="center" label="回款方式" prop="returnType" width="130px">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.receivableAuditList.lbl9ca04c')" prop="returnType" width="130px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" width="200" />
       <el-table-column
         align="center"
-        label="合同金额（元）"
+        :label="t('crm.ui.backlog.components.contractAuditList.lblc195a6')"
         prop="contract.totalPrice"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="120" />
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserName" width="120" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl76c0bf')" prop="ownerUserDeptName" width="100px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="更新时间"
+        :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')"
         prop="updateTime"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        :label="t('common.createTime')"
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center" fixed="right" label="回款状态" prop="auditStatus" width="120">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creatorName" width="120" />
+      <el-table-column align="center" fixed="right" :label="t('crm.ui.backlog.components.receivableAuditList.lbl093124')" prop="auditStatus" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="180px">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="180px">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:receivable:update']"
@@ -116,7 +116,7 @@
             type="primary"
             @click="handleProcessDetail(scope.row)"
           >
-            查看审批
+            {{ t('crm.ui.backlog.components.contractAuditList.lblb3d372') }}
           </el-button>
         </template>
       </el-table-column>
@@ -137,6 +137,10 @@ import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'
 import * as ReceivableApi from '@/api/crm/receivable'
 import { AUDIT_STATUS } from './common'
 import { erpPriceTableColumnFormatter } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmReceivableAuditList' })
 

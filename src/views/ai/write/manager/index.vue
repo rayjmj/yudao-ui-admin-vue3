@@ -9,19 +9,15 @@
       label-width="68px"
     >
       <el-form-item :label="t('ai.write.manager.userId')" prop="userId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.userId"
-          clearable
-          :placeholder="t('ai.write.manager.userIdPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in userList"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('ai.write.manager.userIdPlaceholder')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
       <el-form-item :label="t('ai.write.manager.type')" prop="type">
         <el-select
@@ -77,7 +73,7 @@
       <el-table-column :label="t('ai.write.manager.table.id')" align="center" prop="id" width="120" fixed="left" />
       <el-table-column :label="t('ai.write.manager.table.user')" align="center" prop="userId" width="180">
         <template #default="scope">
-          <span>{{ userList.find((item) => item.id === scope.row.userId)?.nickname }}</span>
+          <span>{{ userNicknameMap[scope.row.userId] ?? '…' }}</span>
         </template>
       </el-table-column>
       <el-table-column :label="t('ai.write.manager.table.type')" align="center" prop="type">
@@ -157,6 +153,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import { useRouter } from 'vue-router'
 import { WriteApi, AiWritePageReqVO, AiWriteRespVo } from '@/api/ai/write'
 import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 /** AI 写作列表 */
 defineOptions({ name: 'AiWriteManager' })
@@ -177,7 +174,24 @@ const queryParams = reactive<AiWritePageReqVO>({
   createTime: undefined
 })
 const queryFormRef = ref() // 搜索的表单
-const userList = ref<UserApi.UserVO[]>([]) // 用户列表
+const userNicknameMap = reactive<Record<number, string>>({})
+
+const ensureUserNicknames = async (rows: { userId?: number }[]) => {
+  const ids = new Set<number>()
+  for (const row of rows) {
+    if (row.userId != null && userNicknameMap[row.userId] == null) ids.add(row.userId)
+  }
+  await Promise.all(
+    [...ids].map(async (id) => {
+      try {
+        const u = await UserApi.getUser(id)
+        userNicknameMap[id] = u.nickname
+      } catch {
+        userNicknameMap[id] = `#${id}`
+      }
+    })
+  )
+}
 
 /** 查询列表 */
 const getList = async () => {
@@ -186,6 +200,7 @@ const getList = async () => {
     const data = await WriteApi.getWritePage(queryParams)
     list.value = data.list
     total.value = data.total
+    await ensureUserNicknames(data.list || [])
   } finally {
     loading.value = false
   }
@@ -219,7 +234,5 @@ const handleDelete = async (id: number) => {
 /** 初始化 **/
 onMounted(async () => {
   getList()
-  // 获得用户列表
-  userList.value = await UserApi.getSimpleUserList()
 })
 </script>

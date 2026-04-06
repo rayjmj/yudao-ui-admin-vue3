@@ -10,10 +10,10 @@
   <!-- 排行列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="公司排名" align="center" type="index" width="80" />
-      <el-table-column label="签订人" align="center" prop="nickname" min-width="200" />
-      <el-table-column label="部门" align="center" prop="deptName" min-width="200" />
-      <el-table-column label="签约合同数（个）" align="center" prop="count" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.rank.components.contactCountRank.lbl0fc16d')" align="center" type="index" width="80" />
+      <el-table-column :label="t('crm.ui.statistics.rank.components.contractCountRank.lbl0c0a4c')" align="center" prop="nickname" min-width="200" />
+      <el-table-column :label="t('crm.ui.permission.components.permissionList.lbl1a56c0')" align="center" prop="deptName" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.rank.components.contractCountRank.lbld08ff4')" align="center" prop="count" min-width="200" />
     </el-table>
   </el-card>
 </template>
@@ -21,6 +21,10 @@
 import { StatisticsRankApi, StatisticsRankRespVO } from '@/api/crm/statistics/rank'
 import { EChartsOption } from 'echarts'
 import { clone } from 'lodash-es'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'ContractCountRank' })
 const props = defineProps<{ queryParams: any }>() // 搜索参数

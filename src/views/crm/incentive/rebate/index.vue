@@ -1,36 +1,44 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item label="经销商" prop="dealerId">
-        <el-input v-model="queryParams.dealerId" placeholder="请输入经销商" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" prop="dealerId">
+        <GenericRemoteIdSelect
+          v-model="queryParams.dealerId"
+          class="!w-240px"
+          :placeholder="t('crm.ui.incentive.rebate.list.lbl07cbf2')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="DealerApi.getDealerPage"
+          :load-one="DealerApi.getDealer"
+          :label-formatter="(d) => d.name"
+        />
       </el-form-item>
-      <el-form-item label="账期" prop="periodValue">
-        <el-input v-model="queryParams.periodValue" placeholder="如 2026-03" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.incentive.commission.list.lbl29d975')" prop="periodValue">
+        <el-input v-model="queryParams.periodValue" :placeholder="t('crm.ui.incentive.commission.list.lbl0b0a5b')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />重置</el-button>
-        <el-button type="primary" plain @click="openForm('create')"><Icon icon="ep:plus" class="mr-5px" />新增</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />{{ t('common.reset') }}</el-button>
+        <el-button type="primary" plain @click="openForm('create')"><Icon icon="ep:plus" class="mr-5px" />{{ t('common.add') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" stripe>
-      <el-table-column label="经销商" align="center" prop="dealerId" />
-      <el-table-column label="账期" align="center" prop="periodValue" />
-      <el-table-column label="采购金额" align="right" prop="purchaseAmount">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" align="center" prop="dealerId" />
+      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl29d975')" align="center" prop="periodValue" />
+      <el-table-column :label="t('crm.ui.incentive.rebate.list.lbl75cb52')" align="right" prop="purchaseAmount">
         <template #default="scope">
           {{ scope.row.purchaseAmount?.toFixed(2) }}
         </template>
       </el-table-column>
-      <el-table-column label="返利金额" align="right" prop="rebateAmount">
+      <el-table-column :label="t('crm.ui.incentive.rebate.list.lblfb814b')" align="right" prop="rebateAmount">
         <template #default="scope">
           <span style="font-weight: bold; color: var(--el-color-warning)">
             {{ scope.row.rebateAmount?.toFixed(2) }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column label="审核状态" align="center" prop="auditStatus">
+      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl15e697')" align="center" prop="auditStatus">
         <template #default="scope">
           <el-tag v-if="scope.row.auditStatus === 0" type="info">待审核</el-tag>
           <el-tag v-else-if="scope.row.auditStatus === 1" type="warning">审核中</el-tag>
@@ -38,11 +46,11 @@
           <el-tag v-else-if="scope.row.auditStatus === 3" type="danger">已驳回</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column label="操作" align="center" width="150">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
+      <el-table-column :label="t('common.operate')" align="center" width="150">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)">删除</el-button>
+          <el-button link type="primary" @click="openForm('update', scope.row.id)">{{ t('common.edit') }}</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -54,6 +62,8 @@
 <script setup lang="ts">
 import { dateFormatter } from '@/utils/formatTime'
 import { RebateRecordApi, RebateRecordVO } from '@/api/crm/incentive'
+import { DealerApi } from '@/api/crm/dealer'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import RebateRecordForm from '../rebateRecord/RebateRecordForm.vue'
 
 defineOptions({ name: 'CrmRebate' })

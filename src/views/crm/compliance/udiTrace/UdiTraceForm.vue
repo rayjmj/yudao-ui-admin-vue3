@@ -3,49 +3,49 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="UDI码" prop="udiCode">
-            <el-input v-model="formData.udiCode" placeholder="请输入UDI码" />
+          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.uDI')" prop="udiCode">
+            <el-input v-model="formData.udiCode" :placeholder="t('crm.ui.compliance.udiTrace.udiTrace.uDI2')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="序列号" prop="serialNo">
-            <el-input v-model="formData.serialNo" placeholder="请输入序列号" />
+          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.lblf14c81')" prop="serialNo">
+            <el-input v-model="formData.serialNo" :placeholder="t('crm.ui.compliance.udiTrace.udiTrace.lbl7702d3')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="批次号" prop="batchNo">
-            <el-input v-model="formData.batchNo" placeholder="请输入批次号" />
+          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" prop="batchNo">
+            <el-input v-model="formData.batchNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl26f8c1')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="追溯状态" prop="traceStatus">
-            <el-select v-model="formData.traceStatus" placeholder="请选择" class="!w-1/1">
-              <el-option label="在库" :value="1" />
-              <el-option label="已出库" :value="2" />
-              <el-option label="已到院" :value="3" />
-              <el-option label="已召回" :value="4" />
+          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl8bb647')" prop="traceStatus">
+            <el-select v-model="formData.traceStatus" :placeholder="t('common.selectText')" class="!w-1/1">
+              <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl868853')" :value="1" />
+              <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl55c91e')" :value="2" />
+              <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl0fd4f6')" :value="3" />
+              <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lblb98aad')" :value="4" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="生产日期" prop="manufactureDate">
+          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.lble19406')" prop="manufactureDate">
             <el-date-picker v-model="formData.manufactureDate" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="有效期至" prop="expiryDate">
+          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl470096')" prop="expiryDate">
             <el-date-picker v-model="formData.expiryDate" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

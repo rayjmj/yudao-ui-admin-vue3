@@ -7,10 +7,10 @@
       :rules="formRules"
       label-width="120px"
     >
-      <el-form-item label="应用名" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入应用名" />
+      <el-form-item :label="t('pageLabels.p6c19fe0177')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.p445d8859ce')" />
       </el-form-item>
-      <el-form-item label="社交平台" prop="socialType">
+      <el-form-item :label="t('pageLabels.pf644555030')" prop="socialType">
         <el-radio-group v-model="formData.socialType">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_SOCIAL_TYPE)"
@@ -21,7 +21,7 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="用户类型" prop="userType">
+      <el-form-item :label="t('pageLabels.p31ab92d142')" prop="userType">
         <el-radio-group v-model="formData.userType">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.USER_TYPE)"
@@ -32,19 +32,19 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="客户端编号" prop="clientId">
-        <el-input v-model="formData.clientId" placeholder="请输入客户端编号,对应各平台的appKey" />
+      <el-form-item :label="t('pageLabels.p090a075b86')" prop="clientId">
+        <el-input v-model="formData.clientId" :placeholder="t('pageLabels.pa83317c30d')" />
       </el-form-item>
-      <el-form-item label="客户端密钥" prop="clientSecret">
+      <el-form-item :label="t('pageLabels.p65f8d895a1')" prop="clientSecret">
         <el-input
           v-model="formData.clientSecret"
-          placeholder="请输入客户端密钥,对应各平台的appSecret"
+          :placeholder="t('pageLabels.pa24d5197b6')"
         />
       </el-form-item>
       <el-form-item label="agentId" prop="agentId" v-if="formData!.socialType === 30">
-        <el-input v-model="formData.agentId" placeholder="授权方的网页应用 ID，有则填" />
+        <el-input v-model="formData.agentId" :placeholder="t('pageLabels.pc1e77ed022')" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -57,8 +57,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

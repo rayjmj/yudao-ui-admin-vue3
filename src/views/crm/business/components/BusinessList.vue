@@ -3,21 +3,21 @@
   <el-row justify="end">
     <el-button @click="openForm">
       <Icon class="mr-5px" icon="ep:opportunity" />
-      创建商机
+      {{ t('crm.ui.business.components.businessList.lbl88abe0') }}
     </el-button>
     <el-button
       @click="openBusinessModal"
       v-hasPermi="['crm:contact:create-business']"
       v-if="queryParams.contactId"
     >
-      <Icon class="mr-5px" icon="ep:circle-plus" />关联
+      <Icon class="mr-5px" icon="ep:circle-plus" />{{ t('crm.ui.business.components.businessList.lblaa56fb') }}
     </el-button>
     <el-button
       @click="deleteContactBusinessList"
       v-hasPermi="['crm:contact:delete-business']"
       v-if="queryParams.contactId"
     >
-      <Icon class="mr-5px" icon="ep:remove" />解除关联
+      <Icon class="mr-5px" icon="ep:remove" />{{ t('crm.ui.business.components.businessList.lbl39280f') }}
     </el-button>
   </el-row>
 
@@ -31,7 +31,7 @@
       :show-overflow-tooltip="true"
     >
       <el-table-column type="selection" width="55" v-if="queryParams.contactId" />
-      <el-table-column label="商机名称" fixed="left" align="center" prop="name">
+      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" fixed="left" align="center" prop="name">
         <template #default="scope">
           <el-link type="primary" :underline="false" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
@@ -39,14 +39,14 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="商机金额"
+        :label="t('crm.ui.business.components.businessList.lbl48ff35')"
         align="center"
         prop="price"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column label="客户名称" align="center" prop="customerName" />
-      <el-table-column label="商机组" align="center" prop="statusTypeName" />
-      <el-table-column label="商机阶段" align="center" prop="statusName" />
+      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" align="center" prop="customerName" />
+      <el-table-column :label="t('crm.ui.business.components.businessList.lblacee66')" align="center" prop="statusTypeName" />
+      <el-table-column :label="t('crm.ui.business.businessUpdateStatus.lbl0f9a46')" align="center" prop="statusName" />
     </el-table>
     <!-- 分页 -->
     <Pagination
@@ -73,6 +73,10 @@ import BusinessForm from './../BusinessForm.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
 import BusinessListModal from './BusinessListModal.vue'
 import { erpPriceTableColumnFormatter } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const message = useMessage() // 消息
 

@@ -19,20 +19,15 @@
         />
       </el-form-item>
       <el-form-item :label="t('erp.purchase.return.product')" prop="productId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.productId"
-          clearable
-          filterable
-          :placeholder="t('erp.purchase.return.productPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in productList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.purchase.return.productPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="ProductApi.getProductPage"
+          :load-one="ProductApi.getProduct"
+          :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.purchase.return.returnTime')" prop="inTime">
         <el-date-picker
@@ -46,52 +41,37 @@
         />
       </el-form-item>
       <el-form-item :label="t('erp.purchase.return.supplier')" prop="supplierId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.supplierId"
-          clearable
-          filterable
-          :placeholder="t('erp.purchase.return.supplierPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in supplierList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.purchase.return.supplierPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="SupplierApi.getSupplierPage"
+          :load-one="SupplierApi.getSupplier"
+          :label-formatter="(s) => s.name"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.purchase.return.warehouse')" prop="warehouseId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.warehouseId"
-          clearable
-          filterable
-          :placeholder="t('erp.purchase.return.warehousePlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in warehouseList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.purchase.return.warehousePlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="WarehouseApi.getWarehousePage"
+          :load-one="WarehouseApi.getWarehouse"
+          :label-formatter="(w) => w.name"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.purchase.return.creator')" prop="creator">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.creator"
-          clearable
-          filterable
-          :placeholder="t('erp.purchase.return.creatorPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in userList"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.purchase.return.creatorPlaceholder')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="getUserPage"
+          :load-one="getUser"
+          :label-formatter="(u) => u.nickname || u.username"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.purchase.return.orderNo')" prop="orderNo">
         <el-input
@@ -103,20 +83,15 @@
         />
       </el-form-item>
       <el-form-item :label="t('erp.purchase.return.account')" prop="accountId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.accountId"
-          clearable
-          filterable
-          :placeholder="t('erp.purchase.return.accountPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in accountList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.purchase.return.accountPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="AccountApi.getAccountPage"
+          :load-one="AccountApi.getAccount"
+          :label-formatter="(a) => (a.no ? `${a.name}（${a.no}）` : a.name)"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.purchase.return.refundStatus')" prop="refundStatus">
         <el-select
@@ -322,17 +297,17 @@ import { dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { PurchaseReturnApi, PurchaseReturnVO } from '@/api/erp/purchase/return'
 import PurchaseReturnForm from './PurchaseReturnForm.vue'
-import { ProductApi, ProductVO } from '@/api/erp/product/product'
-import { UserVO } from '@/api/system/user'
-import * as UserApi from '@/api/system/user'
+import { ProductApi } from '@/api/erp/product/product'
 import {
   erpCountTableColumnFormatter,
   erpPriceInputFormatter,
   erpPriceTableColumnFormatter
 } from '@/utils'
-import { SupplierApi, SupplierVO } from '@/api/erp/purchase/supplier'
-import { WarehouseApi, WarehouseVO } from '@/api/erp/stock/warehouse'
-import { AccountApi, AccountVO } from '@/api/erp/finance/account'
+import { SupplierApi } from '@/api/erp/purchase/supplier'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
+import { getUser, getUserPage } from '@/api/system/user'
+import { WarehouseApi } from '@/api/erp/stock/warehouse'
+import { AccountApi } from '@/api/erp/finance/account'
 
 /** ERP 采购退货列表 */
 defineOptions({ name: 'ErpPurchaseReturn' })
@@ -360,11 +335,6 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
-const productList = ref<ProductVO[]>([]) // 产品列表
-const supplierList = ref<SupplierVO[]>([]) // 供应商列表
-const userList = ref<UserVO[]>([]) // 用户列表
-const warehouseList = ref<WarehouseVO[]>([]) // 仓库列表
-const accountList = ref<AccountVO[]>([]) // 账户列表
 
 /** 查询列表 */
 const getList = async () => {
@@ -455,12 +425,6 @@ const handleSelectionChange = (rows: PurchaseReturnVO[]) => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 加载产品、仓库列表、供应商
-  productList.value = await ProductApi.getProductSimpleList()
-  supplierList.value = await SupplierApi.getSupplierSimpleList()
-  userList.value = await UserApi.getSimpleUserList()
-  warehouseList.value = await WarehouseApi.getWarehouseSimpleList()
-  accountList.value = await AccountApi.getAccountSimpleList()
 })
 // TODO 可优化功能：列表界面，支持导入
 // TODO 可优化功能：详情界面，支持打印

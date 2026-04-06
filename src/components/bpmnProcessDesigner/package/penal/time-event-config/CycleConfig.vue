@@ -1,6 +1,6 @@
 <template>
   <el-tabs v-model="tab">
-    <el-tab-pane label="CRON表达式" name="cron">
+    <el-tab-pane :label="t('pageLabels.pc8a2aa2ee1')" name="cron">
       <div style="margin-bottom: 10px">
         <el-input
           v-model="cronStr"
@@ -10,13 +10,13 @@
         />
       </div>
       <div style="display: flex; gap: 8px; margin-bottom: 8px">
-        <el-input v-model="fields.second" placeholder="秒" style="width: 80px" :key="'second'" />
-        <el-input v-model="fields.minute" placeholder="分" style="width: 80px" :key="'minute'" />
-        <el-input v-model="fields.hour" placeholder="时" style="width: 80px" :key="'hour'" />
-        <el-input v-model="fields.day" placeholder="天" style="width: 80px" :key="'day'" />
-        <el-input v-model="fields.month" placeholder="月" style="width: 80px" :key="'month'" />
-        <el-input v-model="fields.week" placeholder="周" style="width: 80px" :key="'week'" />
-        <el-input v-model="fields.year" placeholder="年" style="width: 80px" :key="'year'" />
+        <el-input v-model="fields.second" :placeholder="t('pageLabels.peb6aaba1a1')" style="width: 80px" :key="'second'" />
+        <el-input v-model="fields.minute" :placeholder="t('pageLabels.p0d7416e2e2')" style="width: 80px" :key="'minute'" />
+        <el-input v-model="fields.hour" :placeholder="t('pageLabels.pa34801ad9c')" style="width: 80px" :key="'hour'" />
+        <el-input v-model="fields.day" :placeholder="t('pageLabels.pc3304d1e49')" style="width: 80px" :key="'day'" />
+        <el-input v-model="fields.month" :placeholder="t('pageLabels.pd9b59879f3')" style="width: 80px" :key="'month'" />
+        <el-input v-model="fields.week" :placeholder="t('pageLabels.p451b86707b')" style="width: 80px" :key="'week'" />
+        <el-input v-model="fields.year" :placeholder="t('pageLabels.p6f14c2641c')" style="width: 80px" :key="'year'" />
       </div>
       <el-tabs v-model="activeField" type="card" style="margin-bottom: 8px">
         <el-tab-pane v-for="f in cronFieldList" :label="f.label" :name="f.key" :key="f.key">
@@ -81,11 +81,11 @@
         </el-tab-pane>
       </el-tabs>
     </el-tab-pane>
-    <el-tab-pane label="标准格式" name="iso" :key="'iso-tab'">
+    <el-tab-pane :label="t('pageLabels.p84bae6f159')" name="iso" :key="'iso-tab'">
       <div style="margin-bottom: 10px">
         <el-input
           v-model="isoStr"
-          placeholder="如R1/2025-05-21T21:59:54/P3DT30M30S"
+          :placeholder="t('pageLabels.p7a11c61533')"
           style="width: 400px; font-weight: bold"
           :key="'isoStr'"
         />
@@ -97,14 +97,14 @@
         >日期时间：<el-date-picker
           v-model="isoDate"
           type="datetime"
-          placeholder="选择日期时间"
+          :placeholder="t('pageLabels.p59c1c3bbd4')"
           style="width: 200px"
           :key="'isoDate'"
       /></div>
       <div style="margin-bottom: 10px"
         >当前时长：<el-input
           v-model="isoDuration"
-          placeholder="如P3DT30M30S"
+          :placeholder="t('pageLabels.pdb56c02157')"
           style="width: 200px"
           :key="'isoDuration'"
       /></div>
@@ -163,6 +163,10 @@
 </template>
 <script setup>
 import { ref, watch, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 const props = defineProps({ value: String })
 const emit = defineEmits(['change'])
 

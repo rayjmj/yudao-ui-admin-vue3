@@ -35,3 +35,23 @@
     border-left-color: var(--el-color-primary);
   }
 }
+
+/* 列表页搜索栏：表单项标签单行显示，避免长英文/日文换行折行 */
+.el-form--inline {
+  .el-form-item__label {
+    white-space: nowrap;
+  }
+}
+
+/* 侧栏菜单文字区域可收缩，配合 ellipsis */
+.el-menu-item,
+.el-sub-menu__title {
+  .v-menu__title {
+    min-width: 0;
+  }
+}
+
+/* 列表表头：单行显示，减少「Apply Type」等英文在长表头里折行（过窄时由列 min-width / 横向滚动承担） */
+.el-table thead th.el-table__cell > .cell {
+  white-space: nowrap;
+}

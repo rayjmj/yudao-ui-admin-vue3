@@ -2,22 +2,22 @@
   <el-table ref="dragTable" :data="formData" :max-height="tableHeight" row-key="columnId">
     <el-table-column
       :show-overflow-tooltip="true"
-      label="字段列名"
+      :label="t('pageLabels.p24d998a8f1')"
       min-width="10%"
       prop="columnName"
     />
-    <el-table-column label="字段描述" min-width="10%">
+    <el-table-column :label="t('pageLabels.p805453dea3')" min-width="10%">
       <template #default="scope">
         <el-input v-model="scope.row.columnComment" />
       </template>
     </el-table-column>
     <el-table-column
       :show-overflow-tooltip="true"
-      label="物理类型"
+      :label="t('pageLabels.p0a14f4b96b')"
       min-width="10%"
       prop="dataType"
     />
-    <el-table-column label="Java类型" min-width="11%">
+    <el-table-column :label="t('pageLabels.pa3999ca80e')" min-width="11%">
       <template #default="scope">
         <el-select v-model="scope.row.javaType">
           <el-option label="Long" value="Long" />
@@ -30,22 +30,22 @@
         </el-select>
       </template>
     </el-table-column>
-    <el-table-column label="java属性" min-width="10%">
+    <el-table-column :label="t('pageLabels.p67eaf9b5d8')" min-width="10%">
       <template #default="scope">
         <el-input v-model="scope.row.javaField" />
       </template>
     </el-table-column>
-    <el-table-column label="插入" min-width="4%">
+    <el-table-column :label="t('pageLabels.p022bf3283d')" min-width="4%">
       <template #default="scope">
         <el-checkbox v-model="scope.row.createOperation" false-value="false" true-value="true" />
       </template>
     </el-table-column>
-    <el-table-column label="编辑" min-width="4%">
+    <el-table-column :label="t('pageLabels.pa7f814c0a4')" min-width="4%">
       <template #default="scope">
         <el-checkbox v-model="scope.row.updateOperation" false-value="false" true-value="true" />
       </template>
     </el-table-column>
-    <el-table-column label="列表" min-width="4%">
+    <el-table-column :label="t('pageLabels.pd46f82fdf0')" min-width="4%">
       <template #default="scope">
         <el-checkbox
           v-model="scope.row.listOperationResult"
@@ -54,12 +54,12 @@
         />
       </template>
     </el-table-column>
-    <el-table-column label="查询" min-width="4%">
+    <el-table-column :label="t('pageLabels.p711363c424')" min-width="4%">
       <template #default="scope">
         <el-checkbox v-model="scope.row.listOperation" false-value="false" true-value="true" />
       </template>
     </el-table-column>
-    <el-table-column label="查询方式" min-width="10%">
+    <el-table-column :label="t('pageLabels.p67037cb96e')" min-width="10%">
       <template #default="scope">
         <el-select v-model="scope.row.listOperationCondition">
           <el-option label="=" value="=" />
@@ -73,29 +73,29 @@
         </el-select>
       </template>
     </el-table-column>
-    <el-table-column label="允许空" min-width="5%">
+    <el-table-column :label="t('pageLabels.pf073dc8883')" min-width="5%">
       <template #default="scope">
         <el-checkbox v-model="scope.row.nullable" false-value="false" true-value="true" />
       </template>
     </el-table-column>
-    <el-table-column label="显示类型" min-width="12%">
+    <el-table-column :label="t('pageLabels.pf8ef8f9c91')" min-width="12%">
       <template #default="scope">
         <el-select v-model="scope.row.htmlType">
-          <el-option label="文本框" value="input" />
-          <el-option label="文本域" value="textarea" />
-          <el-option label="下拉框" value="select" />
-          <el-option label="单选框" value="radio" />
-          <el-option label="复选框" value="checkbox" />
-          <el-option label="日期控件" value="datetime" />
-          <el-option label="图片上传" value="imageUpload" />
-          <el-option label="文件上传" value="fileUpload" />
-          <el-option label="富文本控件" value="editor" />
+          <el-option :label="t('pageLabels.p065c6a14e2')" value="input" />
+          <el-option :label="t('pageLabels.pc10788f8bb')" value="textarea" />
+          <el-option :label="t('pageLabels.p2c2c1ef2a4')" value="select" />
+          <el-option :label="t('pageLabels.p95f15ec4cb')" value="radio" />
+          <el-option :label="t('pageLabels.p8fd2b13003')" value="checkbox" />
+          <el-option :label="t('pageLabels.pc563d7ece3')" value="datetime" />
+          <el-option :label="t('pageLabels.p225787f939')" value="imageUpload" />
+          <el-option :label="t('pageLabels.p39c04b3d90')" value="fileUpload" />
+          <el-option :label="t('pageLabels.p34bebad0a0')" value="editor" />
         </el-select>
       </template>
     </el-table-column>
-    <el-table-column label="字典类型" min-width="12%">
+    <el-table-column :label="t('pageLabels.p6dde52f3e2')" min-width="12%">
       <template #default="scope">
-        <el-select v-model="scope.row.dictType" :value-on-clear="''" clearable filterable placeholder="请选择">
+        <el-select v-model="scope.row.dictType" :value-on-clear="''" clearable filterable :placeholder="t('pageLabels.p382f4b5559')">
           <template #header>
             <div class="flex justify-end">
               <el-popover
@@ -118,7 +118,7 @@
         </el-select>
       </template>
     </el-table-column>
-    <el-table-column label="示例" min-width="10%">
+    <el-table-column :label="t('pageLabels.p30fd4ed55b')" min-width="10%">
       <template #default="scope">
         <el-input v-model="scope.row.example" />
       </template>
@@ -130,6 +130,10 @@ import { PropType } from 'vue'
 import { Refresh } from '@element-plus/icons-vue'
 import * as CodegenApi from '@/api/infra/codegen'
 import * as DictDataApi from '@/api/system/dict/dict.type'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'InfraCodegenColumInfoForm' })
 

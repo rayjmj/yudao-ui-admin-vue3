@@ -17,7 +17,7 @@
           v-model.number="custom[unit.key]"
           size="mini"
           style="width: 60px; margin-left: 8px"
-          placeholder="自定义"
+          :placeholder="t('pageLabels.pc493338e8c')"
           @change="setUnit(unit.key, custom[unit.key])"
         />
       </el-button-group>
@@ -27,6 +27,10 @@
 
 <script setup>
 import { ref, watch, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 const props = defineProps({ value: String })
 const emit = defineEmits(['change'])
 

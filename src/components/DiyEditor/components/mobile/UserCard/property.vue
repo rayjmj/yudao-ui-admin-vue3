@@ -5,6 +5,10 @@
 <script setup lang="ts">
 import { UserCardProperty } from './config'
 import { useVModel } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 用户卡片属性面板
 defineOptions({ name: 'UserCardProperty' })

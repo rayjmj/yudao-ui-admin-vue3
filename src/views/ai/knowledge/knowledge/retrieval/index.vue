@@ -12,7 +12,7 @@
             v-model="queryParams.content"
             type="textarea"
             :rows="8"
-            placeholder="请输入文本"
+            :placeholder="t('pageLabels.p9be8ac45db')"
           />
           <div class="absolute bottom-10px right-10px text-gray-400 text-12px">
             {{ queryParams.content?.length }} / 200
@@ -33,7 +33,7 @@
           />
         </div>
         <div class="flex justify-end">
-          <el-button type="primary" @click="getRetrievalResult" :loading="loading">测试</el-button>
+          <el-button type="primary" @click="getRetrievalResult" :loading="loading">{{ t('pageLabels.p0b5d7ed54b') }}</el-button>
         </div>
       </div>
     </ContentWrap>
@@ -89,6 +89,10 @@
 import { useMessage } from '@/hooks/web/useMessage'
 import { KnowledgeSegmentApi } from '@/api/ai/knowledge/segment'
 import { KnowledgeApi } from '@/api/ai/knowledge/knowledge'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 /** 文档召回测试 */
 defineOptions({ name: 'KnowledgeDocumentRetrieval' })
 

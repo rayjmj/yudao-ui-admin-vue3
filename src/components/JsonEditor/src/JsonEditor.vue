@@ -7,6 +7,10 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import JSONEditor, { JSONEditorMode, JSONEditorOptions } from 'jsoneditor'
 import 'jsoneditor/dist/jsoneditor.min.css'
 import { JsonEditorEmits, JsonEditorExpose, JsonEditorProps } from '../types'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 基于 https://github.com/josdejong/jsoneditor 二次封装组件，提供 JSON 编辑器功能。 */
 defineOptions({ name: 'JsonEditor' })

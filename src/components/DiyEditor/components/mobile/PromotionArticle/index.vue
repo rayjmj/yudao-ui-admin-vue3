@@ -4,6 +4,10 @@
 <script setup lang="ts">
 import { PromotionArticleProperty } from './config'
 import * as ArticleApi from '@/api/mall/promotion/article/index'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 营销文章 */
 defineOptions({ name: 'PromotionArticle' })

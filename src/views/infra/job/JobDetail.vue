@@ -1,34 +1,34 @@
 <template>
-  <Dialog v-model="dialogVisible" title="任务详细" width="700px">
+  <Dialog v-model="dialogVisible" :title="t('pageLabels.pcb1587a214')" width="700px">
     <el-descriptions :column="1" border>
-      <el-descriptions-item label="任务编号" min-width="60">
+      <el-descriptions-item :label="t('pageLabels.p017af56cd5')" min-width="60">
         {{ detailData.id }}
       </el-descriptions-item>
-      <el-descriptions-item label="任务名称">
+      <el-descriptions-item :label="t('pageLabels.p2e30469899')">
         {{ detailData.name }}
       </el-descriptions-item>
-      <el-descriptions-item label="任务状态">
+      <el-descriptions-item :label="t('pageLabels.pb7d4128dcd')">
         <dict-tag :type="DICT_TYPE.INFRA_JOB_STATUS" :value="detailData.status" />
       </el-descriptions-item>
-      <el-descriptions-item label="处理器的名字">
+      <el-descriptions-item :label="t('pageLabels.pec3119800b')">
         {{ detailData.handlerName }}
       </el-descriptions-item>
-      <el-descriptions-item label="处理器的参数">
+      <el-descriptions-item :label="t('pageLabels.pddc1dd16aa')">
         {{ detailData.handlerParam }}
       </el-descriptions-item>
-      <el-descriptions-item label="Cron 表达式">
+      <el-descriptions-item :label="t('pageLabels.p6859f82ab2')">
         {{ detailData.cronExpression }}
       </el-descriptions-item>
-      <el-descriptions-item label="重试次数">
+      <el-descriptions-item :label="t('pageLabels.p7a35a7d3fb')">
         {{ detailData.retryCount }}
       </el-descriptions-item>
-      <el-descriptions-item label="重试间隔">
+      <el-descriptions-item :label="t('pageLabels.pf86d661b05')">
         {{ detailData.retryInterval + ' 毫秒' }}
       </el-descriptions-item>
-      <el-descriptions-item label="监控超时时间">
+      <el-descriptions-item :label="t('pageLabels.p4bdf128cf0')">
         {{ detailData.monitorTimeout > 0 ? detailData.monitorTimeout + ' 毫秒' : '未开启' }}
       </el-descriptions-item>
-      <el-descriptions-item label="后续执行时间">
+      <el-descriptions-item :label="t('pageLabels.pb921a6639f')">
         <el-timeline>
           <el-timeline-item
             v-for="(nextTime, index) in nextTimes"
@@ -46,6 +46,10 @@
 import { DICT_TYPE } from '@/utils/dict'
 import { formatDate } from '@/utils/formatTime'
 import * as JobApi from '@/api/infra/job'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'InfraJobDetail' })
 

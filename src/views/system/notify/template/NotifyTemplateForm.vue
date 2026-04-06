@@ -7,20 +7,20 @@
       label-width="140px"
       v-loading="formLoading"
     >
-      <el-form-item label="模版编码" prop="code">
-        <el-input v-model="formData.code" placeholder="请输入模版编码" />
+      <el-form-item :label="t('pageLabels.p9c0cf0a45c')" prop="code">
+        <el-input v-model="formData.code" :placeholder="t('pageLabels.p457d3feda0')" />
       </el-form-item>
-      <el-form-item label="模板名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入模版名称" />
+      <el-form-item :label="t('pageLabels.pbbc511d06d')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.p359c9c67af')" />
       </el-form-item>
-      <el-form-item label="发件人名称" prop="nickname">
-        <el-input v-model="formData.nickname" placeholder="请输入发件人名称" />
+      <el-form-item :label="t('pageLabels.p389b3376a1')" prop="nickname">
+        <el-input v-model="formData.nickname" :placeholder="t('pageLabels.p7afd60711e')" />
       </el-form-item>
-      <el-form-item label="模板内容" prop="content">
-        <el-input type="textarea" v-model="formData.content" placeholder="请输入模板内容" />
+      <el-form-item :label="t('pageLabels.pdc3624631e')" prop="content">
+        <el-input type="textarea" v-model="formData.content" :placeholder="t('pageLabels.pb8138d5e9c')" />
       </el-form-item>
-      <el-form-item label="类型" prop="type">
-        <el-select v-model="formData.type" placeholder="请选择类型">
+      <el-form-item :label="t('pageLabels.pe4e46c7235')" prop="type">
+        <el-select v-model="formData.type" :placeholder="t('pageLabels.p97f47b7801')">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_NOTIFY_TEMPLATE_TYPE)"
             :key="dict.value"
@@ -29,7 +29,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="开启状态" prop="status">
+      <el-form-item :label="t('pageLabels.p6bbda1b1be')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -40,8 +40,8 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输入备注" />
+      <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('pageLabels.p57e709d957')" />
       </el-form-item>
     </el-form>
     <template #footer>

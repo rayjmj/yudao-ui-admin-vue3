@@ -7,23 +7,34 @@
       :rules="formRules"
       label-width="100px"
     >
-      <el-form-item label="组名" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入组名" />
+      <el-form-item :label="t('pageLabels.pb834cc010a')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.p76f5524410')" />
       </el-form-item>
-      <el-form-item label="描述">
-        <el-input v-model="formData.description" placeholder="请输入描述" type="textarea" />
+      <el-form-item :label="t('pageLabels.p412f54dc38')">
+        <el-input v-model="formData.description" :placeholder="t('pageLabels.pcb8698877e')" type="textarea" />
       </el-form-item>
-      <el-form-item label="成员" prop="userIds">
-        <el-select v-model="formData.userIds" multiple placeholder="请选择成员">
+      <el-form-item :label="t('pageLabels.pc1ee9f0190')" prop="userIds">
+        <el-select
+          v-model="formData.userIds"
+          class="!w-1/1"
+          multiple
+          filterable
+          remote
+          reserve-keyword
+          :loading="userRemoteLoading"
+          :remote-method="onUserRemoteSearch"
+          :placeholder="t('pageLabels.p257d2cb4bd')"
+          @visible-change="onUserSelectVisible"
+        >
           <el-option
-            v-for="user in userList"
+            v-for="user in userOptions"
             :key="user.id"
-            :label="user.nickname"
+            :label="`${user.nickname}（${user.username}）`"
             :value="user.id"
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -36,8 +47,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -46,6 +57,7 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { CommonStatusEnum } from '@/utils/constants'
 import * as UserGroupApi from '@/api/bpm/userGroup'
 import * as UserApi from '@/api/system/user'
+import type { UserVO } from '@/api/system/user'
 
 defineOptions({ name: 'UserGroupForm' })
 
@@ -70,7 +82,43 @@ const formRules = reactive({
   status: [{ required: true, message: '状态不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
-const userList = ref<any[]>([]) // 用户列表
+const userOptions = ref<UserVO[]>([])
+const userRemoteLoading = ref(false)
+
+const mergeUsersByIds = async (ids: number[] | undefined) => {
+  if (!ids?.length) return
+  const existing = new Set(userOptions.value.map((u) => u.id))
+  for (const id of ids) {
+    if (existing.has(id)) continue
+    try {
+      userOptions.value.push(await UserApi.getUser(id))
+      existing.add(id)
+    } catch {
+      // ignore
+    }
+  }
+}
+
+const onUserRemoteSearch = async (query: string) => {
+  userRemoteLoading.value = true
+  try {
+    const data = await UserApi.getUserPage({
+      pageNo: 1,
+      pageSize: 20,
+      keyword: query || undefined
+    })
+    const list = data.list || []
+    const map = new Map(userOptions.value.map((u) => [u.id, u]))
+    for (const u of list) map.set(u.id, u)
+    userOptions.value = [...map.values()]
+  } finally {
+    userRemoteLoading.value = false
+  }
+}
+
+const onUserSelectVisible = async (open: boolean) => {
+  if (open) await mergeUsersByIds(formData.value.userIds)
+}
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
@@ -78,17 +126,17 @@ const open = async (type: string, id?: number) => {
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
+  userOptions.value = []
   // 修改时，设置数据
   if (id) {
     formLoading.value = true
     try {
       formData.value = await UserGroupApi.getUserGroup(id)
+      await mergeUsersByIds(formData.value.userIds)
     } finally {
       formLoading.value = false
     }
   }
-  // 加载用户列表
-  userList.value = await UserApi.getSimpleUserList()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 

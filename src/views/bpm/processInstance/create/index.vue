@@ -4,7 +4,7 @@
     <el-input
       v-model="searchName"
       class="!w-50% mb-15px"
-      placeholder="请输入流程名称"
+      :placeholder="t('pageLabels.pe9399a1359')"
       clearable
       @input="handleQuery"
       @clear="handleQuery"
@@ -98,6 +98,10 @@ import { CategoryApi, CategoryVO } from '@/api/bpm/category'
 import ProcessDefinitionDetail from './ProcessDefinitionDetail.vue'
 import { groupBy } from 'lodash-es'
 import { subString } from '@/utils/index'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'BpmProcessInstanceCreate' })
 

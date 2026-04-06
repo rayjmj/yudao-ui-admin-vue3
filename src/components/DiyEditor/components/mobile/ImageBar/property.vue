@@ -1,7 +1,7 @@
 <template>
   <ComponentContainerProperty v-model="formData.style">
     <el-form label-width="80px" :model="formData">
-      <el-form-item label="上传图片" prop="imgUrl">
+      <el-form-item :label="t('pageLabels.p59b308c817')" prop="imgUrl">
         <UploadImg
           v-model="formData.imgUrl"
           draggable="false"
@@ -12,7 +12,7 @@
           <template #tip> 建议宽度750 </template>
         </UploadImg>
       </el-form-item>
-      <el-form-item label="链接" prop="url">
+      <el-form-item :label="t('pageLabels.p7150220549')" prop="url">
         <AppLinkInput v-model="formData.url" />
       </el-form-item>
     </el-form>
@@ -22,6 +22,10 @@
 <script setup lang="ts">
 import { ImageBarProperty } from './config'
 import { useVModel } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 图片展示属性面板
 defineOptions({ name: 'ImageBarProperty' })

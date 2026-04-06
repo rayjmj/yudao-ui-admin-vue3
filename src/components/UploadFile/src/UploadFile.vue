@@ -47,7 +47,7 @@
             </el-link>
           </div>
           <div class="ml-10px">
-            <el-button link type="danger" @click="handleRemove(row.file)"> 删除</el-button>
+            <el-button link type="danger" @click="handleRemove(row.file)"> {{ t('pageLabels.p3755f56f2f') }}</el-button>
           </div>
         </div>
       </template>

@@ -10,11 +10,11 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="合同状态" prop="remindType">
+      <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lblba978a')" prop="remindType">
         <el-select
           v-model="queryParams.remindType"
           class="!w-240px"
-          placeholder="状态"
+          :placeholder="t('common.status')"
           @change="handleQuery"
         >
           <el-option
@@ -30,7 +30,7 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column align="center" fixed="left" label="客户名称" prop="customerName" width="150">
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" prop="customerName" width="150">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -41,8 +41,8 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="合同编号" prop="contractNo" width="200px" />
-      <el-table-column align="center" label="期数" prop="period">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbl41733b')" prop="contractNo" width="200px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl72a58a')" prop="period">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.period }}
@@ -51,7 +51,7 @@
       </el-table-column>
       <el-table-column
         align="center"
-        label="计划回款金额（元）"
+        :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl48ef20')"
         prop="price"
         width="160"
         :formatter="erpPriceTableColumnFormatter"
@@ -59,28 +59,28 @@
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
-        label="计划回款日期"
+        :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl8bd354')"
         prop="returnTime"
         width="180px"
       />
-      <el-table-column align="center" label="提前几天提醒" prop="remindDays" width="150" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.receivablePlanRemindList.lblf0abc1')" prop="remindDays" width="150" />
       <el-table-column
         align="center"
-        label="提醒日期"
+        :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl4935d2')"
         prop="remindTime"
         width="180px"
         :formatter="dateFormatter2"
       />
-      <el-table-column align="center" label="回款方式" prop="returnType" width="130px">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.receivableAuditList.lbl9ca04c')" prop="returnType" width="130px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="备注" prop="remark" />
-      <el-table-column label="负责人" prop="ownerUserName" width="120" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserName" width="120" />
       <el-table-column
         align="center"
-        label="实际回款金额（元）"
+        :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl2beb35')"
         prop="receivable.price"
         width="160"
       >
@@ -93,14 +93,14 @@
       </el-table-column>
       <el-table-column
         align="center"
-        label="实际回款日期"
+        :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl9412c0')"
         prop="receivable.returnTime"
         width="180px"
         :formatter="dateFormatter2"
       />
       <el-table-column
         align="center"
-        label="实际回款金额（元）"
+        :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl2beb35')"
         prop="receivable.price"
         width="160"
       >
@@ -114,19 +114,19 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="更新时间"
+        :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')"
         prop="updateTime"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        :label="t('common.createTime')"
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
-      <el-table-column align="center" fixed="right" label="操作" width="180px">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creatorName" width="100px" />
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="180px">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:receivable:create']"
@@ -135,7 +135,7 @@
             @click="openReceivableForm(scope.row)"
             :disabled="scope.row.receivableId"
           >
-            创建回款
+            {{ t('crm.ui.backlog.components.receivablePlanRemindList.lbl0d4daa') }}
           </el-button>
         </template>
       </el-table-column>
@@ -160,6 +160,10 @@ import * as ReceivablePlanApi from '@/api/crm/receivable/plan'
 import { RECEIVABLE_REMIND_TYPE } from './common'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
 import ReceivableForm from '@/views/crm/receivable/ReceivableForm.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'ReceivablePlanRemindList' })
 

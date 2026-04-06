@@ -2,10 +2,10 @@
   <ProductDetailsHeader :loading="loading" :product="product" @refresh="getProductData(id)" />
   <el-col>
     <el-tabs>
-      <el-tab-pane label="详细资料">
+      <el-tab-pane :label="t('crm.product.detailTab.profile')">
         <ProductDetailsInfo :product="product" />
       </el-tab-pane>
-      <el-tab-pane label="操作日志">
+      <el-tab-pane :label="t('crm.product.detailTab.operateLog')">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
     </el-tabs>
@@ -19,6 +19,10 @@ import ProductDetailsHeader from '@/views/crm/product/detail/ProductDetailsHeade
 import ProductDetailsInfo from '@/views/crm/product/detail/ProductDetailsInfo.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
 import { getOperateLogPage } from '@/api/crm/operateLog'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmProductDetail' })
 

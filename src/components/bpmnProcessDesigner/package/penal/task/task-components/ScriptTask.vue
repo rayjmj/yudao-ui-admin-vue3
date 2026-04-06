@@ -1,6 +1,6 @@
 <template>
   <div style="margin-top: 16px">
-    <el-form-item label="脚本格式">
+    <el-form-item :label="t('pageLabels.p360cbaed9f')">
       <el-input
         v-model="scriptTaskForm.scriptFormat"
         clearable
@@ -8,13 +8,13 @@
         @change="updateElementTask()"
       />
     </el-form-item>
-    <el-form-item label="脚本类型">
+    <el-form-item :label="t('pageLabels.pf1574ac48f')">
       <el-select v-model="scriptTaskForm.scriptType">
-        <el-option label="内联脚本" value="inline" />
-        <el-option label="外部资源" value="external" />
+        <el-option :label="t('pageLabels.p95a5d467e5')" value="inline" />
+        <el-option :label="t('pageLabels.p227d9de915')" value="external" />
       </el-select>
     </el-form-item>
-    <el-form-item label="脚本" v-show="scriptTaskForm.scriptType === 'inline'">
+    <el-form-item :label="t('pageLabels.p7fbccbeb8a')" v-show="scriptTaskForm.scriptType === 'inline'">
       <el-input
         v-model="scriptTaskForm.script"
         type="textarea"
@@ -25,7 +25,7 @@
         @change="updateElementTask()"
       />
     </el-form-item>
-    <el-form-item label="资源地址" v-show="scriptTaskForm.scriptType === 'external'">
+    <el-form-item :label="t('pageLabels.p2562275559')" v-show="scriptTaskForm.scriptType === 'external'">
       <el-input
         v-model="scriptTaskForm.resource"
         clearable
@@ -33,7 +33,7 @@
         @change="updateElementTask()"
       />
     </el-form-item>
-    <el-form-item label="结果变量">
+    <el-form-item :label="t('pageLabels.pb7fab12b4a')">
       <el-input
         v-model="scriptTaskForm.resultVariable"
         clearable
@@ -45,6 +45,10 @@
 </template>
 
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({ name: 'ScriptTask' })
 const props = defineProps({
   id: String,

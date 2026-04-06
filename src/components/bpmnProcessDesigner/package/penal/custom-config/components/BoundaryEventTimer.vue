@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-divider content-position="left">审批人超时未处理时</el-divider>
-    <el-form-item label="启用开关" prop="timeoutHandlerEnable">
+    <el-form-item :label="t('pageLabels.pcd07afd26a')" prop="timeoutHandlerEnable">
       <el-switch
         v-model="timeoutHandlerEnable"
         active-text="开启"
@@ -9,7 +9,7 @@
         @change="timeoutHandlerChange"
       />
     </el-form-item>
-    <el-form-item label="执行动作" prop="timeoutHandlerType" v-if="timeoutHandlerEnable">
+    <el-form-item :label="t('pageLabels.paaca0c840c')" prop="timeoutHandlerType" v-if="timeoutHandlerEnable">
       <el-radio-group v-model="timeoutHandlerType.value" @change="onTimeoutHandlerTypeChanged">
         <el-radio-button
           v-for="item in TIMEOUT_HANDLER_TYPES"
@@ -19,7 +19,7 @@
         />
       </el-radio-group>
     </el-form-item>
-    <el-form-item label="超时时间设置" v-if="timeoutHandlerEnable">
+    <el-form-item :label="t('pageLabels.pca158a5383')" v-if="timeoutHandlerEnable">
       <span class="mr-2">当超过</span>
       <el-form-item prop="timeDuration">
         <el-input-number
@@ -52,7 +52,7 @@
       未处理
     </el-form-item>
     <el-form-item
-      label="最大提醒次数"
+      :label="t('pageLabels.p0b86a0fed8')"
       prop="maxRemindCount"
       v-if="timeoutHandlerEnable && timeoutHandlerType.value === 1"
     >
@@ -78,6 +78,10 @@ import {
   TIMEOUT_HANDLER_TYPES
 } from '@/components/SimpleProcessDesignerV2/src/consts'
 import { convertTimeUnit } from '@/components/SimpleProcessDesignerV2/src/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'ElementCustomConfig4BoundaryEventTimer' })
 const props = defineProps({

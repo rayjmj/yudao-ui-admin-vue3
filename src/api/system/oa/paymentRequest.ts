@@ -20,5 +20,6 @@ export const PaymentRequestApi = {
   get: (id: number) => request.get({ url: '/bpm/oa/payment-request/get', params: { id } }),
   create: (data: PaymentRequestVO) => request.post({ url: '/bpm/oa/payment-request/create', data }),
   update: (data: PaymentRequestVO) => request.put({ url: '/bpm/oa/payment-request/update', data }),
-  delete: (id: number) => request.delete({ url: '/bpm/oa/payment-request/delete', params: { id } })
+  delete: (id: number) => request.delete({ url: '/bpm/oa/payment-request/delete', params: { id } }),
+  submit: (id: number) => request.put({ url: '/bpm/oa/payment-request/submit', params: { id } })
 }

@@ -1,38 +1,38 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="上级科目" prop="parentId">
+      <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblcdf047')" prop="parentId">
         <el-tree-select v-model="formData.parentId" :data="accountTree"
           :props="{ label: 'accountName', value: 'id', children: 'children' }"
-          placeholder="请选择上级科目（根科目留空）" clearable check-strictly default-expand-all class="!w-full" />
+          :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.lblde7af8')" clearable check-strictly default-expand-all class="!w-full" />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="科目编码" prop="accountCode">
-            <el-input v-model="formData.accountCode" placeholder="请输入科目编码，如1001" />
+          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" prop="accountCode">
+            <el-input v-model="formData.accountCode" :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.lbla3679d')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="科目名称" prop="accountName">
-            <el-input v-model="formData.accountName" placeholder="请输入科目名称" />
+          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName">
+            <el-input v-model="formData.accountName" :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl94bc83')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="根类型" prop="rootType">
-            <el-select v-model="formData.rootType" placeholder="请选择根类型" class="!w-full">
-              <el-option label="资产" :value="1" />
-              <el-option label="负债" :value="2" />
-              <el-option label="共同" :value="3" />
-              <el-option label="权益" :value="4" />
-              <el-option label="成本" :value="5" />
-              <el-option label="损益" :value="6" />
+          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl1cb23c')" prop="rootType">
+            <el-select v-model="formData.rootType" :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl02c934')" class="!w-full">
+              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbld96fb2')" :value="1" />
+              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl24d6df')" :value="2" />
+              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl427e5c')" :value="3" />
+              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc786f5')" :value="4" />
+              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblb098e2')" :value="5" />
+              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lble75ab1')" :value="6" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="余额方向" prop="balanceDirection">
+          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbla435f1')" prop="balanceDirection">
             <el-radio-group v-model="formData.balanceDirection">
               <el-radio :value="1">借</el-radio>
               <el-radio :value="2">贷</el-radio>
@@ -42,7 +42,7 @@
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="是否科目组" prop="isGroup">
+          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblcd2dd6')" prop="isGroup">
             <el-radio-group v-model="formData.isGroup">
               <el-radio :value="true">是（汇总科目，不可记账）</el-radio>
               <el-radio :value="false">否（明细科目，可记账）</el-radio>
@@ -50,25 +50,25 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="排序" prop="sort">
+          <el-form-item :label="t('erp.ui.finance.account.account.lblaf8d69')" prop="sort">
             <el-input-number v-model="formData.sort" :min="0" controls-position="right" class="!w-full" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('common.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)" :key="dict.value" :value="dict.value">
             {{ dict.label }}
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" placeholder="请输入备注" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.lbl09d957')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

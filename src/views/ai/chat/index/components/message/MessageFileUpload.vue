@@ -86,6 +86,10 @@
 <script setup lang="ts">
 import { useUpload } from '@/components/UploadFile/src/useUpload'
 import { formatFileSize, getFileIcon } from '@/utils/file'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 export interface FileItem {
   name: string

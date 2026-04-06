@@ -1,27 +1,27 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="600px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="报销类型" prop="expenseType">
-        <el-select v-model="formData.expenseType" placeholder="请选择">
-          <el-option label="差旅" :value="1" />
-          <el-option label="交通" :value="2" />
-          <el-option label="餐饮" :value="3" />
-          <el-option label="办公用品" :value="4" />
-          <el-option label="业务招待" :value="5" />
-          <el-option label="通讯" :value="6" />
-          <el-option label="其他" :value="7" />
+      <el-form-item :label="t('pageLabels.p4761e6b8c4')" prop="expenseType">
+        <el-select v-model="formData.expenseType" :placeholder="t('pageLabels.p382f4b5559')">
+          <el-option :label="t('pageLabels.p4f074bbcbe')" :value="1" />
+          <el-option :label="t('pageLabels.p578f5fe3dc')" :value="2" />
+          <el-option :label="t('pageLabels.p4fb5c52c92')" :value="3" />
+          <el-option :label="t('pageLabels.p5fab4c6b64')" :value="4" />
+          <el-option :label="t('pageLabels.pc24eaa6a6b')" :value="5" />
+          <el-option :label="t('pageLabels.p1b5f31bdd6')" :value="6" />
+          <el-option :label="t('pageLabels.p1a26edf94a')" :value="7" />
         </el-select>
       </el-form-item>
-      <el-form-item label="报销金额" prop="totalAmount">
+      <el-form-item :label="t('pageLabels.pf79e589b11')" prop="totalAmount">
         <el-input-number v-model="formData.totalAmount" :precision="2" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item label="事由说明" prop="description">
-        <el-input type="textarea" v-model="formData.description" placeholder="请输入事由说明" :rows="3" />
+      <el-form-item :label="t('pageLabels.p3cb11c9f66')" prop="description">
+        <el-input type="textarea" v-model="formData.description" :placeholder="t('pageLabels.p9b4aedb863')" :rows="3" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取 消</el-button>
-      <el-button type="primary" @click="submitForm" :disabled="formLoading">确 定</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button type="primary" @click="submitForm" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
     </template>
   </Dialog>
 </template>

@@ -2,24 +2,24 @@
 <template>
   <ContractDetailsHeader v-loading="loading" :contract="contract">
     <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', contract.id)">
-      编辑
+      {{ t('common.edit') }}
     </el-button>
     <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transferContract">
-      转移
+      {{ t('crm.ui.business.detail.list.lblae11b9') }}
     </el-button>
   </ContractDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane label="跟进记录">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl16f529')">
         <FollowUpList :biz-id="contract.id" :biz-type="BizTypeEnum.CRM_CONTRACT" />
       </el-tab-pane>
-      <el-tab-pane label="基本信息">
+      <el-tab-pane :label="t('crm.ui.clue.detail.list.lblf813d5')">
         <ContractDetailsInfo :contract="contract" />
       </el-tab-pane>
-      <el-tab-pane label="产品">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl8552a9')">
         <ContractProductList :contract="contract" />
       </el-tab-pane>
-      <el-tab-pane label="回款">
+      <el-tab-pane :label="t('crm.ui.contract.detail.list.lbl7f3dfa')">
         <ReceivablePlanList
           :contract-id="contract.id!"
           :customer-id="contract.customerId"
@@ -31,7 +31,7 @@
           :customer-id="contract.customerId"
         />
       </el-tab-pane>
-      <el-tab-pane label="团队成员">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl251fdd')">
         <PermissionList
           ref="permissionListRef"
           :biz-id="contract.id!"
@@ -40,7 +40,7 @@
           @quit-team="close"
         />
       </el-tab-pane>
-      <el-tab-pane label="操作日志">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl877cd2')">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
     </el-tabs>
@@ -65,6 +65,10 @@ import PermissionList from '@/views/crm/permission/components/PermissionList.vue
 import FollowUpList from '@/views/crm/followup/index.vue'
 import ReceivableList from '@/views/crm/receivable/components/ReceivableList.vue'
 import ReceivablePlanList from '@/views/crm/receivable/plan/components/ReceivablePlanList.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmContractDetail' })
 const props = defineProps<{ id?: number }>()

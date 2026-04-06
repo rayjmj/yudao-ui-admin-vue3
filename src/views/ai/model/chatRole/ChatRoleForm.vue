@@ -7,14 +7,14 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="角色名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入角色名称" />
+      <el-form-item :label="t('pageLabels.p3aa1f085b2')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.pb7c17b9e6e')" />
       </el-form-item>
-      <el-form-item label="角色头像" prop="avatar">
+      <el-form-item :label="t('pageLabels.p9b7423ef6a')" prop="avatar">
         <UploadImg v-model="formData.avatar" height="60px" width="60px" />
       </el-form-item>
-      <el-form-item label="绑定模型" prop="modelId" v-if="!isUser">
-        <el-select v-model="formData.modelId" placeholder="请选择模型" clearable>
+      <el-form-item :label="t('pageLabels.p5b7d951b94')" prop="modelId" v-if="!isUser">
+        <el-select v-model="formData.modelId" :placeholder="t('pageLabels.p7330bf2340')" clearable>
           <el-option
             v-for="model in models"
             :key="model.id"
@@ -23,17 +23,17 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="角色类别" prop="category" v-if="!isUser">
-        <el-input v-model="formData.category" placeholder="请输入角色类别" />
+      <el-form-item :label="t('pageLabels.pcda79ba6b3')" prop="category" v-if="!isUser">
+        <el-input v-model="formData.category" :placeholder="t('pageLabels.p8343a95ccf')" />
       </el-form-item>
-      <el-form-item label="角色描述" prop="description">
-        <el-input type="textarea" v-model="formData.description" placeholder="请输入角色描述" />
+      <el-form-item :label="t('pageLabels.pa0a62a0031')" prop="description">
+        <el-input type="textarea" v-model="formData.description" :placeholder="t('pageLabels.p0c205e28ad')" />
       </el-form-item>
-      <el-form-item label="角色设定" prop="systemMessage">
-        <el-input type="textarea" v-model="formData.systemMessage" placeholder="请输入角色设定" />
+      <el-form-item :label="t('pageLabels.p338affe37f')" prop="systemMessage">
+        <el-input type="textarea" v-model="formData.systemMessage" :placeholder="t('pageLabels.pbb91e9c011')" />
       </el-form-item>
-      <el-form-item label="引用知识库" prop="knowledgeIds">
-        <el-select v-model="formData.knowledgeIds" placeholder="请选择知识库" clearable multiple>
+      <el-form-item :label="t('pageLabels.p8625efdd21')" prop="knowledgeIds">
+        <el-select v-model="formData.knowledgeIds" :placeholder="t('pageLabels.p5bf9550198')" clearable multiple>
           <el-option
             v-for="item in knowledgeList"
             :key="item.id"
@@ -42,13 +42,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="引用工具" prop="toolIds">
-        <el-select v-model="formData.toolIds" placeholder="请选择工具" clearable multiple>
+      <el-form-item :label="t('pageLabels.p858e43f7e5')" prop="toolIds">
+        <el-select v-model="formData.toolIds" :placeholder="t('pageLabels.pe38f52450b')" clearable multiple>
           <el-option v-for="item in toolList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
-      <el-form-item label="引用 MCP" prop="toolIds">
-        <el-select v-model="formData.mcpClientNames" placeholder="请选择 MCP" clearable multiple>
+      <el-form-item :label="t('pageLabels.pf8662a7d71')" prop="toolIds">
+        <el-select v-model="formData.mcpClientNames" :placeholder="t('pageLabels.p611a727147')" clearable multiple>
           <el-option
             v-for="dict in getStrDictOptions(DICT_TYPE.AI_MCP_CLIENT_NAME)"
             :key="dict.value"
@@ -57,7 +57,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="是否公开" prop="publicStatus" v-if="!isUser">
+      <el-form-item :label="t('pageLabels.p5857cbafde')" prop="publicStatus" v-if="!isUser">
         <el-radio-group v-model="formData.publicStatus">
           <el-radio
             v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
@@ -68,10 +68,10 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="角色排序" prop="sort" v-if="!isUser">
-        <el-input-number v-model="formData.sort" placeholder="请输入角色排序" class="!w-1/1" />
+      <el-form-item :label="t('pageLabels.pf86bd91f51')" prop="sort" v-if="!isUser">
+        <el-input-number v-model="formData.sort" :placeholder="t('pageLabels.p426a9339a5')" class="!w-1/1" />
       </el-form-item>
-      <el-form-item label="开启状态" prop="status" v-if="!isUser">
+      <el-form-item :label="t('pageLabels.p6bbda1b1be')" prop="status" v-if="!isUser">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -84,8 +84,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

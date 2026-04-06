@@ -9,6 +9,10 @@
 <script setup lang="ts">
 import { propTypes } from '@/utils/propTypes'
 import { PREDEFINE_COLORS } from '@/utils/color'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 颜色输入框
 defineOptions({ name: 'ColorInput' })

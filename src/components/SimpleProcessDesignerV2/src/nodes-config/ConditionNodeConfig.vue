@@ -36,8 +36,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">确 定</el-button>
-        <el-button @click="closeDrawer">取 消</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
+        <el-button @click="closeDrawer">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
       </div>
     </template>
   </el-drawer>
@@ -48,6 +48,10 @@ import { getDefaultConditionNodeName } from '../utils'
 import { useFormFieldsAndStartUser, getConditionShowText } from '../node'
 import Condition from './components/Condition.vue'
 import { cloneDeep } from 'lodash-es'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({
   name: 'ConditionNodeConfig'

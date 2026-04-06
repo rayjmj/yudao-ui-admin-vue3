@@ -9,22 +9,15 @@
       label-width="68px"
     >
       <el-form-item :label="t('crm.customer.name')" prop="customerId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.customerId"
           class="!w-240px"
-          clearable
-          lable-key="name"
           :placeholder="t('crm.customer.namePlaceholder')"
-          value-key="id"
-          @keyup.enter="handleQuery"
-        >
-          <el-option
-            v-for="item in customerList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id!"
-          />
-        </el-select>
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="CustomerApi.getCustomerPage"
+          :load-one="CustomerApi.getCustomer"
+          :label-formatter="(c) => c.name"
+        />
       </el-form-item>
       <el-form-item :label="t('crm.contact.name')" prop="name">
         <el-input
@@ -282,6 +275,7 @@ import * as ContactApi from '@/api/crm/contact'
 import ContactForm from './ContactForm.vue'
 import { DICT_TYPE } from '@/utils/dict'
 import * as CustomerApi from '@/api/crm/customer'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { TabsPaneContext } from 'element-plus'
 
 defineOptions({ name: 'CrmContact' })
@@ -306,7 +300,6 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const activeName = ref('1') // 列表 tab
-const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 
 /** 查询列表 */
 const getList = async () => {
@@ -386,6 +379,5 @@ const openCustomerDetail = (id: number) => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  customerList.value = await CustomerApi.getCustomerSimpleList()
 })
 </script>

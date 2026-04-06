@@ -8,12 +8,16 @@
     <div class="text-[var(--el-text-color-secondary)] text-12px">
       {{ currentSong.date }}
     </div>
-    <el-button size="small" round class="my-6px">信息复用</el-button>
+    <el-button size="small" round class="my-6px">{{ t('pageLabels.pc11f660d69') }}</el-button>
     <div class="text-[var(--el-text-color-secondary)] text-12px" v-html="currentSong.lyric"></div>
   </ContentWrap>
 </template>
 
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'Index' })
 

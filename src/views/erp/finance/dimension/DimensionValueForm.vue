@@ -1,22 +1,22 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="500">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="80px" v-loading="formLoading">
-      <el-form-item label="值名称" prop="value">
-        <el-input v-model="formData.value" placeholder="请输入值名称" />
+      <el-form-item :label="t('erp.ui.finance.dimension.dimensionValue.lbl8a4eb0')" prop="value">
+        <el-input v-model="formData.value" :placeholder="t('erp.ui.finance.dimension.dimensionValue.lblca2c40')" />
       </el-form-item>
-      <el-form-item label="值编码" prop="code">
-        <el-input v-model="formData.code" placeholder="请输入值编码" />
+      <el-form-item :label="t('erp.ui.finance.dimension.dimensionValue.lbl2949d3')" prop="code">
+        <el-input v-model="formData.code" :placeholder="t('erp.ui.finance.dimension.dimensionValue.lbla68d17')" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('common.status')" prop="status">
         <el-select v-model="formData.status" class="!w-full">
-          <el-option label="启用" :value="0" />
-          <el-option label="停用" :value="1" />
+          <el-option :label="t('crm.ui.incentive.commissionRule.list.lblca3dd4')" :value="0" />
+          <el-option :label="t('erp.ui.finance.dimension.dimension.lble55188')" :value="1" />
         </el-select>
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

@@ -16,13 +16,13 @@
   </div>
   <ContentWrap class="mt-10px">
     <el-descriptions :column="5" direction="vertical">
-      <el-descriptions-item label="客户名称">{{ business.customerName }}</el-descriptions-item>
-      <el-descriptions-item label="商机金额（元）">
+      <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')">{{ business.customerName }}</el-descriptions-item>
+      <el-descriptions-item :label="t('crm.ui.business.detail.businessDetailsHeader.lble0c1c5')">
         {{ erpPriceInputFormatter(business.totalPrice) }}
       </el-descriptions-item>
-      <el-descriptions-item label="商机组">{{ business.statusTypeName }}</el-descriptions-item>
-      <el-descriptions-item label="负责人">{{ business.ownerUserName }}</el-descriptions-item>
-      <el-descriptions-item label="创建时间">
+      <el-descriptions-item :label="t('crm.ui.business.components.businessList.lblacee66')">{{ business.statusTypeName }}</el-descriptions-item>
+      <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')">{{ business.ownerUserName }}</el-descriptions-item>
+      <el-descriptions-item :label="t('common.createTime')">
         {{ formatDate(business.createTime) }}
       </el-descriptions-item>
     </el-descriptions>
@@ -32,6 +32,10 @@
 import * as BusinessApi from '@/api/crm/business'
 import { formatDate } from '@/utils/formatTime'
 import { erpPriceInputFormatter } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const { business } = defineProps<{ business: BusinessApi.BusinessVO }>()
 </script>

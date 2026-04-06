@@ -45,6 +45,10 @@
 
 <script setup lang="ts">
 import { MenuSwiperProperty, MenuSwiperItemProperty } from './config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 /** 菜单导航 */
 defineOptions({ name: 'MenuSwiper' })
 const props = defineProps<{ property: MenuSwiperProperty }>()

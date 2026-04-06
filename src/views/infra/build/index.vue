@@ -6,9 +6,9 @@
     >
       <fc-designer class="my-designer" ref="designer" :config="designerConfig">
         <template #handle>
-          <el-button size="small" type="primary" plain @click="showJson">生成JSON</el-button>
-          <el-button size="small" type="success" plain @click="showOption">生成Options</el-button>
-          <el-button size="small" type="danger" plain @click="showTemplate">生成组件</el-button>
+          <el-button size="small" type="primary" plain @click="showJson">{{ t('pageLabels.pe0f9d2e7c7') }}</el-button>
+          <el-button size="small" type="success" plain @click="showOption">{{ t('pageLabels.pc0ee5fda59') }}</el-button>
+          <el-button size="small" type="danger" plain @click="showTemplate">{{ t('pageLabels.p38691afc57') }}</el-button>
         </template>
       </fc-designer>
     </div>

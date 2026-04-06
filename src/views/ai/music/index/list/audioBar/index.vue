@@ -36,6 +36,10 @@
 <script lang="ts" setup>
 import { formatPast } from '@/utils/formatTime'
 import audioUrl from '@/assets/audio/response.mp3'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'Index' })
 

@@ -1,16 +1,16 @@
 <template>
   <el-form label-width="80px" :model="formData" :rules="rules">
-    <el-form-item label="页面描述" prop="description">
+    <el-form-item :label="t('pageLabels.p5d4f91721f')" prop="description">
       <el-input
         type="textarea"
         v-model="formData!.description"
-        placeholder="用户通过微信分享给朋友时，会自动显示页面描述"
+        :placeholder="t('pageLabels.pb105a0df07')"
       />
     </el-form-item>
-    <el-form-item label="背景颜色" prop="backgroundColor">
+    <el-form-item :label="t('pageLabels.p4a2d8a284c')" prop="backgroundColor">
       <ColorInput v-model="formData!.backgroundColor" />
     </el-form-item>
-    <el-form-item label="背景图片" prop="backgroundImage">
+    <el-form-item :label="t('pageLabels.p8c84186614')" prop="backgroundImage">
       <UploadImg v-model="formData!.backgroundImage" :limit="1">
         <template #tip>建议宽度 750px</template>
       </UploadImg>
@@ -21,6 +21,10 @@
 <script setup lang="ts">
 import { PageConfigProperty } from './config'
 import { useVModel } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 // 导航栏属性面板
 defineOptions({ name: 'PageConfigProperty' })
 // 表单校验

@@ -19,16 +19,16 @@
   <!-- 统计列表 -->
   <el-card class="mt-16px" shadow="never">
     <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" label="序号" type="index" width="80" />
-      <el-table-column align="center" label="客户级别" prop="level" width="200">
+      <el-table-column align="center" :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" width="80" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl08b846')" prop="level" width="200">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户个数" min-width="200" prop="customerCount" />
-      <el-table-column align="center" label="成交个数" min-width="200" prop="dealCount" />
-      <el-table-column align="center" label="级别占比(%)" min-width="200" prop="levelPortion" />
-      <el-table-column align="center" label="成交占比(%)" min-width="200" prop="dealPortion" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.lbl2e7fe8')" min-width="200" prop="customerCount" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.lbl36d8f4')" min-width="200" prop="dealCount" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerLevel.lblc577f7')" min-width="200" prop="levelPortion" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.lbl0449fb')" min-width="200" prop="dealPortion" />
     </el-table>
   </el-card>
 </template>
@@ -41,6 +41,10 @@ import { EChartsOption } from 'echarts'
 import { DICT_TYPE, getDictLabel } from '@/utils/dict'
 import { erpCalculatePercentage, getSumValue } from '@/utils'
 import { isEmpty } from '@/utils/is'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'PortraitCustomerLevel' })
 const props = defineProps<{ queryParams: any }>() // 搜索参数

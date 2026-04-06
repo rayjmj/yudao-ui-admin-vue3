@@ -40,6 +40,10 @@ import draggable from 'vuedraggable'
 import { componentConfigs } from '../components/mobile/index'
 import { cloneDeep } from 'lodash-es'
 import { DiyComponent, DiyComponentLibrary } from '@/components/DiyEditor/util'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 组件库：目前左侧的【基础组件】、【图文组件】部分 */
 defineOptions({ name: 'ComponentLibrary' })

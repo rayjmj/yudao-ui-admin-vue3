@@ -8,7 +8,7 @@
     <div class="h-100%">
       <el-button class="w-1/1 py-4.5" type="primary" @click="createConversation">
         <Icon icon="ep:plus" class="mr-5px" />
-        新建对话
+        {{ t('pageLabels.pb3e55858d9') }}
       </el-button>
 
       <!-- 左顶部：搜索对话 -->
@@ -16,7 +16,7 @@
         v-model="searchName"
         size="large"
         class="mt-5"
-        placeholder="搜索历史记录"
+        :placeholder="t('pageLabels.p7a688c0a76')"
         @keyup="searchConversation"
       >
         <template #prefix>
@@ -77,16 +77,16 @@
                 v-show="hoverConversationId === conversation.id"
               >
                 <el-button class="m-0" link @click.stop="handleTop(conversation)">
-                  <el-icon title="置顶" v-if="!conversation.pinned"><Top /></el-icon>
-                  <el-icon title="置顶" v-if="conversation.pinned"><Bottom /></el-icon>
+                  <el-icon :title="t('pageLabels.p7bcf18641f')" v-if="!conversation.pinned"><Top /></el-icon>
+                  <el-icon :title="t('pageLabels.p7bcf18641f')" v-if="conversation.pinned"><Bottom /></el-icon>
                 </el-button>
                 <el-button class="m-0" link @click.stop="updateConversationTitle(conversation)">
-                  <el-icon title="编辑">
+                  <el-icon :title="t('pageLabels.pa7f814c0a4')">
                     <Icon icon="ep:edit" />
                   </el-icon>
                 </el-button>
                 <el-button class="m-0" link @click.stop="deleteChatConversation(conversation)">
-                  <el-icon title="删除对话">
+                  <el-icon :title="t('pageLabels.p3559dc2da3')">
                     <Icon icon="ep:delete" />
                   </el-icon>
                 </el-button>
@@ -127,7 +127,7 @@
     </div>
 
     <!-- 角色仓库抽屉 -->
-    <el-drawer v-model="roleRepositoryOpen" title="角色仓库" size="754px">
+    <el-drawer v-model="roleRepositoryOpen" :title="t('pageLabels.pd92b5239e5')" size="754px">
       <RoleRepository />
     </el-drawer>
   </el-aside>
@@ -138,6 +138,10 @@ import { ChatConversationApi, ChatConversationVO } from '@/api/ai/chat/conversat
 import RoleRepository from '../role/RoleRepository.vue'
 import { Bottom, Top } from '@element-plus/icons-vue'
 import roleAvatarDefaultImg from '@/assets/ai/gpt.svg'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const message = useMessage() // 消息弹窗
 

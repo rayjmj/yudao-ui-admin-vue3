@@ -7,7 +7,7 @@
       @click="openForm('create')"
       v-hasPermi="['infra:demo03-student:create']"
     >
-      <Icon icon="ep:plus" class="mr-5px" /> 新增
+      <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p2cd9e6ce81') }}
     </el-button>
       <el-button
           type="danger"
@@ -16,7 +16,7 @@
           @click="handleDeleteBatch"
           v-hasPermi="['infra:demo03-student:delete']"
       >
-        <Icon icon="ep:delete" class="mr-5px" /> 批量删除
+        <Icon icon="ep:delete" class="mr-5px" /> {{ t('pageLabels.p362aedce37') }}
       </el-button>
     <el-table
         row-key="id"
@@ -27,17 +27,17 @@
         @selection-change="handleRowCheckboxChange"
     >
           <el-table-column type="selection" width="55" />
-      <el-table-column label="编号" align="center" prop="id" />
-       <el-table-column label="名字" align="center" prop="name" />
-      <el-table-column label="班主任" align="center" prop="teacher" />
+      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" />
+       <el-table-column :label="t('pageLabels.p364bd1bf05')" align="center" prop="name" />
+      <el-table-column :label="t('pageLabels.p10b965b948')" align="center" prop="teacher" />
       <el-table-column
-        label="创建时间"
+        :label="t('pageLabels.p84e3802f60')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center">
+      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -45,7 +45,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['infra:demo03-student:update']"
           >
-            编辑
+            {{ t('pageLabels.pa7f814c0a4') }}
           </el-button>
           <el-button
             link
@@ -53,7 +53,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['infra:demo03-student:delete']"
           >
-            删除
+            {{ t('pageLabels.p3755f56f2f') }}
           </el-button>
         </template>
       </el-table-column>

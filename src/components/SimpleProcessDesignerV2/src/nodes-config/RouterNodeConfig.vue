@@ -38,7 +38,7 @@
                 />
               </el-select>
               <el-button class="mla" type="danger" link @click="deleteRouterGroup(index)">
-                删除
+                {{ t('pageLabels.p3755f56f2f') }}
               </el-button>
             </div>
           </template>
@@ -50,14 +50,14 @@
       </el-form>
 
       <el-button class="w-1/1" type="primary" :icon="Plus" @click="addRouterGroup">
-        新增路由分支
+        {{ t('pageLabels.p400854e10d') }}
       </el-button>
     </div>
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">确 定</el-button>
-        <el-button @click="closeDrawer">取 消</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
+        <el-button @click="closeDrawer">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
       </div>
     </template>
   </el-drawer>
@@ -67,6 +67,10 @@ import { Plus } from '@element-plus/icons-vue'
 import { SimpleFlowNode, NodeType, ConditionType, RouterSetting } from '../consts'
 import { useWatchNode, useDrawer, useNodeName } from '../node'
 import Condition from './components/Condition.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({
   name: 'RouterNodeConfig'

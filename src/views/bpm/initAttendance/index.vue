@@ -1,9 +1,9 @@
 <template>
   <ContentWrap>
     <div class="max-w-2xl mx-auto py-8">
-      <h2 class="text-lg font-bold mb-2">考勤审批流程初始化</h2>
+      <h2 class="text-lg font-bold mb-2">{{ t('bpm.init.attendance.title') }}</h2>
       <p class="text-gray-500 text-sm mb-6">
-        一键创建「考勤申请」分类、五个流程表单（请假/出差/加班/补卡/外出）及对应流程模型，并发布。执行前请确认当前环境可访问 BPM 接口。
+        {{ t('bpm.init.attendance.description') }}
       </p>
       <el-alert
         v-if="resultLog.length > 0"
@@ -12,15 +12,15 @@
         class="mb-4"
         show-icon
       >
-        <template #title>执行结果</template>
+        <template #title>{{ t('bpm.init.execResult') }}</template>
         <pre class="text-xs whitespace-pre-wrap mt-2">{{ resultLog }}</pre>
       </el-alert>
       <div class="flex gap-3">
         <el-button type="primary" :loading="loading" @click="runInit">
-          一键初始化考勤流程
+          {{ t('bpm.init.attendance.initButton') }}
         </el-button>
-        <el-button @click="goToForm">前往流程表单</el-button>
-        <el-button @click="goToModel">前往流程模型</el-button>
+        <el-button @click="goToForm">{{ t('bpm.init.goForm') }}</el-button>
+        <el-button @click="goToModel">{{ t('bpm.init.goModel') }}</el-button>
       </div>
     </div>
   </ContentWrap>
@@ -28,6 +28,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useMessage } from '@/hooks/web/useMessage'
 import { useUserStore } from '@/store/modules/user'
 import { CategoryApi } from '@/api/bpm/category'
@@ -42,6 +43,8 @@ import {
 import { BpmModelFormType, BpmModelType } from '@/utils/constants'
 
 defineOptions({ name: 'BpmInitAttendance' })
+
+const { t } = useI18n()
 
 const message = useMessage()
 const router = useRouter()
@@ -80,7 +83,7 @@ function parseId(res: unknown): number {
 async function runInit() {
   const currentUserId = userStore.getUser?.id
   if (!currentUserId) {
-    message.error('请先登录，初始化需要当前用户作为流程管理员')
+    message.error(t('bpm.init.loginRequiredAsManager'))
     return
   }
   loading.value = true
@@ -88,9 +91,14 @@ async function runInit() {
   try {
     // 1) 分类：已存在则跳过
     const categories = await CategoryApi.getCategorySimpleList()
-    const hasAttendance = (categories || []).some((c: { code: string }) => c.code === ATTENDANCE_CATEGORY.code)
-    if (hasAttendance) {
-      log(`分类「${ATTENDANCE_CATEGORY.name}」已存在，跳过创建`)
+    const existingCat = (categories || []).find((c: { code: string }) => c.code === ATTENDANCE_CATEGORY.code) as { id: number; code: string } | undefined
+    if (existingCat) {
+      try {
+        await CategoryApi.updateCategory({ ...ATTENDANCE_CATEGORY, id: existingCat.id } as any)
+        log(`分类「${ATTENDANCE_CATEGORY.name}」已存在，已更新多语言字段`)
+      } catch (e: any) {
+        log(`分类「${ATTENDANCE_CATEGORY.name}」已存在，更新多语言失败：${e?.message ?? e}`)
+      }
     } else {
       await CategoryApi.createCategory(ATTENDANCE_CATEGORY as any)
       log(`已创建分类：${ATTENDANCE_CATEGORY.name}（code=${ATTENDANCE_CATEGORY.code}）`)
@@ -104,7 +112,13 @@ async function runInit() {
       const found = existingForms.find((f: { name: string }) => f.name === form.name)
       if (found) {
         formIds.push(found.id)
-        log(`表单「${form.name}」已存在，复用 id=${found.id}`)
+        // 更新表单字段（补全多语言）
+        try {
+          await FormApi.updateForm({ ...form, id: found.id } as FormApi.FormVO)
+          log(`表单「${form.name}」已存在，已更新字段多语言，id=${found.id}`)
+        } catch (e: any) {
+          log(`表单「${form.name}」已存在，更新字段失败：${e?.message ?? e}，复用 id=${found.id}`)
+        }
       } else {
         const res = await FormApi.createForm(form as FormApi.FormVO)
         const id = parseId(res)
@@ -120,7 +134,21 @@ async function runInit() {
       const meta = ATTENDANCE_MODELS[i]
       const existingId = existingByKey.get(meta.key)
       if (existingId != null) {
-        log(`流程模型「${meta.name}」（key=${meta.key}）已存在，跳过创建与发布`)
+        // 已存在：补全多语言字段
+        try {
+          await ModelApi.updateModel({
+            id: existingId,
+            name: meta.name,
+            description: `考勤-${meta.name}`,
+            nameI18n: (meta as any).nameI18n,
+            descriptionI18n: (meta as any).descriptionI18n,
+            type: BpmModelType.BPMN,
+            visible: true
+          } as any)
+          log(`流程模型「${meta.name}」（key=${meta.key}）已存在，已更新多语言字段`)
+        } catch (e: any) {
+          log(`更新多语言失败 ${meta.name}：${e?.message ?? e}`)
+        }
         continue
       }
       const formId = formIds[meta.formIndex]
@@ -160,10 +188,10 @@ async function runInit() {
         log(`发布失败 ${meta.name}：${e?.message ?? e}`)
       }
     }
-    message.success('考勤流程初始化完成')
+    message.success(t('bpm.init.attendance.success'))
   } catch (e: any) {
     log(`错误：${e?.message ?? String(e)}`)
-    message.error(e?.message ?? '初始化失败')
+    message.error(e?.message ?? t('bpm.init.initFailed'))
   } finally {
     loading.value = false
   }

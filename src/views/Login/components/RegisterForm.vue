@@ -41,7 +41,7 @@
         <el-form-item prop="nickname">
           <el-input
             v-model="registerData.registerForm.nickname"
-            placeholder="昵称"
+            :placeholder="t('pageLabels.p25124ed74c')"
             size="large"
             :prefix-icon="iconAvatar"
           />

@@ -1,24 +1,24 @@
 <template>
   <ContactDetailsHeader v-loading="loading" :contact="contact">
     <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', contact.id)">
-      编辑
+      {{ t('common.edit') }}
     </el-button>
     <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
-      转移
+      {{ t('crm.customer.detail.transfer') }}
     </el-button>
   </ContactDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane label="跟进记录">
+      <el-tab-pane :label="t('crm.customer.tabs.followUp')">
         <FollowUpList :biz-id="contactId" :biz-type="BizTypeEnum.CRM_CONTACT" />
       </el-tab-pane>
-      <el-tab-pane label="详细资料">
+      <el-tab-pane :label="t('crm.contact.profileTab')">
         <ContactDetailsInfo :contact="contact" />
       </el-tab-pane>
-      <el-tab-pane label="操作日志">
+      <el-tab-pane :label="t('crm.customer.tabs.operateLog')">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
-      <el-tab-pane label="团队成员">
+      <el-tab-pane :label="t('crm.customer.tabs.team')">
         <PermissionList
           ref="permissionListRef"
           :biz-id="contact.id!"
@@ -27,7 +27,7 @@
           @quit-team="close"
         />
       </el-tab-pane>
-      <el-tab-pane label="商机" lazy>
+      <el-tab-pane :label="t('crm.customer.tabs.business')" lazy>
         <BusinessList
           :biz-id="contact.id!"
           :biz-type="BizTypeEnum.CRM_CONTACT"
@@ -54,6 +54,10 @@ import { getOperateLogPage } from '@/api/crm/operateLog'
 import ContactForm from '@/views/crm/contact/ContactForm.vue'
 import CrmTransferForm from '@/views/crm/permission/components/TransferForm.vue'
 import FollowUpList from '@/views/crm/followup/index.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmContactDetail' })
 
@@ -111,7 +115,7 @@ const close = () => {
 const { params } = useRoute()
 onMounted(async () => {
   if (!params.id) {
-    message.warning('参数错误，联系人不能为空！')
+    message.warning(t('crm.contact.paramRequired'))
     close()
     return
   }

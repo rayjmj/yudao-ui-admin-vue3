@@ -36,7 +36,7 @@
         :disabled="!allProcessComplete"
         @click="handleComplete"
       >
-        完成
+        {{ t('pageLabels.p33246f6a5e') }}
       </el-button>
     </div>
   </div>
@@ -44,6 +44,10 @@
 
 <script setup lang="ts">
 import { KnowledgeSegmentApi } from '@/api/ai/knowledge/segment'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const props = defineProps({
   modelValue: {

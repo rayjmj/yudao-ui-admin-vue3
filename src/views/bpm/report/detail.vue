@@ -3,19 +3,19 @@
     <template v-if="report">
       <!-- 头部信息 -->
       <el-descriptions :column="3" border class="mb-20px">
-        <el-descriptions-item label="标题" :span="3">{{ report.title }}</el-descriptions-item>
-        <el-descriptions-item label="提交人">{{ report.userNickname || report.userId }}</el-descriptions-item>
-        <el-descriptions-item label="部门">{{ report.deptName || '-' }}</el-descriptions-item>
-        <el-descriptions-item label="汇报日期">{{ report.reportDate }}</el-descriptions-item>
-        <el-descriptions-item label="模板">
+        <el-descriptions-item :label="t('pageLabels.p748d7dc7e3')" :span="3">{{ report.title }}</el-descriptions-item>
+        <el-descriptions-item :label="t('pageLabels.p3c75f3646a')">{{ report.userNickname || report.userId }}</el-descriptions-item>
+        <el-descriptions-item :label="t('pageLabels.p91061a56c0')">{{ report.deptName || '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="t('pageLabels.p5a65077544')">{{ report.reportDate }}</el-descriptions-item>
+        <el-descriptions-item :label="t('pageLabels.p06d0f38dd2')">
           <el-tag size="small">{{ report.templateName || '-' }}</el-tag>
         </el-descriptions-item>
-        <el-descriptions-item label="状态">
+        <el-descriptions-item :label="t('pageLabels.p62e951a692')">
           <el-tag :type="report.status === 0 ? 'warning' : 'success'" size="small">
             {{ report.status === 0 ? '草稿' : '已提交' }}
           </el-tag>
         </el-descriptions-item>
-        <el-descriptions-item label="提交时间">{{ formatDate(report.createTime) }}</el-descriptions-item>
+        <el-descriptions-item :label="t('pageLabels.pe2ecfd6487')">{{ formatDate(report.createTime) }}</el-descriptions-item>
       </el-descriptions>
 
       <!-- 汇报内容 -->
@@ -99,17 +99,17 @@
         <div class="flex items-center">
           <el-input
             v-model="commentText"
-            placeholder="写评论..."
+            :placeholder="t('pageLabels.p79928dd922')"
             class="mr-10px"
             @keyup.enter="handleSendComment"
           />
           <el-button type="primary" :loading="submittingComment" @click="handleSendComment" :disabled="!commentText.trim()">
-            发送
+            {{ t('pageLabels.p1214d633a4') }}
           </el-button>
         </div>
       </el-card>
 
-      <el-button @click="router.back()">返回</el-button>
+      <el-button @click="router.back()">{{ t('pageLabels.p11d0241540') }}</el-button>
     </template>
   </ContentWrap>
 </template>
@@ -119,6 +119,10 @@ import { ReportApi, ReportVO } from '@/api/bpm/report/report'
 import { ReportTemplateApi, ReportTemplateVO } from '@/api/bpm/report/template'
 import { ReportCommentApi, ReportCommentVO } from '@/api/bpm/report/comment'
 import { formatDate } from '@/utils/formatTime'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'BpmReportDetail' })
 

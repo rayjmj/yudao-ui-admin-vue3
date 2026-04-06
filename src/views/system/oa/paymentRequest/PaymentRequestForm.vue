@@ -1,33 +1,33 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="600px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="付款类型" prop="paymentType">
-        <el-select v-model="formData.paymentType" placeholder="请选择">
-          <el-option label="采购款" :value="1" />
-          <el-option label="服务费" :value="2" />
-          <el-option label="租金" :value="3" />
-          <el-option label="其他" :value="4" />
+      <el-form-item :label="t('pageLabels.p3f339a6ee3')" prop="paymentType">
+        <el-select v-model="formData.paymentType" :placeholder="t('pageLabels.p382f4b5559')">
+          <el-option :label="t('pageLabels.p79db1bc77c')" :value="1" />
+          <el-option :label="t('pageLabels.p10f14ce56c')" :value="2" />
+          <el-option :label="t('pageLabels.p5f3d34a194')" :value="3" />
+          <el-option :label="t('pageLabels.p1a26edf94a')" :value="4" />
         </el-select>
       </el-form-item>
-      <el-form-item label="收款方" prop="payeeName">
-        <el-input v-model="formData.payeeName" placeholder="请输入收款方名称" />
+      <el-form-item :label="t('pageLabels.pe3c1d683ad')" prop="payeeName">
+        <el-input v-model="formData.payeeName" :placeholder="t('pageLabels.pdb8a19a596')" />
       </el-form-item>
-      <el-form-item label="收款银行" prop="payeeBank">
-        <el-input v-model="formData.payeeBank" placeholder="请输入收款银行" />
+      <el-form-item :label="t('pageLabels.p76712592bc')" prop="payeeBank">
+        <el-input v-model="formData.payeeBank" :placeholder="t('pageLabels.p754c3bfa10')" />
       </el-form-item>
-      <el-form-item label="收款账号" prop="payeeAccount">
-        <el-input v-model="formData.payeeAccount" placeholder="请输入收款账号" />
+      <el-form-item :label="t('pageLabels.p3e5fd432c9')" prop="payeeAccount">
+        <el-input v-model="formData.payeeAccount" :placeholder="t('pageLabels.p14f526076a')" />
       </el-form-item>
-      <el-form-item label="付款金额" prop="amount">
+      <el-form-item :label="t('pageLabels.pd890d302f7')" prop="amount">
         <el-input-number v-model="formData.amount" :precision="2" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item label="付款事由" prop="description">
-        <el-input type="textarea" v-model="formData.description" placeholder="请输入付款事由" :rows="3" />
+      <el-form-item :label="t('pageLabels.pc595b521b5')" prop="description">
+        <el-input type="textarea" v-model="formData.description" :placeholder="t('pageLabels.p720573336e')" :rows="3" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取 消</el-button>
-      <el-button type="primary" @click="submitForm" :disabled="formLoading">确 定</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button type="primary" @click="submitForm" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
     </template>
   </Dialog>
 </template>

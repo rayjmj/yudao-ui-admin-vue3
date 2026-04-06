@@ -19,39 +19,31 @@
         </el-col>
         <el-col :span="12">
           <el-form-item :label="t('crm.receivable.ownerUserName')" prop="ownerUserId">
-            <el-select
+            <GenericRemoteIdSelect
               v-model="formData.ownerUserId"
               :disabled="formType !== 'create'"
-              class="w-1/1"
-            >
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('crm.receivable.ownerUserName')"
+              :build-params="(kw) => ({ keyword: kw || undefined })"
+              :load-page="UserApi.getUserPage"
+              :load-one="UserApi.getUser"
+              :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item :label="t('crm.receivable.customerName')" prop="customerId">
-            <el-select
+            <GenericRemoteIdSelect
               v-model="formData.customerId"
               :disabled="formType !== 'create'"
-              class="w-1/1"
-              filterable
               :placeholder="t('crm.receivable.customerPlaceholder')"
-              @change="handleCustomerChange"
-            >
-              <el-option
-                v-for="item in customerList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="CustomerApi.getCustomerPage"
+              :load-one="CustomerApi.getCustomer"
+              :label-formatter="(c) => c.name"
+              @update:model-value="(v) => handleCustomerChange(v)"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -167,11 +159,11 @@ import * as UserApi from '@/api/system/user'
 import * as CustomerApi from '@/api/crm/customer'
 import * as ContractApi from '@/api/crm/contract'
 import { useUserStore } from '@/store/modules/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
-const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
@@ -192,7 +184,6 @@ const formRules = reactive({
   ]
 })
 const formRef = ref() // 表单 Ref
-const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 const contractList = ref<ContractApi.ContractVO[]>([]) // 合同列表
 const receivablePlanList = ref<ReceivablePlanApi.ReceivablePlanVO[]>([]) // 回款计划列表
 
@@ -218,10 +209,6 @@ const open = async (
       formLoading.value = false
     }
   }
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
-  // 获得客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
   // 默认新建时选中自己
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id
@@ -274,13 +261,14 @@ const resetForm = () => {
 }
 
 /** 处理切换客户 */
-const handleCustomerChange = async (customerId: number) => {
+const handleCustomerChange = async (customerId: number | undefined) => {
   // 重置合同编号
   formData.value.contractId = undefined
   // 获得合同列表
   if (customerId) {
-    contractList.value = []
     contractList.value = await ContractApi.getContractSimpleList(customerId)
+  } else {
+    contractList.value = []
   }
 }
 

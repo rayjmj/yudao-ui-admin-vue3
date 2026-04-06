@@ -11,21 +11,21 @@
       <div>
         <!-- 右上：按钮 -->
         <el-button @click="openForm('update', product.id)" v-hasPermi="['crm:product:update']">
-          编辑
+          {{ t('common.edit') }}
         </el-button>
       </div>
     </div>
   </div>
   <ContentWrap class="mt-10px">
     <el-descriptions :column="5" direction="vertical">
-      <el-descriptions-item label="产品类别">{{ product.categoryName }}</el-descriptions-item>
-      <el-descriptions-item label="产品单位">
+      <el-descriptions-item :label="t('crm.ui.product.detail.productDetailsHeader.lble62c64')">{{ product.categoryName }}</el-descriptions-item>
+      <el-descriptions-item :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')">
         <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="product.unit" />
       </el-descriptions-item>
-      <el-descriptions-item label="产品价格">
+      <el-descriptions-item :label="t('crm.ui.product.detail.productDetailsHeader.lbl2bb2c5')">
         {{ erpPriceInputFormatter(product.price) }} 元
       </el-descriptions-item>
-      <el-descriptions-item label="产品编码">{{ product.no }}</el-descriptions-item>
+      <el-descriptions-item :label="t('crm.ui.product.product.lblf986bd')">{{ product.no }}</el-descriptions-item>
     </el-descriptions>
   </ContentWrap>
   <!-- 表单弹窗：添加/修改 -->
@@ -36,6 +36,10 @@ import ProductForm from '@/views/crm/product/ProductForm.vue'
 import { DICT_TYPE } from '@/utils/dict'
 import { erpPriceInputFormatter } from '@/utils'
 import * as ProductApi from '@/api/crm/product'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 操作修改
 const formRef = ref()

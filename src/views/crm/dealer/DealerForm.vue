@@ -1,71 +1,74 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="110px" v-loading="formLoading">
-      <el-form-item label="经销商名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入经销商名称" />
+      <el-form-item :label="t('crm.dealer.name')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('crm.dealer.namePlaceholder')" />
       </el-form-item>
-      <el-form-item label="经销商编号" prop="dealerNo">
-        <el-input v-model="formData.dealerNo" placeholder="请输入经销商编号" />
+      <el-form-item :label="t('crm.dealer.dealerNo')" prop="dealerNo">
+        <el-input v-model="formData.dealerNo" :placeholder="t('crm.dealer.dealerNoPlaceholder')" />
       </el-form-item>
-      <el-form-item label="级别" prop="level">
+      <el-form-item :label="t('crm.dealer.level')" prop="level">
         <el-radio-group v-model="formData.level">
-          <el-radio :value="1">总代</el-radio>
-          <el-radio :value="2">省代</el-radio>
-          <el-radio :value="3">市代</el-radio>
+          <el-radio v-for="dict in getIntDictOptions(DICT_TYPE.CRM_DEALER_LEVEL)" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="上级经销商" prop="parentId">
-        <el-select v-model="formData.parentId" placeholder="请选择上级经销商" filterable clearable class="!w-1/1">
-          <el-option v-for="d in dealerList" :key="d.id" :label="d.name" :value="d.id" />
-        </el-select>
+      <el-form-item :label="t('crm.dealer.parentDealer')" prop="parentId">
+        <GenericRemoteIdSelect
+          v-model="formData.parentId"
+          :placeholder="t('crm.dealer.parentDealerPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="DealerApi.getDealerPage"
+          :load-one="DealerApi.getDealer"
+          :label-formatter="(d) => `${d.name}（${d.dealerNo}）`"
+        />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="联系人" prop="contactPerson">
-            <el-input v-model="formData.contactPerson" placeholder="请输入联系人" />
+          <el-form-item :label="t('crm.dealer.contactPerson')" prop="contactPerson">
+            <el-input v-model="formData.contactPerson" :placeholder="t('crm.dealer.contactPersonPlaceholder')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="手机" prop="mobile">
-            <el-input v-model="formData.mobile" placeholder="请输入手机" />
+          <el-form-item :label="t('crm.dealer.mobile')" prop="mobile">
+            <el-input v-model="formData.mobile" :placeholder="t('crm.dealer.mobilePlaceholder')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="许可证号" prop="licenseNo">
-            <el-input v-model="formData.licenseNo" placeholder="请输入经营许可证号" />
+          <el-form-item :label="t('crm.dealer.licenseNo')" prop="licenseNo">
+            <el-input v-model="formData.licenseNo" :placeholder="t('crm.dealer.licenseNoPlaceholder')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="许可证到期" prop="licenseExpireDate">
-            <el-date-picker v-model="formData.licenseExpireDate" type="date" value-format="YYYY-MM-DD" placeholder="请选择" class="!w-1/1" />
+          <el-form-item :label="t('crm.dealer.licenseExpireDate')" prop="licenseExpireDate">
+            <el-date-picker v-model="formData.licenseExpireDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('crm.dealer.licenseExpireDatePlaceholder')" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="授权区域" prop="regionIds">
-        <el-input v-model="formData.regionIds" placeholder="请输入授权区域（JSON数组）" />
+      <el-form-item :label="t('crm.dealer.regionIds')" prop="regionIds">
+        <el-input v-model="formData.regionIds" :placeholder="t('crm.dealer.regionIdsPlaceholder')" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('common.status')" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio :value="0">正常</el-radio>
-          <el-radio :value="1">冻结</el-radio>
-          <el-radio :value="2">终止</el-radio>
+          <el-radio v-for="dict in getIntDictOptions(DICT_TYPE.CRM_DEALER_STATUS)" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
+      <el-form-item :label="t('common.remark')" prop="remark">
+        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.dealer.remarkPlaceholder')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
 import { DealerApi, DealerVO } from '@/api/crm/dealer'
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 defineOptions({ name: 'DealerForm' })
 
@@ -82,19 +85,17 @@ const formData = ref({
   licenseNo: undefined, licenseExpireDate: undefined, status: 0, remark: undefined
 })
 const formRules = reactive({
-  name: [{ required: true, message: '经销商名称不能为空', trigger: 'blur' }],
-  dealerNo: [{ required: true, message: '经销商编号不能为空', trigger: 'blur' }],
-  level: [{ required: true, message: '级别不能为空', trigger: 'change' }]
+  name: [{ required: true, message: t('crm.dealer.form.nameRequired'), trigger: 'blur' }],
+  dealerNo: [{ required: true, message: t('crm.dealer.form.dealerNoRequired'), trigger: 'blur' }],
+  level: [{ required: true, message: t('crm.dealer.form.levelRequired'), trigger: 'change' }]
 })
 const formRef = ref()
-const dealerList = ref<any[]>([])
 
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
-  try { dealerList.value = await DealerApi.getDealerSimpleList() } catch {}
   if (id) {
     formLoading.value = true
     try { formData.value = await DealerApi.getDealer(id) } finally { formLoading.value = false }

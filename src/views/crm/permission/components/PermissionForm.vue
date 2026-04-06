@@ -7,17 +7,17 @@
       :rules="formRules"
       label-width="100px"
     >
-      <el-form-item v-if="formType === 'create'" label="选择人员" prop="userId">
-        <el-select v-model="formData.userId">
-          <el-option
-            v-for="item in userOptions"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+      <el-form-item v-if="formType === 'create'" :label="t('crm.teamPermission.selectUser')" prop="userId">
+        <GenericRemoteIdSelect
+          v-model="formData.userId"
+          :placeholder="t('crm.teamPermission.userSearchPlaceholder')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
-      <el-form-item label="权限级别" prop="level">
+      <el-form-item :label="t('crm.teamPermission.permissionLevel')" prop="level">
         <el-radio-group v-model="formData.level">
           <template
             v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PERMISSION_LEVEL)"
@@ -31,23 +31,24 @@
       </el-form-item>
       <el-form-item
         v-if="formType === 'create' && formData.bizType === BizTypeEnum.CRM_CUSTOMER"
-        label="同时添加至"
+        :label="t('crm.teamPermission.alsoAddTo')"
       >
         <el-checkbox-group v-model="formData.toBizTypes">
-          <el-checkbox :value="BizTypeEnum.CRM_CONTACT">联系人</el-checkbox>
-          <el-checkbox :value="BizTypeEnum.CRM_BUSINESS">商机</el-checkbox>
-          <el-checkbox :value="BizTypeEnum.CRM_CONTRACT">合同</el-checkbox>
+          <el-checkbox :value="BizTypeEnum.CRM_CONTACT">{{ t('crm.teamPermission.bizContact') }}</el-checkbox>
+          <el-checkbox :value="BizTypeEnum.CRM_BUSINESS">{{ t('crm.teamPermission.bizBusiness') }}</el-checkbox>
+          <el-checkbox :value="BizTypeEnum.CRM_CONTRACT">{{ t('crm.teamPermission.bizContract') }}</el-checkbox>
         </el-checkbox-group>
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
 <script lang="ts" setup>
 import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import * as PermissionApi from '@/api/crm/permission'
 import { BizTypeEnum, PermissionLevelEnum } from '@/api/crm/permission'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
@@ -61,18 +62,18 @@ const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
 const formType = ref('') // 表单的类型：create - 新增；update - 修改
-const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const formData = ref<PermissionApi.PermissionVO>({} as PermissionApi.PermissionVO)
-const formRules = reactive({
-  userId: [{ required: true, message: '人员不能为空', trigger: 'blur' }],
-  level: [{ required: true, message: '权限级别不能为空', trigger: 'blur' }]
-})
+const formRules = computed(() => ({
+  userId: [{ required: true, message: t('crm.teamPermission.rules.userRequired'), trigger: 'blur' }],
+  level: [{ required: true, message: t('crm.teamPermission.rules.levelRequired'), trigger: 'blur' }]
+}))
 const formRef = ref() // 表单 Ref
 
 /** 打开弹窗 */
 const open = async (type: 'create' | 'update', bizType: number, bizId: number, ids?: number[]) => {
   dialogVisible.value = true
-  dialogTitle.value = t('action.' + type) + '团队成员'
+  dialogTitle.value =
+    type === 'create' ? t('crm.teamPermission.dialogTitleCreate') : t('crm.teamPermission.dialogTitleUpdate')
   formType.value = type
   resetForm(bizType, bizId)
   // 修改时，设置数据
@@ -89,7 +90,8 @@ const open0 = async (
   level: number
 ) => {
   dialogVisible.value = true
-  dialogTitle.value = t('action.' + type) + '团队成员'
+  dialogTitle.value =
+    type === 'create' ? t('crm.teamPermission.dialogTitleCreate') : t('crm.teamPermission.dialogTitleUpdate')
   formType.value = type
   resetForm(bizType, bizId)
   // 修改时，设置数据
@@ -130,8 +132,4 @@ const resetForm = (bizType: number, bizId: number) => {
   formData.value = {} as PermissionApi.PermissionVO
   formData.value = { ...formData.value, bizType, bizId }
 }
-onMounted(async () => {
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
-})
 </script>

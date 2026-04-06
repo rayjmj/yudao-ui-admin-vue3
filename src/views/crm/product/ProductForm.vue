@@ -9,43 +9,39 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="产品名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入产品名称" />
+          <el-form-item :label="t('crm.ui.business.components.businessProduct.lblac7995')" prop="name">
+            <el-input v-model="formData.name" :placeholder="t('crm.ui.product.product.lble9ae08')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="负责人" prop="ownerUserId">
-            <el-select
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserId">
+            <GenericRemoteIdSelect
               v-model="formData.ownerUserId"
-              placeholder="请选择负责人"
-              :disabled="formData.id"
-              class="w-1/1"
-            >
-              <el-option
-                v-for="user in userList"
-                :key="user.id"
-                :label="user.nickname"
-                :value="user.id"
-              />
-            </el-select>
+              :placeholder="t('crm.ui.business.business.lbl882e62')"
+              :disabled="!!formData.id"
+              :build-params="(kw) => ({ keyword: kw || undefined })"
+              :load-page="UserApi.getUserPage"
+              :load-one="UserApi.getUser"
+              :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="产品类型" prop="categoryId">
+          <el-form-item :label="t('crm.ui.product.product.lblf01571')" prop="categoryId">
             <el-cascader
               v-model="formData.categoryId"
               :options="productCategoryList"
               :props="defaultProps"
               class="w-1/1"
               clearable
-              placeholder="请选择产品类型"
+              :placeholder="t('crm.ui.product.product.lbl803c40')"
               filterable
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="产品单位" prop="unit">
-            <el-select v-model="formData.unit" class="w-1/1" placeholder="请选择单位">
+          <el-form-item :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')" prop="unit">
+            <el-select v-model="formData.unit" class="w-1/1" :placeholder="t('crm.ui.product.product.lbl23126c')">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_UNIT)"
                 :key="dict.value"
@@ -56,15 +52,15 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="产品编码" prop="no">
-            <el-input v-model="formData.no" placeholder="请输入产品编码" />
+          <el-form-item :label="t('crm.ui.product.product.lblf986bd')" prop="no">
+            <el-input v-model="formData.no" :placeholder="t('crm.ui.product.product.lbl5c0508')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="价格" prop="price">
+          <el-form-item :label="t('crm.ui.product.product.lbl2d28a1')" prop="price">
             <el-input-number
               v-model="formData.price"
-              placeholder="请输入价格"
+              :placeholder="t('crm.ui.product.product.lblaa542f')"
               :min="0"
               :precision="2"
               :step="0.1"
@@ -73,13 +69,13 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="产品描述" prop="description">
-            <el-input v-model="formData.description" placeholder="请输入产品描述" />
+          <el-form-item :label="t('crm.ui.product.product.lbl7006cd')" prop="description">
+            <el-input v-model="formData.description" :placeholder="t('crm.ui.product.product.lbl8ca8fc')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="上架状态" prop="status">
-            <el-select v-model="formData.status" placeholder="请选择状态" class="w-1/1">
+          <el-form-item :label="t('crm.ui.product.product.lbl46e9d2')" prop="status">
+            <el-select v-model="formData.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_STATUS)"
                 :key="dict.value"
@@ -92,8 +88,8 @@
       </el-row>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -102,8 +98,9 @@ import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import * as ProductApi from '@/api/crm/product'
 import * as ProductCategoryApi from '@/api/crm/product/category'
 import { defaultProps, handleTree } from '@/utils/tree'
-import { getSimpleUserList, UserVO } from '@/api/system/user'
+import * as UserApi from '@/api/system/user'
 import { useUserStore } from '@/store/modules/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 defineOptions({ name: 'CrmProductForm' })
 
@@ -201,12 +198,8 @@ const resetForm = () => {
 
 /** 初始化 */
 const productCategoryList = ref<any[]>([]) // 产品分类树
-const userList = ref<UserVO[]>([]) // 系统用户
 onMounted(async () => {
-  // 产品分类树
   const data = await ProductCategoryApi.getProductCategoryList({})
   productCategoryList.value = handleTree(data, 'id', 'parentId')
-  // 系统用户列表
-  userList.value = await getSimpleUserList()
 })
 </script>

@@ -110,7 +110,7 @@
         </el-table>
       </div>
       <template #footer>
-        <el-button @click="permissionDialogVisible = false">关闭</el-button>
+        <el-button @click="permissionDialogVisible = false">{{ t('pageLabels.p6c14bd7f6f') }}</el-button>
       </template>
     </Dialog>
 

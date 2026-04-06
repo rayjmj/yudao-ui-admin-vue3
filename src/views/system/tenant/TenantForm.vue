@@ -7,11 +7,11 @@
       :rules="formRules"
       label-width="80px"
     >
-      <el-form-item label="租户名" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入租户名" />
+      <el-form-item :label="t('pageLabels.pdca5b241f0')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.pc73394f625')" />
       </el-form-item>
-      <el-form-item label="租户套餐" prop="packageId">
-        <el-select v-model="formData.packageId" clearable placeholder="请选择租户套餐">
+      <el-form-item :label="t('pageLabels.p4c33ed7522')" prop="packageId">
+        <el-select v-model="formData.packageId" clearable :placeholder="t('pageLabels.pb9bedc4db0')">
           <el-option
             v-for="item in packageList"
             :key="item.id"
@@ -20,48 +20,48 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="联系人" prop="contactName">
-        <el-input v-model="formData.contactName" placeholder="请输入联系人" />
+      <el-form-item :label="t('pageLabels.p2425bd4bc1')" prop="contactName">
+        <el-input v-model="formData.contactName" :placeholder="t('pageLabels.p9feabe27d2')" />
       </el-form-item>
-      <el-form-item label="联系手机" prop="contactMobile">
-        <el-input v-model="formData.contactMobile" placeholder="请输入联系手机" />
+      <el-form-item :label="t('pageLabels.pef5dfe34f2')" prop="contactMobile">
+        <el-input v-model="formData.contactMobile" :placeholder="t('pageLabels.pfd2166a99d')" />
       </el-form-item>
-      <el-form-item v-if="formData.id === undefined" label="用户名称" prop="username">
-        <el-input v-model="formData.username" placeholder="请输入用户名称" />
+      <el-form-item v-if="formData.id === undefined" :label="t('pageLabels.pa311ed747b')" prop="username">
+        <el-input v-model="formData.username" :placeholder="t('pageLabels.p15762992aa')" />
       </el-form-item>
-      <el-form-item v-if="formData.id === undefined" label="用户密码" prop="password">
+      <el-form-item v-if="formData.id === undefined" :label="t('pageLabels.p407b6795fb')" prop="password">
         <el-input
           v-model="formData.password"
-          placeholder="请输入用户密码"
+          :placeholder="t('pageLabels.p323dd2f78a')"
           show-password
           type="password"
         />
       </el-form-item>
-      <el-form-item label="账号额度" prop="accountCount">
+      <el-form-item :label="t('pageLabels.p6a558db68f')" prop="accountCount">
         <el-input-number
           v-model="formData.accountCount"
           :min="0"
           controls-position="right"
-          placeholder="请输入账号额度"
+          :placeholder="t('pageLabels.pdfd692f866')"
         />
       </el-form-item>
-      <el-form-item label="过期时间" prop="expireTime">
+      <el-form-item :label="t('pageLabels.p27aefecf0f')" prop="expireTime">
         <el-date-picker
           v-model="formData.expireTime"
           clearable
-          placeholder="请选择过期时间"
+          :placeholder="t('pageLabels.p7bbb2185b0')"
           type="date"
           value-format="x"
         />
       </el-form-item>
-      <el-form-item label="绑定域名" prop="websites">
+      <el-form-item :label="t('pageLabels.p8ff160eda5')" prop="websites">
         <el-input-tag
           v-model="formData.websites"
-          placeholder="请输入绑定域名，按回车添加"
+          :placeholder="t('pageLabels.p32c9e05ded')"
           class="w-full"
         />
       </el-form-item>
-      <el-form-item label="租户状态" prop="status">
+      <el-form-item :label="t('pageLabels.p5f511c7751')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -74,8 +74,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

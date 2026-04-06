@@ -8,7 +8,7 @@
         <!-- 左侧标题 -->
         <div class="w-200px flex items-center overflow-hidden">
           <Icon icon="ep:arrow-left" class="cursor-pointer flex-shrink-0" @click="handleBack" />
-          <span class="ml-10px text-16px truncate" :title="formData.name || '创建流程'">
+          <span class="ml-10px text-16px truncate" ::title="t('pageLabels.pbd73afe29b')">
             {{ formData.name || '创建流程' }}
           </span>
         </div>
@@ -45,7 +45,7 @@
         <!-- 右侧按钮 -->
         <div class="w-200px flex items-center justify-end gap-2">
           <el-button v-if="actionType === 'update'" type="success" @click="handleDeploy">
-            发 布
+            {{ t('pageLabels.p16c105e450') }}
           </el-button>
           <el-button type="primary" @click="handleSave">
             <span v-if="actionType === 'definition'">恢 复</span>
@@ -61,7 +61,6 @@
           <BasicInfo
             v-model="formData"
             :categoryList="categoryList"
-            :userList="userList"
             :deptList="deptList"
             ref="basicInfoRef"
           />
@@ -92,7 +91,6 @@ import { useUserStoreWithOut } from '@/store/modules/user'
 import * as ModelApi from '@/api/bpm/model'
 import * as FormApi from '@/api/bpm/form'
 import { CategoryApi, CategoryVO } from '@/api/bpm/category'
-import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
 import * as DefinitionApi from '@/api/bpm/definition'
 import { BpmModelFormType, BpmModelType, BpmAutoApproveType } from '@/utils/constants'
@@ -101,6 +99,10 @@ import FormDesign from './FormDesign.vue'
 import ProcessDesign from './ProcessDesign.vue'
 import ExtraSettings from './ExtraSettings.vue'
 import { useTagsView } from '@/hooks/web/useTagsView'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const router = useRouter()
 const { delView } = useTagsViewStore() // 视图操作
@@ -191,7 +193,6 @@ provide('modelData', formData)
 // 数据列表
 const formList = ref([])
 const categoryList = ref<CategoryVO[]>([])
-const userList = ref<UserApi.UserVO[]>([])
 const deptList = ref<DeptApi.DeptVO[]>([])
 
 /** 初始化数据 */
@@ -246,8 +247,6 @@ const initData = async () => {
   formList.value = await FormApi.getFormSimpleList()
   // 获取分类列表
   categoryList.value = await CategoryApi.getCategorySimpleList()
-  // 获取用户列表
-  userList.value = await UserApi.getSimpleUserList()
   // 获取部门列表
   deptList.value = await DeptApi.getSimpleDeptList()
 

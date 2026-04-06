@@ -119,6 +119,10 @@ import { PromotionSeckillProperty } from './config'
 import * as ProductSpuApi from '@/api/mall/product/spu'
 import * as SeckillActivityApi from '@/api/mall/promotion/seckill/seckillActivity'
 import { fenToYuan } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 秒杀卡片 */
 defineOptions({ name: 'PromotionSeckill' })

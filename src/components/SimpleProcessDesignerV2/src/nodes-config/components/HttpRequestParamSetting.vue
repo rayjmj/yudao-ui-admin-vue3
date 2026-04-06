@@ -1,5 +1,5 @@
 <template>
-  <el-form-item label-position="top" label="请求头">
+  <el-form-item label-position="top" :label="t('pageLabels.p7cabf2e2bd')">
     <div class="flex pb-4" v-for="(item, index) in props.header" :key="index">
       <div class="mr-2">
         <el-form-item
@@ -68,10 +68,10 @@
       </div>
     </div>
     <el-button type="primary" text @click="addHttpRequestParam(props.header)">
-      <Icon icon="ep:plus" class="mr-5px" />添加一行
+      <Icon icon="ep:plus" class="mr-5px" />{{ t('pageLabels.p1853048489') }}
     </el-button>
   </el-form-item>
-  <el-form-item label-position="top" label="请求体">
+  <el-form-item label-position="top" :label="t('pageLabels.pa526db39fb')">
     <div class="flex pb-4" v-for="(item, index) in props.body" :key="index">
       <div class="mr-2">
         <el-form-item
@@ -140,7 +140,7 @@
       </div>
     </div>
     <el-button type="primary" text @click="addHttpRequestParam(props.body)">
-      <Icon icon="ep:plus" class="mr-5px" />添加一行
+      <Icon icon="ep:plus" class="mr-5px" />{{ t('pageLabels.p1853048489') }}
     </el-button>
   </el-form-item>
 </template>
@@ -151,6 +151,10 @@ import {
   BpmHttpRequestParamTypeEnum
 } from '../../consts'
 import { useFormFieldsAndStartUser } from '../../node'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({
   name: 'HttpRequestParamSetting'
 })

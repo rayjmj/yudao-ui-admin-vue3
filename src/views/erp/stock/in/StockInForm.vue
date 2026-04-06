@@ -10,51 +10,47 @@
     >
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item label="入库单号" prop="no">
-            <el-input disabled v-model="formData.no" placeholder="保存时自动生成" />
+          <el-form-item :label="t('erp.ui.stock.in.stockIn.lbl7da274')" prop="no">
+            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.lbla47d06')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="入库时间" prop="inTime">
+          <el-form-item :label="t('erp.ui.stock.in.stockIn.lblec8713')" prop="inTime">
             <el-date-picker
               v-model="formData.inTime"
               type="date"
               value-format="x"
-              placeholder="选择入库时间"
+              :placeholder="t('erp.ui.stock.in.stockIn.lblfbdf62')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="供应商" prop="supplierId">
-            <el-select
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lbl9eb0f0')" prop="supplierId">
+            <GenericRemoteIdSelect
               v-model="formData.supplierId"
-              clearable
-              filterable
-              placeholder="请选择供应商"
               class="!w-1/1"
-            >
-              <el-option
-                v-for="item in supplierList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('erp.ui.finance.payment.financePayment.lble8d5df')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="SupplierApi.getSupplierPage"
+              :load-one="SupplierApi.getSupplier"
+              :label-formatter="(s) => s.name"
+              :disabled="disabled"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="16">
-          <el-form-item label="备注" prop="remark">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
             <el-input
               type="textarea"
               v-model="formData.remark"
               :rows="1"
-              placeholder="请输入备注"
+              :placeholder="t('crm.ui.business.business.lbl09d957')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="附件" prop="fileUrl">
+          <el-form-item :label="t('crm.ui.followup.list.lblfe6c41')" prop="fileUrl">
             <UploadFile :is-show-tip="false" v-model="formData.fileUrl" :limit="1" />
           </el-form-item>
         </el-col>
@@ -63,23 +59,24 @@
     <!-- 子表的表单 -->
     <ContentWrap>
       <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-        <el-tab-pane label="入库产品清单" name="item">
+        <el-tab-pane :label="t('erp.ui.stock.in.stockIn.lblc542aa')" name="item">
           <StockInItemForm ref="itemFormRef" :items="formData.items" :disabled="disabled" />
         </el-tab-pane>
       </el-tabs>
     </ContentWrap>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading" v-if="!disabled">
-        确 定
+        {{ t('common.ok') }}
       </el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
 <script setup lang="ts">
 import { StockInApi, StockInVO } from '@/api/erp/stock/in'
 import StockInItemForm from './components/StockInItemForm.vue'
-import { SupplierApi, SupplierVO } from '@/api/erp/purchase/supplier'
+import { SupplierApi } from '@/api/erp/purchase/supplier'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 /** ERP 其它入库单 表单 */
 defineOptions({ name: 'StockInForm' })
@@ -104,8 +101,6 @@ const formRules = reactive({
 })
 const disabled = computed(() => formType.value === 'detail')
 const formRef = ref() // 表单 Ref
-const supplierList = ref<SupplierVO[]>([]) // 供应商列表
-
 /** 子表的表单 */
 const subTabsName = ref('item')
 const itemFormRef = ref()
@@ -125,8 +120,6 @@ const open = async (type: string, id?: number) => {
       formLoading.value = false
     }
   }
-  // 加载供应商列表
-  supplierList.value = await SupplierApi.getSupplierSimpleList()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 

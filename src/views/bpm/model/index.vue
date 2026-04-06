@@ -7,7 +7,7 @@
 v-if="!isCategorySorting" class="-mb-15px flex mr-10px" :model="queryParams" ref="queryFormRef"
         :inline="true" label-width="68px" @submit.prevent>
         <el-form-item prop="name" class="ml-auto">
-          <el-input v-model="queryParams.name" placeholder="搜索流程" clearable @keyup.enter="handleQuery" class="!w-240px">
+          <el-input v-model="queryParams.name" :placeholder="t('pageLabels.pd2bc9ad1fc')" clearable @keyup.enter="handleQuery" class="!w-240px">
             <template #prefix>
               <Icon icon="ep:search" class="mx-10px" />
             </template>
@@ -16,7 +16,7 @@ v-if="!isCategorySorting" class="-mb-15px flex mr-10px" :model="queryParams" ref
         <!-- 右上角：新建模型、更多操作 -->
         <el-form-item>
           <el-button type="primary" @click="openForm('create')" v-hasPermi="['bpm:model:create']">
-            <Icon icon="ep:plus" class="mr-5px" /> 新建模型
+            <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p8a5343350f') }}
           </el-button>
         </el-form-item>
         <el-form-item>
@@ -40,8 +40,8 @@ v-if="!isCategorySorting" class="-mb-15px flex mr-10px" :model="queryParams" ref
         </el-form-item>
       </el-form>
       <div class="mr-20px" v-else>
-        <el-button @click="handleCategorySortCancel"> 取 消 </el-button>
-        <el-button type="primary" @click="handleCategorySortSubmit"> 保存排序 </el-button>
+        <el-button @click="handleCategorySortCancel"> {{ t('pageLabels.pd54aeadcbe') }} </el-button>
+        <el-button type="primary" @click="handleCategorySortSubmit"> {{ t('pageLabels.pec5c240e4a') }} </el-button>
       </div>
     </div>
 
@@ -67,7 +67,7 @@ v-if="!isCategorySorting" class="-mb-15px flex mr-10px" :model="queryParams" ref
   <!-- 表单弹窗：添加分类 -->
   <CategoryForm ref="categoryFormRef" @success="getList" />
   <!-- 弹窗：表单详情 -->
-  <Dialog title="表单详情" v-model="formDetailVisible" width="800">
+  <Dialog :title="t('pageLabels.pa69e761cd4')" v-model="formDetailVisible" width="800">
     <form-create :rule="formDetailPreview.rule" :option="formDetailPreview.option" />
   </Dialog>
 </template>
@@ -79,6 +79,10 @@ import * as ModelApi from '@/api/bpm/model'
 import CategoryForm from '../category/CategoryForm.vue'
 import { cloneDeep } from 'lodash-es'
 import CategoryDraggableModel from './CategoryDraggableModel.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'BpmModel' })
 

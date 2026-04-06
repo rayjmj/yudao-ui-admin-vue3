@@ -8,19 +8,19 @@
       :inline="true"
       label-width="100px"
     >
-      <el-form-item label="接收邮箱" prop="toMail">
+      <el-form-item :label="t('pageLabels.p3f7dab4fd7')" prop="toMail">
         <el-input
           v-model="queryParams.toMail"
-          placeholder="请输入接收邮箱"
+          :placeholder="t('pageLabels.p684e4bf305')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="邮箱账号" prop="accountId">
+      <el-form-item :label="t('pageLabels.pfa8cbad280')" prop="accountId">
         <el-select
           v-model="queryParams.accountId"
-          placeholder="请选择邮箱账号"
+          :placeholder="t('pageLabels.p99effe1332')"
           clearable
           class="!w-240px"
         >
@@ -32,19 +32,19 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模板编号" prop="templateId">
+      <el-form-item :label="t('pageLabels.p3fa1ce0605')" prop="templateId">
         <el-input
           v-model="queryParams.templateId"
-          placeholder="请输入模板编号"
+          :placeholder="t('pageLabels.p52848084e7')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="发送状态" prop="sendStatus">
+      <el-form-item :label="t('pageLabels.p9fa54101d1')" prop="sendStatus">
         <el-select
           v-model="queryParams.sendStatus"
-          placeholder="请选择发送状态"
+          :placeholder="t('pageLabels.pcd9518bdc5')"
           clearable
           class="!w-240px"
         >
@@ -56,19 +56,19 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="用户编号" prop="userId">
+      <el-form-item :label="t('pageLabels.pec750ef6f4')" prop="userId">
         <el-input
           v-model="queryParams.userId"
-          placeholder="请输入用户编号"
+          :placeholder="t('pageLabels.pb719fb8aa0')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="用户类型" prop="userType">
+      <el-form-item :label="t('pageLabels.p31ab92d142')" prop="userType">
         <el-select
           v-model="queryParams.userType"
-          placeholder="请选择用户类型"
+          :placeholder="t('pageLabels.p8d91841edd')"
           clearable
           class="!w-240px"
         >
@@ -80,13 +80,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="发送时间" prop="sendTime">
+      <el-form-item :label="t('pageLabels.p98c64dd619')" prop="sendTime">
         <el-date-picker
           v-model="queryParams.sendTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-:placeholder="t('pageLabels.p1f29196891')"
+          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
           class="!w-240px"
         />
       </el-form-item>
@@ -100,7 +100,7 @@
           :loading="exportLoading"
           v-hasPermi="['system:mail-log:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('pageLabels.p188896795f') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -109,15 +109,15 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="编号" align="center" prop="id" />
+      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" />
       <el-table-column
-        label="发送时间"
+        :label="t('pageLabels.p98c64dd619')"
         align="center"
         prop="sendTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column label="接收用户" align="center" width="150">
+      <el-table-column :label="t('pageLabels.p2f35bf7f1e')" align="center" width="150">
         <template #default="scope">
           <div v-if="scope.row.userType && scope.row.userId">
             <dict-tag :type="DICT_TYPE.USER_TYPE" :value="scope.row.userType" />
@@ -126,7 +126,7 @@
           <div v-else>-</div>
         </template>
       </el-table-column>
-      <el-table-column label="接收信息" align="center" width="300">
+      <el-table-column :label="t('pageLabels.p8304cbc53f')" align="center" width="300">
         <template #default="scope">
           <div class="text-left">
             <div v-if="scope.row.toMails && scope.row.toMails.length > 0">
@@ -150,19 +150,19 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="邮件标题" align="center" prop="templateTitle" width="200" />
-      <el-table-column label="发送状态" align="center" width="120">
+      <el-table-column :label="t('pageLabels.pb74ef817d0')" align="center" prop="templateTitle" width="200" />
+      <el-table-column :label="t('pageLabels.p9fa54101d1')" align="center" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_MAIL_SEND_STATUS" :value="scope.row.sendStatus" />
         </template>
       </el-table-column>
-      <el-table-column label="邮箱账号" align="center" width="200">
+      <el-table-column :label="t('pageLabels.pfa8cbad280')" align="center" width="200">
         <template #default="scope">
           {{ getAccountMail(scope.row.accountId) }}
         </template>
       </el-table-column>
-      <el-table-column label="模板编号" align="center" prop="templateId" />
-      <el-table-column label="操作" align="center" fixed="right" class-name="fixed-width">
+      <el-table-column :label="t('pageLabels.p3fa1ce0605')" align="center" prop="templateId" />
+      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" fixed="right" class-name="fixed-width">
         <template #default="scope">
           <el-button
             link
@@ -170,7 +170,7 @@
             @click="openDetail(scope.row)"
             v-hasPermi="['system:mail-log:query']"
           >
-            详情
+            {{ t('pageLabels.p4f55ee1e68') }}
           </el-button>
         </template>
       </el-table-column>

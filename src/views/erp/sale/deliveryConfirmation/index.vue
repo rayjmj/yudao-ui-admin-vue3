@@ -1,50 +1,50 @@
 <template>
   <ContentWrap>
-    <el-form ref="queryFormRef" :inline="true" :model="queryParams" class="-mb-15px" label-width="80px">
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" class="!w-200px" clearable placeholder="请选择">
-          <el-option label="待签收" :value="0" />
-          <el-option label="已签收" :value="1" />
-          <el-option label="已过期" :value="2" />
+    <el-form ref="queryFormRef" :inline="true" :model="queryParams" class="-mb-15px" label-width="68px">
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="queryParams.status" class="!w-200px" clearable :placeholder="t('common.selectText')">
+          <el-option :label="t('erp.ui.sale.deliveryConfirmation.list.lblafbc1c')" :value="0" />
+          <el-option :label="t('erp.ui.sale.deliveryConfirmation.list.lblb94d24')" :value="1" />
+          <el-option :label="t('crm.ui.compliance.dealerQualification.list.lbl374f76')" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon class="mr-5px" icon="ep:search" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon class="mr-5px" icon="ep:refresh" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon class="mr-5px" icon="ep:search" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon class="mr-5px" icon="ep:refresh" /> {{ t('common.reset') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" label="签收单号" prop="confirmationNo" width="180" />
-      <el-table-column align="center" label="出库单ID" prop="saleOutId" width="100" />
-      <el-table-column align="center" label="客户ID" prop="customerId" width="100" />
-      <el-table-column align="center" label="签收方式" prop="confirmMethod" width="120">
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lblc93332')" prop="confirmationNo" width="180" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.iD')" prop="saleOutId" width="100" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.iD2')" prop="customerId" width="100" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lbl80f837')" prop="confirmMethod" width="120">
         <template #default="{ row }">
           {{ row.confirmMethod === 1 ? 'H5签收' : row.confirmMethod === 2 ? '销售代确认' : '-' }}
         </template>
       </el-table-column>
-      <el-table-column align="center" label="签收人" prop="signerName" width="100" />
-      <el-table-column align="center" label="签收时间" prop="confirmTime" width="180" />
-      <el-table-column align="center" label="账期天数" prop="creditTermDays" width="100" />
-      <el-table-column align="center" label="应收日期" prop="dueDate" width="120" />
-      <el-table-column align="center" label="状态" prop="status" width="100">
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lbl5b951a')" prop="signerName" width="100" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lblb5ca59')" prop="confirmTime" width="180" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lbl213085')" prop="creditTermDays" width="100" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lble836eb')" prop="dueDate" width="120" />
+      <el-table-column align="center" :label="t('common.status')" prop="status" width="100">
         <template #default="{ row }">
           <el-tag :type="statusTagType[row.status]">{{ statusMap[row.status] }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="操作" width="200">
+      <el-table-column align="center" :label="t('common.operate')" width="200">
         <template #default="{ row }">
           <el-button v-hasPermi="['erp:delivery-confirmation:query']" link type="primary" @click="handleDetail(row)">
-            详情
+            {{ t('erp.ui.finance.budget.list.lblee1e68') }}
           </el-button>
           <el-button v-if="row.status === 0" v-hasPermi="['erp:delivery-confirmation:update']"
                      link type="success" @click="handleConfirm(row)">
-            代确认
+            {{ t('erp.ui.sale.deliveryConfirmation.list.lbl64fa71') }}
           </el-button>
           <el-button v-if="row.status === 0" link type="warning" @click="copyLink(row)">
-            复制签收链接
+            {{ t('erp.ui.sale.deliveryConfirmation.list.lbl0085e5') }}
           </el-button>
         </template>
       </el-table-column>
@@ -53,21 +53,21 @@
   </ContentWrap>
 
   <!-- 详情弹窗 -->
-  <Dialog title="签收确认详情" v-model="detailVisible" width="600px">
+  <Dialog :title="t('erp.ui.sale.deliveryConfirmation.list.lbldfa6ab')" v-model="detailVisible" width="600px">
     <el-descriptions :column="2" border v-if="detailData">
-      <el-descriptions-item label="签收单号">{{ detailData.confirmationNo }}</el-descriptions-item>
-      <el-descriptions-item label="出库单ID">{{ detailData.saleOutId }}</el-descriptions-item>
-      <el-descriptions-item label="客户ID">{{ detailData.customerId }}</el-descriptions-item>
-      <el-descriptions-item label="状态">
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lblc93332')">{{ detailData.confirmationNo }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.iD')">{{ detailData.saleOutId }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.iD2')">{{ detailData.customerId }}</el-descriptions-item>
+      <el-descriptions-item :label="t('common.status')">
         <el-tag :type="statusTagType[detailData.status]">{{ statusMap[detailData.status] }}</el-tag>
       </el-descriptions-item>
-      <el-descriptions-item label="签收方式">{{ detailData.confirmMethod === 1 ? 'H5签收' : detailData.confirmMethod === 2 ? '销售代确认' : '-' }}</el-descriptions-item>
-      <el-descriptions-item label="签收人">{{ detailData.signerName || '-' }}</el-descriptions-item>
-      <el-descriptions-item label="签收人电话">{{ detailData.signerPhone || '-' }}</el-descriptions-item>
-      <el-descriptions-item label="签收时间">{{ detailData.confirmTime || '-' }}</el-descriptions-item>
-      <el-descriptions-item label="账期天数">{{ detailData.creditTermDays }}</el-descriptions-item>
-      <el-descriptions-item label="应收日期">{{ detailData.dueDate || '-' }}</el-descriptions-item>
-      <el-descriptions-item label="签收令牌" :span="2">{{ detailData.confirmationToken }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lbl80f837')">{{ detailData.confirmMethod === 1 ? 'H5签收' : detailData.confirmMethod === 2 ? '销售代确认' : '-' }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lbl5b951a')">{{ detailData.signerName || '-' }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lbl652e02')">{{ detailData.signerPhone || '-' }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lblb5ca59')">{{ detailData.confirmTime || '-' }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lbl213085')">{{ detailData.creditTermDays }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lble836eb')">{{ detailData.dueDate || '-' }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lblc1c66b')" :span="2">{{ detailData.confirmationToken }}</el-descriptions-item>
     </el-descriptions>
   </Dialog>
 </template>
@@ -76,6 +76,10 @@
 import { DeliveryConfirmationApi } from '@/api/erp/sale/deliveryConfirmation'
 import type { DeliveryConfirmationVO } from '@/api/erp/sale/deliveryConfirmation'
 import { useClipboard } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'ErpDeliveryConfirmation' })
 
@@ -103,7 +107,7 @@ const getList = async () => {
     const data = await DeliveryConfirmationApi.getConfirmationPage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }

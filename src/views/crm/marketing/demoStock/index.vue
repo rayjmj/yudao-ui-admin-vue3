@@ -1,38 +1,38 @@
 <template>
   <ContentWrap>
-    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="80px">
-      <el-form-item label="位置类型" prop="locationType">
-        <el-select v-model="queryParams.locationType" placeholder="请选择" clearable class="!w-240px">
-          <el-option label="公司" :value="1" />
-          <el-option label="已铺到医院" :value="2" />
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
+      <el-form-item :label="t('crm.ui.marketing.demoStock.demoStock.lbl735c00')" prop="locationType">
+        <el-select v-model="queryParams.locationType" :placeholder="t('common.selectText')" clearable class="!w-240px">
+          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl806d7f')" :value="1" />
+          <el-option :label="t('crm.ui.marketing.demoStock.list.lblf87a88')" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['crm:demo-stock:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="产品ID" align="center" prop="productId" width="100px" />
-      <el-table-column label="规格参数" align="center" prop="specParams" min-width="200px" />
-      <el-table-column label="数量" align="center" prop="quantity" width="100px" />
-      <el-table-column label="位置类型" align="center" prop="locationType" width="120px">
+      <el-table-column :label="t('crm.ui.marketing.demoStock.list.iD')" align="center" prop="productId" width="100px" />
+      <el-table-column :label="t('crm.ui.marketing.demo.list.lbld6617e')" align="center" prop="specParams" min-width="200px" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl893190')" align="center" prop="quantity" width="100px" />
+      <el-table-column :label="t('crm.ui.marketing.demoStock.demoStock.lbl735c00')" align="center" prop="locationType" width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.locationType === 1">公司</el-tag>
           <el-tag v-else-if="scope.row.locationType === 2" type="success">已铺到医院</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="医院ID" align="center" prop="customerId" width="100px" />
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column label="操作" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('crm.ui.marketing.demoStock.list.iD2')" align="center" prop="customerId" width="100px" />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:demo-stock:update']">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:demo-stock:delete']">删除</el-button>
+          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:demo-stock:update']">{{ t('common.edit') }}</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:demo-stock:delete']">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -61,7 +61,7 @@ const getList = async () => {
     const data = await DemoStockApi.getPage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }

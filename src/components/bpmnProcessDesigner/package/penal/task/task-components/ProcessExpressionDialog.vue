@@ -1,13 +1,13 @@
 <!-- 表达式选择 -->
 <template>
-  <Dialog title="请选择表达式" v-model="dialogVisible" width="1024px">
+  <Dialog :title="t('pageLabels.p0a6b5566a8')" v-model="dialogVisible" width="1024px">
     <ContentWrap>
       <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-        <el-table-column label="名字" align="center" prop="name" />
-        <el-table-column label="表达式" align="center" prop="expression" />
-        <el-table-column label="操作" align="center">
+        <el-table-column :label="t('pageLabels.p364bd1bf05')" align="center" prop="name" />
+        <el-table-column :label="t('pageLabels.p513c1c6355')" align="center" prop="expression" />
+        <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
           <template #default="scope">
-            <el-button link type="primary" @click="select(scope.row)"> 选择 </el-button>
+            <el-button link type="primary" @click="select(scope.row)"> {{ t('pageLabels.p70b208202c') }} </el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -24,6 +24,10 @@
 <script setup lang="ts">
 import { CommonStatusEnum } from '@/utils/constants'
 import { ProcessExpressionApi, ProcessExpressionVO } from '@/api/bpm/processExpression'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** BPM 流程 表单 */
 defineOptions({ name: 'ProcessExpressionDialog' })

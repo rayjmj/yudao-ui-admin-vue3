@@ -28,6 +28,10 @@
 </template>
 <script setup lang="ts">
 import { CarouselProperty } from './config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 轮播图 */
 defineOptions({ name: 'Carousel' })

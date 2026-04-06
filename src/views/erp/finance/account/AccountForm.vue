@@ -7,16 +7,16 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入名称" />
+      <el-form-item :label="t('crm.ui.product.category.productCategory.lblae4fc2')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('crm.ui.product.category.productCategory.lblb255a5')" />
       </el-form-item>
-      <el-form-item label="编码" prop="no">
-        <el-input v-model="formData.no" placeholder="请输入编码" />
+      <el-form-item :label="t('erp.ui.finance.account.account.lblaa718a')" prop="no">
+        <el-input v-model="formData.no" :placeholder="t('erp.ui.finance.account.account.lbl5b527c')" />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输入备注" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('common.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -27,13 +27,13 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="排序" prop="sort">
-        <el-input v-model="formData.sort" placeholder="请输入排序" />
+      <el-form-item :label="t('erp.ui.finance.account.account.lblaf8d69')" prop="sort">
+        <el-input v-model="formData.sort" :placeholder="t('erp.ui.finance.account.account.lbl8da12e')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

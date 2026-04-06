@@ -9,73 +9,63 @@
     :disabled="disabled"
   >
     <el-table :data="formData" show-summary :summary-method="getSummaries" class="-mt-10px">
-      <el-table-column label="序号" type="index" align="center" width="60" />
-      <el-table-column label="仓库名称" min-width="125">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" align="center" width="60" />
+      <el-table-column :label="t('erp.ui.stock.in.components.stockInItem.lbla5a54c')" min-width="125">
         <template #default="{ row, $index }">
           <el-form-item
             :prop="`${$index}.warehouseId`"
             :rules="formRules.warehouseId"
             class="mb-0px!"
           >
-            <el-select
+            <GenericRemoteIdSelect
               v-model="row.warehouseId"
-              clearable
-              filterable
-              placeholder="请选择仓库"
-              @change="onChangeWarehouse($event, row)"
-            >
-              <el-option
-                v-for="item in warehouseList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('erp.ui.stock.check.list.lbl3bbb84')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="WarehouseApi.getWarehousePage"
+              :load-one="WarehouseApi.getWarehouse"
+              :label-formatter="(w) => w.name"
+              @update:model-value="(v) => onChangeWarehouse(v, row)"
+            />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="产品名称" min-width="180">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" min-width="180">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productId`" :rules="formRules.productId" class="mb-0px!">
-            <el-select
+            <GenericRemoteIdSelect
               v-model="row.productId"
-              clearable
-              filterable
-              @change="onChangeProduct($event, row)"
-              placeholder="请选择产品"
-            >
-              <el-option
-                v-for="item in productList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="ProductApi.getProductPage"
+              :load-one="ProductApi.getProduct"
+              :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+              @update:model-value="(v) => onChangeProduct(v, row)"
+            />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="库存" min-width="100">
+      <el-table-column :label="t('erp.ui.purchase.order.components.purchaseOrderItem.lblb7aab1')" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.stockCount" :formatter="erpCountInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="条码" min-width="150">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl5310cb')" min-width="150">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.productBarCode" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="单位" min-width="80">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc8c712')" min-width="80">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.productUnitName" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="数量" prop="count" fixed="right" min-width="140">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl893190')" prop="count" fixed="right" min-width="140">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.count`" :rules="formRules.count" class="mb-0px!">
             <el-input-number
@@ -88,7 +78,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="产品单价" fixed="right" min-width="120">
+      <el-table-column :label="t('erp.ui.purchase.order.components.purchaseOrderItem.lblb48323')" fixed="right" min-width="120">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productPrice`" class="mb-0px!">
             <el-input-number
@@ -101,21 +91,21 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="合计金额" prop="totalPrice" fixed="right" min-width="100">
+      <el-table-column :label="t('erp.ui.stock.check.components.stockCheckItem.lbl58fc55')" prop="totalPrice" fixed="right" min-width="100">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalPrice`" class="mb-0px!">
             <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="备注" min-width="150">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.remark`" class="mb-0px!">
-            <el-input v-model="row.remark" placeholder="请输入备注" />
+            <el-input v-model="row.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="60">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
         </template>
@@ -123,12 +113,13 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleAdd" round>+ 添加入库产品</el-button>
+    <el-button @click="handleAdd" round>{{ t('erp.ui.stock.in.components.stockInItem.lblc00f82') }}</el-button>
   </el-row>
 </template>
 <script setup lang="ts">
-import { ProductApi, ProductVO } from '@/api/erp/product/product'
-import { WarehouseApi, WarehouseVO } from '@/api/erp/stock/warehouse'
+import { ProductApi } from '@/api/erp/product/product'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
+import { WarehouseApi } from '@/api/erp/stock/warehouse'
 import { StockApi } from '@/api/erp/stock/stock'
 import {
   erpCountInputFormatter,
@@ -136,6 +127,9 @@ import {
   erpPriceMultiply,
   getSumValue
 } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps<{
   items: undefined
@@ -150,9 +144,7 @@ const formRules = reactive({
   count: [{ required: true, message: '产品数量不能为空', trigger: 'blur' }]
 })
 const formRef = ref([]) // 表单 Ref
-const productList = ref<ProductVO[]>([]) // 产品列表
-const warehouseList = ref<WarehouseVO[]>([]) // 仓库列表
-const defaultWarehouse = ref<WarehouseVO>(undefined) // 默认仓库
+const defaultWarehouseId = ref<number>() // 默认仓库 id（首屏分页内 defaultStatus）
 
 /** 初始化设置入库项 */
 watch(
@@ -203,7 +195,7 @@ const getSummaries = (param: SummaryMethodProps) => {
 const handleAdd = () => {
   const row = {
     id: undefined,
-    warehouseId: defaultWarehouse.value?.id,
+    warehouseId: defaultWarehouseId.value,
     productId: undefined,
     productUnitName: undefined, // 产品单位
     productBarCode: undefined, // 产品条码
@@ -228,15 +220,23 @@ const onChangeWarehouse = (warehouseId, row) => {
 }
 
 /** 处理产品变更 */
-const onChangeProduct = (productId, row) => {
-  const product = productList.value.find((item) => item.id === productId)
-  if (product) {
+const onChangeProduct = async (productId, row) => {
+  if (!productId) {
+    row.productUnitName = undefined
+    row.productBarCode = undefined
+    row.productPrice = undefined
+    row.stockCount = undefined
+    return
+  }
+  try {
+    const product = await ProductApi.getProduct(productId)
     row.productUnitName = product.unitName
     row.productBarCode = product.barCode
     row.productPrice = product.minPrice
+    await setStockCount(row)
+  } catch {
+    // ignore
   }
-  // 加载库存
-  setStockCount(row)
 }
 
 /** 加载库存 */
@@ -256,9 +256,8 @@ defineExpose({ validate })
 
 /** 初始化 */
 onMounted(async () => {
-  productList.value = await ProductApi.getProductSimpleList()
-  warehouseList.value = await WarehouseApi.getWarehouseSimpleList()
-  defaultWarehouse.value = warehouseList.value.find((item) => item.defaultStatus)
+  const { list } = await WarehouseApi.getWarehousePage({ pageNo: 1, pageSize: 500 })
+  defaultWarehouseId.value = list.find((item) => item.defaultStatus)?.id
   // 默认添加一个
   if (formData.value.length === 0) {
     handleAdd()

@@ -9,19 +9,19 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="仓库名称" prop="name">
+      <el-form-item :label="t('erp.ui.stock.in.components.stockInItem.lbla5a54c')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入仓库名称"
+          :placeholder="t('erp.ui.stock.warehouse.warehouse.lbl233929')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="仓库状态" prop="status">
+      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.lbl256522')" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择仓库状态"
+          :placeholder="t('erp.ui.stock.warehouse.list.lbl9923f9')"
           clearable
           class="!w-240px"
         >
@@ -42,7 +42,7 @@
           @click="openForm('create')"
           v-hasPermi="['erp:warehouse:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
         <el-button
           type="success"
@@ -51,7 +51,7 @@
           :loading="exportLoading"
           v-hasPermi="['erp:warehouse:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.lbl96795f') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -60,29 +60,29 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="仓库名称" align="center" prop="name" />
-      <el-table-column label="仓库地址" align="center" prop="address" />
+      <el-table-column :label="t('erp.ui.stock.in.components.stockInItem.lbla5a54c')" align="center" prop="name" />
+      <el-table-column :label="t('erp.ui.stock.warehouse.warehouse.lbl0c4670')" align="center" prop="address" />
       <el-table-column
-        label="仓储费"
+        :label="t('erp.ui.stock.warehouse.warehouse.lbl32d991')"
         align="center"
         prop="warehousePrice"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
-        label="搬运费"
+        :label="t('erp.ui.stock.warehouse.warehouse.lbl26e499')"
         align="center"
         prop="truckagePrice"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column label="负责人" align="center" prop="principal" />
-      <el-table-column label="备注" align="center" prop="remark" />
-      <el-table-column label="排序" align="center" prop="sort" />
-      <el-table-column label="状态" align="center" prop="status">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" align="center" prop="principal" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" align="center" prop="remark" />
+      <el-table-column :label="t('erp.ui.finance.account.account.lblaf8d69')" align="center" prop="sort" />
+      <el-table-column :label="t('common.status')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="是否默认" align="center" prop="defaultStatus">
+      <el-table-column :label="t('erp.ui.stock.warehouse.list.lblbe14cb')" align="center" prop="defaultStatus">
         <template #default="scope">
           <el-switch
             v-model="scope.row.defaultStatus"
@@ -93,13 +93,13 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="创建时间"
+        :label="t('common.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center">
+      <el-table-column :label="t('common.operate')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -107,7 +107,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['erp:warehouse:update']"
           >
-            编辑
+            {{ t('common.edit') }}
           </el-button>
           <el-button
             link
@@ -115,7 +115,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['erp:warehouse:delete']"
           >
-            删除
+            {{ t('common.delete') }}
           </el-button>
         </template>
       </el-table-column>

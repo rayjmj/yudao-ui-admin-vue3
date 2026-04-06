@@ -6,13 +6,13 @@
     <div class="!flex !flex-row !justify-between">
       <div>
         <el-button type="primary" text bg v-if="detail?.status === AiImageStatusEnum.IN_PROGRESS">
-          生成中
+          {{ t('pageLabels.p57c08c730a') }}
         </el-button>
         <el-button text bg v-else-if="detail?.status === AiImageStatusEnum.SUCCESS">
-          已完成
+          {{ t('pageLabels.pe99b48a29b') }}
         </el-button>
         <el-button type="danger" text bg v-else-if="detail?.status === AiImageStatusEnum.FAIL">
-          异常
+          {{ t('pageLabels.p5caf279339') }}
         </el-button>
       </div>
       <!-- 操作区 -->
@@ -74,6 +74,10 @@ import { ImageVO, ImageMidjourneyButtonsVO } from '@/api/ai/image'
 import { PropType } from 'vue'
 import { ElLoading, LoadingOptionsResolved } from 'element-plus'
 import { AiImageStatusEnum } from '@/views/ai/utils/constants'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const message = useMessage() // 消息
 

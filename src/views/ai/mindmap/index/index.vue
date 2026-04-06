@@ -23,6 +23,10 @@ import Left from './components/Left.vue'
 import Right from './components/Right.vue'
 import { AiMindMapApi, AiMindMapGenerateReqVO } from '@/api/ai/mindmap'
 import { MindMapContentExample } from '@/views/ai/utils/constants'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({
   name: 'AiMindMap'

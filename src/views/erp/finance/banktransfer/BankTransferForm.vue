@@ -3,50 +3,50 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row>
         <el-col :span="12">
-          <el-form-item label="银行渠道" prop="channelId">
-            <el-select v-model="formData.channelId" placeholder="请选择银行渠道" class="!w-full">
+          <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.lblf7efb3')" prop="channelId">
+            <el-select v-model="formData.channelId" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.lbl1c4814')" class="!w-full">
               <el-option v-for="item in channelList" :key="item.id" :label="item.bankName" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="付款账户" prop="bankAccountId">
-            <el-select v-model="formData.bankAccountId" placeholder="请选择付款账户" class="!w-full">
+          <el-form-item :label="t('erp.ui.finance.banktransfer.bankTransfer.lbl67df43')" prop="bankAccountId">
+            <el-select v-model="formData.bankAccountId" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.lblbd6373')" class="!w-full">
               <el-option v-for="item in accountList" :key="item.id" :label="`${item.bankAccountName} (${item.bankAccountNo})`" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" placeholder="请输入备注" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.lbl09d957')" />
       </el-form-item>
-      <el-form-item label="转账明细">
-        <el-button type="primary" size="small" @click="addItem">添加收款方</el-button>
+      <el-form-item :label="t('erp.ui.finance.banktransfer.bankTransfer.lblaa14a2')">
+        <el-button type="primary" size="small" @click="addItem">{{ t('erp.ui.finance.banktransfer.bankTransfer.lbl6c2544') }}</el-button>
       </el-form-item>
       <el-table :data="formData.items" :stripe="true" style="margin-bottom: 10px">
-        <el-table-column label="收款账号" min-width="150">
-          <template #default="{ row }"><el-input v-model="row.payeeAccountNo" placeholder="收款账号" /></template>
+        <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.lbld432c9')" min-width="150">
+          <template #default="{ row }"><el-input v-model="row.payeeAccountNo" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.lbld432c9')" /></template>
         </el-table-column>
-        <el-table-column label="收款人" min-width="120">
-          <template #default="{ row }"><el-input v-model="row.payeeName" placeholder="收款人" /></template>
+        <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.lbl7aeff3')" min-width="120">
+          <template #default="{ row }"><el-input v-model="row.payeeName" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.lbl7aeff3')" /></template>
         </el-table-column>
-        <el-table-column label="收款行" min-width="120">
-          <template #default="{ row }"><el-input v-model="row.payeeBankName" placeholder="收款行" /></template>
+        <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.lblee5301')" min-width="120">
+          <template #default="{ row }"><el-input v-model="row.payeeBankName" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.lblee5301')" /></template>
         </el-table-column>
-        <el-table-column label="金额" width="130">
+        <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')" width="130">
           <template #default="{ row }"><el-input-number v-model="row.amount" :precision="2" :min="0" :controls="false" /></template>
         </el-table-column>
-        <el-table-column label="用途" min-width="120">
-          <template #default="{ row }"><el-input v-model="row.purpose" placeholder="用途" /></template>
+        <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc8f25a')" min-width="120">
+          <template #default="{ row }"><el-input v-model="row.purpose" :placeholder="t('erp.ui.finance.bankstatement.list.lblc8f25a')" /></template>
         </el-table-column>
-        <el-table-column label="操作" width="80" align="center">
-          <template #default="{ $index }"><el-button link type="danger" @click="removeItem($index)">删除</el-button></template>
+        <el-table-column :label="t('common.operate')" width="80" align="center">
+          <template #default="{ $index }"><el-button link type="danger" @click="removeItem($index)">{{ t('common.delete') }}</el-button></template>
         </el-table-column>
       </el-table>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

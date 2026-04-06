@@ -11,7 +11,7 @@
           :rows="5"
           class="w-100% mt-15px"
           input-style="border-radius: 7px;"
-          placeholder="请输入提示词，让AI帮你完善"
+          :placeholder="t('pageLabels.p2dfdbdfb1c')"
           show-word-limit
           type="textarea"
         />
@@ -21,7 +21,7 @@
           :loading="isGenerating"
           @click="emits('submit', formData)"
         >
-          智能生成思维导图
+          {{ t('pageLabels.p6da30a7765') }}
         </el-button>
       </div>
       <div class="mt-[30px]">
@@ -32,7 +32,7 @@
           :rows="5"
           class="w-100% mt-15px"
           input-style="border-radius: 7px;"
-          placeholder="例如：童话里的小屋应该是什么样子？"
+          :placeholder="t('pageLabels.p379873d738')"
           show-word-limit
           type="textarea"
         />
@@ -42,7 +42,7 @@
           @click="emits('directGenerate', generatedContent)"
           :disabled="isGenerating"
         >
-          直接生成
+          {{ t('pageLabels.p747e688de3') }}
         </el-button>
       </div>
     </div>
@@ -51,6 +51,10 @@
 
 <script setup lang="ts">
 import { MindMapContentExample } from '@/views/ai/utils/constants'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const emits = defineEmits(['submit', 'directGenerate'])
 defineProps<{

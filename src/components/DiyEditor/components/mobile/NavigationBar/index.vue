@@ -20,6 +20,10 @@ import { NavigationBarCellProperty, NavigationBarProperty } from './config'
 import SearchBar from '@/components/DiyEditor/components/mobile/SearchBar/index.vue'
 import { StyleValue } from 'vue'
 import { SearchProperty } from '@/components/DiyEditor/components/mobile/SearchBar/config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 页面顶部导航栏 */
 defineOptions({ name: 'NavigationBar' })

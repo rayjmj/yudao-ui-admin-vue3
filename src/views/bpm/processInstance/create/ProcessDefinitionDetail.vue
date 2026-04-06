@@ -8,7 +8,7 @@
         <!-- 中间主要内容 tab 栏 -->
         <el-tabs v-model="activeTab">
           <!-- 表单信息 -->
-          <el-tab-pane label="表单填写" name="form">
+          <el-tab-pane :label="t('pageLabels.p406d71caf1')" name="form">
             <div class="form-scroll-area" v-loading="processInstanceStartLoading">
               <el-scrollbar>
                 <el-row>
@@ -36,7 +36,7 @@
             </div>
           </el-tab-pane>
           <!-- 流程图 -->
-          <el-tab-pane label="流程图" name="diagram">
+          <el-tab-pane :label="t('pageLabels.p3bffba42a3')" name="diagram">
             <div class="form-scroll-area">
               <!-- BPMN 流程图预览 -->
               <ProcessInstanceBpmnViewer
@@ -61,10 +61,10 @@
             class="h-50px bottom-10 text-14px flex items-center color-#32373c dark:color-#fff font-bold btn-container"
           >
             <el-button plain type="success" @click="submitForm">
-              <Icon icon="ep:select" />&nbsp; 发起
+              <Icon icon="ep:select" />{{ t('pageLabels.p39e088cdce') }}
             </el-button>
             <el-button plain type="danger" @click="handleCancel">
-              <Icon icon="ep:close" />&nbsp; 取消
+              <Icon icon="ep:close" />{{ t('pageLabels.pe5bbc8e8a4') }}
             </el-button>
           </div>
         </div>
@@ -90,6 +90,10 @@ import * as DefinitionApi from '@/api/bpm/definition'
 import { ApprovalNodeInfo } from '@/api/bpm/processInstance'
 import formCreate from '@form-create/element-ui'
 import { useUserStore } from '@/store/modules/user'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'ProcessDefinitionDetail' })
 const props = defineProps<{

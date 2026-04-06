@@ -535,6 +535,54 @@ const remainingRouter: AppRouteRecordRaw[] = [
         }
       },
       {
+        path: 'manager/init-oa-admin',
+        component: () => import('@/views/bpm/initOaAdmin/index.vue'),
+        name: 'BpmInitOaAdmin',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: 'sys.menu.initOaAdmin',
+          activeMenu: '/bpm/manager/form'
+        }
+      },
+      {
+        path: 'manager/init-hr',
+        component: () => import('@/views/bpm/initHr/index.vue'),
+        name: 'BpmInitHr',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: 'sys.menu.initHr',
+          activeMenu: '/bpm/manager/form'
+        }
+      },
+      {
+        path: 'manager/init-crm-compliance',
+        component: () => import('@/views/bpm/initCrmCompliance/index.vue'),
+        name: 'BpmInitCrmCompliance',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: 'sys.menu.initCrmCompliance',
+          activeMenu: '/bpm/manager/form'
+        }
+      },
+      {
+        path: 'manager/init-erp-operation',
+        component: () => import('@/views/bpm/initErpOperation/index.vue'),
+        name: 'BpmInitErpOperation',
+        meta: {
+          noCache: true,
+          hidden: true,
+          canTo: true,
+          title: 'sys.menu.initErpOperation',
+          activeMenu: '/bpm/manager/form'
+        }
+      },
+      {
         path: 'manager/form/edit',
         component: () => import('@/views/bpm/form/editor/index.vue'),
         name: 'BpmFormEditor',

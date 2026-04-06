@@ -7,12 +7,12 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="状态组名" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入状态组名" />
+      <el-form-item :label="t('crm.ui.business.status.businessStatus.lbl11b180')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('crm.ui.business.status.businessStatus.lble6a696')" />
       </el-form-item>
-      <el-form-item label="应用部门" prop="deptIds">
+      <el-form-item :label="t('crm.ui.business.status.businessStatus.lbl5f4508')" prop="deptIds">
         <template #label>
-          <Tooltip message="不选择部门时，默认全公司生效" title="应用部门" />
+          <Tooltip message="不选择部门时，默认全公司生效" :title="t('crm.ui.business.status.businessStatus.lbl5f4508')" />
         </template>
         <el-tree
           ref="treeRef"
@@ -20,34 +20,34 @@
           :props="defaultProps"
           :check-strictly="!checkStrictly"
           node-key="id"
-          placeholder="请选择归属部门"
+          :placeholder="t('crm.ui.business.status.businessStatus.lblefba14')"
           show-checkbox
         />
       </el-form-item>
-      <el-form-item label="阶段设置" prop="statuses">
+      <el-form-item :label="t('crm.ui.business.status.businessStatus.lbl2eb060')" prop="statuses">
         <el-table
           border
           style="width: 100%"
           :data="formData.statuses.concat(BusinessStatusApi.DEFAULT_STATUSES)"
         >
-          <el-table-column align="center" label="阶段" width="70">
+          <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.lbl9faad0')" width="70">
             <template #default="scope">
               <el-text v-if="!scope.row.defaultStatus">阶段 {{ scope.$index + 1 }}</el-text>
               <el-text v-else>结束</el-text>
             </template>
           </el-table-column>
-          <el-table-column align="center" label="阶段名称" width="160" prop="name">
+          <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.lbl62b1b2')" width="160" prop="name">
             <template #default="{ row }">
-              <el-input v-if="!row.endStatus" v-model="row.name" placeholder="请输入状态名称" />
+              <el-input v-if="!row.endStatus" v-model="row.name" :placeholder="t('crm.ui.business.status.businessStatus.lbl87765b')" />
               <el-text v-else>{{ row.name }}</el-text>
             </template>
           </el-table-column>
-          <el-table-column width="140" align="center" label="赢单率（%）" prop="percent">
+          <el-table-column width="140" align="center" :label="t('crm.ui.business.status.businessStatus.lbl144ab6')" prop="percent">
             <template #default="{ row }">
               <el-input-number
                 v-if="!row.endStatus"
                 v-model="row.percent"
-                placeholder="请输入赢单率"
+                :placeholder="t('crm.ui.business.status.businessStatus.lbld172b8')"
                 controls-position="right"
                 :min="0"
                 :max="100"
@@ -57,7 +57,7 @@
               <el-text v-else>{{ row.percent }}</el-text>
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="110" align="center">
+          <el-table-column :label="t('common.operate')" width="110" align="center">
             <template #default="scope">
               <el-button
                 v-if="!scope.row.endStatus"
@@ -65,7 +65,7 @@
                 type="primary"
                 @click="addStatus(scope.$index)"
               >
-                添加
+                {{ t('crm.ui.business.status.businessStatus.lbl1ce210') }}
               </el-button>
               <el-button
                 v-if="!scope.row.endStatus"
@@ -74,7 +74,7 @@
                 @click="deleteStatusArea(scope.$index)"
                 :disabled="formData.statuses.length <= 1"
               >
-                删除
+                {{ t('common.delete') }}
               </el-button>
             </template>
           </el-table-column>
@@ -82,8 +82,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

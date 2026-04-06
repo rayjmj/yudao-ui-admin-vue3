@@ -6,16 +6,20 @@
     label-width="100px"
     v-loading="formLoading"
   >
-    <el-form-item label="名字" prop="name">
-      <el-input v-model="formData.name" placeholder="请输入名字" />
+    <el-form-item :label="t('pageLabels.p364bd1bf05')" prop="name">
+      <el-input v-model="formData.name" :placeholder="t('pageLabels.p010c15854e')" />
     </el-form-item>
-    <el-form-item label="班主任" prop="teacher">
-      <el-input v-model="formData.teacher" placeholder="请输入班主任" />
+    <el-form-item :label="t('pageLabels.p10b965b948')" prop="teacher">
+      <el-input v-model="formData.teacher" :placeholder="t('pageLabels.p5198d70826')" />
     </el-form-item>
   </el-form>
 </template>
 <script setup lang="ts">
 import { Demo03StudentApi } from '@/api/infra/demo/demo03/normal'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const props = defineProps<{
   studentId: number // 学生编号（主表的关联字段）

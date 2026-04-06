@@ -1,54 +1,54 @@
 <template>
   <ContentWrap>
-    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="80px">
-      <el-form-item label="召回编号" prop="recallNo">
-        <el-input v-model="queryParams.recallNo" placeholder="请输入召回编号" clearable class="!w-240px" @keyup.enter="handleQuery" />
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
+      <el-form-item :label="t('crm.ui.serviceQuality.recall.list.lbl181457')" prop="recallNo">
+        <el-input v-model="queryParams.recallNo" :placeholder="t('crm.ui.serviceQuality.recall.list.lbl640cb5')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择" clearable class="!w-240px">
-          <el-option label="进行中" :value="0" />
-          <el-option label="已完成" :value="1" />
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('common.selectText')" clearable class="!w-240px">
+          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl72e48e')" :value="0" />
+          <el-option :label="t('crm.ui.serviceQuality.recall.list.lbl48a29b')" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['crm:product-recall:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="召回编号" align="center" prop="recallNo" width="180px" />
-      <el-table-column label="产品ID" align="center" prop="productId" width="100px" />
-      <el-table-column label="召回批次" align="center" prop="batchNo" width="150px" />
-      <el-table-column label="召回原因" align="center" prop="reason" min-width="200px" />
-      <el-table-column label="通知状态" align="center" prop="notifyStatus" width="100px">
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbl181457')" align="center" prop="recallNo" width="180px" />
+      <el-table-column :label="t('crm.ui.marketing.demoStock.list.iD')" align="center" prop="productId" width="100px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.lblefda21')" align="center" prop="batchNo" width="150px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.lbl68dad9')" align="center" prop="reason" min-width="200px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.lbl8a700e')" align="center" prop="notifyStatus" width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.notifyStatus === 0" type="info">未通知</el-tag>
           <el-tag v-else-if="scope.row.notifyStatus === 1" type="success">已通知</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="应回收" align="center" prop="recallCount" width="80px" />
-      <el-table-column label="已回收" align="center" prop="returnedCount" width="80px" />
-      <el-table-column label="回收率" align="center" prop="returnRate" width="100px">
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbldaaa5c')" align="center" prop="recallCount" width="80px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbl7cce9f')" align="center" prop="returnedCount" width="80px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbl804644')" align="center" prop="returnRate" width="100px">
         <template #default="scope">
           <el-progress :percentage="Number(scope.row.returnRate || 0)" :stroke-width="10" :text-inside="true" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" width="100px">
+      <el-table-column :label="t('common.status')" align="center" prop="status" width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" type="warning">进行中</el-tag>
           <el-tag v-else-if="scope.row.status === 1" type="success">已完成</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column label="操作" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:product-recall:update']">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:product-recall:delete']">删除</el-button>
+          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:product-recall:update']">{{ t('common.edit') }}</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:product-recall:delete']">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -77,7 +77,7 @@ const getList = async () => {
     const data = await ProductRecallApi.getPage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }

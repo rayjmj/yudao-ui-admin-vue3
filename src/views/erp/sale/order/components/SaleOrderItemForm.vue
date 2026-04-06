@@ -18,20 +18,15 @@
       <el-table-column :label="t('erp.sale.order.item.productName')" min-width="180">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productId`" :rules="formRules.productId" class="mb-0px!">
-            <el-select
+            <GenericRemoteIdSelect
               v-model="row.productId"
-              clearable
-              filterable
-              @change="onChangeProduct($event, row)"
               :placeholder="t('erp.sale.order.item.productPlaceholder')"
-            >
-              <el-option
-                v-for="item in productList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="ProductApi.getProductPage"
+              :load-one="ProductApi.getProduct"
+              :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+              @update:model-value="(v) => onChangeProduct(v, row)"
+            />
           </el-form-item>
         </template>
       </el-table-column>
@@ -166,7 +161,8 @@
   </el-row>
 </template>
 <script setup lang="ts">
-import { ProductApi, ProductVO } from '@/api/erp/product/product'
+import { ProductApi } from '@/api/erp/product/product'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { StockApi } from '@/api/erp/stock/stock'
 import {
   erpCountInputFormatter,
@@ -191,7 +187,6 @@ const formRules = reactive({
   ]
 })
 const formRef = ref([]) // 表单 Ref
-const productList = ref<ProductVO[]>([]) // 产品列表
 
 /** 初始化设置出库项 */
 watch(
@@ -269,15 +264,23 @@ const handleDelete = (index: number) => {
 }
 
 /** 处理产品变更 */
-const onChangeProduct = (productId, row) => {
-  const product = productList.value.find((item) => item.id === productId)
-  if (product) {
+const onChangeProduct = async (productId, row) => {
+  if (!productId) {
+    row.productUnitName = undefined
+    row.productBarCode = undefined
+    row.productPrice = undefined
+    row.stockCount = undefined
+    return
+  }
+  try {
+    const product = await ProductApi.getProduct(productId)
     row.productUnitName = product.unitName
     row.productBarCode = product.barCode
     row.productPrice = product.salePrice
+    await setStockCount(row)
+  } catch {
+    // ignore
   }
-  // 加载库存
-  setStockCount(row)
 }
 
 /** 加载库存 */
@@ -297,8 +300,6 @@ defineExpose({ validate })
 
 /** 初始化 */
 onMounted(async () => {
-  productList.value = await ProductApi.getProductSimpleList()
-  // 默认添加一个
   if (formData.value.length === 0) {
     handleAdd()
   }

@@ -5,6 +5,10 @@
 <script setup lang="ts">
 import { UserWalletProperty } from './config'
 import { useVModel } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 用户资产属性面板
 defineOptions({ name: 'UserWalletProperty' })

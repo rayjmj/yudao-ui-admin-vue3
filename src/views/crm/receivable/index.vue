@@ -18,20 +18,15 @@
         />
       </el-form-item>
       <el-form-item :label="t('crm.receivable.customerName')" prop="customerId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.customerId"
           class="!w-240px"
-          clearable
           :placeholder="t('crm.receivable.customerPlaceholder')"
-          @keyup.enter="handleQuery"
-        >
-          <el-option
-            v-for="item in customerList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="CustomerApi.getCustomerPage"
+          :load-one="CustomerApi.getCustomer"
+          :label-formatter="(c) => c.name"
+        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
@@ -231,6 +226,9 @@
           </el-button>
         </template>
       </el-table-column>
+      <template #empty>
+        <el-empty description="暂无数据" />
+      </template>
     </el-table>
     <!-- 分页 -->
     <Pagination
@@ -251,6 +249,7 @@ import download from '@/utils/download'
 import * as ReceivableApi from '@/api/crm/receivable'
 import ReceivableForm from './ReceivableForm.vue'
 import * as CustomerApi from '@/api/crm/customer'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { TabsPaneContext } from 'element-plus'
 import { erpPriceTableColumnFormatter } from '@/utils'
 
@@ -271,8 +270,6 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const activeName = ref('1') // 列表 tab
-const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
-
 /** tab 切换 */
 const handleTabClick = (tab: TabsPaneContext) => {
   queryParams.sceneType = tab.paneName
@@ -373,7 +370,5 @@ const handleExport = async () => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 获得客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
 })
 </script>

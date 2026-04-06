@@ -9,11 +9,11 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="状态" prop="followUpStatus">
+      <el-form-item :label="t('common.status')" prop="followUpStatus">
         <el-select
           v-model="queryParams.followUpStatus"
           class="!w-240px"
-          placeholder="状态"
+          :placeholder="t('common.status')"
           @change="handleQuery"
         >
           <el-option
@@ -29,28 +29,28 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="线索名称" align="center" prop="name" fixed="left" width="160">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lblabcea7')" align="center" prop="name" fixed="left" width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column label="线索来源" align="center" prop="source" width="100">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl39bf02')" align="center" prop="source" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column label="手机" align="center" prop="mobile" width="120" />
-      <el-table-column label="电话" align="center" prop="telephone" width="130" />
-      <el-table-column label="邮箱" align="center" prop="email" width="180" />
-      <el-table-column label="地址" align="center" prop="detailAddress" width="180" />
-      <el-table-column align="center" label="客户行业" prop="industryId" width="100">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lblad0911')" align="center" prop="mobile" width="120" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl6b629f')" align="center" prop="telephone" width="130" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl27bcf6')" align="center" prop="email" width="180" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld7970f')" align="center" prop="detailAddress" width="180" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lblef2d17')" prop="industryId" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户级别" prop="level" width="135">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl08b846')" prop="level" width="135">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
@@ -58,36 +58,36 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="下次联系时间"
+        :label="t('crm.ui.backlog.components.clueFollowList.lbleb13a1')"
         prop="contactNextTime"
         width="180px"
       />
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" width="200" />
       <el-table-column
-        label="最后跟进时间"
+        :label="t('crm.ui.backlog.components.clueFollowList.lbl620a2f')"
         align="center"
         prop="contactLastTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column align="center" label="最后跟进记录" prop="contactLastContent" width="200" />
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="100px" />
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl4f9ac4')" prop="contactLastContent" width="200" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserName" width="100px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl76c0bf')" prop="ownerUserDeptName" width="100" />
       <el-table-column
-        label="更新时间"
+        :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')"
         align="center"
         prop="updateTime"
         :formatter="dateFormatter"
         width="180px"
       />
       <el-table-column
-        label="创建时间"
+        :label="t('common.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creatorName" width="100px" />
     </el-table>
     <!-- 分页 -->
     <Pagination
@@ -103,6 +103,10 @@ import * as ClueApi from '@/api/crm/clue'
 import { DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import { FOLLOWUP_STATUS } from './common'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmClueFollowList' })
 

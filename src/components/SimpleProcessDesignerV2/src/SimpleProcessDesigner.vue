@@ -7,7 +7,7 @@
       :readonly="false"
       @save="saveSimpleFlowModel"
     />
-    <Dialog v-model="errorDialogVisible" title="保存失败" width="400" :fullscreen="false">
+    <Dialog v-model="errorDialogVisible" :title="t('pageLabels.p40525a7328')" width="400" :fullscreen="false">
       <div class="mb-2">以下节点内容不完善，请修改后保存</div>
       <div
         class="mb-3 b-rounded-1 bg-gray-100 p-2 line-height-normal"
@@ -17,7 +17,7 @@
         {{ item.name }} : {{ NODE_DEFAULT_TEXT.get(item.type) }}
       </div>
       <template #footer>
-        <el-button type="primary" @click="errorDialogVisible = false">知道了</el-button>
+        <el-button type="primary" @click="errorDialogVisible = false">{{ t('pageLabels.pcb63c62e50') }}</el-button>
       </template>
     </Dialog>
   </div>
@@ -34,6 +34,10 @@ import * as PostApi from '@/api/system/post'
 import * as UserApi from '@/api/system/user'
 import * as UserGroupApi from '@/api/bpm/userGroup'
 import { BpmModelFormType } from '@/utils/constants'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({
   name: 'SimpleProcessDesigner'
@@ -213,8 +217,8 @@ onMounted(async () => {
     roleOptions.value = await RoleApi.getSimpleRoleList()
     // 获得岗位列表
     postOptions.value = await PostApi.getSimplePostList()
-    // 获得用户列表
-    userOptions.value = await UserApi.getSimpleUserList()
+    const userPage = await UserApi.getUserPage({ pageNo: 1, pageSize: 500 })
+    userOptions.value = userPage.list || []
     // 获得部门列表
     deptOptions.value = await DeptApi.getSimpleDeptList()
     deptTreeOptions.value = handleTree(deptOptions.value as DeptApi.DeptVO[], 'id')

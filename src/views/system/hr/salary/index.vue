@@ -1,10 +1,10 @@
 <template>
   <ContentWrap>
     <el-tabs v-model="activeTab">
-      <el-tab-pane label="薪资结构" name="structure" />
-      <el-tab-pane label="社保公积金" name="insurance" />
-      <el-tab-pane label="员工薪酬" name="employeeSalary" />
-      <el-tab-pane label="发薪记录" name="record" />
+      <el-tab-pane :label="t('hr.salary.tabStructure')" name="structure" />
+      <el-tab-pane :label="t('hr.salary.tabInsurance')" name="insurance" />
+      <el-tab-pane :label="t('hr.salary.tabEmployeeSalary')" name="employeeSalary" />
+      <el-tab-pane :label="t('hr.salary.tabRecord')" name="record" />
     </el-tabs>
   </ContentWrap>
   <StructureIndex v-if="activeTab === 'structure'" />
@@ -20,5 +20,6 @@ import EmployeeSalaryIndex from './employeeSalary/index.vue'
 import RecordIndex from './record/index.vue'
 
 defineOptions({ name: 'SystemHrSalary' })
+const { t } = useI18n()
 const activeTab = ref('structure')
 </script>

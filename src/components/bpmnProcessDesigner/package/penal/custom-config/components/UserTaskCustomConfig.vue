@@ -39,7 +39,7 @@
     </el-form-item>
     <el-form-item
       v-if="rejectHandlerType == RejectHandlerType.RETURN_USER_TASK"
-      label="驳回节点"
+      :label="t('pageLabels.p3403e72d3c')"
       prop="returnNodeId"
     >
       <el-select v-model="returnNodeId" clearable style="width: 100%" @change="updateReturnNodeId">
@@ -64,7 +64,7 @@
     </el-form-item>
     <el-form-item
       v-if="assignEmptyHandlerType == AssignEmptyHandlerType.ASSIGN_USER"
-      label="指定用户"
+      :label="t('pageLabels.p100f9964a1')"
       prop="assignEmptyHandlerUserIds"
       span="24"
     >
@@ -214,6 +214,10 @@ import {
 import * as UserApi from '@/api/system/user'
 import { useFormFieldsPermission } from '@/components/SimpleProcessDesignerV2/src/node'
 import { BpmModelFormType } from '@/utils/constants'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'ElementCustomConfig4UserTask' })
 const props = defineProps({
@@ -523,8 +527,8 @@ const updatePermission = (type: string) => {
 
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 onMounted(async () => {
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
+  const res = await UserApi.getUserPage({ pageNo: 1, pageSize: 500 })
+  userOptions.value = res.list || []
 })
 </script>
 

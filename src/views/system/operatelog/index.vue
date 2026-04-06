@@ -9,20 +9,15 @@
       label-width="68px"
     >
       <el-form-item :label="t('system.operatelog.user')" prop="userId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.userId"
-          clearable
-          filterable
-          :placeholder="t('system.operatelog.userPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="user in userList"
-            :key="user.id"
-            :label="user.nickname"
-            :value="user.id"
-          />
-        </el-select>
+          :placeholder="t('system.operatelog.userPlaceholder')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
       <el-form-item :label="t('system.operatelog.module')" prop="type">
         <el-input
@@ -135,7 +130,7 @@ import download from '@/utils/download'
 import * as OperateLogApi from '@/api/system/operatelog'
 import OperateLogDetail from './OperateLogDetail.vue'
 import * as UserApi from '@/api/system/user'
-const userList = ref<UserApi.UserVO[]>([]) // 用户列表
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 defineOptions({ name: 'SystemOperateLog' })
 
@@ -206,7 +201,5 @@ const handleExport = async () => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 获得用户列表
-  userList.value = await UserApi.getSimpleUserList()
 })
 </script>

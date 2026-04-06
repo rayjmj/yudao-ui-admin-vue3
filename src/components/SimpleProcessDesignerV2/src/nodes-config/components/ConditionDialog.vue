@@ -1,11 +1,11 @@
 <!-- TODO @jason：有可能，它里面套 Condition 么？  -->
 <!-- TODO 怕影响其它节点功能，后面看看如何如何复用 Condtion -->
 <template>
-  <Dialog v-model="dialogVisible" title="条件配置" width="600px" :fullscreen="false">
+  <Dialog v-model="dialogVisible" :title="t('pageLabels.p866554bbd1')" width="600px" :fullscreen="false">
     <div class="h-410px">
       <el-scrollbar wrap-class="h-full">
         <el-form ref="formRef" :model="condition" :rules="formRules" label-position="top">
-          <el-form-item label="配置方式" prop="conditionType">
+          <el-form-item :label="t('pageLabels.pf444e4c6b2')" prop="conditionType">
             <el-radio-group v-model="condition.conditionType" @change="changeConditionType">
               <el-radio
                 v-for="(dict, indexConditionType) in conditionConfigTypes"
@@ -19,7 +19,7 @@
           </el-form-item>
           <el-form-item
             v-if="condition.conditionType === ConditionType.RULE && condition.conditionGroups"
-            label="条件规则"
+            :label="t('pageLabels.pd92b978ae9')"
           >
             <div class="condition-group-tool">
               <div class="flex items-center">
@@ -124,7 +124,7 @@
                 </div>
               </el-card>
             </el-space>
-            <div title="添加条件组" class="mt-4 cursor-pointer">
+            <div :title="t('pageLabels.pdf5ad57768')" class="mt-4 cursor-pointer">
               <Icon
                 color="#0089ff"
                 icon="ep:plus"
@@ -135,7 +135,7 @@
           </el-form-item>
           <el-form-item
             v-if="condition.conditionType === ConditionType.EXPRESSION"
-            label="条件表达式"
+            :label="t('pageLabels.p25290fa627')"
             prop="conditionExpression"
           >
             <el-input
@@ -149,8 +149,8 @@
       </el-scrollbar>
     </div>
     <template #footer>
-      <el-button type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -166,6 +166,10 @@ import {
 import { BpmModelFormType } from '@/utils/constants'
 import { useFormFieldsAndStartUser } from '../../node'
 import { cloneDeep } from 'lodash-es'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({
   name: 'ConditionDialog'
 })

@@ -7,6 +7,10 @@ import { useClipboard } from '@vueuse/core'
 import MarkdownIt from 'markdown-it'
 import 'highlight.js/styles/vs2015.min.css'
 import hljs from 'highlight.js'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 定义组件属性
 const props = defineProps({

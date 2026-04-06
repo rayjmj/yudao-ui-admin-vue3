@@ -85,6 +85,10 @@ import ProcessNodeTree from '../ProcessNodeTree.vue'
 import { SimpleFlowNode, NodeType, NODE_DEFAULT_TEXT } from '../consts'
 import { useTaskStatusClass } from '../node'
 import { generateUUID } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 const { proxy } = getCurrentInstance() as any
 defineOptions({
   name: 'ParallelNode'

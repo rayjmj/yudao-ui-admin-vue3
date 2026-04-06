@@ -10,69 +10,57 @@
     >
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item label="收款单号" prop="no">
-            <el-input disabled v-model="formData.no" placeholder="保存时自动生成" />
+          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.lbl5bbe69')" prop="no">
+            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.lbla47d06')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="收款时间" prop="receiptTime">
+          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.lbl172efa')" prop="receiptTime">
             <el-date-picker
               v-model="formData.receiptTime"
               type="date"
               value-format="x"
-              placeholder="选择收款时间"
+              :placeholder="t('erp.ui.finance.receipt.financeReceipt.lblc2885b')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="客户" prop="customerId">
-            <el-select
+          <el-form-item :label="t('crm.ui.doctor.list.lbl870601')" prop="customerId">
+            <GenericRemoteIdSelect
               v-model="formData.customerId"
-              clearable
-              filterable
-              placeholder="请选择客户"
-              class="!w-1/1"
-            >
-              <el-option
-                v-for="item in customerList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('crm.ui.business.business.lbl05d6ee')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="CustomerApi.getCustomerPage"
+              :load-one="CustomerApi.getCustomer"
+              :label-formatter="(c) => c.name"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="财务人员" prop="financeUserId">
-            <el-select
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lblb17a0d')" prop="financeUserId">
+            <GenericRemoteIdSelect
               v-model="formData.financeUserId"
-              clearable
-              filterable
-              placeholder="请选择财务人员"
-              class="!w-1/1"
-            >
-              <el-option
-                v-for="item in userList"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('erp.ui.finance.payment.financePayment.lblc1297d')"
+              :build-params="(kw) => ({ keyword: kw || undefined })"
+              :load-page="UserApi.getUserPage"
+              :load-one="UserApi.getUser"
+              :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="16">
-          <el-form-item label="备注" prop="remark">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
             <el-input
               type="textarea"
               v-model="formData.remark"
               :rows="1"
-              placeholder="请输入备注"
+              :placeholder="t('crm.ui.business.business.lbl09d957')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="附件" prop="fileUrl">
+          <el-form-item :label="t('crm.ui.followup.list.lblfe6c41')" prop="fileUrl">
             <UploadFile :is-show-tip="false" v-model="formData.fileUrl" :limit="1" />
           </el-form-item>
         </el-col>
@@ -80,7 +68,7 @@
       <!-- 子表的表单 -->
       <ContentWrap>
         <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane label="采购入库、退货单" name="item">
+          <el-tab-pane :label="t('erp.ui.finance.payment.financePayment.lblc0df82')" name="item">
             <FinanceReceiptItemForm
               ref="itemFormRef"
               :customer-id="formData.customerId"
@@ -92,41 +80,36 @@
       </ContentWrap>
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item label="收款账户" prop="accountId">
-            <el-select
+          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.lbld54167')" prop="accountId">
+            <GenericRemoteIdSelect
               v-model="formData.accountId"
-              clearable
-              filterable
-              placeholder="请选择结算账户"
               class="!w-1/1"
-            >
-              <el-option
-                v-for="item in accountList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('erp.ui.finance.payment.financePayment.lbl9ca08a')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="AccountApi.getAccountPage"
+              :load-one="AccountApi.getAccount"
+              :label-formatter="(a) => (a.no ? `${a.name}（${a.no}）` : a.name)"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="合计收款" prop="totalPrice">
+          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.lbl57f319')" prop="totalPrice">
             <el-input disabled v-model="formData.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="优惠金额" prop="discountPrice">
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lblabdb4c')" prop="discountPrice">
             <el-input-number
               v-model="formData.discountPrice"
               controls-position="right"
               :precision="2"
-              placeholder="请输入优惠金额"
+              :placeholder="t('erp.ui.finance.payment.financePayment.lbl91dda6')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="实际收款">
+          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.lblc569a7')">
             <el-input
               disabled
               v-model="formData.receiptPrice"
@@ -138,9 +121,9 @@
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading" v-if="!disabled">
-        确 定
+        {{ t('common.ok') }}
       </el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -149,8 +132,9 @@ import { FinanceReceiptApi, FinanceReceiptVO } from '@/api/erp/finance/receipt'
 import FinanceReceiptItemForm from './components/FinanceReceiptItemForm.vue'
 import { erpPriceInputFormatter } from '@/utils'
 import * as UserApi from '@/api/system/user'
-import { AccountApi, AccountVO } from '@/api/erp/finance/account'
-import { CustomerApi, CustomerVO } from '@/api/erp/sale/customer'
+import { AccountApi } from '@/api/erp/finance/account'
+import { CustomerApi } from '@/api/erp/sale/customer'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 /** ERP 收款单表单 */
 defineOptions({ name: 'FinanceReceiptForm' })
@@ -182,10 +166,6 @@ const formRules = reactive({
 })
 const disabled = computed(() => formType.value === 'detail')
 const formRef = ref() // 表单 Ref
-const customerList = ref<CustomerVO[]>([]) // 客户列表
-const accountList = ref<AccountVO[]>([]) // 账户列表
-const userList = ref<UserApi.UserVO[]>([]) // 用户列表
-
 /** 子表的表单 */
 const subTabsName = ref('item')
 const itemFormRef = ref()
@@ -219,15 +199,12 @@ const open = async (type: string, id?: number) => {
       formLoading.value = false
     }
   }
-  // 加载客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
-  // 加载用户列表
-  userList.value = await UserApi.getSimpleUserList()
-  // 加载账户列表
-  accountList.value = await AccountApi.getAccountSimpleList()
-  const defaultAccount = accountList.value.find((item) => item.defaultStatus)
-  if (defaultAccount) {
-    formData.value.accountId = defaultAccount.id
+  if (!id) {
+    const { list } = await AccountApi.getAccountPage({ pageNo: 1, pageSize: 500 })
+    const defaultAccount = list.find((item) => item.defaultStatus)
+    if (defaultAccount) {
+      formData.value.accountId = defaultAccount.id
+    }
   }
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗

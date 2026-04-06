@@ -7,55 +7,50 @@
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
-      label-width="80px"
+      label-width="68px"
     >
-      <el-form-item label="批次号" prop="batchNo">
+      <el-form-item :label="t('erp.stockBatch.batchNo')" prop="batchNo">
         <el-input
           v-model="queryParams.batchNo"
-          placeholder="请输入批次号"
+          :placeholder="t('erp.stockBatch.batchNoPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="产品" prop="productId">
-        <el-select
+      <el-form-item :label="t('erp.stockBatch.product')" prop="productId">
+        <GenericRemoteIdSelect
           v-model="queryParams.productId"
-          placeholder="请选择产品"
-          clearable
-          filterable
           class="!w-240px"
-        >
-          <el-option
-            v-for="product in productList"
-            :key="product.id"
-            :label="product.name"
-            :value="product.id"
-          />
-        </el-select>
+          :placeholder="t('erp.stockBatch.productPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="ProductApi.getProductPage"
+          :load-one="ProductApi.getProduct"
+          :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+        />
       </el-form-item>
-      <el-form-item label="批次状态" prop="status">
+      <el-form-item :label="t('erp.stockBatch.batchStatus')" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择批次状态"
+          :placeholder="t('erp.stockBatch.batchStatusPlaceholder')"
           clearable
           class="!w-240px"
         >
-          <el-option label="正常" :value="0" />
-          <el-option label="已锁定" :value="1" />
-          <el-option label="已耗尽" :value="2" />
+          <el-option :label="t('erp.stockBatch.statusNormal')" :value="0" />
+          <el-option :label="t('erp.stockBatch.statusLocked')" :value="1" />
+          <el-option :label="t('erp.stockBatch.statusDepleted')" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['erp:product-batch:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
         <el-button
           type="success"
@@ -64,7 +59,7 @@
           :loading="exportLoading"
           v-hasPermi="['erp:product-batch:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -73,41 +68,41 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="批次号" align="center" prop="batchNo" width="180px" />
-      <el-table-column label="产品名称" align="center" prop="productName" width="160px" />
-      <el-table-column label="生产日期" align="center" prop="manufactureDate" width="120px" />
-      <el-table-column label="有效期至" align="center" prop="expiryDate" width="120px">
+      <el-table-column :label="t('erp.stockBatch.batchNo')" align="center" prop="batchNo" width="180px" />
+      <el-table-column :label="t('erp.stockBatch.productName')" align="center" prop="productName" width="160px" />
+      <el-table-column :label="t('erp.stockBatch.manufactureDate')" align="center" prop="manufactureDate" width="120px" />
+      <el-table-column :label="t('erp.stockBatch.expiryDate')" align="center" prop="expiryDate" width="120px">
         <template #default="scope">
           <span :class="isExpiringSoon(scope.row.expiryDate) ? 'text-red-500 font-bold' : ''">
             {{ scope.row.expiryDate }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column label="入库总数量" align="center" prop="totalCount" width="120px" />
-      <el-table-column label="剩余数量" align="center" prop="remainCount" width="120px">
+      <el-table-column :label="t('erp.stockBatch.totalCount')" align="center" prop="totalCount" width="120px" />
+      <el-table-column :label="t('erp.stockBatch.remainCount')" align="center" prop="remainCount" width="120px">
         <template #default="scope">
           <span :class="scope.row.remainCount <= 0 ? 'text-gray-400' : ''">
             {{ scope.row.remainCount }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column label="批次状态" align="center" prop="status" width="100px">
+      <el-table-column :label="t('erp.stockBatch.batchStatus')" align="center" prop="status" width="100px">
         <template #default="scope">
-          <el-tag v-if="scope.row.status === 0" type="success">正常</el-tag>
-          <el-tag v-else-if="scope.row.status === 1" type="danger">已锁定</el-tag>
-          <el-tag v-else-if="scope.row.status === 2" type="info">已耗尽</el-tag>
+          <el-tag v-if="scope.row.status === 0" type="success">{{ t('erp.stockBatch.statusNormal') }}</el-tag>
+          <el-tag v-else-if="scope.row.status === 1" type="danger">{{ t('erp.stockBatch.statusLocked') }}</el-tag>
+          <el-tag v-else-if="scope.row.status === 2" type="info">{{ t('erp.stockBatch.statusDepleted') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="供应商" align="center" prop="supplierName" width="140px" />
-      <el-table-column label="备注" align="center" prop="remark" />
+      <el-table-column :label="t('erp.stockBatch.supplier')" align="center" prop="supplierName" width="140px" />
+      <el-table-column :label="t('common.remark')" align="center" prop="remark" />
       <el-table-column
-        label="创建时间"
+        :label="t('common.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" width="200px" fixed="right">
+      <el-table-column :label="t('common.operate')" align="center" width="200px" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -115,7 +110,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['erp:product-batch:update']"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             v-if="scope.row.status === 0"
@@ -124,7 +119,7 @@
             @click="handleLock(scope.row.id)"
             v-hasPermi="['erp:product-batch:update']"
           >
-            锁定
+            {{ t('erp.stockBatch.lock') }}
           </el-button>
           <el-button
             v-if="scope.row.status === 1"
@@ -133,7 +128,7 @@
             @click="handleUnlock(scope.row.id)"
             v-hasPermi="['erp:product-batch:update']"
           >
-            解锁
+            {{ t('erp.stockBatch.unlock') }}
           </el-button>
           <el-button
             link
@@ -141,7 +136,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['erp:product-batch:delete']"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -164,17 +159,18 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { ProductBatchApi, ProductBatchVO } from '@/api/erp/stock/batch'
 import ProductBatchForm from './ProductBatchForm.vue'
-import { ProductApi } from '@/api/erp/product'
+import { ProductApi } from '@/api/erp/product/product'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 /** ERP 产品批次列表 */
 defineOptions({ name: 'ErpProductBatch' })
 
-const message = useMessage() // 消息弹窗
-const { t } = useI18n() // 国际化
+const message = useMessage()
+const { t } = useI18n()
 
-const loading = ref(true) // 列表的加载中
-const list = ref<ProductBatchVO[]>([]) // 列表的数据
-const total = ref(0) // 列表的总页数
+const loading = ref(true)
+const list = ref<ProductBatchVO[]>([])
+const total = ref(0)
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -182,9 +178,8 @@ const queryParams = reactive({
   productId: undefined,
   status: undefined
 })
-const queryFormRef = ref() // 搜索的表单
-const exportLoading = ref(false) // 导出的加载中
-const productList = ref<any[]>([]) // 产品列表
+const queryFormRef = ref()
+const exportLoading = ref(false)
 
 /** 判断是否即将过期（30天内） */
 const isExpiringSoon = (expiryDate: string) => {
@@ -238,9 +233,9 @@ const handleDelete = async (id: number) => {
 /** 锁定批次 */
 const handleLock = async (id: number) => {
   try {
-    await message.confirm('确认锁定该批次吗？锁定后将无法出库。')
+    await message.confirm(t('erp.stockBatch.confirmLock'))
     await ProductBatchApi.updateBatchStatus(id, 1)
-    message.success('锁定成功')
+    message.success(t('erp.stockBatch.lockSuccess'))
     await getList()
   } catch {}
 }
@@ -248,9 +243,9 @@ const handleLock = async (id: number) => {
 /** 解锁批次 */
 const handleUnlock = async (id: number) => {
   try {
-    await message.confirm('确认解锁该批次吗？')
+    await message.confirm(t('erp.stockBatch.confirmUnlock'))
     await ProductBatchApi.updateBatchStatus(id, 0)
-    message.success('解锁成功')
+    message.success(t('erp.stockBatch.unlockSuccess'))
     await getList()
   } catch {}
 }
@@ -261,7 +256,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     exportLoading.value = true
     const data = await ProductBatchApi.exportProductBatch(queryParams)
-    download.excel(data, '产品批次.xls')
+    download.excel(data, t('erp.stockBatch.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false
@@ -271,7 +266,5 @@ const handleExport = async () => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 加载产品列表（用于搜索下拉）
-  productList.value = await ProductApi.getProductSimpleList()
 })
 </script>

@@ -60,9 +60,10 @@ export const useTranslateMenuTitle = () => {
   const { t } = useI18n()
   return (title: string | undefined) => {
     if (!title) return ''
-    const key = title.includes('.') ? title : `backendMenu.${title}`
+    const raw = String(title).trim()
+    const key = raw.includes('.') ? raw : `backendMenu.${raw}`
     const result = t(key)
-    if (result === key || result.startsWith('backendMenu.')) return title
+    if (result === key || result.startsWith('backendMenu.')) return raw
     return result
   }
 }

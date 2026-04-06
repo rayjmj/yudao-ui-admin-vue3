@@ -19,20 +19,15 @@
         />
       </el-form-item>
       <el-form-item :label="t('erp.purchase.order.product')" prop="productId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.productId"
-          clearable
-          filterable
-          :placeholder="t('erp.purchase.order.productPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in productList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.purchase.order.productPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="ProductApi.getProductPage"
+          :load-one="ProductApi.getProduct"
+          :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.purchase.order.orderTime')" prop="orderTime">
         <el-date-picker
@@ -46,36 +41,26 @@
         />
       </el-form-item>
       <el-form-item :label="t('erp.purchase.order.supplier')" prop="supplierId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.supplierId"
-          clearable
-          filterable
-          :placeholder="t('erp.purchase.order.supplierPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in supplierList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.purchase.order.supplierPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="SupplierApi.getSupplierPage"
+          :load-one="SupplierApi.getSupplier"
+          :label-formatter="(s) => s.name"
+        />
       </el-form-item>
       <el-form-item v-show="showAdvanced" :label="t('erp.purchase.order.creator')" prop="creator">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.creator"
-          clearable
-          filterable
-          :placeholder="t('erp.purchase.order.creatorPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in userList"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.purchase.order.creatorPlaceholder')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="getUserPage"
+          :load-one="getUser"
+          :label-formatter="(u) => u.nickname || u.username"
+        />
       </el-form-item>
       <el-form-item v-show="showAdvanced" :label="t('erp.purchase.order.status')" prop="status">
         <el-select
@@ -303,6 +288,9 @@
           </el-button>
         </template>
       </el-table-column>
+      <template #empty>
+        <el-empty description="暂无数据" />
+      </template>
     </el-table>
     <!-- 分页 -->
     <Pagination
@@ -324,11 +312,11 @@ import { dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { PurchaseOrderApi, PurchaseOrderVO } from '@/api/erp/purchase/order'
 import PurchaseOrderForm from './PurchaseOrderForm.vue'
-import { ProductApi, ProductVO } from '@/api/erp/product/product'
-import { UserVO } from '@/api/system/user'
-import * as UserApi from '@/api/system/user'
+import { ProductApi } from '@/api/erp/product/product'
 import { erpCountTableColumnFormatter, erpPriceTableColumnFormatter } from '@/utils'
-import { SupplierApi, SupplierVO } from '@/api/erp/purchase/supplier'
+import { SupplierApi } from '@/api/erp/purchase/supplier'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
+import { getUser, getUserPage } from '@/api/system/user'
 
 /** ERP 销售订单列表 */
 defineOptions({ name: 'ErpPurchaseOrder' })
@@ -355,9 +343,6 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const showAdvanced = ref(false) // 高级搜索展开/收起
-const productList = ref<ProductVO[]>([]) // 产品列表
-const supplierList = ref<SupplierVO[]>([]) // 供应商列表
-const userList = ref<UserVO[]>([]) // 用户列表
 
 /** 查询列表 */
 const getList = async () => {
@@ -448,10 +433,6 @@ const handleSelectionChange = (rows: PurchaseOrderVO[]) => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 加载产品、仓库列表、供应商
-  productList.value = await ProductApi.getProductSimpleList()
-  supplierList.value = await SupplierApi.getSupplierSimpleList()
-  userList.value = await UserApi.getSimpleUserList()
 })
 // TODO 可优化功能：列表界面，支持导入
 // TODO 可优化功能：详情界面，支持打印

@@ -7,8 +7,8 @@
       :rules="formRules"
       label-width="140px"
     >
-      <el-form-item label="短信渠道编号" prop="channelId">
-        <el-select v-model="formData.channelId" placeholder="请选择短信渠道编号">
+      <el-form-item :label="t('pageLabels.p272c8a7ec6')" prop="channelId">
+        <el-select v-model="formData.channelId" :placeholder="t('pageLabels.p61e7442811')">
           <el-option
             v-for="channel in channelList"
             :key="channel.id"
@@ -20,8 +20,8 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="短信类型" prop="type">
-        <el-select v-model="formData.type" placeholder="请选择短信类型">
+      <el-form-item :label="t('pageLabels.p7599547f74')" prop="type">
+        <el-select v-model="formData.type" :placeholder="t('pageLabels.p4c7b42da93')">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_SMS_TEMPLATE_TYPE)"
             :key="dict.value"
@@ -30,16 +30,16 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="模板编号" prop="code">
-        <el-input v-model="formData.code" placeholder="请输入模板编号" />
+      <el-form-item :label="t('pageLabels.p3fa1ce0605')" prop="code">
+        <el-input v-model="formData.code" :placeholder="t('pageLabels.p52848084e7')" />
       </el-form-item>
-      <el-form-item label="模板名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入模板名称" />
+      <el-form-item :label="t('pageLabels.pbbc511d06d')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.p86bd4450ee')" />
       </el-form-item>
-      <el-form-item label="模板内容" prop="content">
-        <el-input v-model="formData.content" placeholder="请输入模板内容" type="textarea" />
+      <el-form-item :label="t('pageLabels.pdc3624631e')" prop="content">
+        <el-input v-model="formData.content" :placeholder="t('pageLabels.pb8138d5e9c')" type="textarea" />
       </el-form-item>
-      <el-form-item label="开启状态" prop="status">
+      <el-form-item :label="t('pageLabels.p6bbda1b1be')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -50,16 +50,16 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="短信 API 模板编号" prop="apiTemplateId">
-        <el-input v-model="formData.apiTemplateId" placeholder="请输入短信 API 的模板编号" />
+      <el-form-item :label="t('pageLabels.pfd8a7e5c9e')" prop="apiTemplateId">
+        <el-input v-model="formData.apiTemplateId" :placeholder="t('pageLabels.p7edd038fde')" />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输入备注" />
+      <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('pageLabels.p57e709d957')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

@@ -22,6 +22,10 @@
 </template>
 <script setup lang="ts">
 import { PopoverProperty } from './config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 弹窗广告 */
 defineOptions({ name: 'Popover' })

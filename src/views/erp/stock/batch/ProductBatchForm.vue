@@ -8,47 +8,43 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="批次号" prop="batchNo">
-        <el-input v-model="formData.batchNo" placeholder="请输入批次号">
+      <el-form-item :label="t('erp.stockBatch.batchNo')" prop="batchNo">
+        <el-input v-model="formData.batchNo" :placeholder="t('erp.stockBatch.batchNoPlaceholder')">
           <template #append>
-            <el-button @click="handleGenerateBatchNo">自动生成</el-button>
+            <el-button @click="handleGenerateBatchNo">{{ t('erp.stockBatch.autoGenerate') }}</el-button>
           </template>
         </el-input>
       </el-form-item>
-      <el-form-item label="产品" prop="productId">
-        <el-select
+      <el-form-item :label="t('erp.stockBatch.product')" prop="productId">
+        <GenericRemoteIdSelect
           v-model="formData.productId"
-          placeholder="请选择产品"
-          filterable
           class="!w-1/1"
-        >
-          <el-option
-            v-for="product in productList"
-            :key="product.id"
-            :label="product.name"
-            :value="product.id"
-          />
-        </el-select>
+          :placeholder="t('erp.stockBatch.productPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="ProductApi.getProductPage"
+          :load-one="ProductApi.getProduct"
+          :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+        />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="生产日期" prop="manufactureDate">
+          <el-form-item :label="t('erp.stockBatch.manufactureDate')" prop="manufactureDate">
             <el-date-picker
               v-model="formData.manufactureDate"
               type="date"
               value-format="YYYY-MM-DD"
-              placeholder="请选择生产日期"
+              :placeholder="t('erp.stockBatch.manufactureDatePlaceholder')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="有效期至" prop="expiryDate">
+          <el-form-item :label="t('erp.stockBatch.expiryDate')" prop="expiryDate">
             <el-date-picker
               v-model="formData.expiryDate"
               type="date"
               value-format="YYYY-MM-DD"
-              placeholder="请选择有效期至"
+              :placeholder="t('erp.stockBatch.expiryDatePlaceholder')"
               class="!w-1/1"
             />
           </el-form-item>
@@ -56,10 +52,10 @@
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="入库总数量" prop="totalCount">
+          <el-form-item :label="t('erp.stockBatch.totalCount')" prop="totalCount">
             <el-input-number
               v-model="formData.totalCount"
-              placeholder="请输入入库总数量"
+              :placeholder="t('erp.stockBatch.totalCountPlaceholder')"
               :min="0"
               :precision="2"
               class="!w-1/1"
@@ -67,10 +63,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="剩余数量" prop="remainCount">
+          <el-form-item :label="t('erp.stockBatch.remainCount')" prop="remainCount">
             <el-input-number
               v-model="formData.remainCount"
-              placeholder="默认等于入库总数量"
+              :placeholder="t('erp.stockBatch.remainCountPlaceholder')"
               :min="0"
               :precision="2"
               class="!w-1/1"
@@ -78,54 +74,50 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="批次状态" prop="status">
+      <el-form-item :label="t('erp.stockBatch.batchStatus')" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio :value="0">正常</el-radio>
-          <el-radio :value="1">已锁定</el-radio>
-          <el-radio :value="2">已耗尽</el-radio>
+          <el-radio :value="0">{{ t('erp.stockBatch.statusNormal') }}</el-radio>
+          <el-radio :value="1">{{ t('erp.stockBatch.statusLocked') }}</el-radio>
+          <el-radio :value="2">{{ t('erp.stockBatch.statusDepleted') }}</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="供应商" prop="supplierId">
-        <el-select
+      <el-form-item :label="t('erp.stockBatch.supplier')" prop="supplierId">
+        <GenericRemoteIdSelect
           v-model="formData.supplierId"
-          placeholder="请选择供应商"
-          filterable
-          clearable
           class="!w-1/1"
-        >
-          <el-option
-            v-for="supplier in supplierList"
-            :key="supplier.id"
-            :label="supplier.name"
-            :value="supplier.id"
-          />
-        </el-select>
+          :placeholder="t('erp.stockBatch.supplierPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="SupplierApi.getSupplierPage"
+          :load-one="SupplierApi.getSupplier"
+          :label-formatter="(s) => s.name"
+        />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
+      <el-form-item :label="t('common.remark')" prop="remark">
+        <el-input type="textarea" v-model="formData.remark" :placeholder="t('common.inputText')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('erp.stockBatch.confirm') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('erp.stockBatch.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
 <script setup lang="ts">
 import { ProductBatchApi, ProductBatchVO } from '@/api/erp/stock/batch'
-import { ProductApi } from '@/api/erp/product'
+import { ProductApi } from '@/api/erp/product/product'
 import { SupplierApi } from '@/api/erp/purchase/supplier'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 /** ERP 产品批次表单 */
 defineOptions({ name: 'ProductBatchForm' })
 
-const { t } = useI18n() // 国际化
-const message = useMessage() // 消息弹窗
+const { t } = useI18n()
+const message = useMessage()
 
-const dialogVisible = ref(false) // 弹窗的是否展示
-const dialogTitle = ref('') // 弹窗的标题
-const formLoading = ref(false) // 表单的加载中
-const formType = ref('') // 表单的类型：create - 新增；update - 修改
+const dialogVisible = ref(false)
+const dialogTitle = ref('')
+const formLoading = ref(false)
+const formType = ref('')
 const formData = ref({
   id: undefined,
   batchNo: undefined,
@@ -139,31 +131,20 @@ const formData = ref({
   remark: undefined
 })
 const formRules = reactive({
-  batchNo: [{ required: true, message: '批次号不能为空', trigger: 'blur' }],
-  productId: [{ required: true, message: '产品不能为空', trigger: 'change' }],
-  manufactureDate: [{ required: true, message: '生产日期不能为空', trigger: 'change' }],
-  expiryDate: [{ required: true, message: '有效期至不能为空', trigger: 'change' }],
-  totalCount: [{ required: true, message: '入库总数量不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '批次状态不能为空', trigger: 'change' }]
+  batchNo: [{ required: true, message: t('erp.stockBatch.form.batchNoRequired'), trigger: 'blur' }],
+  productId: [{ required: true, message: t('erp.stockBatch.form.productRequired'), trigger: 'change' }],
+  manufactureDate: [{ required: true, message: t('erp.stockBatch.form.manufactureDateRequired'), trigger: 'change' }],
+  expiryDate: [{ required: true, message: t('erp.stockBatch.form.expiryDateRequired'), trigger: 'change' }],
+  totalCount: [{ required: true, message: t('erp.stockBatch.form.totalCountRequired'), trigger: 'blur' }],
+  status: [{ required: true, message: t('erp.stockBatch.form.statusRequired'), trigger: 'change' }]
 })
-const formRef = ref() // 表单 Ref
-const productList = ref<any[]>([]) // 产品列表
-const supplierList = ref<any[]>([]) // 供应商列表
-
+const formRef = ref()
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
-  // 加载产品和供应商列表
-  productList.value = await ProductApi.getProductSimpleList()
-  try {
-    supplierList.value = await SupplierApi.getSupplierSimpleList()
-  } catch (e) {
-    // 供应商列表加载失败不影响主流程
-  }
-  // 修改时，设置数据
   if (id) {
     formLoading.value = true
     try {
@@ -172,7 +153,6 @@ const open = async (type: string, id?: number) => {
       formLoading.value = false
     }
   } else {
-    // 新增时自动生成批次号
     try {
       formData.value.batchNo = await ProductBatchApi.generateBatchNo()
     } catch (e) {
@@ -180,14 +160,14 @@ const open = async (type: string, id?: number) => {
     }
   }
 }
-defineExpose({ open }) // 提供 open 方法，用于打开弹窗
+defineExpose({ open })
 
 /** 自动生成批次号 */
 const handleGenerateBatchNo = async () => {
   try {
     formData.value.batchNo = await ProductBatchApi.generateBatchNo()
   } catch (e) {
-    message.error('生成批次号失败')
+    message.error(t('erp.stockBatch.generateFailed'))
   }
 }
 

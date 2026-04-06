@@ -7,10 +7,10 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="分类名" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入分类名" />
+      <el-form-item :label="t('pageLabels.p72a5ce04ca')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.pdb2ed286cb')" />
       </el-form-item>
-      <el-form-item label="多语言-分类名(JSON)" prop="nameI18n">
+      <el-form-item :label="t('pageLabels.pec37158d19')" prop="nameI18n">
         <el-input
           v-model="formData.nameI18n"
           type="textarea"
@@ -19,13 +19,13 @@
         />
         <div class="text-gray-500 text-12px mt-1">选填，用于 App 等多端按语言展示；zh/en/ja 键</div>
       </el-form-item>
-      <el-form-item label="分类标志" prop="code">
-        <el-input v-model="formData.code" placeholder="请输入分类标志" />
+      <el-form-item :label="t('pageLabels.p2908a7c95c')" prop="code">
+        <el-input v-model="formData.code" :placeholder="t('pageLabels.p2171160180')" />
       </el-form-item>
-      <el-form-item label="分类描述" prop="description">
-        <el-input v-model="formData.description" type="textarea" placeholder="请输入分类描述" />
+      <el-form-item :label="t('pageLabels.p7d11fd745d')" prop="description">
+        <el-input v-model="formData.description" type="textarea" :placeholder="t('pageLabels.pafb90cfadd')" />
       </el-form-item>
-      <el-form-item label="分类状态" prop="status">
+      <el-form-item :label="t('pageLabels.p155818e55c')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -36,18 +36,18 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="分类排序" prop="sort">
+      <el-form-item :label="t('pageLabels.p2b77925fb8')" prop="sort">
         <el-input-number
           v-model="formData.sort"
-          placeholder="请输入分类排序"
+          :placeholder="t('pageLabels.pb01ad62257')"
           class="!w-1/1"
           :precision="0"
         />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

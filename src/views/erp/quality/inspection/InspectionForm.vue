@@ -3,103 +3,117 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="检验类型" prop="inspectionType">
-            <el-select v-model="formData.inspectionType" placeholder="请选择" class="!w-1/1" @change="handleTypeChange">
-              <el-option label="IQC来料检验" :value="1" />
-              <el-option label="OQC出货检验" :value="2" />
-              <el-option label="过程检验" :value="3" />
+          <el-form-item :label="t('erp.quality.inspection.inspectionType')" prop="inspectionType">
+            <el-select v-model="formData.inspectionType" :placeholder="t('common.selectText')" class="!w-1/1" @change="handleTypeChange">
+              <el-option :label="t('erp.quality.inspection.typeIQC')" :value="1" />
+              <el-option :label="t('erp.quality.inspection.typeOQC')" :value="2" />
+              <el-option :label="t('erp.quality.inspection.typeProcess')" :value="3" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="检验模板" prop="templateId">
-            <el-select v-model="formData.templateId" placeholder="请选择模板" filterable clearable class="!w-1/1" @change="handleTemplateChange">
-              <el-option v-for="t in filteredTemplates" :key="t.id" :label="t.name" :value="t.id" />
+          <el-form-item :label="t('erp.quality.inspection.template')" prop="templateId">
+            <el-select v-model="formData.templateId" :placeholder="t('erp.quality.inspection.templatePlaceholder')" filterable clearable class="!w-1/1" @change="handleTemplateChange">
+              <el-option v-for="tpl in filteredTemplates" :key="tpl.id" :label="tpl.name" :value="tpl.id" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="产品" prop="productId">
-            <el-select v-model="formData.productId" placeholder="请选择产品" filterable class="!w-1/1">
-              <el-option v-for="p in productList" :key="p.id" :label="p.name" :value="p.id" />
-            </el-select>
+          <el-form-item :label="t('erp.quality.inspection.product')" prop="productId">
+            <GenericRemoteIdSelect
+              v-model="formData.productId"
+              class="!w-1/1"
+              :placeholder="t('erp.quality.inspection.productPlaceholder')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="ProductApi.getProductPage"
+              :load-one="ProductApi.getProduct"
+              :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="批次" prop="batchId">
-            <el-input v-model="formData.batchId" placeholder="请输入批次ID" />
+          <el-form-item :label="t('erp.quality.inspection.batch')" prop="batchId">
+            <GenericRemoteIdSelect
+              v-model="formData.batchId"
+              class="!w-1/1"
+              :placeholder="t('erp.quality.inspection.batchPlaceholder')"
+              :build-params="(kw) => ({ batchNo: kw || undefined, productId: formData.productId || undefined })"
+              :load-page="ProductBatchApi.getProductBatchPage"
+              :load-one="ProductBatchApi.getProductBatch"
+              :label-formatter="(b) => (b.batchNo ? (b.productName ? `${b.batchNo}（${b.productName}）` : b.batchNo) : `#${b.id}`)"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item label="送检数量" prop="quantity">
+          <el-form-item :label="t('erp.quality.inspection.quantity')" prop="quantity">
             <el-input-number v-model="formData.quantity" :min="1" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="抽检数量" prop="sampleQuantity">
+          <el-form-item :label="t('erp.quality.inspection.sampleQuantity')" prop="sampleQuantity">
             <el-input-number v-model="formData.sampleQuantity" :min="1" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="检验日期" prop="inspectionDate">
-            <el-date-picker v-model="formData.inspectionDate" type="date" placeholder="选择日期" class="!w-1/1" />
+          <el-form-item :label="t('erp.quality.inspection.inspectionDate')" prop="inspectionDate">
+            <el-date-picker v-model="formData.inspectionDate" type="date" :placeholder="t('erp.quality.inspection.inspectionDatePlaceholder')" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="检验结果" prop="result">
-            <el-select v-model="formData.result" placeholder="请选择" class="!w-1/1">
-              <el-option label="待检" :value="0" />
-              <el-option label="合格" :value="1" />
-              <el-option label="不合格" :value="2" />
-              <el-option label="让步接收" :value="3" />
+          <el-form-item :label="t('erp.quality.inspection.result')" prop="result">
+            <el-select v-model="formData.result" :placeholder="t('common.selectText')" class="!w-1/1">
+              <el-option :label="t('erp.quality.inspection.resultPending')" :value="0" />
+              <el-option :label="t('erp.quality.inspection.resultPass')" :value="1" />
+              <el-option :label="t('erp.quality.inspection.resultFail')" :value="2" />
+              <el-option :label="t('erp.quality.inspection.resultConcession')" :value="3" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="备注" prop="remark">
-            <el-input v-model="formData.remark" placeholder="请输入备注" />
+          <el-form-item :label="t('common.remark')" prop="remark">
+            <el-input v-model="formData.remark" :placeholder="t('common.inputText')" />
           </el-form-item>
         </el-col>
       </el-row>
       <!-- 检验明细 -->
-      <el-divider content-position="left">检验明细</el-divider>
+      <el-divider content-position="left">{{ t('erp.quality.inspection.inspectionDetail') }}</el-divider>
       <el-table :data="formData.items" border>
-        <el-table-column label="序号" type="index" width="60" align="center" />
-        <el-table-column label="检验项" min-width="150">
+        <el-table-column :label="t('common.index')" type="index" width="60" align="center" />
+        <el-table-column :label="t('erp.quality.inspection.item')" min-width="150">
           <template #default="{ row }">{{ row.itemName || '-' }}</template>
         </el-table-column>
-        <el-table-column label="检验标准" min-width="150">
+        <el-table-column :label="t('erp.quality.template.standard')" min-width="150">
           <template #default="{ row }">{{ row.standard || '-' }}</template>
         </el-table-column>
-        <el-table-column label="实测值" min-width="130">
+        <el-table-column :label="t('erp.quality.inspection.actualValue')" min-width="130">
           <template #default="{ row }">
-            <el-input v-model="row.actualValue" placeholder="请输入" />
+            <el-input v-model="row.actualValue" :placeholder="t('common.inputText')" />
           </template>
         </el-table-column>
-        <el-table-column label="结果" width="120" align="center">
+        <el-table-column :label="t('erp.quality.inspection.itemResult')" width="120" align="center">
           <template #default="{ row }">
-            <el-select v-model="row.result" placeholder="请选择" size="small">
-              <el-option label="合格" :value="0" />
-              <el-option label="不合格" :value="1" />
+            <el-select v-model="row.result" :placeholder="t('common.selectText')" size="small">
+              <el-option :label="t('erp.quality.inspection.itemPass')" :value="0" />
+              <el-option :label="t('erp.quality.inspection.itemFail')" :value="1" />
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="备注" min-width="120">
+        <el-table-column :label="t('common.remark')" min-width="120">
           <template #default="{ row }">
-            <el-input v-model="row.remark" placeholder="请输入" />
+            <el-input v-model="row.remark" :placeholder="t('common.inputText')" />
           </template>
         </el-table-column>
       </el-table>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('erp.quality.inspection.confirm') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('erp.quality.inspection.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -107,7 +121,9 @@
 <script setup lang="ts">
 import { QualityInspectionApi, QualityInspectionVO } from '@/api/erp/quality/inspection'
 import { QualityTemplateApi, QualityTemplateVO } from '@/api/erp/quality/template'
-import { ProductApi } from '@/api/erp/product'
+import { ProductApi } from '@/api/erp/product/product'
+import { ProductBatchApi } from '@/api/erp/stock/batch'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 defineOptions({ name: 'QualityInspectionForm' })
 const { t } = useI18n()
@@ -123,14 +139,20 @@ const formData = ref({
   result: 0, remark: undefined, items: [] as any[]
 })
 const formRules = reactive({
-  inspectionType: [{ required: true, message: '检验类型不能为空', trigger: 'change' }],
-  productId: [{ required: true, message: '产品不能为空', trigger: 'change' }],
-  quantity: [{ required: true, message: '送检数量不能为空', trigger: 'blur' }],
-  inspectionDate: [{ required: true, message: '检验日期不能为空', trigger: 'change' }]
+  inspectionType: [{ required: true, message: t('erp.quality.inspection.form.inspectionTypeRequired'), trigger: 'change' }],
+  productId: [{ required: true, message: t('erp.quality.inspection.form.productRequired'), trigger: 'change' }],
+  quantity: [{ required: true, message: t('erp.quality.inspection.form.quantityRequired'), trigger: 'blur' }],
+  inspectionDate: [{ required: true, message: t('erp.quality.inspection.form.inspectionDateRequired'), trigger: 'change' }]
 })
 const formRef = ref()
-const productList = ref<any[]>([])
 const templateList = ref<QualityTemplateVO[]>([])
+
+watch(
+  () => formData.value.productId,
+  () => {
+    formData.value.batchId = undefined
+  }
+)
 const filteredTemplates = computed(() => {
   if (!formData.value.inspectionType) return templateList.value
   return templateList.value.filter(t => t.inspectionType === formData.value.inspectionType)
@@ -153,7 +175,6 @@ const open = async (type: string, id?: number) => {
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
-  productList.value = await ProductApi.getProductSimpleList()
   try {
     const tplData = await QualityTemplateApi.getPage({ pageNo: 1, pageSize: 100, status: 0 })
     templateList.value = tplData.list

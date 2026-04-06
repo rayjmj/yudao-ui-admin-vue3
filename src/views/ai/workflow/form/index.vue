@@ -8,7 +8,7 @@
         <!-- 左侧标题 -->
         <div class="w-200px flex items-center overflow-hidden">
           <Icon icon="ep:arrow-left" class="cursor-pointer flex-shrink-0" @click="handleBack" />
-          <span class="ml-10px text-16px truncate" :title="formData.name || '创建流程'">
+          <span class="ml-10px text-16px truncate" ::title="t('pageLabels.pbd73afe29b')">
             {{ formData.name || '创建流程' }}
           </span>
         </div>
@@ -44,7 +44,7 @@
 
         <!-- 右侧按钮 -->
         <div class="w-200px flex items-center justify-end gap-2">
-          <el-button type="primary" @click="handleSave"> 保 存 </el-button>
+          <el-button type="primary" @click="handleSave"> {{ t('pageLabels.pa36a1b46d9') }} </el-button>
         </div>
       </div>
 
@@ -75,6 +75,10 @@ import BasicInfo from './BasicInfo.vue'
 import WorkflowDesign from './WorkflowDesign.vue'
 import { ModelApi } from '@/api/ai/model/model'
 import { AiModelTypeEnum } from '@/views/ai/utils/constants'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const router = useRouter()
 const { delView } = useTagsViewStore()

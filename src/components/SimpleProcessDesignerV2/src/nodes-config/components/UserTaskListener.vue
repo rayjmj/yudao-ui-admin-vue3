@@ -14,14 +14,14 @@
       <div v-if="configForm[`task${listener.type}ListenerEnable`]">
         <el-form-item>
           <el-alert
-            title="仅支持 POST 请求，以请求体方式接收参数"
+            :title="t('pageLabels.p8419a5e895')"
             type="warning"
             show-icon
             :closable="false"
           />
         </el-form-item>
         <el-form-item
-          label="请求地址"
+          :label="t('pageLabels.p0e84ef42ae')"
           :prop="`task${listener.type}ListenerPath`"
           :rules="{
             required: true,
@@ -43,6 +43,10 @@
 
 <script setup lang="ts">
 import HttpRequestParamSetting from './HttpRequestParamSetting.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const props = defineProps({
   modelValue: {

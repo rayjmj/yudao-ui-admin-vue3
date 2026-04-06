@@ -46,7 +46,7 @@
   <StartUserNodeConfig v-if="!readonly && currentNode" ref="nodeSetting" :flow-node="currentNode" />
   <!-- 审批记录 -->
   <el-dialog
-    :title="dialogTitle || '审批记录'"
+    ::title="t('pageLabels.p0eeea515c4')"
     v-model="dialogVisible"
     width="1000px"
     append-to-body
@@ -54,19 +54,19 @@
     <el-row>
       <el-table :data="selectTasks" size="small" border header-cell-class-name="table-header-gray">
         <el-table-column
-          label="序号"
+          :label="t('pageLabels.p6cd7c92cbd')"
           header-align="center"
           align="center"
           type="index"
           width="50"
         />
-        <el-table-column label="审批人" min-width="100" align="center">
+        <el-table-column :label="t('pageLabels.p9b446de324')" min-width="100" align="center">
           <template #default="scope">
             {{ scope.row.assigneeUser?.nickname || scope.row.ownerUser?.nickname }}
           </template>
         </el-table-column>
 
-        <el-table-column label="部门" min-width="100" align="center">
+        <el-table-column :label="t('pageLabels.p91061a56c0')" min-width="100" align="center">
           <template #default="scope">
             {{ scope.row.assigneeUser?.deptName || scope.row.ownerUser?.deptName }}
           </template>
@@ -74,24 +74,24 @@
         <el-table-column
           :formatter="dateFormatter"
           align="center"
-          label="开始时间"
+          :label="t('pageLabels.pe8868af6eb')"
           prop="createTime"
           min-width="140"
         />
         <el-table-column
           :formatter="dateFormatter"
           align="center"
-          label="结束时间"
+          :label="t('pageLabels.pa0bb9f49ab')"
           prop="endTime"
           min-width="140"
         />
-        <el-table-column align="center" label="审批状态" prop="status" min-width="90">
+        <el-table-column align="center" :label="t('pageLabels.p9362372551')" prop="status" min-width="90">
           <template #default="scope">
             <dict-tag :type="DICT_TYPE.BPM_TASK_STATUS" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column align="center" label="审批建议" prop="reason" min-width="120" />
-        <el-table-column align="center" label="耗时" prop="durationInMillis" width="100">
+        <el-table-column align="center" :label="t('pageLabels.pd7a83bfde0')" prop="reason" min-width="120" />
+        <el-table-column align="center" :label="t('pageLabels.pa9704e1997')" prop="durationInMillis" width="100">
           <template #default="scope">
             {{ formatPast2(scope.row.durationInMillis) }}
           </template>
@@ -107,6 +107,10 @@ import { SimpleFlowNode, NODE_DEFAULT_TEXT, NodeType } from '../consts'
 import StartUserNodeConfig from '../nodes-config/StartUserNodeConfig.vue'
 import { dateFormatter, formatPast2 } from '@/utils/formatTime'
 import { DICT_TYPE } from '@/utils/dict'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({
   name: 'StartEventNode'
 })

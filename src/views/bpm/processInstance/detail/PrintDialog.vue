@@ -207,8 +207,8 @@ const printObj = ref({
     </div>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="visible = false">取 消</el-button>
-        <el-button type="primary" v-print="printObj"> 打 印</el-button>
+        <el-button @click="visible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+        <el-button type="primary" v-print="printObj"> {{ t('pageLabels.pfa23a69d9e') }}</el-button>
       </div>
     </template>
   </el-dialog>

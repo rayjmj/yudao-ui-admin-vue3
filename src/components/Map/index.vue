@@ -3,7 +3,7 @@
 <template>
   <div v-if="props.isWrite">
     <el-form ref="form" label-width="120px">
-      <el-form-item label="定位位置:">
+      <el-form-item :label="t('pageLabels.p043cf1bc62')">
         <el-select
           class="w-full"
           v-model="state.address"
@@ -11,7 +11,7 @@
           filterable
           remote
           reserve-keyword
-          placeholder="可输入地址查询经纬度"
+          :placeholder="t('pageLabels.p85024c90c4')"
           :remote-method="autoSearch"
           @change="handleAddressSelect"
           :loading="state.loading"
@@ -24,7 +24,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="设备地图:">
+      <el-form-item :label="t('pageLabels.pbc553bd267')">
         <!-- TODO @super：这里看看 unocss 哈 -->
         <div id="bdMap" class="mapContainer"></div>
       </el-form-item>
@@ -32,7 +32,7 @@
   </div>
   <div v-else>
     <el-descriptions :column="2" border :labelStyle="{ 'font-weight': 'bold' }">
-      <el-descriptions-item label="设备位置:">{{ state.address }}</el-descriptions-item>
+      <el-descriptions-item :label="t('pageLabels.p54a0017bbe')">{{ state.address }}</el-descriptions-item>
     </el-descriptions>
     <div id="bdMap" class="mapContainer"></div>
   </div>
@@ -41,6 +41,10 @@
 <script setup lang="ts">
 import { reactive, onMounted } from 'vue'
 import { propTypes } from '@/utils/propTypes'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 扩展 Window 接口以包含百度地图 GL API
 declare global {

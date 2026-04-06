@@ -1,7 +1,7 @@
 <!-- 可退款的采购退货单列表 -->
 <template>
   <Dialog
-    title="选择采购退货（仅展示可退款）"
+    :title="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl4b46d2')"
     v-model="dialogVisible"
     :appendToBody="true"
     :scroll="true"
@@ -16,45 +16,40 @@
         :inline="true"
         label-width="68px"
       >
-        <el-form-item label="退货单号" prop="no">
+        <el-form-item :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lble7e484')" prop="no">
           <el-input
             v-model="queryParams.no"
-            placeholder="请输入退货单号"
+            :placeholder="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl1d6895')"
             clearable
             @keyup.enter="handleQuery"
             class="!w-160px"
           />
         </el-form-item>
-        <el-form-item label="产品" prop="productId">
-          <el-select
+        <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+          <GenericRemoteIdSelect
             v-model="queryParams.productId"
-            clearable
-            filterable
-            placeholder="请选择产品"
             class="!w-160px"
-          >
-            <el-option
-              v-for="item in productList"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id"
-            />
-          </el-select>
+            :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+            :build-params="(kw) => ({ name: kw || undefined })"
+            :load-page="ProductApi.getProductPage"
+            :load-one="ProductApi.getProduct"
+            :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+          />
         </el-form-item>
-        <el-form-item label="退货时间" prop="orderTime">
+        <el-form-item :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl3e81f0')" prop="orderTime">
           <el-date-picker
             v-model="queryParams.returnTime"
             value-format="YYYY-MM-DD HH:mm:ss"
             type="daterange"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
+            start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
+            end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
             :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
             class="!w-160px"
           />
         </el-form-item>
         <el-form-item>
-          <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-          <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+          <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+          <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         </el-form-item>
       </el-form>
     </ContentWrap>
@@ -67,31 +62,31 @@
         :stripe="true"
         @selection-change="handleSelectionChange"
       >
-        <el-table-column width="30" label="选择" type="selection" />
-        <el-table-column min-width="180" label="退货单号" align="center" prop="no" />
-        <el-table-column label="供应商" align="center" prop="supplierName" />
-        <el-table-column label="产品信息" align="center" prop="productNames" min-width="200" />
+        <el-table-column width="30" :label="t('crm.ui.sign.signRecord.lbl08202c')" type="selection" />
+        <el-table-column min-width="180" :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lble7e484')" align="center" prop="no" />
+        <el-table-column :label="t('erp.ui.finance.payment.financePayment.lbl9eb0f0')" align="center" prop="supplierName" />
+        <el-table-column :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl5856fa')" align="center" prop="productNames" min-width="200" />
         <el-table-column
-          label="退货时间"
+          :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl3e81f0')"
           align="center"
           prop="returnTime"
           :formatter="dateFormatter2"
           width="120px"
         />
-        <el-table-column label="创建人" align="center" prop="creatorName" />
+        <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" align="center" prop="creatorName" />
         <el-table-column
-          label="应退金额"
+          :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl144b37')"
           align="center"
           prop="totalPrice"
           :formatter="erpPriceTableColumnFormatter"
         />
         <el-table-column
-          label="已退金额"
+          :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lblb42850')"
           align="center"
           prop="refundPrice"
           :formatter="erpPriceTableColumnFormatter"
         />
-        <el-table-column label="未退金额" align="center">
+        <el-table-column :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lble95a48')" align="center">
           <template #default="scope">
             <span v-if="scope.row.refundPrice === scope.row.totalPrice">0</span>
             <el-tag type="danger" v-else>
@@ -110,9 +105,9 @@
     </ContentWrap>
     <template #footer>
       <el-button :disabled="!selectionList.length" type="primary" @click="submitForm">
-        确 定
+        {{ t('common.ok') }}
       </el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -120,9 +115,14 @@
 import { ElTable } from 'element-plus'
 import { dateFormatter2 } from '@/utils/formatTime'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
-import { ProductApi, ProductVO } from '@/api/erp/product/product'
+import { ProductApi } from '@/api/erp/product/product'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { PurchaseReturnApi, PurchaseReturnVO } from '@/api/erp/purchase/return'
 import { SaleReturnVO } from '@/api/erp/sale/return'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'PurchaseInPaymentEnableList' })
 
@@ -140,7 +140,6 @@ const queryParams = reactive({
   supplierId: undefined
 })
 const queryFormRef = ref() // 搜索的表单
-const productList = ref<ProductVO[]>([]) // 产品列表
 
 /** 选中操作 */
 const selectionList = ref<SaleReturnVO[]>([])
@@ -155,8 +154,6 @@ const open = async (supplierId: number) => {
   // 加载列表
   queryParams.supplierId = supplierId
   await resetQuery()
-  // 加载产品列表
-  productList.value = await ProductApi.getProductSimpleList()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 

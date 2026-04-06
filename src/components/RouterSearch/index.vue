@@ -1,10 +1,10 @@
 <template>
-  <ElDialog v-if="isModal" v-model="showSearch" :show-close="false" title="菜单搜索">
+  <ElDialog v-if="isModal" v-model="showSearch" :show-close="false" :title="t('pageLabels.p8af587c350')">
     <el-select
       filterable
       :reserve-keyword="false"
       remote
-      placeholder="请输入菜单内容"
+      :placeholder="t('pageLabels.pace55e304a')"
       :remote-method="remoteMethod"
       style="width: 100%"
       @change="handleChange"
@@ -24,7 +24,7 @@
       filterable
       :reserve-keyword="false"
       remote
-      placeholder="请输入菜单内容"
+      :placeholder="t('pageLabels.pace55e304a')"
       :remote-method="remoteMethod"
       class="overflow-hidden transition-all-600"
       :class="showTopSearch ? '!w-220px ml2' : '!w-0'"
@@ -42,6 +42,10 @@
 
 <script lang="ts" setup>
 import { propTypes } from '@/utils/propTypes'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineProps({
   isModal: {
     type: Boolean,

@@ -8,21 +8,21 @@
       class="-mb-15px"
       label-width="130px"
     >
-      <el-form-item label="应用名" prop="name">
+      <el-form-item :label="t('pageLabels.p6c19fe0177')" prop="name">
         <el-input
           v-model="queryParams.name"
           class="!w-240px"
           clearable
-          placeholder="请输入应用名"
+          :placeholder="t('pageLabels.p445d8859ce')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="社交平台" prop="socialType">
+      <el-form-item :label="t('pageLabels.pf644555030')" prop="socialType">
         <el-select
           v-model="queryParams.socialType"
           class="!w-240px"
           clearable
-          placeholder="请选择社交平台"
+          :placeholder="t('pageLabels.p5ff0db5327')"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_SOCIAL_TYPE)"
@@ -32,12 +32,12 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="用户类型" prop="userType">
+      <el-form-item :label="t('pageLabels.p31ab92d142')" prop="userType">
         <el-select
           v-model="queryParams.userType"
           class="!w-240px"
           clearable
-          placeholder="请选择用户类型"
+          :placeholder="t('pageLabels.p8d91841edd')"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.USER_TYPE)"
@@ -47,17 +47,17 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="客户端编号" prop="clientId">
+      <el-form-item :label="t('pageLabels.p090a075b86')" prop="clientId">
         <el-input
           v-model="queryParams.clientId"
           class="!w-240px"
           clearable
-          placeholder="请输入客户端编号"
+          :placeholder="t('pageLabels.p146a2f93f9')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" class="!w-240px" clearable placeholder="请选择状态">
+      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
+        <el-select v-model="queryParams.status" class="!w-240px" clearable :placeholder="t('pageLabels.pdba277df58')">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="dict.value"
@@ -69,11 +69,11 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          {{ t('pageLabels.pf04090805c') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('pageLabels.p3d81345303') }}
         </el-button>
         <el-button
           v-hasPermi="['system:social-client:create']"
@@ -82,7 +82,7 @@
           @click="openForm('create')"
         >
           <Icon class="mr-5px" icon="ep:plus" />
-          新增
+          {{ t('pageLabels.p2cd9e6ce81') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -91,20 +91,20 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" label="编号" prop="id" />
-      <el-table-column align="center" label="应用名" prop="name" />
-      <el-table-column align="center" label="社交平台" prop="socialType">
+      <el-table-column align="center" :label="t('pageLabels.p9f42dac67e')" prop="id" />
+      <el-table-column align="center" :label="t('pageLabels.p6c19fe0177')" prop="name" />
+      <el-table-column align="center" :label="t('pageLabels.pf644555030')" prop="socialType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_SOCIAL_TYPE" :value="scope.row.socialType" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="用户类型" prop="userType">
+      <el-table-column align="center" :label="t('pageLabels.p31ab92d142')" prop="userType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.USER_TYPE" :value="scope.row.userType" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户端编号" prop="clientId" width="180px" />
-      <el-table-column align="center" label="状态" prop="status">
+      <el-table-column align="center" :label="t('pageLabels.p090a075b86')" prop="clientId" width="180px" />
+      <el-table-column align="center" :label="t('pageLabels.p62e951a692')" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
@@ -112,11 +112,11 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        :label="t('pageLabels.p84e3802f60')"
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" label="操作">
+      <el-table-column align="center" :label="t('pageLabels.pf3ea6d345e')">
         <template #default="scope">
           <el-button
             v-hasPermi="['system:social-client:update']"
@@ -124,7 +124,7 @@
             type="primary"
             @click="openForm('update', scope.row.id)"
           >
-            编辑
+            {{ t('pageLabels.pa7f814c0a4') }}
           </el-button>
           <el-button
             v-hasPermi="['system:social-client:delete']"
@@ -132,7 +132,7 @@
             type="danger"
             @click="handleDelete(scope.row.id)"
           >
-            删除
+            {{ t('pageLabels.p3755f56f2f') }}
           </el-button>
         </template>
       </el-table-column>

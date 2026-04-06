@@ -24,7 +24,7 @@
       </div>
     </template>
     <el-tabs type="border-card" v-model="activeTabName">
-      <el-tab-pane label="权限" name="user">
+      <el-tab-pane :label="t('pageLabels.p560165a6d7')" name="user">
         <el-text
           v-if="
             (!startUserIds || startUserIds.length === 0) &&
@@ -66,7 +66,7 @@
           </el-text>
         </div>
       </el-tab-pane>
-      <el-tab-pane label="表单字段权限" name="fields" v-if="formType === 10">
+      <el-tab-pane :label="t('pageLabels.p4535cb0d3e')" name="fields" v-if="formType === 10">
         <div class="field-setting-pane">
           <div class="field-setting-desc">字段权限</div>
           <div class="field-permit-title">
@@ -122,8 +122,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">确 定</el-button>
-        <el-button @click="closeDrawer">取 消</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
+        <el-button @click="closeDrawer">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
       </div>
     </template>
   </el-drawer>
@@ -133,6 +133,10 @@ import { SimpleFlowNode, NodeType, FieldPermissionType, START_USER_BUTTON_SETTIN
 import { useWatchNode, useDrawer, useNodeName, useFormFieldsPermission } from '../node'
 import * as UserApi from '@/api/system/user'
 import * as DeptApi from '@/api/system/dept'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({
   name: 'StartUserNodeConfig'
 })

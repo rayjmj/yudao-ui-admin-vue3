@@ -8,23 +8,23 @@
       :rules="formRules"
       label-width="150px"
     >
-      <el-form-item label="选择新负责人" prop="newOwnerUserId">
-        <el-select v-model="formData.newOwnerUserId">
-          <el-option
-            v-for="item in userOptions"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+      <el-form-item :label="t('crm.ui.permission.components.transfer.lbl5c2c4d')" prop="newOwnerUserId">
+        <GenericRemoteIdSelect
+          v-model="formData.newOwnerUserId"
+          :placeholder="t('crm.ui.business.business.lbl882e62')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
-      <el-form-item label="老负责人">
+      <el-form-item :label="t('crm.ui.permission.components.transfer.lbl2af1ad')">
         <el-radio-group v-model="oldOwnerHandler" @change="handleOwnerChange">
           <el-radio :value="false" size="large">移除</el-radio>
           <el-radio :value="true" size="large">加入团队</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="oldOwnerHandler" label="老负责人权限级别" prop="oldOwnerPermissionLevel">
+      <el-form-item v-if="oldOwnerHandler" :label="t('crm.ui.permission.components.transfer.lbl90862b')" prop="oldOwnerPermissionLevel">
         <el-radio-group v-model="formData.oldOwnerPermissionLevel">
           <template
             v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PERMISSION_LEVEL)"
@@ -36,7 +36,7 @@
           </template>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="bizType === BizTypeEnum.CRM_CUSTOMER" label="同时转移">
+      <el-form-item v-if="bizType === BizTypeEnum.CRM_CUSTOMER" :label="t('crm.ui.permission.components.transfer.lble21d21')">
         <el-checkbox-group v-model="formData.toBizTypes">
           <el-checkbox :value="BizTypeEnum.CRM_CONTACT">联系人</el-checkbox>
           <el-checkbox :value="BizTypeEnum.CRM_BUSINESS">商机</el-checkbox>
@@ -45,13 +45,14 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
 <script lang="ts" setup>
 import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import * as BusinessApi from '@/api/crm/business'
 import * as ClueApi from '@/api/crm/clue'
 import * as ContactApi from '@/api/crm/contact'
@@ -59,6 +60,10 @@ import * as CustomerApi from '@/api/crm/customer'
 import * as ContractApi from '@/api/crm/contract'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { BizTypeEnum, PermissionLevelEnum, TransferReqVO } from '@/api/crm/permission'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmTransferForm' })
 
@@ -70,7 +75,6 @@ const message = useMessage() // 消息弹窗
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const oldOwnerHandler = ref(false) // 老负责人的处理方式
 const formData = ref<TransferReqVO>({} as TransferReqVO)
 const formRules = reactive({
@@ -155,8 +159,4 @@ const resetForm = () => {
   formRef.value?.resetFields()
   formData.value = {} as TransferReqVO
 }
-onMounted(async () => {
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
-})
 </script>

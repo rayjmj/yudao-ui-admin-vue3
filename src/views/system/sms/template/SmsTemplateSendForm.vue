@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" title="测试">
+  <Dialog v-model="dialogVisible" :title="t('pageLabels.p0b5d7ed54b')">
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -7,16 +7,16 @@
       :rules="formRules"
       label-width="140px"
     >
-      <el-form-item label="模板内容" prop="content">
+      <el-form-item :label="t('pageLabels.pdc3624631e')" prop="content">
         <el-input
           v-model="formData.content"
-          placeholder="请输入模板内容"
+          :placeholder="t('pageLabels.pb8138d5e9c')"
           readonly
           type="textarea"
         />
       </el-form-item>
-      <el-form-item label="手机号" prop="mobile">
-        <el-input v-model="formData.mobile" placeholder="请输入手机号" />
+      <el-form-item :label="t('pageLabels.p5a9cc5e891')" prop="mobile">
+        <el-input v-model="formData.mobile" :placeholder="t('pageLabels.p5ecce33363')" />
       </el-form-item>
       <el-form-item
         v-for="param in formData.params"
@@ -26,7 +26,7 @@
       >
         <el-input
           v-model="formData.templateParams[param]"
-          :placeholder="'请输入 ' + param + ' 参数'"
+          ::placeholder="t('pageLabels.p816ec7fb5e')"
         />
       </el-form-item>
     </el-form>

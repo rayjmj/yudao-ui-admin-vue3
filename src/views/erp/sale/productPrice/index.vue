@@ -1,33 +1,39 @@
 <template>
   <ContentWrap>
-    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="80px">
-      <el-form-item label="产品" prop="productId">
-        <el-select v-model="queryParams.productId" placeholder="请选择产品" clearable filterable class="!w-240px">
-          <el-option v-for="p in productList" :key="p.id" :label="p.name" :value="p.id" />
-        </el-select>
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
+      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+        <GenericRemoteIdSelect
+          v-model="queryParams.productId"
+          class="!w-240px"
+          :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="ProductApi.getProductPage"
+          :load-one="ProductApi.getProduct"
+          :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+        />
       </el-form-item>
-      <el-form-item label="价格类型" prop="priceType">
-        <el-select v-model="queryParams.priceType" placeholder="请选择" clearable class="!w-240px">
-          <el-option label="出厂价" :value="1" />
-          <el-option label="总代价" :value="2" />
-          <el-option label="省代价" :value="3" />
-          <el-option label="市代价" :value="4" />
-          <el-option label="医院直销价" :value="5" />
+      <el-form-item :label="t('erp.ui.sale.productPrice.productPrice.lbl008509')" prop="priceType">
+        <el-select v-model="queryParams.priceType" :placeholder="t('common.selectText')" clearable class="!w-240px">
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lblb9169d')" :value="1" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lbl7a346d')" :value="2" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lbl47ca96')" :value="3" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lbl16bba2')" :value="4" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lbl1ad4a0')" :value="5" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['erp:product-price:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="产品" align="center" prop="productName" width="200px" />
-      <el-table-column label="价格类型" align="center" prop="priceType" width="120px">
+      <el-table-column :label="t('crm.ui.business.detail.list.lbl8552a9')" align="center" prop="productName" width="200px" />
+      <el-table-column :label="t('erp.ui.sale.productPrice.productPrice.lbl008509')" align="center" prop="priceType" width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.priceType === 1">出厂价</el-tag>
           <el-tag v-else-if="scope.row.priceType === 2" type="success">总代价</el-tag>
@@ -36,21 +42,21 @@
           <el-tag v-else-if="scope.row.priceType === 5" type="danger">医院直销价</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="价格" align="center" prop="price" width="120px" />
-      <el-table-column label="底价" align="center" prop="floorPrice" width="120px" />
-      <el-table-column label="状态" align="center" prop="status" width="100px">
+      <el-table-column :label="t('crm.ui.product.product.lbl2d28a1')" align="center" prop="price" width="120px" />
+      <el-table-column :label="t('erp.ui.sale.productPrice.productPrice.lbl512490')" align="center" prop="floorPrice" width="120px" />
+      <el-table-column :label="t('common.status')" align="center" prop="status" width="100px">
         <template #default="scope">
           <el-tag :type="scope.row.status === 0 ? 'success' : 'info'">
             {{ scope.row.status === 0 ? '启用' : '停用' }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" />
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column label="操作" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" align="center" prop="remark" />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['erp:product-price:update']">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['erp:product-price:delete']">删除</el-button>
+          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['erp:product-price:update']">{{ t('common.edit') }}</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['erp:product-price:delete']">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -62,8 +68,9 @@
 <script setup lang="ts">
 import { dateFormatter } from '@/utils/formatTime'
 import { ProductPriceApi, ProductPriceVO } from '@/api/erp/sale/productPrice'
-import { ProductApi } from '@/api/erp/product'
+import { ProductApi } from '@/api/erp/product/product'
 import ProductPriceForm from './ProductPriceForm.vue'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 defineOptions({ name: 'ErpProductPrice' })
 const message = useMessage()
@@ -73,7 +80,6 @@ const list = ref<ProductPriceVO[]>([])
 const total = ref(0)
 const queryParams = reactive({ pageNo: 1, pageSize: 10, productId: undefined, priceType: undefined, status: undefined })
 const queryFormRef = ref()
-const productList = ref<any[]>([])
 
 const getList = async () => {
   loading.value = true
@@ -81,7 +87,7 @@ const getList = async () => {
     const data = await ProductPriceApi.getPage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }
@@ -99,6 +105,5 @@ const handleDelete = async (id: number) => {
 
 onMounted(async () => {
   await getList()
-  productList.value = await ProductApi.getProductSimpleList()
 })
 </script>

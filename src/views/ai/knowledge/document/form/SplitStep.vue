@@ -14,14 +14,14 @@
         </div>
         <div>
           <el-button type="primary" plain size="small" @click="handleAutoSegment">
-            预览分段
+            {{ t('pageLabels.p32061ddb47') }}
           </el-button>
         </div>
       </div>
 
       <div class="segment-settings mb-20px">
         <el-form label-width="120px">
-          <el-form-item label="最大 Token 数">
+          <el-form-item :label="t('pageLabels.p9048934df7')">
             <el-input-number v-model="modelData.segmentMaxTokens" :min="1" :max="2048" />
           </el-form-item>
         </el-form>
@@ -85,11 +85,11 @@
     <!-- 添加底部按钮 -->
     <div class="mt-20px flex justify-between">
       <div>
-        <el-button v-if="!modelData.id" @click="handlePrevStep">上一步</el-button>
+        <el-button v-if="!modelData.id" @click="handlePrevStep">{{ t('pageLabels.p75ef1241c0') }}</el-button>
       </div>
       <div>
         <el-button type="primary" :loading="submitLoading" @click="handleSave">
-          保存并处理
+          {{ t('pageLabels.p4f82c3a6d4') }}
         </el-button>
       </div>
     </div>
@@ -102,6 +102,10 @@ import { Icon } from '@/components/Icon'
 import { KnowledgeSegmentApi } from '@/api/ai/knowledge/segment'
 import { useMessage } from '@/hooks/web/useMessage'
 import { KnowledgeDocumentApi } from '@/api/ai/knowledge/document'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const props = defineProps({
   modelValue: {

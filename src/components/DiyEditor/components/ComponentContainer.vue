@@ -52,6 +52,10 @@ export default {
 import { ComponentStyle, DiyComponent } from '@/components/DiyEditor/util'
 import { propTypes } from '@/utils/propTypes'
 import { object } from 'vue-types'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /**
  * 组件容器：目前在中间部分

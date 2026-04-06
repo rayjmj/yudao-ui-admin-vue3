@@ -1,34 +1,51 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="产品ID" prop="productId">
-        <el-input-number v-model="formData.productId" :min="1" class="!w-1/1" />
+      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+        <GenericRemoteIdSelect
+          v-model="formData.productId"
+          :placeholder="t('crm.ui.marketing.demoStock.demoStock.lbl0d130b')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="getProductPage"
+          :load-one="getProduct"
+          :label-formatter="(p) => `${p.name}（${p.no}）`"
+        />
       </el-form-item>
-      <el-form-item label="规格参数" prop="specParams">
+      <el-form-item :label="t('crm.ui.marketing.demo.list.lbld6617e')" prop="specParams">
         <el-input type="textarea" v-model="formData.specParams" placeholder="JSON格式，如 {&quot;BC&quot;:8.6,&quot;DIA&quot;:14.2,&quot;Power&quot;:-3.00}" />
       </el-form-item>
-      <el-form-item label="数量" prop="quantity">
+      <el-form-item :label="t('crm.ui.business.components.businessProduct.lbl893190')" prop="quantity">
         <el-input-number v-model="formData.quantity" :min="0" class="!w-1/1" />
       </el-form-item>
-      <el-form-item label="位置类型" prop="locationType">
+      <el-form-item :label="t('crm.ui.marketing.demoStock.demoStock.lbl735c00')" prop="locationType">
         <el-radio-group v-model="formData.locationType">
           <el-radio :value="1">公司</el-radio>
           <el-radio :value="2">已铺到医院</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="医院ID" prop="customerId" v-if="formData.locationType === 2">
-        <el-input-number v-model="formData.customerId" :min="1" class="!w-1/1" />
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblb73412')" prop="customerId" v-if="formData.locationType === 2">
+        <GenericRemoteIdSelect
+          v-model="formData.customerId"
+          :placeholder="t('crm.ui.marketing.demoStock.demoStock.lbl23dd9d')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="getCustomerPage"
+          :load-one="getCustomer"
+          :label-formatter="(c) => c.name"
+        />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
 import { DemoStockApi, DemoStockVO } from '@/api/crm/marketing/demo'
+import { getProductPage, getProduct } from '@/api/crm/product'
+import { getCustomerPage, getCustomer } from '@/api/crm/customer'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 defineOptions({ name: 'DemoStockForm' })
 const { t } = useI18n()
@@ -42,7 +59,7 @@ const formData = ref({
   quantity: 0, locationType: 1, customerId: undefined
 })
 const formRules = reactive({
-  productId: [{ required: true, message: '产品不能为空', trigger: 'blur' }],
+  productId: [{ required: true, message: '请选择产品', trigger: 'change' }],
   quantity: [{ required: true, message: '数量不能为空', trigger: 'blur' }]
 })
 const formRef = ref()
@@ -54,7 +71,11 @@ const open = async (type: string, id?: number) => {
   resetForm()
   if (id) {
     formLoading.value = true
-    try { formData.value = await DemoStockApi.get(id) } finally { formLoading.value = false }
+    try {
+      formData.value = await DemoStockApi.get(id)
+    } finally {
+      formLoading.value = false
+    }
   }
 }
 defineExpose({ open })

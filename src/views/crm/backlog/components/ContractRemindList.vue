@@ -10,11 +10,11 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="到期状态" prop="expiryType">
+      <el-form-item :label="t('crm.ui.backlog.components.contractRemindList.lblb3babb')" prop="expiryType">
         <el-select
           v-model="queryParams.expiryType"
           class="!w-240px"
-          placeholder="状态"
+          :placeholder="t('common.status')"
           @change="handleQuery"
         >
           <el-option
@@ -30,15 +30,15 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" label="合同编号" prop="no" width="180" />
-      <el-table-column align="center" fixed="left" label="合同名称" prop="name" width="160">
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lbl41733b')" prop="no" width="180" />
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lblf277a7')" prop="name" width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户名称" prop="customerName" width="120">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" prop="customerName" width="120">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -49,7 +49,7 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="商机名称" prop="businessName" width="130">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" prop="businessName" width="130">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -62,33 +62,33 @@
       </el-table-column>
       <el-table-column
         align="center"
-        label="合同金额（元）"
+        :label="t('crm.ui.backlog.components.contractAuditList.lblc195a6')"
         prop="totalPrice"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
         align="center"
-        label="下单时间"
+        :label="t('crm.ui.backlog.components.contractAuditList.lblaecead')"
         prop="orderDate"
         width="120"
         :formatter="dateFormatter2"
       />
       <el-table-column
         align="center"
-        label="合同开始时间"
+        :label="t('crm.ui.backlog.components.contractAuditList.lbl62cf43')"
         prop="startTime"
         width="120"
         :formatter="dateFormatter2"
       />
       <el-table-column
         align="center"
-        label="合同结束时间"
+        :label="t('crm.ui.backlog.components.contractAuditList.lbl71fe63')"
         prop="endTime"
         width="120"
         :formatter="dateFormatter2"
       />
-      <el-table-column align="center" label="客户签约人" prop="contactName" width="130">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbl405e0f')" prop="contactName" width="130">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -99,18 +99,18 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="公司签约人" prop="signUserName" width="130" />
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbl34c1ac')" prop="signUserName" width="130" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" width="200" />
       <el-table-column
         align="center"
-        label="已回款金额（元）"
+        :label="t('crm.ui.backlog.components.contractAuditList.lbl50e995')"
         prop="totalReceivablePrice"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
         align="center"
-        label="未回款金额（元）"
+        :label="t('crm.ui.backlog.components.contractAuditList.lbl6a6dc1')"
         prop="totalReceivablePrice"
         width="140"
         :formatter="erpPriceTableColumnFormatter"
@@ -122,33 +122,33 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="最后跟进时间"
+        :label="t('crm.ui.backlog.components.clueFollowList.lbl620a2f')"
         prop="contactLastTime"
         width="180px"
       />
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="120" />
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserName" width="120" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl76c0bf')" prop="ownerUserDeptName" width="100px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="更新时间"
+        :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')"
         prop="updateTime"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        :label="t('common.createTime')"
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="120" />
-      <el-table-column align="center" fixed="right" label="合同状态" prop="auditStatus" width="120">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creatorName" width="120" />
+      <el-table-column align="center" fixed="right" :label="t('crm.ui.backlog.components.contractAuditList.lblba978a')" prop="auditStatus" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
-      <el-table-column fixed="right" label="操作" width="90">
+      <el-table-column fixed="right" :label="t('common.operate')" width="90">
         <template #default="scope">
           <el-button
             link
@@ -156,7 +156,7 @@
             type="primary"
             @click="handleProcessDetail(scope.row)"
           >
-            查看审批
+            {{ t('crm.ui.backlog.components.contractAuditList.lblb3d372') }}
           </el-button>
         </template>
       </el-table-column>
@@ -178,6 +178,10 @@ import { fenToYuanFormat } from '@/utils/formatter'
 import { DICT_TYPE } from '@/utils/dict'
 import { CONTRACT_EXPIRY_TYPE } from './common'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数

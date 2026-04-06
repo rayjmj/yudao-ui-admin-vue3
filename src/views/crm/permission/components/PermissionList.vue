@@ -3,18 +3,18 @@
   <el-row v-if="showAction" justify="end">
     <el-button v-if="validateOwnerUser" type="primary" @click="openForm">
       <Icon class="mr-5px" icon="ep:plus" />
-      新增
+      {{ t('common.add') }}
     </el-button>
     <el-button v-if="validateOwnerUser" @click="handleUpdate">
       <Icon class="mr-5px" icon="ep:edit" />
-      编辑
+      {{ t('common.edit') }}
     </el-button>
     <el-button v-if="validateOwnerUser" @click="handleDelete">
       <Icon class="mr-5px" icon="ep:delete" />
-      移除
+      {{ t('crm.ui.followup.components.followUpRecordBusiness.lbl2c005e') }}
     </el-button>
     <el-button v-if="!validateOwnerUser && list.length > 0" type="danger" @click="handleQuit">
-      退出团队
+      {{ t('crm.ui.permission.components.permissionList.lbldd8e95') }}
     </el-button>
   </el-row>
   <!-- 团队成员展示 -->
@@ -28,15 +28,15 @@
     @selection-change="handleSelectionChange"
   >
     <el-table-column type="selection" width="55" />
-    <el-table-column align="center" label="姓名" prop="nickname" />
-    <el-table-column align="center" label="部门" prop="deptName" />
-    <el-table-column align="center" label="岗位" prop="postNames" />
-    <el-table-column align="center" label="权限级别" prop="level">
+    <el-table-column align="center" :label="t('crm.ui.followup.components.followUpRecordContact.lbl2616b1')" prop="nickname" />
+    <el-table-column align="center" :label="t('crm.ui.permission.components.permissionList.lbl1a56c0')" prop="deptName" />
+    <el-table-column align="center" :label="t('crm.ui.permission.components.permissionList.lble908c2')" prop="postNames" />
+    <el-table-column align="center" :label="t('crm.ui.permission.components.permissionList.lble7f2d7')" prop="level">
       <template #default="{ row }">
         <dict-tag :type="DICT_TYPE.CRM_PERMISSION_LEVEL" :value="row.level" />
       </template>
     </el-table-column>
-    <el-table-column :formatter="dateFormatter" align="center" label="加入时间" prop="createTime" />
+    <el-table-column :formatter="dateFormatter" align="center" :label="t('crm.ui.permission.components.permissionList.lblf4d3a4')" prop="createTime" />
   </el-table>
 
   <!-- 表单弹窗：添加/修改 -->
@@ -49,6 +49,10 @@ import * as PermissionApi from '@/api/crm/permission'
 import { useUserStoreWithOut } from '@/store/modules/user'
 import CrmPermissionForm from './PermissionForm.vue'
 import { DICT_TYPE } from '@/utils/dict'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmPermissionList' })
 

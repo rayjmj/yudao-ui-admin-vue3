@@ -1,33 +1,33 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="600px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="培训名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入培训名称" />
+      <el-form-item :label="t('hr.training.name')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('hr.training.namePlaceholder')" />
       </el-form-item>
-      <el-form-item label="培训对象" prop="targetAudience">
-        <el-input v-model="formData.targetAudience" placeholder="请输入培训对象" />
+      <el-form-item :label="t('hr.training.targetAudience')" prop="targetAudience">
+        <el-input v-model="formData.targetAudience" :placeholder="t('hr.training.targetAudiencePlaceholder')" />
       </el-form-item>
-      <el-form-item label="开始日期" prop="startDate">
-        <el-date-picker v-model="formData.startDate" type="date" value-format="YYYY-MM-DD" placeholder="请选择" class="!w-full" />
+      <el-form-item :label="t('hr.training.startDate')" prop="startDate">
+        <el-date-picker v-model="formData.startDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('hr.training.selectPlaceholder')" class="!w-full" />
       </el-form-item>
-      <el-form-item label="结束日期" prop="endDate">
-        <el-date-picker v-model="formData.endDate" type="date" value-format="YYYY-MM-DD" placeholder="请选择" class="!w-full" />
+      <el-form-item :label="t('hr.training.endDate')" prop="endDate">
+        <el-date-picker v-model="formData.endDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('hr.training.selectPlaceholder')" class="!w-full" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="formData.status" placeholder="请选择">
-          <el-option label="计划中" :value="0" />
-          <el-option label="进行中" :value="1" />
-          <el-option label="已完成" :value="2" />
-          <el-option label="已取消" :value="3" />
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="formData.status" :placeholder="t('hr.training.selectPlaceholder')">
+          <el-option :label="t('hr.training.statusPlanning')" :value="0" />
+          <el-option :label="t('hr.training.statusOngoing')" :value="1" />
+          <el-option :label="t('hr.training.statusCompleted')" :value="2" />
+          <el-option :label="t('hr.training.statusCancelled')" :value="3" />
         </el-select>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" :rows="3" placeholder="请输入备注" />
+      <el-form-item :label="t('common.remark')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :rows="3" :placeholder="t('hr.training.remarkPlaceholder')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取 消</el-button>
-      <el-button type="primary" @click="submitForm" :disabled="formLoading">确 定</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
+      <el-button type="primary" @click="submitForm" :disabled="formLoading">{{ t('common.ok') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -44,13 +44,13 @@ const formLoading = ref(false)
 const formType = ref('')
 const formData = ref<Partial<TrainingPlanVO>>({})
 const formRules = reactive({
-  name: [{ required: true, message: '培训名称不能为空', trigger: 'blur' }]
+  name: [{ required: true, message: t('hr.training.form.nameRequired'), trigger: 'blur' }]
 })
 const formRef = ref()
 
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true
-  dialogTitle.value = type === 'create' ? '新增培训计划' : '编辑培训计划'
+  dialogTitle.value = type === 'create' ? t('hr.training.form.createTitle') : t('hr.training.form.editTitle')
   formType.value = type
   formData.value = { status: 0 }
   if (id) {

@@ -211,10 +211,16 @@ export enum DICT_TYPE {
   CRM_PERMISSION_LEVEL = 'crm_permission_level', // CRM 数据权限的级别
   CRM_PRODUCT_UNIT = 'crm_product_unit', // CRM 产品单位
   CRM_FOLLOW_UP_TYPE = 'crm_follow_up_type', // CRM 跟进方式
+  CRM_DEALER_LEVEL = 'crm_dealer_level', // CRM 经销商级别
+  CRM_DEALER_STATUS = 'crm_dealer_status', // CRM 经销商状态
+  CRM_COMPETITOR_EVENT_TYPE = 'crm_competitor_event_type', // CRM 竞品事件类型
+  CRM_REGISTRATION_CERT_DEVICE_CLASS = 'crm_registration_cert_device_class', // CRM 注册证器械分类
+  CRM_REGISTRATION_CERT_STATUS = 'crm_registration_cert_status', // CRM 注册证状态
 
   // ========== ERP - 企业资源计划模块  ==========
   ERP_AUDIT_STATUS = 'erp_audit_status', // ERP 审批状态
   ERP_STOCK_RECORD_BIZ_TYPE = 'erp_stock_record_biz_type', // 库存明细的业务类型
+  ERP_QUALITY_INSPECTION_TYPE = 'erp_quality_inspection_type', // ERP 质量检验类型
 
   // ========== AI - 人工智能模块  ==========
   AI_PLATFORM = 'ai_platform', // AI 平台
@@ -240,6 +246,15 @@ export enum DICT_TYPE {
   ATTENDANCE_MACHINE_TYPE = 'attendance_machine_type', // 考勤机设备类型
   ATTENDANCE_MACHINE_STATUS = 'attendance_machine_status', // 考勤机状态
   ATTENDANCE_MACHINE_BRAND = 'attendance_machine_brand', // 考勤机品牌
+  HR_EMPLOYEE_TYPE = 'hr_employee_type', // HR 员工类型
+  HR_EMPLOYEE_STATUS = 'hr_employee_status', // HR 员工状态
+  HR_EMPLOYEE_EDUCATION = 'hr_employee_education', // HR 员工学历
+  HR_SALARY_STATUS = 'hr_salary_status', // HR 薪资状态
+  HR_TRAINING_STATUS = 'hr_training_status', // HR 培训状态
+  HR_RECRUITMENT_STATUS = 'hr_recruitment_status', // HR 招聘状态
+  HR_PERFORMANCE_PERIOD_TYPE = 'hr_performance_period_type', // HR 考核周期
+  HR_PERFORMANCE_STATUS = 'hr_performance_status', // HR 考核方案状态
+  HR_TRANSFER_TYPE = 'hr_transfer_type', // HR 异动类型
 
   // ========== IOT - 物联网模块  ==========
   IOT_NET_TYPE = 'iot_net_type', // IOT 联网方式

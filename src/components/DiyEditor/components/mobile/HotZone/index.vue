@@ -19,6 +19,10 @@
 
 <script setup lang="ts">
 import { HotZoneProperty } from './config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 热区 */
 defineOptions({ name: 'HotZone' })

@@ -10,14 +10,14 @@
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="序号" align="center" type="index" width="80" />
-      <el-table-column label="跟进方式" align="center" prop="followUpType" min-width="200">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" width="80" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpType.lbl41956a')" align="center" prop="followUpType" min-width="200">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="scope.row.followUpType" />
         </template>
       </el-table-column>
-      <el-table-column label="个数" align="center" prop="followUpRecordCount" min-width="200" />
-      <el-table-column label="占比(%)" align="center" prop="portion" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpType.lbla289ad')" align="center" prop="followUpRecordCount" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpType.lbl73c518')" align="center" prop="portion" min-width="200" />
     </el-table>
   </el-card>
 </template>
@@ -30,6 +30,10 @@ import { EChartsOption } from 'echarts'
 import { sumBy } from 'lodash-es'
 import { DICT_TYPE, getDictLabel } from '@/utils/dict'
 import { erpCalculatePercentage } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CustomerFollowupType' })
 

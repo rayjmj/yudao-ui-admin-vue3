@@ -1,13 +1,17 @@
 <template>
-  <el-input v-model="appLink" placeholder="输入或选择链接">
+  <el-input v-model="appLink" :placeholder="t('pageLabels.pec45761a3a')">
     <template #append>
-      <el-button @click="handleOpenDialog">选择</el-button>
+      <el-button @click="handleOpenDialog">{{ t('pageLabels.p70b208202c') }}</el-button>
     </template>
   </el-input>
   <AppLinkSelectDialog ref="dialogRef" @change="handleLinkSelected" />
 </template>
 <script lang="ts" setup>
 import { propTypes } from '@/utils/propTypes'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // APP 链接输入框
 defineOptions({ name: 'AppLinkInput' })

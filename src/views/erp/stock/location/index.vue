@@ -7,76 +7,71 @@
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
-      label-width="80px"
+      label-width="68px"
     >
-      <el-form-item label="仓库" prop="warehouseId">
-        <el-select
+      <el-form-item :label="t('erp.stockLocation.warehouse')" prop="warehouseId">
+        <GenericRemoteIdSelect
           v-model="queryParams.warehouseId"
-          placeholder="请选择仓库"
-          clearable
-          filterable
           class="!w-240px"
-        >
-          <el-option
-            v-for="warehouse in warehouseList"
-            :key="warehouse.id"
-            :label="warehouse.name"
-            :value="warehouse.id"
-          />
-        </el-select>
+          :placeholder="t('erp.stockLocation.warehousePlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="WarehouseApi.getWarehousePage"
+          :load-one="WarehouseApi.getWarehouse"
+          :label-formatter="(w) => w.name"
+        />
       </el-form-item>
-      <el-form-item label="库位编码" prop="locationCode">
+      <el-form-item :label="t('erp.stockLocation.locationCode')" prop="locationCode">
         <el-input
           v-model="queryParams.locationCode"
-          placeholder="请输入库位编码"
+          :placeholder="t('erp.stockLocation.locationCodePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="库区编码" prop="areaCode">
+      <el-form-item :label="t('erp.stockLocation.areaCode')" prop="areaCode">
         <el-input
           v-model="queryParams.areaCode"
-          placeholder="请输入库区编码"
+          :placeholder="t('erp.stockLocation.areaCodePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="温控类型" prop="temperature">
+      <el-form-item :label="t('erp.stockLocation.temperatureType')" prop="temperature">
         <el-select
           v-model="queryParams.temperature"
-          placeholder="请选择温控类型"
+          :placeholder="t('erp.stockLocation.temperatureTypePlaceholder')"
           clearable
           class="!w-240px"
         >
-          <el-option label="常温" :value="1" />
-          <el-option label="阴凉" :value="2" />
-          <el-option label="冷藏" :value="3" />
-          <el-option label="冷冻" :value="4" />
+          <el-option :label="t('erp.stockLocation.tempNormal')" :value="1" />
+          <el-option :label="t('erp.stockLocation.tempCool')" :value="2" />
+          <el-option :label="t('erp.stockLocation.tempCold')" :value="3" />
+          <el-option :label="t('erp.stockLocation.tempFrozen')" :value="4" />
         </el-select>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('common.status')" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择状态"
+          :placeholder="t('common.selectText')"
           clearable
           class="!w-240px"
         >
-          <el-option label="启用" :value="0" />
-          <el-option label="停用" :value="1" />
+          <el-option :label="t('erp.stockLocation.enabled')" :value="0" />
+          <el-option :label="t('erp.stockLocation.disabled')" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['erp:warehouse-location:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
         <el-button
           type="success"
@@ -85,7 +80,7 @@
           :loading="exportLoading"
           v-hasPermi="['erp:warehouse-location:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -94,22 +89,22 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="库位编码" align="center" prop="locationCode" width="160px" />
-      <el-table-column label="库位名称" align="center" prop="locationName" width="160px" />
-      <el-table-column label="所属仓库" align="center" prop="warehouseName" width="140px" />
-      <el-table-column label="库区" align="center" prop="areaCode" width="80px" />
-      <el-table-column label="货架" align="center" prop="shelfCode" width="80px" />
-      <el-table-column label="层数" align="center" prop="level" width="60px" />
-      <el-table-column label="温控类型" align="center" prop="temperature" width="100px">
+      <el-table-column :label="t('erp.stockLocation.locationCode')" align="center" prop="locationCode" width="160px" />
+      <el-table-column :label="t('erp.stockLocation.locationName')" align="center" prop="locationName" width="160px" />
+      <el-table-column :label="t('erp.stockLocation.belongWarehouse')" align="center" prop="warehouseName" width="140px" />
+      <el-table-column :label="t('erp.stockLocation.area')" align="center" prop="areaCode" width="80px" />
+      <el-table-column :label="t('erp.stockLocation.shelf')" align="center" prop="shelfCode" width="80px" />
+      <el-table-column :label="t('erp.stockLocation.level')" align="center" prop="level" width="60px" />
+      <el-table-column :label="t('erp.stockLocation.temperatureType')" align="center" prop="temperature" width="100px">
         <template #default="scope">
-          <el-tag v-if="scope.row.temperature === 1">常温</el-tag>
-          <el-tag v-else-if="scope.row.temperature === 2" type="info">阴凉</el-tag>
-          <el-tag v-else-if="scope.row.temperature === 3" type="warning">冷藏</el-tag>
-          <el-tag v-else-if="scope.row.temperature === 4" type="danger">冷冻</el-tag>
+          <el-tag v-if="scope.row.temperature === 1">{{ t('erp.stockLocation.tempNormal') }}</el-tag>
+          <el-tag v-else-if="scope.row.temperature === 2" type="info">{{ t('erp.stockLocation.tempCool') }}</el-tag>
+          <el-tag v-else-if="scope.row.temperature === 3" type="warning">{{ t('erp.stockLocation.tempCold') }}</el-tag>
+          <el-tag v-else-if="scope.row.temperature === 4" type="danger">{{ t('erp.stockLocation.tempFrozen') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="最大容量" align="center" prop="capacity" width="100px" />
-      <el-table-column label="已占用" align="center" prop="usedCapacity" width="100px">
+      <el-table-column :label="t('erp.stockLocation.maxCapacity')" align="center" prop="capacity" width="100px" />
+      <el-table-column :label="t('erp.stockLocation.usedCapacity')" align="center" prop="usedCapacity" width="100px">
         <template #default="scope">
           <span
             :class="
@@ -122,21 +117,21 @@
           </span>
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" width="80px">
+      <el-table-column :label="t('common.status')" align="center" prop="status" width="80px">
         <template #default="scope">
-          <el-tag v-if="scope.row.status === 0" type="success">启用</el-tag>
-          <el-tag v-else type="danger">停用</el-tag>
+          <el-tag v-if="scope.row.status === 0" type="success">{{ t('erp.stockLocation.enabled') }}</el-tag>
+          <el-tag v-else type="danger">{{ t('erp.stockLocation.disabled') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" />
+      <el-table-column :label="t('common.remark')" align="center" prop="remark" />
       <el-table-column
-        label="创建时间"
+        :label="t('common.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="操作" align="center" width="140px" fixed="right">
+      <el-table-column :label="t('common.operate')" align="center" width="140px" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -144,7 +139,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['erp:warehouse-location:update']"
           >
-            编辑
+            {{ t('action.edit') }}
           </el-button>
           <el-button
             link
@@ -152,7 +147,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['erp:warehouse-location:delete']"
           >
-            删除
+            {{ t('action.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -176,6 +171,7 @@ import download from '@/utils/download'
 import { WarehouseLocationApi, WarehouseLocationVO } from '@/api/erp/stock/location'
 import WarehouseLocationForm from './WarehouseLocationForm.vue'
 import { WarehouseApi } from '@/api/erp/stock/warehouse'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 /** ERP 仓库库位列表 */
 defineOptions({ name: 'ErpWarehouseLocation' })
@@ -197,8 +193,6 @@ const queryParams = reactive({
 })
 const queryFormRef = ref()
 const exportLoading = ref(false)
-const warehouseList = ref<any[]>([])
-
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
@@ -245,7 +239,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     exportLoading.value = true
     const data = await WarehouseLocationApi.exportWarehouseLocation(queryParams)
-    download.excel(data, '仓库库位.xls')
+    download.excel(data, t('erp.stockLocation.exportFileName'))
   } catch {
   } finally {
     exportLoading.value = false
@@ -255,6 +249,5 @@ const handleExport = async () => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  warehouseList.value = await WarehouseApi.getWarehouseSimpleList()
 })
 </script>

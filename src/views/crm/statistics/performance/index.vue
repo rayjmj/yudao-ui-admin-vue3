@@ -9,7 +9,7 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="选择年份" prop="orderDate">
+      <el-form-item :label="t('crm.ui.statistics.performance.list.lbl5326e0')" prop="orderDate">
         <el-date-picker
           v-model="queryParams.times[0]"
           class="!w-240px"
@@ -18,7 +18,7 @@
           :default-time="[new Date().getFullYear()]"
         />
       </el-form-item>
-      <el-form-item label="归属部门" prop="deptId">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl5484f4')" prop="deptId">
         <el-tree-select
           v-model="queryParams.deptId"
           class="!w-240px"
@@ -26,23 +26,25 @@
           :props="defaultProps"
           check-strictly
           node-key="id"
-          placeholder="请选择归属部门"
+          :placeholder="t('crm.ui.business.status.businessStatus.lblefba14')"
           @change="queryParams.userId = undefined"
         />
       </el-form-item>
-      <el-form-item label="员工" prop="userId">
-        <el-select v-model="queryParams.userId" class="!w-240px" placeholder="员工" clearable>
-          <el-option
-            v-for="(user, index) in userListByDeptId"
-            :label="user.nickname"
-            :value="user.id"
-            :key="index"
-          />
-        </el-select>
+      <el-form-item :label="t('crm.ui.incentive.commission.list.lblf85de5')" prop="userId">
+        <GenericRemoteIdSelect
+          v-model="queryParams.userId"
+          :key="String(queryParams.deptId ?? '')"
+          class="!w-240px"
+          :placeholder="t('crm.ui.incentive.commission.list.lblf85de5')"
+          :build-params="(kw) => ({ keyword: kw || undefined, deptId: queryParams.deptId })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"> <Icon icon="ep:search" class="mr-5px" /> 搜索 </el-button>
-        <el-button @click="resetQuery"> <Icon icon="ep:refresh" class="mr-5px" /> 重置 </el-button>
+        <el-button @click="handleQuery"> <Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }} </el-button>
+        <el-button @click="resetQuery"> <Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }} </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -51,15 +53,15 @@
   <el-col>
     <el-tabs v-model="activeTab">
       <!-- 员工合同统计 -->
-      <el-tab-pane label="员工合同数量统计" name="ContractCountPerformance" lazy>
+      <el-tab-pane :label="t('crm.ui.statistics.performance.list.lblfc3a91')" name="ContractCountPerformance" lazy>
         <ContractCountPerformance :query-params="queryParams" ref="ContractCountPerformanceRef" />
       </el-tab-pane>
       <!-- 员工合同金额统计 -->
-      <el-tab-pane label="员工合同金额统计" name="ContractPricePerformance" lazy>
+      <el-tab-pane :label="t('crm.ui.statistics.performance.list.lbl6693a7')" name="ContractPricePerformance" lazy>
         <ContractPricePerformance :query-params="queryParams" ref="ContractPricePerformanceRef" />
       </el-tab-pane>
       <!-- 员工回款金额统计 -->
-      <el-tab-pane label="员工回款金额统计" name="ReceivablePricePerformance" lazy>
+      <el-tab-pane :label="t('crm.ui.statistics.performance.list.lbl7094b4')" name="ReceivablePricePerformance" lazy>
         <ReceivablePricePerformance
           :query-params="queryParams"
           ref="ReceivablePricePerformanceRef"
@@ -74,10 +76,15 @@ import * as DeptApi from '@/api/system/dept'
 import * as UserApi from '@/api/system/user'
 import { useUserStore } from '@/store/modules/user'
 import { beginOfDay, endOfDay, formatDate } from '@/utils/formatTime'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { defaultProps, handleTree } from '@/utils/tree'
 import ContractCountPerformance from './components/ContractCountPerformance.vue'
 import ContractPricePerformance from './components/ContractPricePerformance.vue'
 import ReceivablePricePerformance from './components/ReceivablePricePerformance.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmStatisticsCustomer' })
 
@@ -92,13 +99,6 @@ const queryParams = reactive({
 
 const queryFormRef = ref() // 搜索的表单
 const deptList = ref<Tree[]>([]) // 部门树形结构
-const userList = ref<UserApi.UserVO[]>([]) // 全量用户清单
-// 根据选择的部门筛选员工清单
-const userListByDeptId = computed(() =>
-  queryParams.deptId
-    ? userList.value.filter((u: UserApi.UserVO) => u.deptId === queryParams.deptId)
-    : []
-)
 
 // 活跃标签
 const activeTab = ref('ContractCountPerformance')
@@ -141,6 +141,5 @@ const resetQuery = () => {
 // 加载部门树
 onMounted(async () => {
   deptList.value = handleTree(await DeptApi.getSimpleDeptList())
-  userList.value = handleTree(await UserApi.getSimpleUserList())
 })
 </script>

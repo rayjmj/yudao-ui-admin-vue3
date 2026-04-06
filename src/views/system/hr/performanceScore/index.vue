@@ -1,25 +1,33 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" :inline="true" label-width="68px">
-      <el-form-item label="被考核人" prop="userId">
-        <el-input-number v-model="queryParams.userId" placeholder="用户ID" clearable class="!w-200px" />
+      <el-form-item :label="t('hr.performance.score.employee')" prop="userId">
+        <GenericRemoteIdSelect
+          v-model="queryParams.userId"
+          :placeholder="t('hr.performance.score.employeeIdPlaceholder')"
+          class="!w-240px"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（#${u.id}）`"
+        />
       </el-form-item>
-      <el-form-item label="考核期间" prop="periodValue">
-        <el-input v-model="queryParams.periodValue" placeholder="如2026-Q1" clearable class="!w-200px" />
+      <el-form-item :label="t('hr.performance.score.period')" prop="periodValue">
+        <el-input v-model="queryParams.periodValue" :placeholder="t('hr.performance.score.periodValuePlaceholder')" clearable class="!w-240px" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择" clearable class="!w-200px">
-          <el-option label="待自评" :value="0" />
-          <el-option label="待上级评" :value="1" />
-          <el-option label="待HR确认" :value="2" />
-          <el-option label="已完成" :value="3" />
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('hr.performance.score.selectPlaceholder')" clearable class="!w-240px">
+          <el-option :label="t('hr.performance.score.statusSelfEval')" :value="0" />
+          <el-option :label="t('hr.performance.score.statusManagerEval')" :value="1" />
+          <el-option :label="t('hr.performance.score.statusHrConfirm')" :value="2" />
+          <el-option :label="t('hr.performance.score.statusCompleted')" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />{{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['system:hr-performance:create']">
-          <Icon icon="ep:plus" class="mr-5px" />新增
+          <Icon icon="ep:plus" class="mr-5px" />{{ t('common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -27,27 +35,27 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true">
       <el-table-column label="ID" align="center" prop="id" width="60" />
-      <el-table-column label="被考核人ID" align="center" prop="userId" width="100" />
-      <el-table-column label="考核期间" align="center" prop="periodValue" width="100" />
-      <el-table-column label="总分" align="center" prop="totalScore" width="80" />
-      <el-table-column label="等级" align="center" prop="grade" width="60">
+      <el-table-column :label="t('hr.performance.score.employeeId')" align="center" prop="userId" width="100" />
+      <el-table-column :label="t('hr.performance.score.period')" align="center" prop="periodValue" width="100" />
+      <el-table-column :label="t('hr.performance.score.totalScore')" align="center" prop="totalScore" width="80" />
+      <el-table-column :label="t('hr.performance.score.grade')" align="center" prop="grade" width="60">
         <template #default="{ row }">
           <el-tag :type="row.grade === 'S' ? 'danger' : row.grade === 'A' ? 'success' : row.grade === 'B' ? '' : row.grade === 'C' ? 'warning' : 'info'">{{ row.grade }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" width="100">
+      <el-table-column :label="t('common.status')" align="center" prop="status" width="100">
         <template #default="{ row }">
-          <el-tag v-if="row.status === 0" type="info">待自评</el-tag>
-          <el-tag v-else-if="row.status === 1" type="warning">待上级评</el-tag>
-          <el-tag v-else-if="row.status === 2">待HR确认</el-tag>
-          <el-tag v-else type="success">已完成</el-tag>
+          <el-tag v-if="row.status === 0" type="info">{{ t('hr.performance.score.statusSelfEval') }}</el-tag>
+          <el-tag v-else-if="row.status === 1" type="warning">{{ t('hr.performance.score.statusManagerEval') }}</el-tag>
+          <el-tag v-else-if="row.status === 2">{{ t('hr.performance.score.statusHrConfirm') }}</el-tag>
+          <el-tag v-else type="success">{{ t('hr.performance.score.statusCompleted') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column label="操作" align="center" width="150" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
+      <el-table-column :label="t('common.operate')" align="center" width="150" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['system:hr-performance:update']">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['system:hr-performance:delete']">删除</el-button>
+          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['system:hr-performance:update']">{{ t('action.edit') }}</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['system:hr-performance:delete']">{{ t('action.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -59,6 +67,8 @@
 <script setup lang="ts">
 import { dateFormatter } from '@/utils/formatTime'
 import { PerformanceScoreApi, PerformanceScoreVO } from '@/api/system/hr/performance'
+import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import ScoreForm from './ScoreForm.vue'
 
 defineOptions({ name: 'SystemHrPerformanceScore' })
@@ -69,7 +79,7 @@ const total = ref(0)
 const list = ref<PerformanceScoreVO[]>([])
 const queryParams = reactive({ pageNo: 1, pageSize: 10, userId: undefined, periodValue: undefined, status: undefined })
 
-const getList = async () => { loading.value = true; try { const data = await PerformanceScoreApi.getPage(queryParams); list.value = data.list; total.value = data.total } finally { loading.value = false } }
+const getList = async () => { loading.value = true; try { const data = await PerformanceScoreApi.getPage(queryParams); list.value = data.list; total.value = data.total } catch {} finally { loading.value = false } }
 const handleQuery = () => { queryParams.pageNo = 1; getList() }
 const resetQuery = () => { queryParams.userId = undefined; queryParams.periodValue = undefined; queryParams.status = undefined; handleQuery() }
 const formRef = ref()

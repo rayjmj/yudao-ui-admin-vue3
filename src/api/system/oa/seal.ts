@@ -16,5 +16,6 @@ export const SealApi = {
   get: (id: number) => request.get({ url: '/bpm/oa/seal/get', params: { id } }),
   create: (data: SealVO) => request.post({ url: '/bpm/oa/seal/create', data }),
   update: (data: SealVO) => request.put({ url: '/bpm/oa/seal/update', data }),
-  delete: (id: number) => request.delete({ url: '/bpm/oa/seal/delete', params: { id } })
+  delete: (id: number) => request.delete({ url: '/bpm/oa/seal/delete', params: { id } }),
+  submit: (id: number) => request.put({ url: '/bpm/oa/seal/submit', params: { id } })
 }

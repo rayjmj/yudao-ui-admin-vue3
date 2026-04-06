@@ -1,5 +1,5 @@
 <template>
-  <Dialog title="关联商机" v-model="dialogVisible">
+  <Dialog :title="t('crm.ui.business.components.businessListModal.lbl721e7a')" v-model="dialogVisible">
     <!-- 搜索工作栏 -->
     <ContentWrap>
       <el-form
@@ -9,20 +9,20 @@
         :inline="true"
         label-width="68px"
       >
-        <el-form-item label="商机名称" prop="name">
+        <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" prop="name">
           <el-input
             v-model="queryParams.name"
-            placeholder="请输入商机名称"
+            :placeholder="t('crm.ui.business.business.lbl412f28')"
             clearable
             @keyup.enter="handleQuery"
             class="!w-240px"
           />
         </el-form-item>
         <el-form-item>
-          <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-          <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+          <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+          <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
           <el-button type="primary" @click="openForm()" v-hasPermi="['crm:business:create']">
-            <Icon icon="ep:plus" class="mr-5px" /> 新增
+            <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
           </el-button>
         </el-form-item>
       </el-form>
@@ -38,7 +38,7 @@
         :show-overflow-tooltip="true"
       >
         <el-table-column type="selection" width="55" />
-        <el-table-column label="商机名称" fixed="left" align="center" prop="name">
+        <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" fixed="left" align="center" prop="name">
           <template #default="scope">
             <el-link type="primary" :underline="false" @click="openDetail(scope.row.id)">
               {{ scope.row.name }}
@@ -46,14 +46,14 @@
           </template>
         </el-table-column>
         <el-table-column
-          label="商机金额"
+          :label="t('crm.ui.business.components.businessList.lbl48ff35')"
           align="center"
           prop="totalPrice"
           :formatter="erpPriceTableColumnFormatter"
         />
-        <el-table-column label="客户名称" align="center" prop="customerName" />
-        <el-table-column label="商机组" align="center" prop="statusTypeName" />
-        <el-table-column label="商机阶段" align="center" prop="statusName" />
+        <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" align="center" prop="customerName" />
+        <el-table-column :label="t('crm.ui.business.components.businessList.lblacee66')" align="center" prop="statusTypeName" />
+        <el-table-column :label="t('crm.ui.business.businessUpdateStatus.lbl0f9a46')" align="center" prop="statusName" />
       </el-table>
       <!-- 分页 -->
       <Pagination
@@ -64,8 +64,8 @@
       />
     </ContentWrap>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
 
     <!-- 表单弹窗：添加 -->
@@ -76,6 +76,10 @@
 import * as BusinessApi from '@/api/crm/business'
 import BusinessForm from '../BusinessForm.vue'
 import { erpPriceTableColumnFormatter } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const message = useMessage() // 消息弹窗
 const props = defineProps<{

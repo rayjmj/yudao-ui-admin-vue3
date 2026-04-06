@@ -80,24 +80,6 @@
           <Icon class="mr-5px" icon="ep:refresh" />
           {{ t('common.reset') }}
         </el-button>
-        <el-button v-hasPermi="['crm:customer:create']" type="primary" @click="openForm('create')">
-          <Icon class="mr-5px" icon="ep:plus" />
-          {{ t('action.add') }}
-        </el-button>
-        <el-button v-hasPermi="['crm:customer:import']" plain type="warning" @click="handleImport">
-          <Icon icon="ep:upload" />
-          {{ t('common.import') }}
-        </el-button>
-        <el-button
-          v-hasPermi="['crm:customer:export']"
-          :loading="exportLoading"
-          plain
-          type="success"
-          @click="handleExport"
-        >
-          <Icon class="mr-5px" icon="ep:download" />
-          {{ t('common.export') }}
-        </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -109,6 +91,32 @@
       <el-tab-pane :label="t('crm.customer.tab.participate')" name="2" />
       <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
+    <div class="mb-10px">
+      <el-button v-hasPermi="['crm:customer:create']" type="primary" @click="openForm('create')">
+        <Icon class="mr-5px" icon="ep:plus" />
+        {{ t('action.add') }}
+      </el-button>
+      <el-button v-hasPermi="['crm:customer:import']" plain type="warning" @click="handleImport">
+        <Icon icon="ep:upload" />
+        {{ t('common.import') }}
+      </el-button>
+      <el-button
+        v-hasPermi="['crm:customer:export']"
+        :loading="exportLoading"
+        plain
+        type="success"
+        @click="handleExport"
+      >
+        <Icon class="mr-5px" icon="ep:download" />
+        {{ t('common.export') }}
+      </el-button>
+    </div>
+    <div class="mb-10px flex justify-end">
+      <el-button link type="primary" @click="showAllColumns = !showAllColumns">
+        {{ showAllColumns ? '精简列' : '更多列' }}
+        <Icon :icon="showAllColumns ? 'ep:arrow-up' : 'ep:arrow-down'" class="ml-5px" />
+      </el-button>
+    </div>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <el-table-column
         fixed="left"
@@ -138,11 +146,13 @@
         width="120"
       />
       <el-table-column
+        v-if="showAllColumns"
         :label="t('crm.customer.telephone')"
         prop="telephone"
         width="130"
       />
       <el-table-column
+        v-if="showAllColumns"
         :label="t('crm.customer.email')"
         prop="email"
         width="180"
@@ -175,6 +185,7 @@
         width="180px"
       />
       <el-table-column
+        v-if="showAllColumns"
         :label="t('common.remark')"
         prop="remark"
         width="200"
@@ -202,11 +213,13 @@
         width="200"
       />
       <el-table-column
+        v-if="showAllColumns"
         :label="t('crm.customer.address')"
         prop="detailAddress"
         width="180"
       />
       <el-table-column
+        v-if="showAllColumns"
         align="right"
         :label="t('crm.customer.poolDay')"
         prop="poolDay"
@@ -222,11 +235,13 @@
         width="100px"
       />
       <el-table-column
+        v-if="showAllColumns"
         :label="t('crm.customer.ownerUserDeptName')"
         prop="ownerUserDeptName"
         width="100px"
       />
       <el-table-column
+        v-if="showAllColumns"
         :formatter="dateFormatter"
         align="center"
         :label="t('common.updateTime')"
@@ -241,6 +256,7 @@
         width="180px"
       />
       <el-table-column
+        v-if="showAllColumns"
         :label="t('crm.customer.creatorName')"
         prop="creatorName"
         width="100px"
@@ -270,6 +286,9 @@
           </el-button>
         </template>
       </el-table-column>
+      <template #empty>
+        <el-empty description="暂无数据" />
+      </template>
     </el-table>
     <!-- 分页 -->
     <Pagination
@@ -316,6 +335,7 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const activeName = ref('1') // 列表 tab
+const showAllColumns = ref(false)
 
 /** tab 切换 */
 const handleTabClick = (tab: TabsPaneContext) => {

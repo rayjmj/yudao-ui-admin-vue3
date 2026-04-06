@@ -12,7 +12,7 @@
   </div>
   <template v-for="(cell, cellIndex) in cellList" :key="cellIndex">
     <template v-if="selectedHotAreaIndex === cellIndex">
-      <el-form-item :prop="`cell[${cellIndex}].type`" label="类型">
+      <el-form-item :prop="`cell[${cellIndex}].type`" :label="t('pageLabels.pe4e46c7235')">
         <el-radio-group v-model="cell.type" @change="handleHotAreaSelected(cell, cellIndex)">
           <el-radio value="text">文字</el-radio>
           <el-radio value="image">图片</el-radio>
@@ -21,39 +21,39 @@
       </el-form-item>
       <!-- 1. 文字 -->
       <template v-if="cell.type === 'text'">
-        <el-form-item :prop="`cell[${cellIndex}].text`" label="内容">
+        <el-form-item :prop="`cell[${cellIndex}].text`" :label="t('pageLabels.p163aec9194')">
           <el-input v-model="cell!.text" maxlength="10" show-word-limit />
         </el-form-item>
-        <el-form-item :prop="`cell[${cellIndex}].text`" label="颜色">
+        <el-form-item :prop="`cell[${cellIndex}].text`" :label="t('pageLabels.p8ef4886033')">
           <ColorInput v-model="cell!.textColor" />
         </el-form-item>
-        <el-form-item :prop="`cell[${cellIndex}].url`" label="链接">
+        <el-form-item :prop="`cell[${cellIndex}].url`" :label="t('pageLabels.p7150220549')">
           <AppLinkInput v-model="cell.url" />
         </el-form-item>
       </template>
       <!-- 2. 图片 -->
       <template v-else-if="cell.type === 'image'">
-        <el-form-item :prop="`cell[${cellIndex}].imgUrl`" label="图片">
+        <el-form-item :prop="`cell[${cellIndex}].imgUrl`" :label="t('pageLabels.pbe8da62ea1')">
           <UploadImg v-model="cell.imgUrl" :limit="1" height="56px" width="56px">
             <template #tip>建议尺寸 56*56</template>
           </UploadImg>
         </el-form-item>
-        <el-form-item :prop="`cell[${cellIndex}].url`" label="链接">
+        <el-form-item :prop="`cell[${cellIndex}].url`" :label="t('pageLabels.p7150220549')">
           <AppLinkInput v-model="cell.url" />
         </el-form-item>
       </template>
       <!-- 3. 搜索框 -->
       <template v-else>
-        <el-form-item label="框体颜色" prop="backgroundColor">
+        <el-form-item :label="t('pageLabels.pe71500686d')" prop="backgroundColor">
           <ColorInput v-model="cell.backgroundColor" />
         </el-form-item>
-        <el-form-item class="lef" label="文本颜色" prop="textColor">
+        <el-form-item class="lef" :label="t('pageLabels.padf0dedec9')" prop="textColor">
           <ColorInput v-model="cell.textColor" />
         </el-form-item>
-        <el-form-item :prop="`cell[${cellIndex}].placeholder`" label="提示文字">
+        <el-form-item :prop="`cell[${cellIndex}].placeholder`" :label="t('pageLabels.p08342e5081')">
           <el-input v-model="cell.placeholder" maxlength="10" show-word-limit />
         </el-form-item>
-        <el-form-item label="文本位置" prop="placeholderPosition">
+        <el-form-item :label="t('pageLabels.p8074b39e13')" prop="placeholderPosition">
           <el-radio-group v-model="cell!.placeholderPosition">
             <el-tooltip content="居左" placement="top">
               <el-radio-button value="left">
@@ -67,10 +67,10 @@
             </el-tooltip>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="扫一扫" prop="showScan">
+        <el-form-item :label="t('pageLabels.p41b6b9120e')" prop="showScan">
           <el-switch v-model="cell!.showScan" />
         </el-form-item>
-        <el-form-item :prop="`cell[${cellIndex}].borderRadius`" label="圆角">
+        <el-form-item :prop="`cell[${cellIndex}].borderRadius`" :label="t('pageLabels.p9978b8a700')">
           <el-slider
             v-model="cell.borderRadius"
             :max="100"
@@ -88,6 +88,10 @@
 <script lang="ts" setup>
 import { NavigationBarCellProperty } from '../config'
 import { useVModel } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 // 导航栏属性面板
 defineOptions({ name: 'NavigationBarCellProperty' })
 

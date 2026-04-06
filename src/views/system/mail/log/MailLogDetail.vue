@@ -1,26 +1,26 @@
 <template>
-  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" title="详情" width="800">
+  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" :title="t('pageLabels.p4f55ee1e68')" width="800">
     <el-descriptions :column="1" border>
-      <el-descriptions-item label="日志主键" min-width="120">
+      <el-descriptions-item :label="t('pageLabels.p4215760e35')" min-width="120">
         {{ detailData.id }}
       </el-descriptions-item>
-      <el-descriptions-item label="邮箱账号">
+      <el-descriptions-item :label="t('pageLabels.pfa8cbad280')">
         {{ accountList.find((account) => account.id === detailData.accountId)?.mail }}
       </el-descriptions-item>
-      <el-descriptions-item label="邮件模板">
+      <el-descriptions-item :label="t('pageLabels.peac4bfa311')">
         {{ detailData.templateId }} | {{ detailData.templateCode }}
       </el-descriptions-item>
-      <el-descriptions-item label="模版发送人名称">
+      <el-descriptions-item :label="t('pageLabels.pc29292a331')">
         {{ detailData.templateNickname }}
       </el-descriptions-item>
-      <el-descriptions-item label="接收用户">
+      <el-descriptions-item :label="t('pageLabels.p2f35bf7f1e')">
         <span v-if="detailData.userType && detailData.userId">
           <dict-tag :type="DICT_TYPE.USER_TYPE" :value="detailData.userType" />
           ({{ detailData.userId }})
         </span>
         <span v-else>无</span>
       </el-descriptions-item>
-      <el-descriptions-item label="接收信息">
+      <el-descriptions-item :label="t('pageLabels.p8304cbc53f')">
         <div>
           <div v-if="detailData.toMails && detailData.toMails.length > 0">
             收件：
@@ -42,28 +42,28 @@
           </div>
         </div>
       </el-descriptions-item>
-      <el-descriptions-item label="邮件标题">
+      <el-descriptions-item :label="t('pageLabels.pb74ef817d0')">
         {{ detailData.templateTitle }}
       </el-descriptions-item>
-      <el-descriptions-item label="邮件内容">
+      <el-descriptions-item :label="t('pageLabels.pc2c69a7817')">
         <div v-dompurify-html="detailData.templateContent"></div>
       </el-descriptions-item>
-      <el-descriptions-item label="邮件参数">
+      <el-descriptions-item :label="t('pageLabels.p319f0f915a')">
         {{ detailData.templateParams }}
       </el-descriptions-item>
-      <el-descriptions-item label="创建时间">
+      <el-descriptions-item :label="t('pageLabels.p84e3802f60')">
         {{ formatDate(detailData.createTime) }}
       </el-descriptions-item>
-      <el-descriptions-item label="发送状态">
+      <el-descriptions-item :label="t('pageLabels.p9fa54101d1')">
         <dict-tag :type="DICT_TYPE.SYSTEM_MAIL_SEND_STATUS" :value="detailData.sendStatus" />
       </el-descriptions-item>
-      <el-descriptions-item label="发送时间">
+      <el-descriptions-item :label="t('pageLabels.p98c64dd619')">
         {{ formatDate(detailData.sendTime) }}
       </el-descriptions-item>
-      <el-descriptions-item label="发送返回的消息编号">
+      <el-descriptions-item :label="t('pageLabels.p8ab2dea578')">
         {{ detailData.sendMessageId }}
       </el-descriptions-item>
-      <el-descriptions-item label="发送异常">
+      <el-descriptions-item :label="t('pageLabels.p4a3f849391')">
         {{ detailData.sendException }}
       </el-descriptions-item>
     </el-descriptions>
@@ -74,6 +74,10 @@ import { DICT_TYPE } from '@/utils/dict'
 import { formatDate } from '@/utils/formatTime'
 import * as MailLogApi from '@/api/system/mail/log'
 import * as MailAccountApi from '@/api/system/mail/account'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'SystemMailLogDetail' })
 

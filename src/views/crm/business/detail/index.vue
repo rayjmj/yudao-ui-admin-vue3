@@ -1,7 +1,7 @@
 <template>
   <BusinessDetailsHeader v-loading="loading" :business="business">
     <el-button v-if="permissionListRef?.validateWrite" @click="openForm('update', business.id)">
-      编辑
+      {{ t('common.edit') }}
     </el-button>
     <el-button
       v-if="permissionListRef?.validateWrite"
@@ -9,21 +9,21 @@
       type="success"
       @click="openStatusForm()"
     >
-      变更商机状态
+      {{ t('crm.ui.business.businessUpdateStatus.lble80155') }}
     </el-button>
     <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
-      转移
+      {{ t('crm.ui.business.detail.list.lblae11b9') }}
     </el-button>
   </BusinessDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane label="跟进记录">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl16f529')">
         <FollowUpList :biz-id="businessId" :biz-type="BizTypeEnum.CRM_BUSINESS" />
       </el-tab-pane>
-      <el-tab-pane label="详细资料">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl558407')">
         <BusinessDetailsInfo :business="business" />
       </el-tab-pane>
-      <el-tab-pane label="联系人" lazy>
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lblbd4bc1')" lazy>
         <ContactList
           :biz-id="business.id!"
           :biz-type="BizTypeEnum.CRM_BUSINESS"
@@ -31,16 +31,16 @@
           :customer-id="business.customerId"
         />
       </el-tab-pane>
-      <el-tab-pane label="产品">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl8552a9')">
         <BusinessProductList :business="business" />
       </el-tab-pane>
-      <el-tab-pane label="合同" lazy>
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl4d4088')" lazy>
         <ContractList :biz-id="business.id!" :biz-type="BizTypeEnum.CRM_BUSINESS" />
       </el-tab-pane>
-      <el-tab-pane label="操作日志">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl877cd2')">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
-      <el-tab-pane label="团队成员">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl251fdd')">
         <PermissionList
           ref="permissionListRef"
           :biz-id="business.id!"
@@ -73,6 +73,10 @@ import ContactList from '@/views/crm/contact/components/ContactList.vue'
 import BusinessUpdateStatusForm from '@/views/crm/business/BusinessUpdateStatusForm.vue'
 import ContractList from '@/views/crm/contract/components/ContractList.vue'
 import BusinessProductList from '@/views/crm/business/detail/BusinessProductList.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmBusinessDetail' })
 

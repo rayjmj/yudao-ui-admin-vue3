@@ -7,9 +7,9 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="父级分类" prop="parentId">
-        <el-select v-model="formData.parentId" placeholder="请选择上级分类">
-          <el-option :key="0" label="顶级分类" :value="0" />
+      <el-form-item :label="t('crm.ui.product.category.productCategory.lbl63d80f')" prop="parentId">
+        <el-select v-model="formData.parentId" :placeholder="t('crm.ui.product.category.productCategory.lbl2bd10f')">
+          <el-option :key="0" :label="t('crm.ui.product.category.productCategory.lblab886b')" :value="0" />
           <el-option
             v-for="item in productCategoryList"
             :key="item.id"
@@ -18,13 +18,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入名称" />
+      <el-form-item :label="t('crm.ui.product.category.productCategory.lblae4fc2')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('crm.ui.product.category.productCategory.lblb255a5')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

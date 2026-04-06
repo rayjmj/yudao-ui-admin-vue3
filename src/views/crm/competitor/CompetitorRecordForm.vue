@@ -1,53 +1,55 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="所属客户" prop="customerId">
-        <el-select v-model="formData.customerId" placeholder="请选择客户" filterable class="!w-1/1" @change="handleCustomerChange">
-          <el-option v-for="c in customerList" :key="c.id" :label="c.name" :value="c.id" />
-        </el-select>
+      <el-form-item :label="t('crm.competitor.customerName')" prop="customerId">
+        <GenericRemoteIdSelect
+          v-model="formData.customerId"
+          :placeholder="t('crm.competitor.customerPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="CustomerApi.getCustomerPage"
+          :load-one="CustomerApi.getCustomer"
+          :label-formatter="(c) => c.name"
+          @update:model-value="(v) => handleCustomerChange(v)"
+        />
       </el-form-item>
-      <el-form-item label="所属科室" prop="departmentId">
-        <el-select v-model="formData.departmentId" placeholder="请选择科室" filterable clearable class="!w-1/1">
+      <el-form-item :label="t('crm.competitor.departmentName')" prop="departmentId">
+        <el-select v-model="formData.departmentId" :placeholder="t('crm.competitor.departmentPlaceholder')" filterable clearable class="!w-1/1">
           <el-option v-for="d in departmentList" :key="d.id" :label="d.name" :value="d.id" />
         </el-select>
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="竞品品牌" prop="competitorBrand">
-            <el-input v-model="formData.competitorBrand" placeholder="请输入竞品品牌" />
+          <el-form-item :label="t('crm.competitor.competitorBrand')" prop="competitorBrand">
+            <el-input v-model="formData.competitorBrand" :placeholder="t('crm.competitor.competitorBrandPlaceholder')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="竞品产品" prop="competitorProduct">
-            <el-input v-model="formData.competitorProduct" placeholder="请输入竞品产品名称" />
+          <el-form-item :label="t('crm.competitor.competitorProduct')" prop="competitorProduct">
+            <el-input v-model="formData.competitorProduct" :placeholder="t('crm.competitor.competitorProductPlaceholder')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="事件类型" prop="eventType">
-            <el-select v-model="formData.eventType" placeholder="请选择事件类型" class="!w-1/1">
-              <el-option label="竞品入驻" :value="1" />
-              <el-option label="竞品降价" :value="2" />
-              <el-option label="竞品学术活动" :value="3" />
-              <el-option label="竞品中标" :value="4" />
-              <el-option label="其他" :value="5" />
+          <el-form-item :label="t('crm.competitor.eventType')" prop="eventType">
+            <el-select v-model="formData.eventType" :placeholder="t('crm.competitor.eventTypePlaceholder')" class="!w-1/1">
+              <el-option v-for="dict in getIntDictOptions(DICT_TYPE.CRM_COMPETITOR_EVENT_TYPE)" :key="dict.value" :label="dict.label" :value="dict.value" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="记录日期" prop="recordDate">
+          <el-form-item :label="t('crm.competitor.recordDate')" prop="recordDate">
             <el-date-picker v-model="formData.recordDate" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="事件内容" prop="content">
-        <el-input type="textarea" :rows="3" v-model="formData.content" placeholder="请输入事件内容详情" />
+      <el-form-item :label="t('crm.competitor.content')" prop="content">
+        <el-input type="textarea" :rows="3" v-model="formData.content" :placeholder="t('crm.competitor.contentPlaceholder')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -56,6 +58,8 @@
 import { CompetitorRecordApi, CompetitorRecordVO } from '@/api/crm/competitorRecord'
 import { CustomerDepartmentApi } from '@/api/crm/customerDepartment'
 import * as CustomerApi from '@/api/crm/customer'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 
 defineOptions({ name: 'CompetitorRecordForm' })
 const { t } = useI18n()
@@ -70,16 +74,15 @@ const formData = ref({
   eventType: undefined, content: undefined, recordDate: undefined
 })
 const formRules = reactive({
-  customerId: [{ required: true, message: '客户不能为空', trigger: 'change' }],
-  competitorBrand: [{ required: true, message: '竞品品牌不能为空', trigger: 'blur' }],
-  eventType: [{ required: true, message: '事件类型不能为空', trigger: 'change' }],
-  content: [{ required: true, message: '事件内容不能为空', trigger: 'blur' }]
+  customerId: [{ required: true, message: t('crm.competitor.form.customerRequired'), trigger: 'change' }],
+  competitorBrand: [{ required: true, message: t('crm.competitor.form.competitorBrandRequired'), trigger: 'blur' }],
+  eventType: [{ required: true, message: t('crm.competitor.form.eventTypeRequired'), trigger: 'change' }],
+  content: [{ required: true, message: t('crm.competitor.form.contentRequired'), trigger: 'blur' }]
 })
 const formRef = ref()
-const customerList = ref<any[]>([])
 const departmentList = ref<any[]>([])
 
-const handleCustomerChange = async (customerId: number) => {
+const handleCustomerChange = async (customerId: number | undefined) => {
   formData.value.departmentId = undefined
   if (customerId) {
     try {
@@ -96,7 +99,6 @@ const open = async (type: string, id?: number) => {
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
-  try { customerList.value = await CustomerApi.getCustomerSimpleList() } catch {}
   if (id) {
     formLoading.value = true
     try {

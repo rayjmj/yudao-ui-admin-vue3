@@ -1,21 +1,21 @@
 <template>
   <el-table :data="socialUsers" :show-header="false">
-    <el-table-column fixed="left" title="序号" type="seq" width="60" />
-    <el-table-column align="left" label="社交平台" width="120">
+    <el-table-column fixed="left" :title="t('pageLabels.p6cd7c92cbd')" type="seq" width="60" />
+    <el-table-column align="left" :label="t('pageLabels.pf644555030')" width="120">
       <template #default="{ row }">
         <img :src="row.img" alt="" class="h-5 align-middle" />
         <p class="mr-5">{{ row.title }}</p>
       </template>
     </el-table-column>
-    <el-table-column align="center" label="操作">
+    <el-table-column align="center" :label="t('pageLabels.pf3ea6d345e')">
       <template #default="{ row }">
         <template v-if="row.openid">
           已绑定
-          <XTextButton class="mr-5" title="(解绑)" type="primary" @click="unbind(row)" />
+          <XTextButton class="mr-5" :title="t('pageLabels.pd52102cbfe')" type="primary" @click="unbind(row)" />
         </template>
         <template v-else>
           未绑定
-          <XTextButton class="mr-5" title="(绑定)" type="primary" @click="bind(row)" />
+          <XTextButton class="mr-5" :title="t('pageLabels.p20fcd11333')" type="primary" @click="bind(row)" />
         </template>
       </template>
     </el-table-column>
@@ -25,6 +25,10 @@
 import { SystemUserSocialTypeEnum } from '@/utils/constants'
 import { getBindSocialUserList } from '@/api/system/social/user'
 import { socialAuthRedirect, socialBind, socialUnbind } from '@/api/system/user/socialUser'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'UserSocial' })
 defineProps<{

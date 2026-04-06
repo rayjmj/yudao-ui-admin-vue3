@@ -34,6 +34,10 @@
 <script lang="ts" setup>
 import { propTypes } from '@/utils/propTypes'
 import { toNumber } from 'lodash-es'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 统计卡片 */
 defineOptions({ name: 'SummaryCard' })

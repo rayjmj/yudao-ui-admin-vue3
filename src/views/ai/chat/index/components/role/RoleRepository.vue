@@ -11,7 +11,7 @@
           v-model="search"
           class="!w-60"
           size="default"
-          placeholder="请输入搜索的内容"
+          :placeholder="t('pageLabels.p50771129da')"
           :suffix-icon="Search"
           @change="getActiveTabsRole"
         />
@@ -22,12 +22,12 @@
           class="ml-20px"
         >
           <Icon icon="ep:user" class="mr-1.25" />
-          添加角色
+          {{ t('pageLabels.pa02d1c92a9') }}
         </el-button>
       </div>
       <!-- tabs -->
       <el-tabs v-model="activeTab" @tab-click="handleTabsClick" class="relative h-full">
-        <el-tab-pane label="我的角色" name="my-role" class="flex flex-col h-full overflow-y-auto">
+        <el-tab-pane :label="t('pageLabels.p243d23181f')" name="my-role" class="flex flex-col h-full overflow-y-auto">
           <RoleList
             :loading="loading"
             :role-list="myRoleList"
@@ -39,7 +39,7 @@
             class="mt-3"
           />
         </el-tab-pane>
-        <el-tab-pane label="公共角色" name="public-role" class="!pt-2">
+        <el-tab-pane :label="t('pageLabels.pf993a4761f')" name="public-role" class="!pt-2">
           <RoleCategoryList
             class="mx-3"
             :category-list="categoryList"
@@ -71,6 +71,10 @@ import { ChatConversationApi, ChatConversationVO } from '@/api/ai/chat/conversat
 import { Search } from '@element-plus/icons-vue'
 import { TabsPaneContext } from 'element-plus'
 import { useTagsViewStore } from '@/store/modules/tagsView'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const router = useRouter() // 路由对象
 const { currentRoute } = useRouter() // 路由

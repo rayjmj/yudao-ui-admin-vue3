@@ -1,29 +1,24 @@
 <template>
   <ContentWrap>
-    <el-form ref="queryFormRef" :inline="true" :model="queryParams" class="-mb-15px" label-width="80px">
-      <el-form-item label="异动类型" prop="transferType">
-        <el-select v-model="queryParams.transferType" class="!w-200px" clearable placeholder="请选择">
-          <el-option label="调岗" :value="1" />
-          <el-option label="调薪" :value="2" />
-          <el-option label="晋升" :value="3" />
-          <el-option label="降级" :value="4" />
-          <el-option label="转正" :value="5" />
-          <el-option label="离职" :value="6" />
+    <el-form ref="queryFormRef" :inline="true" :model="queryParams" class="-mb-15px" label-width="68px">
+      <el-form-item :label="t('hr.transfer.transferType')" prop="transferType">
+        <el-select v-model="queryParams.transferType" class="!w-240px" clearable :placeholder="t('common.selectText')">
+          <el-option v-for="dict in getIntDictOptions(DICT_TYPE.HR_TRANSFER_TYPE)" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" class="!w-200px" clearable placeholder="请选择">
-          <el-option label="草稿" :value="0" />
-          <el-option label="审批中" :value="1" />
-          <el-option label="已生效" :value="2" />
-          <el-option label="已驳回" :value="3" />
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="queryParams.status" class="!w-240px" clearable :placeholder="t('common.selectText')">
+          <el-option :label="t('hr.transfer.statusDraft')" :value="0" />
+          <el-option :label="t('hr.transfer.statusApproving')" :value="1" />
+          <el-option :label="t('hr.transfer.statusEffective')" :value="2" />
+          <el-option :label="t('hr.transfer.statusRejected')" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon class="mr-5px" icon="ep:search" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon class="mr-5px" icon="ep:refresh" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon class="mr-5px" icon="ep:search" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon class="mr-5px" icon="ep:refresh" /> {{ t('common.reset') }}</el-button>
         <el-button v-hasPermi="['system:hr-employee-transfer:create']" plain type="primary" @click="handleCreate()">
-          <Icon class="mr-5px" icon="ep:plus" /> 新建异动
+          <Icon class="mr-5px" icon="ep:plus" /> {{ t('hr.transfer.createBtn') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -31,28 +26,31 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" label="编号" prop="id" width="80" />
-      <el-table-column align="center" label="员工ID" prop="employeeId" width="100" />
-      <el-table-column align="center" label="异动类型" prop="transferType" width="100">
-        <template #default="{ row }">{{ transferTypeMap[row.transferType] || '未知' }}</template>
+      <el-table-column align="center" :label="t('hr.transfer.id')" prop="id" width="80" />
+      <el-table-column align="center" :label="t('hr.transfer.employeeId')" prop="employeeId" width="100" />
+      <el-table-column align="center" :label="t('hr.transfer.transferType')" prop="transferType" width="100">
+        <template #default="{ row }">
+          <dict-tag :type="DICT_TYPE.HR_TRANSFER_TYPE" :value="row.transferType" />
+        </template>
       </el-table-column>
-      <el-table-column align="center" label="生效日期" prop="effectiveDate" width="120" />
-      <el-table-column align="center" label="原部门" prop="oldDeptId" width="100" />
-      <el-table-column align="center" label="新部门" prop="newDeptId" width="100" />
-      <el-table-column align="center" label="原职级" prop="oldJobLevel" width="80" />
-      <el-table-column align="center" label="新职级" prop="newJobLevel" width="80" />
-      <el-table-column align="center" label="异动原因" prop="reason" show-overflow-tooltip />
-      <el-table-column align="center" label="状态" prop="status" width="100">
+      <el-table-column align="center" :label="t('hr.transfer.effectiveDate')" prop="effectiveDate" width="120" />
+      <el-table-column align="center" :label="t('hr.transfer.oldDeptId')" prop="oldDeptId" width="100" />
+      <el-table-column align="center" :label="t('hr.transfer.newDeptId')" prop="newDeptId" width="100" />
+      <el-table-column align="center" :label="t('hr.transfer.oldJobLevel')" prop="oldJobLevel" width="80" />
+      <el-table-column align="center" :label="t('hr.transfer.newJobLevel')" prop="newJobLevel" width="80" />
+      <el-table-column align="center" :label="t('hr.transfer.reason')" prop="reason" show-overflow-tooltip />
+      <el-table-column align="center" :label="t('common.status')" prop="status" width="100">
         <template #default="{ row }">
           <el-tag :type="statusTagType[row.status]">{{ statusMap[row.status] }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column align="center" label="操作" width="240">
+      <el-table-column align="center" :label="t('common.operate')" width="300">
         <template #default="{ row }">
-          <el-button v-hasPermi="['system:hr-employee-transfer:query']" link type="primary" @click="handleDetail(row)">详情</el-button>
-          <el-button v-if="row.status === 0 || row.status === 3" v-hasPermi="['system:hr-employee-transfer:update']" link type="primary" @click="handleUpdate(row)">编辑</el-button>
-          <el-button v-if="row.status === 0" v-hasPermi="['system:hr-employee-transfer:update']" link type="success" @click="handleEffect(row)">生效</el-button>
-          <el-button v-if="row.status === 0" v-hasPermi="['system:hr-employee-transfer:delete']" link type="danger" @click="handleDelete(row)">删除</el-button>
+          <el-button v-hasPermi="['system:hr-employee-transfer:query']" link type="primary" @click="handleDetail(row)">{{ t('common.detail') }}</el-button>
+          <el-button v-if="row.status === 0 || row.status === 3" link type="warning" @click="handleSubmit(row.id)">{{ t('hr.transfer.submitForApproval') }}</el-button>
+          <el-button v-if="row.status === 0 || row.status === 3" v-hasPermi="['system:hr-employee-transfer:update']" link type="primary" @click="handleUpdate(row)">{{ t('common.edit') }}</el-button>
+          <el-button v-if="row.status === 0" v-hasPermi="['system:hr-employee-transfer:update']" link type="success" @click="handleEffect(row)">{{ t('hr.transfer.effect') }}</el-button>
+          <el-button v-if="row.status === 0" v-hasPermi="['system:hr-employee-transfer:delete']" link type="danger" @click="handleDelete(row)">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -63,8 +61,13 @@
 </template>
 
 <script setup lang="ts">
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { EmployeeTransferApi } from '@/api/system/hr/employeeTransfer'
 import TransferForm from './TransferForm.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'HrEmployeeTransfer' })
 
@@ -80,10 +83,12 @@ const queryParams = reactive({
 const queryFormRef = ref()
 const formRef = ref()
 
-const transferTypeMap: Record<number, string> = {
-  1: '调岗', 2: '调薪', 3: '晋升', 4: '降级', 5: '转正', 6: '离职'
-}
-const statusMap: Record<number, string> = { 0: '草稿', 1: '审批中', 2: '已生效', 3: '已驳回' }
+const statusMap = computed<Record<number, string>>(() => ({
+  0: t('hr.transfer.statusDraft'),
+  1: t('hr.transfer.statusApproving'),
+  2: t('hr.transfer.statusEffective'),
+  3: t('hr.transfer.statusRejected')
+}))
 const statusTagType: Record<number, string> = { 0: 'info', 1: 'warning', 2: 'success', 3: 'danger' }
 
 const getList = async () => {
@@ -92,7 +97,7 @@ const getList = async () => {
     const data = await EmployeeTransferApi.getTransferPage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }
@@ -103,9 +108,18 @@ const handleDetail = (row: any) => { formRef.value?.open('detail', row.id) }
 
 const handleEffect = async (row: any) => {
   try {
-    await message.confirm('确认生效该异动记录？将自动更新员工档案。')
+    await message.confirm(t('hr.transfer.effectConfirm'))
     await EmployeeTransferApi.effectTransfer(row.id)
-    message.success('生效成功')
+    message.success(t('hr.transfer.effectSuccess'))
+    await getList()
+  } catch {}
+}
+
+const handleSubmit = async (id: number) => {
+  try {
+    await message.confirm(t('hr.transfer.submitForApprovalConfirm'))
+    await EmployeeTransferApi.submit(id)
+    message.success(t('hr.transfer.submitForApprovalSuccess'))
     await getList()
   } catch {}
 }
@@ -114,7 +128,7 @@ const handleDelete = async (row: any) => {
   try {
     await message.delConfirm()
     await EmployeeTransferApi.deleteTransfer(row.id)
-    message.success('删除成功')
+    message.success(t('hr.transfer.deleteSuccess'))
     await getList()
   } catch {}
 }

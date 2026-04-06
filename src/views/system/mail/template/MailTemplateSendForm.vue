@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" title="测试">
+  <Dialog v-model="dialogVisible" :title="t('pageLabels.p0b5d7ed54b')">
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -7,27 +7,27 @@
       :rules="formRules"
       label-width="140px"
     >
-      <el-form-item label="模板内容" prop="content">
+      <el-form-item :label="t('pageLabels.pdc3624631e')" prop="content">
         <Editor :model-value="formData.content" height="150px" readonly />
       </el-form-item>
-      <el-form-item label="收件邮箱" prop="toMails">
+      <el-form-item :label="t('pageLabels.p66104df47f')" prop="toMails">
         <el-input-tag
           v-model="formData.toMails"
-          placeholder="请输入收件邮箱，多个邮箱用回车分隔"
+          :placeholder="t('pageLabels.p3e344e32d0')"
           class="!w-full"
         />
       </el-form-item>
-      <el-form-item label="抄送邮箱" prop="ccMails">
+      <el-form-item :label="t('pageLabels.pc8bc4afa0c')" prop="ccMails">
         <el-input-tag
           v-model="formData.ccMails"
-          placeholder="请输入抄送邮箱，多个邮箱用回车分隔"
+          :placeholder="t('pageLabels.p1182eb23d0')"
           class="!w-full"
         />
       </el-form-item>
-      <el-form-item label="密送邮箱" prop="bccMails">
+      <el-form-item :label="t('pageLabels.p987503b6a5')" prop="bccMails">
         <el-input-tag
           v-model="formData.bccMails"
-          placeholder="请输入密送邮箱，多个邮箱用回车分隔"
+          :placeholder="t('pageLabels.p3174acf595')"
           class="!w-full"
         />
       </el-form-item>
@@ -39,7 +39,7 @@
       >
         <el-input
           v-model="formData.templateParams[param]"
-          :placeholder="'请输入 ' + param + ' 参数'"
+          ::placeholder="t('pageLabels.p816ec7fb5e')"
         />
       </el-form-item>
     </el-form>

@@ -9,29 +9,29 @@
     :disabled="disabled"
   >
     <el-table :data="formData" show-summary :summary-method="getSummaries" class="-mt-10px">
-      <el-table-column label="序号" type="index" align="center" width="60" />
-      <el-table-column label="采购单据编号" min-width="200">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" align="center" width="60" />
+      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.lbl919b68')" min-width="200">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.bizNo" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="应付金额" prop="totalPrice" fixed="right" min-width="100">
+      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.lbl43584d')" prop="totalPrice" fixed="right" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="已付金额" prop="paidPrice" fixed="right" min-width="100">
+      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.lbl161fa6')" prop="paidPrice" fixed="right" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.paidPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="本次付款" prop="paymentPrice" fixed="right" min-width="115">
+      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.lbldf7a4f')" prop="paymentPrice" fixed="right" min-width="115">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.paymentPrice`" class="mb-0px!">
             <el-input-number
@@ -43,14 +43,14 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="备注" min-width="150">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.remark`" class="mb-0px!">
-            <el-input v-model="row.remark" placeholder="请输入备注" />
+            <el-input v-model="row.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="60">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
         </template>
@@ -58,8 +58,8 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleOpenPurchaseIn" round>+ 添加采购入库单</el-button>
-    <el-button @click="handleOpenPurchaseReturn" round>+ 添加采购退货单</el-button>
+    <el-button @click="handleOpenPurchaseIn" round>{{ t('erp.ui.finance.payment.components.financePaymentItem.lbl124d9d') }}</el-button>
+    <el-button @click="handleOpenPurchaseReturn" round>{{ t('erp.ui.finance.payment.components.financePaymentItem.lblb930c3') }}</el-button>
   </el-row>
 
   <!-- 可付款的【采购入库单】列表 -->
@@ -81,6 +81,10 @@ import PurchaseReturnRefundEnableList from '@/views/erp/purchase/return/componen
 import { PurchaseInVO } from '@/api/erp/purchase/in'
 import { ErpBizType } from '@/utils/constants'
 import { PurchaseReturnVO } from '@/api/erp/purchase/return'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const props = defineProps<{
   items: undefined

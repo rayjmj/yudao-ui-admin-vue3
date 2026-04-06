@@ -2,6 +2,10 @@
 import { Editor, Toolbar } from '@wangeditor-next/editor-for-vue'
 import { IDomEditor } from '@wangeditor-next/editor'
 import MentionModal from './MentionModal.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const emit = defineEmits(['confirm'])
 
@@ -76,10 +80,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <el-dialog v-model="dialogVisible" title="自定义模板" fullscreen>
+  <el-dialog v-model="dialogVisible" :title="t('pageLabels.p9976433686')" fullscreen>
     <div style="margin: 0 10px">
       <el-alert
-        title="输入 @ 可选择插入流程表单选项和默认选项"
+        :title="t('pageLabels.p1315a82eff')"
         type="info"
         show-icon
         :closable="false"
@@ -107,8 +111,8 @@ onBeforeUnmount(() => {
       />
     </div>
     <div style=" float: right;margin-right: 10px">
-      <el-button @click="dialogVisible = false">取 消</el-button>
-      <el-button type="primary" @click="handleConfirm">确 定</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button type="primary" @click="handleConfirm">{{ t('pageLabels.p31f9d85693') }}</el-button>
     </div>
   </el-dialog>
 </template>

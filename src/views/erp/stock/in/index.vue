@@ -8,92 +8,72 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="入库单号" prop="no">
+      <el-form-item :label="t('erp.ui.stock.in.stockIn.lbl7da274')" prop="no">
         <el-input
           v-model="queryParams.no"
-          placeholder="请输入入库单号"
+          :placeholder="t('erp.ui.stock.in.list.lblb35c13')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="产品" prop="productId">
-        <el-select
+      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+        <GenericRemoteIdSelect
           v-model="queryParams.productId"
-          clearable
-          filterable
-          placeholder="请选择产品"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in productList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="ProductApi.getProductPage"
+          :load-one="ProductApi.getProduct"
+          :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+        />
       </el-form-item>
-      <el-form-item label="入库时间" prop="inTime">
+      <el-form-item :label="t('erp.ui.stock.in.stockIn.lblec8713')" prop="inTime">
         <el-date-picker
           v-model="queryParams.inTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
+          end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="供应商" prop="supplierId">
-        <el-select
+      <el-form-item :label="t('erp.ui.finance.payment.financePayment.lbl9eb0f0')" prop="supplierId">
+        <GenericRemoteIdSelect
           v-model="queryParams.supplierId"
-          clearable
-          filterable
-          placeholder="请选择供应商"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in supplierList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.ui.finance.payment.financePayment.lble8d5df')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="SupplierApi.getSupplierPage"
+          :load-one="SupplierApi.getSupplier"
+          :label-formatter="(s) => s.name"
+        />
       </el-form-item>
-      <el-form-item v-show="showAdvanced" label="仓库" prop="warehouseId">
-        <el-select
+      <el-form-item v-show="showAdvanced" :label="t('erp.ui.stock.check.list.lbl4e1c50')" prop="warehouseId">
+        <GenericRemoteIdSelect
           v-model="queryParams.warehouseId"
-          clearable
-          filterable
-          placeholder="请选择仓库"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in warehouseList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.ui.stock.check.list.lbl3bbb84')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="WarehouseApi.getWarehousePage"
+          :load-one="WarehouseApi.getWarehouse"
+          :label-formatter="(w) => w.name"
+        />
       </el-form-item>
-      <el-form-item v-show="showAdvanced" label="创建人" prop="creator">
-        <el-select
+      <el-form-item v-show="showAdvanced" :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creator">
+        <GenericRemoteIdSelect
           v-model="queryParams.creator"
-          clearable
-          filterable
-          placeholder="请选择创建人"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in userList"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.ui.stock.check.list.lbl49d551')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="getUserPage"
+          :load-one="getUser"
+          :label-formatter="(u) => u.nickname || u.username"
+        />
       </el-form-item>
-      <el-form-item v-show="showAdvanced" label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
+      <el-form-item v-show="showAdvanced" :label="t('common.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.ERP_AUDIT_STATUS)"
             :key="dict.value"
@@ -102,10 +82,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item v-show="showAdvanced" label="备注" prop="remark">
+      <el-form-item v-show="showAdvanced" :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
         <el-input
           v-model="queryParams.remark"
-          placeholder="请输入备注"
+          :placeholder="t('crm.ui.business.business.lbl09d957')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -118,38 +98,40 @@
           {{ showAdvanced ? '收起' : '展开' }}
           <Icon :icon="showAdvanced ? 'ep:arrow-up' : 'ep:arrow-down'" class="ml-5px" />
         </el-button>
-        <el-button
-          type="primary"
-          plain
-          @click="openForm('create')"
-          v-hasPermi="['erp:stock-in:create']"
-        >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
-        </el-button>
-        <el-button
-          type="success"
-          plain
-          @click="handleExport"
-          :loading="exportLoading"
-          v-hasPermi="['erp:stock-in:export']"
-        >
-          <Icon icon="ep:download" class="mr-5px" /> 导出
-        </el-button>
-        <el-button
-          type="danger"
-          plain
-          @click="handleDelete(selectionList.map((item) => item.id))"
-          v-hasPermi="['erp:stock-in:delete']"
-          :disabled="selectionList.length === 0"
-        >
-          <Icon icon="ep:delete" class="mr-5px" /> 删除
-        </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
+    <div class="mb-10px">
+      <el-button
+        type="primary"
+        plain
+        @click="openForm('create')"
+        v-hasPermi="['erp:stock-in:create']"
+      >
+        <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
+      </el-button>
+      <el-button
+        type="success"
+        plain
+        @click="handleExport"
+        :loading="exportLoading"
+        v-hasPermi="['erp:stock-in:export']"
+      >
+        <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.lbl96795f') }}
+      </el-button>
+      <el-button
+        type="danger"
+        plain
+        @click="handleDelete(selectionList.map((item) => item.id))"
+        v-hasPermi="['erp:stock-in:delete']"
+        :disabled="selectionList.length === 0"
+      >
+        <Icon icon="ep:delete" class="mr-5px" /> {{ t('common.delete') }}
+      </el-button>
+    </div>
     <el-table
       v-loading="loading"
       :data="list"
@@ -157,43 +139,43 @@
       :show-overflow-tooltip="true"
       @selection-change="handleSelectionChange"
     >
-      <el-table-column width="30" label="选择" type="selection" />
-      <el-table-column min-width="180" label="入库单号" prop="no" />
-      <el-table-column label="产品信息" prop="productNames" min-width="200" />
-      <el-table-column label="供应商" prop="supplierName" />
+      <el-table-column width="30" :label="t('crm.ui.sign.signRecord.lbl08202c')" type="selection" />
+      <el-table-column min-width="180" :label="t('erp.ui.stock.in.stockIn.lbl7da274')" prop="no" />
+      <el-table-column :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl5856fa')" prop="productNames" min-width="200" />
+      <el-table-column :label="t('erp.ui.finance.payment.financePayment.lbl9eb0f0')" prop="supplierName" />
       <el-table-column
-        label="入库时间"
+        :label="t('erp.ui.stock.in.stockIn.lblec8713')"
         align="center"
         prop="inTime"
         :formatter="dateFormatter2"
         width="120px"
       />
-      <el-table-column label="创建人" prop="creatorName" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creatorName" />
       <el-table-column
-        label="数量"
+        :label="t('crm.ui.business.components.businessProduct.lbl893190')"
         align="right"
         prop="totalCount"
         :formatter="erpCountTableColumnFormatter"
       />
       <el-table-column
-        label="金额"
+        :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')"
         align="right"
         prop="totalPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column label="状态" align="center" fixed="right" width="90" prop="status">
+      <el-table-column :label="t('common.status')" align="center" fixed="right" width="90" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_AUDIT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" fixed="right" width="220">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="220">
         <template #default="scope">
           <el-button
             link
             @click="openForm('detail', scope.row.id)"
             v-hasPermi="['erp:stock-in:query']"
           >
-            详情
+            {{ t('erp.ui.finance.budget.list.lblee1e68') }}
           </el-button>
           <el-button
             link
@@ -202,7 +184,7 @@
             v-hasPermi="['erp:stock-in:update']"
             :disabled="scope.row.status === 20"
           >
-            编辑
+            {{ t('common.edit') }}
           </el-button>
           <el-button
             link
@@ -211,7 +193,7 @@
             v-hasPermi="['erp:stock-in:update-status']"
             v-if="scope.row.status === 10"
           >
-            审批
+            {{ t('erp.ui.finance.budget.list.lbl0cb75d') }}
           </el-button>
           <el-button
             link
@@ -220,7 +202,7 @@
             v-hasPermi="['erp:stock-in:update-status']"
             v-else
           >
-            反审批
+            {{ t('erp.ui.finance.payment.list.lbl19f789') }}
           </el-button>
           <el-button
             link
@@ -228,10 +210,13 @@
             @click="handleDelete([scope.row.id])"
             v-hasPermi="['erp:stock-in:delete']"
           >
-            删除
+            {{ t('common.delete') }}
           </el-button>
         </template>
       </el-table-column>
+      <template #empty>
+        <el-empty description="暂无数据" />
+      </template>
     </el-table>
     <!-- 分页 -->
     <Pagination
@@ -252,12 +237,12 @@ import { dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { StockInApi, StockInVO } from '@/api/erp/stock/in'
 import StockInForm from './StockInForm.vue'
-import { ProductApi, ProductVO } from '@/api/erp/product/product'
-import { WarehouseApi, WarehouseVO } from '@/api/erp/stock/warehouse'
-import { SupplierApi, SupplierVO } from '@/api/erp/purchase/supplier'
-import { UserVO } from '@/api/system/user'
-import * as UserApi from '@/api/system/user'
+import { ProductApi } from '@/api/erp/product/product'
+import { WarehouseApi } from '@/api/erp/stock/warehouse'
+import { SupplierApi } from '@/api/erp/purchase/supplier'
 import { erpCountTableColumnFormatter, erpPriceTableColumnFormatter } from '@/utils'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
+import { getUser, getUserPage } from '@/api/system/user'
 
 /** ERP 其它入库单列表 */
 defineOptions({ name: 'ErpStockIn' })
@@ -282,10 +267,6 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const showAdvanced = ref(false) // 高级搜索展开/收起
-const productList = ref<ProductVO[]>([]) // 产品列表
-const warehouseList = ref<WarehouseVO[]>([]) // 仓库列表
-const supplierList = ref<SupplierVO[]>([]) // 供应商列表
-const userList = ref<UserVO[]>([]) // 用户列表
 
 /** 查询列表 */
 const getList = async () => {
@@ -376,11 +357,6 @@ const handleSelectionChange = (rows: StockInVO[]) => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 加载产品、仓库列表、供应商
-  productList.value = await ProductApi.getProductSimpleList()
-  warehouseList.value = await WarehouseApi.getWarehouseSimpleList()
-  supplierList.value = await SupplierApi.getSupplierSimpleList()
-  userList.value = await UserApi.getSimpleUserList()
 })
 // TODO 可优化功能：列表界面，支持导入
 // TODO 可优化功能：详情界面，支持打印

@@ -1,12 +1,12 @@
 <template>
-  <Dialog v-model="dialogVisible" title="导入表" width="800px">
+  <Dialog v-model="dialogVisible" :title="t('pageLabels.p42853ff349')" width="800px">
     <!-- 搜索栏 -->
     <el-form ref="queryFormRef" :inline="true" :model="queryParams" label-width="68px">
-      <el-form-item label="数据源" prop="dataSourceConfigId">
+      <el-form-item :label="t('pageLabels.pa3ccf702c5')" prop="dataSourceConfigId">
         <el-select
           v-model="queryParams.dataSourceConfigId"
           class="!w-240px"
-          placeholder="请选择数据源"
+          :placeholder="t('pageLabels.pb6d67cda46')"
         >
           <el-option
             v-for="config in dataSourceConfigList"
@@ -16,32 +16,32 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="表名称" prop="name">
+      <el-form-item :label="t('pageLabels.p4b2d958f75')" prop="name">
         <el-input
           v-model="queryParams.name"
           class="!w-240px"
           clearable
-          placeholder="请输入表名称"
+          :placeholder="t('pageLabels.p0abae2f6f8')"
           @keyup.enter="getList"
         />
       </el-form-item>
-      <el-form-item label="表描述" prop="comment">
+      <el-form-item :label="t('pageLabels.pdef4ee41bc')" prop="comment">
         <el-input
           v-model="queryParams.comment"
           class="!w-240px"
           clearable
-          placeholder="请输入表描述"
+          :placeholder="t('pageLabels.pf161574be9')"
           @keyup.enter="getList"
         />
       </el-form-item>
       <el-form-item>
         <el-button @click="getList">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          {{ t('pageLabels.pf04090805c') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('pageLabels.p3d81345303') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -56,8 +56,8 @@
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="55" />
-        <el-table-column :show-overflow-tooltip="true" label="表名称" prop="name" />
-        <el-table-column :show-overflow-tooltip="true" label="表描述" prop="comment" />
+        <el-table-column :show-overflow-tooltip="true" :label="t('pageLabels.p4b2d958f75')" prop="name" />
+        <el-table-column :show-overflow-tooltip="true" :label="t('pageLabels.pdef4ee41bc')" prop="comment" />
       </el-table>
     </el-row>
     <!-- 操作 -->
@@ -67,9 +67,9 @@
         type="primary"
         @click="handleImportTable"
       >
-        导入
+        {{ t('pageLabels.p60e2bcad85') }}
       </el-button>
-      <el-button @click="close">关闭</el-button>
+      <el-button @click="close">{{ t('pageLabels.p6c14bd7f6f') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -77,6 +77,10 @@
 import * as CodegenApi from '@/api/infra/codegen'
 import * as DataSourceConfigApi from '@/api/infra/dataSourceConfig'
 import { ElTable } from 'element-plus'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'InfraCodegenImportTable' })
 

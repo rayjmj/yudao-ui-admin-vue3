@@ -7,16 +7,16 @@
       label-width="100px"
       v-loading="formLoading"
     >
-       <el-form-item label="名字" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入名字" />
+       <el-form-item :label="t('pageLabels.p364bd1bf05')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.p010c15854e')" />
       </el-form-item>
-      <el-form-item label="分数" prop="score">
-        <el-input v-model="formData.score" placeholder="请输入分数" />
+      <el-form-item :label="t('pageLabels.pda335e204f')" prop="score">
+        <el-input v-model="formData.score" :placeholder="t('pageLabels.pcdc49d0266')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

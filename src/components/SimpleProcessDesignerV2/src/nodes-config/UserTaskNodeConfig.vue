@@ -58,7 +58,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy == CandidateStrategy.ROLE"
-              label="指定角色"
+              :label="t('pageLabels.pf0b09386c7')"
               prop="roleIds"
             >
               <el-select
@@ -82,7 +82,7 @@
                 configForm.candidateStrategy == CandidateStrategy.DEPT_LEADER ||
                 configForm.candidateStrategy == CandidateStrategy.MULTI_LEVEL_DEPT_LEADER
               "
-              label="指定部门"
+              :label="t('pageLabels.pf14ac805e8')"
               prop="deptIds"
               span="24"
             >
@@ -91,7 +91,7 @@
                 v-model="configForm.deptIds"
                 :data="deptTreeOptions"
                 :props="defaultProps"
-                empty-text="加载中，请稍后"
+                :empty-text="t('pageLabels.p29a4e57bef')"
                 multiple
                 node-key="id"
                 :check-strictly="true"
@@ -101,7 +101,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy == CandidateStrategy.POST"
-              label="指定岗位"
+              :label="t('pageLabels.p5e4b64cd92')"
               prop="postIds"
               span="24"
             >
@@ -122,7 +122,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy == CandidateStrategy.USER"
-              label="指定用户"
+              :label="t('pageLabels.p100f9964a1')"
               prop="userIds"
               span="24"
             >
@@ -143,7 +143,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.USER_GROUP"
-              label="指定用户组"
+              :label="t('pageLabels.p1ac78c1103')"
               prop="userGroups"
             >
               <el-select
@@ -163,7 +163,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.FORM_USER"
-              label="表单内用户字段"
+              :label="t('pageLabels.p805bd925ee')"
               prop="formUser"
             >
               <el-select filterable v-model="configForm.formUser" clearable style="width: 100%">
@@ -178,7 +178,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.FORM_DEPT_LEADER"
-              label="表单内部门字段"
+              :label="t('pageLabels.p591a69a9e0')"
               prop="formDept"
             >
               <el-select filterable v-model="configForm.formDept" clearable style="width: 100%">
@@ -215,7 +215,7 @@
             <!-- TODO @jason：后续要支持选择已经存好的表达式 -->
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.EXPRESSION"
-              label="流程表达式"
+              :label="t('pageLabels.pb86130cee1')"
               prop="expression"
             >
               <el-input
@@ -267,7 +267,7 @@
               </el-form-item>
               <el-form-item
                 v-if="configForm.rejectHandlerType == RejectHandlerType.RETURN_USER_TASK"
-                label="驳回节点"
+                :label="t('pageLabels.p3403e72d3c')"
                 prop="returnNodeId"
               >
                 <el-select
@@ -288,7 +288,7 @@
 
             <div v-if="currentNode.type === NodeType.USER_TASK_NODE">
               <el-divider content-position="left">审批人超时未处理时</el-divider>
-              <el-form-item label="启用开关" prop="timeoutHandlerEnable">
+              <el-form-item :label="t('pageLabels.pcd07afd26a')" prop="timeoutHandlerEnable">
                 <el-switch
                   v-model="configForm.timeoutHandlerEnable"
                   active-text="开启"
@@ -297,7 +297,7 @@
                 />
               </el-form-item>
               <el-form-item
-                label="执行动作"
+                :label="t('pageLabels.paaca0c840c')"
                 prop="timeoutHandlerType"
                 v-if="configForm.timeoutHandlerEnable"
               >
@@ -313,7 +313,7 @@
                   />
                 </el-radio-group>
               </el-form-item>
-              <el-form-item label="超时时间设置" v-if="configForm.timeoutHandlerEnable">
+              <el-form-item :label="t('pageLabels.pca158a5383')" v-if="configForm.timeoutHandlerEnable">
                 <span class="mr-2">当超过</span>
                 <el-form-item prop="timeDuration">
                   <el-input-number
@@ -341,7 +341,7 @@
                 未处理
               </el-form-item>
               <el-form-item
-                label="最大提醒次数"
+                :label="t('pageLabels.p0b86a0fed8')"
                 prop="maxRemindCount"
                 v-if="configForm.timeoutHandlerEnable && configForm.timeoutHandlerType === 1"
               >
@@ -361,7 +361,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.assignEmptyHandlerType == AssignEmptyHandlerType.ASSIGN_USER"
-              label="指定用户"
+              :label="t('pageLabels.p100f9964a1')"
               prop="assignEmptyHandlerUserIds"
               span="24"
             >
@@ -421,7 +421,7 @@
         </div>
       </el-tab-pane>
       <el-tab-pane
-        label="操作按钮设置"
+        :label="t('pageLabels.p6148ae966a')"
         v-if="currentNode.type === NodeType.USER_TASK_NODE"
         name="buttons"
       >
@@ -454,7 +454,7 @@
           </div>
         </div>
       </el-tab-pane>
-      <el-tab-pane label="表单字段权限" name="fields" v-if="formType === 10">
+      <el-tab-pane :label="t('pageLabels.p4535cb0d3e')" name="fields" v-if="formType === 10">
         <div class="field-setting-pane">
           <div class="field-setting-desc">字段权限</div>
           <div class="field-permit-title">
@@ -506,7 +506,7 @@
           </div>
         </div>
       </el-tab-pane>
-      <el-tab-pane label="监听器" name="listener">
+      <el-tab-pane :label="t('pageLabels.p5a16c0f488')" name="listener">
         <UserTaskListener
           ref="userTaskListenerRef"
           v-model="configForm"
@@ -517,8 +517,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">确 定</el-button>
-        <el-button @click="closeDrawer">取 消</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
+        <el-button @click="closeDrawer">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
       </div>
     </template>
   </el-drawer>
@@ -564,6 +564,10 @@ import { defaultProps } from '@/utils/tree'
 import { cloneDeep } from 'lodash-es'
 import { convertTimeUnit, getApproveTypeText } from '../utils'
 import UserTaskListener from './components/UserTaskListener.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({
   name: 'UserTaskNodeConfig'
 })

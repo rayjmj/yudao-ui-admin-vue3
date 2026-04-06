@@ -97,6 +97,9 @@ import {
   CouponDiscountDesc,
   CouponValidTerm
 } from '@/components/DiyEditor/components/mobile/CouponCard/component'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 /** 商品卡片 */
 defineOptions({ name: 'CouponCard' })

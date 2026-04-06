@@ -7,17 +7,17 @@
       :rules="formRules"
       label-width="130px"
     >
-      <el-form-item label="配置名" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入配置名" />
+      <el-form-item :label="t('pageLabels.pf0020751fc')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.p0b5e6a5cca')" />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输入备注" />
+      <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('pageLabels.p57e709d957')" />
       </el-form-item>
-      <el-form-item label="存储器" prop="storage">
+      <el-form-item :label="t('pageLabels.p620f816b3d')" prop="storage">
         <el-select
           v-model="formData.storage"
           :disabled="formData.id !== undefined"
-          placeholder="请选择存储器"
+          :placeholder="t('pageLabels.p92c2f1997a')"
         >
           <el-option
             v-for="dict in getDictOptions(DICT_TYPE.INFRA_FILE_STORAGE)"
@@ -31,61 +31,61 @@
       <!-- Local / FTP / SFTP -->
       <el-form-item
         v-if="formData.storage >= 10 && formData.storage <= 12"
-        label="基础路径"
+        :label="t('pageLabels.pc9530c18fe')"
         prop="config.basePath"
       >
-        <el-input v-model="formData.config.basePath" placeholder="请输入基础路径" />
+        <el-input v-model="formData.config.basePath" :placeholder="t('pageLabels.pf6d38af861')" />
       </el-form-item>
       <el-form-item
         v-if="formData.storage >= 11 && formData.storage <= 12"
-        label="主机地址"
+        :label="t('pageLabels.pc5db6b99f1')"
         prop="config.host"
       >
-        <el-input v-model="formData.config.host" placeholder="请输入主机地址" />
+        <el-input v-model="formData.config.host" :placeholder="t('pageLabels.p35bade8f11')" />
       </el-form-item>
       <el-form-item
         v-if="formData.storage >= 11 && formData.storage <= 12"
-        label="主机端口"
+        :label="t('pageLabels.pf33e1f2da5')"
         prop="config.port"
       >
-        <el-input-number v-model="formData.config.port" :min="0" placeholder="请输入主机端口" />
+        <el-input-number v-model="formData.config.port" :min="0" :placeholder="t('pageLabels.p58d01da6d2')" />
       </el-form-item>
       <el-form-item
         v-if="formData.storage >= 11 && formData.storage <= 12"
-        label="用户名"
+        :label="t('pageLabels.pa1aaf352cb')"
         prop="config.username"
       >
-        <el-input v-model="formData.config.username" placeholder="请输入密码" />
+        <el-input v-model="formData.config.username" :placeholder="t('pageLabels.p713b738250')" />
       </el-form-item>
       <el-form-item
         v-if="formData.storage >= 11 && formData.storage <= 12"
-        label="密码"
+        :label="t('pageLabels.pc839a8ff17')"
         prop="config.password"
       >
-        <el-input v-model="formData.config.password" placeholder="请输入密码" />
+        <el-input v-model="formData.config.password" :placeholder="t('pageLabels.p713b738250')" />
       </el-form-item>
-      <el-form-item v-if="formData.storage === 11" label="连接模式" prop="config.mode">
+      <el-form-item v-if="formData.storage === 11" :label="t('pageLabels.p10b501f8f5')" prop="config.mode">
         <el-radio-group v-model="formData.config.mode">
           <el-radio key="Active" value="Active">主动模式</el-radio>
           <el-radio key="Passive" value="Passive">被动模式</el-radio>
         </el-radio-group>
       </el-form-item>
       <!-- S3 -->
-      <el-form-item v-if="formData.storage === 20" label="节点地址" prop="config.endpoint">
-        <el-input v-model="formData.config.endpoint" placeholder="请输入节点地址" />
+      <el-form-item v-if="formData.storage === 20" :label="t('pageLabels.pd33819ee81')" prop="config.endpoint">
+        <el-input v-model="formData.config.endpoint" :placeholder="t('pageLabels.pf5c43531fc')" />
       </el-form-item>
-      <el-form-item v-if="formData.storage === 20" label="存储 bucket" prop="config.bucket">
-        <el-input v-model="formData.config.bucket" placeholder="请输入 bucket" />
+      <el-form-item v-if="formData.storage === 20" :label="t('pageLabels.p81338213ce')" prop="config.bucket">
+        <el-input v-model="formData.config.bucket" :placeholder="t('pageLabels.p8610b33f67')" />
       </el-form-item>
       <el-form-item v-if="formData.storage === 20" label="accessKey" prop="config.accessKey">
-        <el-input v-model="formData.config.accessKey" placeholder="请输入 accessKey" />
+        <el-input v-model="formData.config.accessKey" :placeholder="t('pageLabels.pf7a0d8e54d')" />
       </el-form-item>
       <el-form-item v-if="formData.storage === 20" label="accessSecret" prop="config.accessSecret">
-        <el-input v-model="formData.config.accessSecret" placeholder="请输入 accessSecret" />
+        <el-input v-model="formData.config.accessSecret" :placeholder="t('pageLabels.p20418625f9')" />
       </el-form-item>
       <el-form-item
         v-if="formData.storage === 20"
-        label="是否 Path Style"
+        :label="t('pageLabels.p1ca65d4d5a')"
         prop="config.enablePathStyleAccess"
       >
         <el-radio-group v-model="formData.config.enablePathStyleAccess">
@@ -95,7 +95,7 @@
       </el-form-item>
       <el-form-item
         v-if="formData.storage === 20"
-        label="公开访问"
+        :label="t('pageLabels.p6712dfc0d1')"
         prop="config.enablePublicAccess"
       >
         <el-radio-group v-model="formData.config.enablePublicAccess">
@@ -104,17 +104,17 @@
         </el-radio-group>
       </el-form-item>
       <!-- 通用 -->
-      <el-form-item v-if="formData.storage === 20" label="自定义域名">
+      <el-form-item v-if="formData.storage === 20" :label="t('pageLabels.p5e197395ef')">
         <!-- 无需参数校验，所以去掉 prop -->
-        <el-input v-model="formData.config.domain" placeholder="请输入自定义域名" />
+        <el-input v-model="formData.config.domain" :placeholder="t('pageLabels.p4f36856516')" />
       </el-form-item>
-      <el-form-item v-else-if="formData.storage" label="自定义域名" prop="config.domain">
-        <el-input v-model="formData.config.domain" placeholder="请输入自定义域名" />
+      <el-form-item v-else-if="formData.storage" :label="t('pageLabels.p5e197395ef')" prop="config.domain">
+        <el-input v-model="formData.config.domain" :placeholder="t('pageLabels.p4f36856516')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

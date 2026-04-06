@@ -8,8 +8,8 @@
       :inline="true"
       label-width="80px"
     >
-      <el-form-item label="模板类型" prop="templateId">
-        <el-select v-model="queryParams.templateId" placeholder="全部" clearable class="!w-180px">
+      <el-form-item :label="t('pageLabels.p4f9ae590cc')" prop="templateId">
+        <el-select v-model="queryParams.templateId" :placeholder="t('pageLabels.p778fc8f994')" clearable class="!w-180px">
           <el-option
             v-for="item in templateOptions"
             :key="item.id"
@@ -18,28 +18,28 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="提交人" prop="userId">
+      <el-form-item :label="t('pageLabels.p3c75f3646a')" prop="userId">
         <el-input
           v-model="queryParams.userId"
-          placeholder="请输入用户ID"
+          :placeholder="t('pageLabels.pe2d485fd48')"
           clearable
           class="!w-160px"
         />
       </el-form-item>
-      <el-form-item label="汇报日期" prop="reportDateStart">
+      <el-form-item :label="t('pageLabels.p5a65077544')" prop="reportDateStart">
         <el-date-picker
           v-model="dateRange"
           type="daterange"
           range-separator="至"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-:placeholder="t('pageLabels.p1f29196891')"
+          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
           value-format="YYYY-MM-DD"
           class="!w-280px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('pageLabels.pf04090805c') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />{{ t('pageLabels.p3d81345303') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -47,26 +47,26 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="编号" align="center" prop="id" width="80" />
-      <el-table-column label="标题" align="left" prop="title" min-width="200" />
-      <el-table-column label="模板" align="center" width="120">
+      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" width="80" />
+      <el-table-column :label="t('pageLabels.p748d7dc7e3')" align="left" prop="title" min-width="200" />
+      <el-table-column :label="t('pageLabels.p06d0f38dd2')" align="center" width="120">
         <template #default="{ row }">
           <el-tag size="small">{{ row.templateName || '-' }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="提交人" align="center" width="120">
+      <el-table-column :label="t('pageLabels.p3c75f3646a')" align="center" width="120">
         <template #default="{ row }">
           {{ row.userNickname || row.userId }}
         </template>
       </el-table-column>
-      <el-table-column label="汇报日期" align="center" prop="reportDate" width="120" />
-      <el-table-column label="已读/总数" align="center" width="100">
+      <el-table-column :label="t('pageLabels.p5a65077544')" align="center" prop="reportDate" width="120" />
+      <el-table-column :label="t('pageLabels.pe8dd46246c')" align="center" width="100">
         <template #default="{ row }">
           {{ row.readCount || 0 }}/{{ (row.receivers && row.receivers.length) || '-' }}
         </template>
       </el-table-column>
-      <el-table-column label="评论" align="center" prop="commentCount" width="80" />
-      <el-table-column label="状态" align="center" width="80">
+      <el-table-column :label="t('pageLabels.pcf51056243')" align="center" prop="commentCount" width="80" />
+      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" width="80">
         <template #default="{ row }">
           <el-tag :type="row.status === 0 ? 'warning' : 'success'" size="small">
             {{ row.status === 0 ? '草稿' : '已提交' }}
@@ -74,20 +74,20 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="创建时间"
+        :label="t('pageLabels.p84e3802f60')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180"
       />
-      <el-table-column label="操作" align="center" width="100" fixed="right">
+      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" width="100" fixed="right">
         <template #default="scope">
           <el-button
             link
             type="primary"
             @click="handleDetail(scope.row.id)"
           >
-            查看
+            {{ t('pageLabels.pf7acefd2d4') }}
           </el-button>
         </template>
       </el-table-column>
@@ -106,6 +106,10 @@
 import { dateFormatter } from '@/utils/formatTime'
 import { ReportApi, ReportVO } from '@/api/bpm/report/report'
 import { ReportTemplateApi, ReportTemplateVO } from '@/api/bpm/report/template'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'BpmReport' })
 

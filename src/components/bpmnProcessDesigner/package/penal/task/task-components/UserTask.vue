@@ -439,8 +439,8 @@ onMounted(async () => {
   deptTreeOptions.value = handleTree(deptOptions, 'id')
   // 获得岗位列表
   postOptions.value = await PostApi.getSimplePostList()
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
+  const userPage = await UserApi.getUserPage({ pageNo: 1, pageSize: 500 })
+  userOptions.value = userPage.list || []
   // 获得用户组列表
   userGroupOptions.value = await UserGroupApi.getUserGroupSimpleList()
 })

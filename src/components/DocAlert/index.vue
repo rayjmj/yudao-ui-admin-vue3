@@ -7,6 +7,10 @@
 </template>
 <script setup lang="tsx">
 import { propTypes } from '@/utils/propTypes'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'DocAlert' })
 

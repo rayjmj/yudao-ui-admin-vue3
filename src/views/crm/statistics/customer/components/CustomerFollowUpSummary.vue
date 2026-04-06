@@ -10,11 +10,11 @@
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="序号" align="center" type="index" width="80" />
-      <el-table-column label="员工姓名" align="center" prop="ownerUserName" min-width="200" />
-      <el-table-column label="跟进次数" align="right" prop="followUpRecordCount" min-width="200" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" width="80" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.lbl0d0536')" align="center" prop="ownerUserName" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.lbl54c36f')" align="right" prop="followUpRecordCount" min-width="200" />
       <el-table-column
-        label="跟进客户数"
+        :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.lblbff677')"
         align="right"
         prop="followUpCustomerCount"
         min-width="200"
@@ -30,6 +30,10 @@ import {
 } from '@/api/crm/statistics/customer'
 import Echart from '@/components/Echart/src/Echart.vue'
 import { EChartsOption } from 'echarts'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CustomerFollowupSummary' })
 

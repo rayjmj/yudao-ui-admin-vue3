@@ -10,16 +10,16 @@
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="序号" align="center" type="index" width="80" fixed="left" />
-      <el-table-column label="员工姓名" prop="ownerUserName" min-width="100" fixed="left" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" width="80" fixed="left" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.lbl0d0536')" prop="ownerUserName" min-width="100" fixed="left" />
       <el-table-column
-        label="进入公海客户数"
+        :label="t('crm.ui.statistics.customer.components.customerPoolSummary.lblec1cc9')"
         align="right"
         prop="customerPutCount"
         min-width="200"
       />
       <el-table-column
-        label="公海领取客户数"
+        :label="t('crm.ui.statistics.customer.components.customerPoolSummary.lbl97dbf5')"
         align="right"
         prop="customerTakeCount"
         min-width="200"
@@ -34,6 +34,10 @@ import {
   CrmStatisticsPoolSummaryByUserRespVO
 } from '@/api/crm/statistics/customer'
 import { EChartsOption } from 'echarts'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CustomerPoolSummary' })
 

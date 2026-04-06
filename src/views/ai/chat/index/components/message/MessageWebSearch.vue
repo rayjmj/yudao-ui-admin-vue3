@@ -126,9 +126,9 @@
 
         <!-- 操作按钮 -->
         <div class="flex justify-end gap-8px mt-12px pt-12px border-t border-[#eee]">
-          <el-button size="small" @click="dialogVisible = false">关闭</el-button>
+          <el-button size="small" @click="dialogVisible = false">{{ t('pageLabels.p6c14bd7f6f') }}</el-button>
           <el-button type="primary" size="small" @click="openUrl(selectedResult.url)">
-            访问原文
+            {{ t('pageLabels.p33e5e2412e') }}
           </el-button>
         </div>
       </div>
@@ -137,6 +137,10 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineProps<{
   webSearchPages: {
     name: string // 名称

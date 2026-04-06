@@ -16,10 +16,10 @@
   </div>
   <ContentWrap class="mt-10px">
     <el-descriptions :column="5" direction="vertical">
-      <el-descriptions-item label="客户名称">{{ contact.customerName }}</el-descriptions-item>
-      <el-descriptions-item label="职务">{{ contact.post }}</el-descriptions-item>
-      <el-descriptions-item label="手机">{{ contact.mobile }}</el-descriptions-item>
-      <el-descriptions-item label="创建时间">
+      <el-descriptions-item :label="t('crm.customer.name')">{{ contact.customerName }}</el-descriptions-item>
+      <el-descriptions-item :label="t('crm.contact.jobTitle')">{{ contact.post }}</el-descriptions-item>
+      <el-descriptions-item :label="t('crm.contact.listMobileColumn')">{{ contact.mobile }}</el-descriptions-item>
+      <el-descriptions-item :label="t('common.createTime')">
         {{ formatDate(contact.createTime) }}
       </el-descriptions-item>
     </el-descriptions>
@@ -28,6 +28,10 @@
 <script lang="ts" setup>
 import * as ContactApi from '@/api/crm/contact'
 import { formatDate } from '@/utils/formatTime'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const { contact } = defineProps<{ contact: ContactApi.ContactVO }>()
 </script>

@@ -29,68 +29,48 @@
         />
       </el-form-item>
       <el-form-item :label="t('erp.finance.receipt.supplier')" prop="supplierId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.supplierId"
-          clearable
-          filterable
-          :placeholder="t('erp.finance.receipt.supplierPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in supplierList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.finance.receipt.supplierPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="SupplierApi.getSupplierPage"
+          :load-one="SupplierApi.getSupplier"
+          :label-formatter="(s) => s.name"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.finance.receipt.creator')" prop="creator">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.creator"
-          clearable
-          filterable
-          :placeholder="t('erp.finance.receipt.creatorPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in userList"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.finance.receipt.creatorPlaceholder')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="getUserPage"
+          :load-one="getUser"
+          :label-formatter="(u) => u.nickname || u.username"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.finance.receipt.financeUser')" prop="financeUserId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.financeUserId"
-          clearable
-          filterable
-          :placeholder="t('erp.finance.receipt.financeUserPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in userList"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.finance.receipt.financeUserPlaceholder')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="getUserPage"
+          :load-one="getUser"
+          :label-formatter="(u) => u.nickname || u.username"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.finance.receipt.account')" prop="accountId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.accountId"
-          clearable
-          filterable
-          :placeholder="t('erp.finance.receipt.accountPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in accountList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('erp.finance.receipt.accountPlaceholder')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="AccountApi.getAccountPage"
+          :load-one="AccountApi.getAccount"
+          :label-formatter="(a) => (a.no ? `${a.name}（${a.no}）` : a.name)"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.finance.receipt.status')" prop="status">
         <el-select
@@ -243,7 +223,7 @@
             v-hasPermi="['erp:finance-receipt:update-status']"
             v-if="scope.row.status === 10"
           >
-            审批
+            {{ t('erp.ui.finance.budget.list.lbl0cb75d') }}
           </el-button>
           <el-button
             link
@@ -252,7 +232,7 @@
             v-hasPermi="['erp:finance-receipt:update-status']"
             v-else
           >
-            反审批
+            {{ t('erp.ui.finance.payment.list.lbl19f789') }}
           </el-button>
           <el-button
             link
@@ -260,7 +240,7 @@
             @click="handleDelete([scope.row.id])"
             v-hasPermi="['erp:finance-receipt:delete']"
           >
-            删除
+            {{ t('common.delete') }}
           </el-button>
         </template>
       </el-table-column>
@@ -284,11 +264,11 @@ import { dateFormatter2 } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { FinanceReceiptApi, FinanceReceiptVO } from '@/api/erp/finance/receipt'
 import FinanceReceiptForm from './FinanceReceiptForm.vue'
-import { UserVO } from '@/api/system/user'
-import * as UserApi from '@/api/system/user'
 import { erpPriceTableColumnFormatter } from '@/utils'
-import { SupplierApi, SupplierVO } from '@/api/erp/purchase/supplier'
-import { AccountApi, AccountVO } from '@/api/erp/finance/account'
+import { SupplierApi } from '@/api/erp/purchase/supplier'
+import { AccountApi } from '@/api/erp/finance/account'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
+import { getUser, getUserPage } from '@/api/system/user'
 
 /** ERP 收款单列表 */
 defineOptions({ name: 'ErpPurchaseOrder' })
@@ -314,10 +294,6 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
-const supplierList = ref<SupplierVO[]>([]) // 供应商列表
-const userList = ref<UserVO[]>([]) // 用户列表
-const accountList = ref<AccountVO[]>([]) // 账户列表
-
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
@@ -407,10 +383,6 @@ const handleSelectionChange = (rows: FinanceReceiptVO[]) => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 加载供应商、用户、账户
-  supplierList.value = await SupplierApi.getSupplierSimpleList()
-  userList.value = await UserApi.getSimpleUserList()
-  accountList.value = await AccountApi.getAccountSimpleList()
 })
 // TODO 可优化功能：列表界面，支持导入
 // TODO 可优化功能：详情界面，支持打印

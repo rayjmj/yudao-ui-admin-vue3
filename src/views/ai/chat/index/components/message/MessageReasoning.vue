@@ -38,6 +38,10 @@
 import { ref, computed } from 'vue'
 import { ArrowDown, ChatDotSquare } from '@element-plus/icons-vue'
 import MarkdownView from '@/components/MarkdownView/index.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 定义 props
 const props = defineProps<{

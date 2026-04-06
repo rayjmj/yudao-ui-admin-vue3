@@ -122,6 +122,10 @@ import { getDefaultInclusiveConditionNodeName } from '../utils'
 import { generateUUID } from '@/utils'
 import ConditionNodeConfig from '../nodes-config/ConditionNodeConfig.vue'
 import { cloneDeep } from 'lodash-es'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 const { proxy } = getCurrentInstance() as any
 defineOptions({
   name: 'InclusiveNode'

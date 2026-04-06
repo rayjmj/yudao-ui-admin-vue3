@@ -1,24 +1,24 @@
 <template>
   <ContentWrap>
-    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="100px">
-      <el-form-item label="会计年度" prop="fiscalYearId">
-        <el-select v-model="queryParams.fiscalYearId" placeholder="请选择会计年度" clearable class="!w-200px" @change="onYearChange">
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
+      <el-form-item :label="t('erp.ui.finance.budget.budget.lbleb5d71')" prop="fiscalYearId">
+        <el-select v-model="queryParams.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.lblbad322')" clearable class="!w-200px" @change="onYearChange">
           <el-option v-for="item in yearList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
-      <el-form-item label="开始日期" prop="startDate" v-if="needStartDate">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl196891')" prop="startDate" v-if="needStartDate">
         <el-date-picker v-model="queryParams.startDate" type="date" value-format="YYYY-MM-DD"
-          placeholder="开始日期" class="!w-180px" />
+          :placeholder="t('crm.ui.statistics.customer.list.lbl196891')" class="!w-180px" />
       </el-form-item>
-      <el-form-item label="截止日期" prop="endDate">
+      <el-form-item :label="t('erp.ui.finance.report.list.lbl77f0b7')" prop="endDate">
         <el-date-picker v-model="queryParams.endDate" type="date" value-format="YYYY-MM-DD"
-          placeholder="截止日期" class="!w-180px" />
+          :placeholder="t('erp.ui.finance.report.list.lbl77f0b7')" class="!w-180px" />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery" type="primary"><Icon icon="ep:search" class="mr-5px" /> 查询</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery" type="primary"><Icon icon="ep:search" class="mr-5px" /> {{ t('crm.ui.statistics.customer.list.lbl63c424') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="success" plain @click="handleExport" :loading="exportLoading">
-          <Icon icon="ep:download" class="mr-5px" /> 导出
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.lbl96795f') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -27,25 +27,25 @@
   <ContentWrap>
     <el-tabs v-model="activeTab" @tab-change="handleTabChange">
       <!-- ========== 1. 科目余额表 ========== -->
-      <el-tab-pane label="科目余额表" name="accountBalance">
+      <el-tab-pane :label="t('erp.ui.finance.report.list.lblda81a6')" name="accountBalance">
         <el-table v-loading="loading" :data="accountBalanceList" :stripe="true" show-summary :summary-method="getAccountBalanceSummary">
-          <el-table-column label="科目编码" align="center" prop="accountCode" width="120" />
-          <el-table-column label="科目名称" prop="accountName" min-width="160" />
-          <el-table-column label="科目类型" align="center" prop="rootType" width="90">
+          <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" width="120" />
+          <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="160" />
+          <el-table-column :label="t('erp.ui.finance.opening.list.lbl3ccd06')" align="center" prop="rootType" width="90">
             <template #default="scope"><RootTypeTag :rootType="scope.row.rootType" /></template>
           </el-table-column>
-          <el-table-column label="借方发生额" align="right" prop="totalDebit" width="130">
+          <el-table-column :label="t('erp.ui.finance.report.list.lbl881cab')" align="right" prop="totalDebit" width="130">
             <template #default="scope">{{ fmt(scope.row.totalDebit) }}</template>
           </el-table-column>
-          <el-table-column label="贷方发生额" align="right" prop="totalCredit" width="130">
+          <el-table-column :label="t('erp.ui.finance.report.list.lble01706')" align="right" prop="totalCredit" width="130">
             <template #default="scope">{{ fmt(scope.row.totalCredit) }}</template>
           </el-table-column>
-          <el-table-column label="余额" align="right" prop="balance" width="130">
+          <el-table-column :label="t('erp.ui.finance.report.list.lbl55073e')" align="right" prop="balance" width="130">
             <template #default="scope">
               <span :style="{ color: scope.row.balance < 0 ? '#F56C6C' : '' }">{{ fmt(scope.row.balance) }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="方向" align="center" prop="balanceDirectionDisplay" width="80">
+          <el-table-column :label="t('erp.ui.finance.report.list.lbl531f32')" align="center" prop="balanceDirectionDisplay" width="80">
             <template #default="scope">
               <el-tag :type="scope.row.balanceDirection === 1 ? '' : 'warning'" size="small">
                 {{ scope.row.balanceDirectionDisplay || (scope.row.balanceDirection === 1 ? '借' : '贷') }}
@@ -56,89 +56,89 @@
       </el-tab-pane>
 
       <!-- ========== 2. 试算平衡表 ========== -->
-      <el-tab-pane label="试算平衡表" name="trialBalance">
+      <el-tab-pane :label="t('erp.ui.finance.report.list.lbld87823')" name="trialBalance">
         <el-table v-loading="loading" :data="trialBalanceList" :stripe="true" show-summary :summary-method="getTrialBalanceSummary">
-          <el-table-column label="科目编码" align="center" prop="accountCode" width="120" />
-          <el-table-column label="科目名称" prop="accountName" min-width="150" />
-          <el-table-column label="期初余额" align="center">
-            <el-table-column label="借方" align="right" prop="openingDebit" width="110">
+          <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" width="120" />
+          <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="150" />
+          <el-table-column :label="t('erp.ui.finance.report.list.lbl611209')" align="center">
+            <el-table-column :label="t('erp.ui.finance.report.list.lbl8c59d9')" align="right" prop="openingDebit" width="110">
               <template #default="scope">{{ fmtNonZero(scope.row.openingDebit) }}</template>
             </el-table-column>
-            <el-table-column label="贷方" align="right" prop="openingCredit" width="110">
+            <el-table-column :label="t('erp.ui.finance.report.list.lbl0bf279')" align="right" prop="openingCredit" width="110">
               <template #default="scope">{{ fmtNonZero(scope.row.openingCredit) }}</template>
             </el-table-column>
           </el-table-column>
-          <el-table-column label="本期发生额" align="center">
-            <el-table-column label="借方" align="right" prop="periodDebit" width="110">
+          <el-table-column :label="t('erp.ui.finance.report.list.lbl1c3f65')" align="center">
+            <el-table-column :label="t('erp.ui.finance.report.list.lbl8c59d9')" align="right" prop="periodDebit" width="110">
               <template #default="scope">{{ fmtNonZero(scope.row.periodDebit) }}</template>
             </el-table-column>
-            <el-table-column label="贷方" align="right" prop="periodCredit" width="110">
+            <el-table-column :label="t('erp.ui.finance.report.list.lbl0bf279')" align="right" prop="periodCredit" width="110">
               <template #default="scope">{{ fmtNonZero(scope.row.periodCredit) }}</template>
             </el-table-column>
           </el-table-column>
-          <el-table-column label="期末余额" align="center">
-            <el-table-column label="借方" align="right" prop="closingDebit" width="110">
+          <el-table-column :label="t('erp.ui.finance.report.list.lbldcf3a7')" align="center">
+            <el-table-column :label="t('erp.ui.finance.report.list.lbl8c59d9')" align="right" prop="closingDebit" width="110">
               <template #default="scope">{{ fmtNonZero(scope.row.closingDebit) }}</template>
             </el-table-column>
-            <el-table-column label="贷方" align="right" prop="closingCredit" width="110">
+            <el-table-column :label="t('erp.ui.finance.report.list.lbl0bf279')" align="right" prop="closingCredit" width="110">
               <template #default="scope">{{ fmtNonZero(scope.row.closingCredit) }}</template>
             </el-table-column>
           </el-table-column>
         </el-table>
         <!-- 平衡校验 -->
         <el-row :gutter="16" style="margin-top: 16px" v-if="trialBalanceList.length > 0">
-          <el-col :span="8"><el-statistic title="期末借方合计" :value="trialClosingDebitTotal" :precision="2" /></el-col>
-          <el-col :span="8"><el-statistic title="期末贷方合计" :value="trialClosingCreditTotal" :precision="2" /></el-col>
+          <el-col :span="8"><el-statistic :title="t('erp.ui.finance.report.list.lbl140686')" :value="trialClosingDebitTotal" :precision="2" /></el-col>
+          <el-col :span="8"><el-statistic :title="t('erp.ui.finance.report.list.lbldda2fe')" :value="trialClosingCreditTotal" :precision="2" /></el-col>
           <el-col :span="8">
-            <el-statistic title="借贷差额" :value="trialDifference" :precision="2"
+            <el-statistic :title="t('erp.ui.finance.report.list.lblb3e0e5')" :value="trialDifference" :precision="2"
               :value-style="{ color: Math.abs(trialDifference) < 0.01 ? '#67C23A' : '#F56C6C' }" />
           </el-col>
         </el-row>
       </el-tab-pane>
 
       <!-- ========== 3. 利润表 ========== -->
-      <el-tab-pane label="利润表" name="profitLoss">
+      <el-tab-pane :label="t('erp.ui.finance.report.list.lbl9a32d1')" name="profitLoss">
         <template v-if="profitLossData">
           <el-divider content-position="left">一、营业收入</el-divider>
           <el-table :data="profitLossData.incomeItems" :stripe="true" size="small" show-summary :summary-method="getPLIncomeSummary">
-            <el-table-column label="科目编码" align="center" prop="accountCode" width="120" />
-            <el-table-column label="科目名称" prop="accountName" min-width="200" />
-            <el-table-column label="本期金额" align="right" prop="amount" width="150">
+            <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" width="120" />
+            <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="200" />
+            <el-table-column :label="t('erp.ui.finance.report.list.lbl0039bd')" align="right" prop="amount" width="150">
               <template #default="scope">{{ fmt(scope.row.amount) }}</template>
             </el-table-column>
           </el-table>
 
           <el-divider content-position="left">二、营业成本及费用</el-divider>
           <el-table :data="profitLossData.expenseItems" :stripe="true" size="small" show-summary :summary-method="getPLExpenseSummary">
-            <el-table-column label="科目编码" align="center" prop="accountCode" width="120" />
-            <el-table-column label="科目名称" prop="accountName" min-width="200" />
-            <el-table-column label="本期金额" align="right" prop="amount" width="150">
+            <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" width="120" />
+            <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="200" />
+            <el-table-column :label="t('erp.ui.finance.report.list.lbl0039bd')" align="right" prop="amount" width="150">
               <template #default="scope">{{ fmt(scope.row.amount) }}</template>
             </el-table-column>
           </el-table>
 
           <el-divider content-position="left">三、利润汇总</el-divider>
           <el-descriptions :column="3" border>
-            <el-descriptions-item label="营业收入合计">
+            <el-descriptions-item :label="t('erp.ui.finance.report.list.lblc404d3')">
               <span style="font-weight:bold;color:#67C23A">{{ fmt(profitLossData.totalIncome) }}</span>
             </el-descriptions-item>
-            <el-descriptions-item label="营业成本合计">
+            <el-descriptions-item :label="t('erp.ui.finance.report.list.lblcaa1ee')">
               <span style="font-weight:bold;color:#F56C6C">{{ fmt(profitLossData.totalCost) }}</span>
             </el-descriptions-item>
-            <el-descriptions-item label="期间费用合计">
+            <el-descriptions-item :label="t('erp.ui.finance.report.list.lbl0170e3')">
               <span style="font-weight:bold;color:#F56C6C">{{ fmt(profitLossData.totalExpense) }}</span>
             </el-descriptions-item>
-            <el-descriptions-item label="营业利润">
+            <el-descriptions-item :label="t('erp.ui.finance.report.list.lblf4d90a')">
               <span :style="{ fontWeight:'bold', color: profitLossData.operatingProfit >= 0 ? '#67C23A' : '#F56C6C' }">
                 {{ fmt(profitLossData.operatingProfit) }}
               </span>
             </el-descriptions-item>
-            <el-descriptions-item label="利润总额">
+            <el-descriptions-item :label="t('erp.ui.finance.report.list.lbl6f97ca')">
               <span :style="{ fontWeight:'bold', color: profitLossData.totalProfit >= 0 ? '#67C23A' : '#F56C6C' }">
                 {{ fmt(profitLossData.totalProfit) }}
               </span>
             </el-descriptions-item>
-            <el-descriptions-item label="净利润">
+            <el-descriptions-item :label="t('erp.ui.finance.report.list.lblb3a316')">
               <span :style="{ fontWeight:'bold', fontSize:'16px', color: profitLossData.netProfit >= 0 ? '#67C23A' : '#F56C6C' }">
                 {{ fmt(profitLossData.netProfit) }}
               </span>
@@ -149,15 +149,15 @@
       </el-tab-pane>
 
       <!-- ========== 4. 资产负债表 ========== -->
-      <el-tab-pane label="资产负债表" name="balanceSheet">
+      <el-tab-pane :label="t('erp.ui.finance.report.list.lbl86e61d')" name="balanceSheet">
         <template v-if="balanceSheetData">
           <el-row :gutter="20">
             <el-col :span="12">
               <el-divider content-position="left">资产</el-divider>
               <el-table :data="balanceSheetData.assetItems" :stripe="true" size="small">
-                <el-table-column label="科目编码" align="center" prop="accountCode" width="100" />
-                <el-table-column label="科目名称" prop="accountName" min-width="140" />
-                <el-table-column label="期末余额" align="right" prop="balance" width="120">
+                <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" width="100" />
+                <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="140" />
+                <el-table-column :label="t('erp.ui.finance.report.list.lbldcf3a7')" align="right" prop="balance" width="120">
                   <template #default="scope">{{ fmt(scope.row.balance) }}</template>
                 </el-table-column>
               </el-table>
@@ -168,9 +168,9 @@
             <el-col :span="12">
               <el-divider content-position="left">负债</el-divider>
               <el-table :data="balanceSheetData.liabilityItems" :stripe="true" size="small">
-                <el-table-column label="科目编码" align="center" prop="accountCode" width="100" />
-                <el-table-column label="科目名称" prop="accountName" min-width="140" />
-                <el-table-column label="期末余额" align="right" prop="balance" width="120">
+                <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" width="100" />
+                <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="140" />
+                <el-table-column :label="t('erp.ui.finance.report.list.lbldcf3a7')" align="right" prop="balance" width="120">
                   <template #default="scope">{{ fmt(scope.row.balance) }}</template>
                 </el-table-column>
               </el-table>
@@ -180,9 +180,9 @@
 
               <el-divider content-position="left">所有者权益</el-divider>
               <el-table :data="balanceSheetData.equityItems" :stripe="true" size="small">
-                <el-table-column label="科目编码" align="center" prop="accountCode" width="100" />
-                <el-table-column label="科目名称" prop="accountName" min-width="140" />
-                <el-table-column label="期末余额" align="right" prop="balance" width="120">
+                <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" width="100" />
+                <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="140" />
+                <el-table-column :label="t('erp.ui.finance.report.list.lbldcf3a7')" align="right" prop="balance" width="120">
                   <template #default="scope">{{ fmt(scope.row.balance) }}</template>
                 </el-table-column>
               </el-table>
@@ -207,12 +207,12 @@
       </el-tab-pane>
 
       <!-- ========== 5. 现金流量表 ========== -->
-      <el-tab-pane label="现金流量表" name="cashFlow">
+      <el-tab-pane :label="t('erp.ui.finance.report.list.lblba0cb6')" name="cashFlow">
         <template v-if="cashFlowData">
           <el-divider content-position="left">一、经营活动产生的现金流量</el-divider>
           <el-table :data="cashFlowData.operatingItems" :stripe="true" size="small">
-            <el-table-column label="项目" prop="name" min-width="250" />
-            <el-table-column label="金额" align="right" prop="amount" width="150">
+            <el-table-column :label="t('erp.ui.finance.report.list.lbl6e6b89')" prop="name" min-width="250" />
+            <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')" align="right" prop="amount" width="150">
               <template #default="scope">
                 <span :style="{ color: scope.row.amount < 0 ? '#F56C6C' : '#67C23A' }">{{ fmt(scope.row.amount) }}</span>
               </template>
@@ -224,8 +224,8 @@
 
           <el-divider content-position="left">二、投资活动产生的现金流量</el-divider>
           <el-table :data="cashFlowData.investingItems" :stripe="true" size="small">
-            <el-table-column label="项目" prop="name" min-width="250" />
-            <el-table-column label="金额" align="right" prop="amount" width="150">
+            <el-table-column :label="t('erp.ui.finance.report.list.lbl6e6b89')" prop="name" min-width="250" />
+            <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')" align="right" prop="amount" width="150">
               <template #default="scope">
                 <span :style="{ color: scope.row.amount < 0 ? '#F56C6C' : '#67C23A' }">{{ fmt(scope.row.amount) }}</span>
               </template>
@@ -237,8 +237,8 @@
 
           <el-divider content-position="left">三、筹资活动产生的现金流量</el-divider>
           <el-table :data="cashFlowData.financingItems" :stripe="true" size="small">
-            <el-table-column label="项目" prop="name" min-width="250" />
-            <el-table-column label="金额" align="right" prop="amount" width="150">
+            <el-table-column :label="t('erp.ui.finance.report.list.lbl6e6b89')" prop="name" min-width="250" />
+            <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')" align="right" prop="amount" width="150">
               <template #default="scope">
                 <span :style="{ color: scope.row.amount < 0 ? '#F56C6C' : '#67C23A' }">{{ fmt(scope.row.amount) }}</span>
               </template>
@@ -250,13 +250,13 @@
 
           <el-divider />
           <el-descriptions :column="4" border>
-            <el-descriptions-item label="现金净增加额">
+            <el-descriptions-item :label="t('erp.ui.finance.report.list.lblf7c0d1')">
               <span style="font-weight:bold;font-size:15px" :style="{ color: cashFlowData.netCashFlow >= 0 ? '#67C23A' : '#F56C6C' }">
                 {{ fmt(cashFlowData.netCashFlow) }}
               </span>
             </el-descriptions-item>
-            <el-descriptions-item label="期初现金余额">{{ fmt(cashFlowData.openingCash) }}</el-descriptions-item>
-            <el-descriptions-item label="期末现金余额">
+            <el-descriptions-item :label="t('erp.ui.finance.report.list.lbl4c515c')">{{ fmt(cashFlowData.openingCash) }}</el-descriptions-item>
+            <el-descriptions-item :label="t('erp.ui.finance.report.list.lblc2e8dc')">
               <span style="font-weight:bold">{{ fmt(cashFlowData.closingCash) }}</span>
             </el-descriptions-item>
           </el-descriptions>
@@ -265,27 +265,27 @@
       </el-tab-pane>
 
       <!-- ========== 6. 应收账龄 ========== -->
-      <el-tab-pane label="应收账龄" name="arAging">
+      <el-tab-pane :label="t('erp.ui.finance.report.list.lbl753421')" name="arAging">
         <el-table v-loading="loading" :data="arAgingList" :stripe="true" show-summary :summary-method="getAgingSummary">
-          <el-table-column label="科目编码" align="center" prop="accountCode" width="120" />
-          <el-table-column label="科目名称" prop="accountName" min-width="160" />
-          <el-table-column label="合计" align="right" prop="total" width="120">
+          <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" width="120" />
+          <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="160" />
+          <el-table-column :label="t('crm.ui.business.components.businessProduct.lblbf71cb')" align="right" prop="total" width="120">
             <template #default="scope">{{ fmt(scope.row.total) }}</template>
           </el-table-column>
-          <el-table-column label="0-30天" align="right" prop="current" width="110">
+          <el-table-column :label="t('erp.ui.finance.report.list.lbl045f37')" align="right" prop="current" width="110">
             <template #default="scope">{{ fmtNonZero(scope.row.current) }}</template>
           </el-table-column>
-          <el-table-column label="31-60天" align="right" prop="days31to60" width="110">
+          <el-table-column :label="t('erp.ui.finance.report.list.lbl2681dc')" align="right" prop="days31to60" width="110">
             <template #default="scope">
               <span :style="{ color: scope.row.days31to60 > 0 ? '#E6A23C' : '' }">{{ fmtNonZero(scope.row.days31to60) }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="61-90天" align="right" prop="days61to90" width="110">
+          <el-table-column :label="t('erp.ui.finance.report.list.lblef1c87')" align="right" prop="days61to90" width="110">
             <template #default="scope">
               <span :style="{ color: scope.row.days61to90 > 0 ? '#F56C6C' : '' }">{{ fmtNonZero(scope.row.days61to90) }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="90天以上" align="right" prop="over90" width="110">
+          <el-table-column :label="t('erp.ui.finance.report.list.lbl52710e')" align="right" prop="over90" width="110">
             <template #default="scope">
               <span :style="{ color: scope.row.over90 > 0 ? '#F56C6C' : '', fontWeight: scope.row.over90 > 0 ? 'bold' : '' }">
                 {{ fmtNonZero(scope.row.over90) }}
@@ -296,27 +296,27 @@
       </el-tab-pane>
 
       <!-- ========== 7. 应付账龄 ========== -->
-      <el-tab-pane label="应付账龄" name="apAging">
+      <el-tab-pane :label="t('erp.ui.finance.report.list.lbl4a7eee')" name="apAging">
         <el-table v-loading="loading" :data="apAgingList" :stripe="true" show-summary :summary-method="getAgingSummary">
-          <el-table-column label="科目编码" align="center" prop="accountCode" width="120" />
-          <el-table-column label="科目名称" prop="accountName" min-width="160" />
-          <el-table-column label="合计" align="right" prop="total" width="120">
+          <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" width="120" />
+          <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="160" />
+          <el-table-column :label="t('crm.ui.business.components.businessProduct.lblbf71cb')" align="right" prop="total" width="120">
             <template #default="scope">{{ fmt(scope.row.total) }}</template>
           </el-table-column>
-          <el-table-column label="0-30天" align="right" prop="current" width="110">
+          <el-table-column :label="t('erp.ui.finance.report.list.lbl045f37')" align="right" prop="current" width="110">
             <template #default="scope">{{ fmtNonZero(scope.row.current) }}</template>
           </el-table-column>
-          <el-table-column label="31-60天" align="right" prop="days31to60" width="110">
+          <el-table-column :label="t('erp.ui.finance.report.list.lbl2681dc')" align="right" prop="days31to60" width="110">
             <template #default="scope">
               <span :style="{ color: scope.row.days31to60 > 0 ? '#E6A23C' : '' }">{{ fmtNonZero(scope.row.days31to60) }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="61-90天" align="right" prop="days61to90" width="110">
+          <el-table-column :label="t('erp.ui.finance.report.list.lblef1c87')" align="right" prop="days61to90" width="110">
             <template #default="scope">
               <span :style="{ color: scope.row.days61to90 > 0 ? '#F56C6C' : '' }">{{ fmtNonZero(scope.row.days61to90) }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="90天以上" align="right" prop="over90" width="110">
+          <el-table-column :label="t('erp.ui.finance.report.list.lbl52710e')" align="right" prop="over90" width="110">
             <template #default="scope">
               <span :style="{ color: scope.row.over90 > 0 ? '#F56C6C' : '', fontWeight: scope.row.over90 > 0 ? 'bold' : '' }">
                 {{ fmtNonZero(scope.row.over90) }}
@@ -335,6 +335,10 @@ import {
   ProfitLossVO, BalanceSheetVO, CashFlowVO, AgingVO
 } from '@/api/erp/finance/report'
 import { FiscalYearApi } from '@/api/erp/finance/fiscalyear'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'ErpFinanceReport' })
 
@@ -413,7 +417,7 @@ const handleQuery = async () => {
       } else {
         apAgingList.value = await FinanceReportApi.getApAging(params)
       }
-    } finally { loading.value = false }
+    } catch {} finally { loading.value = false }
     return
   }
 
@@ -438,7 +442,7 @@ const handleQuery = async () => {
         cashFlowData.value = await FinanceReportApi.getCashFlow(params)
         break
     }
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const resetQuery = () => {

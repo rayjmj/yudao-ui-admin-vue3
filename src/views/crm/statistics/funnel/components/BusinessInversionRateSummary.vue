@@ -10,15 +10,15 @@
   <!-- 统计列表 -->
   <el-card class="mt-16px" shadow="never">
     <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" fixed="left" label="序号" type="index" width="80" />
-      <el-table-column align="center" fixed="left" label="商机名称" prop="name" width="160">
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" width="80" />
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" prop="name" width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="left" label="客户名称" prop="customerName" width="120">
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" prop="customerName" width="120">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -32,60 +32,60 @@
       <el-table-column
         :formatter="erpPriceTableColumnFormatter"
         align="center"
-        label="商机金额（元）"
+        :label="t('crm.ui.business.detail.businessDetailsHeader.lble0c1c5')"
         prop="totalPrice"
         width="140"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="预计成交日期"
+        :label="t('crm.ui.business.business.lbl6c11ee')"
         prop="dealTime"
         width="180px"
       />
-      <el-table-column align="center" label="备注" prop="remark" width="200" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" width="200" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="下次联系时间"
+        :label="t('crm.ui.backlog.components.clueFollowList.lbleb13a1')"
         prop="contactNextTime"
         width="180px"
       />
-      <el-table-column align="center" label="负责人" prop="ownerUserName" width="100px" />
-      <el-table-column align="center" label="所属部门" prop="ownerUserDeptName" width="100px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserName" width="100px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl76c0bf')" prop="ownerUserDeptName" width="100px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="最后跟进时间"
+        :label="t('crm.ui.backlog.components.clueFollowList.lbl620a2f')"
         prop="contactLastTime"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="更新时间"
+        :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')"
         prop="updateTime"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        label="创建时间"
+        :label="t('common.createTime')"
         prop="createTime"
         width="180px"
       />
-      <el-table-column align="center" label="创建人" prop="creatorName" width="100px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creatorName" width="100px" />
       <el-table-column
         align="center"
         fixed="right"
-        label="商机状态组"
+        :label="t('crm.ui.business.business.lbldbd11d')"
         prop="statusTypeName"
         width="140"
       />
       <el-table-column
         align="center"
         fixed="right"
-        label="商机阶段"
+        :label="t('crm.ui.business.businessUpdateStatus.lbl0f9a46')"
         prop="statusName"
         width="120"
       />
@@ -107,6 +107,10 @@ import {
 import { EChartsOption } from 'echarts'
 import { erpCalculatePercentage, erpPriceTableColumnFormatter } from '@/utils'
 import { dateFormatter } from '@/utils/formatTime'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'BusinessSummary' })
 

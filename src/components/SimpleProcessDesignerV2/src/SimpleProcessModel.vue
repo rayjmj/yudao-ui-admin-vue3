@@ -4,10 +4,10 @@
       <el-row type="flex" justify="end">
         <el-button-group key="scale-control" size="default">
           <el-button v-if="!readonly" size="default" @click="exportJson">
-            <Icon icon="ep:download" /> 导出
+            <Icon icon="ep:download" /> {{ t('pageLabels.p188896795f') }}
           </el-button>
           <el-button v-if="!readonly" size="default" @click="importJson">
-            <Icon icon="ep:upload" />导入
+            <Icon icon="ep:upload" />{{ t('pageLabels.p60e2bcad85') }}
           </el-button>
           <!-- 用于打开本地文件-->
           <input
@@ -23,7 +23,7 @@
           <el-button size="default" :plain="true" :icon="ZoomOut" @click="zoomOut()" />
           <el-button size="default" class="w-80px"> {{ scaleValue }}% </el-button>
           <el-button size="default" :plain="true" :icon="ZoomIn" @click="zoomIn()" />
-          <el-button size="default" @click="resetPosition">重置</el-button>
+          <el-button size="default" @click="resetPosition">{{ t('pageLabels.p3d81345303') }}</el-button>
         </el-button-group>
       </el-row>
     </div>
@@ -39,7 +39,7 @@
       <ProcessNodeTree v-if="processNodeTree" v-model:flow-node="processNodeTree" />
     </div>
   </div>
-  <Dialog v-model="errorDialogVisible" title="保存失败" width="400" :fullscreen="false">
+  <Dialog v-model="errorDialogVisible" :title="t('pageLabels.p40525a7328')" width="400" :fullscreen="false">
     <div class="mb-2">以下节点内容不完善，请修改后保存</div>
     <div
       class="mb-3 b-rounded-1 bg-gray-100 p-2 line-height-normal"
@@ -49,7 +49,7 @@
       {{ item.name }} : {{ NODE_DEFAULT_TEXT.get(item.type) }}
     </div>
     <template #footer>
-      <el-button type="primary" @click="errorDialogVisible = false">知道了</el-button>
+      <el-button type="primary" @click="errorDialogVisible = false">{{ t('pageLabels.pcb63c62e50') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -61,6 +61,10 @@ import { useWatchNode } from './node'
 import { ZoomOut, ZoomIn, ScaleToOriginal } from '@element-plus/icons-vue'
 import { isString } from '@/utils/is'
 import download from '@/utils/download'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({
   name: 'SimpleProcessModel'

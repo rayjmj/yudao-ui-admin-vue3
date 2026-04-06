@@ -311,8 +311,8 @@ const activeTab = ref('form')
 const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 onMounted(async () => {
   getDetail()
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
+  const res = await UserApi.getUserPage({ pageNo: 1, pageSize: 500 })
+  userOptions.value = res.list || []
 })
 </script>
 

@@ -51,7 +51,8 @@ export const RecruitmentDemandApi = {
   get: (id: number) => request.get({ url: '/system/hr-recruitment/demand/get', params: { id } }),
   create: (data: RecruitmentDemandVO) => request.post({ url: '/system/hr-recruitment/demand/create', data }),
   update: (data: RecruitmentDemandVO) => request.put({ url: '/system/hr-recruitment/demand/update', data }),
-  delete: (id: number) => request.delete({ url: '/system/hr-recruitment/demand/delete', params: { id } })
+  delete: (id: number) => request.delete({ url: '/system/hr-recruitment/demand/delete', params: { id } }),
+  submit: (id: number) => request.put({ url: '/system/hr/recruitment/submit', params: { id } })
 }
 
 export const CandidateApi = {

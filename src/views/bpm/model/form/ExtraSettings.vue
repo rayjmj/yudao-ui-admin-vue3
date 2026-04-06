@@ -5,7 +5,7 @@
         <el-text size="large" tag="b">提交人权限</el-text>
       </template>
       <div class="flex flex-col">
-        <el-checkbox v-model="modelData.allowCancelRunningProcess" label="允许撤销审批中的申请" />
+        <el-checkbox v-model="modelData.allowCancelRunningProcess" :label="t('pageLabels.pe7a5a2e7bd')" />
         <div class="ml-22px">
           <el-text type="info"> 第一个审批节点通过后，提交人仍可撤销申请 </el-text>
         </div>
@@ -16,7 +16,7 @@
         <el-text size="large" tag="b">审批人权限</el-text>
       </template>
       <div class="flex flex-col">
-        <el-checkbox v-model="modelData.allowWithdrawTask" label="允许审批人撤回任务" />
+        <el-checkbox v-model="modelData.allowWithdrawTask" :label="t('pageLabels.p080f8a36dc')" />
         <div class="ml-22px">
           <el-text type="info"> 审批人可撤回正在审批节点的前一节点 </el-text>
         </div>
@@ -31,7 +31,7 @@
           <el-input
             v-model="modelData.processIdRule.prefix"
             class="w-130px!"
-            placeholder="前缀"
+            :placeholder="t('pageLabels.p969de5da02')"
             :disabled="!modelData.processIdRule.enable"
           >
             <template #prepend>
@@ -41,7 +41,7 @@
           <el-select
             v-model="modelData.processIdRule.infix"
             class="w-130px! ml-5px"
-            placeholder="中缀"
+            :placeholder="t('pageLabels.pcfd4e7cd55')"
             :disabled="!modelData.processIdRule.enable"
           >
             <el-option
@@ -54,7 +54,7 @@
           <el-input
             v-model="modelData.processIdRule.postfix"
             class="w-80px! ml-5px"
-            placeholder="后缀"
+            :placeholder="t('pageLabels.pc48993524e')"
             :disabled="!modelData.processIdRule.enable"
           />
           <el-input-number
@@ -140,7 +140,7 @@
           v-if="modelData.summarySetting.enable"
           v-model="modelData.summarySetting.summary"
           multiple
-          placeholder="请选择要展示的表单字段"
+          :placeholder="t('pageLabels.p62af1ff8a9')"
         >
           <el-option
             v-for="item in formFieldOptions4Summary"
@@ -248,7 +248,7 @@
             link
             @click="handleEditPrintTemplate"
           >
-            编辑模板
+            {{ t('pageLabels.pf5b7afe711') }}
           </el-button>
         </div>
       </div>
@@ -265,6 +265,10 @@ import { parseFormFields } from '@/components/FormCreate/src/utils'
 import { ProcessVariableEnum } from '@/components/SimpleProcessDesignerV2/src/consts'
 import HttpRequestSetting from '@/components/SimpleProcessDesignerV2/src/nodes-config/components/HttpRequestSetting.vue'
 import PrintTemplate from './PrintTemplate/Index.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const modelData = defineModel<any>()
 

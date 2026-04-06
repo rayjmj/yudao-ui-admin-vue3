@@ -35,5 +35,8 @@ export const InvoiceApplyApi = {
   },
   auditApply: async (id: number, approved: boolean) => {
     return await request.put({ url: `/erp/invoice-apply/audit`, params: { id, approved } })
+  },
+  submit: async (id: number) => {
+    return await request.put({ url: '/erp/finance/invoice-apply/submit', params: { id } })
   }
 }

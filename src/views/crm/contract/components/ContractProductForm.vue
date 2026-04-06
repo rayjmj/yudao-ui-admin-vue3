@@ -9,47 +9,42 @@
     :disabled="disabled"
   >
     <el-table :data="formData" class="-mt-10px">
-      <el-table-column label="序号" type="index" align="center" width="60" />
-      <el-table-column label="产品名称" min-width="180">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" align="center" width="60" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" min-width="180">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productId`" :rules="formRules.productId" class="mb-0px!">
-            <el-select
+            <GenericRemoteIdSelect
               v-model="row.productId"
-              clearable
-              filterable
-              @change="onChangeProduct($event, row)"
-              placeholder="请选择产品"
-            >
-              <el-option
-                v-for="item in productList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="ProductApi.getProductPage"
+              :load-one="ProductApi.getProduct"
+              :label-formatter="(p) => (p.no ? `${p.name}（${p.no}）` : p.name)"
+              @update:model-value="(v) => onChangeProduct(v, row)"
+            />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="条码" min-width="150">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl5310cb')" min-width="150">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.productNo" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="单位" min-width="80">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc8c712')" min-width="80">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
         </template>
       </el-table-column>
-      <el-table-column label="价格（元）" min-width="120">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl3cd13e')" min-width="120">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.productPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="售价（元）" fixed="right" min-width="140">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl12e329')" fixed="right" min-width="140">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.contractPrice`" class="mb-0px!">
             <el-input-number
@@ -62,7 +57,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="数量" prop="count" fixed="right" min-width="120">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl893190')" prop="count" fixed="right" min-width="120">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.count`" :rules="formRules.count" class="mb-0px!">
             <el-input-number
@@ -75,14 +70,14 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column label="合计" prop="totalPrice" fixed="right" min-width="140">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblbf71cb')" prop="totalPrice" fixed="right" min-width="140">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalPrice`" class="mb-0px!">
             <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" label="操作" width="60">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
         </template>
@@ -90,13 +85,18 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleAdd" round>+ 添加产品</el-button>
+    <el-button @click="handleAdd" round>{{ t('crm.ui.business.components.businessProduct.lblbac964') }}</el-button>
   </el-row>
 </template>
 <script setup lang="ts">
 import * as ProductApi from '@/api/crm/product'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { erpPriceInputFormatter, erpPriceMultiply } from '@/utils'
 import { DICT_TYPE } from '@/utils/dict'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const props = defineProps<{
   products: undefined
@@ -110,8 +110,6 @@ const formRules = reactive({
   count: [{ required: true, message: '产品数量不能为空', trigger: 'blur' }]
 })
 const formRef = ref([]) // 表单 Ref
-const productList = ref<ProductApi.ProductVO[]>([]) // 产品列表
-
 /** 初始化设置产品项 */
 watch(
   () => props.products,
@@ -160,13 +158,22 @@ const handleDelete = (index: number) => {
 }
 
 /** 处理产品变更 */
-const onChangeProduct = (productId, row) => {
-  const product = productList.value.find((item) => item.id === productId)
-  if (product) {
+const onChangeProduct = async (productId, row) => {
+  if (!productId) {
+    row.productUnit = undefined
+    row.productNo = undefined
+    row.productPrice = undefined
+    row.contractPrice = undefined
+    return
+  }
+  try {
+    const product = await ProductApi.getProduct(productId)
     row.productUnit = product.unit
     row.productNo = product.no
     row.productPrice = product.price
     row.contractPrice = product.price
+  } catch {
+    // ignore
   }
 }
 
@@ -176,8 +183,4 @@ const validate = () => {
 }
 defineExpose({ validate })
 
-/** 初始化 */
-onMounted(async () => {
-  productList.value = await ProductApi.getProductSimpleList()
-})
 </script>

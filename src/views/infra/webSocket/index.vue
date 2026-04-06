@@ -30,19 +30,16 @@
         :placeholder="t('infra.webSocket.sendMessagePlaceholder')"
         type="textarea"
       />
-      <el-select
+      <GenericRemoteIdSelect
         v-model="sendUserId"
-        class="mt-4"
+        class="mt-4 !w-full"
+        clearable
         :placeholder="t('infra.webSocket.sendUserPlaceholder')"
-      >
-        <el-option key="" :label="t('infra.webSocket.allUsers')" value="" />
-        <el-option
-          v-for="user in userList"
-          :key="user.id"
-          :label="user.nickname"
-          :value="user.id"
-        />
-      </el-select>
+        :build-params="(kw) => ({ keyword: kw || undefined })"
+        :load-page="UserApi.getUserPage"
+        :load-one="UserApi.getUser"
+        :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+      />
       <el-button :disabled="!getIsOpen" block class="ml-2 mt-4" type="primary" @click="handlerSend">
         {{ t('infra.webSocket.send') }}
       </el-button>
@@ -75,6 +72,7 @@ import { formatDate } from '@/utils/formatTime'
 import { useWebSocket } from '@vueuse/core'
 import { getRefreshToken } from '@/utils/auth'
 import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 defineOptions({ name: 'InfraWebSocket' })
 
@@ -159,12 +157,12 @@ watchEffect(() => {
 
 /** 发送消息 */
 const sendText = ref('') // 发送内容
-const sendUserId = ref('') // 发送人
+const sendUserId = ref<number | undefined>(undefined) // 发送人（空表示全员）
 const handlerSend = () => {
   // 1.1 先 JSON 化 message 消息内容
   const messageContent = JSON.stringify({
     text: sendText.value,
-    toUserId: sendUserId.value
+    toUserId: sendUserId.value ?? ''
   })
   // 1.2 再 JSON 化整个消息
   const jsonMessage = JSON.stringify({
@@ -185,10 +183,4 @@ const toggleConnectStatus = () => {
   }
 }
 
-/** 初始化 **/
-const userList = ref<any[]>([]) // 用户列表
-onMounted(async () => {
-  // 获取用户列表
-  userList.value = await UserApi.getSimpleUserList()
-})
 </script>

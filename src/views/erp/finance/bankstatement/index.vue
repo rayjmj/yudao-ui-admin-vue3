@@ -1,29 +1,29 @@
 <template>
   <ContentWrap>
-    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="100px">
-      <el-form-item label="银行账户" prop="bankAccountId">
-        <el-select v-model="queryParams.bankAccountId" placeholder="请选择银行账户" clearable class="!w-240px">
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
+      <el-form-item :label="t('erp.ui.finance.bankstatement.list.lble590b2')" prop="bankAccountId">
+        <el-select v-model="queryParams.bankAccountId" :placeholder="t('erp.ui.finance.bankstatement.list.lblc49ba8')" clearable class="!w-240px">
           <el-option v-for="item in accountList" :key="item.id" :label="`${item.bankAccountName} (${item.bankAccountNo})`" :value="item.id" />
         </el-select>
       </el-form-item>
-      <el-form-item label="对账状态" prop="reconcileStatus">
-        <el-select v-model="queryParams.reconcileStatus" placeholder="请选择" clearable class="!w-150px">
-          <el-option label="未对账" :value="0" />
-          <el-option label="已对账" :value="1" />
+      <el-form-item :label="t('erp.ui.finance.bankstatement.list.lbla5c3f5')" prop="reconcileStatus">
+        <el-select v-model="queryParams.reconcileStatus" :placeholder="t('common.selectText')" clearable class="!w-150px">
+          <el-option :label="t('erp.ui.finance.bankstatement.list.lbl14a855')" :value="0" />
+          <el-option :label="t('erp.ui.finance.bankstatement.list.lbl62aba5')" :value="1" />
         </el-select>
       </el-form-item>
-      <el-form-item label="交易日期" prop="transactionDate">
+      <el-form-item :label="t('erp.ui.finance.bankstatement.list.lblfa907c')" prop="transactionDate">
         <el-date-picker v-model="transDateRange" type="daterange" value-format="YYYY-MM-DD"
-          start-placeholder="开始日期" end-placeholder="结束日期" class="!w-240px" />
+          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')" end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')" class="!w-240px" />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="handleFetch" v-hasPermi="['erp:bank-statement:fetch']">
-          <Icon icon="ep:download" class="mr-5px" /> 拉取流水
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('erp.ui.finance.bankstatement.list.lblda9e78') }}
         </el-button>
         <el-button type="success" plain @click="handleAutoReconcile" v-hasPermi="['erp:bank-statement:reconcile']">
-          <Icon icon="ep:check" class="mr-5px" /> 自动对账
+          <Icon icon="ep:check" class="mr-5px" /> {{ t('erp.ui.finance.bankstatement.list.lblbfe2e2') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -33,58 +33,58 @@
   <el-row :gutter="16" style="margin-bottom: 16px; padding: 0 16px" v-if="list.length > 0">
     <el-col :span="6">
       <el-card shadow="never">
-        <el-statistic title="总笔数" :value="total" />
+        <el-statistic :title="t('erp.ui.finance.bankstatement.list.lbl320ec5')" :value="total" />
       </el-card>
     </el-col>
     <el-col :span="6">
       <el-card shadow="never">
-        <el-statistic title="收入金额" :value="summaryIncome" :precision="2" value-style="color: #67C23A" />
+        <el-statistic :title="t('erp.ui.finance.bankstatement.list.lbld6aaae')" :value="summaryIncome" :precision="2" value-style="color: #67C23A" />
       </el-card>
     </el-col>
     <el-col :span="6">
       <el-card shadow="never">
-        <el-statistic title="支出金额" :value="summaryExpense" :precision="2" value-style="color: #F56C6C" />
+        <el-statistic :title="t('erp.ui.finance.bankstatement.list.lbl3a1ccb')" :value="summaryExpense" :precision="2" value-style="color: #F56C6C" />
       </el-card>
     </el-col>
     <el-col :span="6">
       <el-card shadow="never">
-        <el-statistic title="未对账笔数" :value="summaryUnreconciled" />
+        <el-statistic :title="t('erp.ui.finance.bankstatement.list.lblf44a9c')" :value="summaryUnreconciled" />
       </el-card>
     </el-col>
   </el-row>
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="交易日期" align="center" prop="transactionDate" width="110" />
-      <el-table-column label="金额" align="right" prop="amount" width="120">
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblfa907c')" align="center" prop="transactionDate" width="110" />
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')" align="right" prop="amount" width="120">
         <template #default="scope">
           <span :style="{ color: scope.row.direction === 1 ? '#67C23A' : '#F56C6C', fontWeight: 'bold' }">
             {{ scope.row.direction === 2 ? '-' : '' }}{{ scope.row.amount?.toFixed(2) }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column label="收支" align="center" prop="direction" width="80">
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbla9d92a')" align="center" prop="direction" width="80">
         <template #default="scope">
           <el-tag v-if="scope.row.direction === 1" type="success" size="small">收入</el-tag>
           <el-tag v-else-if="scope.row.direction === 2" type="danger" size="small">支出</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="对方户名" align="center" prop="counterpartyName" min-width="140" />
-      <el-table-column label="对方账号" align="center" prop="counterpartyAccountNo" min-width="180" />
-      <el-table-column label="用途" align="center" prop="purpose" min-width="140" />
-      <el-table-column label="银行流水号" align="center" prop="bankSerialNo" min-width="160" />
-      <el-table-column label="对账状态" align="center" prop="reconcileStatus" width="100">
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblb7663c')" align="center" prop="counterpartyName" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl893e61')" align="center" prop="counterpartyAccountNo" min-width="180" />
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc8f25a')" align="center" prop="purpose" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl2f0f70')" align="center" prop="bankSerialNo" min-width="160" />
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbla5c3f5')" align="center" prop="reconcileStatus" width="100">
         <template #default="scope">
           <el-tag v-if="scope.row.reconcileStatus === 0" type="warning" size="small">未对账</el-tag>
           <el-tag v-else-if="scope.row.reconcileStatus === 1" type="success" size="small">已对账</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" fixed="right" width="150px">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="150px">
         <template #default="scope">
           <el-button link type="primary" @click="handleManualReconcile(scope.row)"
-            v-hasPermi="['erp:bank-statement:reconcile']" v-if="scope.row.reconcileStatus === 0">手动对账</el-button>
+            v-hasPermi="['erp:bank-statement:reconcile']" v-if="scope.row.reconcileStatus === 0">{{ t('erp.ui.finance.bankstatement.list.lbl3a4510') }}</el-button>
           <el-button link type="warning" @click="handleCancelReconcile(scope.row.id)"
-            v-hasPermi="['erp:bank-statement:reconcile']" v-if="scope.row.reconcileStatus === 1">取消对账</el-button>
+            v-hasPermi="['erp:bank-statement:reconcile']" v-if="scope.row.reconcileStatus === 1">{{ t('erp.ui.finance.bankstatement.list.lble98b1c') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -92,63 +92,82 @@
   </ContentWrap>
 
   <!-- 拉取流水弹窗 -->
-  <Dialog title="拉取银行流水" v-model="fetchDialogVisible">
+  <Dialog :title="t('erp.ui.finance.bankstatement.list.lbl6f84d5')" v-model="fetchDialogVisible">
     <el-form ref="fetchFormRef" :model="fetchData" :rules="fetchRules" label-width="100px">
-      <el-form-item label="银行账户" prop="bankAccountId">
-        <el-select v-model="fetchData.bankAccountId" placeholder="请选择银行账户" class="!w-full">
+      <el-form-item :label="t('erp.ui.finance.bankstatement.list.lble590b2')" prop="bankAccountId">
+        <el-select v-model="fetchData.bankAccountId" :placeholder="t('erp.ui.finance.bankstatement.list.lblc49ba8')" class="!w-full">
           <el-option v-for="item in accountList" :key="item.id" :label="`${item.bankAccountName} (${item.bankAccountNo})`" :value="item.id" />
         </el-select>
       </el-form-item>
-      <el-form-item label="日期范围">
+      <el-form-item :label="t('erp.ui.finance.bankstatement.list.lblf29c30')">
         <el-row :gutter="10" style="width: 100%">
           <el-col :span="12">
             <el-form-item prop="startDate" style="margin-bottom: 0">
-              <el-date-picker v-model="fetchData.startDate" type="date" value-format="YYYY-MM-DD" placeholder="开始日期" class="!w-full" />
+              <el-date-picker v-model="fetchData.startDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('crm.ui.statistics.customer.list.lbl196891')" class="!w-full" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item prop="endDate" style="margin-bottom: 0">
-              <el-date-picker v-model="fetchData.endDate" type="date" value-format="YYYY-MM-DD" placeholder="结束日期" class="!w-full" />
+              <el-date-picker v-model="fetchData.endDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')" class="!w-full" />
             </el-form-item>
           </el-col>
         </el-row>
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="doFetch" type="primary" :loading="fetchLoading">确 定</el-button>
-      <el-button @click="fetchDialogVisible = false">取 消</el-button>
+      <el-button @click="doFetch" type="primary" :loading="fetchLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="fetchDialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 
   <!-- 手动对账弹窗 -->
-  <Dialog title="手动对账" v-model="reconcileDialogVisible">
+  <Dialog :title="t('erp.ui.finance.bankstatement.list.lbl3a4510')" v-model="reconcileDialogVisible">
     <el-descriptions :column="2" border style="margin-bottom: 15px">
-      <el-descriptions-item label="交易日期">{{ currentStatement?.transactionDate }}</el-descriptions-item>
-      <el-descriptions-item label="金额">{{ currentStatement?.amount?.toFixed(2) }}</el-descriptions-item>
-      <el-descriptions-item label="对方户名">{{ currentStatement?.counterpartyName }}</el-descriptions-item>
-      <el-descriptions-item label="用途">{{ currentStatement?.purpose }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.finance.bankstatement.list.lblfa907c')">{{ currentStatement?.transactionDate }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')">{{ currentStatement?.amount?.toFixed(2) }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.finance.bankstatement.list.lblb7663c')">{{ currentStatement?.counterpartyName }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.finance.bankstatement.list.lblc8f25a')">{{ currentStatement?.purpose }}</el-descriptions-item>
     </el-descriptions>
     <el-form ref="reconcileFormRef" :model="reconcileData" :rules="reconcileRules" label-width="100px">
-      <el-form-item label="凭证类型" prop="voucherType">
-        <el-select v-model="reconcileData.voucherType" placeholder="请选择凭证类型" class="!w-full">
-          <el-option label="付款单" value="payment" />
-          <el-option label="收款单" value="receipt" />
+      <el-form-item :label="t('erp.ui.finance.bankstatement.list.lblc93172')" prop="voucherType">
+        <el-select v-model="reconcileData.voucherType" :placeholder="t('erp.ui.finance.bankstatement.list.lblbf2232')" class="!w-full" @change="onVoucherTypeChange">
+          <el-option :label="t('erp.ui.finance.bankstatement.list.lblbaf480')" value="payment" />
+          <el-option :label="t('erp.ui.finance.bankstatement.list.lbl115bfe')" value="receipt" />
         </el-select>
       </el-form-item>
-      <el-form-item label="凭证ID" prop="voucherId">
-        <el-input-number v-model="reconcileData.voucherId" :min="1" :controls="false" class="!w-full" placeholder="请输入对应的付款单/收款单ID" />
+      <el-form-item :label="t('erp.ui.finance.bankstatement.list.lblc6da44')" prop="voucherId">
+        <div class="flex w-full gap-8px">
+          <el-input
+            readonly
+            class="flex-1"
+            :model-value="voucherDisplayLabel"
+            :placeholder="t('erp.ui.finance.bankstatement.list.lble55d50')"
+          />
+          <el-button type="primary" @click="openVoucherPicker">{{ t('crm.ui.sign.signRecord.lbl08202c') }}</el-button>
+        </div>
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="doManualReconcile" type="primary" :loading="reconcileLoading">确 定</el-button>
-      <el-button @click="reconcileDialogVisible = false">取 消</el-button>
+      <el-button @click="doManualReconcile" type="primary" :loading="reconcileLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="reconcileDialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
+
+  <FinanceVoucherPickerDialog
+    v-model="voucherPickerVisible"
+    :voucher-type="reconcileData.voucherType || ''"
+    @confirm="onVoucherPicked"
+  />
 </template>
 
 <script setup lang="ts">
 import { BankStatementApi, BankStatementVO } from '@/api/erp/finance/bankstatement'
 import { BankAccountApi } from '@/api/erp/finance/bankaccount'
+import FinanceVoucherPickerDialog from '@/components/DocumentPicker/FinanceVoucherPickerDialog.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'ErpBankStatement' })
 
@@ -190,9 +209,30 @@ const currentStatement = ref<any>(null)
 const reconcileData = ref({ voucherType: undefined as any, voucherId: undefined as any })
 const reconcileRules = reactive({
   voucherType: [{ required: true, message: '请选择凭证类型', trigger: 'change' }],
-  voucherId: [{ required: true, message: '请输入凭证ID', trigger: 'blur' }]
+  voucherId: [{ required: true, message: '请选择凭证单据', trigger: 'change' }]
 })
 const reconcileFormRef = ref()
+
+const voucherPickerVisible = ref(false)
+const voucherDisplayLabel = ref('')
+
+const openVoucherPicker = () => {
+  if (!reconcileData.value.voucherType) {
+    message.warning('请先选择凭证类型')
+    return
+  }
+  voucherPickerVisible.value = true
+}
+
+const onVoucherPicked = (row: { id: number; no: string; totalPrice?: number }) => {
+  reconcileData.value.voucherId = row.id
+  voucherDisplayLabel.value = `${row.no}（¥${row.totalPrice != null ? Number(row.totalPrice).toFixed(2) : '-'}）`
+}
+
+const onVoucherTypeChange = () => {
+  reconcileData.value.voucherId = undefined
+  voucherDisplayLabel.value = ''
+}
 
 const getList = async () => {
   loading.value = true
@@ -207,7 +247,7 @@ const getList = async () => {
     const data = await BankStatementApi.getBankStatementPage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }
@@ -247,6 +287,7 @@ const handleManualReconcile = (row: any) => {
   currentStatementId.value = row.id
   currentStatement.value = row
   reconcileData.value = { voucherType: row.direction === 2 ? 'payment' : 'receipt', voucherId: undefined }
+  voucherDisplayLabel.value = ''
   reconcileDialogVisible.value = true
 }
 

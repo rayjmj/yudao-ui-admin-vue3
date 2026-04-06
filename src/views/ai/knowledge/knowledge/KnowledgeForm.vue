@@ -7,40 +7,40 @@
       label-width="130px"
       v-loading="formLoading"
     >
-      <el-form-item label="知识库名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入知识库名称" />
+      <el-form-item :label="t('pageLabels.p82e28f0dc2')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.pfd66bc93d3')" />
       </el-form-item>
-      <el-form-item label="知识库描述" prop="description">
+      <el-form-item :label="t('pageLabels.p912ab30163')" prop="description">
         <el-input
           v-model="formData.description"
           type="textarea"
           :rows="3"
-          placeholder="请输入知识库描述"
+          :placeholder="t('pageLabels.pfc316f5b49')"
         />
       </el-form-item>
-      <el-form-item label="向量模型" prop="embeddingModelId">
+      <el-form-item :label="t('pageLabels.p647ab4db8d')" prop="embeddingModelId">
         <el-select
           v-model="formData.embeddingModelId"
-          placeholder="请选择向量模型"
+          :placeholder="t('pageLabels.pa3dbcb720c')"
           clearable
           class="!w-full"
         >
           <el-option v-for="item in modelList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
-      <el-form-item label="检索 topK" prop="topK">
+      <el-form-item :label="t('pageLabels.p1bdb4f6b90')" prop="topK">
         <el-input-number
           v-model="formData.topK"
-          placeholder="请输入检索 topK"
+          :placeholder="t('pageLabels.pb7146b887d')"
           :min="0"
           :max="10"
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item label="检索相似度阈值" prop="similarityThreshold">
+      <el-form-item :label="t('pageLabels.pf4ebaa2752')" prop="similarityThreshold">
         <el-input-number
           v-model="formData.similarityThreshold"
-          placeholder="请输入检索相似度阈值"
+          :placeholder="t('pageLabels.pcbcef06d00')"
           :min="0"
           :max="1"
           :step="0.01"
@@ -48,7 +48,7 @@
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item label="是否启用" prop="status">
+      <el-form-item :label="t('pageLabels.p3079bc7a69')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -61,8 +61,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

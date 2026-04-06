@@ -1,3 +1,4 @@
+
 export default {
   common: {
     inputText: 'Please input',
@@ -213,6 +214,321 @@ export default {
     analysis: 'Analysis',
     workplace: 'Workplace'
   },
+  /** When DB menu has no i18n_key, titles use backendMenu.{Chinese name}; keys from scripts/gen-backend-menu.py */
+  // <gen:backend-menu>
+  backendMenu: {
+    '多账簿': 'Multi-book Accounting',
+    '质检单': 'Quality Inspection',
+    'OA行政': 'OA Administration',
+    '不良事件': 'Adverse Event',
+    '产品召回': 'Product Recall',
+    '人事管理': 'Human Resources',
+    '付款申请': 'Payment Request',
+    '价格政策': 'Price Policy',
+    '价格管理': 'Price Management',
+    '会计期间': 'Accounting Period',
+    '会计科目': 'Chart of Accounts',
+    '会计维度': 'Accounting Dimension',
+    '佣金激励': 'Commission & Incentive',
+    '凭证创建': 'Create Voucher',
+    '凭证删除': 'Delete Voucher',
+    '凭证审批': 'Approve Voucher',
+    '凭证导出': 'Export Voucher',
+    '凭证更新': 'Update Voucher',
+    '凭证查询': 'Query Vouchers',
+    '分录查询': 'Query Journal Entries',
+    '医师培训': 'Physician Training',
+    '发票列表': 'Invoice List',
+    '发票创建': 'Create Invoice',
+    '发票删除': 'Delete Invoice',
+    '发票更新': 'Update Invoice',
+    '发票查询': 'Query Invoices',
+    '发票管理': 'Invoice Management',
+    '员工异动': 'Employee Transfer',
+    '员工档案': 'Employee Profile',
+    '售后质量': 'After-sales Quality',
+    '固定资产': 'Fixed Asset',
+    '培训管理': 'Training Management',
+    '学术活动': 'Academic Event',
+    '学术营销': 'Academic Marketing',
+    '工单修改': 'Modify Work Order',
+    '工单创建': 'Create Work Order',
+    '工单导出': 'Export Work Order',
+    '工单查询': 'Query Work Orders',
+    '库位创建': 'Create Bin Location',
+    '库位删除': 'Delete Bin Location',
+    '库位导出': 'Export Bin Location',
+    '库位更新': 'Update Bin Location',
+    '库位查询': 'Query Bin Locations',
+    '库位管理': 'Bin Location',
+    '开票申请': 'Invoice Request',
+    '总账分录': 'General Ledger Entry',
+    '成本中心': 'Cost Center',
+    '执行结转': 'Execute Period Closing',
+    '批次创建': 'Create Batch',
+    '批次删除': 'Delete Batch',
+    '批次导出': 'Export Batch',
+    '批次更新': 'Update Batch',
+    '批次查询': 'Query Batches',
+    '报表查询': 'Query Reports',
+    '拉取流水': 'Fetch Bank Statement',
+    '招聘管理': 'Recruitment',
+    '提成明细': 'Commission Detail',
+    '提成规则': 'Commission Rule',
+    '期初余额': 'Opening Balance',
+    '期末结转': 'Period-end Closing',
+    '期间创建': 'Create Period',
+    '期间删除': 'Delete Period',
+    '期间更新': 'Update Period',
+    '期间查询': 'Query Periods',
+    '检验模板': 'Inspection Template',
+    '汇率创建': 'Create Exchange Rate',
+    '汇率删除': 'Delete Exchange Rate',
+    '汇率更新': 'Update Exchange Rate',
+    '汇率查询': 'Query Exchange Rates',
+    '汇率管理': 'Exchange Rate',
+    '流水查询': 'Query Transaction Log',
+    '渠道创建': 'Create Channel',
+    '渠道删除': 'Delete Channel',
+    '渠道更新': 'Update Channel',
+    '渠道查询': 'Query Channels',
+    '渠道管理': 'Channel Management',
+    '生产工单': 'Production Work Order',
+    '生产管理': 'Production Management',
+    '用印管理': 'Seal Usage',
+    '电子签章': 'Electronic Signature',
+    '科目创建': 'Create Account',
+    '科目删除': 'Delete Account',
+    '科目更新': 'Update Account',
+    '科目查询': 'Query Accounts',
+    '税率创建': 'Create Tax Rate',
+    '税率删除': 'Delete Tax Rate',
+    '税率更新': 'Update Tax Rate',
+    '税率查询': 'Query Tax Rates',
+    '税率模板': 'Tax Rate Template',
+    '签收确认': 'Receipt Confirmation',
+    '结转查询': 'Query Closing',
+    '绩效方案': 'Performance Plan',
+    '绩效评分': 'Performance Review',
+    '维度创建': 'Create Dimension',
+    '维度删除': 'Delete Dimension',
+    '维度更新': 'Update Dimension',
+    '维度查询': 'Query Dimensions',
+    '薪酬管理': 'Payroll',
+    '记账凭证': 'Accounting Voucher',
+    '证照管理': 'Certificate Management',
+    '财务报表': 'Financial Statements',
+    '财务配置': 'Finance Configuration',
+    '账簿创建': 'Create Ledger',
+    '账簿删除': 'Delete Ledger',
+    '账簿更新': 'Update Ledger',
+    '账簿查询': 'Query Ledgers',
+    '质检管理': 'Quality Inspection',
+    '质量投诉': 'Quality Complaint',
+    '费用报销': 'Expense Claim',
+    '转账创建': 'Create Transfer',
+    '转账删除': 'Delete Transfer',
+    '转账指令': 'Transfer Instruction',
+    '转账提交': 'Submit Transfer',
+    '转账更新': 'Update Transfer',
+    '转账查询': 'Query Transfers',
+    '返利政策': 'Rebate Policy',
+    '返利核算': 'Rebate Settlement',
+    '银企对账': 'Bank Reconciliation',
+    '银企直连': 'Bank Direct Connection',
+    '银行流水': 'Bank Statement',
+    '银行渠道': 'Bank Channel',
+    '银行账户': 'Bank Account',
+    '销售目标': 'Sales Target',
+    '项目报备': 'Project Registration',
+    '预算创建': 'Create Budget',
+    '预算删除': 'Delete Budget',
+    '预算审批': 'Approve Budget',
+    '预算更新': 'Update Budget',
+    '预算查询': 'Query Budgets',
+    '预算管理': 'Budget Management',
+    '领料修改': 'Modify Material Issue',
+    '领料出库': 'Material Issue',
+    '领料创建': 'Create Material Issue',
+    '领料导出': 'Export Material Issue',
+    '领料查询': 'Query Material Issues',
+    'BOM修改': 'Modify BOM',
+    'BOM创建': 'Create BOM',
+    'BOM删除': 'Delete BOM',
+    'BOM导出': 'Export BOM',
+    'BOM查询': 'Query BOM',
+    'UDI追溯': 'UDI Traceability',
+    '合规与追溯': 'Compliance & Traceability',
+    '注册证创建': 'Create Registration Certificate',
+    '注册证删除': 'Delete Registration Certificate',
+    '注册证导出': 'Export Registration Certificate',
+    '注册证更新': 'Update Registration Certificate',
+    '注册证查询': 'Query Registration Certificates',
+    '注册证管理': 'Registration Certificate',
+    '经销商创建': 'Create Dealer',
+    '经销商删除': 'Delete Dealer',
+    '经销商导出': 'Export Dealer',
+    '经销商更新': 'Update Dealer',
+    '经销商查询': 'Query Dealers',
+    '经销商管理': 'Dealer Management',
+    '经销商资质': 'Dealer Qualification',
+    '试戴片创建': 'Create Trial Lens',
+    '试戴片删除': 'Delete Trial Lens',
+    '试戴片更新': 'Update Trial Lens',
+    '试戴片查询': 'Query Trial Lenses',
+    '试戴片管理': 'Trial Lens',
+    '不良事件创建': 'Create Adverse Event',
+    '不良事件删除': 'Delete Adverse Event',
+    '不良事件导出': 'Export Adverse Event',
+    '不良事件更新': 'Update Adverse Event',
+    '不良事件查询': 'Query Adverse Events',
+    '产品召回创建': 'Create Product Recall',
+    '产品召回删除': 'Delete Product Recall',
+    '产品召回更新': 'Update Product Recall',
+    '产品召回查询': 'Query Product Recalls',
+    '产品批次管理': 'Batch Management',
+    '付款申请创建': 'Create Payment Request',
+    '付款申请删除': 'Delete Payment Request',
+    '付款申请更新': 'Update Payment Request',
+    '付款申请查询': 'Query Payment Requests',
+    '价格政策创建': 'Create Price Policy',
+    '价格政策删除': 'Delete Price Policy',
+    '价格政策导出': 'Export Price Policy',
+    '价格政策更新': 'Update Price Policy',
+    '价格政策查询': 'Query Price Policies',
+    '医师培训创建': 'Create Physician Training',
+    '医师培训删除': 'Delete Physician Training',
+    '医师培训更新': 'Update Physician Training',
+    '医师培训查询': 'Query Physician Training',
+    '员工异动创建': 'Create Employee Transfer',
+    '员工异动删除': 'Delete Employee Transfer',
+    '员工异动更新': 'Update Employee Transfer',
+    '员工异动查询': 'Query Employee Transfers',
+    '员工档案创建': 'Create Employee Profile',
+    '员工档案删除': 'Delete Employee Profile',
+    '员工档案更新': 'Update Employee Profile',
+    '员工档案查询': 'Query Employee Profiles',
+    '固定资产创建': 'Create Fixed Asset',
+    '固定资产删除': 'Delete Fixed Asset',
+    '固定资产更新': 'Update Fixed Asset',
+    '固定资产查询': 'Query Fixed Assets',
+    '培训管理创建': 'Create Training',
+    '培训管理删除': 'Delete Training',
+    '培训管理更新': 'Update Training',
+    '培训管理查询': 'Query Training',
+    '学术活动创建': 'Create Academic Event',
+    '学术活动删除': 'Delete Academic Event',
+    '学术活动更新': 'Update Academic Event',
+    '学术活动查询': 'Query Academic Events',
+    '客户科室创建': 'Create Customer Department',
+    '客户科室删除': 'Delete Customer Department',
+    '客户科室更新': 'Update Customer Department',
+    '客户科室查询': 'Query Customer Departments',
+    '客户科室管理': 'Customer Department',
+    '开票申请创建': 'Create Invoice Request',
+    '开票申请删除': 'Delete Invoice Request',
+    '开票申请更新': 'Update Invoice Request',
+    '开票申请查询': 'Query Invoice Requests',
+    '成本中心创建': 'Create Cost Center',
+    '成本中心删除': 'Delete Cost Center',
+    '成本中心更新': 'Update Cost Center',
+    '成本中心查询': 'Query Cost Centers',
+    '招聘管理创建': 'Create Recruitment',
+    '招聘管理删除': 'Delete Recruitment',
+    '招聘管理更新': 'Update Recruitment',
+    '招聘管理查询': 'Query Recruitment',
+    '提成明细创建': 'Create Commission Detail',
+    '提成明细删除': 'Delete Commission Detail',
+    '提成明细更新': 'Update Commission Detail',
+    '提成明细查询': 'Query Commission Details',
+    '提成规则创建': 'Create Commission Rule',
+    '提成规则删除': 'Delete Commission Rule',
+    '提成规则更新': 'Update Commission Rule',
+    '提成规则查询': 'Query Commission Rules',
+    '期初余额导入': 'Import Opening Balance',
+    '期初余额查询': 'Query Opening Balance',
+    '用印管理创建': 'Create Seal Request',
+    '用印管理删除': 'Delete Seal Request',
+    '用印管理更新': 'Update Seal Request',
+    '用印管理查询': 'Query Seal Requests',
+    '电子签章创建': 'Create E-Signature',
+    '电子签章删除': 'Delete E-Signature',
+    '电子签章撤回': 'Withdraw E-Signature',
+    '电子签章更新': 'Update E-Signature',
+    '电子签章查询': 'Query E-Signatures',
+    '电子签章签署': 'Sign Electronically',
+    '竞品动态创建': 'Create Competitor News',
+    '竞品动态删除': 'Delete Competitor News',
+    '竞品动态更新': 'Update Competitor News',
+    '竞品动态查询': 'Query Competitor News',
+    '竞品动态管理': 'Competitor News',
+    '签收确认创建': 'Create Receipt Confirmation',
+    '签收确认删除': 'Delete Receipt Confirmation',
+    '签收确认更新': 'Update Receipt Confirmation',
+    '签收确认查询': 'Query Receipt Confirmations',
+    '绩效方案创建': 'Create Performance Plan',
+    '绩效方案删除': 'Delete Performance Plan',
+    '绩效方案更新': 'Update Performance Plan',
+    '绩效方案查询': 'Query Performance Plans',
+    '绩效评分创建': 'Create Performance Review',
+    '绩效评分删除': 'Delete Performance Review',
+    '绩效评分更新': 'Update Performance Review',
+    '绩效评分查询': 'Query Performance Reviews',
+    '薪酬管理创建': 'Create Payroll',
+    '薪酬管理删除': 'Delete Payroll',
+    '薪酬管理更新': 'Update Payroll',
+    '薪酬管理查询': 'Query Payroll',
+    '证照管理创建': 'Create Certificate',
+    '证照管理删除': 'Delete Certificate',
+    '证照管理更新': 'Update Certificate',
+    '证照管理查询': 'Query Certificates',
+    '质量投诉创建': 'Create Quality Complaint',
+    '质量投诉删除': 'Delete Quality Complaint',
+    '质量投诉更新': 'Update Quality Complaint',
+    '质量投诉查询': 'Query Quality Complaints',
+    '费用报销创建': 'Create Expense Claim',
+    '费用报销删除': 'Delete Expense Claim',
+    '费用报销更新': 'Update Expense Claim',
+    '费用报销查询': 'Query Expense Claims',
+    '返利政策创建': 'Create Rebate Policy',
+    '返利政策删除': 'Delete Rebate Policy',
+    '返利政策更新': 'Update Rebate Policy',
+    '返利政策查询': 'Query Rebate Policies',
+    '返利核算创建': 'Create Rebate Settlement',
+    '返利核算删除': 'Delete Rebate Settlement',
+    '返利核算更新': 'Update Rebate Settlement',
+    '返利核算查询': 'Query Rebate Settlements',
+    '银行账户创建': 'Create Bank Account',
+    '银行账户删除': 'Delete Bank Account',
+    '银行账户更新': 'Update Bank Account',
+    '银行账户查询': 'Query Bank Accounts',
+    '销售目标创建': 'Create Sales Target',
+    '销售目标删除': 'Delete Sales Target',
+    '销售目标更新': 'Update Sales Target',
+    '销售目标查询': 'Query Sales Targets',
+    '项目报备创建': 'Create Project Registration',
+    '项目报备删除': 'Delete Project Registration',
+    '项目报备导出': 'Export Project Registration',
+    '项目报备更新': 'Update Project Registration',
+    '项目报备查询': 'Query Project Registrations',
+    'BOM物料清单': 'BOM',
+    'UDI追溯创建': 'Create UDI Trace',
+    'UDI追溯删除': 'Delete UDI Trace',
+    'UDI追溯导出': 'Export UDI Trace',
+    'UDI追溯更新': 'Update UDI Trace',
+    'UDI追溯查询': 'Query UDI Trace',
+    '医师KOL创建': 'Create Physician KOL',
+    '医师KOL删除': 'Delete Physician KOL',
+    '医师KOL更新': 'Update Physician KOL',
+    '医师KOL查询': 'Query Physician KOL',
+    '医师KOL管理': 'Physician KOL',
+    '经销商资质创建': 'Create Dealer Qualification',
+    '经销商资质删除': 'Delete Dealer Qualification',
+    '经销商资质导出': 'Export Dealer Qualification',
+    '经销商资质更新': 'Update Dealer Qualification',
+    '经销商资质查询': 'Query Dealer Qualifications',
+  },
+  // </gen:backend-menu>
   analysis: {
     newUser: 'New user',
     unreadInformation: 'Unread information',
@@ -517,6 +833,10 @@ export default {
       fileShare: 'File Share',
       agreement: 'Agreement',
       initAttendance: 'Init Attendance',
+      initOaAdmin: 'Init OA Admin',
+      initHr: 'Init HR',
+      initCrmCompliance: 'Init CRM Compliance',
+      initErpOperation: 'Init ERP Operation',
       formEditor: 'Form Editor',
       processDefinition: 'Process Definition',
       processDetail: 'Process Detail',
@@ -1362,12 +1682,6 @@ export default {
     deptSelect: {
       title: 'Select Departments'
     },
-    userSelect: {
-      title: 'Select Users',
-      unselected: 'Unselected',
-      selected: 'Selected',
-      filterPlaceholder: 'Search members'
-    },
     tenant: {
       name: 'Tenant Name',
       namePlaceholder: 'Enter tenant name',
@@ -1597,6 +1911,50 @@ export default {
         custom: 'Custom Report',
         business: 'Business Report',
         sales: 'Sales Performance'
+      }
+    },
+    init: {
+      execResult: 'Execution result',
+      goForm: 'Go to form management',
+      goModel: 'Go to model management',
+      loginRequired: 'Please sign in first',
+      loginRequiredAsManager:
+        'Please sign in first. Initialization requires the current user as a process manager.',
+      initFailed: 'Initialization failed',
+      hr: {
+        title: 'Initialize HR approval workflows',
+        description:
+          'Create the “HR Approval” category, forms (transfer / recruitment / payroll confirm) and BPMN models, then publish.',
+        initButton: 'Initialize HR workflows',
+        success: 'HR workflows initialized'
+      },
+      oaAdmin: {
+        title: 'Initialize OA admin approval workflows',
+        description:
+          'Create the “OA Admin Approval” category, forms (payment / seal) and BPMN models, then publish. Ensure BPM APIs are reachable.',
+        initButton: 'Initialize OA admin workflows',
+        success: 'OA admin workflows initialized'
+      },
+      crmCompliance: {
+        title: 'Initialize CRM compliance approval workflows',
+        description:
+          'Create the “CRM Compliance” category, forms (adverse event / project filing / recall) and BPMN models, then publish.',
+        initButton: 'Initialize CRM compliance workflows',
+        success: 'CRM compliance workflows initialized'
+      },
+      erpOperation: {
+        title: 'Initialize ERP operations approval workflows',
+        description:
+          'Create the “ERP Operations” category, forms (invoice / QC approval) and BPMN models, then publish.',
+        initButton: 'Initialize ERP operations workflows',
+        success: 'ERP operations workflows initialized'
+      },
+      attendance: {
+        title: 'Initialize attendance approval workflows',
+        description:
+          'Create the “Attendance” category, five forms (leave / trip / overtime / punch fix / outing) and BPMN models, then publish. Ensure BPM APIs are reachable.',
+        initButton: 'Initialize attendance workflows',
+        success: 'Attendance workflows initialized'
       }
     },
     processInstance: {
@@ -2484,6 +2842,314 @@ export default {
           brandRequired: 'Device brand is required'
         }
       }
+    },
+    /** Employee */
+    employee: {
+      name: 'Name',
+      namePlaceholder: 'Please enter name',
+      employeeNo: 'Employee No.',
+      employeeNoPlaceholder: 'Please enter employee number',
+      employeeType: 'Employee Type',
+      gender: 'Gender',
+      male: 'Male',
+      female: 'Female',
+      education: 'Education',
+      dept: 'Department',
+      mobile: 'Mobile',
+      entryDate: 'Entry Date',
+      contractEndDate: 'Contract End',
+      jobLevel: 'Job Level',
+      status: 'Status',
+      statusActive: 'Active',
+      statusLeft: 'Resigned',
+      idCard: 'ID Card',
+      idCardPlaceholder: 'Please enter ID card number',
+      birthDate: 'Birth Date',
+      regularizationDate: 'Regularization Date',
+      contractStartDate: 'Contract Start',
+      contractEndDateLabel: 'Contract End',
+      leaveDate: 'Leave Date',
+      emergencyContact: 'Emergency Contact',
+      emergencyMobile: 'Emergency Phone',
+      userId: 'User ID',
+      educationHighSchool: 'High School',
+      educationCollege: 'College',
+      educationBachelor: 'Bachelor',
+      educationMaster: 'Master',
+      educationDoctor: 'Doctor',
+      typeFormal: 'Formal',
+      typeProbation: 'Probation',
+      typeIntern: 'Intern',
+      typeOutsource: 'Outsource',
+      form: {
+        createTitle: 'Create Employee',
+        editTitle: 'Edit Employee',
+        userIdRequired: 'User ID is required',
+        employeeNoRequired: 'Employee No. is required',
+        nameRequired: 'Name is required'
+      },
+      userSearchPlaceholder: 'Search by name, username or mobile'
+    },
+    /** Salary */
+    salary: {
+      salaryMonth: 'Salary Month',
+      salaryMonthPlaceholder: 'e.g. 2026-03',
+      dept: 'Department',
+      deptPlaceholder: 'Please select department',
+      totalEmployees: 'Headcount',
+      totalGross: 'Total Gross',
+      totalDeduction: 'Total Deduction',
+      totalNet: 'Total Net',
+      totalCompanyCost: 'Company Cost',
+      totalCompanyCostLabel: 'Total Company Cost',
+      statusCalculating: 'Calculating',
+      statusPendingReview: 'Pending Review',
+      statusReviewed: 'Reviewed',
+      statusPaid: 'Paid',
+      selectPlaceholder: 'Please select',
+      noData: 'No data',
+      tabStructure: 'Salary Structure',
+      tabInsurance: 'Social Insurance',
+      tabEmployeeSalary: 'Employee Salary',
+      tabRecord: 'Payroll Records',
+      form: {
+        createTitle: 'Create Salary Record',
+        editTitle: 'Edit Salary Record',
+        salaryMonthRequired: 'Salary month is required'
+      },
+      structure: {
+        name: 'Salary Item',
+        namePlaceholder: 'Please enter salary item name',
+        structureName: 'Structure Name',
+        structureNamePlaceholder: 'Please enter',
+        statusEnabled: 'Enabled',
+        statusDisabled: 'Disabled',
+        createTitle: 'Create Salary Structure',
+        editTitle: 'Edit Salary Structure',
+        nameRequired: 'Structure name is required',
+        schemePlaceholder: 'e.g. Standard Salary Structure',
+        applyPost: 'Applicable Posts',
+        applyPostPlaceholder: 'JSON format e.g. [1,2,3]'
+      },
+      insurance: {
+        name: 'Plan Name',
+        namePlaceholder: 'Please enter plan name',
+        city: 'City',
+        cityPlaceholder: 'Please enter',
+        statusEnabled: 'Enabled',
+        statusDisabled: 'Disabled',
+        pensionRate: 'Pension (Company/Personal)',
+        medicalRate: 'Medical (Company/Personal)',
+        pensionCompanyRate: 'Pension - Company Rate',
+        pensionPersonalRate: 'Pension - Personal Rate',
+        medicalCompanyRate: 'Medical - Company Rate',
+        medicalPersonalRate: 'Medical - Personal Rate',
+        unemploymentCompanyRate: 'Unemployment - Company Rate',
+        unemploymentPersonalRate: 'Unemployment - Personal Rate',
+        injuryCompanyRate: 'Injury - Company Rate',
+        maternityCompanyRate: 'Maternity - Company Rate',
+        housingFundCompanyRate: 'Housing Fund - Company Rate',
+        housingFundPersonalRate: 'Housing Fund - Personal Rate',
+        baseMin: 'Base Min',
+        baseMax: 'Base Max',
+        createTitle: 'Create Insurance Plan',
+        editTitle: 'Edit Insurance Plan',
+        nameRequired: 'Plan name is required',
+        cityRequired: 'City is required',
+        schemePlaceholder: 'e.g. Shanghai Insurance Plan',
+        cityExamplePlaceholder: 'e.g. Shanghai'
+      },
+      employeeSalary: {
+        employee: 'Employee',
+        employeeArchiveIdColumn: 'Employee Archive ID',
+        employeeSearchShortPlaceholder: 'Search by name',
+        employeeSearchCombinedPlaceholder: 'Search by name or employee no.',
+        structure: 'Salary Structure',
+        structureSearchPlaceholder: 'Search by structure name',
+        insuranceScheme: 'Insurance Plan',
+        schemeSearchPlaceholder: 'Search by plan name or city',
+        employeeName: 'Employee Name',
+        employeeNamePlaceholder: 'Please enter employee name',
+        employeeId: 'Employee ID',
+        employeeIdPlaceholder: 'Employee ID',
+        structureId: 'Structure ID',
+        insuranceSchemeId: 'Insurance Scheme ID',
+        effectiveDate: 'Effective Date',
+        baseSalary: 'Base Salary',
+        postSalary: 'Post Salary',
+        performanceSalary: 'Performance Salary Base',
+        insuranceBase: 'Insurance Base',
+        housingFundBase: 'Housing Fund Base',
+        socialInsuranceBase: 'Social Insurance Base',
+        housingFundPayBase: 'Housing Fund Pay Base',
+        bankName: 'Bank Name',
+        bankAccount: 'Bank Account',
+        createTitle: 'Create Employee Salary',
+        editTitle: 'Edit Employee Salary',
+        employeeIdRequired: 'Employee ID is required',
+        employeeRequired: 'Please select an employee'
+      }
+    },
+    /** Recruitment */
+    recruitment: {
+      positionName: 'Position',
+      positionNamePlaceholder: 'Please enter position name',
+      dept: 'Department',
+      deptPlaceholder: 'Please select department',
+      count: 'Headcount',
+      requirements: 'Requirements',
+      deadline: 'Deadline',
+      statusDraft: 'Draft',
+      statusApproving: 'Approving',
+      statusRecruiting: 'Recruiting',
+      statusCompleted: 'Completed',
+      selectPlaceholder: 'Please select',
+      inputPlaceholder: 'Please enter',
+      form: {
+        createTitle: 'Create Recruitment',
+        editTitle: 'Edit Recruitment',
+        positionNameRequired: 'Position name is required',
+        countRequired: 'Headcount is required',
+        deptRequired: 'Department is required',
+        recruiter: 'Recruiter',
+        recruiterPlaceholder: 'Please select recruiter',
+        recruiterSelectPlaceholder: 'Search by name, username or mobile'
+      },
+      submitAudit: 'Submit for approval',
+      submitAuditConfirm: 'Submit this request for approval?',
+      submitAuditSuccess: 'Submitted successfully',
+      statusFilterPlaceholder: 'Please select status'
+    },
+    /** Training */
+    training: {
+      name: 'Training Name',
+      namePlaceholder: 'Please enter training name',
+      targetAudience: 'Target Audience',
+      targetAudiencePlaceholder: 'Please enter target audience',
+      startDate: 'Start Date',
+      endDate: 'End Date',
+      statusPlanning: 'Planning',
+      statusOngoing: 'Ongoing',
+      statusCompleted: 'Completed',
+      statusCancelled: 'Cancelled',
+      selectPlaceholder: 'Please select',
+      remarkPlaceholder: 'Please enter remark',
+      form: {
+        createTitle: 'Create Training Plan',
+        editTitle: 'Edit Training Plan',
+        nameRequired: 'Training name is required',
+        startDateRequired: 'Start date is required'
+      },
+      statusFilterPlaceholder: 'Please select status'
+    },
+    /** Performance */
+    performance: {
+      schemeName: 'Scheme Name',
+      schemeNamePlaceholder: 'Please enter',
+      periodType: 'Period Type',
+      periodMonthly: 'Monthly',
+      periodQuarterly: 'Quarterly',
+      periodSemiAnnual: 'Semi-Annual',
+      periodAnnual: 'Annual',
+      statusDraft: 'Draft',
+      statusEnabled: 'Enabled',
+      statusDisabled: 'Disabled',
+      applyPost: 'Applicable Posts',
+      applyPostPlaceholder: 'JSON format e.g. [1,2,3]',
+      score: {
+        employeeName: 'Employee Name',
+        employeeNamePlaceholder: 'Please enter',
+        period: 'Period',
+        employee: 'Assessee',
+        employeeIdPlaceholder: 'Search by name, username or mobile',
+        periodValuePlaceholder: 'e.g. 2026-Q1',
+        totalScore: 'Total Score',
+        grade: 'Grade',
+        selfComment: 'Self Comment',
+        managerComment: 'Manager Comment',
+        statusSelfEval: 'Pending Self Eval',
+        statusManagerEval: 'Pending Manager Eval',
+        statusHrConfirm: 'Pending HR Confirm',
+        statusCompleted: 'Completed',
+        schemeId: 'Scheme ID',
+        employeeId: 'Assessee ID',
+        selectPlaceholder: 'Please select',
+        createTitle: 'Create Performance Score',
+        editTitle: 'Edit Performance Score',
+        schemeRequired: 'Scheme is required',
+        employeeRequired: 'Assessee is required',
+        periodRequired: 'Period is required'
+      },
+      form: {
+        createTitle: 'Create Performance Scheme',
+        editTitle: 'Edit Performance Scheme',
+        nameRequired: 'Scheme name is required',
+        periodTypeRequired: 'Period type is required',
+        schemePlaceholder: 'e.g. 2026 Sales Performance Scheme',
+        selectPlaceholder: 'Please select'
+      }
+    },
+    /** Employee Transfer */
+    transfer: {
+      employeeName: 'Employee Name',
+      employeeNamePlaceholder: 'Please enter',
+      transferType: 'Transfer Type',
+      typePromotion: 'Promotion',
+      typeDemotion: 'Demotion',
+      typeDeptTransfer: 'Department Transfer',
+      typePositionChange: 'Position Change',
+      selectPlaceholder: 'Please select',
+      transferTypePlaceholder: 'Please select transfer type',
+      id: 'ID',
+      employeeId: 'Employee ID',
+      employeeIdPlaceholder: 'Employee ID',
+      effectiveDate: 'Effective Date',
+      effectiveDatePlaceholder: 'Select date',
+      oldDeptId: 'Old Dept',
+      newDeptId: 'New Dept',
+      oldPostId: 'Old Post ID',
+      newPostId: 'New Post ID',
+      oldJobLevel: 'Old Level',
+      newJobLevel: 'New Level',
+      oldSalary: 'Old Salary',
+      newSalary: 'New Salary',
+      reason: 'Reason',
+      reasonPlaceholder: 'Please enter reason',
+      attachment: 'Attachment',
+      attachmentPlaceholder: 'Attachment URL',
+      statusDraft: 'Draft',
+      statusApproving: 'Approving',
+      statusEffective: 'Effective',
+      statusRejected: 'Rejected',
+      createBtn: 'Create Transfer',
+      detail: 'Detail',
+      effect: 'Effect',
+      effectConfirm: 'Confirm to effect this transfer? Employee profile will be updated automatically.',
+      effectSuccess: 'Effected successfully',
+      typeTransfer: 'Transfer',
+      typeSalaryAdjust: 'Salary Adjust',
+      typeRegularize: 'Regularize',
+      typeResign: 'Resign',
+      oldDeptIdLabel: 'Old Dept ID',
+      newDeptIdLabel: 'New Dept ID',
+      employeeSelectPlaceholder: 'Please select employee',
+      oldPost: 'Old Post',
+      newPost: 'New Post',
+      submitForApproval: 'Submit for approval',
+      submitForApprovalConfirm: 'Submit for approval?',
+      submitForApprovalSuccess: 'Submitted successfully',
+      deleteSuccess: 'Deleted successfully',
+      employeeArchiveSearchPlaceholder: 'Search employee archive by name',
+      form: {
+        createTitle: 'Create Employee Transfer',
+        editTitle: 'Edit Employee Transfer',
+        detailTitle: 'Employee Transfer Detail',
+        employeeIdRequired: 'Please enter employee ID',
+        employeeRequired: 'Please select employee',
+        transferTypeRequired: 'Please select transfer type',
+        effectiveDateRequired: 'Please select effective date',
+        reasonRequired: 'Please enter reason'
+      }
     }
   },
   dataease: {
@@ -2659,6 +3325,556 @@ export default {
   },
   /** ERP module */
   erp: {
+    ui: {
+      "finance": {
+        "account": {
+          "account": {
+            "lblaa718a": "coding",
+            "lbl5b527c": "Please enter the code",
+            "lblaf8d69": "sort",
+            "lbl8da12e": "Please enter sorting"
+          }
+        },
+        "bankaccount": {
+          "bankAccount": {
+            "lblf7efb3": "Bank channel",
+            "lbl1c4814": "Please select a bank channel",
+            "lbl1d989e": "Account number",
+            "lblb3ef49": "Please enter bank account number",
+            "lblc0ebb4": "Account name",
+            "lblbf7a02": "Please enter account name",
+            "lbl4eb40c": "Account opening bank",
+            "lbl14e344": "Please enter the name of the account opening bank",
+            "lbl7b1a0a": "Branch name",
+            "lbldcb478": "Please enter branch name",
+            "lblb5e100": "Currency",
+            "cNY": "Please enter currency, such as CNY",
+            "lbl99920c": "Related accounts",
+            "lbl827afa": "Please select the relevant accounting account"
+          },
+          "list": {
+            "lbl4a0b69": "Related channels"
+          }
+        },
+        "bankchannel": {
+          "bankChannel": {
+            "lbl7a8bf1": "bank code",
+            "iCBCCMB": "Such as: ICBC, CMB",
+            "lbl8057d2": "Bank name",
+            "lblfe3a49": "Such as: Industrial and Commercial Bank of China",
+            "lbl2502bb": "Merchant number",
+            "lbl59305f": "Bank-enterprise direct connection merchant number",
+            "aPI": "API address",
+            "httpsApiBankComV1": "For example: https://api.bank.com/v1",
+            "aPIKey": "Please enter API Key",
+            "aPISecret": "Please enter API Secret"
+          },
+          "list": {
+            "lbl9f1b14": "Please enter bank name"
+          }
+        },
+        "bankstatement": {
+          "list": {
+            "lble590b2": "bank account",
+            "lblc49ba8": "Please select a bank account",
+            "lbla5c3f5": "Reconciliation status",
+            "lbl14a855": "Not reconciled",
+            "lbl62aba5": "Reconciled",
+            "lblfa907c": "transaction date",
+            "lblda9e78": "Pull running water",
+            "lblbfe2e2": "Automatic reconciliation",
+            "lbl320ec5": "Total number of transactions",
+            "lbld6aaae": "Income amount",
+            "lbl3a1ccb": "Spend amount",
+            "lblf44a9c": "Number of unreconciled transactions",
+            "lbl3c40c9": "Amount",
+            "lbla9d92a": "Income and expenditure",
+            "lblb7663c": "The other party’s account name",
+            "lbl893e61": "The other party's account",
+            "lblc8f25a": "use",
+            "lbl2f0f70": "Bank serial number",
+            "lbl3a4510": "Manual reconciliation",
+            "lble98b1c": "Cancel reconciliation",
+            "lbl6f84d5": "Pull bank statements",
+            "lblf29c30": "date range",
+            "lblc93172": "Voucher type",
+            "lblbf2232": "Please select a voucher type",
+            "lblbaf480": "payment order",
+            "lbl115bfe": "Collection slip",
+            "lblc6da44": "Voucher document",
+            "lble55d50": "Click the button on the right to select payment slip or collection slip"
+          }
+        },
+        "banktransfer": {
+          "bankTransfer": {
+            "lbl67df43": "payment account",
+            "lblbd6373": "Please select payment account",
+            "lblaa14a2": "Transfer details",
+            "lbl6c2544": "Add payee",
+            "lbld432c9": "Payment account number",
+            "lbl7aeff3": "Payee",
+            "lblee5301": "beneficiary bank"
+          },
+          "list": {
+            "lbldac67e": "serial number",
+            "lblf57ffc": "Please enter number",
+            "lbl9fd407": "To be submitted",
+            "lbl57899b": "Submitted",
+            "lbl1a5d11": "success",
+            "lbl8068bb": "fail",
+            "lbl68a11b": "lump sum",
+            "lbl940fc0": "Number of pens",
+            "lblfd6487": "Submission time",
+            "lbl68e755": "Reason for failure",
+            "lblc97ae2": "submit",
+            "lblf07a2c": "refresh status"
+          }
+        },
+        "budget": {
+          "budget": {
+            "lblcf8a4d": "budget name",
+            "lbl664f3d": "Please enter a budget name",
+            "lbleb5d71": "fiscal year",
+            "lblbad322": "Please select a fiscal year",
+            "lbl7a3c49": "Accounting account",
+            "lbleb61ae": "Please select accounting account",
+            "lbl04047b": "cost center",
+            "lbl7386a8": "Please select a cost center",
+            "lbl5e3742": "Amount used",
+            "lbl726771": "Remaining amount"
+          },
+          "list": {
+            "lbl6818c0": "draft",
+            "lbld0fcd0": "Approved",
+            "lbl2f90d1": "Usage rate",
+            "lblee1e68": "Details",
+            "lbl0cb75d": "Approval",
+            "lbl781468": "turn down"
+          }
+        },
+        "chartofaccount": {
+          "chartOfAccount": {
+            "lblcdf047": "Advanced subjects",
+            "lblde7af8": "Please select the superior subject (leave the root subject blank)",
+            "lblc6b476": "Subject code",
+            "lbla3679d": "Please enter the subject code, such as 1001",
+            "lbl56c6f5": "Subject name",
+            "lbl94bc83": "Please enter the subject name",
+            "lbl1cb23c": "root type",
+            "lbl02c934": "Please select root type",
+            "lbld96fb2": "assets",
+            "lbl24d6df": "Liabilities",
+            "lbl427e5c": "common",
+            "lblc786f5": "rights and interests",
+            "lblb098e2": "cost",
+            "lble75ab1": "profit and loss",
+            "lbla435f1": "Balance direction",
+            "lblcd2dd6": "Whether the account group"
+          },
+          "list": {
+            "lbl9e6045": "Please enter the subject code",
+            "lbl4d86fa": "expand/collapse",
+            "lbl98c70a": "subject group",
+            "lblc12194": "Add sub-account"
+          }
+        },
+        "closing": {
+          "list": {
+            "lbl9f27e7": "accounting period",
+            "lblec1d8c": "Please select accounting period",
+            "lbl6eb59a": "Carrying forward at the end of the execution period",
+            "lbl29f95a": "Carry forward range",
+            "lblbc4c9b": "target account",
+            "lblfed290": "Generate credentials",
+            "lblf08f39": "Prerequisites",
+            "closingResultSuccess": "closingResult.success ? 'Carryover successful' : 'Carryover failed'",
+            "lbl498c6b": "View generated credentials >>"
+          }
+        },
+        "costcenter": {
+          "costCenter": {
+            "lbl747fd4": "superior center",
+            "lblbb4307": "Please select the parent cost center"
+          }
+        },
+        "currency": {
+          "currency": {
+            "lblf61379": "Source currency",
+            "uSDEURJPY": "Such as USD, EUR, JPY",
+            "lbl0f1fe5": "Target currency",
+            "cNY": "Such as CNY",
+            "lbla4bf2f": "exchange rate",
+            "lbla9a1b0": "Please enter exchange rate",
+            "lbledffd6": "Please select an effective date"
+          },
+          "list": {
+            "uSD": "Such as USD"
+          }
+        },
+        "dimension": {
+          "dimension": {
+            "lblddd321": "Dimension name",
+            "lbl8fbaff": "Such as: project, department, product line",
+            "lbl714dfb": "Dimension encoding",
+            "projectDepartment": "Such as: project, department",
+            "lble55188": "deactivate"
+          },
+          "dimensionValue": {
+            "lbl8a4eb0": "value name",
+            "lblca2c40": "Please enter a value name",
+            "lbl2949d3": "value encoding",
+            "lbla68d17": "Please enter value code"
+          },
+          "list": {
+            "lbl8b374d": "Add new dimension",
+            "lblc0f632": "Dimension value management",
+            "lbl3b9855": "new value"
+          }
+        },
+        "financebook": {
+          "financeBook": {
+            "lbl0397d7": "Account book name",
+            "lbl4450e3": "Such as: statutory account books, management account books",
+            "lbl54dc38": "describe",
+            "lblf9fb8d": "Please enter the account description"
+          }
+        },
+        "fiscalyear": {
+          "fiscalYear": {
+            "lbl9a124e": "name of the year",
+            "fY2025": "Please enter the year name, such as FY2025",
+            "lblff912a": "Please select a start date",
+            "lbldaec99": "Please select an end date"
+          },
+          "list": {
+            "lblad0390": "Please enter year name",
+            "lbl6bcb96": "Period name"
+          }
+        },
+        "glentry": {
+          "list": {
+            "lbl29a614": "suject",
+            "lbl57c0b6": "Please select a subject",
+            "lbl8b55f1": "Accounting voucher",
+            "lbl6a4b6f": "bank transfer",
+            "lbl085d40": "Posting date",
+            "lbl21ae45": "Voucher number",
+            "lblc1b4e4": "summary",
+            "lblfd1c60": "Debit amount",
+            "lbl9c9a9c": "Credit amount"
+          }
+        },
+        "journal": {
+          "journalEntry": {
+            "lbl0d619f": "Payment voucher",
+            "lbld8f190": "payment voucher",
+            "lbl1c8148": "Transfer voucher",
+            "lbl110340": "debit note",
+            "lbl221228": "credit memo",
+            "lblce5ed1": "Accounting date",
+            "lbl00c5f1": "Select billing date",
+            "lbl4b70a9": "Maker",
+            "lbl94e8f0": "Please select the producer",
+            "lbl9eefe6": "Add row",
+            "lbl261378": "Select subjects",
+            "lblc63e1c": "Total debits",
+            "lbl4aac33": "total credit",
+            "lblb67b44": "difference"
+          },
+          "list": {
+            "lbl7dd6bb": "Please enter the voucher number",
+            "lblc292fc": "Not reviewed",
+            "lbl8682dd": "Reviewed",
+            "lbledce37": "Batch delete",
+            "lbl8de62b": "reviewer",
+            "lbl5e5a0d": "review",
+            "lblcaca3b": "Anti-censorship"
+          }
+        },
+        "opening": {
+          "list": {
+            "lbld489d4": "The opening balance is used to import historical account balances when the system goes online. After importing, the billing voucher will be generated and written into the general ledger. Make sure the total debits equal the total credits.",
+            "lbl3ccd06": "Account type",
+            "lbl51d583": "Import opening balance"
+          }
+        },
+        "payment": {
+          "financePayment": {
+            "lbl3f87a0": "Payment order number",
+            "lbldb69d3": "payment time",
+            "lbl7e35d3": "Select payment time",
+            "lbl9eb0f0": "supplier",
+            "lble8d5df": "Please select a supplier",
+            "lblb17a0d": "financial staff",
+            "lblc1297d": "Please select financial personnel",
+            "lblc0df82": "Purchase warehousing and return orders",
+            "lbl9ca08a": "Please select a settlement account",
+            "lbl376e57": "Total payment",
+            "lblabdb4c": "Discount amount",
+            "lbl91dda6": "Please enter the discount amount",
+            "lbldb1731": "actual payment"
+          },
+          "components": {
+            "financePaymentItem": {
+              "lbl919b68": "Purchase document number",
+              "lbl43584d": "Amount payable",
+              "lbl161fa6": "Amount paid",
+              "lbldf7a4f": "This payment",
+              "lbl124d9d": "+ Add purchase receipt order",
+              "lblb930c3": "+ Add purchase return form"
+            }
+          },
+          "list": {
+            "lbl19f789": "Counter-approval"
+          }
+        },
+        "receipt": {
+          "financeReceipt": {
+            "lbl5bbe69": "Payment receipt number",
+            "lbl172efa": "Collection time",
+            "lblc2885b": "Select payment time",
+            "lbld54167": "Collection account",
+            "lbl57f319": "Total receipts",
+            "lblc569a7": "actual payment"
+          },
+          "components": {
+            "financeReceiptItem": {
+              "lbl3f142d": "Sales document number",
+              "lblf70a75": "This collection",
+              "lblbe99d8": "+ Add sales issue order",
+              "lbldb020c": "+ Add sales return form"
+            }
+          }
+        },
+        "report": {
+          "list": {
+            "lbl77f0b7": "expiration date",
+            "lblda81a6": "Account balance sheet",
+            "lbl881cab": "Debit balance",
+            "lble01706": "Credit amount",
+            "lbl55073e": "balance",
+            "lbl531f32": "direction",
+            "lbld87823": "trial balance",
+            "lbl611209": "Opening balance",
+            "lbl8c59d9": "debit",
+            "lbl0bf279": "lender",
+            "lbl1c3f65": "Amount incurred this period",
+            "lbldcf3a7": "Ending balance",
+            "lbl140686": "Total debits at the end of the period",
+            "lbldda2fe": "Total credits at the end of the period",
+            "lblb3e0e5": "Debit and credit balance",
+            "lbl9a32d1": "income statement",
+            "lbl0039bd": "Amount of current period",
+            "lblc404d3": "Total operating income",
+            "lblcaa1ee": "Total operating costs",
+            "lbl0170e3": "Total expenses during the period",
+            "lblf4d90a": "operating profit",
+            "lbl6f97ca": "total profit",
+            "lblb3a316": "net profit",
+            "lbl86e61d": "balance sheet",
+            "lblba0cb6": "cash flow statement",
+            "lbl6e6b89": "project",
+            "lblf7c0d1": "Net increase in cash",
+            "lbl4c515c": "Opening cash balance",
+            "lblc2e8dc": "Closing cash balance",
+            "lbl753421": "Aging of accounts receivable",
+            "lbl045f37": "0-30 days",
+            "lbl2681dc": "31-60 days",
+            "lblef1c87": "61-90 days",
+            "lbl52710e": "More than 90 days",
+            "lbl4a7eee": "Aging of accounts payable"
+          }
+        },
+        "tax": {
+          "taxTemplate": {
+            "lbl11d06d": "Template name",
+            "lblfca000": "For example: VAT 13%",
+            "lbl476175": "tax rate(%)",
+            "lbl6f3546": "Such as 13",
+            "lbl6c7235": "type",
+            "lbl7b7801": "Please select type",
+            "lblb7e2ce": "Output tax",
+            "lblf5544c": "input tax",
+            "lbld2e6d9": "tax account",
+            "lbl893fc0": "Please select a tax account"
+          },
+          "list": {
+            "lbl6ad493": "tax rate"
+          }
+        }
+      },
+      "purchase": {
+        "order": {
+          "components": {
+            "purchaseOrderItem": {
+              "lblb7aab1": "in stock",
+              "lblb48323": "Product unit price",
+              "lbl9c680a": "tax rate(%)",
+              "lbl53ed62": "tax",
+              "lbl6d440c": "Total tax amount",
+              "lbl6a37cb": "+ Add purchasing products"
+            }
+          }
+        },
+        "return": {
+          "components": {
+            "purchaseReturnRefundEnableList": {
+              "lbl4b46d2": "Select Purchase Returns (only showings are refundable)",
+              "lble7e484": "Return order number",
+              "lbl1d6895": "Please enter the return order number",
+              "lbl3e81f0": "Return time",
+              "lbl5856fa": "product information",
+              "lbl144b37": "Amount due to be refunded",
+              "lblb42850": "Amount refunded",
+              "lble95a48": "Unrefunded amount"
+            }
+          }
+        }
+      },
+      "sale": {
+        "deliveryConfirmation": {
+          "list": {
+            "lblafbc1c": "Awaiting signature",
+            "lblb94d24": "Signed for",
+            "lblc93332": "Receipt order number",
+            "iD": "Outbound order ID",
+            "iD2": "Customer ID",
+            "lbl80f837": "Signing method",
+            "lbl5b951a": "Recipient",
+            "lblb5ca59": "Signing time",
+            "lbl213085": "Account period days",
+            "lble836eb": "receivable date",
+            "lbl64fa71": "Confirm on behalf of",
+            "lbl0085e5": "Copy the receipt link",
+            "lbldfa6ab": "Signature confirmation details",
+            "lbl652e02": "Recipient's phone number",
+            "lblc1c66b": "Signing token"
+          }
+        },
+        "productPrice": {
+          "productPrice": {
+            "lbl008509": "price type",
+            "lblb9169d": "ex-factory price",
+            "lbl7a346d": "total cost",
+            "lbl47ca96": "Save cost",
+            "lbl16bba2": "market price",
+            "lbl1ad4a0": "Hospital direct selling price",
+            "lbl512490": "Reserve price"
+          }
+        }
+      },
+      "stock": {
+        "check": {
+          "stockCheck": {
+            "lblacef81": "Inventory order number",
+            "lbl7e81ab": "Inventory time",
+            "lblc95dbe": "Select inventory time",
+            "lbl3316e6": "Take inventory of product list"
+          },
+          "components": {
+            "stockCheckItem": {
+              "lbl4dc8d1": "Warehouse name",
+              "lbl48fa8a": "Please select a warehouse name",
+              "lbl93538b": "book inventory",
+              "lblff3ca2": "actual inventory",
+              "lbl120521": "Profit and loss quantity",
+              "lbl58fc55": "total amount",
+              "lbl5b773c": "+ Add inventory products"
+            }
+          },
+          "list": {
+            "lbl2ea6fa": "Please enter the inventory order number",
+            "lbl4e1c50": "storehouse",
+            "lbl3bbb84": "Please select a warehouse",
+            "lbl49d551": "Please select the creator"
+          }
+        },
+        "in": {
+          "stockIn": {
+            "lbl7da274": "Warehouse order number",
+            "lblec8713": "Storage time",
+            "lblfbdf62": "Select storage time",
+            "lblc542aa": "Inbound product list"
+          },
+          "components": {
+            "stockInItem": {
+              "lbla5a54c": "Warehouse name",
+              "lblc00f82": "+ Add warehousing products"
+            }
+          },
+          "list": {
+            "lblb35c13": "Please enter the warehousing order number"
+          }
+        },
+        "move": {
+          "stockMove": {
+            "lbl8d919c": "dispatch order number",
+            "lble1d7e7": "Scheduling time",
+            "lbl642e5e": "Select scheduling time",
+            "lblc62f78": "Scheduling product list"
+          },
+          "components": {
+            "stockMoveItem": {
+              "lbl066b1a": "Transfer out warehouse",
+              "lblbc9d7b": "Please select to transfer the warehouse",
+              "lbl64557f": "Transfer to warehouse",
+              "lblb4af14": "Please choose to transfer to the warehouse",
+              "lbl98c675": "+ Add scheduling product"
+            }
+          },
+          "list": {
+            "lblade4bc": "Please enter the dispatch order number"
+          }
+        },
+        "out": {
+          "stockOut": {
+            "lbl7d2756": "Outbound order number",
+            "lbld1b039": "Delivery time",
+            "lbl4f2c79": "Select delivery time",
+            "lblf88201": "Outbound product list"
+          },
+          "components": {
+            "stockOutItem": {
+              "lbla8ed27": "+ Add outbound products"
+            }
+          },
+          "list": {
+            "lbld20c02": "Please enter the outbound order number",
+            "lbl9ed04a": "Please select for customers"
+          }
+        },
+        "record": {
+          "list": {
+            "lbl0628a7": "Business order number",
+            "lbl8e5799": "Please enter the business order number",
+            "lbl0e7d02": "Product classification",
+            "lbl7bf885": "Warehouse number",
+            "lbl0c839d": "Inbound and outbound order number",
+            "lbl7f91e6": "Inbound and outbound date",
+            "lbla0555c": "Inbound and outbound quantity",
+            "lbla10c3f": "Inventory",
+            "lbl8dfbbc": "operator"
+          }
+        },
+        "warehouse": {
+          "warehouse": {
+            "lbl233929": "Please enter the warehouse name",
+            "lbl0c4670": "Warehouse address",
+            "lbl511a89": "Please enter the warehouse address",
+            "lbl256522": "Warehouse status",
+            "lbl32d991": "Storage fee",
+            "kG": "Please enter the storage fee, unit: Yuan/day/KG",
+            "lbl26e499": "moving fee",
+            "lbl9e4cb4": "Please enter the transportation fee, unit: yuan",
+            "lbl47bfe8": "Please enter the person in charge"
+          },
+          "list": {
+            "lbl9923f9": "Please select warehouse status",
+            "lblbe14cb": "Is it the default"
+          }
+        }
+      }
+    } as Record<string, any>,
     product: {
       category: {
         name: 'Category Name',
@@ -3530,10 +4746,1124 @@ export default {
       saleStatistics: 'Sales Statistics',
       purchaseStatistics: 'Purchase Statistics',
       amount: 'Amount'
+    },
+    /** Quality */
+    quality: {
+      template: {
+        name: 'Template Name',
+        namePlaceholder: 'Please enter template name',
+        inspectionType: 'Inspection Type',
+        inspectionTypePlaceholder: 'Please select inspection type',
+        typeIncoming: 'Incoming Inspection',
+        typeProcess: 'Process Inspection',
+        typeFinished: 'Finished Inspection',
+        typeIQC: 'IQC Incoming',
+        typeOQC: 'OQC Outgoing',
+        product: 'Product',
+        productPlaceholder: 'Please select product',
+        relatedProduct: 'Related Product',
+        enabled: 'Enabled',
+        disabled: 'Disabled',
+        inspectionItems: 'Inspection Items',
+        addItem: 'Add Item',
+        index: 'No.',
+        itemName: 'Item Name',
+        standard: 'Standard',
+        method: 'Method',
+        isRequired: 'Required',
+        inspectionItemCount: 'Item Count',
+        confirm: 'Confirm',
+        cancel: 'Cancel',
+        form: {
+          nameRequired: 'Template name is required',
+          inspectionTypeRequired: 'Inspection type is required'
+        }
+      },
+      inspection: {
+        no: 'Inspection No.',
+        noPlaceholder: 'Please enter inspection number',
+        inspectionType: 'Inspection Type',
+        typeIQC: 'IQC Incoming',
+        typeOQC: 'OQC Outgoing',
+        typeProcess: 'Process Inspection',
+        result: 'Result',
+        resultPending: 'Pending',
+        resultPass: 'Pass',
+        resultFail: 'Fail',
+        resultConcession: 'Concession',
+        product: 'Product',
+        productPlaceholder: 'Please select product',
+        batchNo: 'Batch No.',
+        quantity: 'Quantity',
+        sampleQuantity: 'Sample Qty',
+        inspectionDate: 'Inspection Date',
+        inspectionDatePlaceholder: 'Select date',
+        template: 'Template',
+        templatePlaceholder: 'Please select template',
+        batch: 'Batch',
+        batchPlaceholder: 'Please enter batch ID',
+        inspectionDetail: 'Inspection Detail',
+        item: 'Item',
+        actualValue: 'Actual Value',
+        itemResult: 'Result',
+        itemPass: 'Pass',
+        itemFail: 'Fail',
+        confirm: 'Confirm',
+        cancel: 'Cancel',
+        form: {
+          inspectionTypeRequired: 'Inspection type is required',
+          productRequired: 'Product is required',
+          quantityRequired: 'Quantity is required',
+          inspectionDateRequired: 'Inspection date is required'
+        }
+      }
+    },
+    /** Stock Batch */
+    stockBatch: {
+      batchNo: 'Batch No.',
+      batchNoPlaceholder: 'Please enter batch number',
+      productName: 'Product Name',
+      productNamePlaceholder: 'Please enter product name',
+      product: 'Product',
+      productPlaceholder: 'Please select product',
+      batchStatus: 'Batch Status',
+      batchStatusPlaceholder: 'Please select batch status',
+      statusNormal: 'Normal',
+      statusLocked: 'Locked',
+      statusDepleted: 'Depleted',
+      manufactureDate: 'Manufacture Date',
+      manufactureDatePlaceholder: 'Please select manufacture date',
+      expiryDate: 'Expiry Date',
+      expiryDatePlaceholder: 'Please select expiry date',
+      totalCount: 'Total Count',
+      totalCountPlaceholder: 'Please enter total count',
+      remainCount: 'Remaining',
+      remainCountPlaceholder: 'Defaults to total count',
+      supplier: 'Supplier',
+      supplierPlaceholder: 'Please select supplier',
+      autoGenerate: 'Auto Generate',
+      lock: 'Lock',
+      unlock: 'Unlock',
+      confirmLock: 'Are you sure to lock this batch? It cannot be shipped after locking.',
+      lockSuccess: 'Locked successfully',
+      confirmUnlock: 'Are you sure to unlock this batch?',
+      unlockSuccess: 'Unlocked successfully',
+      generateFailed: 'Failed to generate batch number',
+      exportFileName: 'ProductBatch.xls',
+      confirm: 'Confirm',
+      cancel: 'Cancel',
+      form: {
+        batchNoRequired: 'Batch number is required',
+        productRequired: 'Product is required',
+        manufactureDateRequired: 'Manufacture date is required',
+        expiryDateRequired: 'Expiry date is required',
+        totalCountRequired: 'Total count is required',
+        statusRequired: 'Batch status is required'
+      }
+    },
+    /** Stock Location */
+    stockLocation: {
+      name: 'Location Name',
+      namePlaceholder: 'Please enter location name',
+      warehouse: 'Warehouse',
+      warehousePlaceholder: 'Please select warehouse',
+      locationCode: 'Location Code',
+      locationCodePlaceholder: 'Please enter location code',
+      locationName: 'Location Name',
+      locationNamePlaceholder: 'Please enter location name',
+      belongWarehouse: 'Warehouse',
+      areaCode: 'Area Code',
+      areaCodePlaceholder: 'Please enter area code',
+      area: 'Area',
+      shelfCode: 'Shelf Code',
+      shelf: 'Shelf',
+      level: 'Level',
+      temperatureType: 'Temperature',
+      temperatureTypePlaceholder: 'Please select temperature type',
+      tempNormal: 'Normal',
+      tempCool: 'Cool',
+      tempCold: 'Cold',
+      tempFrozen: 'Frozen',
+      maxCapacity: 'Max Capacity',
+      maxCapacityPlaceholder: 'Please enter max capacity',
+      usedCapacity: 'Used',
+      enabled: 'Enabled',
+      disabled: 'Disabled',
+      exportFileName: 'WarehouseLocation.xls',
+      confirm: 'Confirm',
+      cancel: 'Cancel',
+      form: {
+        warehouseRequired: 'Warehouse is required',
+        locationCodeRequired: 'Location code is required',
+        locationNameRequired: 'Location name is required',
+        temperatureRequired: 'Temperature type is required',
+        statusRequired: 'Status is required'
+      }
+    },
+    /** Invoice */
+    invoice: {
+      invoiceNo: 'Invoice No.',
+      invoiceNoPlaceholder: 'Please enter invoice number',
+      invoiceType: 'Invoice Type',
+      invoiceTypePlaceholder: 'Please select invoice type',
+      typeSales: 'Sales Invoice',
+      typePurchase: 'Purchase Invoice',
+      typeExpense: 'Expense Invoice',
+      invoiceNumber: 'Invoice Number',
+      invoiceNumberPlaceholder: 'Please enter invoice number',
+      invoiceCode: 'Invoice Code',
+      invoiceCodePlaceholder: 'Please enter invoice code',
+      invoiceDate: 'Invoice Date',
+      invoiceDatePlaceholder: 'Select invoice date',
+      startDate: 'Start Date',
+      endDate: 'End Date',
+      buyerName: 'Buyer Name',
+      buyerNamePlaceholder: 'Please enter buyer name',
+      buyerTaxNo: 'Buyer Tax No.',
+      buyerTaxNoPlaceholder: 'Please enter buyer tax number',
+      sellerName: 'Seller Name',
+      sellerNamePlaceholder: 'Please enter seller name',
+      sellerTaxNo: 'Seller Tax No.',
+      sellerTaxNoPlaceholder: 'Please enter seller tax number',
+      totalAmount: 'Total Amount',
+      taxAmount: 'Tax Amount',
+      taxExclusiveAmount: 'Tax-exclusive Amount',
+      taxRate: 'Tax Rate(%)',
+      statusPending: 'Pending',
+      statusVerified: 'Verified',
+      statusVoided: 'Voided',
+      detail: 'Detail',
+      verify: 'Verify',
+      void: 'Void',
+      confirmVerify: 'Are you sure to verify this invoice?',
+      verifySuccess: 'Verified successfully',
+      confirmVoid: 'Are you sure to void this invoice? This cannot be undone.',
+      voidSuccess: 'Voided',
+      createTitle: 'Create Invoice',
+      editTitle: 'Edit Invoice',
+      detailTitle: 'Invoice Detail',
+      confirm: 'Confirm',
+      cancel: 'Cancel',
+      form: {
+        invoiceTypeRequired: 'Please select invoice type',
+        invoiceNumberRequired: 'Please enter invoice number'
+      }
+    },
+    /** Invoice Apply */
+    invoiceApply: {
+      submitApproval: 'Submit for approval',
+      submitSuccess: 'Submitted successfully',
+      confirmSubmitApproval: 'Submit this application for approval?',
+      applyNo: 'Apply No.',
+      applyNoPlaceholder: 'Please enter apply number',
+      applyType: 'Apply Type',
+      applyTypePlaceholder: 'Please select apply type',
+      typeSalesInvoice: 'Sales Invoice',
+      typeInputCertification: 'Input Certification',
+      invoiceTitle: 'Invoice Title',
+      invoiceTitlePlaceholder: 'Please enter invoice title',
+      taxNo: 'Tax No.',
+      taxNoPlaceholder: 'Please enter tax number',
+      applyAmount: 'Apply Amount',
+      applyDate: 'Apply Date',
+      applyDatePlaceholder: 'Select date',
+      statusPending: 'Pending',
+      statusApproved: 'Approved',
+      statusRejected: 'Rejected',
+      detail: 'Detail',
+      submit: 'Submit for Approval',
+      approve: 'Approve',
+      reject: 'Reject',
+      confirmApprove: 'Are you sure to approve this invoice apply?',
+      confirmReject: 'Are you sure to reject this invoice apply?',
+      confirmSubmit: 'Submit this request for approval?',
+      submitSuccess: 'Submitted successfully',
+      approveSuccess: 'Approved',
+      rejectSuccess: 'Rejected',
+      createTitle: 'Create Invoice Apply',
+      editTitle: 'Edit Invoice Apply',
+      detailTitle: 'Invoice Apply Detail',
+      confirm: 'Confirm',
+      cancel: 'Cancel',
+      form: {
+        applyTypeRequired: 'Please select apply type',
+        invoiceTitleRequired: 'Please enter invoice title',
+        applyAmountRequired: 'Please enter apply amount'
+      }
+    },
+    /** Product Price */
+    productPrice: {
+      productName: 'Product Name',
+      productNamePlaceholder: 'Please enter product name',
+      product: 'Product',
+      productPlaceholder: 'Please select product',
+      priceType: 'Price Type',
+      priceTypePlaceholder: 'Please select',
+      typeFactory: 'Factory Price',
+      typeGeneral: 'General Agent',
+      typeProvince: 'Province Agent',
+      typeCity: 'City Agent',
+      typeHospital: 'Hospital Direct',
+      price: 'Price',
+      floorPrice: 'Floor Price',
+      enabled: 'Enabled',
+      disabled: 'Disabled',
+      confirm: 'Confirm',
+      cancel: 'Cancel',
+      form: {
+        productRequired: 'Product is required',
+        priceTypeRequired: 'Price type is required',
+        priceRequired: 'Price is required'
+      }
+    },
+    /** Delivery Confirmation */
+    deliveryConfirmation: {
+      orderNo: 'Order No.',
+      orderNoPlaceholder: 'Please enter order number',
+      confirmationNo: 'Confirmation No.',
+      saleOutId: 'Outbound ID',
+      customerId: 'Customer ID',
+      confirmMethod: 'Confirm Method',
+      methodH5: 'H5 Confirm',
+      methodSales: 'Sales Confirm',
+      signerName: 'Signer',
+      confirmTime: 'Confirm Time',
+      creditTermDays: 'Credit Days',
+      dueDate: 'Due Date',
+      statusPending: 'Pending',
+      statusConfirmed: 'Confirmed',
+      statusExpired: 'Expired',
+      detail: 'Detail',
+      salesConfirm: 'Sales Confirm',
+      copyLink: 'Copy Link',
+      detailTitle: 'Delivery Confirmation Detail',
+      signerPhone: 'Signer Phone',
+      confirmationToken: 'Confirmation Token',
+      salesConfirmTitle: 'Sales Confirmation',
+      signerNamePrompt: 'Please enter signer name',
+      confirmButton: 'Confirm',
+      cancelButton: 'Cancel',
+      signerNameRequired: 'Signer name is required',
+      confirmSuccess: 'Confirmed successfully',
+      linkCopied: 'Link copied to clipboard'
     }
   },
   /** CRM module */
   crm: {
+    ui: {
+      "backlog": {
+        "components": {
+          "clueFollowList": {
+            "lblabcea7": "clue name",
+            "lbl39bf02": "source of clues",
+            "lblad0911": "cell phone",
+            "lbl6b629f": "Telephone",
+            "lbl27bcf6": "Mail",
+            "lbld7970f": "address",
+            "lblef2d17": "Customer industry",
+            "lbl08b846": "Customer level",
+            "lbleb13a1": "Next contact time",
+            "lbl1480e3": "Remark",
+            "lbl620a2f": "Last follow up time",
+            "lbl4f9ac4": "Last follow up record",
+            "lbl383f36": "person in charge",
+            "lbl76c0bf": "Department",
+            "lblea88c9": "Update time",
+            "lbld1deae": "Creator"
+          },
+          "contractAuditList": {
+            "lblba978a": "contract status",
+            "lbl41733b": "Contract number",
+            "lblf277a7": "Contract name",
+            "lbld410f4": "Customer name",
+            "lbl92481d": "Opportunity name",
+            "lblc195a6": "Contract amount (yuan)",
+            "lblaecead": "Order time",
+            "lbl62cf43": "Contract start time",
+            "lbl71fe63": "Contract end time",
+            "lbl405e0f": "Customer Contractor",
+            "lbl34c1ac": "Company signee",
+            "lbl50e995": "Refunded amount (yuan)",
+            "lbl6a6dc1": "Amount not returned (yuan)",
+            "lblb3d372": "View approvals"
+          },
+          "contractRemindList": {
+            "lblb3babb": "Expiration status"
+          },
+          "customerFollowList": {
+            "lblcdaa73": "Customer source",
+            "lbl37eafb": "locked status",
+            "lbl0dd711": "Transaction status",
+            "lbledf48b": "Number of days until entering the high seas"
+          },
+          "customerPutPoolRemindList": {
+            "lblf5aef4": "Belong"
+          },
+          "receivableAuditList": {
+            "lbl60f8aa": "Payment number",
+            "lbl25038c": "Payment date",
+            "lbld15f78": "Refund amount (yuan)",
+            "lbl9ca04c": "Payment method",
+            "lbl093124": "Payment status"
+          },
+          "receivablePlanRemindList": {
+            "lbl72a58a": "Period",
+            "lbl48ef20": "Planned repayment amount (yuan)",
+            "lbl8bd354": "Planned repayment date",
+            "lblf0abc1": "Reminder a few days in advance",
+            "lbl4935d2": "reminder date",
+            "lbl2beb35": "Actual refund amount (yuan)",
+            "lbl9412c0": "Actual payment date",
+            "lbl0d4daa": "Create a chargeback"
+          }
+        }
+      },
+      "business": {
+        "business": {
+          "lbl412f28": "Please enter the opportunity name",
+          "lbl882e62": "Enter name, account number or mobile phone number to search",
+          "lbl05d6ee": "Please select a customer",
+          "lbldbd11d": "Opportunity status group",
+          "lblc742fa": "Please select an opportunity status group",
+          "lbl6c11ee": "Estimated closing date",
+          "lblb72351": "Select expected closing date",
+          "lbl09d957": "Please enter remarks",
+          "lbl6854a1": "product list",
+          "lblbec29a": "Total product amount",
+          "lbld166c1": "Whole order discount (%)",
+          "lbl03bd64": "Please enter the entire order discount",
+          "lbl100b30": "Amount after discount",
+          "lbl4ce2b8": "Please enter the opportunity amount"
+        },
+        "businessUpdateStatus": {
+          "lble80155": "Change opportunity status",
+          "lbl0f9a46": "business opportunity stage",
+          "lblc35646": "Please select the opportunity stage",
+          "itemNameItemPercent": "item.name + '(Win rate: ' + item.percent + '%)'"
+        },
+        "components": {
+          "businessList": {
+            "lbl88abe0": "Create business opportunities",
+            "lblaa56fb": "association",
+            "lbl39280f": "Disassociate",
+            "lbl48ff35": "Business opportunity amount",
+            "lblacee66": "Business opportunity group"
+          },
+          "businessListModal": {
+            "lbl721e7a": "Related business opportunities"
+          },
+          "businessProduct": {
+            "lblc92cbd": "serial number",
+            "lblac7995": "Product name",
+            "lbld3d1d4": "Please select product",
+            "lbl5310cb": "barcode",
+            "lblc8c712": "unit",
+            "lbl3cd13e": "Price (yuan)",
+            "lbl12e329": "Selling price (yuan)",
+            "lbl893190": "quantity",
+            "lblbf71cb": "total",
+            "lblbac964": "+ add product"
+          }
+        },
+        "detail": {
+          "businessDetailsHeader": {
+            "lble0c1c5": "Amount of business opportunity (yuan)"
+          },
+          "businessDetailsInfo": {
+            "lbl2d9f4f": "Opportunity name"
+          },
+          "businessProductList": {
+            "lbl13c998": "Product barcode",
+            "lblf4b9b2": "product unit",
+            "lbl1a0368": "Product price (yuan)",
+            "lbld7897d": "Opportunity price (yuan)",
+            "lbl6cf4a7": "Total amount (yuan)"
+          },
+          "list": {
+            "lblae11b9": "transfer",
+            "lbl16f529": "Follow up records",
+            "lbl558407": "Details",
+            "lblbd4bc1": "Contact person",
+            "lbl8552a9": "product",
+            "lbl4d4088": "contract",
+            "lbl877cd2": "Operation log",
+            "lbl251fdd": "team member"
+          }
+        },
+        "status": {
+          "businessStatus": {
+            "lbl11b180": "Status group name",
+            "lble6a696": "Please enter status group name",
+            "lbl5f4508": "Application department",
+            "lblefba14": "Please select the department you belong to",
+            "lbl2eb060": "Stage settings",
+            "lbl9faad0": "stage",
+            "lbl62b1b2": "Stage name",
+            "lbl87765b": "Please enter a status name",
+            "lbl144ab6": "Winning rate (%)",
+            "lbld172b8": "Please enter the win rate",
+            "lbl1ce210": "Add to"
+          }
+        }
+      },
+      "clue": {
+        "clue": {
+          "lbl53c25f": "Please enter a lead name",
+          "lbl47c0fa": "Please select customer source",
+          "lblcb2565": "Please enter mobile phone",
+          "lbl7fb384": "Please enter phone number",
+          "lbl24deb8": "Please enter your email",
+          "lbl6df395": "WeChat",
+          "lbl083ddf": "Please enter WeChat",
+          "qQ": "Please enter QQ",
+          "lbl87f104": "Please select customer industry",
+          "lblf85fc1": "Please select customer level",
+          "lbl54a71d": "Please select a city",
+          "lbl453d43": "Detailed address",
+          "lbl990bd9": "Please enter detailed address",
+          "lbla71283": "Select next contact time"
+        },
+        "detail": {
+          "list": {
+            "lbl86e08b": "Convert to customer",
+            "lbl32d59f": "Converted customers",
+            "lblf813d5": "Basic information"
+          }
+        }
+      },
+      "compliance": {
+        "adverseEvent": {
+          "adverseEvent": {
+            "lblbb9ed7": "event number",
+            "lblfd6607": "Please enter event number",
+            "lbl034a3d": "Batch number",
+            "lbl26f8c1": "Please enter the batch number",
+            "lbl497abb": "Source type",
+            "lbl7beb54": "Please select source type",
+            "lbl6a62cc": "dealer",
+            "lblb73412": "Hospital",
+            "lble4778a": "Severity",
+            "lbl7deb77": "event description",
+            "lblc99cd8": "Please enter event description",
+            "lblabb829": "trigger recall",
+            "lbl4cfd80": "Report status",
+            "lbl7e32e8": "Not reported",
+            "lbl6da2c4": "Reported",
+            "lbl1a3523": "Feedback received"
+          },
+          "list": {
+            "lblccbc0d": "generally",
+            "lblc6f5a4": "serious",
+            "lblf188a6": "critical",
+            "lblbe0724": "Submit for approval"
+          }
+        },
+        "dealerQualification": {
+          "dealerQualification": {
+            "lbl99b926": "Please select a dealer",
+            "lbl72fd7d": "Qualification type",
+            "lblf4f974": "Qualification number",
+            "lbl8cf36b": "Please enter the qualification number",
+            "lble72c3f": "Validity begins",
+            "lbl3384cc": "Validity expires",
+            "lblf0e03b": "Qualification documents",
+            "lbl6734a1": "Please enter the qualification file address"
+          },
+          "list": {
+            "lbl94b03b": "business license",
+            "lblcb6dcd": "business license",
+            "gSP": "GSP certificate",
+            "lbl77df58": "Please select a status",
+            "lbl5d382a": "efficient",
+            "lbl5311e5": "Expires soon",
+            "lbl374f76": "Expired",
+            "lbl60c095": "Validity period"
+          }
+        },
+        "registrationCert": {
+          "registrationCert": {
+            "lbl9ba13c": "Registration certificate number",
+            "lbl31dc9d": "Please enter the registration certificate number",
+            "lbl566020": "Registration certificate name",
+            "lbl82ddf2": "Please enter the registration certificate name",
+            "lbl14cb93": "Device classification",
+            "lbl044dea": "Registrant",
+            "lbld5dbab": "Please enter the registrant/filer",
+            "lbl390ed7": "Manufacturing company",
+            "lblfa7eb5": "Please enter the production company",
+            "lblf9e0be": "Scope of application",
+            "lblf29673": "Please enter the product scope of application",
+            "lbl6afe19": "certificate file",
+            "lbl7bdeca": "Please enter the certificate file address"
+          }
+        },
+        "udiTrace": {
+          "udiTrace": {
+            "uDI": "UDI code",
+            "uDI2": "Please enter UDI code",
+            "lblf14c81": "serial number",
+            "lbl7702d3": "Please enter serial number",
+            "lbl8bb647": "Traceability status",
+            "lbl868853": "In library",
+            "lbl55c91e": "Out of stock",
+            "lbl0fd4f6": "Already arrived at the hospital",
+            "lblb98aad": "Recalled",
+            "lble19406": "Production date",
+            "lbl470096": "Valid until"
+          }
+        }
+      },
+      "contract": {
+        "contract": {
+          "lbla47d06": "Automatically generated when saving",
+          "lbla47f1e": "Please enter the contract name",
+          "lbl951876": "Order date",
+          "lbl1352b4": "Select order date",
+          "lbl8af6eb": "start time",
+          "lbl22a22d": "Select start time",
+          "lbl9f49ab": "end time",
+          "lbla97efd": "Select end time",
+          "lbl24dbc5": "save"
+        },
+        "components": {
+          "contractList": {
+            "lbl53602d": "Create contract"
+          }
+        },
+        "detail": {
+          "contractDetailsHeader": {
+            "lbl09b975": "Refund amount (yuan)"
+          },
+          "contractDetailsInfo": {
+            "lbl82721f": "Electronic signature status",
+            "lbl83720d": "sign documents"
+          },
+          "contractProductList": {
+            "lblfeb04e": "Contract price (yuan)"
+          },
+          "list": {
+            "lbl7f3dfa": "Refund"
+          }
+        }
+      },
+      "dealer": {
+        "pricePolicy": {
+          "pricePolicy": {
+            "lbl506566": "supply price",
+            "lbl94a2dc": "Rebate ratio (%)",
+            "lblf8ef29": "Effective date",
+            "lbla4dfd8": "Expiration date"
+          }
+        },
+        "projectFiling": {
+          "projectFiling": {
+            "lbldaa982": "target hospital",
+            "lblbc5c21": "Please select the target hospital",
+            "lbl2efda1": "Registration number",
+            "lblc6f444": "Please enter the registration number",
+            "lbl58358e": "Protection period expires"
+          },
+          "list": {
+            "lblc60256": "Pending trial",
+            "lbl9650f8": "Passed",
+            "lble4d672": "Dismissed"
+          }
+        }
+      },
+      "doctor": {
+        "doctor": {
+          "lbl1137f4": "Belonging to customers",
+          "lbl02345b": "Department",
+          "lbl6402ee": "Please select a department",
+          "lblabb748": "Doctor's name",
+          "lbl270184": "Please enter physician name",
+          "lbl7e19da": "job title",
+          "lblf75c9e": "Please enter job title",
+          "lbl93b8a1": "Professional direction",
+          "lbl412624": "Please enter professional direction",
+          "kOL": "KOL level",
+          "lbl50f51f": "National level",
+          "lbl462120": "provincial",
+          "lblf6a93e": "regional level",
+          "lbl072d45": "ordinary",
+          "lblc911b2": "Training certification",
+          "lbl91f063": "academic information",
+          "lbled3031": "Please enter academic information"
+        },
+        "list": {
+          "lbl870601": "client",
+          "kOL": "Please select KOL level"
+        }
+      },
+      "followup": {
+        "components": {
+          "followUpRecordBusiness": {
+            "lbl2c005e": "Remove"
+          },
+          "followUpRecordContact": {
+            "lbl2616b1": "Name",
+            "lblc5e891": "Phone number",
+            "lbl2e50a1": "Position",
+            "lbl6f5050": "Immediate superior",
+            "lbl6162d7": "Is it a key decision maker?"
+          }
+        },
+        "list": {
+          "lbl4c53e6": "Write a follow-up",
+          "lblbf9afe": "Follow up person",
+          "lbl0fc8d0": "Follow up type",
+          "lbl4d91c6": "Follow up content",
+          "lbla62ea1": "picture",
+          "lblfe6c41": "appendix",
+          "lbl1973d3": "Associated contacts"
+        }
+      },
+      "incentive": {
+        "commission": {
+          "list": {
+            "lblf85de5": "staff",
+            "lbl29d975": "Account period",
+            "lbl0b0a5b": "Such as 2026-03",
+            "lbl077d3f": "Basic amount",
+            "lbl57b029": "Commission amount",
+            "lbl15e697": "Review status"
+          }
+        },
+        "commissionRecord": {
+          "commissionRecord": {
+            "lblf67531": "period value",
+            "lbl809ab4": "Such as 2026-03",
+            "lbl443e76": "Commission rules",
+            "lblb49933": "Enter rule name to search",
+            "lblc8c968": "Base amount",
+            "lbl68002d": "Pending review",
+            "lblc849a9": "Under review",
+            "lbld1d17b": "Release status"
+          },
+          "list": {
+            "iD": "Employee ID",
+            "lblb12125": "cycle"
+          }
+        },
+        "commissionRule": {
+          "commissionRule": {
+            "lblbcb105": "Rule name",
+            "lblc40dc4": "Please enter a rule name",
+            "lbl2b9e84": "Cardinal type",
+            "lbl77d844": "ladder rule"
+          },
+          "list": {
+            "lblca3dd4": "enable",
+            "lblbe5a2e": "Disable"
+          }
+        },
+        "rebate": {
+          "list": {
+            "lbl07cbf2": "Enter dealer name",
+            "lbl75cb52": "Purchase amount",
+            "lblfb814b": "Rebate amount"
+          }
+        },
+        "rebatePolicy": {
+          "rebatePolicy": {
+            "lbla8957f": "Policy name",
+            "lble770e2": "Please enter a policy name",
+            "lbl0c3aa2": "Applicable dealers",
+            "lbl516c09": "Enter dealer name to search",
+            "lbl61dd35": "Dealer level",
+            "lblac7775": "Such as: gold medal, silver medal",
+            "lble967a1": "Rebate type"
+          },
+          "list": {
+            "lbl16e170": "Please enter",
+            "lbl8dde89": "year return",
+            "lbl35c914": "Season return",
+            "lbl6a0190": "Volume Award"
+          }
+        },
+        "rebateRecord": {
+          "rebateRecord": {
+            "lblab618a": "Rebate policy",
+            "lbl3cc90b": "Enter policy name to search",
+            "q1": "Such as 2026, 2026-Q1",
+            "lbl77f05c": "Settlement method"
+          },
+          "list": {
+            "iD": "Dealer ID"
+          }
+        },
+        "salesTarget": {
+          "salesTarget": {
+            "lbl38d0bf": "Dimension type",
+            "lbl806d7f": "company",
+            "lbl087555": "Region",
+            "lbl0c32a3": "personal",
+            "lblbb4031": "Enter department name to search (region)",
+            "lble1c5ee": "product line",
+            "lblc8f994": "all",
+            "oK": "OK mirror",
+            "lbl70b375": "care solution",
+            "lbl81ce34": "Period type",
+            "lbl6d25c6": "year",
+            "lble53588": "quarter",
+            "lbl1a7434": "monthly",
+            "q1202603": "Such as 2026, 2026-Q1, 2026-03",
+            "lbl472e3b": "target amount",
+            "lblcad41f": "actual amount",
+            "lbl5b9507": "Completion rate (%)"
+          },
+          "list": {
+            "lbl828c10": "completion rate"
+          }
+        }
+      },
+      "marketing": {
+        "academicEvent": {
+          "academicEvent": {
+            "lbl0286d1": "Activity name",
+            "lbl22e909": "Please enter event name",
+            "lbl7b74e3": "Activity type",
+            "lbl170a26": "National Annual Meeting",
+            "lbleab06f": "regional salon",
+            "lbl2a032b": "Department meeting",
+            "lbla2d117": "surgery demonstration",
+            "lbla3f4e5": "Place",
+            "lbl9002d9": "Please enter event location",
+            "lblf5f74c": "budget amount",
+            "lbl0a1c0f": "actual cost",
+            "lbld19e93": "In preparation",
+            "lbl72e48e": "in progress",
+            "lbl1328c8": "ended",
+            "lbldc95ee": "Canceled",
+            "lbldc3b96": "Add participants",
+            "lbl133888": "physician",
+            "lbl979c98": "Enter name to search",
+            "lbl9352de": "invitation status",
+            "lbld17311": "Invited",
+            "lbla67ad2": "Confirmed",
+            "lbl52c706": "Rejected"
+          },
+          "list": {
+            "lbl1e9cff": "To be started",
+            "lbl8f93d6": "start time ~ end time"
+          }
+        },
+        "demo": {
+          "list": {
+            "lbla40e57": "Try on number",
+            "lbl4ee600": "Please enter the trial number",
+            "lbld6617e": "Specifications",
+            "lbl104fa1": "Inventory location"
+          }
+        },
+        "demoStock": {
+          "demoStock": {
+            "lbl0d130b": "Enter product name to search",
+            "lbl735c00": "location type",
+            "lbl23dd9d": "Enter customer name to search"
+          },
+          "list": {
+            "lblf87a88": "Already deployed to the hospital",
+            "iD": "Product ID",
+            "iD2": "Hospital ID"
+          }
+        },
+        "training": {
+          "training": {
+            "lbld07382": "Training name",
+            "lbl306a9f": "Please enter the training course name",
+            "lbl18f123": "Training type",
+            "oK": "OK mirror fitting",
+            "rGP": "RGP fitting",
+            "lbl9ef3e4": "Nursing guidance",
+            "lbledf94a": "other",
+            "lbl88e6ff": "Please enter the training location",
+            "lbl02d392": "training cost",
+            "lble65b69": "Add students",
+            "lblfd8ad3": "Assessment results",
+            "lbl85bf9a": "Not referenced",
+            "lbl233255": "pass",
+            "lbl9e63a2": "failed",
+            "lble3f952": "grant qualifications",
+            "lblbe2e29": "Certification number"
+          },
+          "list": {
+            "lbl33cdad": "training time"
+          }
+        }
+      },
+      "permission": {
+        "components": {
+          "permissionList": {
+            "lbldd8e95": "Quit the team",
+            "lbl1a56c0": "department",
+            "lble908c2": "post",
+            "lble7f2d7": "Permission level",
+            "lblf4d3a4": "Join time"
+          },
+          "transfer": {
+            "lbl5c2c4d": "Choose a new person in charge",
+            "lbl2af1ad": "old person in charge",
+            "lbl90862b": "The authority level of the old person in charge",
+            "lble21d21": "transfer at the same time"
+          }
+        }
+      },
+      "product": {
+        "product": {
+          "lble9ae08": "Please enter product name",
+          "lblf01571": "product type",
+          "lbl803c40": "Please select product type",
+          "lbl23126c": "Please select the unit",
+          "lblf986bd": "product code",
+          "lbl5c0508": "Please enter product code",
+          "lbl2d28a1": "price",
+          "lblaa542f": "Please enter price",
+          "lbl7006cd": "Product Description",
+          "lbl8ca8fc": "Please enter product description",
+          "lbl46e9d2": "Shelf status"
+        },
+        "category": {
+          "productCategory": {
+            "lbl63d80f": "Parent category",
+            "lbl2bd10f": "Please select the upper level category",
+            "lblab886b": "top categories",
+            "lblae4fc2": "name",
+            "lblb255a5": "Please enter name"
+          },
+          "list": {
+            "lblb7aae1": "Classification number",
+            "lbl03551e": "Category name"
+          }
+        },
+        "detail": {
+          "productDetailsHeader": {
+            "lble62c64": "Product Category",
+            "lbl2bb2c5": "product price"
+          },
+          "productDetailsInfo": {
+            "lbl6ad32e": "Whether to put it on or off the shelves"
+          }
+        },
+        "list": {
+          "lbl96795f": "Export"
+        }
+      },
+      "serviceQuality": {
+        "complaint": {
+          "complaint": {
+            "formDataSourceType1": "formData.sourceType === 1 ? 'Dealer' : 'Hospital'",
+            "lbl04679e": "Complaint type",
+            "lbl5da11a": "Problem description",
+            "lbl31e73f": "Please describe the problem in detail",
+            "lbld37b35": "Attachment address",
+            "jSONURL": "List of attachment URLs in JSON format",
+            "lbl4c04ce": "Processing results",
+            "lbl8203e5": "Exchange",
+            "lblf83b7f": "Refund",
+            "lblee308e": "compensation",
+            "lbl977a47": "Invalid complaint",
+            "lbleb4e65": "Pending",
+            "lbl79ef0b": "Processing",
+            "lbl761bf5": "Closed"
+          },
+          "list": {
+            "lbl8e0e15": "Complaint number",
+            "lbl174efd": "Please enter the complaint number",
+            "lbl5e4469": "product quality",
+            "lbl91a9c8": "packaging issues",
+            "lbl04ca7a": "Shipping damage",
+            "lbl79e636": "source"
+          }
+        },
+        "recall": {
+          "recall": {
+            "lblefda21": "Recall batches",
+            "lbl1646a6": "Please enter the recall batch number",
+            "lbl68dad9": "Reason for recall",
+            "lbl37b07a": "Please enter the reason for recall",
+            "lbl0b1010": "Associated adverse events",
+            "lbldcca63": "Enter event number to search",
+            "lbld88bd0": "Quantity to be recycled",
+            "lbl4c4cfe": "Quantity recovered",
+            "lbl8a700e": "notification status",
+            "lbl74038d": "Recall status",
+            "lbl0a1fb5": "Dealers involved",
+            "jSONID": "Dealer ID list in JSON format",
+            "lblbea7f2": "Involving hospitals",
+            "jSONID2": "List of hospital IDs in JSON format"
+          },
+          "list": {
+            "lbl181457": "Recall number",
+            "lbl640cb5": "Please enter recall number",
+            "lbl48a29b": "Completed",
+            "lbldaaa5c": "Should be recycled",
+            "lbl7cce9f": "Recycled",
+            "lbl804644": "recovery rate"
+          }
+        }
+      },
+      "sign": {
+        "signRecord": {
+          "lblf2d50b": "Business type",
+          "lbl4fbabf": "contract signing",
+          "lbl759305": "Order confirmation",
+          "lbl3cf3d2": "Receipt confirmation",
+          "lbl5dccd4": "Business documents",
+          "lblf98818": "Please select the business type first, then click Select",
+          "lbl08202c": "choose",
+          "lbl81d187": "service provider",
+          "e": "e-sign treasure",
+          "lbl744552": "Fa Dada",
+          "lblaf7da6": "Sign on",
+          "lbl8e696a": "Signing status",
+          "lble5bea5": "To be signed",
+          "lbl6bff94": "Under signing",
+          "lble5ab66": "Rejected",
+          "lbl5feb66": "Withdrawn",
+          "iD": "Process ID",
+          "iD2": "Please enter the electronic signature platform process ID",
+          "lbldee0d3": "File address",
+          "lbl3c58f5": "Please enter the address of the document to be signed",
+          "lblc62433": "Document address after signing",
+          "lbl996b5f": "Signatory",
+          "jSON": "Signatory information in JSON format"
+        },
+        "list": {
+          "iD": "Business ID",
+          "lbl8a2e2d": "completion time",
+          "lblb966f3": "View files",
+          "lbl1cbbd0": "Signed copy",
+          "lblbd65a9": "Initiate signing",
+          "lblf3c714": "Complete signing",
+          "lbl18c459": "withdraw"
+        }
+      },
+      "statistics": {
+        "customer": {
+          "components": {
+            "customerConversionStat": {
+              "lbl974e12": "total contract amount",
+              "lbl7ff570": "Refund amount"
+            },
+            "customerDealCycleByArea": {
+              "lbl93c9cd": "area",
+              "lblac43a9": "Transaction cycle (days)",
+              "lble0d038": "Number of customers transacting"
+            },
+            "customerDealCycleByUser": {
+              "lbld9af83": "date"
+            },
+            "customerFollowUpSummary": {
+              "lbl0d0536": "Employee name",
+              "lbl54c36f": "Number of follow-ups",
+              "lblbff677": "Follow up number of customers"
+            },
+            "customerFollowUpType": {
+              "lbl41956a": "Follow up method",
+              "lbla289ad": "number",
+              "lbl73c518": "Proportion (%)"
+            },
+            "customerPoolSummary": {
+              "lblec1cc9": "Number of customers entering the high seas",
+              "lbl97dbf5": "Number of customers picked up on the high seas"
+            },
+            "customerSummary": {
+              "lbl68b5e1": "Number of new customers",
+              "lbl2db5b2": "Customer transaction rate (%)",
+              "lbl9a4eae": "Amount not returned",
+              "lbl0236eb": "Payment completion rate (%)"
+            }
+          },
+          "list": {
+            "lbl040878": "time range",
+            "lblb2b5de": "end date",
+            "lbl196891": "start date",
+            "lbl51a4b2": "time interval",
+            "lbl59ae7d": "interval type",
+            "lbl5484f4": "Belonging department",
+            "lbl63c424": "Query",
+            "lbl379cc0": "Total customer analysis",
+            "lblf2b2f3": "Analysis of customer follow-up times",
+            "lbld31e54": "Analysis of customer follow-up methods",
+            "lblc38154": "Customer conversion rate analysis",
+            "lblcfa303": "High seas customer analysis",
+            "lbl075179": "Analysis of employee customer transaction cycle",
+            "lbl74cec6": "Regional customer transaction cycle analysis",
+            "lbl9a70fa": "Product customer transaction cycle analysis"
+          }
+        },
+        "funnel": {
+          "components": {
+            "funnelBusiness": {
+              "lbl9ee5f7": "Customer perspective",
+              "lbld7c6e0": "dynamic perspective",
+              "lbl649feb": "Number of business opportunities",
+              "lbl3ea759": "Total amount of business opportunity (yuan)"
+            }
+          },
+          "list": {
+            "lble70165": "Sales funnel analysis",
+            "lblba013e": "Add business opportunity analysis",
+            "lbl253195": "Business opportunity conversion rate analysis"
+          }
+        },
+        "performance": {
+          "list": {
+            "lbl5326e0": "Select year",
+            "lblfc3a91": "Statistics on the number of employee contracts",
+            "lbl6693a7": "Statistics on employee contract amounts",
+            "lbl7094b4": "Statistics on employee reimbursement amounts"
+          }
+        },
+        "portrait": {
+          "components": {
+            "portraitCustomerIndustry": {
+              "lbl2e7fe8": "Number of customers",
+              "lbl36d8f4": "Number of transactions",
+              "lbl7d4093": "Industry share (%)",
+              "lbl0449fb": "Transaction proportion (%)"
+            },
+            "portraitCustomerLevel": {
+              "lblc577f7": "Level proportion (%)"
+            },
+            "portraitCustomerSource": {
+              "lble4cd09": "Source proportion (%)"
+            }
+          },
+          "list": {
+            "lbldb4244": "City distribution analysis",
+            "lbl9eecfc": "Customer level analysis",
+            "lbl5f65d2": "Customer source analysis",
+            "lbl566709": "Customer industry analysis"
+          }
+        },
+        "rank": {
+          "components": {
+            "contactCountRank": {
+              "lbl0fc16d": "Company ranking",
+              "lbl4dc3df": "Number of new contacts (number)"
+            },
+            "contractCountRank": {
+              "lbl0c0a4c": "Signatory",
+              "lbld08ff4": "Number of signed contracts (number)"
+            },
+            "customerCountRank": {
+              "lbl6aa01b": "Number of new customers (number)"
+            },
+            "followCountRank": {
+              "lbl18e269": "Number of follow-ups (times)"
+            },
+            "followCustomerCountRank": {
+              "lbl5243fc": "Number of customers followed up (number)"
+            },
+            "productSalesRank": {
+              "lbla646d7": "Product sales"
+            }
+          }
+        }
+      }
+    } as Record<string, any>,
     /** Customer */
     customer: {
       name: 'Customer Name',
@@ -3710,15 +6040,34 @@ export default {
     contact: {
       name: 'Contact Name',
       namePlaceholder: 'Please enter name',
+      ownerSearchPlaceholder: 'Search by name, username or mobile',
       mobilePlaceholder: 'Please enter mobile number',
       telephonePlaceholder: 'Please enter telephone',
       wechatPlaceholder: 'Please enter WeChat',
       emailPlaceholder: 'Please enter email',
       position: 'Position',
+      positionPlaceholder: 'Please enter position',
+      parentIdPlaceholder: 'Please select direct supervisor',
       address: 'Address',
       master: 'Key Decision Maker',
       parentName: 'Direct Supervisor',
       sex: 'Gender',
+      remark: 'Remark',
+      relatedModalTitle: 'Related contacts',
+      searchNameInModal: 'Contact name',
+      searchNameInModalPlaceholder: 'Please enter contact name',
+      listNameColumn: 'Name',
+      listMobileColumn: 'Mobile',
+      keyDecisionLabel: 'Key decision maker',
+      createContact: 'Create contact',
+      unlink: 'Unlink',
+      link: 'Link',
+      jobTitle: 'Job title',
+      profileTab: 'Profile',
+      paramRequired: 'Invalid parameters. Contact is required.',
+      selectContactRequired: 'Please select at least one contact',
+      linkToBusinessSuccess: 'Contacts linked successfully',
+      unlinkFromBusinessSuccess: 'Contacts unlinked successfully',
       exportFileName: 'Contact.xlsx',
       detail: {
         basicInfoTitle: 'Basic Information',
@@ -3751,6 +6100,22 @@ export default {
         nextTimeRequired: 'Next contact time is required'
       }
     },
+    /** Team member permission */
+    teamPermission: {
+      dialogTitleCreate: 'Create Team Member',
+      dialogTitleUpdate: 'Update Team Member',
+      selectUser: 'Select User',
+      userSearchPlaceholder: 'Search by name, username or mobile',
+      permissionLevel: 'Permission Level',
+      alsoAddTo: 'Also add to',
+      bizContact: 'Contacts',
+      bizBusiness: 'Opportunities',
+      bizContract: 'Contracts',
+      rules: {
+        userRequired: 'User is required',
+        levelRequired: 'Permission level is required'
+      }
+    },
     /** Statistics rank */
     statisticsRank: {
       timeRange: 'Time Range',
@@ -3765,6 +6130,13 @@ export default {
         contactCount: 'New Contacts Ranking',
         followCount: 'Follow-up Count Ranking',
         followCustomerCount: 'Followed Customers Ranking'
+      }
+    },
+    /** CRM product */
+    product: {
+      detailTab: {
+        profile: 'Details',
+        operateLog: 'Operation Log'
       }
     },
     /** Contract */
@@ -3795,6 +6167,12 @@ export default {
       exportFileName: 'Contract.xlsx',
       submitAudit: 'Submit for Approval',
       viewApproval: 'View Approval',
+      signStatus: 'Signature Status',
+      signStatusNotStarted: 'Not Started',
+      signStatusSigning: 'Signing',
+      signStatusSigned: 'Signed',
+      signStatusRejected: 'Rejected',
+      signStatusWithdrawn: 'Withdrawn',
       config: {
         title: 'Contract Configuration',
         notifySetting: 'Reminder Settings',
@@ -3926,6 +6304,665 @@ export default {
       receivableAudit: 'Receivables Pending Review',
       receivablePlanRemind: 'Receivable Plan Reminders',
       contractRemind: 'Contracts Near Expiry'
+    },
+    /** Dealer */
+    dealer: {
+      name: 'Dealer Name',
+      namePlaceholder: 'Please enter dealer name',
+      dealerNo: 'Dealer No.',
+      dealerNoPlaceholder: 'Please enter dealer number',
+      level: 'Level',
+      levelPlaceholder: 'Please select level',
+      levelNational: 'National',
+      levelProvincial: 'Provincial',
+      levelCity: 'City',
+      contactPerson: 'Contact',
+      contactPersonPlaceholder: 'Please enter contact',
+      mobile: 'Mobile',
+      mobilePlaceholder: 'Please enter mobile',
+      licenseNo: 'License No.',
+      licenseNoPlaceholder: 'Please enter license number',
+      licenseExpireDate: 'License Expiry',
+      licenseExpireDatePlaceholder: 'Please select',
+      regionIds: 'Region',
+      regionIdsPlaceholder: 'Please enter region (JSON array)',
+      parentDealer: 'Parent Dealer',
+      parentDealerPlaceholder: 'Please select parent dealer',
+      statusNormal: 'Normal',
+      statusFrozen: 'Frozen',
+      statusTerminated: 'Terminated',
+      exportFileName: 'Dealers.xls',
+      pricePolicy: {
+        dealerName: 'Dealer',
+        dealerPlaceholder: 'Please select dealer',
+        productName: 'Product',
+        productNamePlaceholder: 'Please enter product name',
+        supplyPrice: 'Supply Price',
+        supplyPricePlaceholder: 'Please enter supply price',
+        rebateRatio: 'Rebate Ratio (%)',
+        rebateRatioPlaceholder: 'Please enter rebate ratio',
+        effectiveDate: 'Effective Date',
+        effectiveDatePlaceholder: 'Please select effective date',
+        expiryDate: 'Expiry Date',
+        expiryDatePlaceholder: 'Please select expiry date',
+        form: {
+          dealerRequired: 'Dealer is required',
+          productRequired: 'Product is required',
+          supplyPriceRequired: 'Supply price is required'
+        }
+      },
+      projectFiling: {
+        dealerName: 'Dealer',
+        dealerPlaceholder: 'Please select dealer',
+        projectName: 'Project Name',
+        projectNamePlaceholder: 'Please enter project name',
+        filingNo: 'Filing No.',
+        targetHospital: 'Target Hospital',
+        targetHospitalPlaceholder: 'Please enter target hospital',
+        product: 'Product',
+        productPlaceholder: 'Please enter product',
+        protectionDeadline: 'Protection Deadline',
+        protectionDeadlinePlaceholder: 'Please select protection deadline',
+        statusPending: 'Pending',
+        statusApproved: 'Approved',
+        statusRejected: 'Rejected',
+        statusExpired: 'Expired',
+        form: {
+          dealerRequired: 'Dealer is required',
+          targetHospitalRequired: 'Target hospital is required',
+          productRequired: 'Product is required'
+        }
+      },
+      form: {
+        nameRequired: 'Dealer name is required',
+        dealerNoRequired: 'Dealer number is required',
+        levelRequired: 'Level is required'
+      }
+    },
+    /** Competitor */
+    competitor: {
+      customer: 'Customer',
+      customerPlaceholder: 'Please select customer',
+      eventType: 'Event Type',
+      eventTypePlaceholder: 'Please select event type',
+      competitorBrand: 'Competitor Brand',
+      competitorBrandPlaceholder: 'Please enter competitor brand',
+      customerName: 'Customer',
+      departmentName: 'Department',
+      competitorProduct: 'Competitor Product',
+      content: 'Event Content',
+      recordDate: 'Record Date',
+      eventEntry: 'Competitor Entry',
+      eventPriceCut: 'Price Cut',
+      eventAcademic: 'Academic Event',
+      eventWinBid: 'Bid Win',
+      eventOther: 'Other',
+      form: {
+        customerRequired: 'Customer is required',
+        eventTypeRequired: 'Event type is required',
+        competitorBrandRequired: 'Competitor brand is required'
+      }
+    },
+    /** Customer Department */
+    customerDepartment: {
+      customer: 'Customer',
+      customerPlaceholder: 'Please select customer',
+      name: 'Department Name',
+      namePlaceholder: 'Please enter department name',
+      customerName: 'Customer',
+      contactPerson: 'Contact',
+      contactMobile: 'Phone',
+      installedDevices: 'Installed Devices',
+      form: {
+        nameRequired: 'Department name is required',
+        customerRequired: 'Customer is required'
+      }
+    },
+    /** Compliance */
+    compliance: {
+      registrationCert: {
+        certNo: 'Cert No.',
+        certNoPlaceholder: 'Please enter certificate number',
+        certName: 'Certificate Name',
+        certNamePlaceholder: 'Please enter certificate name',
+        deviceClass: 'Device Class',
+        deviceClassPlaceholder: 'Please select device class',
+        classOne: 'Class I',
+        classTwo: 'Class II',
+        classThree: 'Class III',
+        registrant: 'Registrant',
+        registrantPlaceholder: 'Please enter registrant',
+        manufacturer: 'Manufacturer',
+        manufacturerPlaceholder: 'Please enter manufacturer',
+        validFrom: 'Valid From',
+        validFromPlaceholder: 'Please select valid from',
+        validTo: 'Valid To',
+        validToPlaceholder: 'Please select valid to',
+        validPeriod: 'Valid Period',
+        scope: 'Applicable Scope',
+        scopePlaceholder: 'Please enter applicable scope',
+        certFile: 'Certificate File',
+        status: 'Status',
+        statusValid: 'Valid',
+        statusExpiringSoon: 'Expiring Soon',
+        statusExpired: 'Expired',
+        form: {
+          certNoRequired: 'Certificate number is required',
+          certNameRequired: 'Certificate name is required',
+          deviceClassRequired: 'Device class is required'
+        }
+      },
+      udiTrace: {
+        udiCode: 'UDI Code',
+        udiCodePlaceholder: 'Please enter UDI code',
+        batchNo: 'Batch No.',
+        batchNoPlaceholder: 'Please enter batch number',
+        serialNo: 'Serial No.',
+        traceStatus: 'Trace Status',
+        traceStatusPlaceholder: 'Please select trace status',
+        productionDate: 'Production Date',
+        productionDatePlaceholder: 'Please select production date',
+        expiryDate: 'Expiry Date',
+        expiryDatePlaceholder: 'Please select expiry date',
+        statusInStock: 'In Stock',
+        statusShipped: 'Shipped',
+        statusAtHospital: 'At Hospital',
+        statusRecalled: 'Recalled',
+        form: {
+          udiCodeRequired: 'UDI code is required',
+          batchNoRequired: 'Batch number is required',
+          traceStatusRequired: 'Trace status is required'
+        }
+      },
+      dealerQualification: {
+        dealerName: 'Dealer',
+        dealerPlaceholder: 'Please select dealer',
+        qualType: 'Qualification Type',
+        qualTypePlaceholder: 'Please select qualification type',
+        qualNo: 'Qualification No.',
+        qualNoPlaceholder: 'Please enter qualification number',
+        validFrom: 'Valid From',
+        validFromPlaceholder: 'Please select valid from',
+        validTo: 'Valid To',
+        validToPlaceholder: 'Please select valid to',
+        validPeriod: 'Valid Period',
+        qualFile: 'Qualification File',
+        typeLicense: 'Business License',
+        typePermit: 'Operating Permit',
+        typeGsp: 'GSP Certificate',
+        statusValid: 'Valid',
+        statusExpiringSoon: 'Expiring Soon',
+        statusExpired: 'Expired',
+        form: {
+          dealerRequired: 'Dealer is required',
+          qualTypeRequired: 'Qualification type is required',
+          qualNoRequired: 'Qualification number is required'
+        }
+      },
+      adverseEvent: {
+        eventNo: 'Event No.',
+        eventNoPlaceholder: 'Please enter event number',
+        batchNo: 'Batch No.',
+        batchNoPlaceholder: 'Please enter batch number',
+        sourceType: 'Source Type',
+        sourceDealer: 'Dealer',
+        sourceHospital: 'Hospital',
+        severity: 'Severity',
+        severityPlaceholder: 'Please select severity',
+        severityNormal: 'Normal',
+        severitySevere: 'Severe',
+        severityCritical: 'Critical',
+        description: 'Description',
+        descriptionPlaceholder: 'Please enter description',
+        triggerRecall: 'Trigger Recall',
+        triggerRecallYes: 'Yes',
+        triggerRecallNo: 'No',
+        reportStatus: 'Report Status',
+        reportStatusPlaceholder: 'Please select report status',
+        reportNotReported: 'Not Reported',
+        reportReported: 'Reported',
+        reportFeedbackReceived: 'Feedback Received',
+        form: {
+          eventNoRequired: 'Event number is required',
+          batchNoRequired: 'Batch number is required',
+          severityRequired: 'Severity is required'
+        }
+      }
+    },
+    /** Marketing */
+    marketing: {
+      academicEvent: {
+        name: 'Event Name',
+        namePlaceholder: 'Please enter event name',
+        eventType: 'Event Type',
+        eventTypePlaceholder: 'Please select event type',
+        typeConference: 'National Conference',
+        typeSalon: 'Regional Salon',
+        typeDeptMeeting: 'Department Meeting',
+        typeSurgeryDemo: 'Surgery Demo',
+        typeUnknown: 'Unknown',
+        statusPending: 'Pending',
+        statusOngoing: 'Ongoing',
+        statusEnded: 'Ended',
+        statusCancelled: 'Cancelled',
+        startEndTime: 'Start Time ~ End Time',
+        startTime: 'Start Time',
+        startTimePlaceholder: 'Please select start time',
+        endTime: 'End Time',
+        endTimePlaceholder: 'Please select end time',
+        location: 'Location',
+        locationPlaceholder: 'Please enter location',
+        budgetAmount: 'Budget Amount',
+        budgetAmountPlaceholder: 'Please enter budget amount',
+        actualCost: 'Actual Cost',
+        actualCostPlaceholder: 'Please enter actual cost',
+        noData: 'No Data',
+        attendees: 'Attendees',
+        addAttendee: 'Add Attendee',
+        doctorId: 'Doctor ID',
+        doctorIdPlaceholder: 'Please enter doctor ID',
+        inviteStatus: 'Invite Status',
+        inviteStatusPlaceholder: 'Please select invite status',
+        inviteInvited: 'Invited',
+        inviteConfirmed: 'Confirmed',
+        inviteRejected: 'Rejected',
+        statusPreparing: 'Preparing',
+        form: {
+          nameRequired: 'Event name is required',
+          eventTypeRequired: 'Event type is required',
+          startTimeRequired: 'Start time is required'
+        }
+      },
+      demoStock: {
+        productId: 'Product ID',
+        productIdPlaceholder: 'Please enter product ID',
+        specParams: 'Specifications',
+        specParamsPlaceholder: 'Please enter specifications',
+        quantity: 'Quantity',
+        quantityPlaceholder: 'Please enter quantity',
+        locationType: 'Location Type',
+        locationTypePlaceholder: 'Please select location type',
+        locationCompany: 'Company',
+        locationHospital: 'Deployed to Hospital',
+        customerId: 'Hospital ID',
+        customerIdPlaceholder: 'Please enter hospital ID',
+        form: {
+          productIdRequired: 'Product ID is required',
+          quantityRequired: 'Quantity is required',
+          locationTypeRequired: 'Location type is required'
+        }
+      },
+      demo: {
+        trialNo: 'Trial No.',
+        trialNoPlaceholder: 'Please enter trial number',
+        product: 'Product',
+        specParams: 'Specifications',
+        quantity: 'Quantity',
+        stockLocation: 'Stock Location',
+        locationWarehouse: 'Company Warehouse',
+        locationHospital: 'Hospital',
+        locationDealer: 'Dealer'
+      },
+      training: {
+        name: 'Training Name',
+        namePlaceholder: 'Please enter training name',
+        trainingType: 'Training Type',
+        trainingTypePlaceholder: 'Please select training type',
+        typeOk: 'OK Lens Fitting',
+        typeRgp: 'RGP Fitting',
+        typeCare: 'Care Guidance',
+        typeOther: 'Other',
+        trainingTime: 'Training Time',
+        startTime: 'Start Time',
+        startTimePlaceholder: 'Please select start time',
+        endTime: 'End Time',
+        endTimePlaceholder: 'Please select end time',
+        location: 'Location',
+        locationPlaceholder: 'Please enter location',
+        budgetAmount: 'Training Cost',
+        budgetAmountPlaceholder: 'Please enter training cost',
+        trainingRecords: 'Training Records',
+        addTrainee: 'Add Trainee',
+        doctorId: 'Doctor ID',
+        doctorIdPlaceholder: 'Please enter doctor ID',
+        examResult: 'Exam Result',
+        examResultPlaceholder: 'Please select exam result',
+        examNotTaken: 'Not Taken',
+        examPassed: 'Passed',
+        examFailed: 'Failed',
+        grantedQualification: 'Granted Qualification',
+        grantedQualificationPlaceholder: 'Please enter granted qualification',
+        certNo: 'Certificate No.',
+        certNoPlaceholder: 'Please enter certificate number',
+        form: {
+          nameRequired: 'Training name is required',
+          trainingTypeRequired: 'Training type is required'
+        }
+      }
+    },
+    /** Doctor */
+    doctor: {
+      customer: 'Customer',
+      customerPlaceholder: 'Please select customer',
+      name: 'Doctor Name',
+      namePlaceholder: 'Please enter doctor name',
+      customerName: 'Customer',
+      department: 'Department',
+      title: 'Title',
+      titlePlaceholder: 'Please select title',
+      specialty: 'Specialty',
+      specialtyPlaceholder: 'Please enter specialty',
+      kolLevel: 'KOL Level',
+      kolLevelPlaceholder: 'Please select KOL level',
+      kolNational: 'National',
+      kolProvincial: 'Provincial',
+      kolRegional: 'Regional',
+      kolNormal: 'Normal',
+      trainingCert: 'Training Certification',
+      trainingCertified: 'Certified',
+      trainingNotCertified: 'Not Certified',
+      academicInfo: 'Academic Info',
+      academicInfoPlaceholder: 'Please enter academic info',
+      form: {
+        nameRequired: 'Doctor name is required',
+        customerRequired: 'Customer is required'
+      }
+    },
+    /** Sign */
+    sign: {
+      businessType: 'Business Type',
+      businessTypePlaceholder: 'Please select business type',
+      typeContract: 'Contract Signing',
+      typeOrder: 'Order Confirmation',
+      typeDelivery: 'Delivery Confirmation',
+      signStatus: 'Sign Status',
+      signStatusPlaceholder: 'Please select sign status',
+      statusPending: 'Pending',
+      statusSigning: 'Signing',
+      statusCompleted: 'Completed',
+      statusRejected: 'Rejected',
+      statusRevoked: 'Revoked',
+      businessId: 'Business ID',
+      provider: 'Provider',
+      providerPlaceholder: 'Please select provider',
+      providerEsign: 'e-Sign',
+      providerFadada: 'Fadada',
+      providerBestSign: 'BestSign',
+      processId: 'Process ID',
+      processIdPlaceholder: 'Please enter process ID',
+      completionTime: 'Completion Time',
+      fileUrl: 'File URL',
+      fileUrlPlaceholder: 'Please enter file URL',
+      signedFile: 'Signed File',
+      signedFilePlaceholder: 'Please enter signed file',
+      signer: 'Signer',
+      signerPlaceholder: 'Please enter signer',
+      viewFile: 'View File',
+      signedDoc: 'Signed Doc',
+      initiateSigning: 'Initiate Signing',
+      completeSigning: 'Complete Signing',
+      revoke: 'Revoke',
+      confirmInitiate: 'Confirm initiate signing?',
+      confirmComplete: 'Confirm complete signing?',
+      confirmRevoke: 'Confirm revoke?',
+      initiateSuccess: 'Signing initiated successfully',
+      completeSuccess: 'Signing completed successfully',
+      revokeSuccess: 'Revoked successfully',
+      form: {
+        businessTypeRequired: 'Business type is required',
+        businessIdRequired: 'Business ID is required',
+        providerRequired: 'Provider is required'
+      }
+    },
+    /** Incentive */
+    incentive: {
+      salesTarget: {
+        dimensionType: 'Dimension Type',
+        dimensionTypePlaceholder: 'Please select dimension type',
+        dimCompany: 'Company',
+        dimRegion: 'Region',
+        dimPersonal: 'Personal',
+        dimDealer: 'Dealer',
+        dimensionId: 'Dimension ID',
+        dimensionIdPlaceholder: 'Please enter dimension ID',
+        productLine: 'Product Line',
+        productLinePlaceholder: 'Please select product line',
+        lineAll: 'All',
+        lineOk: 'OK Lens',
+        lineRgp: 'RGP',
+        lineSolution: 'Care Solution',
+        periodType: 'Period Type',
+        periodTypePlaceholder: 'Please select period type',
+        periodYear: 'Yearly',
+        periodQuarter: 'Quarterly',
+        periodMonth: 'Monthly',
+        periodValue: 'Period Value',
+        periodValuePlaceholder: 'Please enter period value',
+        targetAmount: 'Target Amount',
+        targetAmountPlaceholder: 'Please enter target amount',
+        actualAmount: 'Actual Amount',
+        actualAmountPlaceholder: 'Please enter actual amount',
+        completionRate: 'Completion Rate',
+        completionRatePlaceholder: 'Please enter completion rate (%)',
+        createTitle: 'Create Sales Target',
+        editTitle: 'Edit Sales Target',
+        form: {
+          dimensionTypeRequired: 'Dimension type is required',
+          productLineRequired: 'Product line is required',
+          periodTypeRequired: 'Period type is required',
+          periodValueRequired: 'Period value is required',
+          targetAmountRequired: 'Target amount is required'
+        }
+      },
+      commissionRule: {
+        name: 'Rule Name',
+        namePlaceholder: 'Please enter rule name',
+        basisType: 'Basis Type',
+        basisTypePlaceholder: 'Please select basis type',
+        basisPayment: 'By Payment',
+        basisShipment: 'By Shipment',
+        effectiveDate: 'Effective Date',
+        effectiveDatePlaceholder: 'Please select effective date',
+        expiryDate: 'Expiry Date',
+        expiryDatePlaceholder: 'Please select expiry date',
+        tierRules: 'Tier Rules',
+        createTitle: 'Create Commission Rule',
+        editTitle: 'Edit Commission Rule',
+        form: {
+          nameRequired: 'Rule name is required',
+          basisTypeRequired: 'Basis type is required',
+          effectiveDateRequired: 'Effective date is required'
+        }
+      },
+      commissionRecord: {
+        employeeId: 'Employee ID',
+        employeeIdPlaceholder: 'Search by name, username or mobile',
+        employee: 'Employee',
+        period: 'Period',
+        periodValue: 'Period Value',
+        periodValuePlaceholder: 'Please enter period value',
+        ruleId: 'Commission Rule ID',
+        ruleIdPlaceholder: 'Please enter commission rule ID',
+        basisAmount: 'Basis Amount',
+        basisAmountPlaceholder: 'Please enter basis amount',
+        commissionAmount: 'Commission Amount',
+        commissionAmountPlaceholder: 'Please enter commission amount',
+        auditStatus: 'Audit Status',
+        auditStatusPlaceholder: 'Please select audit status',
+        auditPending: 'Pending',
+        auditInProgress: 'In Progress',
+        auditApproved: 'Approved',
+        auditRejected: 'Rejected',
+        paymentStatus: 'Payment Status',
+        paymentStatusPlaceholder: 'Please select payment status',
+        paymentUnpaid: 'Unpaid',
+        paymentPaid: 'Paid',
+        createTitle: 'Create Commission Record',
+        editTitle: 'Edit Commission Record',
+        form: {
+          employeeIdRequired: 'Employee ID is required',
+          periodValueRequired: 'Period value is required',
+          basisAmountRequired: 'Basis amount is required'
+        }
+      },
+      commission: {
+        employee: 'Employee',
+        accountPeriod: 'Period',
+        basisAmount: 'Basis Amount',
+        commissionAmount: 'Commission Amount',
+        auditStatus: 'Audit Status',
+        auditPending: 'Pending',
+        auditInProgress: 'In Progress',
+        auditApproved: 'Approved',
+        auditRejected: 'Rejected'
+      },
+      rebate: {
+        dealer: 'Dealer',
+        accountPeriod: 'Period',
+        purchaseAmount: 'Purchase Amount',
+        rebateAmount: 'Rebate Amount',
+        auditStatus: 'Audit Status',
+        auditPending: 'Pending',
+        auditInProgress: 'In Progress',
+        auditApproved: 'Approved',
+        auditRejected: 'Rejected'
+      },
+      rebatePolicy: {
+        name: 'Policy Name',
+        namePlaceholder: 'Please enter policy name',
+        rebateType: 'Rebate Type',
+        rebateTypePlaceholder: 'Please select rebate type',
+        typeAnnual: 'Annual',
+        typeQuarterly: 'Quarterly',
+        typeVolume: 'Volume Bonus',
+        dealerId: 'Dealer ID',
+        dealerIdPlaceholder: 'Please enter dealer ID',
+        dealerLevel: 'Dealer Level',
+        dealerLevelPlaceholder: 'Please enter dealer level',
+        effectiveDate: 'Effective Date',
+        effectiveDatePlaceholder: 'Please select effective date',
+        expiryDate: 'Expiry Date',
+        expiryDatePlaceholder: 'Please select expiry date',
+        tierRules: 'Tier Rules',
+        createTitle: 'Create Rebate Policy',
+        editTitle: 'Edit Rebate Policy',
+        form: {
+          nameRequired: 'Policy name is required',
+          rebateTypeRequired: 'Rebate type is required',
+          effectiveDateRequired: 'Effective date is required'
+        }
+      },
+      rebateRecord: {
+        dealerId: 'Dealer ID',
+        dealerIdPlaceholder: 'Please enter dealer ID',
+        dealerName: 'Dealer',
+        dealerPlaceholder: 'Please select dealer',
+        policyId: 'Rebate Policy ID',
+        policyIdPlaceholder: 'Please enter rebate policy ID',
+        periodValue: 'Period Value',
+        periodValuePlaceholder: 'Please enter period value',
+        purchaseAmount: 'Purchase Amount',
+        purchaseAmountPlaceholder: 'Please enter purchase amount',
+        rebateAmount: 'Rebate Amount',
+        rebateAmountPlaceholder: 'Please enter rebate amount',
+        settlementMethod: 'Settlement Method',
+        settlementMethodPlaceholder: 'Please select settlement method',
+        settlementCash: 'Cash',
+        settlementDeduction: 'Payment Deduction',
+        auditStatus: 'Audit Status',
+        auditStatusPlaceholder: 'Please select audit status',
+        auditPending: 'Pending',
+        auditInProgress: 'In Progress',
+        auditApproved: 'Approved',
+        auditRejected: 'Rejected',
+        createTitle: 'Create Rebate Record',
+        editTitle: 'Edit Rebate Record',
+        form: {
+          dealerIdRequired: 'Dealer ID is required',
+          periodValueRequired: 'Period value is required',
+          purchaseAmountRequired: 'Purchase amount is required'
+        }
+      }
+    },
+    /** Service Quality */
+    serviceQuality: {
+      complaint: {
+        customer: 'Customer',
+        customerPlaceholder: 'Please select customer',
+        title: 'Complaint Title',
+        titlePlaceholder: 'Please enter complaint title',
+        complaintNo: 'Complaint No.',
+        complaintNoPlaceholder: 'Enter complaint number',
+        complaintType: 'Complaint type',
+        complaintTypePlaceholder: 'Select complaint type',
+        typeQuality: 'Product quality',
+        typePackaging: 'Packaging issue',
+        typeTransport: 'Transport damage',
+        sourceType: 'Source',
+        sourceTypePlaceholder: 'Select source',
+        sourceDealer: 'Dealer',
+        sourceHospital: 'Hospital',
+        sourceId: 'Source ID',
+        sourceIdPlaceholder: 'Enter source ID',
+        productId: 'Product ID',
+        productIdPlaceholder: 'Enter product ID',
+        batchNo: 'Batch No.',
+        batchNoPlaceholder: 'Enter batch number',
+        description: 'Description',
+        descriptionPlaceholder: 'Enter description',
+        attachmentUrl: 'Attachment URL',
+        attachmentUrlPlaceholder: 'Enter attachment URL',
+        handleResult: 'Handling result',
+        handleResultPlaceholder: 'Select handling result',
+        resultExchange: 'Exchange',
+        resultRefund: 'Refund',
+        resultCompensation: 'Compensation',
+        resultInvalid: 'Invalid complaint',
+        statusPending: 'Pending',
+        statusProcessing: 'Processing',
+        statusClosed: 'Closed',
+        form: {
+          complaintNoRequired: 'Complaint number is required',
+          complaintTypeRequired: 'Complaint type is required',
+          sourceTypeRequired: 'Source type is required'
+        }
+      },
+      recall: {
+        productName: 'Product Name',
+        productNamePlaceholder: 'Please enter product name',
+        recallNo: 'Recall No.',
+        recallNoPlaceholder: 'Enter recall number',
+        productId: 'Product ID',
+        productIdPlaceholder: 'Enter product ID',
+        recallBatch: 'Recall batch',
+        recallBatchPlaceholder: 'Enter recall batch',
+        recallReason: 'Recall reason',
+        recallReasonPlaceholder: 'Enter recall reason',
+        adverseEventId: 'Adverse event ID',
+        adverseEventIdPlaceholder: 'Enter adverse event ID',
+        expectedQty: 'Expected recovery qty',
+        expectedQtyPlaceholder: 'Enter expected qty',
+        actualQty: 'Actual recovery qty',
+        actualQtyPlaceholder: 'Enter actual qty',
+        expectedCount: 'Expected',
+        actualCount: 'Recovered',
+        recoveryRate: 'Recovery rate',
+        notifyStatus: 'Notification status',
+        notifyNotSent: 'Not notified',
+        notifySent: 'Notified',
+        recallStatus: 'Recall status',
+        statusOngoing: 'Ongoing',
+        statusCompleted: 'Completed',
+        involvedDealers: 'Involved dealers',
+        involvedDealersPlaceholder: 'Enter involved dealers',
+        involvedHospitals: 'Involved hospitals',
+        involvedHospitalsPlaceholder: 'Enter involved hospitals',
+        form: {
+          productIdRequired: 'Product ID is required',
+          recallBatchRequired: 'Recall batch is required',
+          recallReasonRequired: 'Recall reason is required'
+        }
+      }
     },
   },
   /** AI module */

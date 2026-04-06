@@ -9,7 +9,7 @@
       :rows="5"
       class="w-100% mt-15px"
       input-style="border-radius: 7px;"
-      placeholder="例如：童话里的小屋应该是什么样子？"
+      :placeholder="t('pageLabels.p379873d738')"
       show-word-limit
       type="textarea"
     />
@@ -81,8 +81,8 @@
       <el-text tag="b">图片尺寸</el-text>
     </div>
     <el-space wrap class="mt-15px w-full">
-      <el-input v-model="width" class="w-170px" placeholder="图片宽度" />
-      <el-input v-model="height" class="w-170px" placeholder="图片高度" />
+      <el-input v-model="width" class="w-170px" :placeholder="t('pageLabels.p5da942a553')" />
+      <el-input v-model="height" class="w-170px" :placeholder="t('pageLabels.pf3f337642f')" />
     </el-space>
   </div>
   <div class="mt-30px">
@@ -151,6 +151,10 @@ import {
   StableDiffusionStylePresets
 } from '@/views/ai/utils/constants'
 import { ModelVO } from '@/api/ai/model/model'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const message = useMessage() // 消息弹窗
 

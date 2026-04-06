@@ -3,18 +3,18 @@
     <el-form label-width="90px" :model="needProps" :rules="rules">
       <div v-if="needProps.type == 'bpmn:Process'">
         <!-- 如果是 Process 信息的时候，使用自定义表单 -->
-        <el-form-item label="流程标识" prop="id">
+        <el-form-item :label="t('pageLabels.p11c83e06ad')" prop="id">
           <el-input
             v-model="needProps.id"
-            placeholder="请输入流标标识"
+            :placeholder="t('pageLabels.p4c13de5cd9')"
             :disabled="needProps.id !== undefined && needProps.id.length > 0"
             @change="handleKeyUpdate"
           />
         </el-form-item>
-        <el-form-item label="流程名称" prop="name">
+        <el-form-item :label="t('pageLabels.p323a83058b')" prop="name">
           <el-input
             v-model="needProps.name"
-            placeholder="请输入流程名称"
+            :placeholder="t('pageLabels.pe9399a1359')"
             clearable
             @change="handleNameUpdate"
           />
@@ -24,7 +24,7 @@
         <el-form-item label="ID">
           <el-input v-model="elementBaseInfo.id" clearable @change="updateBaseInfo('id')" />
         </el-form-item>
-        <el-form-item label="名称">
+        <el-form-item :label="t('pageLabels.p1be7ae4fc2')">
           <el-input v-model="elementBaseInfo.name" clearable @change="updateBaseInfo('name')" />
         </el-form-item>
       </div>
@@ -32,6 +32,10 @@
   </div>
 </template>
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({ name: 'ElementBaseInfo' })
 
 const props = defineProps({

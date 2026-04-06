@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" title="测试发送" :max-height="500">
+  <Dialog v-model="dialogVisible" :title="t('pageLabels.p614cdaef43')" :max-height="500">
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -7,15 +7,15 @@
       :rules="formRules"
       label-width="140px"
     >
-      <el-form-item label="模板内容" prop="content">
+      <el-form-item :label="t('pageLabels.pdc3624631e')" prop="content">
         <el-input
           v-model="formData.content"
-          placeholder="请输入模板内容"
+          :placeholder="t('pageLabels.pb8138d5e9c')"
           readonly
           type="textarea"
         />
       </el-form-item>
-      <el-form-item label="用户类型" prop="userType">
+      <el-form-item :label="t('pageLabels.p31ab92d142')" prop="userType">
         <el-radio-group v-model="formData.userType">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.USER_TYPE)"
@@ -26,18 +26,20 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-show="formData.userType === 1" label="接收人ID" prop="userId">
-        <el-input v-model="formData.userId" style="width: 160px" />
-      </el-form-item>
-      <el-form-item v-show="formData.userType === 2" label="接收人" prop="userId">
-        <el-select v-model="formData.userId" placeholder="请选择接收人">
-          <el-option
-            v-for="item in userOption"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+      <el-form-item
+        v-show="formData.userType === 1 || formData.userType === 2"
+        :label="formData.userType === 1 ? t('pageLabels.p18d8697479') : t('pageLabels.p69eea8b7e5')"
+        prop="userId"
+      >
+        <GenericRemoteIdSelect
+          v-model="formData.userId"
+          class="!w-360px"
+          :placeholder="t('pageLabels.pc237cf71ab')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
       <el-form-item
         v-for="param in formData.params"
@@ -47,7 +49,7 @@
       >
         <el-input
           v-model="formData.templateParams[param]"
-          :placeholder="'请输入 ' + param + ' 参数'"
+          :placeholder="t('pageLabels.p816ec7fb5e')"
         />
       </el-form-item>
     </el-form>
@@ -59,6 +61,7 @@
 </template>
 <script lang="ts" setup>
 import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import * as NotifyTemplateApi from '@/api/system/notify/template'
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 
@@ -83,7 +86,6 @@ const formRules = reactive({
   templateParams: {}
 })
 const formRef = ref() // 表单 Ref
-const userOption = ref<UserApi.UserVO[]>([])
 
 const open = async (id: number) => {
   dialogVisible.value = true
@@ -114,8 +116,6 @@ const open = async (id: number) => {
   } finally {
     formLoading.value = false
   }
-  // 加载用户列表
-  userOption.value = await UserApi.getSimpleUserList()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
@@ -147,6 +147,7 @@ const resetForm = () => {
   formData.value = {
     content: '',
     params: {},
+    userId: undefined,
     mobile: '',
     templateCode: '',
     templateParams: new Map(),

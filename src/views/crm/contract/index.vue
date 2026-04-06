@@ -27,20 +27,16 @@
         />
       </el-form-item>
       <el-form-item :label="t('crm.contract.customerName')" prop="customerId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.customerId"
           class="!w-240px"
           clearable
           :placeholder="t('crm.contract.customerPlaceholder')"
-          @keyup.enter="handleQuery"
-        >
-          <el-option
-            v-for="item in customerList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id!"
-          />
-        </el-select>
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="CustomerApi.getCustomerPage"
+          :load-one="CustomerApi.getCustomer"
+          :label-formatter="(c) => c.name"
+        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
@@ -50,20 +46,6 @@
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
           {{ t('common.reset') }}
-        </el-button>
-        <el-button v-hasPermi="['crm:contract:create']" type="primary" @click="openForm('create')">
-          <Icon class="mr-5px" icon="ep:plus" />
-          {{ t('action.add') }}
-        </el-button>
-        <el-button
-          v-hasPermi="['crm:contract:export']"
-          :loading="exportLoading"
-          plain
-          type="success"
-          @click="handleExport"
-        >
-          <Icon class="mr-5px" icon="ep:download" />
-          {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -76,6 +58,22 @@
       <el-tab-pane :label="t('crm.customer.tab.participate')" name="2" />
       <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
+    <div class="mb-10px">
+      <el-button v-hasPermi="['crm:contract:create']" type="primary" @click="openForm('create')">
+        <Icon class="mr-5px" icon="ep:plus" />
+        {{ t('action.add') }}
+      </el-button>
+      <el-button
+        v-hasPermi="['crm:contract:export']"
+        :loading="exportLoading"
+        plain
+        type="success"
+        @click="handleExport"
+      >
+        <Icon class="mr-5px" icon="ep:download" />
+        {{ t('common.export') }}
+      </el-button>
+    </div>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <el-table-column
         fixed="left"
@@ -228,13 +226,13 @@
         prop="creatorName"
         width="120"
       />
-      <el-table-column align="center" fixed="right" label="签署状态" prop="signStatus" width="120">
+      <el-table-column align="center" fixed="right" :label="t('crm.contract.signStatus')" prop="signStatus" width="120">
         <template #default="scope">
-          <el-tag v-if="scope.row.signStatus === 0" type="info">未发起</el-tag>
-          <el-tag v-else-if="scope.row.signStatus === 1" type="warning">签署中</el-tag>
-          <el-tag v-else-if="scope.row.signStatus === 2" type="success">已签署</el-tag>
-          <el-tag v-else-if="scope.row.signStatus === 3" type="danger">已拒签</el-tag>
-          <el-tag v-else-if="scope.row.signStatus === 4" type="info">已撤回</el-tag>
+          <el-tag v-if="scope.row.signStatus === 0" type="info">{{ t('crm.contract.signStatusNotStarted') }}</el-tag>
+          <el-tag v-else-if="scope.row.signStatus === 1" type="warning">{{ t('crm.contract.signStatusSigning') }}</el-tag>
+          <el-tag v-else-if="scope.row.signStatus === 2" type="success">{{ t('crm.contract.signStatusSigned') }}</el-tag>
+          <el-tag v-else-if="scope.row.signStatus === 3" type="danger">{{ t('crm.contract.signStatusRejected') }}</el-tag>
+          <el-tag v-else-if="scope.row.signStatus === 4" type="info">{{ t('crm.contract.signStatusWithdrawn') }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column
@@ -295,6 +293,9 @@
           </el-button>
         </template>
       </el-table-column>
+      <template #empty>
+        <el-empty description="暂无数据" />
+      </template>
     </el-table>
     <!-- 分页 -->
     <Pagination
@@ -316,6 +317,7 @@ import ContractForm from './ContractForm.vue'
 import { DICT_TYPE } from '@/utils/dict'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
 import * as CustomerApi from '@/api/crm/customer'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { TabsPaneContext } from 'element-plus'
 
 defineOptions({ name: 'CrmContract' })
@@ -338,7 +340,6 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 const activeName = ref('1') // 列表 tab
-const customerList = ref<CustomerApi.CustomerVO[]>([]) // 客户列表
 
 /** tab 切换 */
 const handleTabClick = (tab: TabsPaneContext) => {
@@ -441,6 +442,5 @@ const openBusinessDetail = (id: number) => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  customerList.value = await CustomerApi.getCustomerSimpleList()
 })
 </script>

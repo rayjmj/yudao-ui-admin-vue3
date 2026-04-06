@@ -94,6 +94,10 @@ import TriggerNode from './nodes/TriggerNode.vue'
 import ChildProcessNode from './nodes/ChildProcessNode.vue'
 import { SimpleFlowNode, NodeType } from './consts'
 import { useWatchNode } from './node'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({
   name: 'ProcessNodeTree'
 })

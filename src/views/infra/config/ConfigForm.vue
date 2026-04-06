@@ -7,19 +7,19 @@
       :rules="formRules"
       label-width="80px"
     >
-      <el-form-item label="参数分类" prop="category">
-        <el-input v-model="formData.category" placeholder="请输入参数分类" />
+      <el-form-item :label="t('pageLabels.pbccaaf74ad')" prop="category">
+        <el-input v-model="formData.category" :placeholder="t('pageLabels.p48e15c7f90')" />
       </el-form-item>
-      <el-form-item label="参数名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入参数名称" />
+      <el-form-item :label="t('pageLabels.p480d10db69')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.p6d4589a342')" />
       </el-form-item>
-      <el-form-item label="参数键名" prop="key">
-        <el-input v-model="formData.key" placeholder="请输入参数键名" />
+      <el-form-item :label="t('pageLabels.p1d474e55b9')" prop="key">
+        <el-input v-model="formData.key" :placeholder="t('pageLabels.p03ca4e814b')" />
       </el-form-item>
-      <el-form-item label="参数键值" prop="value">
-        <el-input v-model="formData.value" placeholder="请输入参数键值" />
+      <el-form-item :label="t('pageLabels.p5d50206a26')" prop="value">
+        <el-input v-model="formData.value" :placeholder="t('pageLabels.p5e91cadb2c')" />
       </el-form-item>
-      <el-form-item label="是否可见" prop="visible">
+      <el-form-item :label="t('pageLabels.pb23168b425')" prop="visible">
         <el-radio-group v-model="formData.visible">
           <el-radio
             v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
@@ -30,13 +30,13 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" placeholder="请输入内容" type="textarea" />
+      <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('pageLabels.pac962cb9a6')" type="textarea" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

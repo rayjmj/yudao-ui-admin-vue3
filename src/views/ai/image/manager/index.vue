@@ -8,23 +8,19 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="用户编号" prop="userId">
-        <el-select
+      <el-form-item :label="t('pageLabels.pec750ef6f4')" prop="userId">
+        <GenericRemoteIdSelect
           v-model="queryParams.userId"
-          clearable
-          placeholder="请输入用户编号"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in userList"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('pageLabels.pb719fb8aa0')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
-      <el-form-item label="平台" prop="platform">
-        <el-select v-model="queryParams.status" placeholder="请选择平台" clearable class="!w-240px">
+      <el-form-item :label="t('pageLabels.pe4b9d69486')" prop="platform">
+        <el-select v-model="queryParams.status" :placeholder="t('pageLabels.pe8fbea8b56')" clearable class="!w-240px">
           <el-option
             v-for="dict in getStrDictOptions(DICT_TYPE.AI_PLATFORM)"
             :key="dict.value"
@@ -33,10 +29,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="绘画状态" prop="status">
+      <el-form-item :label="t('pageLabels.pd85ef5d73a')" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择绘画状态"
+          :placeholder="t('pageLabels.p9d44fdb2ae')"
           clearable
           class="!w-240px"
         >
@@ -48,10 +44,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="是否发布" prop="publicStatus">
+      <el-form-item :label="t('pageLabels.p4c44200c08')" prop="publicStatus">
         <el-select
           v-model="queryParams.publicStatus"
-          placeholder="请选择是否发布"
+          :placeholder="t('pageLabels.pff9fc4c511')"
           clearable
           class="!w-240px"
         >
@@ -63,20 +59,20 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-:placeholder="t('pageLabels.p1f29196891')"
+          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -84,8 +80,8 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="编号" align="center" prop="id" width="180" fixed="left" />
-      <el-table-column label="图片" align="center" prop="picUrl" width="110px" fixed="left">
+      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" width="180" fixed="left" />
+      <el-table-column :label="t('pageLabels.pbe8da62ea1')" align="center" prop="picUrl" width="110px" fixed="left">
         <template #default="{ row }">
           <el-image
             class="h-80px w-80px"
@@ -98,23 +94,23 @@
           />
         </template>
       </el-table-column>
-      <el-table-column label="用户" align="center" prop="userId" width="180">
+      <el-table-column :label="t('pageLabels.p9ba763ea34')" align="center" prop="userId" width="180">
         <template #default="scope">
-          <span>{{ userList.find((item) => item.id === scope.row.userId)?.nickname }}</span>
+          <span>{{ userNicknameMap[scope.row.userId] ?? '…' }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="平台" align="center" prop="platform" width="120">
+      <el-table-column :label="t('pageLabels.pe4b9d69486')" align="center" prop="platform" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.AI_PLATFORM" :value="scope.row.platform" />
         </template>
       </el-table-column>
-      <el-table-column label="模型" align="center" prop="model" width="180" />
-      <el-table-column label="绘画状态" align="center" prop="status" width="100">
+      <el-table-column :label="t('pageLabels.p98fd0cbd9c')" align="center" prop="model" width="180" />
+      <el-table-column :label="t('pageLabels.pd85ef5d73a')" align="center" prop="status" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.AI_IMAGE_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="是否发布" align="center" prop="publicStatus">
+      <el-table-column :label="t('pageLabels.p4c44200c08')" align="center" prop="publicStatus">
         <template #default="scope">
           <el-switch
             v-model="scope.row.publicStatus"
@@ -125,19 +121,19 @@
           />
         </template>
       </el-table-column>
-      <el-table-column label="提示词" align="center" prop="prompt" width="180" />
+      <el-table-column :label="t('pageLabels.p2f0bb12387')" align="center" prop="prompt" width="180" />
       <el-table-column
-        label="创建时间"
+        :label="t('pageLabels.p84e3802f60')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="宽度" align="center" prop="width" />
-      <el-table-column label="高度" align="center" prop="height" />
-      <el-table-column label="错误信息" align="center" prop="errorMessage" />
-      <el-table-column label="任务编号" align="center" prop="taskId" />
-      <el-table-column label="操作" align="center" width="100" fixed="right">
+      <el-table-column :label="t('pageLabels.p86ec1ca75c')" align="center" prop="width" />
+      <el-table-column :label="t('pageLabels.peea51aa44b')" align="center" prop="height" />
+      <el-table-column :label="t('pageLabels.pa38a81c9d5')" align="center" prop="errorMessage" />
+      <el-table-column :label="t('pageLabels.p017af56cd5')" align="center" prop="taskId" />
+      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" width="100" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -145,7 +141,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['ai:image:delete']"
           >
-            删除
+            {{ t('pageLabels.p3755f56f2f') }}
           </el-button>
         </template>
       </el-table-column>
@@ -165,6 +161,7 @@ import { getIntDictOptions, DICT_TYPE, getStrDictOptions, getBoolDictOptions } f
 import { dateFormatter } from '@/utils/formatTime'
 import { ImageApi, ImageVO } from '@/api/ai/image'
 import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { AiImageStatusEnum } from '@/views/ai/utils/constants'
 
 /** AI 绘画 列表 */
@@ -186,7 +183,24 @@ const queryParams = reactive({
   createTime: []
 })
 const queryFormRef = ref() // 搜索的表单
-const userList = ref<UserApi.UserVO[]>([]) // 用户列表
+const userNicknameMap = reactive<Record<number, string>>({})
+
+const ensureUserNicknames = async (rows: { userId?: number }[]) => {
+  const ids = new Set<number>()
+  for (const row of rows) {
+    if (row.userId != null && userNicknameMap[row.userId] == null) ids.add(row.userId)
+  }
+  await Promise.all(
+    [...ids].map(async (id) => {
+      try {
+        const u = await UserApi.getUser(id)
+        userNicknameMap[id] = u.nickname
+      } catch {
+        userNicknameMap[id] = `#${id}`
+      }
+    })
+  )
+}
 
 /** 查询列表 */
 const getList = async () => {
@@ -195,6 +209,7 @@ const getList = async () => {
     const data = await ImageApi.getImagePage(queryParams)
     list.value = data.list
     total.value = data.total
+    await ensureUserNicknames(data.list || [])
   } finally {
     loading.value = false
   }
@@ -245,7 +260,5 @@ const handleUpdatePublicStatusChange = async (row: ImageVO) => {
 /** 初始化 **/
 onMounted(async () => {
   getList()
-  // 获得用户列表
-  userList.value = await UserApi.getSimpleUserList()
 })
 </script>

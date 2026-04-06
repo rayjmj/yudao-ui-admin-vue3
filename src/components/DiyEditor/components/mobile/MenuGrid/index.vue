@@ -27,6 +27,10 @@
 
 <script setup lang="ts">
 import { MenuGridProperty } from './config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 /** 宫格导航 */
 defineOptions({ name: 'MenuGrid' })
 defineProps<{ property: MenuGridProperty }>()

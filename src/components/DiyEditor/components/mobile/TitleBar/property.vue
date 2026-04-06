@@ -2,12 +2,12 @@
   <ComponentContainerProperty v-model="formData.style">
     <el-form label-width="85px" :model="formData" :rules="rules">
       <el-card header="风格" class="property-group" shadow="never">
-        <el-form-item label="背景图片" prop="bgImgUrl">
+        <el-form-item :label="t('pageLabels.p8c84186614')" prop="bgImgUrl">
           <UploadImg v-model="formData.bgImgUrl" width="100%" height="40px">
             <template #tip>建议尺寸 750*80</template>
           </UploadImg>
         </el-form-item>
-        <el-form-item label="标题位置" prop="textAlign">
+        <el-form-item :label="t('pageLabels.pd6f3358557')" prop="textAlign">
           <el-radio-group v-model="formData!.textAlign">
             <el-tooltip content="居左" placement="top">
               <el-radio-button value="left">
@@ -21,7 +21,7 @@
             </el-tooltip>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="偏移量" prop="marginLeft" label-width="70px">
+        <el-form-item :label="t('pageLabels.pa879247b56')" prop="marginLeft" label-width="70px">
           <el-slider
             v-model="formData.marginLeft"
             :max="100"
@@ -30,7 +30,7 @@
             input-size="small"
           />
         </el-form-item>
-        <el-form-item label="高度" prop="height" label-width="70px">
+        <el-form-item :label="t('pageLabels.peea51aa44b')" prop="height" label-width="70px">
           <el-slider
             v-model="formData.height"
             :max="200"
@@ -41,7 +41,7 @@
         </el-form-item>
       </el-card>
       <el-card header="主标题" class="property-group" shadow="never">
-        <el-form-item label="文字" prop="title" label-width="40px">
+        <el-form-item :label="t('pageLabels.pf4d3dab8e0')" prop="title" label-width="40px">
           <InputWithColor
             v-model="formData.title"
             v-model:color="formData.titleColor"
@@ -49,7 +49,7 @@
             maxlength="20"
           />
         </el-form-item>
-        <el-form-item label="大小" prop="titleSize" label-width="40px">
+        <el-form-item :label="t('pageLabels.pfd20702c73')" prop="titleSize" label-width="40px">
           <el-slider
             v-model="formData.titleSize"
             :max="60"
@@ -58,7 +58,7 @@
             input-size="small"
           />
         </el-form-item>
-        <el-form-item label="粗细" prop="titleWeight" label-width="40px">
+        <el-form-item :label="t('pageLabels.p4c379eb020')" prop="titleWeight" label-width="40px">
           <el-slider
             v-model="formData.titleWeight"
             :min="100"
@@ -70,7 +70,7 @@
         </el-form-item>
       </el-card>
       <el-card header="副标题" class="property-group" shadow="never">
-        <el-form-item label="文字" prop="description" label-width="40px">
+        <el-form-item :label="t('pageLabels.pf4d3dab8e0')" prop="description" label-width="40px">
           <InputWithColor
             v-model="formData.description"
             v-model:color="formData.descriptionColor"
@@ -78,7 +78,7 @@
             maxlength="50"
           />
         </el-form-item>
-        <el-form-item label="大小" prop="descriptionSize" label-width="40px">
+        <el-form-item :label="t('pageLabels.pfd20702c73')" prop="descriptionSize" label-width="40px">
           <el-slider
             v-model="formData.descriptionSize"
             :max="60"
@@ -87,7 +87,7 @@
             input-size="small"
           />
         </el-form-item>
-        <el-form-item label="粗细" prop="descriptionWeight" label-width="40px">
+        <el-form-item :label="t('pageLabels.p4c379eb020')" prop="descriptionWeight" label-width="40px">
           <el-slider
             v-model="formData.descriptionWeight"
             :min="100"
@@ -99,22 +99,22 @@
         </el-form-item>
       </el-card>
       <el-card header="查看更多" class="property-group" shadow="never">
-        <el-form-item label="是否显示" prop="more.show">
+        <el-form-item :label="t('pageLabels.p3a642f3737')" prop="more.show">
           <el-checkbox v-model="formData.more.show" />
         </el-form-item>
         <!-- 更多按钮的 样式选择 -->
         <template v-if="formData.more.show">
-          <el-form-item label="样式" prop="more.type">
+          <el-form-item :label="t('pageLabels.p393a6c9117')" prop="more.type">
             <el-radio-group v-model="formData.more.type">
               <el-radio value="text">文字</el-radio>
               <el-radio value="icon">图标</el-radio>
               <el-radio value="all">文字+图标</el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item label="更多文字" prop="more.text" v-show="formData.more.type !== 'icon'">
+          <el-form-item :label="t('pageLabels.p84a3bd4177')" prop="more.text" v-show="formData.more.type !== 'icon'">
             <el-input v-model="formData.more.text" />
           </el-form-item>
-          <el-form-item label="跳转链接" prop="more.url">
+          <el-form-item :label="t('pageLabels.pb0fb9e44fb')" prop="more.url">
             <AppLinkInput v-model="formData.more.url" />
           </el-form-item>
         </template>
@@ -125,6 +125,10 @@
 <script setup lang="ts">
 import { TitleBarProperty } from './config'
 import { useVModel } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 // 导航栏属性面板
 defineOptions({ name: 'TitleBarProperty' })
 

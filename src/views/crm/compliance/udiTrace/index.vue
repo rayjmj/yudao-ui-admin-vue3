@@ -1,37 +1,37 @@
 <template>
   <ContentWrap>
-    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="80px">
-      <el-form-item label="UDI码" prop="udiCode">
-        <el-input v-model="queryParams.udiCode" placeholder="请输入UDI码" clearable class="!w-240px" @keyup.enter="handleQuery" />
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
+      <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.uDI')" prop="udiCode">
+        <el-input v-model="queryParams.udiCode" :placeholder="t('crm.ui.compliance.udiTrace.udiTrace.uDI2')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="批次号" prop="batchNo">
-        <el-input v-model="queryParams.batchNo" placeholder="请输入批次号" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" prop="batchNo">
+        <el-input v-model="queryParams.batchNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl26f8c1')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="追溯状态" prop="traceStatus">
-        <el-select v-model="queryParams.traceStatus" placeholder="请选择状态" clearable class="!w-240px">
-          <el-option label="在库" :value="1" />
-          <el-option label="已出库" :value="2" />
-          <el-option label="已到院" :value="3" />
-          <el-option label="已召回" :value="4" />
+      <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl8bb647')" prop="traceStatus">
+        <el-select v-model="queryParams.traceStatus" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
+          <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl868853')" :value="1" />
+          <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl55c91e')" :value="2" />
+          <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl0fd4f6')" :value="3" />
+          <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lblb98aad')" :value="4" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['crm:udi-trace:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="UDI码" align="center" prop="udiCode" width="200px" />
-      <el-table-column label="批次号" align="center" prop="batchNo" width="140px" />
-      <el-table-column label="序列号" align="center" prop="serialNo" width="140px" />
-      <el-table-column label="生产日期" align="center" prop="manufactureDate" width="120px" />
-      <el-table-column label="有效期至" align="center" prop="expiryDate" width="120px" />
-      <el-table-column label="追溯状态" align="center" prop="traceStatus" width="100px">
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.uDI')" align="center" prop="udiCode" width="200px" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" align="center" prop="batchNo" width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lblf14c81')" align="center" prop="serialNo" width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lble19406')" align="center" prop="manufactureDate" width="120px" />
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl470096')" align="center" prop="expiryDate" width="120px" />
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl8bb647')" align="center" prop="traceStatus" width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.traceStatus === 1">在库</el-tag>
           <el-tag v-else-if="scope.row.traceStatus === 2" type="warning">已出库</el-tag>
@@ -39,11 +39,11 @@
           <el-tag v-else-if="scope.row.traceStatus === 4" type="danger">已召回</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column label="操作" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:udi-trace:update']">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:udi-trace:delete']">删除</el-button>
+          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:udi-trace:update']">{{ t('common.edit') }}</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:udi-trace:delete']">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -72,7 +72,7 @@ const getList = async () => {
     const data = await UdiTraceApi.getPage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }

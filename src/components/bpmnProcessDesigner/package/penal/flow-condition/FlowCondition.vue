@@ -1,21 +1,21 @@
 <template>
   <div class="panel-tab__content">
     <el-form :model="flowConditionForm" label-width="90px" size="small">
-      <el-form-item label="流转类型">
+      <el-form-item :label="t('pageLabels.p07e2f0dd2f')">
         <el-select v-model="flowConditionForm.type" @change="updateFlowType">
-          <el-option label="普通流转路径" value="normal" />
-          <el-option label="默认流转路径" value="default" />
-          <el-option label="条件流转路径" value="condition" />
+          <el-option :label="t('pageLabels.p14815ebed1')" value="normal" />
+          <el-option :label="t('pageLabels.p0e815a8672')" value="default" />
+          <el-option :label="t('pageLabels.p30f54d3616')" value="condition" />
         </el-select>
       </el-form-item>
-      <el-form-item label="条件格式" v-if="flowConditionForm.type === 'condition'" key="condition">
+      <el-form-item :label="t('pageLabels.p2601176665')" v-if="flowConditionForm.type === 'condition'" key="condition">
         <el-select v-model="flowConditionForm.conditionType">
-          <el-option label="表达式" value="expression" />
-          <el-option label="脚本" value="script" />
+          <el-option :label="t('pageLabels.p513c1c6355')" value="expression" />
+          <el-option :label="t('pageLabels.p7fbccbeb8a')" value="script" />
         </el-select>
       </el-form-item>
       <el-form-item
-        label="表达式"
+        :label="t('pageLabels.p513c1c6355')"
         v-if="flowConditionForm.conditionType && flowConditionForm.conditionType === 'expression'"
         key="express"
       >
@@ -29,17 +29,17 @@
       <template
         v-if="flowConditionForm.conditionType && flowConditionForm.conditionType === 'script'"
       >
-        <el-form-item label="脚本语言" key="language">
+        <el-form-item :label="t('pageLabels.p2bfb89decf')" key="language">
           <el-input v-model="flowConditionForm.language" clearable @change="updateFlowCondition" />
         </el-form-item>
-        <el-form-item label="脚本类型" key="scriptType">
+        <el-form-item :label="t('pageLabels.pf1574ac48f')" key="scriptType">
           <el-select v-model="flowConditionForm.scriptType">
-            <el-option label="内联脚本" value="inlineScript" />
-            <el-option label="外部脚本" value="externalScript" />
+            <el-option :label="t('pageLabels.p95a5d467e5')" value="inlineScript" />
+            <el-option :label="t('pageLabels.p1725e40e7b')" value="externalScript" />
           </el-select>
         </el-form-item>
         <el-form-item
-          label="脚本"
+          :label="t('pageLabels.p7fbccbeb8a')"
           v-if="flowConditionForm.scriptType === 'inlineScript'"
           key="body"
         >
@@ -51,7 +51,7 @@
           />
         </el-form-item>
         <el-form-item
-          label="资源地址"
+          :label="t('pageLabels.p2562275559')"
           v-if="flowConditionForm.scriptType === 'externalScript'"
           key="resource"
         >
@@ -63,6 +63,10 @@
 </template>
 
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({ name: 'FlowCondition' })
 
 const props = defineProps({

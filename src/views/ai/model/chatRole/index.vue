@@ -8,28 +8,28 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="角色名称" prop="name">
+      <el-form-item :label="t('pageLabels.p3aa1f085b2')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入角色名称"
+          :placeholder="t('pageLabels.pb7c17b9e6e')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="角色类别" prop="category">
+      <el-form-item :label="t('pageLabels.pcda79ba6b3')" prop="category">
         <el-input
           v-model="queryParams.category"
-          placeholder="请输入角色类别"
+          :placeholder="t('pageLabels.p8343a95ccf')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="是否公开" prop="publicStatus">
+      <el-form-item :label="t('pageLabels.p5857cbafde')" prop="publicStatus">
         <el-select
           v-model="queryParams.publicStatus"
-          placeholder="请选择是否公开"
+          :placeholder="t('pageLabels.p94b52191ba')"
           clearable
           class="!w-240px"
         >
@@ -42,15 +42,15 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['ai:chat-role:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p2cd9e6ce81') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -59,40 +59,40 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="角色名称" align="center" prop="name" />
-      <el-table-column label="绑定模型" align="center" prop="modelName" />
-      <el-table-column label="角色头像" align="center" prop="avatar">
+      <el-table-column :label="t('pageLabels.p3aa1f085b2')" align="center" prop="name" />
+      <el-table-column :label="t('pageLabels.p5b7d951b94')" align="center" prop="modelName" />
+      <el-table-column :label="t('pageLabels.p9b7423ef6a')" align="center" prop="avatar">
         <template #default="scope">
           <el-image :src="scope?.row.avatar" class="w-32px h-32px" />
         </template>
       </el-table-column>
-      <el-table-column label="角色类别" align="center" prop="category" />
-      <el-table-column label="角色描述" align="center" prop="description" />
-      <el-table-column label="角色设定" align="center" prop="systemMessage" />
-      <el-table-column label="知识库" align="center" prop="knowledgeIds">
+      <el-table-column :label="t('pageLabels.pcda79ba6b3')" align="center" prop="category" />
+      <el-table-column :label="t('pageLabels.pa0a62a0031')" align="center" prop="description" />
+      <el-table-column :label="t('pageLabels.p338affe37f')" align="center" prop="systemMessage" />
+      <el-table-column :label="t('pageLabels.p1dda51f9e3')" align="center" prop="knowledgeIds">
         <template #default="scope">
           <span v-if="!scope.row.knowledgeIds || scope.row.knowledgeIds.length === 0">-</span>
           <span v-else>引用 {{ scope.row.knowledgeIds.length }} 个</span>
         </template>
       </el-table-column>
-      <el-table-column label="工具" align="center" prop="toolIds">
+      <el-table-column :label="t('pageLabels.pa72ef18d9a')" align="center" prop="toolIds">
         <template #default="scope">
           <span v-if="!scope.row.toolIds || scope.row.toolIds.length === 0">-</span>
           <span v-else>引用 {{ scope.row.toolIds.length }} 个</span>
         </template>
       </el-table-column>
-      <el-table-column label="是否公开" align="center" prop="publicStatus">
+      <el-table-column :label="t('pageLabels.p5857cbafde')" align="center" prop="publicStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.publicStatus" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status">
+      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="角色排序" align="center" prop="sort" />
-      <el-table-column label="操作" align="center">
+      <el-table-column :label="t('pageLabels.pf86bd91f51')" align="center" prop="sort" />
+      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -100,7 +100,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['ai:chat-role:update']"
           >
-            编辑
+            {{ t('pageLabels.pa7f814c0a4') }}
           </el-button>
           <el-button
             link
@@ -108,7 +108,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['ai:chat-role:delete']"
           >
-            删除
+            {{ t('pageLabels.p3755f56f2f') }}
           </el-button>
         </template>
       </el-table-column>

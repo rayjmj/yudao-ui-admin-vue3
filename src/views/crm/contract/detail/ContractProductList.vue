@@ -3,7 +3,7 @@
     <el-table :data="contract.products" :stripe="true" :show-overflow-tooltip="true">
       <el-table-column
         align="center"
-        label="产品名称"
+        :label="t('crm.ui.business.components.businessProduct.lblac7995')"
         fixed="left"
         prop="productName"
         min-width="160"
@@ -12,21 +12,21 @@
           {{ scope.row.productName }}
         </template>
       </el-table-column>
-      <el-table-column label="产品条码" align="center" prop="productNo" min-width="120" />
-      <el-table-column align="center" label="产品单位" prop="productUnit" min-width="160">
+      <el-table-column :label="t('crm.ui.business.detail.businessProductList.lbl13c998')" align="center" prop="productNo" min-width="120" />
+      <el-table-column align="center" :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')" prop="productUnit" min-width="160">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
         </template>
       </el-table-column>
       <el-table-column
-        label="产品价格（元）"
+        :label="t('crm.ui.business.detail.businessProductList.lbl1a0368')"
         align="center"
         prop="productPrice"
         min-width="140"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
-        label="合同价格（元）"
+        :label="t('crm.ui.contract.detail.contractProductList.lblfeb04e')"
         align="center"
         prop="contractPrice"
         min-width="140"
@@ -34,13 +34,13 @@
       />
       <el-table-column
         align="center"
-        label="数量"
+        :label="t('crm.ui.business.components.businessProduct.lbl893190')"
         prop="count"
         min-width="100px"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
-        label="合计金额（元）"
+        :label="t('crm.ui.business.detail.businessProductList.lbl6cf4a7')"
         align="center"
         prop="totalPrice"
         min-width="140"
@@ -59,6 +59,10 @@
 import * as ContractApi from '@/api/crm/contract'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
 import { DICT_TYPE } from '@/utils/dict'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const { contract } = defineProps<{
   contract: ContractApi.ContractVO

@@ -3,64 +3,77 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="业务类型" prop="bizType">
-            <el-select v-model="formData.bizType" placeholder="请选择" class="!w-1/1">
-              <el-option label="合同签署" value="contract" />
-              <el-option label="订单确认" value="order" />
-              <el-option label="收货确认" value="receipt" />
+          <el-form-item :label="t('crm.ui.sign.signRecord.lblf2d50b')" prop="bizType">
+            <el-select v-model="formData.bizType" :placeholder="t('common.selectText')" class="!w-1/1" @change="onBizTypeChange">
+              <el-option :label="t('crm.ui.sign.signRecord.lbl4fbabf')" value="contract" />
+              <el-option :label="t('crm.ui.sign.signRecord.lbl759305')" value="order" />
+              <el-option :label="t('crm.ui.sign.signRecord.lbl3cf3d2')" value="receipt" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="业务ID" prop="bizId">
-            <el-input-number v-model="formData.bizId" :min="1" class="!w-1/1" />
+          <el-form-item :label="t('crm.ui.sign.signRecord.lbl5dccd4')" prop="bizId">
+            <div class="flex w-full gap-8px">
+              <el-input readonly class="flex-1" :model-value="bizDisplayText" :placeholder="t('crm.ui.sign.signRecord.lblf98818')" />
+              <el-button type="primary" @click="openBizPicker">{{ t('crm.ui.sign.signRecord.lbl08202c') }}</el-button>
+            </div>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="服务商" prop="provider">
-            <el-select v-model="formData.provider" placeholder="请选择" class="!w-1/1">
-              <el-option label="e签宝" value="esign" />
-              <el-option label="法大大" value="fadada" />
-              <el-option label="上上签" value="bestsign" />
+          <el-form-item :label="t('crm.ui.sign.signRecord.lbl81d187')" prop="provider">
+            <el-select v-model="formData.provider" :placeholder="t('common.selectText')" class="!w-1/1">
+              <el-option :label="t('crm.ui.sign.signRecord.e')" value="esign" />
+              <el-option :label="t('crm.ui.sign.signRecord.lbl744552')" value="fadada" />
+              <el-option :label="t('crm.ui.sign.signRecord.lblaf7da6')" value="bestsign" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="签署状态" prop="status">
-            <el-select v-model="formData.status" placeholder="请选择" class="!w-1/1">
-              <el-option label="待签署" :value="0" />
-              <el-option label="签署中" :value="1" />
-              <el-option label="已完成" :value="2" />
-              <el-option label="已拒签" :value="3" />
-              <el-option label="已撤回" :value="4" />
+          <el-form-item :label="t('crm.ui.sign.signRecord.lbl8e696a')" prop="status">
+            <el-select v-model="formData.status" :placeholder="t('common.selectText')" class="!w-1/1">
+              <el-option :label="t('crm.ui.sign.signRecord.lble5bea5')" :value="0" />
+              <el-option :label="t('crm.ui.sign.signRecord.lbl6bff94')" :value="1" />
+              <el-option :label="t('crm.ui.serviceQuality.recall.list.lbl48a29b')" :value="2" />
+              <el-option :label="t('crm.ui.sign.signRecord.lble5ab66')" :value="3" />
+              <el-option :label="t('crm.ui.sign.signRecord.lbl5feb66')" :value="4" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="流程ID" prop="flowId">
-        <el-input v-model="formData.flowId" placeholder="请输入电子签平台流程ID" />
+      <el-form-item :label="t('crm.ui.sign.signRecord.iD')" prop="flowId">
+        <el-input v-model="formData.flowId" :placeholder="t('crm.ui.sign.signRecord.iD2')" />
       </el-form-item>
-      <el-form-item label="文件地址" prop="documentUrl">
-        <el-input v-model="formData.documentUrl" placeholder="请输入待签署文件地址" />
+      <el-form-item :label="t('crm.ui.sign.signRecord.lbldee0d3')" prop="documentUrl">
+        <el-input v-model="formData.documentUrl" :placeholder="t('crm.ui.sign.signRecord.lbl3c58f5')" />
       </el-form-item>
-      <el-form-item label="签署文件" prop="signedUrl">
-        <el-input v-model="formData.signedUrl" placeholder="签署完成后的文件地址" />
+      <el-form-item :label="t('crm.ui.contract.detail.contractDetailsInfo.lbl83720d')" prop="signedUrl">
+        <el-input v-model="formData.signedUrl" :placeholder="t('crm.ui.sign.signRecord.lblc62433')" />
       </el-form-item>
-      <el-form-item label="签署人" prop="signers">
-        <el-input type="textarea" v-model="formData.signers" placeholder="JSON 格式签署人信息" :rows="3" />
+      <el-form-item :label="t('crm.ui.sign.signRecord.lbl996b5f')" prop="signers">
+        <el-input type="textarea" v-model="formData.signers" :placeholder="t('crm.ui.sign.signRecord.jSON')" :rows="3" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
+
+  <BizDocumentPickerDialog
+    v-model="bizPickerVisible"
+    :biz-type="bizPickerType"
+    @confirm="onBizDocumentPicked"
+  />
 </template>
 
 <script setup lang="ts">
 import { ElectronicSignRecordApi, ElectronicSignRecordVO } from '@/api/system/sign'
+import { getContract } from '@/api/crm/contract'
+import { SaleOrderApi } from '@/api/erp/sale/order'
+import { SaleOutApi } from '@/api/erp/sale/out'
+import BizDocumentPickerDialog from '@/components/DocumentPicker/BizDocumentPickerDialog.vue'
 
 defineOptions({ name: 'SignRecordForm' })
 const { t } = useI18n()
@@ -74,9 +87,59 @@ const formData = ref({
   flowId: undefined, documentUrl: undefined, signedUrl: undefined,
   signers: undefined, status: 0
 })
+const bizDisplayText = ref('')
+const bizPickerVisible = ref(false)
+
+const bizPickerType = computed(() => {
+  const t = formData.value.bizType
+  if (t === 'contract' || t === 'order' || t === 'receipt') return t
+  return ''
+})
+
+const openBizPicker = () => {
+  if (!formData.value.bizType) {
+    message.warning('请先选择业务类型')
+    return
+  }
+  bizPickerVisible.value = true
+}
+
+const onBizDocumentPicked = (payload: { id: number; label: string }) => {
+  formData.value.bizId = payload.id
+  bizDisplayText.value = payload.label
+}
+
+const onBizTypeChange = () => {
+  formData.value.bizId = undefined
+  bizDisplayText.value = ''
+}
+
+const hydrateBizDisplay = async () => {
+  const bt = formData.value.bizType
+  const id = formData.value.bizId
+  if (!bt || id == null) {
+    bizDisplayText.value = ''
+    return
+  }
+  try {
+    if (bt === 'contract') {
+      const c = await getContract(id)
+      bizDisplayText.value = `${c.name}（${c.no}）`
+    } else if (bt === 'order') {
+      const o = await SaleOrderApi.getSaleOrder(id)
+      bizDisplayText.value = `${o.no}（¥${o.totalPrice != null ? Number(o.totalPrice).toFixed(2) : '-'}）`
+    } else if (bt === 'receipt') {
+      const s = await SaleOutApi.getSaleOut(id)
+      bizDisplayText.value = `${s.no}（¥${s.totalPrice != null ? Number(s.totalPrice).toFixed(2) : '-'}）`
+    }
+  } catch {
+    bizDisplayText.value = `#${id}`
+  }
+}
+
 const formRules = reactive({
   bizType: [{ required: true, message: '业务类型不能为空', trigger: 'change' }],
-  bizId: [{ required: true, message: '业务ID不能为空', trigger: 'blur' }],
+  bizId: [{ required: true, message: '请选择业务单据', trigger: 'change' }],
   provider: [{ required: true, message: '服务商不能为空', trigger: 'change' }]
 })
 const formRef = ref()
@@ -86,9 +149,14 @@ const open = async (type: string, id?: number) => {
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
-  if (id) {
-    formLoading.value = true
-    try { formData.value = await ElectronicSignRecordApi.get(id) } finally { formLoading.value = false }
+  formLoading.value = true
+  try {
+    if (id) {
+      formData.value = await ElectronicSignRecordApi.get(id)
+      await hydrateBizDisplay()
+    }
+  } finally {
+    formLoading.value = false
   }
 }
 defineExpose({ open })
@@ -112,6 +180,7 @@ const submitForm = async () => {
 }
 
 const resetForm = () => {
+  bizDisplayText.value = ''
   formData.value = {
     id: undefined, bizType: undefined, bizId: undefined, provider: undefined,
     flowId: undefined, documentUrl: undefined, signedUrl: undefined,

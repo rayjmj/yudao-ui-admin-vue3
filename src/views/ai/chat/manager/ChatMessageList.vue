@@ -18,19 +18,15 @@
         />
       </el-form-item>
       <el-form-item :label="t('ai.chat.manager.userId')" prop="userId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.userId"
-          clearable
-          :placeholder="t('ai.chat.manager.userIdPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in userList"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('ai.chat.manager.userIdPlaceholder')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
       <el-form-item :label="t('common.createTime')" prop="createTime">
         <el-date-picker
@@ -63,7 +59,7 @@
       />
       <el-table-column :label="t('ai.chat.manager.user')" align="center" prop="userId" width="180">
         <template #default="scope">
-          <span>{{ userList.find((item) => item.id === scope.row.userId)?.nickname }}</span>
+          <span>{{ userNicknameMap[scope.row.userId] ?? '…' }}</span>
         </template>
       </el-table-column>
       <el-table-column :label="t('ai.chat.manager.role')" align="center" prop="roleName" width="180" />
@@ -110,6 +106,7 @@
 import { dateFormatter } from '@/utils/formatTime'
 import { ChatMessageApi, ChatMessageVO } from '@/api/ai/chat/message'
 import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { DICT_TYPE } from '@/utils/dict'
 
 const message = useMessage() // 消息弹窗
@@ -127,7 +124,24 @@ const queryParams = reactive({
   createTime: []
 })
 const queryFormRef = ref() // 搜索的表单
-const userList = ref<UserApi.UserVO[]>([]) // 用户列表
+const userNicknameMap = reactive<Record<number, string>>({})
+
+const ensureUserNicknames = async (rows: { userId?: number }[]) => {
+  const ids = new Set<number>()
+  for (const row of rows) {
+    if (row.userId != null && userNicknameMap[row.userId] == null) ids.add(row.userId)
+  }
+  await Promise.all(
+    [...ids].map(async (id) => {
+      try {
+        const u = await UserApi.getUser(id)
+        userNicknameMap[id] = u.nickname
+      } catch {
+        userNicknameMap[id] = `#${id}`
+      }
+    })
+  )
+}
 
 /** 查询列表 */
 const getList = async () => {
@@ -136,6 +150,7 @@ const getList = async () => {
     const data = await ChatMessageApi.getChatMessagePage(queryParams)
     list.value = data.list
     total.value = data.total
+    await ensureUserNicknames(data.list || [])
   } finally {
     loading.value = false
   }
@@ -169,7 +184,5 @@ const handleDelete = async (id: number) => {
 /** 初始化 **/
 onMounted(async () => {
   getList()
-  // 获得用户列表
-  userList.value = await UserApi.getSimpleUserList()
 })
 </script>

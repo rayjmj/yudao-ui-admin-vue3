@@ -10,6 +10,10 @@
 <script lang="ts" setup>
 import Mode from './mode/index.vue'
 import List from './list/index.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'Index' })
 

@@ -9,52 +9,46 @@
     >
       <el-row>
         <el-col :span="8">
-          <el-form-item label="合同编号" prop="no">
-            <el-input disabled v-model="formData.no" placeholder="保存时自动生成" />
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbl41733b')" prop="no">
+            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.lbla47d06')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="合同名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入合同名称" />
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lblf277a7')" prop="name">
+            <el-input v-model="formData.name" :placeholder="t('crm.ui.contract.contract.lbla47f1e')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="负责人" prop="ownerUserId">
-            <el-select
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserId">
+            <GenericRemoteIdSelect
               v-model="formData.ownerUserId"
               :disabled="formType !== 'create'"
-              class="w-1/1"
-            >
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('crm.ui.business.business.lbl882e62')"
+              :build-params="(kw) => ({ keyword: kw || undefined })"
+              :load-page="UserApi.getUserPage"
+              :load-one="UserApi.getUser"
+              :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="客户名称" prop="customerId">
-            <el-select
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" prop="customerId">
+            <GenericRemoteIdSelect
               v-model="formData.customerId"
-              placeholder="请选择客户"
               class="w-1/1"
-              @change="handleCustomerChange"
-            >
-              <el-option
-                v-for="item in customerList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
+              :placeholder="t('crm.ui.business.business.lbl05d6ee')"
+              :build-params="(kw) => ({ name: kw || undefined })"
+              :load-page="CustomerApi.getCustomerPage"
+              :load-one="CustomerApi.getCustomer"
+              :label-formatter="(c) => c.name"
+              @update:model-value="handleCustomerChange"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="商机名称" prop="businessId">
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" prop="businessId">
             <el-select
               @change="handleBusinessChange"
               :disabled="!formData.customerId"
@@ -73,10 +67,10 @@
       </el-row>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="下单日期" prop="orderDate">
+          <el-form-item :label="t('crm.ui.contract.contract.lbl951876')" prop="orderDate">
             <el-date-picker
               v-model="formData.orderDate"
-              placeholder="选择下单日期"
+              :placeholder="t('crm.ui.contract.contract.lbl1352b4')"
               type="date"
               value-format="x"
               class="!w-1/1"
@@ -84,10 +78,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="开始时间" prop="startTime">
+          <el-form-item :label="t('crm.ui.contract.contract.lbl8af6eb')" prop="startTime">
             <el-date-picker
               v-model="formData.startTime"
-              placeholder="选择开始时间"
+              :placeholder="t('crm.ui.contract.contract.lbl22a22d')"
               type="date"
               value-format="x"
               class="!w-1/1"
@@ -95,10 +89,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="结束时间" prop="endTime">
+          <el-form-item :label="t('crm.ui.contract.contract.lbl9f49ab')" prop="endTime">
             <el-date-picker
               v-model="formData.endTime"
-              placeholder="选择结束时间"
+              :placeholder="t('crm.ui.contract.contract.lbla97efd')"
               type="date"
               value-format="x"
               class="!w-1/1"
@@ -108,19 +102,19 @@
       </el-row>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="公司签约人" prop="signUserId">
-            <el-select v-model="formData.signUserId" class="w-1/1">
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.nickname"
-                :value="item.id!"
-              />
-            </el-select>
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbl34c1ac')" prop="signUserId">
+            <GenericRemoteIdSelect
+              v-model="formData.signUserId"
+              :placeholder="t('crm.ui.business.business.lbl882e62')"
+              :build-params="(kw) => ({ keyword: kw || undefined })"
+              :load-page="UserApi.getUserPage"
+              :load-one="UserApi.getUser"
+              :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="客户签约人" prop="signContactId">
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbl405e0f')" prop="signContactId">
             <el-select
               v-model="formData.signContactId"
               :disabled="!formData.customerId"
@@ -136,15 +130,15 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="备注" prop="remark">
-            <el-input v-model="formData.remark" placeholder="请输入备注" type="textarea" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+            <el-input v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" type="textarea" />
           </el-form-item>
         </el-col>
       </el-row>
       <!-- 子表的表单 -->
       <ContentWrap>
         <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane label="产品清单" name="product">
+          <el-tab-pane :label="t('crm.ui.business.business.lbl6854a1')" name="product">
             <ContractProductForm
               ref="productFormRef"
               :products="formData.products"
@@ -155,7 +149,7 @@
       </ContentWrap>
       <el-row>
         <el-col :span="8">
-          <el-form-item label="产品总金额" prop="totalProductPrice">
+          <el-form-item :label="t('crm.ui.business.business.lblbec29a')" prop="totalProductPrice">
             <el-input
               disabled
               v-model="formData.totalProductPrice"
@@ -164,10 +158,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="整单折扣（%）" prop="discountPercent">
+          <el-form-item :label="t('crm.ui.business.business.lbld166c1')" prop="discountPercent">
             <el-input-number
               v-model="formData.discountPercent"
-              placeholder="请输入整单折扣"
+              :placeholder="t('crm.ui.business.business.lbl03bd64')"
               controls-position="right"
               :min="0"
               :precision="2"
@@ -176,11 +170,11 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item label="折扣后金额" prop="totalPrice">
+          <el-form-item :label="t('crm.ui.business.business.lbl100b30')" prop="totalPrice">
             <el-input
               disabled
               v-model="formData.totalPrice"
-              placeholder="请输入商机金额"
+              :placeholder="t('crm.ui.business.business.lbl4ce2b8')"
               :formatter="erpPriceInputFormatter"
             />
           </el-form-item>
@@ -188,8 +182,8 @@
       </el-row>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">保存</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('crm.ui.contract.contract.lbl24dbc5') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -201,6 +195,7 @@ import * as ContactApi from '@/api/crm/contact'
 import * as BusinessApi from '@/api/crm/business'
 import { erpPriceMultiply, erpPriceInputFormatter } from '@/utils'
 import { useUserStore } from '@/store/modules/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import ContractProductForm from '@/views/crm/contract/components/ContractProductForm.vue'
 
 const { t } = useI18n() // 国际化
@@ -234,8 +229,6 @@ const formRules = reactive({
   ownerUserId: [{ required: true, message: '负责人不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
-const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
-const customerList = ref([]) // 客户列表的数据
 const businessList = ref<BusinessApi.BusinessVO[]>([])
 const contactList = ref<ContactApi.ContactVO[]>([])
 
@@ -278,10 +271,6 @@ const open = async (type: string, id?: number) => {
       formLoading.value = false
     }
   }
-  // 获得客户列表
-  customerList.value = await CustomerApi.getCustomerSimpleList()
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
   // 默认新建时选中自己
   if (formType.value === 'create') {
     formData.value.ownerUserId = useUserStore().getUser.id

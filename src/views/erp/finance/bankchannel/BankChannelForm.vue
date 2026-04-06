@@ -3,52 +3,52 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="银行编码" prop="bankCode">
-            <el-input v-model="formData.bankCode" placeholder="如：ICBC、CMB" />
+          <el-form-item :label="t('erp.ui.finance.bankchannel.bankChannel.lbl7a8bf1')" prop="bankCode">
+            <el-input v-model="formData.bankCode" :placeholder="t('erp.ui.finance.bankchannel.bankChannel.iCBCCMB')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="银行名称" prop="bankName">
-            <el-input v-model="formData.bankName" placeholder="如：工商银行" />
+          <el-form-item :label="t('erp.ui.finance.bankchannel.bankChannel.lbl8057d2')" prop="bankName">
+            <el-input v-model="formData.bankName" :placeholder="t('erp.ui.finance.bankchannel.bankChannel.lblfe3a49')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="商户号" prop="merchantId">
-            <el-input v-model="formData.merchantId" placeholder="银企直连商户号" />
+          <el-form-item :label="t('erp.ui.finance.bankchannel.bankChannel.lbl2502bb')" prop="merchantId">
+            <el-input v-model="formData.merchantId" :placeholder="t('erp.ui.finance.bankchannel.bankChannel.lbl59305f')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="状态" prop="status">
+          <el-form-item :label="t('common.status')" prop="status">
             <el-radio-group v-model="formData.status">
               <el-radio v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
             </el-radio-group>
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="API地址" prop="apiBaseUrl">
-        <el-input v-model="formData.apiBaseUrl" placeholder="如：https://api.bank.com/v1" />
+      <el-form-item :label="t('erp.ui.finance.bankchannel.bankChannel.aPI')" prop="apiBaseUrl">
+        <el-input v-model="formData.apiBaseUrl" :placeholder="t('erp.ui.finance.bankchannel.bankChannel.httpsApiBankComV1')" />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
           <el-form-item label="API Key" prop="apiKey">
-            <el-input v-model="formData.apiKey" placeholder="请输入API Key" show-password />
+            <el-input v-model="formData.apiKey" :placeholder="t('erp.ui.finance.bankchannel.bankChannel.aPIKey')" show-password />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="API Secret" prop="apiSecret">
-            <el-input v-model="formData.apiSecret" placeholder="请输入API Secret" show-password />
+            <el-input v-model="formData.apiSecret" :placeholder="t('erp.ui.finance.bankchannel.bankChannel.aPISecret')" show-password />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" placeholder="请输入备注" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.lbl09d957')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

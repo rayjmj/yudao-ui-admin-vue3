@@ -7,10 +7,10 @@
       label-width="110px"
       v-loading="formLoading"
     >
-      <el-form-item label="名字" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入名字" />
+      <el-form-item :label="t('pageLabels.p364bd1bf05')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.p010c15854e')" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -21,10 +21,10 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="类型" prop="type">
+      <el-form-item :label="t('pageLabels.pe4e46c7235')" prop="type">
         <el-select
           v-model="formData.type"
-          placeholder="请选择类型"
+          :placeholder="t('pageLabels.p97f47b7801')"
           @change="formData.event = undefined"
         >
           <el-option
@@ -35,8 +35,8 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="事件" prop="event">
-        <el-select v-model="formData.event" placeholder="请选择事件">
+      <el-form-item :label="t('pageLabels.p550e328062')" prop="event">
+        <el-select v-model="formData.event" :placeholder="t('pageLabels.p1f1e1ef2ae')">
           <el-option
             v-for="event in formData.type == 'execution'
               ? ['start', 'end']
@@ -47,8 +47,8 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="值类型" prop="valueType">
-        <el-select v-model="formData.valueType" placeholder="请选择值类型">
+      <el-form-item :label="t('pageLabels.p5d6dd20210')" prop="valueType">
+        <el-select v-model="formData.valueType" :placeholder="t('pageLabels.pce72e0df8f')">
           <el-option
             v-for="dict in getStrDictOptions(DICT_TYPE.BPM_PROCESS_LISTENER_VALUE_TYPE)"
             :key="dict.value"
@@ -57,16 +57,16 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="类路径" prop="value" v-if="formData.type == 'class'">
-        <el-input v-model="formData.value" placeholder="请输入类路径" />
+      <el-form-item :label="t('pageLabels.pd13531b1df')" prop="value" v-if="formData.type == 'class'">
+        <el-input v-model="formData.value" :placeholder="t('pageLabels.p49665cebcd')" />
       </el-form-item>
-      <el-form-item label="表达式" prop="value" v-else>
-        <el-input v-model="formData.value" placeholder="请输入表达式" />
+      <el-form-item :label="t('pageLabels.p513c1c6355')" prop="value" v-else>
+        <el-input v-model="formData.value" :placeholder="t('pageLabels.p7634dc77cd')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

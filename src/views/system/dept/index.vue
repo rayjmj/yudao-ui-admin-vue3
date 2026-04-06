@@ -73,7 +73,7 @@
       <el-table-column prop="name" :label="t('system.dept.name')" />
       <el-table-column prop="leader" :label="t('system.dept.leader')">
         <template #default="scope">
-          {{ userList.find((user) => user.id === scope.row.leaderUserId)?.nickname }}
+          {{ userNicknameMap[scope.row.leaderUserId] ?? '…' }}
         </template>
       </el-table-column>
       <el-table-column prop="sort" :label="t('common.sort')" />
@@ -139,14 +139,43 @@ const queryParams = reactive({
 const queryFormRef = ref() // 搜索的表单
 const isExpandAll = ref(true) // 是否展开，默认全部展开
 const refreshTable = ref(true) // 重新渲染表格状态
-const userList = ref<UserApi.UserVO[]>([]) // 用户列表
+const userNicknameMap = reactive<Record<number, string>>({})
+
+const collectLeaderUserIds = (nodes: any[]): number[] => {
+  const ids: number[] = []
+  const walk = (arr: any[]) => {
+    for (const n of arr) {
+      if (n.leaderUserId != null) ids.push(n.leaderUserId)
+      if (n.children?.length) walk(n.children)
+    }
+  }
+  walk(nodes || [])
+  return ids
+}
+
+const ensureLeaderNicknames = async (tree: any[]) => {
+  const unique = [...new Set(collectLeaderUserIds(tree))]
+  await Promise.all(
+    unique.map(async (id) => {
+      if (userNicknameMap[id] != null) return
+      try {
+        const u = await UserApi.getUser(id)
+        userNicknameMap[id] = u.nickname
+      } catch {
+        userNicknameMap[id] = `#${id}`
+      }
+    })
+  )
+}
 
 /** 查询部门列表 */
 const getList = async () => {
   loading.value = true
   try {
     const data = await DeptApi.getDeptList(queryParams)
-    list.value = handleTree(data)
+    const tree = handleTree(data)
+    list.value = tree
+    await ensureLeaderNicknames(tree)
   } finally {
     loading.value = false
   }
@@ -214,7 +243,5 @@ const handleDeleteBatch = async () => {
 /** 初始化 **/
 onMounted(async () => {
   await getList()
-  // 获取用户列表
-  userList.value = await UserApi.getSimpleUserList()
 })
 </script>

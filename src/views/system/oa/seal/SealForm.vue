@@ -1,27 +1,27 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="600px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="印章类型" prop="sealType">
-        <el-select v-model="formData.sealType" placeholder="请选择">
-          <el-option label="公章" :value="1" />
-          <el-option label="合同章" :value="2" />
-          <el-option label="财务章" :value="3" />
-          <el-option label="法人章" :value="4" />
+      <el-form-item :label="t('pageLabels.p2291e3c48d')" prop="sealType">
+        <el-select v-model="formData.sealType" :placeholder="t('pageLabels.p382f4b5559')">
+          <el-option :label="t('pageLabels.pd0ae6881ae')" :value="1" />
+          <el-option :label="t('pageLabels.p53a19764c9')" :value="2" />
+          <el-option :label="t('pageLabels.p7c3367a70f')" :value="3" />
+          <el-option :label="t('pageLabels.pdabed2431c')" :value="4" />
         </el-select>
       </el-form-item>
-      <el-form-item label="文件名称" prop="documentName">
-        <el-input v-model="formData.documentName" placeholder="请输入文件名称" />
+      <el-form-item :label="t('pageLabels.p572c5cd955')" prop="documentName">
+        <el-input v-model="formData.documentName" :placeholder="t('pageLabels.p064cee1b51')" />
       </el-form-item>
-      <el-form-item label="盖印份数" prop="copies">
+      <el-form-item :label="t('pageLabels.p4b9f375e50')" prop="copies">
         <el-input-number v-model="formData.copies" :min="1" class="!w-full" />
       </el-form-item>
-      <el-form-item label="用印目的" prop="usePurpose">
-        <el-input type="textarea" v-model="formData.usePurpose" placeholder="请输入用印目的" :rows="3" />
+      <el-form-item :label="t('pageLabels.p8129b038bf')" prop="usePurpose">
+        <el-input type="textarea" v-model="formData.usePurpose" :placeholder="t('pageLabels.p3739adaf26')" :rows="3" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取 消</el-button>
-      <el-button type="primary" @click="submitForm" :disabled="formLoading">确 定</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button type="primary" @click="submitForm" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
     </template>
   </Dialog>
 </template>

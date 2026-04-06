@@ -12,21 +12,21 @@
           <el-tooltip effect="light" placement="bottom">
             <template #content>
               <div style="color: #409eff">
-                <!-- <el-button link @click="downloadProcessAsXml()">下载为XML文件</el-button> -->
+                <!-- <el-button link @click="downloadProcessAsXml()">{{ t('pageLabels.pf973c5af54') }}</el-button> -->
                 <XTextButton
                   :title="t('bpm.processDesigner.downloadXml')"
                   @click="downloadProcessAsXml()"
                 />
                 <br />
 
-                <!-- <el-button link @click="downloadProcessAsSvg()">下载为SVG文件</el-button> -->
+                <!-- <el-button link @click="downloadProcessAsSvg()">{{ t('pageLabels.p3f879d98b8') }}</el-button> -->
                 <XTextButton
                   :title="t('bpm.processDesigner.downloadSvg')"
                   @click="downloadProcessAsSvg()"
                 />
                 <br />
 
-                <!-- <el-button link @click="downloadProcessAsBpmn()">下载为BPMN文件</el-button> -->
+                <!-- <el-button link @click="downloadProcessAsBpmn()">{{ t('pageLabels.p492ceedc61') }}</el-button> -->
                 <XTextButton
                   :title="t('bpm.processDesigner.downloadBpmn')"
                   @click="downloadProcessAsBpmn()"
@@ -38,13 +38,13 @@
           <el-tooltip effect="light">
             <XButton preIcon="ep:view" :title="t('bpm.processDesigner.preview')" />
             <template #content>
-              <!-- <el-button link @click="previewProcessXML">预览XML</el-button> -->
+              <!-- <el-button link @click="previewProcessXML">{{ t('pageLabels.p75e036f5b3') }}</el-button> -->
               <XTextButton
                 :title="t('bpm.processDesigner.previewXml')"
                 @click="previewProcessXML"
               />
               <br />
-              <!-- <el-button link @click="previewProcessJson">预览JSON</el-button> -->
+              <!-- <el-button link @click="previewProcessJson">{{ t('pageLabels.pf8d9049758') }}</el-button> -->
               <XTextButton
                 :title="t('bpm.processDesigner.previewJson')"
                 @click="previewProcessJson"

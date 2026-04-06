@@ -60,7 +60,7 @@
     <el-form-item>
       <div class="flex justify-end w-full">
         <el-button type="primary" @click="handleNextStep" :disabled="!isAllUploaded">
-          下一步
+          {{ t('pageLabels.pea0ef2ae72') }}
         </el-button>
       </div>
     </el-form-item>
@@ -73,6 +73,10 @@ import { useMessage } from '@/hooks/web/useMessage'
 import { useUpload } from '@/components/UploadFile/src/useUpload'
 import { generateAcceptedFileTypes } from '@/utils'
 import { Icon } from '@/components/Icon'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const props = defineProps({
   modelValue: {

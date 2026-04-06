@@ -5,6 +5,10 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 /**
  * 垂直按钮组
  * Element官方的按钮组只支持水平显示，通过重写样式实现垂直布局

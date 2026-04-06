@@ -28,6 +28,10 @@
 </template>
 <script setup lang="ts">
 import { TabBarProperty } from './config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 页面底部导航栏 */
 defineOptions({ name: 'TabBar' })

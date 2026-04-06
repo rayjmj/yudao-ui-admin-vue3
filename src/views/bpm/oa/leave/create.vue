@@ -1,7 +1,7 @@
 <template>
   <el-row :gutter="20">
     <el-col :span="16">
-      <ContentWrap title="申请信息">
+      <ContentWrap :title="t('pageLabels.p0822b2ec02')">
         <el-form
           ref="formRef"
           v-loading="formLoading"
@@ -9,8 +9,8 @@
           :rules="formRules"
           label-width="80px"
         >
-          <el-form-item label="请假类型" prop="type">
-            <el-select v-model="formData.type" clearable placeholder="请选择请假类型">
+          <el-form-item :label="t('pageLabels.p1509ea5aa3')" prop="type">
+            <el-select v-model="formData.type" clearable :placeholder="t('pageLabels.p770d5b5dd0')">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.BPM_OA_LEAVE_TYPE)"
                 :key="dict.value"
@@ -19,30 +19,30 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="开始时间" prop="startTime">
+          <el-form-item :label="t('pageLabels.pe8868af6eb')" prop="startTime">
             <el-date-picker
               v-model="formData.startTime"
               clearable
-              placeholder="请选择开始时间"
+              :placeholder="t('pageLabels.p96870563bb')"
               type="datetime"
               value-format="x"
             />
           </el-form-item>
-          <el-form-item label="结束时间" prop="endTime">
+          <el-form-item :label="t('pageLabels.pa0bb9f49ab')" prop="endTime">
             <el-date-picker
               v-model="formData.endTime"
               clearable
-              placeholder="请选择结束时间"
+              :placeholder="t('pageLabels.p53579ed9bf')"
               type="datetime"
               value-format="x"
             />
           </el-form-item>
-          <el-form-item label="原因" prop="reason">
-            <el-input v-model="formData.reason" placeholder="请输入请假原因" type="textarea" />
+          <el-form-item :label="t('pageLabels.p1ff9c3d001')" prop="reason">
+            <el-input v-model="formData.reason" :placeholder="t('pageLabels.pd18522169d')" type="textarea" />
           </el-form-item>
           <el-form-item>
             <el-button :disabled="formLoading" type="primary" @click="submitForm">
-              确 定
+              {{ t('pageLabels.p31f9d85693') }}
             </el-button>
           </el-form-item>
         </el-form>
@@ -51,7 +51,7 @@
 
     <!-- 审批相关：流程信息 -->
     <el-col :span="8">
-      <ContentWrap title="审批流程" :bodyStyle="{ padding: '0 20px 0' }">
+      <ContentWrap :title="t('pageLabels.p9fedb949d9')" :bodyStyle="{ padding: '0 20px 0' }">
         <ProcessInstanceTimeline
           ref="timelineRef"
           :activity-nodes="activityNodes"
@@ -73,6 +73,10 @@ import ProcessInstanceTimeline from '@/views/bpm/processInstance/detail/ProcessI
 import * as ProcessInstanceApi from '@/api/bpm/processInstance'
 import { CandidateStrategy, NodeId } from '@/components/SimpleProcessDesignerV2/src/consts'
 import { ApprovalNodeInfo } from '@/api/bpm/processInstance'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'BpmOALeaveCreate' })
 

@@ -7,13 +7,13 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item label="工具名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入工具名称" />
+      <el-form-item :label="t('pageLabels.pe28d76530c')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.pec6619b842')" />
       </el-form-item>
-      <el-form-item label="工具描述" prop="description">
-        <el-input type="textarea" v-model="formData.description" placeholder="请输入工具描述" />
+      <el-form-item :label="t('pageLabels.p29e05a9bed')" prop="description">
+        <el-input type="textarea" v-model="formData.description" :placeholder="t('pageLabels.p9afa27b5ce')" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -26,8 +26,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

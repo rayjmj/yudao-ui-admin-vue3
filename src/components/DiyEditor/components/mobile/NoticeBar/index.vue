@@ -16,6 +16,10 @@
 
 <script setup lang="ts">
 import { NoticeBarProperty } from './config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 公告栏 */
 defineOptions({ name: 'NoticeBar' })

@@ -3,100 +3,101 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="活动名称" prop="name">
-            <el-input v-model="formData.name" placeholder="请输入活动名称" />
+          <el-form-item :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl0286d1')" prop="name">
+            <el-input v-model="formData.name" :placeholder="t('crm.ui.marketing.academicEvent.academicEvent.lbl22e909')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="活动类型" prop="eventType">
-            <el-select v-model="formData.eventType" placeholder="请选择" class="!w-1/1">
-              <el-option label="全国年会" :value="1" />
-              <el-option label="区域沙龙" :value="2" />
-              <el-option label="科室会" :value="3" />
-              <el-option label="手术演示" :value="4" />
+          <el-form-item :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl7b74e3')" prop="eventType">
+            <el-select v-model="formData.eventType" :placeholder="t('common.selectText')" class="!w-1/1">
+              <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl170a26')" :value="1" />
+              <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbleab06f')" :value="2" />
+              <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl2a032b')" :value="3" />
+              <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbla2d117')" :value="4" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="开始时间" prop="startTime">
-            <el-date-picker v-model="formData.startTime" type="datetime" placeholder="选择开始时间" class="!w-1/1" />
+          <el-form-item :label="t('crm.ui.contract.contract.lbl8af6eb')" prop="startTime">
+            <el-date-picker v-model="formData.startTime" type="datetime" :placeholder="t('crm.ui.contract.contract.lbl22a22d')" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="结束时间" prop="endTime">
-            <el-date-picker v-model="formData.endTime" type="datetime" placeholder="选择结束时间" class="!w-1/1" />
+          <el-form-item :label="t('crm.ui.contract.contract.lbl9f49ab')" prop="endTime">
+            <el-date-picker v-model="formData.endTime" type="datetime" :placeholder="t('crm.ui.contract.contract.lbla97efd')" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="地点" prop="location">
-        <el-input v-model="formData.location" placeholder="请输入活动地点" />
+      <el-form-item :label="t('crm.ui.marketing.academicEvent.academicEvent.lbla3f4e5')" prop="location">
+        <el-input v-model="formData.location" :placeholder="t('crm.ui.marketing.academicEvent.academicEvent.lbl9002d9')" />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="预算金额" prop="budgetAmount">
+          <el-form-item :label="t('crm.ui.marketing.academicEvent.academicEvent.lblf5f74c')" prop="budgetAmount">
             <el-input-number v-model="formData.budgetAmount" :min="0" :precision="2" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="实际费用" prop="actualCost">
+          <el-form-item :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl0a1c0f')" prop="actualCost">
             <el-input-number v-model="formData.actualCost" :min="0" :precision="2" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="formData.status" placeholder="请选择" class="!w-240px">
-          <el-option label="筹备中" :value="0" />
-          <el-option label="进行中" :value="1" />
-          <el-option label="已结束" :value="2" />
-          <el-option label="已取消" :value="3" />
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="formData.status" :placeholder="t('common.selectText')" class="!w-240px">
+          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbld19e93')" :value="0" />
+          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl72e48e')" :value="1" />
+          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl1328c8')" :value="2" />
+          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbldc95ee')" :value="3" />
         </el-select>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input type="textarea" v-model="formData.remark" placeholder="请输入备注" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
       </el-form-item>
       <!-- 参会人员 -->
       <el-divider content-position="left">参会人员</el-divider>
       <el-button type="primary" plain size="small" class="mb-10px" @click="addParticipant">
-        <Icon icon="ep:plus" class="mr-5px" /> 添加参会人员
+        <Icon icon="ep:plus" class="mr-5px" /> {{ t('crm.ui.marketing.academicEvent.academicEvent.lbldc3b96') }}
       </el-button>
       <el-table :data="formData.participants" border>
-        <el-table-column label="医师ID" min-width="120">
+        <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl133888')" min-width="260">
           <template #default="{ row }">
-            <el-input-number v-model="row.doctorId" :min="1" controls-position="right" class="!w-1/1" />
+            <RemoteDoctorSelect v-model="row.doctorId" :placeholder="t('crm.ui.marketing.academicEvent.academicEvent.lbl979c98')" />
           </template>
         </el-table-column>
-        <el-table-column label="邀请状态" width="140">
+        <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl9352de')" width="140">
           <template #default="{ row }">
             <el-select v-model="row.inviteStatus" size="small">
-              <el-option label="已邀请" :value="0" />
-              <el-option label="已确认" :value="1" />
-              <el-option label="已拒绝" :value="2" />
+              <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbld17311')" :value="0" />
+              <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbla67ad2')" :value="1" />
+              <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl52c706')" :value="2" />
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="备注" min-width="120">
+        <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" min-width="120">
           <template #default="{ row }">
-            <el-input v-model="row.remark" placeholder="请输入" />
+            <el-input v-model="row.remark" :placeholder="t('crm.ui.incentive.rebatePolicy.list.lbl16e170')" />
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="70" align="center">
+        <el-table-column :label="t('common.operate')" width="70" align="center">
           <template #default="{ $index }">
-            <el-button link type="danger" @click="formData.participants.splice($index, 1)">删除</el-button>
+            <el-button link type="danger" @click="formData.participants.splice($index, 1)">{{ t('common.delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
 import { AcademicEventApi, AcademicEventVO } from '@/api/crm/marketing/academicEvent'
+import RemoteDoctorSelect from '@/components/RemoteSelect/RemoteDoctorSelect.vue'
 
 defineOptions({ name: 'AcademicEventForm' })
 const { t } = useI18n()
@@ -128,7 +129,11 @@ const open = async (type: string, id?: number) => {
   resetForm()
   if (id) {
     formLoading.value = true
-    try { formData.value = await AcademicEventApi.get(id) } finally { formLoading.value = false }
+    try {
+      formData.value = await AcademicEventApi.get(id)
+    } finally {
+      formLoading.value = false
+    }
   }
 }
 defineExpose({ open })

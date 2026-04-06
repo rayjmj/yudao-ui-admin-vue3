@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" title="关联联系人">
+  <Dialog v-model="dialogVisible" :title="t('crm.contact.relatedModalTitle')">
     <!-- 搜索工作栏 -->
     <ContentWrap>
       <el-form
@@ -9,27 +9,27 @@
         class="-mb-15px"
         label-width="90px"
       >
-        <el-form-item label="联系人名称" prop="name">
+        <el-form-item :label="t('crm.contact.searchNameInModal')" prop="name">
           <el-input
             v-model="queryParams.name"
             class="!w-240px"
             clearable
-            placeholder="请输入联系人名称"
+            :placeholder="t('crm.contact.searchNameInModalPlaceholder')"
             @keyup.enter="handleQuery"
           />
         </el-form-item>
         <el-form-item>
           <el-button @click="handleQuery">
             <Icon class="mr-5px" icon="ep:search" />
-            搜索
+            {{ t('common.search') }}
           </el-button>
           <el-button @click="resetQuery">
             <Icon class="mr-5px" icon="ep:refresh" />
-            重置
+            {{ t('common.reset') }}
           </el-button>
           <el-button v-hasPermi="['crm:business:create']" type="primary" @click="openForm()">
             <Icon class="mr-5px" icon="ep:plus" />
-            新增
+            {{ t('common.add') }}
           </el-button>
         </el-form-item>
       </el-form>
@@ -45,17 +45,17 @@
         :stripe="true"
       >
         <el-table-column type="selection" width="55" />
-        <el-table-column align="center" fixed="left" label="姓名" prop="name">
+        <el-table-column align="center" fixed="left" :label="t('crm.contact.listNameColumn')" prop="name">
           <template #default="scope">
             <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
               {{ scope.row.name }}
             </el-link>
           </template>
         </el-table-column>
-        <el-table-column align="center" label="手机号" prop="mobile" />
-        <el-table-column align="center" label="职位" prop="post" />
-        <el-table-column align="center" label="直属上级" prop="parentName" />
-        <el-table-column align="center" label="是否关键决策人" min-width="100" prop="master">
+        <el-table-column align="center" :label="t('crm.contact.listMobileColumn')" prop="mobile" />
+        <el-table-column align="center" :label="t('crm.contact.position')" prop="post" />
+        <el-table-column align="center" :label="t('crm.contact.parentName')" prop="parentName" />
+        <el-table-column align="center" :label="t('crm.contact.keyDecisionLabel')" min-width="100" prop="master">
           <template #default="scope">
             <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.master" />
           </template>
@@ -70,8 +70,8 @@
       />
     </ContentWrap>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
 
     <!-- 表单弹窗：添加 -->
@@ -82,6 +82,10 @@
 import * as ContactApi from '@/api/crm/contact'
 import ContactForm from '../ContactForm.vue'
 import { DICT_TYPE } from '@/utils/dict'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const message = useMessage() // 消息弹窗
 const props = defineProps<{
@@ -146,7 +150,7 @@ const contactRef = ref()
 const submitForm = async () => {
   const contactIds = contactRef.value.getSelectionRows().map((row: ContactApi.ContactVO) => row.id)
   if (contactIds.length === 0) {
-    return message.error('未选择联系人')
+    return message.error(t('crm.contact.selectContactRequired'))
   }
   dialogVisible.value = false
   emit('success', contactIds, contactRef.value.getSelectionRows())

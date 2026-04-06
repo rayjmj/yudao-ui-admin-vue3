@@ -7,8 +7,8 @@
       label-width="120px"
       v-loading="formLoading"
     >
-      <el-form-item label="所属平台" prop="platform">
-        <el-select v-model="formData.platform" placeholder="请输入平台" clearable>
+      <el-form-item :label="t('pageLabels.p275b3ed85e')" prop="platform">
+        <el-select v-model="formData.platform" :placeholder="t('pageLabels.pe0377170d5')" clearable>
           <el-option
             v-for="dict in getStrDictOptions(DICT_TYPE.AI_PLATFORM)"
             :key="dict.value"
@@ -17,16 +17,16 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入名称" />
+      <el-form-item :label="t('pageLabels.p1be7ae4fc2')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('pageLabels.pc2afb255a5')" />
       </el-form-item>
-      <el-form-item label="密钥" prop="apiKey">
-        <el-input v-model="formData.apiKey" placeholder="请输入密钥" />
+      <el-form-item :label="t('pageLabels.p0d1965e139')" prop="apiKey">
+        <el-input v-model="formData.apiKey" :placeholder="t('pageLabels.p9a7744ecd8')" />
       </el-form-item>
-      <el-form-item label="自定义 API URL" prop="url">
-        <el-input v-model="formData.url" placeholder="请输入自定义 API URL" />
+      <el-form-item :label="t('pageLabels.pc1d074da47')" prop="url">
+        <el-input v-model="formData.url" :placeholder="t('pageLabels.p7a6f2ddf09')" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -39,8 +39,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>

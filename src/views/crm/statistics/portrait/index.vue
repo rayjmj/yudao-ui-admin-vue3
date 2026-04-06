@@ -9,19 +9,19 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item label="时间范围" prop="orderDate">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl040878')" prop="orderDate">
         <el-date-picker
           v-model="queryParams.times"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           :shortcuts="defaultShortcuts"
           class="!w-240px"
-          end-placeholder="结束日期"
-          start-placeholder="开始日期"
+          end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
+          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
       </el-form-item>
-      <el-form-item label="归属部门" prop="deptId">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl5484f4')" prop="deptId">
         <el-tree-select
           v-model="queryParams.deptId"
           :data="deptList"
@@ -29,28 +29,30 @@
           check-strictly
           class="!w-240px"
           node-key="id"
-          placeholder="请选择归属部门"
+          :placeholder="t('crm.ui.business.status.businessStatus.lblefba14')"
           @change="queryParams.userId = undefined"
         />
       </el-form-item>
-      <el-form-item label="员工" prop="userId">
-        <el-select v-model="queryParams.userId" class="!w-240px" clearable placeholder="员工">
-          <el-option
-            v-for="(user, index) in userListByDeptId"
-            :key="index"
-            :label="user.nickname"
-            :value="user.id"
-          />
-        </el-select>
+      <el-form-item :label="t('crm.ui.incentive.commission.list.lblf85de5')" prop="userId">
+        <GenericRemoteIdSelect
+          v-model="queryParams.userId"
+          :key="String(queryParams.deptId ?? '')"
+          class="!w-240px"
+          :placeholder="t('crm.ui.incentive.commission.list.lblf85de5')"
+          :build-params="(kw) => ({ keyword: kw || undefined, deptId: queryParams.deptId })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          搜索
+          {{ t('common.search') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          重置
+          {{ t('common.reset') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -60,19 +62,19 @@
   <el-col>
     <el-tabs v-model="activeTab">
       <!-- 城市分布分析 -->
-      <el-tab-pane label="城市分布分析" lazy name="areaRef">
+      <el-tab-pane :label="t('crm.ui.statistics.portrait.list.lbldb4244')" lazy name="areaRef">
         <PortraitCustomerArea ref="areaRef" :query-params="queryParams" />
       </el-tab-pane>
       <!-- 客户级别分析 -->
-      <el-tab-pane label="客户级别分析" lazy name="levelRef">
+      <el-tab-pane :label="t('crm.ui.statistics.portrait.list.lbl9eecfc')" lazy name="levelRef">
         <PortraitCustomerLevel ref="levelRef" :query-params="queryParams" />
       </el-tab-pane>
       <!-- 客户来源分析 -->
-      <el-tab-pane label="客户来源分析" lazy name="sourceRef">
+      <el-tab-pane :label="t('crm.ui.statistics.portrait.list.lbl5f65d2')" lazy name="sourceRef">
         <PortraitCustomerSource ref="sourceRef" :query-params="queryParams" />
       </el-tab-pane>
       <!-- 客户行业分析 -->
-      <el-tab-pane label="客户行业分析" lazy name="industryRef">
+      <el-tab-pane :label="t('crm.ui.statistics.portrait.list.lbl566709')" lazy name="industryRef">
         <PortraitCustomerIndustry ref="industryRef" :query-params="queryParams" />
       </el-tab-pane>
     </el-tabs>
@@ -84,11 +86,16 @@ import * as DeptApi from '@/api/system/dept'
 import * as UserApi from '@/api/system/user'
 import { useUserStore } from '@/store/modules/user'
 import { beginOfDay, defaultShortcuts, endOfDay, formatDate } from '@/utils/formatTime'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { defaultProps, handleTree } from '@/utils/tree'
 import PortraitCustomerArea from './components/PortraitCustomerArea.vue'
 import PortraitCustomerIndustry from './components/PortraitCustomerIndustry.vue'
 import PortraitCustomerSource from './components/PortraitCustomerSource.vue'
 import PortraitCustomerLevel from './components/PortraitCustomerLevel.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmStatisticsPortrait' })
 
@@ -104,14 +111,6 @@ const queryParams = reactive({
 
 const queryFormRef = ref() // 搜索的表单
 const deptList = ref<Tree[]>([]) // 部门树形结构
-const userList = ref<UserApi.UserVO[]>([]) // 全量用户清单
-
-/** 根据选择的部门筛选员工清单 */
-const userListByDeptId = computed(() =>
-  queryParams.deptId
-    ? userList.value.filter((u: UserApi.UserVO) => u.deptId === queryParams.deptId)
-    : []
-)
 
 const activeTab = ref('areaRef') // 活跃标签
 const areaRef = ref() // 客户地区分布
@@ -151,6 +150,5 @@ const resetQuery = () => {
 /** 初始化 */
 onMounted(async () => {
   deptList.value = handleTree(await DeptApi.getSimpleDeptList())
-  userList.value = handleTree(await UserApi.getSimpleUserList())
 })
 </script>

@@ -37,5 +37,8 @@ export const EmployeeTransferApi = {
   },
   effectTransfer: async (id: number) => {
     return await request.post({ url: '/system/hr/employee-transfer/effect?id=' + id })
+  },
+  submit: async (id: number) => {
+    return await request.put({ url: '/system/hr/employee-transfer/submit', params: { id } })
   }
 }

@@ -3,15 +3,32 @@ import { createI18n } from 'vue-i18n'
 import { useLocaleStoreWithOut } from '@/store/modules/locale'
 import type { I18n, I18nOptions } from 'vue-i18n'
 import { setHtmlPageLang } from './helper'
+import { deepCloneLocale, deepMerge } from '@/locales/helpers'
 
 export let i18n: ReturnType<typeof createI18n>
+
+const buildMessages = async (lang: string): Promise<Record<string, any>> => {
+  const zhMessages = (await import('../../locales/zh-CN.ts')).default ?? {}
+  if (lang === 'zh-CN') {
+    return zhMessages
+  }
+  const curMessages = (await import(`../../locales/${lang}.ts`)).default ?? {}
+  if (lang === 'en') {
+    return deepMerge(deepCloneLocale(zhMessages), curMessages)
+  }
+  if (lang === 'ja') {
+    const enMessages = (await import('../../locales/en.ts')).default ?? {}
+    const base = deepMerge(deepCloneLocale(zhMessages), enMessages)
+    return deepMerge(base, curMessages)
+  }
+  return deepMerge(deepCloneLocale(zhMessages), curMessages)
+}
 
 const createI18nOptions = async (): Promise<I18nOptions> => {
   const localeStore = useLocaleStoreWithOut()
   const locale = localeStore.getCurrentLocale
   const localeMap = localeStore.getLocaleMap
-  const defaultLocal = await import(`../../locales/${locale.lang}.ts`)
-  const message = defaultLocal.default ?? {}
+  const message = await buildMessages(locale.lang)
 
   setHtmlPageLang(locale.lang)
 

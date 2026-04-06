@@ -108,11 +108,11 @@ export const ATTENDANCE_FORMS: Omit<FormVO, 'id' | 'createTime'>[] = [
     name: '出差申请',
     conf: MIN_FORM_CONF,
     fields: [
-      rule('input', 'destination', '出差目的地', { required: true, placeholder: '请输入目的地' }),
-      rule('date-picker', 'startTime', '开始时间', { required: true, placeholder: '选择开始时间' }),
-      rule('date-picker', 'endTime', '结束时间', { required: true, placeholder: '选择结束时间' }),
-      rule('input', 'reason', '出差事由', { required: true, type: 'textarea', placeholder: '请输入出差事由' }),
-      rule('input', 'remark', '备注', { placeholder: '选填' })
+      rule('input', 'destination', '出差目的地', { required: true, placeholder: '请输入目的地' }, { titleI18n: { zh: '出差目的地', en: 'Destination', ja: '出張先' }, placeholderI18n: { zh: '请输入目的地', en: 'Enter destination', ja: '出張先を入力' } }),
+      rule('date-picker', 'startTime', '开始时间', { required: true, placeholder: '选择开始时间' }, { titleI18n: { zh: '开始时间', en: 'Start Time', ja: '開始時間' }, placeholderI18n: { zh: '选择开始时间', en: 'Select start time', ja: '開始時間を選択' } }),
+      rule('date-picker', 'endTime', '结束时间', { required: true, placeholder: '选择结束时间' }, { titleI18n: { zh: '结束时间', en: 'End Time', ja: '終了時間' }, placeholderI18n: { zh: '选择结束时间', en: 'Select end time', ja: '終了時間を選択' } }),
+      rule('input', 'reason', '出差事由', { required: true, type: 'textarea', placeholder: '请输入出差事由' }, { titleI18n: { zh: '出差事由', en: 'Reason', ja: '出張事由' }, placeholderI18n: { zh: '请输入出差事由', en: 'Enter reason', ja: '事由を入力' } }),
+      rule('input', 'remark', '备注', { placeholder: '选填' }, { titleI18n: { zh: '备注', en: 'Remark', ja: '備考' }, placeholderI18n: { zh: '选填', en: 'Optional', ja: '任意' } })
     ],
     status: COMMON_STATUS_ENABLE,
     remark: '考勤-出差'
@@ -121,11 +121,11 @@ export const ATTENDANCE_FORMS: Omit<FormVO, 'id' | 'createTime'>[] = [
     name: '加班申请',
     conf: MIN_FORM_CONF,
     fields: [
-      rule('date-picker', 'workDate', '加班日期', { required: true, placeholder: '选择日期' }),
-      rule('time-picker', 'startTime', '开始时间', { required: true, placeholder: '选择开始时间' }),
-      rule('time-picker', 'endTime', '结束时间', { required: true, placeholder: '选择结束时间' }),
-      rule('input', 'reason', '加班事由', { required: true, type: 'textarea', placeholder: '请输入加班事由' }),
-      rule('input', 'remark', '备注', { placeholder: '选填' })
+      rule('date-picker', 'workDate', '加班日期', { required: true, placeholder: '选择日期' }, { titleI18n: { zh: '加班日期', en: 'Overtime Date', ja: '残業日' }, placeholderI18n: { zh: '选择日期', en: 'Select date', ja: '日付を選択' } }),
+      rule('time-picker', 'startTime', '开始时间', { required: true, placeholder: '选择开始时间' }, { titleI18n: { zh: '开始时间', en: 'Start Time', ja: '開始時間' }, placeholderI18n: { zh: '选择开始时间', en: 'Select start time', ja: '開始時間を選択' } }),
+      rule('time-picker', 'endTime', '结束时间', { required: true, placeholder: '选择结束时间' }, { titleI18n: { zh: '结束时间', en: 'End Time', ja: '終了時間' }, placeholderI18n: { zh: '选择结束时间', en: 'Select end time', ja: '終了時間を選択' } }),
+      rule('input', 'reason', '加班事由', { required: true, type: 'textarea', placeholder: '请输入加班事由' }, { titleI18n: { zh: '加班事由', en: 'Reason', ja: '残業事由' }, placeholderI18n: { zh: '请输入加班事由', en: 'Enter reason', ja: '事由を入力' } }),
+      rule('input', 'remark', '备注', { placeholder: '选填' }, { titleI18n: { zh: '备注', en: 'Remark', ja: '備考' }, placeholderI18n: { zh: '选填', en: 'Optional', ja: '任意' } })
     ],
     status: COMMON_STATUS_ENABLE,
     remark: '考勤-加班'
@@ -165,11 +165,11 @@ export const ATTENDANCE_FORMS: Omit<FormVO, 'id' | 'createTime'>[] = [
     name: '外出申请',
     conf: MIN_FORM_CONF,
     fields: [
-      rule('input', 'place', '外出地点', { required: true, placeholder: '请输入外出地点' }),
-      rule('date-picker', 'startTime', '开始时间', { required: true, placeholder: '选择开始时间' }),
-      rule('date-picker', 'endTime', '结束时间', { required: true, placeholder: '选择结束时间' }),
-      rule('input', 'reason', '外出事由', { required: true, type: 'textarea', placeholder: '请输入外出事由' }),
-      rule('input', 'remark', '备注', { placeholder: '选填' })
+      rule('input', 'place', '外出地点', { required: true, placeholder: '请输入外出地点' }, { titleI18n: { zh: '外出地点', en: 'Destination', ja: '外出先' }, placeholderI18n: { zh: '请输入外出地点', en: 'Enter destination', ja: '外出先を入力' } }),
+      rule('date-picker', 'startTime', '开始时间', { required: true, placeholder: '选择开始时间' }, { titleI18n: { zh: '开始时间', en: 'Start Time', ja: '開始時間' }, placeholderI18n: { zh: '选择开始时间', en: 'Select start time', ja: '開始時間を選択' } }),
+      rule('date-picker', 'endTime', '结束时间', { required: true, placeholder: '选择结束时间' }, { titleI18n: { zh: '结束时间', en: 'End Time', ja: '終了時間' }, placeholderI18n: { zh: '选择结束时间', en: 'Select end time', ja: '終了時間を選択' } }),
+      rule('input', 'reason', '外出事由', { required: true, type: 'textarea', placeholder: '请输入外出事由' }, { titleI18n: { zh: '外出事由', en: 'Reason', ja: '外出事由' }, placeholderI18n: { zh: '请输入外出事由', en: 'Enter reason', ja: '事由を入力' } }),
+      rule('input', 'remark', '备注', { placeholder: '选填' }, { titleI18n: { zh: '备注', en: 'Remark', ja: '備考' }, placeholderI18n: { zh: '选填', en: 'Optional', ja: '任意' } })
     ],
     status: COMMON_STATUS_ENABLE,
     remark: '考勤-外出'

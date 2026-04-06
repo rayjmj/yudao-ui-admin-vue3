@@ -50,6 +50,10 @@
 import { propTypes } from '@/utils/propTypes'
 import * as vueTypes from 'vue-types'
 import { Point, Rect, isContains, isOverlap, createRect } from './util'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 魔方编辑器
 // 有两部分组成：

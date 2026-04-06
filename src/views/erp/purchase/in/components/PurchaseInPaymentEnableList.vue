@@ -26,20 +26,15 @@
           />
         </el-form-item>
         <el-form-item :label="t('erp.purchase.in.paymentList.product')" prop="productId">
-          <el-select
+          <GenericRemoteIdSelect
             v-model="queryParams.productId"
-            clearable
-            filterable
-            :placeholder="t('erp.purchase.in.paymentList.productPlaceholder')"
             class="!w-160px"
-          >
-            <el-option
-              v-for="item in productList"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id"
-            />
-          </el-select>
+            :placeholder="t('erp.purchase.in.paymentList.productPlaceholder')"
+            :build-params="(kw) => ({ name: kw || undefined })"
+            :load-page="ProductApi.getProductPage"
+            :load-one="ProductApi.getProduct"
+            :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
+          />
         </el-form-item>
         <el-form-item :label="t('erp.purchase.in.paymentList.inTime')" prop="orderTime">
           <el-date-picker
@@ -148,7 +143,8 @@
 import { ElTable } from 'element-plus'
 import { dateFormatter2 } from '@/utils/formatTime'
 import { erpPriceInputFormatter, erpPriceTableColumnFormatter } from '@/utils'
-import { ProductApi, ProductVO } from '@/api/erp/product/product'
+import { ProductApi } from '@/api/erp/product/product'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { PurchaseInApi, PurchaseInVO } from '@/api/erp/purchase/in'
 import { useI18n } from '@/hooks/web/useI18n'
 
@@ -170,7 +166,6 @@ const queryParams = reactive({
   supplierId: undefined
 })
 const queryFormRef = ref() // 搜索的表单
-const productList = ref<ProductVO[]>([]) // 产品列表
 
 /** 选中操作 */
 const selectionList = ref<PurchaseInVO[]>([])
@@ -185,8 +180,6 @@ const open = async (supplierId: number) => {
   // 加载可入库的订单列表
   queryParams.supplierId = supplierId
   await resetQuery()
-  // 加载产品列表
-  productList.value = await ProductApi.getProductSimpleList()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 

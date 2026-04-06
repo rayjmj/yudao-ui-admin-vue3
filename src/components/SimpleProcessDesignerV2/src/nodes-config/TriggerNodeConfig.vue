@@ -25,7 +25,7 @@
     </template>
     <div>
       <el-form ref="formRef" :model="configForm" label-position="top" :rules="formRules">
-        <el-form-item label="触发器类型" prop="type">
+        <el-form-item :label="t('pageLabels.p3b9fc5a02f')" prop="type">
           <el-select v-model="configForm.type" @change="changeTriggerType">
             <el-option
               v-for="(item, index) in TRIGGER_TYPES"
@@ -91,7 +91,7 @@
                 text
                 @click="addFormSettingCondition(index, formSetting)"
               >
-                <Icon icon="ep:link" class="mr-5px" />添加条件
+                <Icon icon="ep:link" class="mr-5px" />{{ t('pageLabels.pcf97988a59') }}
               </el-button>
               <el-divider content-position="left">修改表单字段设置</el-divider>
               <!-- 表单字段修改设置 -->
@@ -106,7 +106,7 @@
                       class="w-160px!"
                       :model-value="key"
                       @update:model-value="(newKey) => updateFormFieldKey(formSetting, key, newKey)"
-                      placeholder="请选择表单字段"
+                      :placeholder="t('pageLabels.p29d0e7b7b6')"
                       :disabled="key !== ''"
                     >
                       <el-option
@@ -132,7 +132,7 @@
                     <el-input
                       class="w-160px"
                       v-model="formSetting.updateFormFields![key]"
-                      placeholder="请输入"
+                      :placeholder="t('pageLabels.p601816e170')"
                       :disabled="!key"
                     />
                   </el-form-item>
@@ -150,14 +150,14 @@
 
               <!-- 添加表单字段按钮 -->
               <el-button type="primary" text @click="addFormFieldSetting(formSetting)">
-                <Icon icon="ep:memo" class="mr-5px" />添加修改字段
+                <Icon icon="ep:memo" class="mr-5px" />{{ t('pageLabels.p46bb7ff17d') }}
               </el-button>
             </el-card>
           </div>
 
           <!-- 添加新的设置 -->
           <el-button class="mt-6" type="primary" text @click="addFormSetting">
-            <Icon icon="ep:setting" class="mr-5px" />添加设置
+            <Icon icon="ep:setting" class="mr-5px" />{{ t('pageLabels.p8f6a5520dc') }}
           </el-button>
         </div>
 
@@ -202,7 +202,7 @@
                 text
                 @click="addFormSettingCondition(index, formSetting)"
               >
-                <Icon icon="ep:link" class="mr-5px" />添加条件
+                <Icon icon="ep:link" class="mr-5px" />{{ t('pageLabels.pcf97988a59') }}
               </el-button>
 
               <el-divider content-position="left">删除表单字段设置</el-divider>
@@ -211,7 +211,7 @@
                 <el-select
                   v-model="formSetting.deleteFields"
                   multiple
-                  placeholder="请选择要删除的字段"
+                  :placeholder="t('pageLabels.pb14d5e2033')"
                   class="w-full"
                 >
                   <el-option
@@ -227,7 +227,7 @@
 
           <!-- 添加新的设置 -->
           <el-button class="mt-6" type="primary" text @click="addFormSetting">
-            <Icon icon="ep:setting" class="mr-5px" />添加设置
+            <Icon icon="ep:setting" class="mr-5px" />{{ t('pageLabels.p8f6a5520dc') }}
           </el-button>
         </div>
       </el-form>
@@ -235,8 +235,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">确 定</el-button>
-        <el-button @click="cancelConfig">取 消</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
+        <el-button @click="cancelConfig">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
       </div>
     </template>
   </el-drawer>
@@ -255,6 +255,10 @@ import { useWatchNode, useDrawer, useNodeName, useFormFields, getConditionShowTe
 import HttpRequestSetting from './components/HttpRequestSetting.vue'
 import ConditionDialog from './components/ConditionDialog.vue'
 import { cloneDeep } from 'lodash-es'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 const { proxy } = getCurrentInstance() as any
 
 defineOptions({

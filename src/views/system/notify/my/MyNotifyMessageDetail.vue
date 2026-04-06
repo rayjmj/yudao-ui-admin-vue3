@@ -1,31 +1,31 @@
 <template>
-  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" title="消息详情">
+  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" :title="t('pageLabels.p9574fa1e2f')">
     <el-descriptions :column="1" border>
-      <el-descriptions-item label="发送人">
+      <el-descriptions-item :label="t('pageLabels.p3bc6e68154')">
         {{ detailData.templateNickname }}
       </el-descriptions-item>
-      <el-descriptions-item label="发送时间">
+      <el-descriptions-item :label="t('pageLabels.p98c64dd619')">
         {{ formatDate(detailData.createTime) }}
       </el-descriptions-item>
-      <el-descriptions-item label="消息类型">
+      <el-descriptions-item :label="t('pageLabels.p152188779a')">
         <dict-tag :type="DICT_TYPE.SYSTEM_NOTIFY_TEMPLATE_TYPE" :value="detailData.templateType" />
       </el-descriptions-item>
-      <el-descriptions-item label="是否已读">
+      <el-descriptions-item :label="t('pageLabels.pbfc6b3297b')">
         <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="detailData.readStatus" />
       </el-descriptions-item>
-      <el-descriptions-item v-if="detailData.readStatus" label="阅读时间">
+      <el-descriptions-item v-if="detailData.readStatus" :label="t('pageLabels.p9af1a26279')">
         {{ formatDate(detailData.readTime) }}
       </el-descriptions-item>
-      <el-descriptions-item label="内容">
+      <el-descriptions-item :label="t('pageLabels.p163aec9194')">
         {{ detailData.templateContent }}
       </el-descriptions-item>
     </el-descriptions>
     <template #footer>
       <el-button v-if="bpmParams" type="primary" @click="goToApprove">
-        <Icon icon="ep:edit" class="mr-4px" /> 去审批
+        <Icon icon="ep:edit" class="mr-4px" /> {{ t('pageLabels.p868ee8d192') }}
       </el-button>
       <el-button v-if="meetingParams" type="success" @click="goToJoinMeeting">
-        <Icon icon="ep:video-camera" class="mr-4px" /> 加入会议
+        <Icon icon="ep:video-camera" class="mr-4px" /> {{ t('pageLabels.pe87117eb99') }}
       </el-button>
     </template>
   </Dialog>
@@ -35,6 +35,10 @@ import { DICT_TYPE } from '@/utils/dict'
 import { formatDate } from '@/utils/formatTime'
 import * as NotifyMessageApi from '@/api/system/notify/message'
 import { parseNotifyBpmParams, parseNotifyMeetingParams } from '@/api/system/notify/message'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'MyNotifyMessageDetailDetail' })
 

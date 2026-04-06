@@ -1,10 +1,10 @@
 <template>
   <ComponentContainerProperty v-model="formData.style">
     <el-form label-width="40px" :model="formData">
-      <el-form-item label="文章" prop="id">
+      <el-form-item :label="t('pageLabels.pad3fd0f4c7')" prop="id">
         <el-select
           v-model="formData.id"
-          placeholder="请选择文章"
+          :placeholder="t('pageLabels.pb44b07a8fd')"
           class="w-full"
           filterable
           remote
@@ -27,6 +27,10 @@
 import { PromotionArticleProperty } from './config'
 import { useVModel } from '@vueuse/core'
 import * as ArticleApi from '@/api/mall/promotion/article/index'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 营销文章属性面板
 defineOptions({ name: 'PromotionArticleProperty' })

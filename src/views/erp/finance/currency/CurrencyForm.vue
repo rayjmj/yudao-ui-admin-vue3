@@ -1,24 +1,24 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="500">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="源币种" prop="fromCurrency">
-        <el-input v-model="formData.fromCurrency" placeholder="如 USD、EUR、JPY" />
+      <el-form-item :label="t('erp.ui.finance.currency.currency.lblf61379')" prop="fromCurrency">
+        <el-input v-model="formData.fromCurrency" :placeholder="t('erp.ui.finance.currency.currency.uSDEURJPY')" />
       </el-form-item>
-      <el-form-item label="目标币种" prop="toCurrency">
-        <el-input v-model="formData.toCurrency" placeholder="如 CNY" />
+      <el-form-item :label="t('erp.ui.finance.currency.currency.lbl0f1fe5')" prop="toCurrency">
+        <el-input v-model="formData.toCurrency" :placeholder="t('erp.ui.finance.currency.currency.cNY')" />
       </el-form-item>
-      <el-form-item label="汇率" prop="exchangeRate">
+      <el-form-item :label="t('erp.ui.finance.currency.currency.lbla4bf2f')" prop="exchangeRate">
         <el-input-number v-model="formData.exchangeRate" :min="0" :precision="6" :controls="false" class="!w-full"
-          placeholder="请输入汇率" />
+          :placeholder="t('erp.ui.finance.currency.currency.lbla9a1b0')" />
       </el-form-item>
-      <el-form-item label="生效日期" prop="effectiveDate">
+      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" prop="effectiveDate">
         <el-date-picker v-model="formData.effectiveDate" type="date" value-format="YYYY-MM-DD"
-          placeholder="请选择生效日期" class="!w-full" />
+          :placeholder="t('erp.ui.finance.currency.currency.lbledffd6')" class="!w-full" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

@@ -9,19 +9,15 @@
       label-width="68px"
     >
       <el-form-item :label="t('ai.music.manager.userId')" prop="userId">
-        <el-select
+        <GenericRemoteIdSelect
           v-model="queryParams.userId"
-          clearable
-          :placeholder="t('ai.music.manager.userIdPlaceholder')"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in userList"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('ai.music.manager.userIdPlaceholder')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
       <el-form-item :label="t('ai.music.manager.title')" prop="title">
         <el-input
@@ -106,7 +102,7 @@
       <el-table-column :label="t('ai.music.manager.table.title')" align="center" prop="title" width="180px" fixed="left" />
       <el-table-column :label="t('ai.music.manager.table.user')" align="center" prop="userId" width="180">
         <template #default="scope">
-          <span>{{ userList.find((item) => item.id === scope.row.userId)?.nickname }}</span>
+          <span>{{ userNicknameMap[scope.row.userId] ?? '…' }}</span>
         </template>
       </el-table-column>
       <el-table-column :label="t('ai.music.manager.table.status')" align="center" prop="status" width="100">
@@ -209,6 +205,7 @@ import { getIntDictOptions, getBoolDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import { MusicApi, MusicVO } from '@/api/ai/music'
 import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { AiMusicStatusEnum } from '@/views/ai/utils/constants'
 
 /** AI 音乐 列表 */
@@ -231,7 +228,24 @@ const queryParams = reactive({
   publicStatus: undefined
 })
 const queryFormRef = ref() // 搜索的表单
-const userList = ref<UserApi.UserVO[]>([]) // 用户列表
+const userNicknameMap = reactive<Record<number, string>>({})
+
+const ensureUserNicknames = async (rows: { userId?: number }[]) => {
+  const ids = new Set<number>()
+  for (const row of rows) {
+    if (row.userId != null && userNicknameMap[row.userId] == null) ids.add(row.userId)
+  }
+  await Promise.all(
+    [...ids].map(async (id) => {
+      try {
+        const u = await UserApi.getUser(id)
+        userNicknameMap[id] = u.nickname
+      } catch {
+        userNicknameMap[id] = `#${id}`
+      }
+    })
+  )
+}
 
 /** 查询列表 */
 const getList = async () => {
@@ -240,6 +254,7 @@ const getList = async () => {
     const data = await MusicApi.getMusicPage(queryParams)
     list.value = data.list
     total.value = data.total
+    await ensureUserNicknames(data.list || [])
   } finally {
     loading.value = false
   }
@@ -290,7 +305,5 @@ const handleUpdatePublicStatusChange = async (row: MusicVO) => {
 /** 初始化 **/
 onMounted(async () => {
   getList()
-  // 获得用户列表
-  userList.value = await UserApi.getSimpleUserList()
 })
 </script>

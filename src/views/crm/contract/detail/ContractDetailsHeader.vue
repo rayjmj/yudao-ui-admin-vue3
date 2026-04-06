@@ -17,19 +17,19 @@
   </div>
   <ContentWrap class="mt-10px">
     <el-descriptions :column="5" direction="vertical">
-      <el-descriptions-item label="客户名称">
+      <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')">
         {{ contract.customerName }}
       </el-descriptions-item>
-      <el-descriptions-item label="合同金额（元）">
+      <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.lblc195a6')">
         {{ erpPriceInputFormatter(contract.totalPrice) }}
       </el-descriptions-item>
-      <el-descriptions-item label="下单时间">
+      <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.lblaecead')">
         {{ formatDate(contract.orderDate) }}
       </el-descriptions-item>
-      <el-descriptions-item label="回款金额（元）">
+      <el-descriptions-item :label="t('crm.ui.contract.detail.contractDetailsHeader.lbl09b975')">
         {{ erpPriceInputFormatter(contract.totalReceivablePrice) }}
       </el-descriptions-item>
-      <el-descriptions-item label="负责人">
+      <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')">
         {{ contract.ownerUserName }}
       </el-descriptions-item>
     </el-descriptions>
@@ -39,6 +39,10 @@
 import * as ContractApi from '@/api/crm/contract'
 import { formatDate } from '@/utils/formatTime'
 import { erpPriceInputFormatter } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'ContractDetailsHeader' })
 defineProps<{ contract: ContractApi.ContractVO }>()

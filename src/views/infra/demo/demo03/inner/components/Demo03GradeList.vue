@@ -8,11 +8,11 @@
       :stripe="true"
       :show-overflow-tooltip="true"
     >
-      <el-table-column label="编号" align="center" prop="id" />
-      <el-table-column label="名字" align="center" prop="name" />
-      <el-table-column label="班主任" align="center" prop="teacher" />
+      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" />
+      <el-table-column :label="t('pageLabels.p364bd1bf05')" align="center" prop="name" />
+      <el-table-column :label="t('pageLabels.p10b965b948')" align="center" prop="teacher" />
       <el-table-column
-        label="创建时间"
+        :label="t('pageLabels.p84e3802f60')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
@@ -24,6 +24,10 @@
 <script setup lang="ts">
 import { dateFormatter } from '@/utils/formatTime'
 import { Demo03StudentApi } from '@/api/infra/demo/demo03/inner'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const props = defineProps<{
   studentId?: number // 学生编号（主表的关联字段）

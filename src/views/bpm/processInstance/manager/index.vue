@@ -8,38 +8,39 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="发起人" prop="startUserId">
-        <el-select v-model="queryParams.startUserId" placeholder="请选择发起人" class="!w-240px">
-          <el-option
-            v-for="user in userList"
-            :key="user.id"
-            :label="user.nickname"
-            :value="user.id"
-          />
-        </el-select>
+      <el-form-item :label="t('pageLabels.p89d282d2fa')" prop="startUserId">
+        <GenericRemoteIdSelect
+          v-model="queryParams.startUserId"
+          class="!w-240px"
+          :placeholder="t('pageLabels.pe8bf8a6fb1')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
-      <el-form-item label="流程名称" prop="name">
+      <el-form-item :label="t('pageLabels.p323a83058b')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入流程名称"
+          :placeholder="t('pageLabels.pe9399a1359')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="所属流程" prop="processDefinitionId">
+      <el-form-item :label="t('pageLabels.p3003243ef5')" prop="processDefinitionId">
         <el-input
           v-model="queryParams.processDefinitionId"
-          placeholder="请输入流程定义的编号"
+          :placeholder="t('pageLabels.p27f13bc439')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="流程分类" prop="category">
+      <el-form-item :label="t('pageLabels.p8377bb0196')" prop="category">
         <el-select
           v-model="queryParams.category"
-          placeholder="请选择流程分类"
+          :placeholder="t('pageLabels.p8c96f9ce9d')"
           clearable
           class="!w-240px"
         >
@@ -51,10 +52,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="流程状态" prop="status">
+      <el-form-item :label="t('pageLabels.p3416ba2b4e')" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择流程状态"
+          :placeholder="t('pageLabels.p64c1d7f9e0')"
           clearable
           class="!w-240px"
         >
@@ -66,20 +67,20 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="发起时间" prop="createTime">
+      <el-form-item :label="t('pageLabels.p44042ce0bc')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-:placeholder="t('pageLabels.p1f29196891')"
+          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -87,49 +88,49 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="流程名称" align="center" prop="name" min-width="200px" fixed="left" />
+      <el-table-column :label="t('pageLabels.p323a83058b')" align="center" prop="name" min-width="200px" fixed="left" />
       <el-table-column
-        label="流程分类"
+        :label="t('pageLabels.p8377bb0196')"
         align="center"
         prop="categoryName"
         min-width="100"
         fixed="left"
       />
-      <el-table-column label="流程发起人" align="center" prop="startUser.nickname" width="120" />
-      <el-table-column label="发起部门" align="center" prop="startUser.deptName" width="120" />
-      <el-table-column label="流程状态" prop="status" width="120">
+      <el-table-column :label="t('pageLabels.p340010f738')" align="center" prop="startUser.nickname" width="120" />
+      <el-table-column :label="t('pageLabels.p3ce6711c27')" align="center" prop="startUser.deptName" width="120" />
+      <el-table-column :label="t('pageLabels.p3416ba2b4e')" prop="status" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column
-        label="发起时间"
+        :label="t('pageLabels.p44042ce0bc')"
         align="center"
         prop="startTime"
         width="180"
         :formatter="dateFormatter"
       />
       <el-table-column
-        label="结束时间"
+        :label="t('pageLabels.pa0bb9f49ab')"
         align="center"
         prop="endTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column align="center" label="耗时" prop="durationInMillis" width="169">
+      <el-table-column align="center" :label="t('pageLabels.pa9704e1997')" prop="durationInMillis" width="169">
         <template #default="scope">
           {{ scope.row.durationInMillis > 0 ? formatPast2(scope.row.durationInMillis) : '-' }}
         </template>
       </el-table-column>
-      <el-table-column label="当前审批任务" align="center" prop="tasks" min-width="120px">
+      <el-table-column :label="t('pageLabels.p7ff9167200')" align="center" prop="tasks" min-width="120px">
         <template #default="scope">
           <el-button type="primary" v-for="task in scope.row.tasks" :key="task.id" link>
             <span>{{ task.name }}</span>
           </el-button>
         </template>
       </el-table-column>
-      <el-table-column label="流程编号" align="center" prop="id" min-width="320px" />
-      <el-table-column label="操作" align="center" fixed="right" width="180">
+      <el-table-column :label="t('pageLabels.pa11dfb553c')" align="center" prop="id" min-width="320px" />
+      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" fixed="right" width="180">
         <template #default="scope">
           <el-button
             link
@@ -137,7 +138,7 @@
             v-hasPermi="['bpm:process-instance:cancel']"
             @click="handleDetail(scope.row)"
           >
-            详情
+            {{ t('pageLabels.p4f55ee1e68') }}
           </el-button>
           <el-button
             link
@@ -146,7 +147,7 @@
             v-hasPermi="['bpm:process-instance:query']"
             @click="handleCancel(scope.row)"
           >
-            取消
+            {{ t('pageLabels.p4d0b4688c7') }}
           </el-button>
         </template>
       </el-table-column>
@@ -167,6 +168,7 @@ import { ElMessageBox } from 'element-plus'
 import * as ProcessInstanceApi from '@/api/bpm/processInstance'
 import { CategoryApi } from '@/api/bpm/category'
 import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import { cancelProcessInstanceByAdmin } from '@/api/bpm/processInstance'
 
 // 它和【我的流程】的差异是，该菜单可以看全部的流程实例
@@ -191,8 +193,6 @@ const queryParams = reactive({
 })
 const queryFormRef = ref() // 搜索的表单
 const categoryList = ref([]) // 流程分类列表
-const userList = ref<any[]>([]) // 用户列表
-
 /** 查询列表 */
 const getList = async () => {
   loading.value = true
@@ -256,6 +256,5 @@ onActivated(() => {
 onMounted(async () => {
   await getList()
   categoryList.value = await CategoryApi.getCategorySimpleList()
-  userList.value = await UserApi.getSimpleUserList()
 })
 </script>

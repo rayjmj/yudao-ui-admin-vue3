@@ -10,6 +10,10 @@
 </template>
 <script lang="ts" setup>
 import { propTypes } from '@/utils/propTypes'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 价格展示 Card */
 defineOptions({ name: 'ErpSummaryCard' })

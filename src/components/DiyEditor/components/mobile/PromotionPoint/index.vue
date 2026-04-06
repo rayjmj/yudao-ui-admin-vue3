@@ -121,6 +121,10 @@ import { PromotionPointProperty } from './config'
 import * as ProductSpuApi from '@/api/mall/product/spu'
 import { PointActivityApi, PointActivityVO, SpuExtension0 } from '@/api/mall/promotion/point'
 import { fenToYuan } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 积分商城卡片 */
 defineOptions({ name: 'PromotionPoint' })

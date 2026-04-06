@@ -1,30 +1,30 @@
 <template>
   <ContentWrap>
-    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="80px">
-      <el-form-item label="活动名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入活动名称" clearable class="!w-240px" @keyup.enter="handleQuery" />
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
+      <el-form-item :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl0286d1')" prop="name">
+        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.marketing.academicEvent.academicEvent.lbl22e909')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
-          <el-option label="待启动" :value="0" />
-          <el-option label="进行中" :value="1" />
-          <el-option label="已结束" :value="2" />
-          <el-option label="已取消" :value="3" />
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
+          <el-option :label="t('crm.ui.marketing.academicEvent.list.lbl1e9cff')" :value="0" />
+          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl72e48e')" :value="1" />
+          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl1328c8')" :value="2" />
+          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbldc95ee')" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="活动名称" align="center" prop="name" min-width="160px" />
-      <el-table-column label="活动类型" align="center" prop="eventType" width="120px">
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl0286d1')" align="center" prop="name" min-width="160px" />
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl7b74e3')" align="center" prop="eventType" width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.eventType === 1">全国年会</el-tag>
           <el-tag v-else-if="scope.row.eventType === 2" type="success">区域沙龙</el-tag>
@@ -33,7 +33,7 @@
           <el-tag v-else type="info">未知</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" width="100px">
+      <el-table-column :label="t('common.status')" align="center" prop="status" width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" type="info">待启动</el-tag>
           <el-tag v-else-if="scope.row.status === 1" type="success">进行中</el-tag>
@@ -41,29 +41,32 @@
           <el-tag v-else-if="scope.row.status === 3" type="danger">已取消</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="开始时间 ~ 结束时间" align="center" min-width="340px">
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.list.lbl8f93d6')" align="center" min-width="340px">
         <template #default="scope">
           <span>{{ formatDate(scope.row.startTime) }} ~ {{ formatDate(scope.row.endTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="地点" align="center" prop="location" min-width="140px" />
-      <el-table-column label="预算金额" align="right" prop="budgetAmount" width="120px">
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbla3f4e5')" align="center" prop="location" min-width="140px" />
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lblf5f74c')" align="right" prop="budgetAmount" width="120px">
         <template #default="scope">
           {{ scope.row.budgetAmount != null ? scope.row.budgetAmount.toFixed(2) : '' }}
         </template>
       </el-table-column>
-      <el-table-column label="实际费用" align="right" prop="actualCost" width="120px">
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl0a1c0f')" align="right" prop="actualCost" width="120px">
         <template #default="scope">
           {{ scope.row.actualCost != null ? scope.row.actualCost.toFixed(2) : '' }}
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column label="操作" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)">删除</el-button>
+          <el-button link type="primary" @click="openForm('update', scope.row.id)">{{ t('common.edit') }}</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
+      <template #empty>
+        <el-empty description="暂无数据" />
+      </template>
     </el-table>
     <Pagination :total="total" v-model:page="queryParams.pageNo" v-model:limit="queryParams.pageSize" @pagination="getList" />
   </ContentWrap>
@@ -90,7 +93,7 @@ const getList = async () => {
     const data = await AcademicEventApi.getPage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }

@@ -1,5 +1,5 @@
 <template>
-  <Dialog title="设定" v-model="dialogVisible">
+  <Dialog :title="t('pageLabels.pa570c03bf4')" v-model="dialogVisible">
     <el-form
       ref="formRef"
       :model="formData"
@@ -7,16 +7,16 @@
       label-width="130px"
       v-loading="formLoading"
     >
-      <el-form-item label="角色设定" prop="systemMessage">
+      <el-form-item :label="t('pageLabels.p338affe37f')" prop="systemMessage">
         <el-input
           type="textarea"
           v-model="formData.systemMessage"
           :rows="4"
-          placeholder="请输入角色设定"
+          :placeholder="t('pageLabels.pbb91e9c011')"
         />
       </el-form-item>
-      <el-form-item label="模型" prop="modelId">
-        <el-select v-model="formData.modelId" placeholder="请选择模型">
+      <el-form-item :label="t('pageLabels.p98fd0cbd9c')" prop="modelId">
+        <el-select v-model="formData.modelId" :placeholder="t('pageLabels.p7330bf2340')">
           <el-option
             v-for="model in models"
             :key="model.id"
@@ -25,29 +25,29 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="温度参数" prop="temperature">
+      <el-form-item :label="t('pageLabels.p80a0d1e00f')" prop="temperature">
         <el-input-number
           v-model="formData.temperature"
-          placeholder="请输入温度参数"
+          :placeholder="t('pageLabels.pa09e02d5a9')"
           :min="0"
           :max="2"
           :precision="2"
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item label="回复数 Token 数" prop="maxTokens">
+      <el-form-item :label="t('pageLabels.pd27629ce31')" prop="maxTokens">
         <el-input-number
           v-model="formData.maxTokens"
-          placeholder="请输入回复数 Token 数"
+          :placeholder="t('pageLabels.pbf01445bc9')"
           :min="0"
           :max="8192"
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item label="上下文数量" prop="maxContexts">
+      <el-form-item :label="t('pageLabels.p3f4045aafd')" prop="maxContexts">
         <el-input-number
           v-model="formData.maxContexts"
-          placeholder="请输入上下文数量"
+          :placeholder="t('pageLabels.p1da1d932d0')"
           :min="0"
           :max="20"
           class="!w-1/1"
@@ -55,8 +55,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -64,6 +64,10 @@
 import { ModelApi, ModelVO } from '@/api/ai/model/model'
 import { ChatConversationApi, ChatConversationVO } from '@/api/ai/chat/conversation'
 import { AiModelTypeEnum } from '@/views/ai/utils/constants'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** AI 聊天对话的更新表单 */
 defineOptions({ name: 'ChatConversationUpdateForm' })

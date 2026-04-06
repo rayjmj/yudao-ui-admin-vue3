@@ -43,7 +43,7 @@
             </div>
           </div>
           <div class="flex flex-row-reverse mt-2px">
-            <el-button type="primary" size="small" @click="handleUseClick(role)">使用</el-button>
+            <el-button type="primary" size="small" @click="handleUseClick(role)">{{ t('pageLabels.p0e2d3a3c09') }}</el-button>
           </div>
         </div>
       </el-card>
@@ -55,6 +55,10 @@
 import { ChatRoleVO } from '@/api/ai/model/chatRole'
 import { PropType, ref } from 'vue'
 import { More } from '@element-plus/icons-vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const tabsRef = ref<any>() // tabs ref
 

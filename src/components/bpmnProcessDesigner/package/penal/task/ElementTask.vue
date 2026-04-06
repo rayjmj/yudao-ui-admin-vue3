@@ -2,23 +2,23 @@
   <div class="panel-tab__content">
     <el-form size="small" label-width="90px">
       <!-- add by 由于「异步延续」暂时用不到，所以这里 display 为 none -->
-      <el-form-item label="异步延续" style="display: none">
+      <el-form-item :label="t('pageLabels.p02bcd55a51')" style="display: none">
         <el-checkbox
           v-model="taskConfigForm.asyncBefore"
-          label="异步前"
+          :label="t('pageLabels.p027f21cef8')"
           value="异步前"
           @change="changeTaskAsync"
         />
         <el-checkbox
           v-model="taskConfigForm.asyncAfter"
-          label="异步后"
+          :label="t('pageLabels.p02e9483370')"
           value="异步后"
           @change="changeTaskAsync"
         />
         <el-checkbox
           v-model="taskConfigForm.exclusive"
           v-if="taskConfigForm.asyncAfter || taskConfigForm.asyncBefore"
-          label="排除"
+          :label="t('pageLabels.p7b37cc8d1f')"
           value="排除"
           @change="changeTaskAsync"
         />
@@ -30,6 +30,10 @@
 
 <script lang="ts" setup>
 import { installedComponent } from './data'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'ElementTaskConfig' })
 

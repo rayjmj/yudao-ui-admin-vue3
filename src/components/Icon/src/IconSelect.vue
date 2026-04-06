@@ -2,6 +2,10 @@
 import { CSSProperties } from 'vue'
 import { cloneDeep } from 'lodash-es'
 import { IconJson } from '@/components/Icon/src/data'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'IconSelect' })
 
@@ -145,7 +149,7 @@ watch(
             </div>
           </template>
 
-          <ElInput v-model="filterValue" class="p-2" clearable placeholder="搜索图标" />
+          <ElInput v-model="filterValue" class="p-2" clearable :placeholder="t('pageLabels.p4028635b7b')" />
           <ElDivider border-style="dashed" />
 
           <ElTabs v-model="currentActiveType" @tab-click="handleClick">

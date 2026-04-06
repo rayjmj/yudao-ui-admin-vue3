@@ -24,10 +24,10 @@
       </div>
     </template>
     <el-tabs type="border-card" v-model="activeTabName">
-      <el-tab-pane label="抄送人" name="user">
+      <el-tab-pane :label="t('pageLabels.pdb9f866c44')" name="user">
         <div>
           <el-form ref="formRef" :model="configForm" label-position="top" :rules="formRules">
-            <el-form-item label="抄送人设置" prop="candidateStrategy">
+            <el-form-item :label="t('pageLabels.p3bed7ee1c6')" prop="candidateStrategy">
               <el-radio-group
                 v-model="configForm.candidateStrategy"
                 @change="changeCandidateStrategy"
@@ -45,7 +45,7 @@
 
             <el-form-item
               v-if="configForm.candidateStrategy == CandidateStrategy.ROLE"
-              label="指定角色"
+              :label="t('pageLabels.pf0b09386c7')"
               prop="roleIds"
             >
               <el-select v-model="configForm.roleIds" clearable multiple style="width: 100%">
@@ -63,7 +63,7 @@
                 configForm.candidateStrategy == CandidateStrategy.DEPT_LEADER ||
                 configForm.candidateStrategy == CandidateStrategy.MULTI_LEVEL_DEPT_LEADER
               "
-              label="指定部门"
+              :label="t('pageLabels.pf14ac805e8')"
               prop="deptIds"
               span="24"
             >
@@ -72,7 +72,7 @@
                 v-model="configForm.deptIds"
                 :data="deptTreeOptions"
                 :props="defaultProps"
-                empty-text="加载中，请稍后"
+                :empty-text="t('pageLabels.p29a4e57bef')"
                 multiple
                 node-key="id"
                 style="width: 100%"
@@ -81,7 +81,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy == CandidateStrategy.POST"
-              label="指定岗位"
+              :label="t('pageLabels.p5e4b64cd92')"
               prop="postIds"
               span="24"
             >
@@ -96,7 +96,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy == CandidateStrategy.USER"
-              label="指定用户"
+              :label="t('pageLabels.p100f9964a1')"
               prop="userIds"
               span="24"
             >
@@ -111,7 +111,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.USER_GROUP"
-              label="指定用户组"
+              :label="t('pageLabels.p1ac78c1103')"
               prop="userGroups"
             >
               <el-select v-model="configForm.userGroups" clearable multiple style="width: 100%">
@@ -125,7 +125,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.FORM_USER"
-              label="表单内用户字段"
+              :label="t('pageLabels.p805bd925ee')"
               prop="formUser"
             >
               <el-select v-model="configForm.formUser" clearable style="width: 100%">
@@ -140,7 +140,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.FORM_DEPT_LEADER"
-              label="表单内部门字段"
+              :label="t('pageLabels.p591a69a9e0')"
               prop="formDept"
             >
               <el-select v-model="configForm.formDept" clearable style="width: 100%">
@@ -176,7 +176,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.EXPRESSION"
-              label="流程表达式"
+              :label="t('pageLabels.pb86130cee1')"
               prop="expression"
             >
               <el-input
@@ -189,7 +189,7 @@
           </el-form>
         </div>
       </el-tab-pane>
-      <el-tab-pane label="表单字段权限" name="fields" v-if="formType === 10">
+      <el-tab-pane :label="t('pageLabels.p4535cb0d3e')" name="fields" v-if="formType === 10">
         <div class="field-setting-pane">
           <div class="field-setting-desc">字段权限</div>
           <div class="field-permit-title">
@@ -246,8 +246,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">确 定</el-button>
-        <el-button @click="closeDrawer">取 消</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
+        <el-button @click="closeDrawer">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
       </div>
     </template>
   </el-drawer>
@@ -270,6 +270,10 @@ import {
   CopyTaskFormType
 } from '../node'
 import { defaultProps } from '@/utils/tree'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({
   name: 'CopyTaskNodeConfig'
 })

@@ -6,7 +6,7 @@
       v-model="queryParams.prompt"
       class="!w-full !mb-20px"
       size="large"
-      placeholder="请输入要搜索的内容"
+      :placeholder="t('pageLabels.pd64a92ff20')"
       :suffix-icon="Search"
       @keyup.enter="handleQuery"
     />
@@ -29,6 +29,10 @@
 <script setup lang="ts">
 import { ImageApi, ImageVO } from '@/api/ai/image'
 import { Search } from '@element-plus/icons-vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // TODO @fan：加个 loading 加载中的状态
 const loading = ref(true) // 列表的加载中

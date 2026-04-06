@@ -49,6 +49,10 @@
 
 <script setup lang="ts">
 import { MagicCubeProperty } from './config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 广告魔方 */
 defineOptions({ name: 'MagicCube' })

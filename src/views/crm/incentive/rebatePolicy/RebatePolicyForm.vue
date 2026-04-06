@@ -1,47 +1,61 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="650px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item label="政策名称" prop="name">
-        <el-input v-model="formData.name" placeholder="请输入政策名称" />
+      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbla8957f')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lble770e2')" />
       </el-form-item>
-      <el-form-item label="经销商ID" prop="dealerId">
-        <el-input-number v-model="formData.dealerId" :min="0" placeholder="空=通用" class="!w-full" />
+      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl0c3aa2')" prop="dealerId">
+        <el-radio-group v-model="dealerScope" class="mb-10px" @change="onDealerScopeChange">
+          <el-radio :value="0">通用（全经销商）</el-radio>
+          <el-radio :value="1">指定经销商（远程搜索）</el-radio>
+        </el-radio-group>
+        <GenericRemoteIdSelect
+          v-if="dealerScope === 1"
+          v-model="formData.dealerId"
+          :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl516c09')"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="DealerApi.getDealerPage"
+          :load-one="DealerApi.getDealer"
+          :label-formatter="(d) => `${d.name}（${d.dealerNo || d.id}）`"
+        />
       </el-form-item>
-      <el-form-item label="经销商级别" prop="dealerLevel">
-        <el-input v-model="formData.dealerLevel" placeholder="如：金牌、银牌" />
+      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl61dd35')" prop="dealerLevel">
+        <el-input v-model="formData.dealerLevel" :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lblac7775')" />
       </el-form-item>
-      <el-form-item label="返利类型" prop="rebateType">
+      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lble967a1')" prop="rebateType">
         <el-radio-group v-model="formData.rebateType">
           <el-radio :value="1">年返</el-radio>
           <el-radio :value="2">季返</el-radio>
           <el-radio :value="3">达量奖</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="生效日期" prop="effectiveDate">
-        <el-date-picker v-model="formData.effectiveDate" type="date" value-format="YYYY-MM-DD" placeholder="请选择" class="!w-full" />
+      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" prop="effectiveDate">
+        <el-date-picker v-model="formData.effectiveDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('common.selectText')" class="!w-full" />
       </el-form-item>
-      <el-form-item label="失效日期" prop="expiryDate">
-        <el-date-picker v-model="formData.expiryDate" type="date" value-format="YYYY-MM-DD" placeholder="请选择" class="!w-full" />
+      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbla4dfd8')" prop="expiryDate">
+        <el-date-picker v-model="formData.expiryDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('common.selectText')" class="!w-full" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('common.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio :value="0">启用</el-radio>
           <el-radio :value="1">禁用</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="阶梯规则" prop="ladderRules">
+      <el-form-item :label="t('crm.ui.incentive.commissionRule.commissionRule.lbl77d844')" prop="ladderRules">
         <el-input v-model="formData.ladderRules" type="textarea" :rows="5" placeholder='[{"min":0,"max":500000,"rate":0.02},{"min":500000,"max":1000000,"rate":0.03}]' />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取 消</el-button>
-      <el-button type="primary" @click="submitForm" :disabled="formLoading">确 定</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
+      <el-button type="primary" @click="submitForm" :disabled="formLoading">{{ t('common.ok') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
 import { RebatePolicyApi, RebatePolicyVO } from '@/api/crm/incentive'
+import { DealerApi } from '@/api/crm/dealer'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 defineOptions({ name: 'RebatePolicyForm' })
 
@@ -51,7 +65,17 @@ const dialogVisible = ref(false)
 const dialogTitle = ref('')
 const formLoading = ref(false)
 const formType = ref('')
+/** 0=全经销商(dealerId=0) 1=指定经销商 */
+const dealerScope = ref(0)
 const formData = ref<Partial<RebatePolicyVO>>({})
+
+const onDealerScopeChange = (v: number) => {
+  if (v === 0) {
+    formData.value.dealerId = 0
+  } else {
+    formData.value.dealerId = undefined
+  }
+}
 const formRules = reactive({
   name: [{ required: true, message: '政策名称不能为空', trigger: 'blur' }],
   rebateType: [{ required: true, message: '返利类型不能为空', trigger: 'change' }]
@@ -62,10 +86,22 @@ const open = async (type: string, id?: number) => {
   dialogVisible.value = true
   dialogTitle.value = type === 'create' ? '新增返利政策' : '编辑返利政策'
   formType.value = type
-  formData.value = { rebateType: 1, status: 0 }
-  if (id) {
-    formLoading.value = true
-    try { formData.value = await RebatePolicyApi.get(id) } finally { formLoading.value = false }
+  formData.value = { rebateType: 1, status: 0, dealerId: 0 }
+  dealerScope.value = 0
+  formLoading.value = true
+  try {
+    if (id) {
+      formData.value = await RebatePolicyApi.get(id)
+      const did = formData.value.dealerId
+      if (did == null || did === 0) {
+        formData.value.dealerId = 0
+        dealerScope.value = 0
+      } else {
+        dealerScope.value = 1
+      }
+    }
+  } finally {
+    formLoading.value = false
   }
 }
 defineExpose({ open })
@@ -73,6 +109,9 @@ defineExpose({ open })
 const emit = defineEmits(['success'])
 const submitForm = async () => {
   await formRef.value.validate()
+  if (dealerScope.value === 0) {
+    formData.value.dealerId = 0
+  }
   formLoading.value = true
   try {
     if (formType.value === 'create') {

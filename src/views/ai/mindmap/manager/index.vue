@@ -8,44 +8,40 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="用户编号" prop="userId">
-        <el-select
+      <el-form-item :label="t('pageLabels.pec750ef6f4')" prop="userId">
+        <GenericRemoteIdSelect
           v-model="queryParams.userId"
-          clearable
-          placeholder="请输入用户编号"
           class="!w-240px"
-        >
-          <el-option
-            v-for="item in userList"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+          :placeholder="t('pageLabels.pb719fb8aa0')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
-      <el-form-item label="提示词" prop="prompt">
+      <el-form-item :label="t('pageLabels.p2f0bb12387')" prop="prompt">
         <el-input
           v-model="queryParams.prompt"
-          placeholder="请输入提示词"
+          :placeholder="t('pageLabels.p247a58dd0a')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="创建时间" prop="createTime">
+      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
+          start-:placeholder="t('pageLabels.p1f29196891')"
+          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -53,33 +49,33 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="编号" align="center" prop="id" width="180" fixed="left" />
-      <el-table-column label="用户" align="center" prop="userId" width="180">
+      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" width="180" fixed="left" />
+      <el-table-column :label="t('pageLabels.p9ba763ea34')" align="center" prop="userId" width="180">
         <template #default="scope">
-          <span>{{ userList.find((item) => item.id === scope.row.userId)?.nickname }}</span>
+          <span>{{ userNicknameMap[scope.row.userId] ?? '…' }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="提示词" align="center" prop="prompt" width="180" />
-      <el-table-column label="思维导图" align="center" prop="generatedContent" min-width="300" />
-      <el-table-column label="模型" align="center" prop="model" width="180" />
+      <el-table-column :label="t('pageLabels.p2f0bb12387')" align="center" prop="prompt" width="180" />
+      <el-table-column :label="t('pageLabels.pe30aff270a')" align="center" prop="generatedContent" min-width="300" />
+      <el-table-column :label="t('pageLabels.p98fd0cbd9c')" align="center" prop="model" width="180" />
       <el-table-column
-        label="创建时间"
+        :label="t('pageLabels.p84e3802f60')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column label="错误信息" align="center" prop="errorMessage" />
-      <el-table-column label="操作" align="center" width="120" fixed="right">
+      <el-table-column :label="t('pageLabels.pa38a81c9d5')" align="center" prop="errorMessage" />
+      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" width="120" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openPreview(scope.row)"> 预览 </el-button>
+          <el-button link type="primary" @click="openPreview(scope.row)"> {{ t('pageLabels.pde61aa8e1c') }} </el-button>
           <el-button
             link
             type="danger"
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['ai:mind-map:delete']"
           >
-            删除
+            {{ t('pageLabels.p3755f56f2f') }}
           </el-button>
         </template>
       </el-table-column>
@@ -109,6 +105,7 @@
 import { dateFormatter } from '@/utils/formatTime'
 import { AiMindMapApi, MindMapVO } from '@/api/ai/mindmap'
 import * as UserApi from '@/api/system/user'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import Right from '@/views/ai/mindmap/index/components/Right.vue'
 
 /** AI 思维导图 列表 */
@@ -128,7 +125,24 @@ const queryParams = reactive({
   createTime: []
 })
 const queryFormRef = ref() // 搜索的表单
-const userList = ref<UserApi.UserVO[]>([]) // 用户列表
+const userNicknameMap = reactive<Record<number, string>>({})
+
+const ensureUserNicknames = async (rows: { userId?: number }[]) => {
+  const ids = new Set<number>()
+  for (const row of rows) {
+    if (row.userId != null && userNicknameMap[row.userId] == null) ids.add(row.userId)
+  }
+  await Promise.all(
+    [...ids].map(async (id) => {
+      try {
+        const u = await UserApi.getUser(id)
+        userNicknameMap[id] = u.nickname
+      } catch {
+        userNicknameMap[id] = `#${id}`
+      }
+    })
+  )
+}
 
 /** 查询列表 */
 const getList = async () => {
@@ -137,6 +151,7 @@ const getList = async () => {
     const data = await AiMindMapApi.getMindMapPage(queryParams)
     list.value = data.list
     total.value = data.total
+    await ensureUserNicknames(data.list || [])
   } finally {
     loading.value = false
   }
@@ -183,7 +198,5 @@ const openPreview = async (row: MindMapVO) => {
 /** 初始化 **/
 onMounted(async () => {
   getList()
-  // 获得用户列表
-  userList.value = await UserApi.getSimpleUserList()
 })
 </script>

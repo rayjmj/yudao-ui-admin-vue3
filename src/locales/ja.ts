@@ -1,3 +1,4 @@
+
 export default {
   common: {
     inputText: '入力してください',
@@ -213,6 +214,321 @@ export default {
     analysis: '分析',
     workplace: 'ワークプレイス'
   },
+  /** メニュー名が中文のみのとき backendMenu.{name} で解決；scripts/gen-backend-menu.py で SQL に同期 */
+  // <gen:backend-menu>
+  backendMenu: {
+    '多账簿': '複式帳簿',
+    '质检单': '品質検査票',
+    'OA行政': 'OA総務',
+    '不良事件': '有害事象',
+    '产品召回': '製品リコール',
+    '人事管理': '人事管理',
+    '付款申请': '支払申請',
+    '价格政策': '価格ポリシー',
+    '价格管理': '価格管理',
+    '会计期间': '会計期間',
+    '会计科目': '勘定科目',
+    '会计维度': '会計次元',
+    '佣金激励': 'コミッション・インセンティブ',
+    '凭证创建': '伝票の登録',
+    '凭证删除': '伝票の削除',
+    '凭证审批': '伝票の承認',
+    '凭证导出': '伝票の出力',
+    '凭证更新': '伝票の更新',
+    '凭证查询': '伝票の検索',
+    '分录查询': '仕訳の検索',
+    '医师培训': '医師研修',
+    '发票列表': '請求書一覧',
+    '发票创建': '請求書の登録',
+    '发票删除': '請求書の削除',
+    '发票更新': '請求書の更新',
+    '发票查询': '請求書の検索',
+    '发票管理': '請求書管理',
+    '员工异动': '人事異動',
+    '员工档案': '従業員ファイル',
+    '售后质量': 'アフターサービス品質',
+    '固定资产': '固定資産',
+    '培训管理': '研修管理',
+    '学术活动': '学術イベント',
+    '学术营销': '学術マーケティング',
+    '工单修改': '作業指図の修正',
+    '工单创建': '作業指図の登録',
+    '工单导出': '作業指図の出力',
+    '工单查询': '作業指図の検索',
+    '库位创建': 'ロケーションの登録',
+    '库位删除': 'ロケーションの削除',
+    '库位导出': 'ロケーションの出力',
+    '库位更新': 'ロケーションの更新',
+    '库位查询': 'ロケーションの検索',
+    '库位管理': 'ロケーション管理',
+    '开票申请': '請求書発行申請',
+    '总账分录': '総勘定元帳仕訳',
+    '成本中心': 'コストセンター',
+    '执行结转': '繰越処理の実行',
+    '批次创建': 'ロットの登録',
+    '批次删除': 'ロットの削除',
+    '批次导出': 'ロットの出力',
+    '批次更新': 'ロットの更新',
+    '批次查询': 'ロットの検索',
+    '报表查询': '帳票の検索',
+    '拉取流水': '明細の取込',
+    '招聘管理': '採用管理',
+    '提成明细': 'コミッション明細',
+    '提成规则': 'コミッションルール',
+    '期初余额': '期首残高',
+    '期末结转': '期末繰越',
+    '期间创建': '会計期間の登録',
+    '期间删除': '会計期間の削除',
+    '期间更新': '会計期間の更新',
+    '期间查询': '会計期間の検索',
+    '检验模板': '検査テンプレート',
+    '汇率创建': '為替レートの登録',
+    '汇率删除': '為替レートの削除',
+    '汇率更新': '為替レートの更新',
+    '汇率查询': '為替レートの検索',
+    '汇率管理': '為替レート',
+    '流水查询': '入出金明細の検索',
+    '渠道创建': 'チャネルの登録',
+    '渠道删除': 'チャネルの削除',
+    '渠道更新': 'チャネルの更新',
+    '渠道查询': 'チャネルの検索',
+    '渠道管理': 'チャネル管理',
+    '生产工单': '製造作業指図',
+    '生产管理': '生産管理',
+    '用印管理': '捺印管理',
+    '电子签章': '電子署名',
+    '科目创建': '科目の登録',
+    '科目删除': '科目の削除',
+    '科目更新': '科目の更新',
+    '科目查询': '科目の検索',
+    '税率创建': '税率の登録',
+    '税率删除': '税率の削除',
+    '税率更新': '税率の更新',
+    '税率查询': '税率の検索',
+    '税率模板': '税率テンプレート',
+    '签收确认': '受領確認',
+    '结转查询': '繰越の検索',
+    '绩效方案': '人事評価制度',
+    '绩效评分': '人事評価',
+    '维度创建': '次元の登録',
+    '维度删除': '次元の削除',
+    '维度更新': '次元の更新',
+    '维度查询': '次元の検索',
+    '薪酬管理': '給与管理',
+    '记账凭证': '会計伝票',
+    '证照管理': '証明書管理',
+    '财务报表': '財務諸表',
+    '财务配置': '財務設定',
+    '账簿创建': '帳簿の登録',
+    '账簿删除': '帳簿の削除',
+    '账簿更新': '帳簿の更新',
+    '账簿查询': '帳簿の検索',
+    '质检管理': '品質検査',
+    '质量投诉': '品質クレーム',
+    '费用报销': '経費精算',
+    '转账创建': '振込の登録',
+    '转账删除': '振込の削除',
+    '转账指令': '振込指示',
+    '转账提交': '振込の送信',
+    '转账更新': '振込の更新',
+    '转账查询': '振込の検索',
+    '返利政策': 'リベートポリシー',
+    '返利核算': 'リベート精算',
+    '银企对账': '銀行照合',
+    '银企直连': '銀企ダイレクト',
+    '银行流水': '銀行明細',
+    '银行渠道': '銀行チャネル',
+    '银行账户': '銀行口座',
+    '销售目标': '販売目標',
+    '项目报备': '案件登録',
+    '预算创建': '予算の登録',
+    '预算删除': '予算の削除',
+    '预算审批': '予算の承認',
+    '预算更新': '予算の更新',
+    '预算查询': '予算の検索',
+    '预算管理': '予算管理',
+    '领料修改': '払出の修正',
+    '领料出库': '払出',
+    '领料创建': '払出の登録',
+    '领料导出': '払出の出力',
+    '领料查询': '払出の検索',
+    'BOM修改': 'BOM修正',
+    'BOM创建': 'BOM登録',
+    'BOM删除': 'BOM削除',
+    'BOM导出': 'BOM出力',
+    'BOM查询': 'BOM検索',
+    'UDI追溯': 'UDIトレーサビリティ',
+    '合规与追溯': 'コンプライアンス・トレーサビリティ',
+    '注册证创建': '登録証の登録',
+    '注册证删除': '登録証の削除',
+    '注册证导出': '登録証の出力',
+    '注册证更新': '登録証の更新',
+    '注册证查询': '登録証の検索',
+    '注册证管理': '登録証',
+    '经销商创建': 'ディーラーの登録',
+    '经销商删除': 'ディーラーの削除',
+    '经销商导出': 'ディーラーの出力',
+    '经销商更新': 'ディーラーの更新',
+    '经销商查询': 'ディーラーの検索',
+    '经销商管理': 'ディーラー管理',
+    '经销商资质': 'ディーラー資格',
+    '试戴片创建': '試着レンズの登録',
+    '试戴片删除': '試着レンズの削除',
+    '试戴片更新': '試着レンズの更新',
+    '试戴片查询': '試着レンズの検索',
+    '试戴片管理': '試着レンズ',
+    '不良事件创建': '有害事象の登録',
+    '不良事件删除': '有害事象の削除',
+    '不良事件导出': '有害事象の出力',
+    '不良事件更新': '有害事象の更新',
+    '不良事件查询': '有害事象の検索',
+    '产品召回创建': '製品リコール登録',
+    '产品召回删除': '製品リコール削除',
+    '产品召回更新': '製品リコール更新',
+    '产品召回查询': '製品リコール検索',
+    '产品批次管理': 'ロット管理',
+    '付款申请创建': '支払申請の登録',
+    '付款申请删除': '支払申請の削除',
+    '付款申请更新': '支払申請の更新',
+    '付款申请查询': '支払申請の検索',
+    '价格政策创建': '価格ポリシー登録',
+    '价格政策删除': '価格ポリシー削除',
+    '价格政策导出': '価格ポリシー出力',
+    '价格政策更新': '価格ポリシー更新',
+    '价格政策查询': '価格ポリシー検索',
+    '医师培训创建': '医師研修の登録',
+    '医师培训删除': '医師研修の削除',
+    '医师培训更新': '医師研修の更新',
+    '医师培训查询': '医師研修の検索',
+    '员工异动创建': '人事異動の登録',
+    '员工异动删除': '人事異動の削除',
+    '员工异动更新': '人事異動の更新',
+    '员工异动查询': '人事異動の検索',
+    '员工档案创建': '従業員ファイルの登録',
+    '员工档案删除': '従業員ファイルの削除',
+    '员工档案更新': '従業員ファイルの更新',
+    '员工档案查询': '従業員ファイルの検索',
+    '固定资产创建': '固定資産の登録',
+    '固定资产删除': '固定資産の削除',
+    '固定资产更新': '固定資産の更新',
+    '固定资产查询': '固定資産の検索',
+    '培训管理创建': '研修の登録',
+    '培训管理删除': '研修の削除',
+    '培训管理更新': '研修の更新',
+    '培训管理查询': '研修の検索',
+    '学术活动创建': '学術イベントの登録',
+    '学术活动删除': '学術イベントの削除',
+    '学术活动更新': '学術イベントの更新',
+    '学术活动查询': '学術イベントの検索',
+    '客户科室创建': '診療科の登録',
+    '客户科室删除': '診療科の削除',
+    '客户科室更新': '診療科の更新',
+    '客户科室查询': '診療科の検索',
+    '客户科室管理': '診療科',
+    '开票申请创建': '請求書発行申請の登録',
+    '开票申请删除': '請求書発行申請の削除',
+    '开票申请更新': '請求書発行申請の更新',
+    '开票申请查询': '請求書発行申請の検索',
+    '成本中心创建': 'コストセンターの登録',
+    '成本中心删除': 'コストセンターの削除',
+    '成本中心更新': 'コストセンターの更新',
+    '成本中心查询': 'コストセンターの検索',
+    '招聘管理创建': '採用の登録',
+    '招聘管理删除': '採用の削除',
+    '招聘管理更新': '採用の更新',
+    '招聘管理查询': '採用の検索',
+    '提成明细创建': 'コミッション明細の登録',
+    '提成明细删除': 'コミッション明細の削除',
+    '提成明细更新': 'コミッション明細の更新',
+    '提成明细查询': 'コミッション明細の検索',
+    '提成规则创建': 'コミッションルールの登録',
+    '提成规则删除': 'コミッションルールの削除',
+    '提成规则更新': 'コミッションルールの更新',
+    '提成规则查询': 'コミッションルールの検索',
+    '期初余额导入': '期首残高の取込',
+    '期初余额查询': '期首残高の検索',
+    '用印管理创建': '捺印申請の登録',
+    '用印管理删除': '捺印申請の削除',
+    '用印管理更新': '捺印申請の更新',
+    '用印管理查询': '捺印申請の検索',
+    '电子签章创建': '電子署名の登録',
+    '电子签章删除': '電子署名の削除',
+    '电子签章撤回': '電子署名の取り下げ',
+    '电子签章更新': '電子署名の更新',
+    '电子签章查询': '電子署名の検索',
+    '电子签章签署': '電子署名の締結',
+    '竞品动态创建': '競合動向の登録',
+    '竞品动态删除': '競合動向の削除',
+    '竞品动态更新': '競合動向の更新',
+    '竞品动态查询': '競合動向の検索',
+    '竞品动态管理': '競合動向',
+    '签收确认创建': '受領確認の登録',
+    '签收确认删除': '受領確認の削除',
+    '签收确认更新': '受領確認の更新',
+    '签收确认查询': '受領確認の検索',
+    '绩效方案创建': '人事評価制度の登録',
+    '绩效方案删除': '人事評価制度の削除',
+    '绩效方案更新': '人事評価制度の更新',
+    '绩效方案查询': '人事評価制度の検索',
+    '绩效评分创建': '人事評価の登録',
+    '绩效评分删除': '人事評価の削除',
+    '绩效评分更新': '人事評価の更新',
+    '绩效评分查询': '人事評価の検索',
+    '薪酬管理创建': '給与の登録',
+    '薪酬管理删除': '給与の削除',
+    '薪酬管理更新': '給与の更新',
+    '薪酬管理查询': '給与の検索',
+    '证照管理创建': '証明書の登録',
+    '证照管理删除': '証明書の削除',
+    '证照管理更新': '証明書の更新',
+    '证照管理查询': '証明書の検索',
+    '质量投诉创建': '品質クレームの登録',
+    '质量投诉删除': '品質クレームの削除',
+    '质量投诉更新': '品質クレームの更新',
+    '质量投诉查询': '品質クレームの検索',
+    '费用报销创建': '経費精算の登録',
+    '费用报销删除': '経費精算の削除',
+    '费用报销更新': '経費精算の更新',
+    '费用报销查询': '経費精算の検索',
+    '返利政策创建': 'リベートポリシーの登録',
+    '返利政策删除': 'リベートポリシーの削除',
+    '返利政策更新': 'リベートポリシーの更新',
+    '返利政策查询': 'リベートポリシーの検索',
+    '返利核算创建': 'リベート精算の登録',
+    '返利核算删除': 'リベート精算の削除',
+    '返利核算更新': 'リベート精算の更新',
+    '返利核算查询': 'リベート精算の検索',
+    '银行账户创建': '銀行口座の登録',
+    '银行账户删除': '銀行口座の削除',
+    '银行账户更新': '銀行口座の更新',
+    '银行账户查询': '銀行口座の検索',
+    '销售目标创建': '販売目標の登録',
+    '销售目标删除': '販売目標の削除',
+    '销售目标更新': '販売目標の更新',
+    '销售目标查询': '販売目標の検索',
+    '项目报备创建': '新規案件登録',
+    '项目报备删除': '案件登録の削除',
+    '项目报备导出': '案件登録の出力',
+    '项目报备更新': '案件登録の更新',
+    '项目报备查询': '案件登録の検索',
+    'BOM物料清单': 'BOM',
+    'UDI追溯创建': 'UDIトレース登録',
+    'UDI追溯删除': 'UDIトレース削除',
+    'UDI追溯导出': 'UDIトレース出力',
+    'UDI追溯更新': 'UDIトレース更新',
+    'UDI追溯查询': 'UDIトレース検索',
+    '医师KOL创建': '医師KOLの登録',
+    '医师KOL删除': '医師KOLの削除',
+    '医师KOL更新': '医師KOLの更新',
+    '医师KOL查询': '医師KOLの検索',
+    '医师KOL管理': '医師KOL',
+    '经销商资质创建': 'ディーラー資格の登録',
+    '经销商资质删除': 'ディーラー資格の削除',
+    '经销商资质导出': 'ディーラー資格の出力',
+    '经销商资质更新': 'ディーラー資格の更新',
+    '经销商资质查询': 'ディーラー資格の検索',
+  },
+  // </gen:backend-menu>
   analysis: {
     newUser: '新規ユーザー',
     unreadInformation: '未読情報',
@@ -516,6 +832,10 @@ export default {
       fileShare: 'ファイル共有',
       agreement: '利用規約',
       initAttendance: '勤怠初期化',
+      initOaAdmin: 'OA行政初期化',
+      initHr: '人事初期化',
+      initCrmCompliance: 'CRM合規初期化',
+      initErpOperation: 'ERP運営初期化',
       formEditor: 'フォームエディタ',
       processDefinition: 'プロセス定義',
       processDetail: 'プロセス詳細',
@@ -1592,6 +1912,50 @@ export default {
         sales: '営業実績'
       }
     },
+    init: {
+      execResult: '実行結果',
+      goForm: 'フォーム管理へ',
+      goModel: 'モデル管理へ',
+      loginRequired: '先にログインしてください',
+      loginRequiredAsManager:
+        '先にログインしてください。初期化には現在のユーザーをプロセス管理者として使用します。',
+      initFailed: '初期化に失敗しました',
+      hr: {
+        title: 'HR人事承認フローの初期化',
+        description:
+          '「HR人事承認」カテゴリ、フォーム（異動／採用／給与確認）および対応する BPMN モデルを作成し公開します。',
+        initButton: 'HR人事フローを初期化',
+        success: 'HR人事フローの初期化が完了しました'
+      },
+      oaAdmin: {
+        title: 'OA行政承認フローの初期化',
+        description:
+          '「OA行政承認」カテゴリ、フォーム（支払申請／押印申請）および対応する BPMN モデルを作成し公開します。BPM API に接続できることを確認してください。',
+        initButton: 'OA行政フローを初期化',
+        success: 'OA行政フローの初期化が完了しました'
+      },
+      crmCompliance: {
+        title: 'CRMコンプライアンス承認フローの初期化',
+        description:
+          '「CRMコンプライアンス」カテゴリ、フォーム（有害事象／案件届出／リコール）および対応する BPMN モデルを作成し公開します。',
+        initButton: 'CRMコンプライアンスフローを初期化',
+        success: 'CRMコンプライアンスフローの初期化が完了しました'
+      },
+      erpOperation: {
+        title: 'ERP運用承認フローの初期化',
+        description:
+          '「ERP運用承認」カテゴリ、フォーム（請求書申請／品質検査承認）および対応する BPMN モデルを作成し公開します。',
+        initButton: 'ERP運用フローを初期化',
+        success: 'ERP運用フローの初期化が完了しました'
+      },
+      attendance: {
+        title: '勤怠承認フローの初期化',
+        description:
+          '「勤怠申請」カテゴリ、5種類のフォーム（休暇／出張／残業／打刻修正／外出）および対応する BPMN モデルを作成し公開します。BPM API に接続できることを確認してください。',
+        initButton: '勤怠フローを初期化',
+        success: '勤怠フローの初期化が完了しました'
+      }
+    },
     processInstance: {
       namePlaceholder: 'プロセス名を入力してください',
       categoryPlaceholder: 'プロセスカテゴリを選択してください',
@@ -2477,6 +2841,314 @@ export default {
           brandRequired: '端末ブランドは必須です'
         }
       }
+    },
+    /** Employee (system HR) */
+    employee: {
+      name: '氏名',
+      namePlaceholder: '氏名を入力してください',
+      employeeNo: '社員番号',
+      employeeNoPlaceholder: '社員番号を入力してください',
+      employeeType: '雇用区分',
+      gender: '性別',
+      male: '男性',
+      female: '女性',
+      education: '学歴',
+      dept: '部門',
+      mobile: '携帯電話',
+      entryDate: '入社日',
+      contractEndDate: '契約終了日',
+      jobLevel: '職級',
+      status: '状態',
+      statusActive: '在籍',
+      statusLeft: '退職',
+      idCard: '身分証番号',
+      idCardPlaceholder: '身分証番号を入力してください',
+      birthDate: '生年月日',
+      regularizationDate: '本採用日',
+      contractStartDate: '契約開始日',
+      contractEndDateLabel: '契約終了日',
+      leaveDate: '退職日',
+      emergencyContact: '緊急連絡先',
+      emergencyMobile: '緊急連絡先電話',
+      userId: 'ユーザーID',
+      educationHighSchool: '高校',
+      educationCollege: '専門・短大',
+      educationBachelor: '大学',
+      educationMaster: '大学院（修士）',
+      educationDoctor: '大学院（博士）',
+      typeFormal: '正社員',
+      typeProbation: '試用期間',
+      typeIntern: 'インターン',
+      typeOutsource: '業務委託',
+      form: {
+        createTitle: '社員台帳を作成',
+        editTitle: '社員台帳を編集',
+        userIdRequired: '関連ユーザーは必須です',
+        employeeNoRequired: '社員番号は必須です',
+        nameRequired: '氏名は必須です'
+      },
+      userSearchPlaceholder: '氏名・ログイン名・携帯番号で検索'
+    },
+    /** Salary */
+    salary: {
+      salaryMonth: '給与月',
+      salaryMonthPlaceholder: '例：2026-03',
+      dept: '部門',
+      deptPlaceholder: '部門を選択してください',
+      totalEmployees: '対象人数',
+      totalGross: '支給額合計',
+      totalDeduction: '控除合計',
+      totalNet: '手取り合計',
+      totalCompanyCost: '会社負担',
+      totalCompanyCostLabel: '会社負担合計',
+      statusCalculating: '計算中',
+      statusPendingReview: '審査待ち',
+      statusReviewed: '審査済み',
+      statusPaid: '支給済み',
+      selectPlaceholder: '選択してください',
+      noData: 'データがありません',
+      tabStructure: '給与構成',
+      tabInsurance: '社会保険・住宅公積金',
+      tabEmployeeSalary: '社員給与',
+      tabRecord: '給与支給記録',
+      form: {
+        createTitle: '月次給与を作成',
+        editTitle: '月次給与を編集',
+        salaryMonthRequired: '給与月は必須です'
+      },
+      structure: {
+        name: '給与項目名',
+        namePlaceholder: '給与項目名を入力してください',
+        structureName: '構成名',
+        structureNamePlaceholder: '入力してください',
+        statusEnabled: '有効',
+        statusDisabled: '無効',
+        createTitle: '給与構成を作成',
+        editTitle: '給与構成を編集',
+        nameRequired: '構成名は必須です',
+        schemePlaceholder: '例：標準給与構成',
+        applyPost: '適用職位',
+        applyPostPlaceholder: 'JSON形式 例：[1,2,3]'
+      },
+      insurance: {
+        name: 'プラン名',
+        namePlaceholder: 'プラン名を入力してください',
+        city: '加入都市',
+        cityPlaceholder: '入力してください',
+        statusEnabled: '有効',
+        statusDisabled: '無効',
+        pensionRate: '年金（会社／個人）',
+        medicalRate: '医療（会社／個人）',
+        pensionCompanyRate: '年金・会社負担率',
+        pensionPersonalRate: '年金・個人負担率',
+        medicalCompanyRate: '医療・会社負担率',
+        medicalPersonalRate: '医療・個人負担率',
+        unemploymentCompanyRate: '失業保険・会社負担率',
+        unemploymentPersonalRate: '失業保険・個人負担率',
+        injuryCompanyRate: '労災・会社負担率',
+        maternityCompanyRate: '出産・会社負担率',
+        housingFundCompanyRate: '住宅公積金・会社負担率',
+        housingFundPersonalRate: '住宅公積金・個人負担率',
+        baseMin: '標準報酬月額 下限',
+        baseMax: '標準報酬月額 上限',
+        createTitle: '社会保険プランを作成',
+        editTitle: '社会保険プランを編集',
+        nameRequired: 'プラン名は必須です',
+        cityRequired: '加入都市は必須です',
+        schemePlaceholder: '例：上海社会保険プラン',
+        cityExamplePlaceholder: '例：上海'
+      },
+      employeeSalary: {
+        employee: '社員',
+        employeeArchiveIdColumn: '社員台帳ID',
+        employeeSearchShortPlaceholder: '氏名で検索',
+        employeeSearchCombinedPlaceholder: '氏名または社員番号で検索',
+        structure: '給与構成',
+        structureSearchPlaceholder: '構成名で検索',
+        insuranceScheme: '社会保険プラン',
+        schemeSearchPlaceholder: 'プラン名または都市で検索',
+        employeeName: '氏名',
+        employeeNamePlaceholder: '氏名を入力してください',
+        employeeId: '社員ID',
+        employeeIdPlaceholder: '社員ID',
+        structureId: '給与構成ID',
+        insuranceSchemeId: '社会保険プランID',
+        effectiveDate: '適用日',
+        baseSalary: '基本給',
+        postSalary: '職務給',
+        performanceSalary: '業績給（基準）',
+        insuranceBase: '社保基準額',
+        housingFundBase: '公積金基準額',
+        socialInsuranceBase: '社会保険拠出基準',
+        housingFundPayBase: '住宅公積金拠出基準',
+        bankName: '給与振込銀行',
+        bankAccount: '口座番号',
+        createTitle: '社員給与を作成',
+        editTitle: '社員給与を編集',
+        employeeIdRequired: '社員IDは必須です',
+        employeeRequired: '社員を選択してください'
+      }
+    },
+    /** Recruitment */
+    recruitment: {
+      positionName: '職位名',
+      positionNamePlaceholder: '職位名を入力してください',
+      dept: '部門',
+      deptPlaceholder: '部門を選択してください',
+      count: '採用人数',
+      requirements: '要件',
+      deadline: '締切日',
+      statusDraft: '下書き',
+      statusApproving: '承認中',
+      statusRecruiting: '募集中',
+      statusCompleted: '完了',
+      selectPlaceholder: '選択してください',
+      inputPlaceholder: '入力してください',
+      form: {
+        createTitle: '採用ニーズを作成',
+        editTitle: '採用ニーズを編集',
+        positionNameRequired: '職位名は必須です',
+        countRequired: '採用人数は必須です',
+        deptRequired: '部門は必須です',
+        recruiter: '採用担当',
+        recruiterPlaceholder: '採用担当を選択してください',
+        recruiterSelectPlaceholder: '氏名・ログイン名・携帯で検索'
+      },
+      submitAudit: '承認申請',
+      submitAuditConfirm: '承認申請を送信しますか？',
+      submitAuditSuccess: '送信しました',
+      statusFilterPlaceholder: '状態を選択してください'
+    },
+    /** Training */
+    training: {
+      name: '研修名',
+      namePlaceholder: '研修名を入力してください',
+      targetAudience: '対象者',
+      targetAudiencePlaceholder: '対象者を入力してください',
+      startDate: '開始日',
+      endDate: '終了日',
+      statusPlanning: '計画中',
+      statusOngoing: '実施中',
+      statusCompleted: '完了',
+      statusCancelled: '中止',
+      selectPlaceholder: '選択してください',
+      remarkPlaceholder: '備考を入力してください',
+      form: {
+        createTitle: '研修計画を作成',
+        editTitle: '研修計画を編集',
+        nameRequired: '研修名は必須です',
+        startDateRequired: '開始日は必須です'
+      },
+      statusFilterPlaceholder: '状態を選択してください'
+    },
+    /** Performance */
+    performance: {
+      schemeName: '制度名',
+      schemeNamePlaceholder: '入力してください',
+      periodType: '評価周期',
+      periodMonthly: '月次',
+      periodQuarterly: '四半期',
+      periodSemiAnnual: '半期',
+      periodAnnual: '年次',
+      statusDraft: '下書き',
+      statusEnabled: '有効',
+      statusDisabled: '無効',
+      applyPost: '適用職位',
+      applyPostPlaceholder: 'JSON形式 例：[1,2,3]',
+      score: {
+        employeeName: '氏名',
+        employeeNamePlaceholder: '入力してください',
+        period: '期間',
+        employee: '被評価者',
+        employeeIdPlaceholder: '氏名・ログイン名・携帯で検索',
+        periodValuePlaceholder: '例：2026-Q1',
+        totalScore: '総合スコア',
+        grade: '等級',
+        selfComment: '自己評価コメント',
+        managerComment: '上長コメント',
+        statusSelfEval: '自己評価待ち',
+        statusManagerEval: '上長評価待ち',
+        statusHrConfirm: '人事確認待ち',
+        statusCompleted: '完了',
+        schemeId: '制度ID',
+        employeeId: '被評価者ID',
+        selectPlaceholder: '選択してください',
+        createTitle: '評価結果を作成',
+        editTitle: '評価結果を編集',
+        schemeRequired: '制度は必須です',
+        employeeRequired: '被評価者は必須です',
+        periodRequired: '期間は必須です'
+      },
+      form: {
+        createTitle: '評価制度を作成',
+        editTitle: '評価制度を編集',
+        nameRequired: '制度名は必須です',
+        periodTypeRequired: '評価周期は必須です',
+        schemePlaceholder: '例：2026年営業評価制度',
+        selectPlaceholder: '選択してください'
+      }
+    },
+    /** Employee transfer */
+    transfer: {
+      employeeName: '氏名',
+      employeeNamePlaceholder: '入力してください',
+      transferType: '異動種別',
+      typePromotion: '昇格',
+      typeDemotion: '降格',
+      typeDeptTransfer: '部門異動',
+      typePositionChange: '職位調整',
+      selectPlaceholder: '選択してください',
+      transferTypePlaceholder: '異動種別を選択してください',
+      id: 'ID',
+      employeeId: '社員ID',
+      employeeIdPlaceholder: '社員ID',
+      effectiveDate: '発効日',
+      effectiveDatePlaceholder: '日付を選択',
+      oldDeptId: '元部門',
+      newDeptId: '新部門',
+      oldPostId: '元職位ID',
+      newPostId: '新職位ID',
+      oldJobLevel: '元職級',
+      newJobLevel: '新職級',
+      oldSalary: '元給与',
+      newSalary: '新給与',
+      reason: '異動理由',
+      reasonPlaceholder: '異動理由を入力してください',
+      attachment: '添付',
+      attachmentPlaceholder: '添付URL',
+      statusDraft: '下書き',
+      statusApproving: '承認中',
+      statusEffective: '発効済み',
+      statusRejected: '差戻し',
+      createBtn: '異動を作成',
+      detail: '詳細',
+      effect: '発効',
+      effectConfirm: 'この異動を発効しますか？社員台帳が自動更新されます。',
+      effectSuccess: '発効しました',
+      typeTransfer: '職位異動',
+      typeSalaryAdjust: '給与調整',
+      typeRegularize: '本採用',
+      typeResign: '退職',
+      oldDeptIdLabel: '元部門ID',
+      newDeptIdLabel: '新部門ID',
+      employeeSelectPlaceholder: '社員を選択してください',
+      oldPost: '元職位',
+      newPost: '新職位',
+      submitForApproval: '承認申請',
+      submitForApprovalConfirm: '承認申請を送信しますか？',
+      submitForApprovalSuccess: '送信しました',
+      deleteSuccess: '削除しました',
+      employeeArchiveSearchPlaceholder: '氏名で社員台帳を検索',
+      form: {
+        createTitle: '社員異動を作成',
+        editTitle: '社員異動を編集',
+        detailTitle: '社員異動の詳細',
+        employeeIdRequired: '社員IDを入力してください',
+        employeeRequired: '社員を選択してください',
+        transferTypeRequired: '異動種別を選択してください',
+        effectiveDateRequired: '発効日を選択してください',
+        reasonRequired: '異動理由を入力してください'
+      }
     }
   },
   dataease: {
@@ -2652,6 +3324,595 @@ export default {
   },
   /** ERP module */
   erp: {
+    /** 請求書発行申請（开票申请）— 日语环境避免回落到英文 en 造成英日混杂 */
+    invoiceApply: {
+      applyNo: '申請番号',
+      applyNoPlaceholder: '申請番号を入力',
+      applyType: '申請区分',
+      applyTypePlaceholder: '申請区分を選択',
+      typeSalesInvoice: '売上請求（銷項）',
+      typeInputCertification: '仕入控除（進項）',
+      invoiceTitle: '請求書宛名',
+      invoiceTitlePlaceholder: '請求書宛名を入力',
+      taxNo: '税務登録番号',
+      taxNoPlaceholder: '税務登録番号を入力',
+      applyAmount: '申請金額',
+      applyDate: '申請日',
+      applyDatePlaceholder: '日付を選択',
+      statusPending: '承認待ち',
+      statusApproved: '承認済',
+      statusRejected: '差戻し',
+      detail: '詳細',
+      submit: '承認に提出',
+      approve: '承認',
+      reject: '却下',
+      confirmApprove: 'この請求書発行申請を承認しますか？',
+      confirmReject: 'この請求書発行申請を却下しますか？',
+      approveSuccess: '承認しました',
+      rejectSuccess: '却下しました',
+      confirmSubmit: '承認フローに提出しますか？',
+      submitSuccess: '提出しました',
+      createTitle: '請求書発行申請の新規',
+      editTitle: '請求書発行申請の編集',
+      detailTitle: '請求書発行申請の詳細',
+      confirm: '確定',
+      cancel: 'キャンセル',
+      form: {
+        applyTypeRequired: '申請区分を選択してください',
+        invoiceTitleRequired: '請求書宛名を入力してください',
+        applyAmountRequired: '申請金額を入力してください'
+      }
+    },
+    ui: {
+      "finance": {
+        "account": {
+          "account": {
+            "lblaa718a": "コーディング",
+            "lbl5b527c": "コードを入力してください",
+            "lblaf8d69": "選別",
+            "lbl8da12e": "並べ替えを入力してください"
+          }
+        },
+        "bankaccount": {
+          "bankAccount": {
+            "lblf7efb3": "銀行チャネル",
+            "lbl1c4814": "銀行チャネルを選択してください",
+            "lbl1d989e": "口座番号",
+            "lblb3ef49": "銀行口座番号を入力してください",
+            "lblc0ebb4": "アカウント名",
+            "lblbf7a02": "アカウント名を入力してください",
+            "lbl4eb40c": "口座開設銀行",
+            "lbl14e344": "口座開設銀行名を入力してください",
+            "lbl7b1a0a": "支店名",
+            "lbldcb478": "支店名を入力してください",
+            "lblb5e100": "通貨",
+            "cNY": "CNYなどの通貨を入力してください",
+            "lbl99920c": "関連アカウント",
+            "lbl827afa": "関連する会計アカウントを選択してください"
+          },
+          "list": {
+            "lbl4a0b69": "関連チャンネル"
+          }
+        },
+        "bankchannel": {
+          "bankChannel": {
+            "lbl7a8bf1": "銀行コード",
+            "iCBCCMB": "例: ICBC、CMB",
+            "lbl8057d2": "銀行名",
+            "lblfe3a49": "例: 中国工商銀行",
+            "lbl2502bb": "販売者番号",
+            "lbl59305f": "銀行-企業直結加盟店番号",
+            "aPI": "APIアドレス",
+            "httpsApiBankComV1": "例: https://api.bank.com/v1",
+            "aPIKey": "APIキーを入力してください",
+            "aPISecret": "API シークレットを入力してください"
+          },
+          "list": {
+            "lbl9f1b14": "銀行名を入力してください"
+          }
+        },
+        "bankstatement": {
+          "list": {
+            "lble590b2": "銀行口座",
+            "lblc49ba8": "銀行口座を選択してください",
+            "lbla5c3f5": "調整状況",
+            "lbl14a855": "和解していない",
+            "lbl62aba5": "和解した",
+            "lblfa907c": "取引日",
+            "lblda9e78": "流水を引く",
+            "lblbfe2e2": "自動調整",
+            "lbl320ec5": "合計トランザクション数",
+            "lbld6aaae": "所得金額",
+            "lbl3a1ccb": "支出金額",
+            "lblf44a9c": "未照合取引の数",
+            "lbl3c40c9": "額",
+            "lbla9d92a": "収支",
+            "lblb7663c": "相手のアカウント名",
+            "lbl893e61": "相手のアカウント",
+            "lblc8f25a": "使用",
+            "lbl2f0f70": "銀行のシリアル番号",
+            "lbl3a4510": "手動調整",
+            "lble98b1c": "調整のキャンセル",
+            "lbl6f84d5": "銀行取引明細書をプルする",
+            "lblf29c30": "日付範囲",
+            "lblc93172": "バウチャーの種類",
+            "lblbf2232": "バウチャーの種類を選択してください",
+            "lblbaf480": "支払い命令",
+            "lbl115bfe": "回収票",
+            "lblc6da44": "伝票書類",
+            "lble55d50": "右側のボタンをクリックして払込票または徴収票を選択してください"
+          }
+        },
+        "banktransfer": {
+          "bankTransfer": {
+            "lbl67df43": "支払い口座",
+            "lblbd6373": "お支払いアカウントを選択してください",
+            "lblaa14a2": "転送詳細",
+            "lbl6c2544": "受取人の追加",
+            "lbld432c9": "支払い口座番号",
+            "lbl7aeff3": "受取人",
+            "lblee5301": "受取銀行"
+          },
+          "list": {
+            "lbldac67e": "シリアルナンバー",
+            "lblf57ffc": "番号を入力してください",
+            "lbl9fd407": "提出予定",
+            "lbl57899b": "提出済み",
+            "lbl1a5d11": "成功",
+            "lbl8068bb": "失敗",
+            "lbl68a11b": "一時金",
+            "lbl940fc0": "ペンの数",
+            "lblfd6487": "提出時間",
+            "lbl68e755": "失敗の理由",
+            "lblc97ae2": "提出する",
+            "lblf07a2c": "ステータスを更新する"
+          }
+        },
+        "budget": {
+          "budget": {
+            "lblcf8a4d": "予算名",
+            "lbl664f3d": "予算名を入力してください",
+            "lbleb5d71": "会計年度",
+            "lblbad322": "会計年度を選択してください",
+            "lbl7a3c49": "会計口座",
+            "lbleb61ae": "会計アカウントを選択してください",
+            "lbl04047b": "コストセンター",
+            "lbl7386a8": "コストセンターを選択してください",
+            "lbl5e3742": "使用量",
+            "lbl726771": "残量"
+          },
+          "list": {
+            "lbl6818c0": "下書き",
+            "lbld0fcd0": "承認された",
+            "lbl2f90d1": "使用率",
+            "lblee1e68": "詳細",
+            "lbl0cb75d": "承認",
+            "lbl781468": "断る"
+          }
+        },
+        "chartofaccount": {
+          "chartOfAccount": {
+            "lblcdf047": "高度な科目",
+            "lblde7af8": "上位の件名を選択してください (ルート件名は空白のままにしてください)",
+            "lblc6b476": "件名コード",
+            "lbla3679d": "件名コード (1001 など) を入力してください",
+            "lbl56c6f5": "件名名",
+            "lbl94bc83": "件名を入力してください",
+            "lbl1cb23c": "ルートタイプ",
+            "lbl02c934": "ルートタイプを選択してください",
+            "lbld96fb2": "資産",
+            "lbl24d6df": "負債",
+            "lbl427e5c": "一般",
+            "lblc786f5": "権利と利益",
+            "lblb098e2": "料金",
+            "lble75ab1": "利益と損失",
+            "lbla435f1": "バランス方向",
+            "lblcd2dd6": "アカウントグループかどうか"
+          },
+          "list": {
+            "lbl9e6045": "件名コードを入力してください",
+            "lbl4d86fa": "展開/折りたたみ",
+            "lbl98c70a": "主題グループ",
+            "lblc12194": "サブアカウントを追加する"
+          }
+        },
+        "closing": {
+          "list": {
+            "lbl9f27e7": "会計期間",
+            "lblec1d8c": "会計期間を選択してください",
+            "lbl6eb59a": "実行期間終了時の繰り越し",
+            "lbl29f95a": "キャリーフォワード範囲",
+            "lblbc4c9b": "対象アカウント",
+            "lblfed290": "認証情報の生成",
+            "lblf08f39": "前提条件",
+            "closingResultSuccess": "クロージング結果.成功? 「キャリーオーバー成功」 : 「キャリーオーバー失敗」",
+            "lbl498c6b": "生成された認証情報を表示 >>"
+          }
+        },
+        "costcenter": {
+          "costCenter": {
+            "lbl747fd4": "優れたセンター",
+            "lblbb4307": "親コストセンターを選択してください"
+          }
+        },
+        "currency": {
+          "currency": {
+            "lblf61379": "ソース通貨",
+            "uSDEURJPY": "米ドル、ユーロ、日本円など",
+            "lbl0f1fe5": "対象通貨",
+            "cNY": "中国人民元など",
+            "lbla4bf2f": "為替レート",
+            "lbla9a1b0": "為替レートを入力してください",
+            "lbledffd6": "発効日を選択してください"
+          },
+          "list": {
+            "uSD": "米ドルなど"
+          }
+        },
+        "dimension": {
+          "dimension": {
+            "lblddd321": "次元名",
+            "lbl8fbaff": "例: プロジェクト、部門、製品ライン",
+            "lbl714dfb": "次元エンコード",
+            "projectDepartment": "例: プロジェクト、部門",
+            "lble55188": "非アクティブ化する"
+          },
+          "dimensionValue": {
+            "lbl8a4eb0": "値の名前",
+            "lblca2c40": "値の名前を入力してください",
+            "lbl2949d3": "値のエンコーディング",
+            "lbla68d17": "値コードを入力してください"
+          },
+          "list": {
+            "lbl8b374d": "新しい次元を追加する",
+            "lblc0f632": "寸法値管理",
+            "lbl3b9855": "新しい価値"
+          }
+        },
+        "financebook": {
+          "financeBook": {
+            "lbl0397d7": "帳簿名",
+            "lbl4450e3": "例：法定帳簿、管理帳簿",
+            "lbl54dc38": "説明する",
+            "lblf9fb8d": "アカウントの説明を入力してください"
+          }
+        },
+        "fiscalyear": {
+          "fiscalYear": {
+            "lbl9a124e": "今年の名前",
+            "fY2025": "年度名を入力してください (例: 2025 年度)",
+            "lblff912a": "開始日を選択してください",
+            "lbldaec99": "終了日を選択してください"
+          },
+          "list": {
+            "lblad0390": "年名を入力してください",
+            "lbl6bcb96": "時代名"
+          }
+        },
+        "glentry": {
+          "list": {
+            "lbl29a614": "対象者",
+            "lbl57c0b6": "件名を選択してください",
+            "lbl8b55f1": "お会計伝票",
+            "lbl6a4b6f": "銀行振込",
+            "lbl085d40": "投稿日",
+            "lbl21ae45": "伝票番号",
+            "lblc1b4e4": "まとめ",
+            "lblfd1c60": "借方金額",
+            "lbl9c9a9c": "クレジット金額"
+          }
+        },
+        "journal": {
+          "journalEntry": {
+            "lbl0d619f": "支払伝票",
+            "lbld8f190": "支払い伝票",
+            "lbl1c8148": "振替伝票",
+            "lbl110340": "デビットノート",
+            "lbl221228": "クレジットメモ",
+            "lblce5ed1": "請求日",
+            "lbl00c5f1": "請求日を選択してください",
+            "lbl4b70a9": "メーカー",
+            "lbl94e8f0": "生産者を選択してください",
+            "lbl9eefe6": "行を追加",
+            "lbl261378": "科目の選択",
+            "lblc63e1c": "借方合計",
+            "lbl4aac33": "合計クレジット",
+            "lblb67b44": "違い"
+          },
+          "list": {
+            "lbl7dd6bb": "バウチャー番号を入力してください",
+            "lblc292fc": "未レビュー",
+            "lbl8682dd": "レビュー済み",
+            "lbledce37": "一括削除",
+            "lbl8de62b": "査読者",
+            "lbl5e5a0d": "レビュー",
+            "lblcaca3b": "反検閲"
+          }
+        },
+        "opening": {
+          "list": {
+            "lbld489d4": "開始残高は、システムがオンラインになったときに過去の口座残高をインポートするために使用されます。インポート後、請求伝票が生成され、総勘定元帳に書き込まれます。借方の合計が貸方の合計と等しいことを確認してください。",
+            "lbl3ccd06": "アカウントの種類",
+            "lbl51d583": "期首残高のインポート"
+          }
+        },
+        "payment": {
+          "financePayment": {
+            "lbl3f87a0": "支払い注文番号",
+            "lbldb69d3": "支払い時間",
+            "lbl7e35d3": "支払い時期を選択してください",
+            "lbl9eb0f0": "サプライヤー",
+            "lble8d5df": "サプライヤーを選択してください",
+            "lblb17a0d": "財務スタッフ",
+            "lblc1297d": "財務担当者を選択してください",
+            "lblc0df82": "倉庫保管の購入と返品注文",
+            "lbl9ca08a": "決済口座を選択してください",
+            "lbl376e57": "支払総額",
+            "lblabdb4c": "割引額",
+            "lbl91dda6": "割引額を入力してください",
+            "lbldb1731": "実際の支払い"
+          },
+          "components": {
+            "financePaymentItem": {
+              "lbl919b68": "購入書類番号",
+              "lbl43584d": "支払額",
+              "lbl161fa6": "支払った金額",
+              "lbldf7a4f": "この支払い",
+              "lbl124d9d": "+ 購入領収書の追加",
+              "lblb930c3": "+ 購入返品フォームを追加"
+            }
+          },
+          "list": {
+            "lbl19f789": "反対承認"
+          }
+        },
+        "receipt": {
+          "financeReceipt": {
+            "lbl5bbe69": "支払い受付番号",
+            "lbl172efa": "収集時間",
+            "lblc2885b": "支払い時期を選択してください",
+            "lbld54167": "コレクションアカウント",
+            "lbl57f319": "総領収書",
+            "lblc569a7": "実際の支払い"
+          },
+          "components": {
+            "financeReceiptItem": {
+              "lbl3f142d": "販売伝票番号",
+              "lblf70a75": "このコレクション",
+              "lblbe99d8": "+ 販売発行注文を追加",
+              "lbldb020c": "+ 売上返品フォームを追加"
+            }
+          }
+        },
+        "report": {
+          "list": {
+            "lbl77f0b7": "有効期限",
+            "lblda81a6": "口座貸借対照表",
+            "lbl881cab": "デビット残高",
+            "lble01706": "クレジット金額",
+            "lbl55073e": "バランス",
+            "lbl531f32": "方向",
+            "lbld87823": "試算表",
+            "lbl611209": "期首残高",
+            "lbl8c59d9": "デビット",
+            "lbl0bf279": "貸し手",
+            "lbl1c3f65": "今期発生額",
+            "lbldcf3a7": "期末残高",
+            "lbl140686": "期末借方合計",
+            "lbldda2fe": "期間終了時の合計クレジット数",
+            "lblb3e0e5": "デビットとクレジットの残高",
+            "lbl9a32d1": "損益計算書",
+            "lbl0039bd": "当期の金額",
+            "lblc404d3": "営業利益合計",
+            "lblcaa1ee": "総運営費",
+            "lbl0170e3": "期間中の費用総額",
+            "lblf4d90a": "営業利益",
+            "lbl6f97ca": "総利益",
+            "lblb3a316": "純利益",
+            "lbl86e61d": "貸借対照表",
+            "lblba0cb6": "キャッシュフロー計算書",
+            "lbl6e6b89": "プロジェクト",
+            "lblf7c0d1": "現金純増額",
+            "lbl4c515c": "期首現金残高",
+            "lblc2e8dc": "期末現金残高",
+            "lbl753421": "売掛債権の経年劣化",
+            "lbl045f37": "0～30日",
+            "lbl2681dc": "31～60日",
+            "lblef1c87": "61～90日",
+            "lbl52710e": "90日以上",
+            "lbl4a7eee": "買掛金の老朽化"
+          }
+        },
+        "tax": {
+          "taxTemplate": {
+            "lbl11d06d": "テンプレート名",
+            "lblfca000": "例: VAT 13%",
+            "lbl476175": "税率（％）",
+            "lbl6f3546": "13 など",
+            "lbl6c7235": "タイプ",
+            "lbl7b7801": "タイプを選択してください",
+            "lblb7e2ce": "出来高税",
+            "lblf5544c": "仕入税",
+            "lbld2e6d9": "税金口座",
+            "lbl893fc0": "税金口座を選択してください"
+          },
+          "list": {
+            "lbl6ad493": "税率"
+          }
+        }
+      },
+      "purchase": {
+        "order": {
+          "components": {
+            "purchaseOrderItem": {
+              "lblb7aab1": "在庫あり",
+              "lblb48323": "商品単価",
+              "lbl9c680a": "税率（％）",
+              "lbl53ed62": "税",
+              "lbl6d440c": "税額の合計",
+              "lbl6a37cb": "+ 購入商品を追加"
+            }
+          }
+        },
+        "return": {
+          "components": {
+            "purchaseReturnRefundEnableList": {
+              "lbl4b46d2": "購入の返品を選択します (上映のみ返金可能)",
+              "lble7e484": "返品注文番号",
+              "lbl1d6895": "返品注文番号を入力してください",
+              "lbl3e81f0": "返却時間",
+              "lbl5856fa": "製品情報",
+              "lbl144b37": "返還予定額",
+              "lblb42850": "返金額",
+              "lble95a48": "返金されない金額"
+            }
+          }
+        }
+      },
+      "sale": {
+        "deliveryConfirmation": {
+          "list": {
+            "lblafbc1c": "署名待ち",
+            "lblb94d24": "署名済み",
+            "lblc93332": "受付注文番号",
+            "iD": "アウトバウンド注文ID",
+            "iD2": "顧客ID",
+            "lbl80f837": "署名方法",
+            "lbl5b951a": "受信者",
+            "lblb5ca59": "サインタイム",
+            "lbl213085": "アカウント期間日数",
+            "lble836eb": "受取可能日",
+            "lbl64fa71": "に代わって確認します",
+            "lbl0085e5": "領収書のリンクをコピーする",
+            "lbldfa6ab": "署名確認の詳細",
+            "lbl652e02": "受信者の電話番号",
+            "lblc1c66b": "署名トークン"
+          }
+        },
+        "productPrice": {
+          "productPrice": {
+            "lbl008509": "価格タイプ",
+            "lblb9169d": "工場出荷時の価格",
+            "lbl7a346d": "総コスト",
+            "lbl47ca96": "コストを節約",
+            "lbl16bba2": "市場価格",
+            "lbl1ad4a0": "病院直販価格",
+            "lbl512490": "予約価格"
+          }
+        }
+      },
+      "stock": {
+        "check": {
+          "stockCheck": {
+            "lblacef81": "在庫注文番号",
+            "lbl7e81ab": "在庫時間",
+            "lblc95dbe": "在庫時間を選択してください",
+            "lbl3316e6": "製品リストの棚卸しをする"
+          },
+          "components": {
+            "stockCheckItem": {
+              "lbl4dc8d1": "倉庫名",
+              "lbl48fa8a": "倉庫名を選択してください",
+              "lbl93538b": "本の在庫",
+              "lblff3ca2": "実際の在庫",
+              "lbl120521": "損益数量",
+              "lbl58fc55": "合計金額",
+              "lbl5b773c": "+ 在庫商品を追加"
+            }
+          },
+          "list": {
+            "lbl2ea6fa": "在庫注文番号を入力してください",
+            "lbl4e1c50": "倉庫",
+            "lbl3bbb84": "倉庫を選択してください",
+            "lbl49d551": "クリエイターを選択してください"
+          }
+        },
+        "in": {
+          "stockIn": {
+            "lbl7da274": "倉庫注文番号",
+            "lblec8713": "保管時間",
+            "lblfbdf62": "保存時間を選択してください",
+            "lblc542aa": "インバウンド商品一覧"
+          },
+          "components": {
+            "stockInItem": {
+              "lbla5a54c": "倉庫名",
+              "lblc00f82": "+ 倉庫製品を追加"
+            }
+          },
+          "list": {
+            "lblb35c13": "倉庫注文番号を入力してください"
+          }
+        },
+        "move": {
+          "stockMove": {
+            "lbl8d919c": "発送注文番号",
+            "lble1d7e7": "スケジュールの時間",
+            "lbl642e5e": "スケジュール時間を選択してください",
+            "lblc62f78": "スケジュール商品リスト"
+          },
+          "components": {
+            "stockMoveItem": {
+              "lbl066b1a": "倉庫の搬出",
+              "lblbc9d7b": "倉庫を転送することを選択してください",
+              "lbl64557f": "倉庫への移動",
+              "lblb4af14": "倉庫への転送を選択してください",
+              "lbl98c675": "+ スケジュール製品を追加"
+            }
+          },
+          "list": {
+            "lblade4bc": "発送注文番号を入力してください"
+          }
+        },
+        "out": {
+          "stockOut": {
+            "lbl7d2756": "アウトバウンド注文番号",
+            "lbld1b039": "納期",
+            "lbl4f2c79": "お届け時間を選択してください",
+            "lblf88201": "アウトバウンド商品一覧"
+          },
+          "components": {
+            "stockOutItem": {
+              "lbla8ed27": "+ アウトバウンド商品を追加"
+            }
+          },
+          "list": {
+            "lbld20c02": "送信注文番号を入力してください",
+            "lbl9ed04a": "お客様用にお選びください"
+          }
+        },
+        "record": {
+          "list": {
+            "lbl0628a7": "業務注文番号",
+            "lbl8e5799": "業務注文番号を入力してください",
+            "lbl0e7d02": "製品分類",
+            "lbl7bf885": "倉庫番号",
+            "lbl0c839d": "インバウンドおよびアウトバウンドの注文番号",
+            "lbl7f91e6": "到着日と出発日",
+            "lbla0555c": "入出荷数量",
+            "lbla10c3f": "在庫",
+            "lbl8dfbbc": "オペレーター"
+          }
+        },
+        "warehouse": {
+          "warehouse": {
+            "lbl233929": "倉庫名を入力してください",
+            "lbl0c4670": "倉庫の住所",
+            "lbl511a89": "倉庫の住所を入力してください",
+            "lbl256522": "倉庫状況",
+            "lbl32d991": "保管料",
+            "kG": "保管料金を入力してください。単位: 元/日/KG",
+            "lbl26e499": "引越し料金",
+            "lbl9e4cb4": "交通費を入力してください。単位: 元",
+            "lbl47bfe8": "担当者を入力してください"
+          },
+          "list": {
+            "lbl9923f9": "倉庫ステータスを選択してください",
+            "lblbe14cb": "それはデフォルトですか"
+          }
+        }
+      }
+    } as Record<string, any>,
     product: {
       category: {
         name: 'カテゴリ名',
@@ -3523,10 +4784,895 @@ export default {
       saleStatistics: '売上統計',
       purchaseStatistics: '仕入統計',
       amount: '金額'
+    },
+    /** 品質検査（ERP Quality）— ja に明示しないと en の英語がそのまま残る */
+    quality: {
+      template: {
+        name: 'テンプレート名',
+        namePlaceholder: 'テンプレート名を入力してください',
+        inspectionType: '検査タイプ',
+        inspectionTypePlaceholder: '検査タイプを選択してください',
+        typeIncoming: '来料検査',
+        typeProcess: '工程検査',
+        typeFinished: '完成品検査',
+        typeIQC: 'IQC来料検査',
+        typeOQC: 'OQC出荷検査',
+        product: '製品',
+        productPlaceholder: '製品を選択してください',
+        relatedProduct: '関連製品',
+        enabled: '有効',
+        disabled: '無効',
+        inspectionItems: '検査項目',
+        addItem: '検査項目を追加',
+        index: 'No.',
+        itemName: '検査項目名',
+        standard: '検査基準',
+        method: '検査方法',
+        isRequired: '必検',
+        inspectionItemCount: '項目数',
+        confirm: '確定',
+        cancel: 'キャンセル',
+        form: {
+          nameRequired: 'テンプレート名は必須です',
+          inspectionTypeRequired: '検査タイプは必須です'
+        }
+      },
+      inspection: {
+        no: '検査票番号',
+        noPlaceholder: '検査票番号を入力してください',
+        inspectionType: '検査タイプ',
+        typeIQC: 'IQC来料検査',
+        typeOQC: 'OQC出荷検査',
+        typeProcess: '工程検査',
+        result: '検査結果',
+        resultPending: '未検査',
+        resultPass: '合格',
+        resultFail: '不合格',
+        resultConcession: '特採',
+        product: '製品',
+        productPlaceholder: '製品を選択してください',
+        batchNo: 'ロット番号',
+        quantity: '送検数量',
+        sampleQuantity: '抜取数量',
+        inspectionDate: '検査日',
+        inspectionDatePlaceholder: '日付を選択',
+        template: '検査テンプレート',
+        templatePlaceholder: 'テンプレートを選択してください',
+        batch: 'ロット',
+        batchPlaceholder: 'バッチIDを入力してください',
+        inspectionDetail: '検査明細',
+        item: '検査項目',
+        actualValue: '実測値',
+        itemResult: '判定',
+        itemPass: '合格',
+        itemFail: '不合格',
+        confirm: '確定',
+        cancel: 'キャンセル',
+        form: {
+          inspectionTypeRequired: '検査タイプは必須です',
+          productRequired: '製品は必須です',
+          quantityRequired: '送検数量は必須です',
+          inspectionDateRequired: '検査日は必須です'
+        }
+      }
     }
   },
   /** CRM module */
   crm: {
+    ui: {
+      "backlog": {
+        "components": {
+          "clueFollowList": {
+            "lblabcea7": "手がかりの名前",
+            "lbl39bf02": "手がかりの源",
+            "lblad0911": "携帯電話",
+            "lbl6b629f": "電話",
+            "lbl27bcf6": "郵便",
+            "lbld7970f": "住所",
+            "lblef2d17": "顧客業界",
+            "lbl08b846": "顧客レベル",
+            "lbleb13a1": "次回の連絡時間",
+            "lbl1480e3": "述べる",
+            "lbl620a2f": "最終フォローアップ時間",
+            "lbl4f9ac4": "前回のフォローアップ記録",
+            "lbl383f36": "担当者",
+            "lbl76c0bf": "部門",
+            "lblea88c9": "更新時間",
+            "lbld1deae": "クリエイター"
+          },
+          "contractAuditList": {
+            "lblba978a": "契約状況",
+            "lbl41733b": "契約番号",
+            "lblf277a7": "契約名",
+            "lbld410f4": "顧客名",
+            "lbl92481d": "オポチュニティ名",
+            "lblc195a6": "契約金額（元）",
+            "lblaecead": "注文時間",
+            "lbl62cf43": "契約開始時期",
+            "lbl71fe63": "契約終了時刻",
+            "lbl405e0f": "顧客契約者",
+            "lbl34c1ac": "会社の署名者",
+            "lbl50e995": "返金金額（元）",
+            "lbl6a6dc1": "未返金額（元）",
+            "lblb3d372": "承認の表示"
+          },
+          "contractRemindList": {
+            "lblb3babb": "有効期限ステータス"
+          },
+          "customerFollowList": {
+            "lblcdaa73": "顧客ソース",
+            "lbl37eafb": "ロック状態",
+            "lbl0dd711": "取引ステータス",
+            "lbledf48b": "公海に入るまでの日数"
+          },
+          "customerPutPoolRemindList": {
+            "lblf5aef4": "属する"
+          },
+          "receivableAuditList": {
+            "lbl60f8aa": "支払い番号",
+            "lbl25038c": "支払日",
+            "lbld15f78": "払い戻し金額（元）",
+            "lbl9ca04c": "支払方法",
+            "lbl093124": "支払い状況"
+          },
+          "receivablePlanRemindList": {
+            "lbl72a58a": "期間",
+            "lbl48ef20": "返済予定額（元）",
+            "lbl8bd354": "返済予定日",
+            "lblf0abc1": "数日前にリマインドする",
+            "lbl4935d2": "リマインダーの日付",
+            "lbl2beb35": "実際の返金金額（元）",
+            "lbl9412c0": "実際の支払い日",
+            "lbl0d4daa": "チャージバックを作成する"
+          }
+        }
+      },
+      "business": {
+        "business": {
+          "lbl412f28": "商談名を入力してください",
+          "lbl882e62": "名前、口座番号、または携帯電話番号を入力して検索します",
+          "lbl05d6ee": "お客様を選択してください",
+          "lbldbd11d": "商談ステータスグループ",
+          "lblc742fa": "商談ステータスグループを選択してください",
+          "lbl6c11ee": "閉店予定日",
+          "lblb72351": "終了予定日を選択してください",
+          "lbl09d957": "備考を入力してください",
+          "lbl6854a1": "製品一覧",
+          "lblbec29a": "商品合計金額",
+          "lbld166c1": "注文全体の割引 (%)",
+          "lbl03bd64": "注文割引全体を入力してください",
+          "lbl100b30": "割引後の金額",
+          "lbl4ce2b8": "機会金額を入力してください"
+        },
+        "businessUpdateStatus": {
+          "lble80155": "商談ステータスの変更",
+          "lbl0f9a46": "ビジネスチャンス段階",
+          "lblc35646": "チャンスステージを選択してください",
+          "itemNameItemPercent": "item.name + '(勝率: ' + item.percent + '%)'"
+        },
+        "components": {
+          "businessList": {
+            "lbl88abe0": "ビジネスチャンスの創出",
+            "lblaa56fb": "協会",
+            "lbl39280f": "関連付けを解除する",
+            "lbl48ff35": "ビジネスチャンス額",
+            "lblacee66": "ビジネスチャンスグループ"
+          },
+          "businessListModal": {
+            "lbl721e7a": "関連するビジネスチャンス"
+          },
+          "businessProduct": {
+            "lblc92cbd": "シリアルナンバー",
+            "lblac7995": "製品名",
+            "lbld3d1d4": "製品を選択してください",
+            "lbl5310cb": "バーコード",
+            "lblc8c712": "ユニット",
+            "lbl3cd13e": "価格（元）",
+            "lbl12e329": "販売価格（元）",
+            "lbl893190": "量",
+            "lblbf71cb": "合計",
+            "lblbac964": "+ 製品を追加"
+          }
+        },
+        "detail": {
+          "businessDetailsHeader": {
+            "lble0c1c5": "ビジネスチャンス額（元）"
+          },
+          "businessDetailsInfo": {
+            "lbl2d9f4f": "オポチュニティ名"
+          },
+          "businessProductList": {
+            "lbl13c998": "製品バーコード",
+            "lblf4b9b2": "製品単位",
+            "lbl1a0368": "商品価格（元）",
+            "lbld7897d": "機会価格（元）",
+            "lbl6cf4a7": "合計金額（元）"
+          },
+          "list": {
+            "lblae11b9": "移行",
+            "lbl16f529": "追跡記録",
+            "lbl558407": "詳細",
+            "lblbd4bc1": "連絡担当者",
+            "lbl8552a9": "製品",
+            "lbl4d4088": "契約",
+            "lbl877cd2": "操作ログ",
+            "lbl251fdd": "チームメンバー"
+          }
+        },
+        "status": {
+          "businessStatus": {
+            "lbl11b180": "ステータスグループ名",
+            "lble6a696": "ステータスグループ名を入力してください",
+            "lbl5f4508": "申請部門",
+            "lblefba14": "所属する部署を選択してください",
+            "lbl2eb060": "舞台装置",
+            "lbl9faad0": "ステージ",
+            "lbl62b1b2": "芸名",
+            "lbl87765b": "ステータス名を入力してください",
+            "lbl144ab6": "勝率(%)",
+            "lbld172b8": "勝率を入力してください",
+            "lbl1ce210": "に追加"
+          }
+        }
+      },
+      "clue": {
+        "clue": {
+          "lbl53c25f": "リード名を入力してください",
+          "lbl47c0fa": "顧客ソースを選択してください",
+          "lblcb2565": "携帯電話番号を入力してください",
+          "lbl7fb384": "電話番号を入力してください",
+          "lbl24deb8": "メールアドレスを入力してください",
+          "lbl6df395": "微信",
+          "lbl083ddf": "WeChatを入力してください",
+          "qQ": "QQを入力してください",
+          "lbl87f104": "お客様の業種を選択してください",
+          "lblf85fc1": "顧客レベルを選択してください",
+          "lbl54a71d": "都市を選択してください",
+          "lbl453d43": "詳しい住所",
+          "lbl990bd9": "詳細な住所を入力してください",
+          "lbla71283": "次回の連絡時間を選択してください"
+        },
+        "detail": {
+          "list": {
+            "lbl86e08b": "顧客に変換する",
+            "lbl32d59f": "コンバージョンした顧客",
+            "lblf813d5": "基本情報"
+          }
+        }
+      },
+      "compliance": {
+        "adverseEvent": {
+          "adverseEvent": {
+            "lblbb9ed7": "イベント番号",
+            "lblfd6607": "イベント番号を入力してください",
+            "lbl034a3d": "バッチ番号",
+            "lbl26f8c1": "バッチ番号を入力してください",
+            "lbl497abb": "ソースの種類",
+            "lbl7beb54": "ソースタイプを選択してください",
+            "lbl6a62cc": "ディーラー",
+            "lblb73412": "病院",
+            "lble4778a": "重大度",
+            "lbl7deb77": "イベントの説明",
+            "lblc99cd8": "イベントの説明を入力してください",
+            "lblabb829": "トリガーリコール",
+            "lbl4cfd80": "レポートステータス",
+            "lbl7e32e8": "報告されていない",
+            "lbl6da2c4": "報告済み",
+            "lbl1a3523": "受け取ったフィードバック"
+          },
+          "list": {
+            "lblccbc0d": "一般的に",
+            "lblc6f5a4": "深刻な",
+            "lblf188a6": "致命的",
+            "lblbe0724": "承認のために送信する"
+          }
+        },
+        "dealerQualification": {
+          "dealerQualification": {
+            "lbl99b926": "販売店を選択してください",
+            "lbl72fd7d": "資格の種類",
+            "lblf4f974": "資格番号",
+            "lbl8cf36b": "資格番号を入力してください",
+            "lble72c3f": "有効期限が始まります",
+            "lbl3384cc": "有効期限が切れます",
+            "lblf0e03b": "資格書類",
+            "lbl6734a1": "資格ファイルのアドレスを入力してください"
+          },
+          "list": {
+            "lbl94b03b": "営業許可証",
+            "lblcb6dcd": "営業許可証",
+            "gSP": "GSP証明書",
+            "lbl77df58": "ステータスを選択してください",
+            "lbl5d382a": "効率的",
+            "lbl5311e5": "もうすぐ期限切れになります",
+            "lbl374f76": "期限切れ",
+            "lbl60c095": "有効期間"
+          }
+        },
+        "registrationCert": {
+          "registrationCert": {
+            "lbl9ba13c": "登録証番号",
+            "lbl31dc9d": "登録証明書番号を入力してください",
+            "lbl566020": "登録証明書名",
+            "lbl82ddf2": "登録証明書名を入力してください",
+            "lbl14cb93": "デバイスの分類",
+            "lbl044dea": "登録者",
+            "lbld5dbab": "登録者/申告者を入力してください",
+            "lbl390ed7": "製造会社",
+            "lblfa7eb5": "制作会社を入力してください",
+            "lblf9e0be": "適用範囲",
+            "lblf29673": "製品の適用範囲を入力してください",
+            "lbl6afe19": "証明書ファイル",
+            "lbl7bdeca": "証明書ファイルのアドレスを入力してください"
+          }
+        },
+        "udiTrace": {
+          "udiTrace": {
+            "uDI": "UDIコード",
+            "uDI2": "UDIコードを入力してください",
+            "lblf14c81": "シリアルナンバー",
+            "lbl7702d3": "シリアル番号を入力してください",
+            "lbl8bb647": "トレーサビリティ状況",
+            "lbl868853": "図書館内",
+            "lbl55c91e": "在庫切れ",
+            "lbl0fd4f6": "もう病院に到着しました",
+            "lblb98aad": "思い出した",
+            "lble19406": "製造日",
+            "lbl470096": "まで有効"
+          }
+        }
+      },
+      "contract": {
+        "contract": {
+          "lbla47d06": "保存時に自動生成される",
+          "lbla47f1e": "契約名を入力してください",
+          "lbl951876": "注文日",
+          "lbl1352b4": "注文日を選択してください",
+          "lbl8af6eb": "開始時間",
+          "lbl22a22d": "開始時間を選択してください",
+          "lbl9f49ab": "終了時間",
+          "lbla97efd": "終了時間を選択してください",
+          "lbl24dbc5": "保存"
+        },
+        "components": {
+          "contractList": {
+            "lbl53602d": "契約書の作成"
+          }
+        },
+        "detail": {
+          "contractDetailsHeader": {
+            "lbl09b975": "払い戻し金額（元）"
+          },
+          "contractDetailsInfo": {
+            "lbl82721f": "電子署名のステータス",
+            "lbl83720d": "書類に署名する"
+          },
+          "contractProductList": {
+            "lblfeb04e": "契約価格（元）"
+          },
+          "list": {
+            "lbl7f3dfa": "返金"
+          }
+        }
+      },
+      "dealer": {
+        "pricePolicy": {
+          "pricePolicy": {
+            "lbl506566": "供給価格",
+            "lbl94a2dc": "リベート率(%)",
+            "lblf8ef29": "発効日",
+            "lbla4dfd8": "有効期限"
+          }
+        },
+        "projectFiling": {
+          "projectFiling": {
+            "lbldaa982": "対象病院",
+            "lblbc5c21": "対象の病院を選択してください",
+            "lbl2efda1": "登録番号",
+            "lblc6f444": "登録番号を入力してください",
+            "lbl58358e": "保護期間が終了します"
+          },
+          "list": {
+            "lblc60256": "裁判保留中",
+            "lbl9650f8": "合格した",
+            "lble4d672": "解雇されました"
+          }
+        }
+      },
+      "doctor": {
+        "doctor": {
+          "lbl1137f4": "お客様のもの",
+          "lbl02345b": "部門",
+          "lbl6402ee": "部門を選択してください",
+          "lblabb748": "医師の名前",
+          "lbl270184": "医師名を入力してください",
+          "lbl7e19da": "役職",
+          "lblf75c9e": "役職を入力してください",
+          "lbl93b8a1": "プロフェッショナルなディレクション",
+          "lbl412624": "専門的な方向性を入力してください",
+          "kOL": "KOLレベル",
+          "lbl50f51f": "全国レベル",
+          "lbl462120": "地方の",
+          "lblf6a93e": "地域レベル",
+          "lbl072d45": "普通",
+          "lblc911b2": "トレーニング認定",
+          "lbl91f063": "学術情報",
+          "lbled3031": "学術情報を入力してください"
+        },
+        "list": {
+          "lbl870601": "クライアント",
+          "kOL": "KOLレベルを選択してください"
+        }
+      },
+      "followup": {
+        "components": {
+          "followUpRecordBusiness": {
+            "lbl2c005e": "取り除く"
+          },
+          "followUpRecordContact": {
+            "lbl2616b1": "名前",
+            "lblc5e891": "電話番号",
+            "lbl2e50a1": "位置",
+            "lbl6f5050": "直属の上司",
+            "lbl6162d7": "それは重要な意思決定者ですか?"
+          }
+        },
+        "list": {
+          "lbl4c53e6": "フォローアップを書く",
+          "lblbf9afe": "フォローアップ担当者",
+          "lbl0fc8d0": "フォローアップ型",
+          "lbl4d91c6": "フォローアップコンテンツ",
+          "lbla62ea1": "写真",
+          "lblfe6c41": "付録",
+          "lbl1973d3": "関連する連絡先"
+        }
+      },
+      "incentive": {
+        "commission": {
+          "list": {
+            "lblf85de5": "スタッフ",
+            "lbl29d975": "口座期間",
+            "lbl0b0a5b": "2026-03 など",
+            "lbl077d3f": "基本金額",
+            "lbl57b029": "手数料金額",
+            "lbl15e697": "レビュー状況"
+          }
+        },
+        "commissionRecord": {
+          "commissionRecord": {
+            "lblf67531": "期間値",
+            "lbl809ab4": "2026-03 など",
+            "lbl443e76": "委員会規則",
+            "lblb49933": "検索するルール名を入力してください",
+            "lblc8c968": "基本額",
+            "lbl68002d": "審査待ち",
+            "lblc849a9": "検討中",
+            "lbld1d17b": "リリース状況"
+          },
+          "list": {
+            "iD": "従業員ID",
+            "lblb12125": "サイクル"
+          }
+        },
+        "commissionRule": {
+          "commissionRule": {
+            "lblbcb105": "ルール名",
+            "lblc40dc4": "ルール名を入力してください",
+            "lbl2b9e84": "基数型",
+            "lbl77d844": "ラダールール"
+          },
+          "list": {
+            "lblca3dd4": "有効にする",
+            "lblbe5a2e": "無効にする"
+          }
+        },
+        "rebate": {
+          "list": {
+            "lbl07cbf2": "ディーラー名を入力してください",
+            "lbl75cb52": "購入金額",
+            "lblfb814b": "リベート額"
+          }
+        },
+        "rebatePolicy": {
+          "rebatePolicy": {
+            "lbla8957f": "ポリシー名",
+            "lble770e2": "ポリシー名を入力してください",
+            "lbl0c3aa2": "対象販売店",
+            "lbl516c09": "販売店名を入力して検索してください",
+            "lbl61dd35": "ディーラーレベル",
+            "lblac7775": "例：金メダル、銀メダル",
+            "lble967a1": "リベートの種類"
+          },
+          "list": {
+            "lbl16e170": "入力してください",
+            "lbl8dde89": "年間リターン",
+            "lbl35c914": "シーズンリターン",
+            "lbl6a0190": "ボリューム賞"
+          }
+        },
+        "rebateRecord": {
+          "rebateRecord": {
+            "lblab618a": "リベートポリシー",
+            "lbl3cc90b": "検索するポリシー名を入力してください",
+            "q1": "2026 年、2026 年第 1 四半期など",
+            "lbl77f05c": "決済方法"
+          },
+          "list": {
+            "iD": "ディーラーID"
+          }
+        },
+        "salesTarget": {
+          "salesTarget": {
+            "lbl38d0bf": "寸法タイプ",
+            "lbl806d7f": "会社",
+            "lbl087555": "地域",
+            "lbl0c32a3": "個人的",
+            "lblbb4031": "部署名を入力して検索（地域）",
+            "lble1c5ee": "製品ライン",
+            "lblc8f994": "全て",
+            "oK": "OKミラー",
+            "lbl70b375": "ケアソリューション",
+            "lbl81ce34": "期間タイプ",
+            "lbl6d25c6": "年",
+            "lble53588": "四半期",
+            "lbl1a7434": "毎月",
+            "q1202603": "2026 年、2026 年第 1 四半期、2026 年 3 月など",
+            "lbl472e3b": "目標金額",
+            "lblcad41f": "実際の金額",
+            "lbl5b9507": "完了率(%)"
+          },
+          "list": {
+            "lbl828c10": "完了率"
+          }
+        }
+      },
+      "marketing": {
+        "academicEvent": {
+          "academicEvent": {
+            "lbl0286d1": "アクティビティ名",
+            "lbl22e909": "イベント名を入力してください",
+            "lbl7b74e3": "アクティビティの種類",
+            "lbl170a26": "全国年次総会",
+            "lbleab06f": "地域サロン",
+            "lbl2a032b": "部門会議",
+            "lbla2d117": "手術デモンストレーション",
+            "lbla3f4e5": "場所",
+            "lbl9002d9": "イベントの場所を入力してください",
+            "lblf5f74c": "予算額",
+            "lbl0a1c0f": "実費",
+            "lbld19e93": "準備中",
+            "lbl72e48e": "進行中",
+            "lbl1328c8": "終わった",
+            "lbldc95ee": "キャンセル",
+            "lbldc3b96": "参加者を追加する",
+            "lbl133888": "医師",
+            "lbl979c98": "名前を入力して検索します",
+            "lbl9352de": "招待ステータス",
+            "lbld17311": "招待されました",
+            "lbla67ad2": "確認済み",
+            "lbl52c706": "拒否されました"
+          },
+          "list": {
+            "lbl1e9cff": "開始予定",
+            "lbl8f93d6": "開始時間～終了時間"
+          }
+        },
+        "demo": {
+          "list": {
+            "lbla40e57": "試着番号",
+            "lbl4ee600": "トライアル番号を入力してください",
+            "lbld6617e": "仕様",
+            "lbl104fa1": "在庫の場所"
+          }
+        },
+        "demoStock": {
+          "demoStock": {
+            "lbl0d130b": "製品名を入力して検索してください",
+            "lbl735c00": "場所の種類",
+            "lbl23dd9d": "顧客名を入力して検索します"
+          },
+          "list": {
+            "lblf87a88": "すでに病院に配備されている",
+            "iD": "プロダクトID",
+            "iD2": "病院ID"
+          }
+        },
+        "training": {
+          "training": {
+            "lbld07382": "研修名",
+            "lbl306a9f": "トレーニングコース名を入力してください",
+            "lbl18f123": "トレーニングの種類",
+            "oK": "ミラーフィッティングOK",
+            "rGP": "RGPフィッティング",
+            "lbl9ef3e4": "看護指導",
+            "lbledf94a": "他の",
+            "lbl88e6ff": "トレーニング場所を入力してください",
+            "lbl02d392": "研修費用",
+            "lble65b69": "生徒を追加する",
+            "lblfd8ad3": "評価結果",
+            "lbl85bf9a": "参照されていない",
+            "lbl233255": "合格",
+            "lbl9e63a2": "失敗した",
+            "lble3f952": "資格を与える",
+            "lblbe2e29": "認証番号"
+          },
+          "list": {
+            "lbl33cdad": "トレーニング時間"
+          }
+        }
+      },
+      "permission": {
+        "components": {
+          "permissionList": {
+            "lbldd8e95": "チームを辞める",
+            "lbl1a56c0": "部門",
+            "lble908c2": "役職",
+            "lble7f2d7": "許可レベル",
+            "lblf4d3a4": "参加時間"
+          },
+          "transfer": {
+            "lbl5c2c4d": "新しい担当者を選ぶ",
+            "lbl2af1ad": "昔の担当者",
+            "lbl90862b": "旧担当者の権限レベル",
+            "lble21d21": "同時に転送する"
+          }
+        }
+      },
+      "product": {
+        "product": {
+          "lble9ae08": "製品名を入力してください",
+          "lblf01571": "製品タイプ",
+          "lbl803c40": "製品タイプを選択してください",
+          "lbl23126c": "単位を選択してください",
+          "lblf986bd": "プロダクトコード",
+          "lbl5c0508": "製品コードを入力してください",
+          "lbl2d28a1": "価格",
+          "lblaa542f": "価格を入力してください",
+          "lbl7006cd": "製品説明",
+          "lbl8ca8fc": "商品説明を入力してください",
+          "lbl46e9d2": "棚の状態"
+        },
+        "category": {
+          "productCategory": {
+            "lbl63d80f": "親カテゴリ",
+            "lbl2bd10f": "上位のカテゴリを選択してください",
+            "lblab886b": "トップカテゴリー",
+            "lblae4fc2": "名前",
+            "lblb255a5": "名前を入力してください"
+          },
+          "list": {
+            "lblb7aae1": "分類番号",
+            "lbl03551e": "カテゴリ名"
+          }
+        },
+        "detail": {
+          "productDetailsHeader": {
+            "lble62c64": "製品カテゴリー",
+            "lbl2bb2c5": "製品価格"
+          },
+          "productDetailsInfo": {
+            "lbl6ad32e": "棚の上に置くか棚から外すか"
+          }
+        },
+        "list": {
+          "lbl96795f": "輸出"
+        }
+      },
+      "serviceQuality": {
+        "complaint": {
+          "complaint": {
+            "formDataSourceType1": "formData.sourceType === 1 ? 「ディーラー」 : 「病院」",
+            "lbl04679e": "苦情の種類",
+            "lbl5da11a": "問題の説明",
+            "lbl31e73f": "問題を詳しく説明してください",
+            "lbld37b35": "添付ファイルのアドレス",
+            "jSONURL": "JSON形式の添付ファイルURLのリスト",
+            "lbl4c04ce": "処理結果",
+            "lbl8203e5": "交換",
+            "lblf83b7f": "返金",
+            "lblee308e": "補償",
+            "lbl977a47": "無効な苦情",
+            "lbleb4e65": "保留中",
+            "lbl79ef0b": "処理",
+            "lbl761bf5": "閉店"
+          },
+          "list": {
+            "lbl8e0e15": "苦情番号",
+            "lbl174efd": "苦情番号を入力してください",
+            "lbl5e4469": "製品の品質",
+            "lbl91a9c8": "梱包の問題",
+            "lbl04ca7a": "輸送中の損傷",
+            "lbl79e636": "ソース"
+          }
+        },
+        "recall": {
+          "recall": {
+            "lblefda21": "バッチのリコール",
+            "lbl1646a6": "リコールのバッチ番号を入力してください",
+            "lbl68dad9": "リコールの理由",
+            "lbl37b07a": "リコールの理由を入力してください",
+            "lbl0b1010": "関連する有害事象",
+            "lbldcca63": "イベント番号を入力して検索します",
+            "lbld88bd0": "リサイクル量",
+            "lbl4c4cfe": "回収量",
+            "lbl8a700e": "通知ステータス",
+            "lbl74038d": "リコールステータス",
+            "lbl0a1fb5": "関係するディーラー",
+            "jSONID": "JSON形式のディーラーIDリスト",
+            "lblbea7f2": "病院の関与",
+            "jSONID2": "JSON形式の病院ID一覧"
+          },
+          "list": {
+            "lbl181457": "リコール番号",
+            "lbl640cb5": "リコール番号を入力してください",
+            "lbl48a29b": "完了",
+            "lbldaaa5c": "リサイクルすべき",
+            "lbl7cce9f": "リサイクル",
+            "lbl804644": "回復率"
+          }
+        }
+      },
+      "sign": {
+        "signRecord": {
+          "lblf2d50b": "業種",
+          "lbl4fbabf": "契約書への署名",
+          "lbl759305": "注文確認",
+          "lbl3cf3d2": "受領確認",
+          "lbl5dccd4": "ビジネス文書",
+          "lblf98818": "最初にビジネスタイプを選択してから、「選択」をクリックしてください",
+          "lbl08202c": "選ぶ",
+          "lbl81d187": "サービスプロバイダー",
+          "e": "電子サインの宝物",
+          "lbl744552": "ファ・ダダ",
+          "lblaf7da6": "サインオン",
+          "lbl8e696a": "署名ステータス",
+          "lble5bea5": "署名される",
+          "lbl6bff94": "署名中",
+          "lble5ab66": "拒否されました",
+          "lbl5feb66": "撤回されました",
+          "iD": "プロセスID",
+          "iD2": "電子署名プラットフォームのプロセスIDを入力してください",
+          "lbldee0d3": "ファイルアドレス",
+          "lbl3c58f5": "署名する書類のアドレスを入力してください",
+          "lblc62433": "署名後の書類の住所",
+          "lbl996b5f": "署名者",
+          "jSON": "JSON形式の署名情報"
+        },
+        "list": {
+          "iD": "ビジネスID",
+          "lbl8a2e2d": "完了時間",
+          "lblb966f3": "ファイルを表示する",
+          "lbl1cbbd0": "署名入りコピー",
+          "lblbd65a9": "署名を開始する",
+          "lblf3c714": "署名を完了する",
+          "lbl18c459": "撤回する"
+        }
+      },
+      "statistics": {
+        "customer": {
+          "components": {
+            "customerConversionStat": {
+              "lbl974e12": "契約総額",
+              "lbl7ff570": "返金額"
+            },
+            "customerDealCycleByArea": {
+              "lbl93c9cd": "エリア",
+              "lblac43a9": "トランザクションサイクル（日）",
+              "lble0d038": "取引顧客数"
+            },
+            "customerDealCycleByUser": {
+              "lbld9af83": "日付"
+            },
+            "customerFollowUpSummary": {
+              "lbl0d0536": "社員名",
+              "lbl54c36f": "フォローアップ数",
+              "lblbff677": "フォローアップ顧客数"
+            },
+            "customerFollowUpType": {
+              "lbl41956a": "フォローアップ方法",
+              "lbla289ad": "番号",
+              "lbl73c518": "割合(%)"
+            },
+            "customerPoolSummary": {
+              "lblec1cc9": "公海に入る顧客数",
+              "lbl97dbf5": "公海上でお迎えしたお客様の数"
+            },
+            "customerSummary": {
+              "lbl68b5e1": "新規顧客数",
+              "lbl2db5b2": "顧客取引率 (%)",
+              "lbl9a4eae": "返金されなかった金額",
+              "lbl0236eb": "決済完了率(%)"
+            }
+          },
+          "list": {
+            "lbl040878": "時間範囲",
+            "lblb2b5de": "終了日",
+            "lbl196891": "開始日",
+            "lbl51a4b2": "時間間隔",
+            "lbl59ae7d": "インターバルタイプ",
+            "lbl5484f4": "所属部署",
+            "lbl63c424": "クエリ",
+            "lbl379cc0": "顧客全体の分析",
+            "lblf2b2f3": "顧客フォロー時間の分析",
+            "lbld31e54": "顧客フォロー方法の分析",
+            "lblc38154": "顧客コンバージョン率分析",
+            "lblcfa303": "公海顧客分析",
+            "lbl075179": "従業員と顧客の取引サイクルの分析",
+            "lbl74cec6": "地域の顧客トランザクションサイクル分析",
+            "lbl9a70fa": "製品顧客トランザクションサイクル分析"
+          }
+        },
+        "funnel": {
+          "components": {
+            "funnelBusiness": {
+              "lbl9ee5f7": "顧客の視点",
+              "lbld7c6e0": "ダイナミックな視点",
+              "lbl649feb": "ビジネスチャンスの数",
+              "lbl3ea759": "ビジネスチャンス総額（元）"
+            }
+          },
+          "list": {
+            "lble70165": "セールスファネル分析",
+            "lblba013e": "ビジネスチャンス分析を追加",
+            "lbl253195": "ビジネスチャンスのコンバージョン率分析"
+          }
+        },
+        "performance": {
+          "list": {
+            "lbl5326e0": "年を選択してください",
+            "lblfc3a91": "従業員契約数に関する統計",
+            "lbl6693a7": "従業員契約金額統計",
+            "lbl7094b4": "従業員の償還額に関する統計"
+          }
+        },
+        "portrait": {
+          "components": {
+            "portraitCustomerIndustry": {
+              "lbl2e7fe8": "顧客数",
+              "lbl36d8f4": "トランザクション数",
+              "lbl7d4093": "業界シェア(%)",
+              "lbl0449fb": "取引割合(%)"
+            },
+            "portraitCustomerLevel": {
+              "lblc577f7": "レベル割合(%)"
+            },
+            "portraitCustomerSource": {
+              "lble4cd09": "ソース割合 (%)"
+            }
+          },
+          "list": {
+            "lbldb4244": "都市分布分析",
+            "lbl9eecfc": "顧客レベルの分析",
+            "lbl5f65d2": "顧客ソース分析",
+            "lbl566709": "顧客の業界分析"
+          }
+        },
+        "rank": {
+          "components": {
+            "contactCountRank": {
+              "lbl0fc16d": "企業ランキング",
+              "lbl4dc3df": "新しい連絡先の数 (数値)"
+            },
+            "contractCountRank": {
+              "lbl0c0a4c": "署名者",
+              "lbld08ff4": "締結した契約数（件）"
+            },
+            "customerCountRank": {
+              "lbl6aa01b": "新規顧客数（件）"
+            },
+            "followCountRank": {
+              "lbl18e269": "フォローアップ回数（回）"
+            },
+            "followCustomerCountRank": {
+              "lbl5243fc": "フォローアップした顧客の数 (数)"
+            },
+            "productSalesRank": {
+              "lbla646d7": "商品販売"
+            }
+          }
+        }
+      }
+    } as Record<string, any>,
     /** Customer */
     customer: {
       name: '顧客名',
@@ -3703,15 +5849,34 @@ export default {
     contact: {
       name: '連絡先名',
       namePlaceholder: '名前を入力してください',
+      ownerSearchPlaceholder: '氏名・ログイン名・携帯番号で検索',
       mobilePlaceholder: '携帯番号を入力してください',
       telephonePlaceholder: '電話番号を入力してください',
       wechatPlaceholder: 'WeChatを入力してください',
       emailPlaceholder: 'メールアドレスを入力してください',
       position: '役職',
+      positionPlaceholder: '役職を入力してください',
+      parentIdPlaceholder: '直属上司を選択してください',
       address: '住所',
       master: 'キーパーソン',
       parentName: '直属上司',
       sex: '性別',
+      remark: '備考',
+      relatedModalTitle: '関連連絡先',
+      searchNameInModal: '連絡先名',
+      searchNameInModalPlaceholder: '連絡先名を入力してください',
+      listNameColumn: '氏名',
+      listMobileColumn: '携帯番号',
+      keyDecisionLabel: 'キーパーソンか',
+      createContact: '連絡先を作成',
+      unlink: '関連を解除',
+      link: '関連付け',
+      jobTitle: '職務',
+      profileTab: '詳細資料',
+      paramRequired: 'パラメータが無効です。連絡先は必須です。',
+      selectContactRequired: '連絡先を選択してください',
+      linkToBusinessSuccess: '連絡先を関連付けました',
+      unlinkFromBusinessSuccess: '連絡先の関連を解除しました',
       exportFileName: '連絡先.xlsx',
       detail: {
         basicInfoTitle: '基本情報',
@@ -3744,6 +5909,22 @@ export default {
         nextTimeRequired: '次回連絡予定は必須です'
       }
     },
+    /** チームメンバー権限 */
+    teamPermission: {
+      dialogTitleCreate: 'チームメンバーを作成',
+      dialogTitleUpdate: 'チームメンバーを更新',
+      selectUser: 'ユーザーを選択',
+      userSearchPlaceholder: '氏名・ログイン名・携帯番号で検索',
+      permissionLevel: '権限レベル',
+      alsoAddTo: '同時に追加',
+      bizContact: '連絡先',
+      bizBusiness: '案件',
+      bizContract: '契約',
+      rules: {
+        userRequired: 'ユーザーを選択してください',
+        levelRequired: '権限レベルを選択してください'
+      }
+    },
     /** Statistics rank */
     statisticsRank: {
       timeRange: '期間',
@@ -3758,6 +5939,13 @@ export default {
         contactCount: '新規連絡先ランキング',
         followCount: 'フォロー回数ランキング',
         followCustomerCount: 'フォロー顧客数ランキング'
+      }
+    },
+    /** CRM 製品 */
+    product: {
+      detailTab: {
+        profile: '詳細情報',
+        operateLog: '操作ログ'
       }
     },
     /** Contract */
@@ -3788,6 +5976,12 @@ export default {
       exportFileName: '契約.xlsx',
       submitAudit: '承認申請',
       viewApproval: '承認状況を表示',
+      signStatus: '署名状態',
+      signStatusNotStarted: '未開始',
+      signStatusSigning: '署名中',
+      signStatusSigned: '署名済み',
+      signStatusRejected: '拒否',
+      signStatusWithdrawn: '取り下げ',
       config: {
         title: '契約設定',
         notifySetting: 'リマインダー設定',

@@ -6,17 +6,17 @@
           <span class="text-base font-bold">基本信息</span>
         </template>
         <el-descriptions :column="4">
-          <el-descriptions-item label="产品名称">{{ product.name }}</el-descriptions-item>
-          <el-descriptions-item label="产品编码">{{ product.no }}</el-descriptions-item>
-          <el-descriptions-item label="价格">
+          <el-descriptions-item :label="t('crm.ui.business.components.businessProduct.lblac7995')">{{ product.name }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.product.product.lblf986bd')">{{ product.no }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.product.product.lbl2d28a1')">
             {{ erpPriceInputFormatter(product.price) }} 元
           </el-descriptions-item>
-          <el-descriptions-item label="产品描述">{{ product.description }}</el-descriptions-item>
-          <el-descriptions-item label="产品类型">{{ product.categoryName }}</el-descriptions-item>
-          <el-descriptions-item label="是否上下架">
+          <el-descriptions-item :label="t('crm.ui.product.product.lbl7006cd')">{{ product.description }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.product.product.lblf01571')">{{ product.categoryName }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.product.detail.productDetailsInfo.lbl6ad32e')">
             <dict-tag :type="DICT_TYPE.CRM_PRODUCT_STATUS" :value="product.status" />
           </el-descriptions-item>
-          <el-descriptions-item label="单位">
+          <el-descriptions-item :label="t('crm.ui.business.components.businessProduct.lblc8c712')">
             <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="product.unit" />
           </el-descriptions-item>
         </el-descriptions>
@@ -28,6 +28,10 @@
 import { DICT_TYPE } from '@/utils/dict'
 import * as ProductApi from '@/api/crm/product'
 import { erpPriceInputFormatter } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const { product } = defineProps<{
   product: ProductApi.ProductVO

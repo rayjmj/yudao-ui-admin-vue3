@@ -31,5 +31,8 @@ export const AdverseEventApi = {
   },
   delete: async (id: number) => {
     return await request.delete({ url: '/crm/compliance/adverse-event/delete?id=' + id })
+  },
+  submit: async (id: number) => {
+    return await request.put({ url: '/crm/compliance/adverse-event/submit', params: { id } })
   }
 }

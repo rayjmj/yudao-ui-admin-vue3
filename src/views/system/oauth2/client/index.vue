@@ -8,17 +8,17 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item label="应用名" prop="name">
+      <el-form-item :label="t('pageLabels.p6c19fe0177')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入应用名"
+          :placeholder="t('pageLabels.p445d8859ce')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
+      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('pageLabels.pdba277df58')" clearable class="!w-240px">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="dict.value"
@@ -28,15 +28,15 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
         <el-button
           plain
           type="primary"
           @click="openForm('create')"
           v-hasPermi="['system:oauth2-client:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p2cd9e6ce81') }}
         </el-button>
         <el-button
           plain
@@ -45,7 +45,7 @@
           @click="handleDeleteBatch"
           v-hasPermi="['system:oauth2-client:delete']"
         >
-          <Icon icon="ep:delete" class="mr-5px" /> 批量删除
+          <Icon icon="ep:delete" class="mr-5px" /> {{ t('pageLabels.p362aedce37') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -55,26 +55,26 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
-      <el-table-column label="客户端编号" align="center" prop="clientId" />
-      <el-table-column label="客户端密钥" align="center" prop="secret" />
-      <el-table-column label="应用名" align="center" prop="name" />
-      <el-table-column label="应用图标" align="center" prop="logo">
+      <el-table-column :label="t('pageLabels.p090a075b86')" align="center" prop="clientId" />
+      <el-table-column :label="t('pageLabels.p65f8d895a1')" align="center" prop="secret" />
+      <el-table-column :label="t('pageLabels.p6c19fe0177')" align="center" prop="name" />
+      <el-table-column :label="t('pageLabels.pf93d423da3')" align="center" prop="logo">
         <template #default="scope">
           <img width="40px" height="40px" :src="scope.row.logo" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status">
+      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="访问令牌的有效期" align="center" prop="accessTokenValiditySeconds">
+      <el-table-column :label="t('pageLabels.paa4907c872')" align="center" prop="accessTokenValiditySeconds">
         <template #default="scope">{{ scope.row.accessTokenValiditySeconds }} 秒</template>
       </el-table-column>
-      <el-table-column label="刷新令牌的有效期" align="center" prop="refreshTokenValiditySeconds">
+      <el-table-column :label="t('pageLabels.p904a9d4944')" align="center" prop="refreshTokenValiditySeconds">
         <template #default="scope">{{ scope.row.refreshTokenValiditySeconds }} 秒</template>
       </el-table-column>
-      <el-table-column label="授权类型" align="center" prop="authorizedGrantTypes">
+      <el-table-column :label="t('pageLabels.p3006e441ca')" align="center" prop="authorizedGrantTypes">
         <template #default="scope">
           <el-tag
             :disable-transitions="true"
@@ -88,13 +88,13 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="创建时间"
+        :label="t('pageLabels.p84e3802f60')"
         align="center"
         prop="createTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column label="操作" align="center">
+      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -102,7 +102,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['system:oauth2-client:update']"
           >
-            编辑
+            {{ t('pageLabels.pa7f814c0a4') }}
           </el-button>
           <el-button
             link
@@ -110,7 +110,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['system:oauth2-client:delete']"
           >
-            删除
+            {{ t('pageLabels.p3755f56f2f') }}
           </el-button>
         </template>
       </el-table-column>

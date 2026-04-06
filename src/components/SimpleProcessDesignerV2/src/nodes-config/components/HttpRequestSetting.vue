@@ -1,7 +1,7 @@
 <template>
   <el-form-item>
     <el-alert
-      title="仅支持 POST 请求，以请求体方式接收参数"
+      :title="t('pageLabels.p8419a5e895')"
       type="warning"
       show-icon
       :closable="false"
@@ -10,7 +10,7 @@
   <!-- 请求地址-->
   <el-form-item
     label-position="top"
-    label="请求地址"
+    :label="t('pageLabels.p0e84ef42ae')"
     :prop="`${formItemPrefix}.url`"
     :rules="{
       required: true,
@@ -24,9 +24,9 @@
   <HttpRequestParamSetting :header="setting.header" :body="setting.body" :bind="formItemPrefix" />
   <!-- 返回值设置-->
   <div v-if="responseEnable">
-    <el-form-item label="返回值" label-position="top">
+    <el-form-item :label="t('pageLabels.p6483dab423')" label-position="top">
       <el-alert
-        title="通过请求返回值, 可以修改流程表单的值"
+        :title="t('pageLabels.p5d7f2dfe59')"
         type="warning"
         show-icon
         :closable="false"
@@ -43,7 +43,7 @@
               trigger: 'blur'
             }"
           >
-            <el-select class="w-160px!" v-model="item.key" placeholder="请选择表单字段">
+            <el-select class="w-160px!" v-model="item.key" :placeholder="t('pageLabels.p29d0e7b7b6')">
               <el-option
                 v-for="(field, fIdx) in formFields"
                 :key="fIdx"
@@ -63,7 +63,7 @@
               trigger: 'blur'
             }"
           >
-            <el-input class="w-160px" v-model="item.value" placeholder="请求返回字段" />
+            <el-input class="w-160px" v-model="item.value" :placeholder="t('pageLabels.pb182e74293')" />
           </el-form-item>
         </div>
         <div class="mr-1 pt-1 cursor-pointer">
@@ -77,7 +77,7 @@
     </el-form-item>
     <div class="pt-1">
       <el-button type="primary" text @click="addHttpResponseSetting(setting.response!)">
-        <Icon icon="ep:plus" class="mr-5px" />添加一行
+        <Icon icon="ep:plus" class="mr-5px" />{{ t('pageLabels.p1853048489') }}
       </el-button>
     </div>
   </div>
@@ -85,6 +85,10 @@
 <script setup lang="ts">
 import HttpRequestParamSetting from './HttpRequestParamSetting.vue'
 import { useFormFields } from '../../node'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const props = defineProps({
   setting: {

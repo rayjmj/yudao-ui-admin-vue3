@@ -1,62 +1,54 @@
 <template>
   <ContentWrap>
-    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="100px">
-      <el-form-item label="注册证编号" prop="certNo">
-        <el-input v-model="queryParams.certNo" placeholder="请输入注册证编号" clearable class="!w-240px" @keyup.enter="handleQuery" />
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="auto">
+      <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl9ba13c')" prop="certNo">
+        <el-input v-model="queryParams.certNo" :placeholder="t('crm.ui.compliance.registrationCert.registrationCert.lbl31dc9d')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="器械分类" prop="deviceClass">
-        <el-select v-model="queryParams.deviceClass" placeholder="请选择" clearable class="!w-240px">
-          <el-option label="一类" :value="1" />
-          <el-option label="二类" :value="2" />
-          <el-option label="三类" :value="3" />
+      <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl14cb93')" prop="deviceClass">
+        <el-select v-model="queryParams.deviceClass" :placeholder="t('common.selectText')" clearable class="!w-240px">
+          <el-option v-for="dict in getIntDictOptions(DICT_TYPE.CRM_REGISTRATION_CERT_DEVICE_CLASS)" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
-          <el-option label="有效" :value="0" />
-          <el-option label="即将过期" :value="1" />
-          <el-option label="已过期" :value="2" />
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
+          <el-option v-for="dict in getIntDictOptions(DICT_TYPE.CRM_REGISTRATION_CERT_STATUS)" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['crm:registration-cert:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="注册证编号" align="center" prop="certNo" width="180px" />
-      <el-table-column label="注册证名称" align="center" prop="certName" width="200px" />
-      <el-table-column label="器械分类" align="center" prop="deviceClass" width="100px">
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl9ba13c')" align="center" prop="certNo" width="180px" />
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl566020')" align="center" prop="certName" width="200px" />
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl14cb93')" align="center" prop="deviceClass" width="100px">
         <template #default="scope">
-          <el-tag v-if="scope.row.deviceClass === 1" type="success">一类</el-tag>
-          <el-tag v-else-if="scope.row.deviceClass === 2" type="warning">二类</el-tag>
-          <el-tag v-else-if="scope.row.deviceClass === 3" type="danger">三类</el-tag>
+          <dict-tag :type="DICT_TYPE.CRM_REGISTRATION_CERT_DEVICE_CLASS" :value="scope.row.deviceClass" />
         </template>
       </el-table-column>
-      <el-table-column label="注册人" align="center" prop="registrant" width="140px" />
-      <el-table-column label="生产企业" align="center" prop="manufacturer" width="140px" />
-      <el-table-column label="有效期" align="center" width="200px">
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl044dea')" align="center" prop="registrant" width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl390ed7')" align="center" prop="manufacturer" width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.dealerQualification.list.lbl60c095')" align="center" width="200px">
         <template #default="scope">
           {{ scope.row.validFrom }} ~ {{ scope.row.validTo }}
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" width="100px">
+      <el-table-column :label="t('common.status')" align="center" prop="status" width="100px">
         <template #default="scope">
-          <el-tag v-if="scope.row.status === 0" type="success">有效</el-tag>
-          <el-tag v-else-if="scope.row.status === 1" type="warning">即将过期</el-tag>
-          <el-tag v-else-if="scope.row.status === 2" type="danger">已过期</el-tag>
+          <dict-tag :type="DICT_TYPE.CRM_REGISTRATION_CERT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column label="操作" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:registration-cert:update']">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:registration-cert:delete']">删除</el-button>
+          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:registration-cert:update']">{{ t('common.edit') }}</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:registration-cert:delete']">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -68,6 +60,7 @@
 <script setup lang="ts">
 import { dateFormatter } from '@/utils/formatTime'
 import { RegistrationCertApi, RegistrationCertVO } from '@/api/crm/compliance/registrationCert'
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import RegistrationCertForm from './RegistrationCertForm.vue'
 
 defineOptions({ name: 'ComplianceRegistrationCert' })
@@ -85,7 +78,7 @@ const getList = async () => {
     const data = await RegistrationCertApi.getPage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }

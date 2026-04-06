@@ -5,6 +5,10 @@
 </template>
 <script setup lang="ts">
 import { UserCouponProperty } from './config'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 用户卡券 */
 defineOptions({ name: 'UserCoupon' })

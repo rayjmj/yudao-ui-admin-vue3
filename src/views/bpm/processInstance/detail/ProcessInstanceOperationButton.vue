@@ -35,7 +35,7 @@
             />
           </el-form-item>
           <el-form-item
-            label="下一个节点的审批人"
+            :label="t('pageLabels.p96530b3ffd')"
             prop="nextAssignees"
             v-if="nextAssigneesActivityNode.length > 0"
           >
@@ -51,11 +51,11 @@
           </el-form-item>
           <el-form-item
             v-if="runningTask.signEnable"
-            label="签名"
+            :label="t('pageLabels.p8ba46c43fe')"
             prop="signPicUrl"
             ref="approveSignFormRef"
           >
-            <el-button @click="signRef.open()">点击签名</el-button>
+            <el-button @click="signRef.open()">{{ t('pageLabels.p420b20f6ec') }}</el-button>
             <el-image
               class="w-90px h-40px ml-5px"
               v-if="approveReasonForm.signPicUrl"
@@ -100,10 +100,10 @@
           :rules="rejectReasonRule"
           label-width="100px"
         >
-          <el-form-item label="审批意见" prop="reason">
+          <el-form-item :label="t('pageLabels.p801ab0896b')" prop="reason">
             <el-input
               v-model="rejectReasonForm.reason"
-              placeholder="请输入审批意见"
+              :placeholder="t('pageLabels.pe90e52fe2c')"
               type="textarea"
               :rows="4"
             />
@@ -145,13 +145,13 @@
           :rules="copyFormRule"
           label-width="100px"
         >
-          <el-form-item label="抄送人" prop="copyUserIds">
+          <el-form-item :label="t('pageLabels.pdb9f866c44')" prop="copyUserIds">
             <el-select
               v-model="copyForm.copyUserIds"
               clearable
               style="width: 100%"
               multiple
-              placeholder="请选择抄送人"
+              :placeholder="t('pageLabels.pcb96567431')"
             >
               <el-option
                 v-for="item in userOptions"
@@ -161,11 +161,11 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="抄送意见" prop="copyReason">
+          <el-form-item :label="t('pageLabels.pc750796b9a')" prop="copyReason">
             <el-input
               v-model="copyForm.copyReason"
               clearable
-              placeholder="请输入抄送意见"
+              :placeholder="t('pageLabels.p780130644f')"
               type="textarea"
               :rows="3"
             />
@@ -203,7 +203,7 @@
           :rules="transferFormRule"
           label-width="100px"
         >
-          <el-form-item label="新审批人" prop="assigneeUserId">
+          <el-form-item :label="t('pageLabels.p61057e2647')" prop="assigneeUserId">
             <el-select v-model="transferForm.assigneeUserId" clearable style="width: 100%">
               <el-option
                 v-for="item in userOptions"
@@ -213,11 +213,11 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="审批意见" prop="reason">
+          <el-form-item :label="t('pageLabels.p801ab0896b')" prop="reason">
             <el-input
               v-model="transferForm.reason"
               clearable
-              placeholder="请输入审批意见"
+              :placeholder="t('pageLabels.pe90e52fe2c')"
               type="textarea"
               :rows="3"
             />
@@ -255,7 +255,7 @@
           :rules="delegateFormRule"
           label-width="100px"
         >
-          <el-form-item label="接收人" prop="delegateUserId">
+          <el-form-item :label="t('pageLabels.p69eea8b7e5')" prop="delegateUserId">
             <el-select v-model="delegateForm.delegateUserId" clearable style="width: 100%">
               <el-option
                 v-for="item in userOptions"
@@ -265,11 +265,11 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="审批意见" prop="reason">
+          <el-form-item :label="t('pageLabels.p801ab0896b')" prop="reason">
             <el-input
               v-model="delegateForm.reason"
               clearable
-              placeholder="请输入审批意见"
+              :placeholder="t('pageLabels.pe90e52fe2c')"
               type="textarea"
               :rows="3"
             />
@@ -307,7 +307,7 @@
           :rules="addSignFormRule"
           label-width="100px"
         >
-          <el-form-item label="加签处理人" prop="addSignUserIds">
+          <el-form-item :label="t('pageLabels.p7bd84ff0f1')" prop="addSignUserIds">
             <el-select v-model="addSignForm.addSignUserIds" multiple clearable style="width: 100%">
               <el-option
                 v-for="item in userOptions"
@@ -317,11 +317,11 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="审批意见" prop="reason">
+          <el-form-item :label="t('pageLabels.p801ab0896b')" prop="reason">
             <el-input
               v-model="addSignForm.reason"
               clearable
-              placeholder="请输入审批意见"
+              :placeholder="t('pageLabels.pe90e52fe2c')"
               type="textarea"
               :rows="3"
             />
@@ -361,7 +361,7 @@
           :rules="deleteSignFormRule"
           label-width="100px"
         >
-          <el-form-item label="减签人员" prop="deleteSignTaskId">
+          <el-form-item :label="t('pageLabels.p9128bc8a27')" prop="deleteSignTaskId">
             <el-select v-model="deleteSignForm.deleteSignTaskId" clearable style="width: 100%">
               <el-option
                 v-for="item in runningTask.children"
@@ -371,11 +371,11 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="审批意见" prop="reason">
+          <el-form-item :label="t('pageLabels.p801ab0896b')" prop="reason">
             <el-input
               v-model="deleteSignForm.reason"
               clearable
-              placeholder="请输入审批意见"
+              :placeholder="t('pageLabels.pe90e52fe2c')"
               type="textarea"
               :rows="3"
             />
@@ -413,7 +413,7 @@
           :rules="returnFormRule"
           label-width="100px"
         >
-          <el-form-item label="退回节点" prop="targetTaskDefinitionKey">
+          <el-form-item :label="t('pageLabels.pb4bcbdacb8')" prop="targetTaskDefinitionKey">
             <el-select v-model="returnForm.targetTaskDefinitionKey" clearable style="width: 100%">
               <el-option
                 v-for="item in returnList"
@@ -423,11 +423,11 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="退回理由" prop="returnReason">
+          <el-form-item :label="t('pageLabels.pf84f9df34c')" prop="returnReason">
             <el-input
               v-model="returnForm.returnReason"
               clearable
-              placeholder="请输入退回理由"
+              :placeholder="t('pageLabels.p636c4d0e56')"
               type="textarea"
               :rows="3"
             />
@@ -466,19 +466,19 @@
           :rules="cancelFormRule"
           label-width="100px"
         >
-          <el-form-item label="取消理由" prop="cancelReason">
+          <el-form-item :label="t('pageLabels.p3ec03b0a51')" prop="cancelReason">
             <span class="text-#878c93 text-12px">&nbsp; 取消后，该审批流程将自动结束</span>
             <el-input
               v-model="cancelForm.cancelReason"
               clearable
-              placeholder="请输入取消理由"
+              :placeholder="t('pageLabels.pf3c60a1f5e')"
               type="textarea"
               :rows="3"
             />
           </el-form-item>
           <el-form-item>
             <el-button :disabled="formLoading" type="primary" @click="handleCancel()">
-              确认
+              {{ t('pageLabels.pb56d9ac6c5') }}
             </el-button>
             <el-button @click="closePopover('cancel', cancelFormRef)">{{ t('bpm.processDetail.buttons.cancel') }}</el-button>
           </el-form-item>

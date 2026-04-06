@@ -10,40 +10,40 @@
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list">
-      <el-table-column label="序号" align="center" type="index" width="80" fixed="left" />
-      <el-table-column label="员工姓名" prop="ownerUserName" min-width="100" fixed="left" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" width="80" fixed="left" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.lbl0d0536')" prop="ownerUserName" min-width="100" fixed="left" />
       <el-table-column
-        label="新增客户数"
+        :label="t('crm.ui.statistics.customer.components.customerSummary.lbl68b5e1')"
         align="right"
         prop="customerCreateCount"
         min-width="200"
       />
-      <el-table-column label="成交客户数" align="right" prop="customerDealCount" min-width="200" />
-      <el-table-column label="客户成交率(%)" align="right" min-width="200">
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerDealCycleByArea.lble0d038')" align="right" prop="customerDealCount" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerSummary.lbl2db5b2')" align="right" min-width="200">
         <template #default="scope">
           {{ erpCalculatePercentage(scope.row.customerDealCount, scope.row.customerCreateCount) }}
         </template>
       </el-table-column>
       <el-table-column
-        label="合同总金额"
+        :label="t('crm.ui.statistics.customer.components.customerConversionStat.lbl974e12')"
         align="right"
         prop="contractPrice"
         min-width="200"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
-        label="回款金额"
+        :label="t('crm.ui.statistics.customer.components.customerConversionStat.lbl7ff570')"
         align="right"
         prop="receivablePrice"
         min-width="200"
         :formatter="erpPriceTableColumnFormatter"
       />
-      <el-table-column label="未回款金额" align="right" min-width="200">
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerSummary.lbl9a4eae')" align="right" min-width="200">
         <template #default="scope">
           {{ erpCalculatePercentage(scope.row.receivablePrice, scope.row.contractPrice) }}
         </template>
       </el-table-column>
-      <el-table-column label="回款完成率(%)" align="right" min-width="200" fixed="right">
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerSummary.lbl0236eb')" align="right" min-width="200" fixed="right">
         <template #default="scope">
           {{ erpCalculatePercentage(scope.row.receivablePrice, scope.row.contractPrice) }}
         </template>
@@ -59,6 +59,10 @@ import {
 } from '@/api/crm/statistics/customer'
 import { EChartsOption } from 'echarts'
 import { erpCalculatePercentage, erpPriceTableColumnFormatter } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CustomerSummary' })
 

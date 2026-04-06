@@ -3,70 +3,67 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="110px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="注册证编号" prop="certNo">
-            <el-input v-model="formData.certNo" placeholder="请输入注册证编号" />
+          <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl9ba13c')" prop="certNo">
+            <el-input v-model="formData.certNo" :placeholder="t('crm.ui.compliance.registrationCert.registrationCert.lbl31dc9d')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="注册证名称" prop="certName">
-            <el-input v-model="formData.certName" placeholder="请输入注册证名称" />
+          <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl566020')" prop="certName">
+            <el-input v-model="formData.certName" :placeholder="t('crm.ui.compliance.registrationCert.registrationCert.lbl82ddf2')" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="器械分类" prop="deviceClass">
+      <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl14cb93')" prop="deviceClass">
         <el-radio-group v-model="formData.deviceClass">
-          <el-radio :value="1">一类</el-radio>
-          <el-radio :value="2">二类</el-radio>
-          <el-radio :value="3">三类</el-radio>
+          <el-radio v-for="dict in getIntDictOptions(DICT_TYPE.CRM_REGISTRATION_CERT_DEVICE_CLASS)" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="注册人" prop="registrant">
-            <el-input v-model="formData.registrant" placeholder="请输入注册人/备案人" />
+          <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl044dea')" prop="registrant">
+            <el-input v-model="formData.registrant" :placeholder="t('crm.ui.compliance.registrationCert.registrationCert.lbld5dbab')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="生产企业" prop="manufacturer">
-            <el-input v-model="formData.manufacturer" placeholder="请输入生产企业" />
+          <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl390ed7')" prop="manufacturer">
+            <el-input v-model="formData.manufacturer" :placeholder="t('crm.ui.compliance.registrationCert.registrationCert.lblfa7eb5')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="有效期开始" prop="validFrom">
+          <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.lble72c3f')" prop="validFrom">
             <el-date-picker v-model="formData.validFrom" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="有效期截止" prop="validTo">
+          <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl3384cc')" prop="validTo">
             <el-date-picker v-model="formData.validTo" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="适用范围" prop="scope">
-        <el-input type="textarea" v-model="formData.scope" placeholder="请输入产品适用范围" />
+      <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.lblf9e0be')" prop="scope">
+        <el-input type="textarea" v-model="formData.scope" :placeholder="t('crm.ui.compliance.registrationCert.registrationCert.lblf29673')" />
       </el-form-item>
-      <el-form-item label="证书文件" prop="fileUrl">
-        <el-input v-model="formData.fileUrl" placeholder="请输入证书文件地址" />
+      <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl6afe19')" prop="fileUrl">
+        <el-input v-model="formData.fileUrl" :placeholder="t('crm.ui.compliance.registrationCert.registrationCert.lbl7bdeca')" />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item :label="t('common.status')" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio :value="0">有效</el-radio>
-          <el-radio :value="1">即将过期</el-radio>
-          <el-radio :value="2">已过期</el-radio>
+          <el-radio v-for="dict in getIntDictOptions(DICT_TYPE.CRM_REGISTRATION_CERT_STATUS)" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
         </el-radio-group>
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
-      <el-button @click="dialogVisible = false">取 消</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
 import { RegistrationCertApi, RegistrationCertVO } from '@/api/crm/compliance/registrationCert'
+import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 
 defineOptions({ name: 'RegistrationCertForm' })
 const { t } = useI18n()

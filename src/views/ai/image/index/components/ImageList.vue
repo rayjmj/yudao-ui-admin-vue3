@@ -7,7 +7,7 @@
     <template #header>
       绘画任务
       <!-- TODO @fan：看看，怎么优化下这个样子哈。 -->
-      <el-button @click="handleViewPublic">绘画作品</el-button>
+      <el-button @click="handleViewPublic">{{ t('pageLabels.p0cb93d1971') }}</el-button>
     </template>
     <!-- 图片列表 -->
     <div
@@ -53,6 +53,10 @@ import ImageCard from './ImageCard.vue'
 import { ElLoading, LoadingOptionsResolved } from 'element-plus'
 import { AiImageStatusEnum } from '@/views/ai/utils/constants'
 import download from '@/utils/download'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const message = useMessage() // 消息弹窗
 const router = useRouter() // 路由

@@ -19,16 +19,16 @@
   <!-- 统计列表 -->
   <el-card class="mt-16px" shadow="never">
     <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" label="序号" type="index" width="80" />
-      <el-table-column align="center" label="客户来源" prop="source" width="100">
+      <el-table-column align="center" :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" width="80" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.lblcdaa73')" prop="source" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column align="center" label="客户个数" min-width="200" prop="customerCount" />
-      <el-table-column align="center" label="成交个数" min-width="200" prop="dealCount" />
-      <el-table-column align="center" label="来源占比(%)" min-width="200" prop="sourcePortion" />
-      <el-table-column align="center" label="成交占比(%)" min-width="200" prop="dealPortion" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.lbl2e7fe8')" min-width="200" prop="customerCount" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.lbl36d8f4')" min-width="200" prop="dealCount" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerSource.lble4cd09')" min-width="200" prop="sourcePortion" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.lbl0449fb')" min-width="200" prop="dealPortion" />
     </el-table>
   </el-card>
 </template>
@@ -41,6 +41,10 @@ import { EChartsOption } from 'echarts'
 import { DICT_TYPE, getDictLabel } from '@/utils/dict'
 import { isEmpty } from '@/utils/is'
 import { erpCalculatePercentage, getSumValue } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'PortraitCustomerSource' })
 const props = defineProps<{ queryParams: any }>() // 搜索参数

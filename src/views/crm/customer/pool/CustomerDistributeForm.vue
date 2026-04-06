@@ -8,14 +8,14 @@
       label-width="100px"
     >
       <el-form-item :label="t('crm.customer.ownerUserName')" prop="ownerUserId">
-        <el-select v-model="formData.ownerUserId" class="w-1/1">
-          <el-option
-            v-for="item in userOptions"
-            :key="item.id"
-            :label="item.nickname"
-            :value="item.id"
-          />
-        </el-select>
+        <GenericRemoteIdSelect
+          v-model="formData.ownerUserId"
+          :placeholder="t('crm.customer.ownerUserName')"
+          :build-params="(kw) => ({ keyword: kw || undefined })"
+          :load-page="UserApi.getUserPage"
+          :load-one="UserApi.getUser"
+          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+        />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -32,13 +32,13 @@
 import * as CustomerApi from '@/api/crm/customer'
 import * as UserApi from '@/api/system/user'
 import { distributeCustomer } from '@/api/crm/customer'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
 
 const dialogVisible = ref(false) // 弹窗的是否展示
 const formLoading = ref(false) // 表单的加载中：1）修改时的数据加载；2）提交的按钮禁用
-const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
 const formData = ref({
   id: undefined,
   ownerUserId: undefined
@@ -59,8 +59,6 @@ const open = async (id: number) => {
   dialogVisible.value = true
   resetForm()
   formData.value.id = id
-  // 获得用户列表
-  userOptions.value = await UserApi.getSimpleUserList()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 

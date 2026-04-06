@@ -1,35 +1,41 @@
 <template>
   <ContentWrap>
-    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="80px">
-      <el-form-item label="经销商" prop="dealerId">
-        <el-select v-model="queryParams.dealerId" placeholder="请选择经销商" clearable filterable class="!w-240px">
-          <el-option v-for="d in dealerList" :key="d.id" :label="d.name" :value="d.id" />
-        </el-select>
+    <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" prop="dealerId">
+        <GenericRemoteIdSelect
+          v-model="queryParams.dealerId"
+          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl99b926')"
+          class="!w-240px"
+          :build-params="(kw) => ({ name: kw || undefined })"
+          :load-page="DealerApi.getDealerPage"
+          :load-one="DealerApi.getDealer"
+          :label-formatter="(d) => `${d.name}（${d.dealerNo}）`"
+        />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
-          <el-option label="待审" :value="0" />
-          <el-option label="已通过" :value="1" />
-          <el-option label="已驳回" :value="2" />
-          <el-option label="已过期" :value="3" />
+      <el-form-item :label="t('common.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
+          <el-option :label="t('crm.ui.dealer.projectFiling.list.lblc60256')" :value="0" />
+          <el-option :label="t('crm.ui.dealer.projectFiling.list.lbl9650f8')" :value="1" />
+          <el-option :label="t('crm.ui.dealer.projectFiling.list.lble4d672')" :value="2" />
+          <el-option :label="t('crm.ui.compliance.dealerQualification.list.lbl374f76')" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['crm:dealer-project-filing:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="报备编号" align="center" prop="filingNo" width="160px" />
-      <el-table-column label="经销商" align="center" prop="dealerName" width="140px" />
-      <el-table-column label="目标医院" align="center" prop="customerName" width="140px" />
-      <el-table-column label="产品" align="center" prop="productName" width="140px" />
-      <el-table-column label="状态" align="center" prop="status" width="100px">
+      <el-table-column :label="t('crm.ui.dealer.projectFiling.projectFiling.lbl2efda1')" align="center" prop="filingNo" width="160px" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" align="center" prop="dealerName" width="140px" />
+      <el-table-column :label="t('crm.ui.dealer.projectFiling.projectFiling.lbldaa982')" align="center" prop="customerName" width="140px" />
+      <el-table-column :label="t('crm.ui.business.detail.list.lbl8552a9')" align="center" prop="productName" width="140px" />
+      <el-table-column :label="t('common.status')" align="center" prop="status" width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" type="warning">待审</el-tag>
           <el-tag v-else-if="scope.row.status === 1" type="success">已通过</el-tag>
@@ -37,13 +43,19 @@
           <el-tag v-else-if="scope.row.status === 3" type="info">已过期</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="保护期截止" align="center" prop="protectEndDate" width="120px" />
-      <el-table-column label="备注" align="center" prop="remark" />
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column label="操作" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('crm.ui.dealer.projectFiling.projectFiling.lbl58358e')" align="center" prop="protectEndDate" width="120px" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" align="center" prop="remark" />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" width="200px" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:dealer-project-filing:update']">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:dealer-project-filing:delete']">删除</el-button>
+          <el-button link type="warning" @click="handleSubmit(scope.row.id)"
+            v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('crm.ui.compliance.adverseEvent.list.lblbe0724') }}</el-button>
+          <el-button link type="primary" @click="openForm('update', scope.row.id)"
+            v-hasPermi="['crm:dealer-project-filing:update']"
+            v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('common.edit') }}</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)"
+            v-hasPermi="['crm:dealer-project-filing:delete']"
+            v-if="scope.row.status === 0">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -56,6 +68,7 @@
 import { dateFormatter } from '@/utils/formatTime'
 import { DealerProjectFilingApi, DealerProjectFilingVO } from '@/api/crm/dealerProjectFiling'
 import { DealerApi } from '@/api/crm/dealer'
+import GenericRemoteIdSelect from '@/components/RemoteSelect/GenericRemoteIdSelect.vue'
 import ProjectFilingForm from './ProjectFilingForm.vue'
 
 defineOptions({ name: 'CrmDealerProjectFiling' })
@@ -66,7 +79,6 @@ const list = ref<DealerProjectFilingVO[]>([])
 const total = ref(0)
 const queryParams = reactive({ pageNo: 1, pageSize: 10, dealerId: undefined, status: undefined })
 const queryFormRef = ref()
-const dealerList = ref<any[]>([])
 
 const getList = async () => {
   loading.value = true
@@ -74,13 +86,21 @@ const getList = async () => {
     const data = await DealerProjectFilingApi.getPage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }
 const resetQuery = () => { queryFormRef.value.resetFields(); handleQuery() }
 const formRef = ref()
 const openForm = (type: string, id?: number) => { formRef.value.open(type, id) }
+const handleSubmit = async (id: number) => {
+  try {
+    await message.confirm('确认提交审批？')
+    await DealerProjectFilingApi.submit(id)
+    message.success('提交成功')
+    await getList()
+  } catch {}
+}
 const handleDelete = async (id: number) => {
   try {
     await message.delConfirm()
@@ -92,6 +112,5 @@ const handleDelete = async (id: number) => {
 
 onMounted(async () => {
   await getList()
-  dealerList.value = await DealerApi.getDealerSimpleList()
 })
 </script>

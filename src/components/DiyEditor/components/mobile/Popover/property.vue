@@ -2,13 +2,13 @@
   <el-form label-width="80px" :model="formData">
     <Draggable v-model="formData.list" :empty-item="{ showType: 'once' }">
       <template #default="{ element, index }">
-        <el-form-item label="图片" :prop="`list[${index}].imgUrl`">
+        <el-form-item :label="t('pageLabels.pbe8da62ea1')" :prop="`list[${index}].imgUrl`">
           <UploadImg v-model="element.imgUrl" height="56px" width="56px" />
         </el-form-item>
-        <el-form-item label="跳转链接" :prop="`list[${index}].url`">
+        <el-form-item :label="t('pageLabels.pb0fb9e44fb')" :prop="`list[${index}].url`">
           <AppLinkInput v-model="element.url" />
         </el-form-item>
-        <el-form-item label="显示次数" :prop="`list[${index}].showType`">
+        <el-form-item :label="t('pageLabels.ped7e536811')" :prop="`list[${index}].showType`">
           <el-radio-group v-model="element.showType">
             <el-tooltip content="只显示一次，下次打开时不显示" placement="bottom">
               <el-radio value="once">一次</el-radio>
@@ -26,6 +26,10 @@
 <script setup lang="ts">
 import { PopoverProperty } from './config'
 import { useVModel } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 // 弹窗广告属性面板
 defineOptions({ name: 'PopoverProperty' })

@@ -8,7 +8,7 @@
           <template #icon>
             <Icon icon="ph:copy-bold" />
           </template>
-          复制
+          {{ t('pageLabels.p4edd1d0087') }}
         </el-button>
       </h3>
     </template>
@@ -25,7 +25,7 @@
           <template #icon>
             <Icon icon="material-symbols:stop" />
           </template>
-          终止生成
+          {{ t('pageLabels.p82aa9c0a28') }}
         </el-button>
         <el-input
           id="inputId"
@@ -34,7 +34,7 @@
           autosize
           :input-style="{ boxShadow: 'none' }"
           resize="none"
-          placeholder="生成的内容……"
+          :placeholder="t('pageLabels.p9a2ffee189')"
         />
       </div>
     </div>
@@ -43,6 +43,10 @@
 
 <script setup lang="ts">
 import { useClipboard } from '@vueuse/core'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 const message = useMessage() // 消息弹窗
 const { copied, copy } = useClipboard() // 粘贴板

@@ -9,8 +9,8 @@
       v-model="times"
       value-format="YYYY-MM-DD HH:mm:ss"
       type="daterange"
-      start-placeholder="开始日期"
-      end-placeholder="结束日期"
+      start-:placeholder="t('pageLabels.p1f29196891')"
+      end-:placeholder="t('pageLabels.pf4b9b2b5de')"
       :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
       :shortcuts="shortcuts"
       class="!w-240px"
@@ -22,6 +22,10 @@
 <script lang="ts" setup>
 import dayjs from 'dayjs'
 import * as DateUtil from '@/utils/formatTime'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 快捷日期范围选择组件 */
 defineOptions({ name: 'ShortcutDateRangePicker' })

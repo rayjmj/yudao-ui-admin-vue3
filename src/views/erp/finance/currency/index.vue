@@ -1,17 +1,17 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item label="源币种" prop="fromCurrency">
-        <el-input v-model="queryParams.fromCurrency" placeholder="如 USD" clearable class="!w-150px" />
+      <el-form-item :label="t('erp.ui.finance.currency.currency.lblf61379')" prop="fromCurrency">
+        <el-input v-model="queryParams.fromCurrency" :placeholder="t('erp.ui.finance.currency.list.uSD')" clearable class="!w-150px" />
       </el-form-item>
-      <el-form-item label="目标币种" prop="toCurrency">
-        <el-input v-model="queryParams.toCurrency" placeholder="如 CNY" clearable class="!w-150px" />
+      <el-form-item :label="t('erp.ui.finance.currency.currency.lbl0f1fe5')" prop="toCurrency">
+        <el-input v-model="queryParams.toCurrency" :placeholder="t('erp.ui.finance.currency.currency.cNY')" clearable class="!w-150px" />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> 搜索</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> 重置</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['erp:currency-exchange:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> 新增
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -19,19 +19,19 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column label="源币种" align="center" prop="fromCurrency" width="100" />
-      <el-table-column label="目标币种" align="center" prop="toCurrency" width="100" />
-      <el-table-column label="汇率" align="right" prop="exchangeRate" width="150">
+      <el-table-column :label="t('erp.ui.finance.currency.currency.lblf61379')" align="center" prop="fromCurrency" width="100" />
+      <el-table-column :label="t('erp.ui.finance.currency.currency.lbl0f1fe5')" align="center" prop="toCurrency" width="100" />
+      <el-table-column :label="t('erp.ui.finance.currency.currency.lbla4bf2f')" align="right" prop="exchangeRate" width="150">
         <template #default="scope">{{ scope.row.exchangeRate?.toFixed(6) }}</template>
       </el-table-column>
-      <el-table-column label="生效日期" align="center" prop="effectiveDate" width="130" />
-      <el-table-column label="创建时间" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column label="操作" align="center" fixed="right" width="150">
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" align="center" prop="effectiveDate" width="130" />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="150">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)"
-            v-hasPermi="['erp:currency-exchange:update']">编辑</el-button>
+            v-hasPermi="['erp:currency-exchange:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)"
-            v-hasPermi="['erp:currency-exchange:delete']">删除</el-button>
+            v-hasPermi="['erp:currency-exchange:delete']">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -65,7 +65,7 @@ const getList = async () => {
     const data = await CurrencyExchangeApi.getCurrencyExchangePage(queryParams)
     list.value = data.list
     total.value = data.total
-  } finally { loading.value = false }
+  } catch {} finally { loading.value = false }
 }
 
 const handleQuery = () => { queryParams.pageNo = 1; getList() }

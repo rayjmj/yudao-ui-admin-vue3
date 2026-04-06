@@ -3,43 +3,43 @@
   <el-row justify="end">
     <el-button @click="openForm">
       <Icon class="mr-5px" icon="clarity:contract-line" />
-      创建合同
+      {{ t('crm.ui.contract.components.contractList.lbl53602d') }}
     </el-button>
   </el-row>
 
   <!-- 列表 -->
   <ContentWrap class="mt-10px">
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="合同名称" fixed="left" align="center" prop="name">
+      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lblf277a7')" fixed="left" align="center" prop="name">
         <template #default="scope">
           <el-link type="primary" :underline="false" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column label="合同编号" align="center" prop="no" />
-      <el-table-column label="客户名称" align="center" prop="customerName" />
+      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lbl41733b')" align="center" prop="no" />
+      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" align="center" prop="customerName" />
       <el-table-column
-        label="合同金额（元）"
+        :label="t('crm.ui.backlog.components.contractAuditList.lblc195a6')"
         align="center"
         prop="totalPrice"
         :formatter="erpPriceTableColumnFormatter"
       />
       <el-table-column
-        label="开始时间"
+        :label="t('crm.ui.contract.contract.lbl8af6eb')"
         align="center"
         prop="startTime"
         :formatter="dateFormatter"
         width="180px"
       />
       <el-table-column
-        label="结束时间"
+        :label="t('crm.ui.contract.contract.lbl9f49ab')"
         align="center"
         prop="endTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column align="center" label="状态" prop="auditStatus">
+      <el-table-column align="center" :label="t('common.status')" prop="auditStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
@@ -64,6 +64,10 @@ import { BizTypeEnum } from '@/api/crm/permission'
 import { dateFormatter } from '@/utils/formatTime'
 import { DICT_TYPE } from '@/utils/dict'
 import { erpPriceTableColumnFormatter } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 defineOptions({ name: 'CrmContractList' })
 const props = defineProps<{

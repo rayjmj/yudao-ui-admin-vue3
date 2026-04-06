@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" title="设置热区" width="780" @close="handleClose">
+  <Dialog v-model="dialogVisible" :title="t('pageLabels.p51c58b7857')" width="780" @close="handleClose">
     <div ref="container" class="relative h-full w-750px">
       <el-image :src="imgUrl" class="pointer-events-none h-full w-750px select-none" />
       <div
@@ -31,11 +31,11 @@
     <template #footer>
       <el-button @click="handleAdd" type="primary" plain>
         <Icon icon="ep:plus" class="mr-5px" />
-        添加热区
+        {{ t('pageLabels.p0468bbaa11') }}
       </el-button>
       <el-button @click="handleSubmit" type="primary" plain>
         <Icon icon="ep:check" class="mr-5px" />
-        确定
+        {{ t('pageLabels.pf526c89937') }}
       </el-button>
     </template>
   </Dialog>
@@ -56,6 +56,10 @@ import {
 } from './controller'
 import { AppLink } from '@/components/AppLinkInput/data'
 import { remove } from 'lodash-es'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 
 /** 热区编辑对话框 */
 defineOptions({ name: 'HotZoneEditDialog' })

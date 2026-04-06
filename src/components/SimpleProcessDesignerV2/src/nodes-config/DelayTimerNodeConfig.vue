@@ -25,7 +25,7 @@
     </template>
     <div>
       <el-form ref="formRef" :model="configForm" label-position="top" :rules="formRules">
-        <el-form-item label="延迟时间" prop="delayType">
+        <el-form-item :label="t('pageLabels.p432e2a6f9d')" prop="delayType">
           <el-radio-group v-model="configForm.delayType">
             <el-radio-button
               v-for="item in DELAY_TYPE"
@@ -60,7 +60,7 @@
             class="mr-2"
             v-model="configForm.dateTime"
             type="datetime"
-            placeholder="请选择日期和时间"
+            :placeholder="t('pageLabels.pdd34273f5d')"
             value-format="YYYY-MM-DDTHH:mm:ss"
           />
           <el-text>后进入下一节点</el-text>
@@ -70,8 +70,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">确 定</el-button>
-        <el-button @click="closeDrawer">取 消</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
+        <el-button @click="closeDrawer">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
       </div>
     </template>
   </el-drawer>
@@ -87,6 +87,10 @@ import {
 } from '../consts'
 import { useWatchNode, useDrawer, useNodeName } from '../node'
 import { convertTimeUnit } from '../utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineOptions({
   name: 'DelayTimerNodeConfig'
 })
