@@ -119,15 +119,36 @@ async function runInit() {
 
     // 3) 模型
     const modelList = (await ModelApi.getModelList(undefined)) ?? []
-    const existingByKey = new Map((modelList as { key: string; id: number }[]).map((m) => [m.key, m.id]))
+    const existingByKey = new Map((modelList as { key: string; id: string | number }[]).map((m) => [m.key, m.id]))
     for (let i = 0; i < OA_ADMIN_MODELS.length; i++) {
       const meta = OA_ADMIN_MODELS[i]
       const existingId = existingByKey.get(meta.key)
       if (existingId != null) {
+        const formId = formIds[meta.formIndex]
+        const formName = OA_ADMIN_FORMS[meta.formIndex].name
         try {
-          await ModelApi.updateModel({ id: existingId, name: meta.name, description: `OA行政-${meta.name}`, nameI18n: meta.nameI18n, descriptionI18n: meta.descriptionI18n, type: BpmModelType.BPMN, visible: true } as any)
+          await ModelApi.updateModel({
+            id: existingId as any,
+            key: meta.key,
+            name: meta.name,
+            description: `OA行政-${meta.name}`,
+            nameI18n: meta.nameI18n,
+            descriptionI18n: meta.descriptionI18n,
+            category: OA_ADMIN_CATEGORY.code,
+            formType: BpmModelFormType.NORMAL,
+            formId,
+            formName,
+            formCustomCreatePath: '',
+            formCustomViewPath: '',
+            type: BpmModelType.BPMN,
+            visible: true,
+            startUserType: 0,
+            managerUserIds: [currentUserId]
+          } as any)
           log(`流程模型「${meta.name}」（key=${meta.key}）已存在，已更新多语言字段`)
-        } catch (e: any) { log(`更新多语言失败 ${meta.name}：${e?.message ?? e}`) }
+        } catch (e: any) {
+          log(`更新多语言失败 ${meta.name}：${e?.message ?? e}`)
+        }
         continue
       }
       const formId = formIds[meta.formIndex]

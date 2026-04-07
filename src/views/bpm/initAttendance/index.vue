@@ -129,21 +129,32 @@ async function runInit() {
 
     // 3) 模型：按 key 查现有列表，已存在则跳过创建与发布，否则新建并发布
     const modelList = (await ModelApi.getModelList(undefined)) ?? []
-    const existingByKey = new Map((modelList as { key: string; id: number }[]).map((m) => [m.key, m.id]))
+    const existingByKey = new Map((modelList as { key: string; id: string | number }[]).map((m) => [m.key, m.id]))
     for (let i = 0; i < ATTENDANCE_MODELS.length; i++) {
       const meta = ATTENDANCE_MODELS[i]
       const existingId = existingByKey.get(meta.key)
       if (existingId != null) {
-        // 已存在：补全多语言字段
+        // 已存在：补全多语言（须与 BpmModelSaveReqVO 校验一致：key、formType、managerUserIds 等必填）
+        const formId = formIds[meta.formIndex]
+        const formName = ATTENDANCE_FORMS[meta.formIndex].name
         try {
           await ModelApi.updateModel({
-            id: existingId,
+            id: existingId as any,
+            key: meta.key,
             name: meta.name,
             description: `考勤-${meta.name}`,
             nameI18n: (meta as any).nameI18n,
             descriptionI18n: (meta as any).descriptionI18n,
+            category: ATTENDANCE_CATEGORY.code,
+            formType: BpmModelFormType.NORMAL,
+            formId,
+            formName,
+            formCustomCreatePath: '',
+            formCustomViewPath: '',
             type: BpmModelType.BPMN,
-            visible: true
+            visible: true,
+            startUserType: 0,
+            managerUserIds: [currentUserId]
           } as any)
           log(`流程模型「${meta.name}」（key=${meta.key}）已存在，已更新多语言字段`)
         } catch (e: any) {

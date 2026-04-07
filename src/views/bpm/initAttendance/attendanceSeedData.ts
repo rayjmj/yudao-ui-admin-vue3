@@ -177,12 +177,13 @@ export const ATTENDANCE_FORMS: Omit<FormVO, 'id' | 'createTime'>[] = [
 ]
 
 // 流程 key 与表单在 ATTENDANCE_FORMS 中的下标对应（含多语言，便于 App 按 lang 展示）
+/** 英文流程名尽量 ≤8 字符，避免 App「新建申请」宫格五列时标签被截断（nameI18n.en 供移动端展示） */
 export const ATTENDANCE_MODELS = [
-  { key: 'attendance_leave', name: '请假申请', formIndex: 0, nameI18n: '{"zh":"请假申请","en":"Leave Request","ja":"休暇申請"}', descriptionI18n: '{"zh":"考勤-请假申请","en":"Attendance - Leave","ja":"勤怠-休暇申請"}' },
-  { key: 'attendance_trip', name: '出差申请', formIndex: 1, nameI18n: '{"zh":"出差申请","en":"Business Trip","ja":"出張申請"}', descriptionI18n: '{"zh":"考勤-出差申请","en":"Attendance - Trip","ja":"勤怠-出張申請"}' },
-  { key: 'attendance_overtime', name: '加班申请', formIndex: 2, nameI18n: '{"zh":"加班申请","en":"Overtime Request","ja":"残業申請"}', descriptionI18n: '{"zh":"考勤-加班申请","en":"Attendance - Overtime","ja":"勤怠-残業申請"}' },
-  { key: 'attendance_correction', name: '补卡申请', formIndex: 3, nameI18n: '{"zh":"补卡申请","en":"Punch Card","ja":"打刻申請"}', descriptionI18n: '{"zh":"考勤-补卡申请","en":"Attendance - Punch correction","ja":"勤怠-打刻申請"}' },
-  { key: 'attendance_outside', name: '外出申请', formIndex: 4, nameI18n: '{"zh":"外出申请","en":"Outing Request","ja":"外出申請"}', descriptionI18n: '{"zh":"考勤-外出申请","en":"Attendance - Outing","ja":"勤怠-外出申請"}' }
+  { key: 'attendance_leave', name: '请假申请', formIndex: 0, nameI18n: '{"zh":"请假申请","en":"Leave","ja":"休暇申請"}', descriptionI18n: '{"zh":"考勤-请假申请","en":"Leave","ja":"勤怠-休暇申請"}' },
+  { key: 'attendance_trip', name: '出差申请', formIndex: 1, nameI18n: '{"zh":"出差申请","en":"Trip","ja":"出張申請"}', descriptionI18n: '{"zh":"考勤-出差申请","en":"Trip","ja":"勤怠-出張申請"}' },
+  { key: 'attendance_overtime', name: '加班申请', formIndex: 2, nameI18n: '{"zh":"加班申请","en":"OT","ja":"残業申請"}', descriptionI18n: '{"zh":"考勤-加班申请","en":"OT","ja":"勤怠-残業申請"}' },
+  { key: 'attendance_correction', name: '补卡申请', formIndex: 3, nameI18n: '{"zh":"补卡申请","en":"Punch","ja":"打刻申請"}', descriptionI18n: '{"zh":"考勤-补卡申请","en":"Punch","ja":"勤怠-打刻申請"}' },
+  { key: 'attendance_outside', name: '外出申请', formIndex: 4, nameI18n: '{"zh":"外出申请","en":"Away","ja":"外出申請"}', descriptionI18n: '{"zh":"考勤-外出申请","en":"Away","ja":"勤怠-外出申請"}' }
 ]
 
 /** 审批策略：发起人连续多级部门负责人（员工→直属主管→上级…；主管发起→再上一级开始） */
