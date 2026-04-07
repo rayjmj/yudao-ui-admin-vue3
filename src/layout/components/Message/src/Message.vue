@@ -202,13 +202,20 @@ onMounted(() => {
   align-items: center;
   height: var(--top-tool-height);
 
+  /* 勿铺满整行高度：否则 el-badge 的 is-fixed 以整块为参照，top:0 + translateY(-50%) 会让红点顶到栏外 */
   .item {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    height: 100%;
+    line-height: 1;
     position: relative;
+  }
+
+  /* 顶栏靠右时，覆盖 EP 默认 translateX(100%)，避免角标被推出视口；与图标右上角对齐 */
+  :deep(.el-badge__content.is-fixed.is-dot) {
+    right: 0;
+    top: 0;
+    transform: translate(50%, -50%);
   }
 }
 

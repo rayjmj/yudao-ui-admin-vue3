@@ -6,7 +6,6 @@
   >
     <template #header>
       绘画任务
-      <!-- TODO @fan：看看，怎么优化下这个样子哈。 -->
       <el-button @click="handleViewPublic">{{ t('pageLabels.p0cb93d1971') }}</el-button>
     </template>
     <!-- 图片列表 -->

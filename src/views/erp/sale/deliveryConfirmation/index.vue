@@ -16,25 +16,25 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lblc93332')" prop="confirmationNo" width="180" />
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.iD')" prop="saleOutId" width="100" />
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.iD2')" prop="customerId" width="100" />
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lbl80f837')" prop="confirmMethod" width="120">
+    <el-table v-loading="loading" :data="list" table-layout="auto">
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lblc93332')" prop="confirmationNo" min-width="180" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.iD')" prop="saleOutId" min-width="120" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.iD2')" prop="customerId" min-width="120" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lbl80f837')" prop="confirmMethod" min-width="140">
         <template #default="{ row }">
           {{ row.confirmMethod === 1 ? 'H5签收' : row.confirmMethod === 2 ? '销售代确认' : '-' }}
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lbl5b951a')" prop="signerName" width="100" />
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lblb5ca59')" prop="confirmTime" width="180" />
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lbl213085')" prop="creditTermDays" width="100" />
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lble836eb')" prop="dueDate" width="120" />
-      <el-table-column align="center" :label="t('common.status')" prop="status" width="100">
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lbl5b951a')" prop="signerName" min-width="120" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lblb5ca59')" prop="confirmTime" min-width="170" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lbl213085')" prop="creditTermDays" min-width="120" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lble836eb')" prop="dueDate" min-width="130" />
+      <el-table-column align="center" :label="t('common.status')" prop="status" min-width="110">
         <template #default="{ row }">
           <el-tag :type="statusTagType[row.status]">{{ statusMap[row.status] }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('common.operate')" width="200">
+      <el-table-column align="center" :label="t('common.operate')" min-width="200">
         <template #default="{ row }">
           <el-button v-hasPermi="['erp:delivery-confirmation:query']" link type="primary" @click="handleDetail(row)">
             {{ t('erp.ui.finance.budget.list.lblee1e68') }}

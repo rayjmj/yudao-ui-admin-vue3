@@ -9,16 +9,16 @@
 
   <!-- 统计列表 -->
   <el-card class="mt-16px" shadow="never">
-    <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" fixed="left" :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" width="80" />
-      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" prop="name" width="160">
+    <el-table v-loading="loading" :data="list" table-layout="auto">
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" min-width="80" />
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" prop="name" min-width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" prop="customerName" width="120">
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" prop="customerName" min-width="120">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -34,61 +34,53 @@
         align="center"
         :label="t('crm.ui.business.detail.businessDetailsHeader.lble0c1c5')"
         prop="totalPrice"
-        width="140"
-      />
+        width="140" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('crm.ui.business.business.lbl6c11ee')"
         prop="dealTime"
-        width="180px"
-      />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" width="200" />
+        width="180px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" min-width="200" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('crm.ui.backlog.components.clueFollowList.lbleb13a1')"
         prop="contactNextTime"
-        width="180px"
-      />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserName" width="100px" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl76c0bf')" prop="ownerUserDeptName" width="100px" />
+        width="180px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserName" min-width="100px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl76c0bf')" prop="ownerUserDeptName" min-width="100px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('crm.ui.backlog.components.clueFollowList.lbl620a2f')"
         prop="contactLastTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')"
         prop="updateTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('common.createTime')"
         prop="createTime"
-        width="180px"
-      />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creatorName" width="100px" />
+        width="180px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creatorName" min-width="100px" />
       <el-table-column
         align="center"
         fixed="right"
         :label="t('crm.ui.business.business.lbldbd11d')"
         prop="statusTypeName"
-        width="140"
-      />
+        width="140" />
       <el-table-column
         align="center"
         fixed="right"
         :label="t('crm.ui.business.businessUpdateStatus.lbl0f9a46')"
         prop="statusName"
-        width="120"
-      />
+        width="120" />
     </el-table>
     <!-- 分页 -->
     <Pagination

@@ -17,8 +17,7 @@
     :data="list"
     :stripe="true"
     :show-overflow-tooltip="true"
-    class="mt-4"
-  >
+    class="mt-4" table-layout="auto">
     <el-table-column :label="t('crm.customer.limitConfig.id')" align="center" prop="id" />
     <el-table-column
       :label="t('crm.customer.limitConfig.targetUsers')"
@@ -37,15 +36,13 @@
           : t('crm.customer.limitConfig.maxLockCount')
       "
       align="center"
-      prop="maxCount"
-    />
+      prop="maxCount" />
     <el-table-column
       v-if="confType === LimitConfType.CUSTOMER_QUANTITY_LIMIT"
       :label="t('crm.customer.limitConfig.dealCountEnabled')"
       align="center"
       prop="dealCountEnabled"
-      min-width="100"
-    >
+      min-width="100">
       <template #default="scope">
         <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.dealCountEnabled" />
       </template>
@@ -55,14 +52,12 @@
       align="center"
       prop="createTime"
       :formatter="dateFormatter"
-      width="180px"
-    />
+      width="180px" />
     <el-table-column
       :label="t('common.operate')"
       align="center"
       min-width="110"
-      fixed="right"
-    >
+      fixed="right">
       <template #default="scope">
         <el-button
           link

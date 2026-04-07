@@ -1,21 +1,19 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" :inline="true" label-width="68px">
-      <el-form-item :label="t('pageLabels.p98b7a91101')" prop="certificateName">
-        <el-input v-model="queryParams.certificateName" :placeholder="t('pageLabels.p601816e170')" clearable class="!w-200px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('systemOa.certificate.name')" prop="certificateName">
+        <el-input v-model="queryParams.certificateName" :placeholder="t('systemOa.certificate.placeholderName')" clearable class="!w-200px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('pageLabels.p382f4b5559')" clearable class="!w-200px">
-          <el-option :label="t('pageLabels.pf78d037abc')" :value="0" />
-          <el-option :label="t('pageLabels.p810ab25a9c')" :value="1" />
-          <el-option :label="t('pageLabels.p1354374f76')" :value="2" />
+      <el-form-item :label="t('systemOa.common.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('systemOa.common.pleaseSelect')" clearable class="!w-200px">
+          <el-option v-for="opt in certStatusFilterOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />{{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('systemOa.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />{{ t('systemOa.common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['system:oa-certificate:create']">
-          <Icon icon="ep:plus" class="mr-5px" />{{ t('pageLabels.p2cd9e6ce81') }}
+          <Icon icon="ep:plus" class="mr-5px" />{{ t('systemOa.common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -23,27 +21,27 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true">
       <el-table-column label="ID" align="center" prop="id" width="60" />
-      <el-table-column :label="t('pageLabels.p98b7a91101')" align="center" prop="name" show-overflow-tooltip />
-      <el-table-column :label="t('pageLabels.p829ee16e2f')" align="center" prop="certNo" width="150" />
-      <el-table-column :label="t('pageLabels.p7e8c7b3495')" align="center" prop="certType" width="120">
+      <el-table-column :label="t('systemOa.certificate.name')" align="center" prop="name" show-overflow-tooltip />
+      <el-table-column :label="t('systemOa.certificate.certNo')" align="center" prop="certNo" width="150" />
+      <el-table-column :label="t('systemOa.certificate.certType')" align="center" prop="certType" width="120">
         <template #default="{ row }">
-          {{ ['','营业执照','经营许可','GSP','注册证','其他'][row.certType] || '' }}
+          {{ certTypeText(row.certType) }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.pfd0604e6d1')" align="center" prop="issueDate" width="120" />
-      <el-table-column :label="t('pageLabels.pe3e6269d95')" align="center" prop="expiryDate" width="120" />
-      <el-table-column :label="t('pageLabels.p59dd609579')" align="center" prop="issueAuthority" show-overflow-tooltip />
-      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" prop="status" width="100">
+      <el-table-column :label="t('systemOa.certificate.issueDate')" align="center" prop="issueDate" width="120" />
+      <el-table-column :label="t('systemOa.certificate.expiryDate')" align="center" prop="expiryDate" width="120" />
+      <el-table-column :label="t('systemOa.certificate.issueAuthority')" align="center" prop="issueAuthority" show-overflow-tooltip />
+      <el-table-column :label="t('systemOa.common.status')" align="center" prop="status" width="100">
         <template #default="{ row }">
-          <el-tag v-if="row.status === 0" type="success">正常</el-tag>
-          <el-tag v-else-if="row.status === 1" type="warning">即将到期</el-tag>
-          <el-tag v-else type="danger">已过期</el-tag>
+          <el-tag v-if="row.status === 0" type="success">{{ t('systemOa.common.certNormal') }}</el-tag>
+          <el-tag v-else-if="row.status === 1" type="warning">{{ t('systemOa.common.certExpiring') }}</el-tag>
+          <el-tag v-else type="danger">{{ t('systemOa.common.certExpired') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('systemOa.common.action')" align="center" width="150" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['system:oa-certificate:update']">{{ t('pageLabels.pa7f814c0a4') }}</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['system:oa-certificate:delete']">{{ t('pageLabels.p3755f56f2f') }}</el-button>
+          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['system:oa-certificate:update']">{{ t('systemOa.common.edit') }}</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['system:oa-certificate:delete']">{{ t('systemOa.common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -63,6 +61,18 @@ const loading = ref(true)
 const total = ref(0)
 const list = ref<CertificateVO[]>([])
 const queryParams = reactive({ pageNo: 1, pageSize: 10, certificateName: undefined, status: undefined })
+
+const certTypeKeys = ['', 'businessLicense', 'license', 'gsp', 'registration', 'other'] as const
+const certTypeText = (type: number) => {
+  const key = certTypeKeys[type]
+  return key ? t(`systemOa.certificate.types.${key}`) : ''
+}
+
+const certStatusFilterOptions = computed(() => [
+  { value: 0, label: t('systemOa.common.certNormal') },
+  { value: 1, label: t('systemOa.common.certExpiring') },
+  { value: 2, label: t('systemOa.common.certExpired') }
+])
 
 const getList = async () => { loading.value = true; try { const data = await CertificateApi.getPage(queryParams); list.value = data.list; total.value = data.total } catch {} finally { loading.value = false } }
 const handleQuery = () => { queryParams.pageNo = 1; getList() }

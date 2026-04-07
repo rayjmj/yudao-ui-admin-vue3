@@ -22,12 +22,12 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column label="ID" align="center" prop="id" width="60" />
-      <el-table-column :label="t('hr.recruitment.positionName')" align="center" prop="positionName" show-overflow-tooltip />
-      <el-table-column :label="t('hr.recruitment.count')" align="center" prop="count" width="90" />
-      <el-table-column :label="t('hr.recruitment.deadline')" align="center" prop="deadline" width="110" />
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="90">
+    <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
+      <el-table-column label="ID" align="center" prop="id" min-width="72" />
+      <el-table-column :label="t('hr.recruitment.positionName')" align="center" prop="positionName" min-width="200" show-overflow-tooltip />
+      <el-table-column :label="t('hr.recruitment.count')" align="center" prop="count" min-width="100" />
+      <el-table-column :label="t('hr.recruitment.deadline')" align="center" prop="deadline" min-width="120" />
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="120">
         <template #default="{ row }">
           <el-tag v-if="row.status === 0" type="info">{{ t('hr.recruitment.statusDraft') }}</el-tag>
           <el-tag v-else-if="row.status === 1" type="warning">{{ t('hr.recruitment.statusApproving') }}</el-tag>
@@ -35,8 +35,8 @@
           <el-tag v-else type="success">{{ t('hr.recruitment.statusCompleted') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['system:hr-recruitment:update']">{{ t('action.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['system:hr-recruitment:delete']">{{ t('action.delete') }}</el-button>

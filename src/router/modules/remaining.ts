@@ -147,7 +147,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
   {
     path: '/hr',
     component: Layout,
-    name: 'Hr',
+    name: 'HrRemaining',
     meta: {
       hidden: true
     },

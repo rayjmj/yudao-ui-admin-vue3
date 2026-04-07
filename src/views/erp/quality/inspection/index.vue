@@ -29,21 +29,21 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('erp.quality.inspection.no')" align="center" prop="inspectionNo" width="180px" />
-      <el-table-column :label="t('erp.quality.inspection.inspectionType')" align="center" prop="inspectionType" width="130px">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('erp.quality.inspection.no')" align="center" prop="inspectionNo" min-width="180px" />
+      <el-table-column :label="t('erp.quality.inspection.inspectionType')" align="center" prop="inspectionType" min-width="130px">
         <template #default="scope">
           <el-tag v-if="scope.row.inspectionType === 1">{{ t('erp.quality.inspection.typeIQC') }}</el-tag>
           <el-tag v-else-if="scope.row.inspectionType === 2" type="success">{{ t('erp.quality.inspection.typeOQC') }}</el-tag>
           <el-tag v-else-if="scope.row.inspectionType === 3" type="warning">{{ t('erp.quality.inspection.typeProcess') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.quality.inspection.product')" align="center" prop="productName" width="160px" />
-      <el-table-column :label="t('erp.quality.inspection.batchNo')" align="center" prop="batchNo" width="150px" />
-      <el-table-column :label="t('erp.quality.inspection.quantity')" align="center" prop="quantity" width="100px" />
-      <el-table-column :label="t('erp.quality.inspection.sampleQuantity')" align="center" prop="sampleQuantity" width="100px" />
-      <el-table-column :label="t('erp.quality.inspection.inspectionDate')" align="center" prop="inspectionDate" :formatter="dateFormatter2" width="120px" />
-      <el-table-column :label="t('erp.quality.inspection.result')" align="center" prop="result" width="110px">
+      <el-table-column :label="t('erp.quality.inspection.product')" align="center" prop="productName" min-width="160px" />
+      <el-table-column :label="t('erp.quality.inspection.batchNo')" align="center" prop="batchNo" min-width="150px" />
+      <el-table-column :label="t('erp.quality.inspection.quantity')" align="center" prop="quantity" min-width="100px" />
+      <el-table-column :label="t('erp.quality.inspection.sampleQuantity')" align="center" prop="sampleQuantity" min-width="100px" />
+      <el-table-column :label="t('erp.quality.inspection.inspectionDate')" align="center" prop="inspectionDate" :formatter="dateFormatter2" min-width="120px" />
+      <el-table-column :label="t('erp.quality.inspection.result')" align="center" prop="result" min-width="110px">
         <template #default="scope">
           <el-tag v-if="scope.row.result === 0" type="info">{{ t('erp.quality.inspection.resultPending') }}</el-tag>
           <el-tag v-else-if="scope.row.result === 1" type="success">{{ t('erp.quality.inspection.resultPass') }}</el-tag>
@@ -52,8 +52,8 @@
         </template>
       </el-table-column>
       <el-table-column :label="t('common.remark')" align="center" prop="remark" />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['erp:quality-inspection:update']">{{ t('action.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['erp:quality-inspection:delete']">{{ t('action.delete') }}</el-button>

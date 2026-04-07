@@ -67,42 +67,41 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('erp.stockBatch.batchNo')" align="center" prop="batchNo" width="180px" />
-      <el-table-column :label="t('erp.stockBatch.productName')" align="center" prop="productName" width="160px" />
-      <el-table-column :label="t('erp.stockBatch.manufactureDate')" align="center" prop="manufactureDate" width="120px" />
-      <el-table-column :label="t('erp.stockBatch.expiryDate')" align="center" prop="expiryDate" width="120px">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('erp.stockBatch.batchNo')" align="center" prop="batchNo" min-width="180px" />
+      <el-table-column :label="t('erp.stockBatch.productName')" align="center" prop="productName" min-width="160px" />
+      <el-table-column :label="t('erp.stockBatch.manufactureDate')" align="center" prop="manufactureDate" min-width="120px" />
+      <el-table-column :label="t('erp.stockBatch.expiryDate')" align="center" prop="expiryDate" min-width="120px">
         <template #default="scope">
           <span :class="isExpiringSoon(scope.row.expiryDate) ? 'text-red-500 font-bold' : ''">
             {{ scope.row.expiryDate }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.stockBatch.totalCount')" align="center" prop="totalCount" width="120px" />
-      <el-table-column :label="t('erp.stockBatch.remainCount')" align="center" prop="remainCount" width="120px">
+      <el-table-column :label="t('erp.stockBatch.totalCount')" align="center" prop="totalCount" min-width="120px" />
+      <el-table-column :label="t('erp.stockBatch.remainCount')" align="center" prop="remainCount" min-width="120px">
         <template #default="scope">
           <span :class="scope.row.remainCount <= 0 ? 'text-gray-400' : ''">
             {{ scope.row.remainCount }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.stockBatch.batchStatus')" align="center" prop="status" width="100px">
+      <el-table-column :label="t('erp.stockBatch.batchStatus')" align="center" prop="status" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" type="success">{{ t('erp.stockBatch.statusNormal') }}</el-tag>
           <el-tag v-else-if="scope.row.status === 1" type="danger">{{ t('erp.stockBatch.statusLocked') }}</el-tag>
           <el-tag v-else-if="scope.row.status === 2" type="info">{{ t('erp.stockBatch.statusDepleted') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.stockBatch.supplier')" align="center" prop="supplierName" width="140px" />
+      <el-table-column :label="t('erp.stockBatch.supplier')" align="center" prop="supplierName" min-width="140px" />
       <el-table-column :label="t('common.remark')" align="center" prop="remark" />
       <el-table-column
         :label="t('common.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column :label="t('common.operate')" align="center" width="200px" fixed="right">
+        width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="200px" fixed="right">
         <template #default="scope">
           <el-button
             link

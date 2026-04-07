@@ -103,7 +103,7 @@
             </div>
           </el-tab-pane>
 
-          <!-- 流转评论 TODO 待开发 -->
+          <!-- 流转评论（未启用） -->
           <el-tab-pane :label="t('bpm.processDetail.tabs.comment')" name="comment" v-if="false">
             <div class="form-scroll-area">
               <el-scrollbar> 流转评论 </el-scrollbar>

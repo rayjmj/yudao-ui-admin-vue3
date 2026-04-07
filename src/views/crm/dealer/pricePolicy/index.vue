@@ -22,15 +22,15 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" align="center" prop="dealerName" width="160px" />
-      <el-table-column :label="t('crm.ui.business.detail.list.lbl8552a9')" align="center" prop="productName" width="160px" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbl506566')" align="center" prop="dealerPrice" width="120px" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbl94a2dc')" align="center" prop="rebatePercent" width="120px" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" align="center" prop="effectiveDate" width="120px" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbla4dfd8')" align="center" prop="expiryDate" width="120px" />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" align="center" prop="dealerName" min-width="160px" />
+      <el-table-column :label="t('crm.ui.business.detail.list.lbl8552a9')" align="center" prop="productName" min-width="160px" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbl506566')" align="center" prop="dealerPrice" min-width="120px" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbl94a2dc')" align="center" prop="rebatePercent" min-width="120px" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" align="center" prop="effectiveDate" min-width="120px" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbla4dfd8')" align="center" prop="expiryDate" min-width="120px" />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:dealer-price-policy:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:dealer-price-policy:delete']">{{ t('common.delete') }}</el-button>

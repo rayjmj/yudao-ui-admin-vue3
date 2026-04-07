@@ -135,7 +135,6 @@
                 "
                 class="text-#a5a5a5 text-13px mt-1 w-full bg-#f8f8fa p2 rounded-md"
               >
-                <!-- TODO lesan：这里如果是办理，需要是办理意见 -->
                 {{ t('bpm.processDetail.timeline.approvalComment') }}：{{ task.reason }}
               </div>
               <div

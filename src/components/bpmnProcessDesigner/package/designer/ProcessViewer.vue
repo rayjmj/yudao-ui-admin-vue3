@@ -211,8 +211,7 @@ const clearViewer = () => {
   bpmnViewer.value = null
 }
 
-/** 添加自定义箭头 */
-// TODO 自定义箭头不生效，有点奇怪！！！！相关的 marker-end、marker-start 暂时也注释了！！！
+/** 添加自定义箭头（marker-end/marker-start 已注释，待与 SVG 对齐） */
 const addCustomDefs = () => {
   if (!bpmnViewer.value) {
     return

@@ -67,14 +67,13 @@
       <el-tab-pane :label="t('crm.customer.tab.participate')" name="2" />
       <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
-    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
+    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true" table-layout="auto">
       <el-table-column
         align="center"
         fixed="left"
         :label="t('crm.receivable.no')"
         prop="no"
-        width="180"
-      >
+        width="180">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.no }}
@@ -85,8 +84,7 @@
         align="center"
         :label="t('crm.receivable.customerName')"
         prop="customerName"
-        width="120"
-      >
+        width="120">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -101,8 +99,7 @@
         align="center"
         :label="t('crm.receivable.contractNo')"
         prop="contractNo"
-        width="180"
-      >
+        width="180">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -118,77 +115,67 @@
         align="center"
         :label="t('crm.receivable.returnTime')"
         prop="returnTime"
-        width="150px"
-      />
+        width="150px" />
       <el-table-column
         align="center"
         :label="t('crm.receivable.price')"
         prop="price"
         width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         align="center"
         :label="t('crm.receivable.returnType')"
         prop="returnType"
-        width="130px"
-      >
+        width="130px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.receivable.remark')" prop="remark" width="200" />
+      <el-table-column align="center" :label="t('crm.receivable.remark')" prop="remark" min-width="200" />
       <el-table-column
         align="center"
         :label="t('crm.receivable.contractAmount')"
         prop="contract.totalPrice"
         width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         align="center"
         :label="t('crm.receivable.ownerUserName')"
         prop="ownerUserName"
-        width="120"
-      />
+        width="120" />
       <el-table-column
         align="center"
         :label="t('crm.receivable.ownerUserDeptName')"
         prop="ownerUserDeptName"
-        width="100px"
-      />
+        width="100px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('crm.receivable.updateTime')"
         prop="updateTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('crm.receivable.createTime')"
         prop="createTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         align="center"
         :label="t('crm.receivable.creatorName')"
         prop="creatorName"
-        width="120"
-      />
+        width="120" />
       <el-table-column
         align="center"
         fixed="right"
         :label="t('common.status')"
         prop="auditStatus"
-        width="120"
-      >
+        width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="180px">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" min-width="180px">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:receivable:update']"

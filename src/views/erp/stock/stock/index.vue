@@ -57,7 +57,7 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" align="center" prop="productName" />
       <el-table-column :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')" align="center" prop="unitName" />
       <el-table-column :label="t('erp.ui.stock.record.list.lbl0e7d02')" align="center" prop="categoryName" />
@@ -65,8 +65,7 @@
         :label="t('erp.ui.stock.record.list.lbla10c3f')"
         align="center"
         prop="count"
-        :formatter="erpCountTableColumnFormatter"
-      />
+        :formatter="erpCountTableColumnFormatter" />
       <el-table-column :label="t('erp.ui.stock.check.list.lbl4e1c50')" align="center" prop="warehouseName" />
     </el-table>
     <!-- 分页 -->

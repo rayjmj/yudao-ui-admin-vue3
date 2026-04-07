@@ -47,8 +47,8 @@
           <Icon icon="ep:plus" class="mr-5px" /> {{ t('erp.quality.template.addItem') }}
         </el-button>
       </el-row>
-      <el-table :data="formData.items" border>
-        <el-table-column :label="t('erp.quality.template.index')" type="index" width="60" align="center" />
+      <el-table :data="formData.items" border table-layout="auto">
+        <el-table-column :label="t('erp.quality.template.index')" type="index" min-width="60" align="center" />
         <el-table-column :label="t('erp.quality.template.itemName')" min-width="150">
           <template #default="{ row }">
             <el-input v-model="row.itemName" :placeholder="t('common.inputText')" />
@@ -64,17 +64,17 @@
             <el-input v-model="row.method" :placeholder="t('common.inputText')" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('erp.quality.template.isRequired')" width="80" align="center">
+        <el-table-column :label="t('erp.quality.template.isRequired')" min-width="80" align="center">
           <template #default="{ row }">
             <el-switch v-model="row.isRequired" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('common.sort')" width="80" align="center">
+        <el-table-column :label="t('common.sort')" min-width="80" align="center">
           <template #default="{ row }">
             <el-input-number v-model="row.sort" :min="0" controls-position="right" size="small" class="!w-1/1" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('common.operate')" width="70" align="center">
+        <el-table-column :label="t('common.operate')" min-width="70" align="center">
           <template #default="{ $index }">
             <el-button link type="danger" @click="removeItem($index)">{{ t('action.delete') }}</el-button>
           </template>

@@ -8,8 +8,8 @@
     :inline-message="true"
     :disabled="disabled"
   >
-    <el-table :data="formData" show-summary :summary-method="getSummaries" class="-mt-10px">
-      <el-table-column :label="t('erp.sale.return.item.index')" type="index" align="center" width="60" />
+    <el-table :data="formData" show-summary :summary-method="getSummaries" class="-mt-10px" table-layout="auto">
+      <el-table-column :label="t('erp.sale.return.item.index')" type="index" align="center" min-width="60" />
       <el-table-column :label="t('erp.sale.return.item.warehouseName')" min-width="125">
         <template #default="{ row, $index }">
           <el-form-item
@@ -60,8 +60,7 @@
         :label="t('erp.sale.return.item.outCount')"
         fixed="right"
         min-width="80"
-        v-if="formData[0]?.outCount != null"
-      >
+        v-if="formData[0]?.outCount != null">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.outCount" :formatter="erpCountInputFormatter" />
@@ -72,8 +71,7 @@
         :label="t('erp.sale.return.item.returnCount')"
         fixed="right"
         min-width="80"
-        v-if="formData[0]?.returnCount != null"
-      >
+        v-if="formData[0]?.returnCount != null">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.returnCount" :formatter="erpCountInputFormatter" />
@@ -110,8 +108,7 @@
         :label="t('erp.sale.return.item.totalProductPrice')"
         prop="totalProductPrice"
         fixed="right"
-        min-width="100"
-      >
+        min-width="100">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalProductPrice`" class="mb-0px!">
             <el-input
@@ -139,8 +136,7 @@
         :label="t('erp.sale.return.item.taxPrice')"
         prop="taxPrice"
         fixed="right"
-        min-width="120"
-      >
+        min-width="120">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.taxPrice`" class="mb-0px!">
             <el-form-item :prop="`${$index}.taxPrice`" class="mb-0px!">
@@ -153,8 +149,7 @@
         :label="t('erp.sale.return.item.totalPrice')"
         prop="totalPrice"
         fixed="right"
-        min-width="100"
-      >
+        min-width="100">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalPrice`" class="mb-0px!">
             <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
@@ -171,7 +166,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="60">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" min-width="60">
         <template #default="{ $index }">
           <el-button :disabled="formData.length === 1" @click="handleDelete($index)" link>
             —

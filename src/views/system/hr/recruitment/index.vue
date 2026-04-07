@@ -31,19 +31,19 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('hr.recruitment.positionName')" prop="positionName" min-width="140" />
-      <el-table-column :label="t('hr.recruitment.dept')" prop="deptName" width="120" />
-      <el-table-column :label="t('hr.recruitment.count')" align="right" prop="count" width="90" />
-      <el-table-column :label="t('hr.recruitment.requirements')" prop="requirements" min-width="180" show-overflow-tooltip />
-      <el-table-column :label="t('hr.recruitment.deadline')" align="center" prop="deadline" width="120" />
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="90">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('hr.recruitment.positionName')" prop="positionName" min-width="160" />
+      <el-table-column :label="t('hr.recruitment.dept')" prop="deptName" min-width="140" />
+      <el-table-column :label="t('hr.recruitment.count')" align="right" prop="count" min-width="100" />
+      <el-table-column :label="t('hr.recruitment.requirements')" prop="requirements" min-width="200" show-overflow-tooltip />
+      <el-table-column :label="t('hr.recruitment.deadline')" align="center" prop="deadline" min-width="130" />
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="120">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.HR_RECRUITMENT_STATUS" :value="row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="200" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="200" fixed="right">
         <template #default="scope">
           <el-button link type="warning" @click="handleSubmit(scope.row.id)"
             v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('hr.recruitment.submitAudit') }}</el-button>

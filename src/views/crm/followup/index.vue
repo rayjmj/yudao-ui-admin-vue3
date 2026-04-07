@@ -9,14 +9,13 @@
   </el-row>
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
+    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true" table-layout="auto">
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('common.createTime')"
         prop="createTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column align="center" :label="t('crm.ui.followup.list.lblbf9afe')" prop="creatorName" />
       <el-table-column align="center" :label="t('crm.ui.followup.list.lbl0fc8d0')" prop="type">
         <template #default="scope">
@@ -61,14 +60,12 @@
         align="center"
         :label="t('crm.ui.backlog.components.clueFollowList.lbleb13a1')"
         prop="nextTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         align="center"
         :label="t('crm.ui.followup.list.lbl1973d3')"
         prop="contactIds"
-        v-if="bizType === BizTypeEnum.CRM_CUSTOMER"
-      >
+        v-if="bizType === BizTypeEnum.CRM_CUSTOMER">
         <template #default="scope">
           <el-link
             v-for="contact in scope.row.contacts"
@@ -86,8 +83,7 @@
         align="center"
         :label="t('crm.ui.business.components.businessListModal.lbl721e7a')"
         prop="businessIds"
-        v-if="bizType === BizTypeEnum.CRM_CUSTOMER"
-      >
+        v-if="bizType === BizTypeEnum.CRM_CUSTOMER">
         <template #default="scope">
           <el-link
             v-for="business in scope.row.businesses"

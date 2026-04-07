@@ -83,29 +83,29 @@
         <Icon :icon="showAllColumns ? 'ep:arrow-up' : 'ep:arrow-down'" class="ml-5px" />
       </el-button>
     </div>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.clue.name')" prop="name" fixed="left" width="160">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.clue.name')" prop="name" fixed="left" min-width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.clue.source')" align="center" prop="source" width="100">
+      <el-table-column :label="t('crm.clue.source')" align="center" prop="source" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.customer.mobile')" prop="mobile" width="120" />
-      <el-table-column v-if="showAllColumns" :label="t('crm.customer.telephone')" prop="telephone" width="130" />
-      <el-table-column v-if="showAllColumns" :label="t('crm.customer.email')" prop="email" width="180" />
-      <el-table-column v-if="showAllColumns" :label="t('crm.customer.address')" prop="detailAddress" width="180" />
-      <el-table-column align="center" :label="t('crm.customer.industry')" prop="industryId" width="100">
+      <el-table-column :label="t('crm.customer.mobile')" prop="mobile" min-width="120" />
+      <el-table-column v-if="showAllColumns" :label="t('crm.customer.telephone')" prop="telephone" min-width="130" />
+      <el-table-column v-if="showAllColumns" :label="t('crm.customer.email')" prop="email" min-width="180" />
+      <el-table-column v-if="showAllColumns" :label="t('crm.customer.address')" prop="detailAddress" min-width="180" />
+      <el-table-column align="center" :label="t('crm.customer.industry')" prop="industryId" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.customer.level')" prop="level" width="135">
+      <el-table-column align="center" :label="t('crm.customer.level')" prop="level" min-width="135">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
@@ -115,54 +115,46 @@
         align="center"
         :label="t('crm.customer.nextContactTime')"
         prop="contactNextTime"
-        width="180px"
-      />
-      <el-table-column v-if="showAllColumns" :label="t('common.remark')" prop="remark" width="200" />
+        width="180px" />
+      <el-table-column v-if="showAllColumns" :label="t('common.remark')" prop="remark" min-width="200" />
       <el-table-column
         :label="t('crm.customer.lastFollowUpTime')"
         align="center"
         prop="contactLastTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         v-if="showAllColumns"
         :label="t('crm.customer.lastFollowUpContent')"
         prop="contactLastContent"
-        width="200"
-      />
+        width="200" />
       <el-table-column
         :label="t('crm.customer.ownerUserName')"
         prop="ownerUserName"
-        width="100px"
-      />
+        width="100px" />
       <el-table-column
         v-if="showAllColumns"
         :label="t('crm.customer.ownerUserDeptName')"
         prop="ownerUserDeptName"
-        width="100"
-      />
+        width="100" />
       <el-table-column
         v-if="showAllColumns"
         :label="t('common.updateTime')"
         align="center"
         prop="updateTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         :label="t('common.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         v-if="showAllColumns"
         :label="t('crm.customer.creatorName')"
         prop="creatorName"
-        width="100px"
-      />
+        width="100px" />
       <el-table-column :label="t('common.operate')" align="center" min-width="110" fixed="right">
         <template #default="scope">
           <el-button

@@ -50,13 +50,13 @@
       <el-button type="primary" plain size="small" class="mb-10px" @click="addRecord">
         <Icon icon="ep:plus" class="mr-5px" /> {{ t('crm.ui.marketing.training.training.lble65b69') }}
       </el-button>
-      <el-table :data="formData.records" border>
+      <el-table :data="formData.records" border table-layout="auto">
         <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl133888')" min-width="260">
           <template #default="{ row }">
             <RemoteDoctorSelect v-model="row.doctorId" :placeholder="t('crm.ui.marketing.academicEvent.academicEvent.lbl979c98')" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('crm.ui.marketing.training.training.lblfd8ad3')" width="130">
+        <el-table-column :label="t('crm.ui.marketing.training.training.lblfd8ad3')" min-width="130">
           <template #default="{ row }">
             <el-select v-model="row.examResult" size="small">
               <el-option :label="t('crm.ui.marketing.training.training.lbl85bf9a')" :value="0" />
@@ -65,7 +65,7 @@
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column :label="t('crm.ui.marketing.training.training.lble3f952')" width="90" align="center">
+        <el-table-column :label="t('crm.ui.marketing.training.training.lble3f952')" min-width="90" align="center">
           <template #default="{ row }">
             <el-switch v-model="row.certified" />
           </template>
@@ -75,7 +75,7 @@
             <el-input v-model="row.certNo" :placeholder="t('crm.ui.incentive.rebatePolicy.list.lbl16e170')" size="small" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('common.operate')" width="70" align="center">
+        <el-table-column :label="t('common.operate')" min-width="70" align="center">
           <template #default="{ $index }">
             <el-button link type="danger" @click="formData.records.splice($index, 1)">{{ t('common.delete') }}</el-button>
           </template>

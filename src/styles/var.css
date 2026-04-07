@@ -1,6 +1,7 @@
 :root {
   --login-bg-color: #293146;
 
+  /* 窄侧栏；超长项靠译名适度缩短 + 标题 title 悬停看全 */
   --left-menu-max-width: 220px;
 
   --left-menu-min-width: 64px;

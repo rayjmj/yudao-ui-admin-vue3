@@ -9,14 +9,13 @@
 
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
-    <el-table v-loading="loading" :data="tableData">
+    <el-table v-loading="loading" :data="tableData" table-layout="auto">
       <el-table-column
         v-for="item in columnsData"
         :key="item.prop"
         :label="item.label"
         :prop="item.prop"
-        align="center"
-      >
+        align="center">
         <template #default="scope">
           {{ scope.row[item.prop] }}
         </template>
@@ -25,6 +24,7 @@
   </el-card>
 </template>
 <script setup lang="ts">
+import { watch } from 'vue'
 import { EChartsOption } from 'echarts'
 import {
   StatisticsPerformanceApi,
@@ -32,7 +32,7 @@ import {
 } from '@/api/crm/statistics/performance'
 import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 defineOptions({ name: 'ContractCountPerformance' })
 const props = defineProps<{ queryParams: any }>() // 搜索参数
@@ -50,33 +50,11 @@ const echartsOption = reactive<EChartsOption>({
   },
   legend: {},
   series: [
-    {
-      name: '当月合同数量（个）',
-      type: 'line',
-      data: []
-    },
-    {
-      name: '上月合同数量（个）',
-      type: 'line',
-      data: []
-    },
-    {
-      name: '去年同月合同数量（个）',
-      type: 'line',
-      data: []
-    },
-    {
-      name: '环比增长率（%）',
-      type: 'line',
-      yAxisIndex: 1,
-      data: []
-    },
-    {
-      name: '同比增长率（%）',
-      type: 'line',
-      yAxisIndex: 1,
-      data: []
-    }
+    { name: '', type: 'line', data: [] },
+    { name: '', type: 'line', data: [] },
+    { name: '', type: 'line', data: [] },
+    { name: '', type: 'line', yAxisIndex: 1, data: [] },
+    { name: '', type: 'line', yAxisIndex: 1, data: [] }
   ],
   toolbox: {
     feature: {
@@ -86,7 +64,7 @@ const echartsOption = reactive<EChartsOption>({
       brush: {
         type: ['lineX', 'clear'] // 区域缩放按钮、还原按钮
       },
-      saveAsImage: { show: true, name: '客户总量分析' } // 保存为图片
+      saveAsImage: { show: true, name: '' } // 保存为图片
     }
   },
   tooltip: {
@@ -98,7 +76,7 @@ const echartsOption = reactive<EChartsOption>({
   yAxis: [
     {
       type: 'value',
-      name: '数量（个）',
+      name: '',
       axisTick: {
         show: false
       },
@@ -148,10 +126,46 @@ const echartsOption = reactive<EChartsOption>({
   ],
   xAxis: {
     type: 'category',
-    name: '日期',
+    name: '',
     data: []
   }
 }) as EChartsOption
+
+const applyChartLocale = () => {
+  const s = echartsOption.series
+  if (!s || s.length < 5) return
+  s[0].name = t('crm.statisticsPerformance.contractCountSeriesCurrent')
+  s[1].name = t('crm.statisticsPerformance.contractCountSeriesLastMonth')
+  s[2].name = t('crm.statisticsPerformance.contractCountSeriesLastYear')
+  s[3].name = t('crm.statisticsPerformance.seriesMomRate')
+  s[4].name = t('crm.statisticsPerformance.seriesYoyRate')
+  if (echartsOption.xAxis && typeof echartsOption.xAxis === 'object') {
+    ;(echartsOption.xAxis as Record<string, unknown>).name = t('crm.statisticsPerformance.date')
+  }
+  const y0 = echartsOption.yAxis?.[0]
+  if (y0 && typeof y0 === 'object') {
+    ;(y0 as Record<string, unknown>).name = t('crm.statisticsPerformance.quantityAxis')
+  }
+  if (echartsOption.toolbox?.feature?.saveAsImage) {
+    echartsOption.toolbox.feature.saveAsImage.name = t('crm.statisticsPerformance.saveChartName')
+  }
+}
+
+const tableData = reactive([
+  { title: '' },
+  { title: '' },
+  { title: '' },
+  { title: '' },
+  { title: '' }
+])
+
+const fillTableRowTitles = () => {
+  tableData[0].title = t('crm.statisticsPerformance.contractCountTableCurrent')
+  tableData[1].title = t('crm.statisticsPerformance.contractCountTableLastMonth')
+  tableData[2].title = t('crm.statisticsPerformance.contractCountTableLastYear')
+  tableData[3].title = t('crm.statisticsPerformance.seriesMomRate')
+  tableData[4].title = t('crm.statisticsPerformance.seriesYoyRate')
+}
 
 /** 获取统计数据 */
 const loadData = async () => {
@@ -191,6 +205,8 @@ const loadData = async () => {
     )
   }
 
+  applyChartLocale()
+
   // 2.2 更新列表数据
   list.value = performanceList
   convertListData()
@@ -198,24 +214,18 @@ const loadData = async () => {
 }
 
 // 初始化数据
-const columnsData = reactive([])
-const tableData = reactive([
-  { title: '当月合同数量统计（个）' },
-  { title: '上月合同数量统计（个）' },
-  { title: '去年当月合同数量统计（个）' },
-  { title: '环比增长率（%）' },
-  { title: '同比增长率（%）' }
-])
+const columnsData = reactive<{ label: string; prop: string }[]>([])
 
 // 定义 convertListData 方法，数据行列转置，展示每月数据
 const convertListData = () => {
-  const columnObj = { label: '日期', prop: 'title' }
+  fillTableRowTitles()
+  const columnObj = { label: t('crm.statisticsPerformance.date'), prop: 'title' }
   columnsData.splice(0, columnsData.length) //清空数组
   columnsData.push(columnObj)
 
   list.value.forEach((item, index) => {
-    const columnObj = { label: item.time, prop: 'prop' + index }
-    columnsData.push(columnObj)
+    const col = { label: item.time, prop: 'prop' + index }
+    columnsData.push(col)
     tableData[0]['prop' + index] = item.currentMonthCount
     tableData[1]['prop' + index] = item.lastMonthCount
     tableData[2]['prop' + index] = item.lastYearCount
@@ -229,6 +239,11 @@ const convertListData = () => {
         : 'NULL'
   })
 }
+
+watch(locale, () => {
+  applyChartLocale()
+  if (list.value.length) convertListData()
+})
 
 defineExpose({ loadData })
 

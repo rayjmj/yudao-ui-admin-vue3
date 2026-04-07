@@ -28,16 +28,16 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblbb9ed7')" align="center" prop="eventNo" width="160px" />
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" align="center" prop="batchNo" width="140px" />
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl497abb')" align="center" prop="sourceType" width="100px">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblbb9ed7')" align="center" prop="eventNo" min-width="160px" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" align="center" prop="batchNo" min-width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl497abb')" align="center" prop="sourceType" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.sourceType === 1">经销商</el-tag>
           <el-tag v-else-if="scope.row.sourceType === 2" type="warning">医院</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lble4778a')" align="center" prop="severity" width="100px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lble4778a')" align="center" prop="severity" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.severity === 1" type="info">一般</el-tag>
           <el-tag v-else-if="scope.row.severity === 2" type="warning">严重</el-tag>
@@ -45,22 +45,22 @@
         </template>
       </el-table-column>
       <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl7deb77')" align="center" prop="description" />
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblabb829')" align="center" prop="triggerRecall" width="100px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblabb829')" align="center" prop="triggerRecall" min-width="100px">
         <template #default="scope">
           <el-tag :type="scope.row.triggerRecall ? 'danger' : 'info'">
             {{ scope.row.triggerRecall ? '是' : '否' }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl4cfd80')" align="center" prop="nmpaReportStatus" width="100px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl4cfd80')" align="center" prop="nmpaReportStatus" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.nmpaReportStatus === 0" type="info">未上报</el-tag>
           <el-tag v-else-if="scope.row.nmpaReportStatus === 1" type="warning">已上报</el-tag>
           <el-tag v-else-if="scope.row.nmpaReportStatus === 2" type="success">反馈已收</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="200px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="200px" fixed="right">
         <template #default="scope">
           <el-button link type="warning" @click="handleSubmit(scope.row.id)"
             v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('crm.ui.compliance.adverseEvent.list.lblbe0724') }}</el-button>

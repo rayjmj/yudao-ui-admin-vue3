@@ -18,9 +18,9 @@
 
   <!-- 统计列表 -->
   <el-card class="mt-16px" shadow="never">
-    <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" width="80" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.lblcdaa73')" prop="source" width="100">
+    <el-table v-loading="loading" :data="list" table-layout="auto">
+      <el-table-column align="center" :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" min-width="80" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.lblcdaa73')" prop="source" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>

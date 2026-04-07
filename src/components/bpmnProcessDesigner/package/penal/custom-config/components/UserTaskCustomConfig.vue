@@ -513,7 +513,6 @@ function useButtonsSetting() {
 }
 
 /** 批量更新权限 */
-// TODO @lesan：这个页面，有一些 idea 红色报错，咱要不要 fix 下！
 const updatePermission = (type: string) => {
   fieldsPermissionEl.value.forEach((field) => {
     field.permission =

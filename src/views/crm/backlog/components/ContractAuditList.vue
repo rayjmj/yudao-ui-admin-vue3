@@ -29,16 +29,16 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lbl41733b')" prop="no" width="180" />
-      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lblf277a7')" prop="name" width="160">
+    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true" table-layout="auto">
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lbl41733b')" prop="no" min-width="180" />
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lblf277a7')" prop="name" min-width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" prop="customerName" width="120">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" prop="customerName" min-width="120">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -49,7 +49,7 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" prop="businessName" width="130">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" prop="businessName" min-width="130">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -65,30 +65,26 @@
         :label="t('crm.ui.backlog.components.contractAuditList.lblc195a6')"
         prop="totalPrice"
         width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         align="center"
         :label="t('crm.ui.backlog.components.contractAuditList.lblaecead')"
         prop="orderDate"
         width="120"
-        :formatter="dateFormatter2"
-      />
+        :formatter="dateFormatter2" />
       <el-table-column
         align="center"
         :label="t('crm.ui.backlog.components.contractAuditList.lbl62cf43')"
         prop="startTime"
         width="120"
-        :formatter="dateFormatter2"
-      />
+        :formatter="dateFormatter2" />
       <el-table-column
         align="center"
         :label="t('crm.ui.backlog.components.contractAuditList.lbl71fe63')"
         prop="endTime"
         width="120"
-        :formatter="dateFormatter2"
-      />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbl405e0f')" prop="contactName" width="130">
+        :formatter="dateFormatter2" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbl405e0f')" prop="contactName" min-width="130">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -99,22 +95,20 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbl34c1ac')" prop="signUserName" width="130" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" width="200" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbl34c1ac')" prop="signUserName" min-width="130" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" min-width="200" />
       <el-table-column
         align="center"
         :label="t('crm.ui.backlog.components.contractAuditList.lbl50e995')"
         prop="totalReceivablePrice"
         width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         align="center"
         :label="t('crm.ui.backlog.components.contractAuditList.lbl6a6dc1')"
         prop="totalReceivablePrice"
         width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      >
+        :formatter="erpPriceTableColumnFormatter">
         <template #default="scope">
           {{ erpPriceInputFormatter(scope.row.totalPrice - scope.row.totalReceivablePrice) }}
         </template>
@@ -124,31 +118,28 @@
         align="center"
         :label="t('crm.ui.backlog.components.clueFollowList.lbl620a2f')"
         prop="contactLastTime"
-        width="180px"
-      />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserName" width="120" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl76c0bf')" prop="ownerUserDeptName" width="100px" />
+        width="180px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserName" min-width="120" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl76c0bf')" prop="ownerUserDeptName" min-width="100px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')"
         prop="updateTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('common.createTime')"
         prop="createTime"
-        width="180px"
-      />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creatorName" width="120" />
-      <el-table-column align="center" fixed="right" :label="t('crm.ui.backlog.components.contractAuditList.lblba978a')" prop="auditStatus" width="120">
+        width="180px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creatorName" min-width="120" />
+      <el-table-column align="center" fixed="right" :label="t('crm.ui.backlog.components.contractAuditList.lblba978a')" prop="auditStatus" min-width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
-      <el-table-column fixed="right" :label="t('common.operate')" width="90">
+      <el-table-column fixed="right" :label="t('common.operate')" min-width="90">
         <template #default="scope">
           <el-button
             link

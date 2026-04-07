@@ -29,9 +29,9 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column label="ID" align="center" prop="id" width="60" />
-      <el-table-column :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl38d0bf')" align="center" prop="dimensionType" width="100">
+    <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
+      <el-table-column label="ID" align="center" prop="id" min-width="72" />
+      <el-table-column :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl38d0bf')" align="center" prop="dimensionType" min-width="130">
         <template #default="{ row }">
           <el-tag v-if="row.dimensionType === 1">公司</el-tag>
           <el-tag v-else-if="row.dimensionType === 2" type="success">大区</el-tag>
@@ -39,7 +39,7 @@
           <el-tag v-else-if="row.dimensionType === 4" type="info">经销商</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.salesTarget.salesTarget.lble1c5ee')" align="center" prop="productLine" width="100">
+      <el-table-column :label="t('crm.ui.incentive.salesTarget.salesTarget.lble1c5ee')" align="center" prop="productLine" min-width="130">
         <template #default="{ row }">
           <span v-if="row.productLine === 0">全部</span>
           <span v-else-if="row.productLine === 1">OK镜</span>
@@ -47,28 +47,28 @@
           <span v-else-if="row.productLine === 3">护理液</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl81ce34')" align="center" prop="periodType" width="80">
+      <el-table-column :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl81ce34')" align="center" prop="periodType" min-width="110">
         <template #default="{ row }">
           <span v-if="row.periodType === 1">年度</span>
           <span v-else-if="row.periodType === 2">季度</span>
           <span v-else>月度</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblf67531')" align="center" prop="periodValue" width="120" />
-      <el-table-column :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl472e3b')" align="right" prop="targetAmount" width="130">
+      <el-table-column :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblf67531')" align="center" prop="periodValue" min-width="130" />
+      <el-table-column :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl472e3b')" align="right" prop="targetAmount" min-width="140">
         <template #default="{ row }">{{ row.targetAmount?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.salesTarget.salesTarget.lblcad41f')" align="right" prop="actualAmount" width="130">
+      <el-table-column :label="t('crm.ui.incentive.salesTarget.salesTarget.lblcad41f')" align="right" prop="actualAmount" min-width="140">
         <template #default="{ row }">{{ row.actualAmount?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.salesTarget.list.lbl828c10')" align="center" prop="completionRate" width="120">
+      <el-table-column :label="t('crm.ui.incentive.salesTarget.list.lbl828c10')" align="center" prop="completionRate" min-width="160">
         <template #default="{ row }">
           <el-progress :percentage="row.completionRate || 0" :color="row.completionRate >= 100 ? '#67C23A' : '#E6A23C'" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" align="center" prop="remark" show-overflow-tooltip />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" align="center" prop="remark" min-width="140" show-overflow-tooltip />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:incentive:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:incentive:delete']">{{ t('common.delete') }}</el-button>

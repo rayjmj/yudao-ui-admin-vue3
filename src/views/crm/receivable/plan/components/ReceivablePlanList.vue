@@ -9,58 +9,50 @@
 
   <!-- 列表 -->
   <ContentWrap class="mt-10px">
-    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
+    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true" table-layout="auto">
       <el-table-column
         align="center"
         :label="t('crm.receivablePlan.customerName')"
         prop="customerName"
-        width="150px"
-      />
+        width="150px" />
       <el-table-column
         align="center"
         :label="t('crm.receivablePlan.contractNo')"
         prop="contractNo"
-        width="200px"
-      />
+        width="200px" />
       <el-table-column
         align="center"
         :label="t('crm.receivablePlan.period')"
-        prop="period"
-      />
+        prop="period" />
       <el-table-column
         align="center"
         :label="t('crm.receivablePlan.planAmount')"
         prop="price"
         width="120"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
         :label="t('crm.receivablePlan.planReturnTime')"
         prop="returnTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         align="center"
         :label="t('crm.receivablePlan.remindDays')"
         prop="remindDays"
-        width="150"
-      />
+        width="150" />
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
         :label="t('crm.receivablePlan.remindTime')"
         prop="remindTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         :label="t('crm.receivablePlan.ownerUserName')"
         prop="ownerUserName"
-        width="120"
-      />
+        width="120" />
       <el-table-column align="center" :label="t('crm.receivablePlan.remark')" prop="remark" />
-      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="200px">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" min-width="200px">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:receivable:create']"

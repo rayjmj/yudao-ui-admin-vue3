@@ -31,9 +31,9 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.ui.business.detail.list.lbl8552a9')" align="center" prop="productName" width="200px" />
-      <el-table-column :label="t('erp.ui.sale.productPrice.productPrice.lbl008509')" align="center" prop="priceType" width="120px">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.ui.business.detail.list.lbl8552a9')" align="center" prop="productName" min-width="200px" />
+      <el-table-column :label="t('erp.ui.sale.productPrice.productPrice.lbl008509')" align="center" prop="priceType" min-width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.priceType === 1">出厂价</el-tag>
           <el-tag v-else-if="scope.row.priceType === 2" type="success">总代价</el-tag>
@@ -42,9 +42,9 @@
           <el-tag v-else-if="scope.row.priceType === 5" type="danger">医院直销价</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.product.product.lbl2d28a1')" align="center" prop="price" width="120px" />
-      <el-table-column :label="t('erp.ui.sale.productPrice.productPrice.lbl512490')" align="center" prop="floorPrice" width="120px" />
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="100px">
+      <el-table-column :label="t('crm.ui.product.product.lbl2d28a1')" align="center" prop="price" min-width="120px" />
+      <el-table-column :label="t('erp.ui.sale.productPrice.productPrice.lbl512490')" align="center" prop="floorPrice" min-width="120px" />
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100px">
         <template #default="scope">
           <el-tag :type="scope.row.status === 0 ? 'success' : 'info'">
             {{ scope.row.status === 0 ? '启用' : '停用' }}
@@ -52,8 +52,8 @@
         </template>
       </el-table-column>
       <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" align="center" prop="remark" />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['erp:product-price:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['erp:product-price:delete']">{{ t('common.delete') }}</el-button>

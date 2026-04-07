@@ -69,8 +69,8 @@
           <span style="font-weight: bold">分录明细</span>
           <el-button type="primary" size="small" @click="addItem" v-if="!disabled">{{ t('erp.ui.finance.journal.journalEntry.lbl9eefe6') }}</el-button>
         </div>
-        <el-table :data="formData.items" :stripe="true" show-summary :summary-method="getItemSummary">
-          <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" width="55" align="center" />
+        <el-table :data="formData.items" :stripe="true" show-summary :summary-method="getItemSummary" table-layout="auto">
+          <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" min-width="55" align="center" />
           <el-table-column :label="t('erp.ui.finance.glentry.list.lblc1b4e4')" min-width="160">
             <template #default="{ row }"><el-input v-model="row.summary" :placeholder="t('erp.ui.finance.glentry.list.lblc1b4e4')" /></template>
           </el-table-column>
@@ -89,19 +89,19 @@
               </el-select>
             </template>
           </el-table-column>
-          <el-table-column :label="t('erp.ui.finance.glentry.list.lblfd1c60')" width="140" align="right">
+          <el-table-column :label="t('erp.ui.finance.glentry.list.lblfd1c60')" min-width="140" align="right">
             <template #default="{ row }">
               <el-input-number v-model="row.debitAmount" :precision="2" :min="0" :controls="false"
                 @change="onDebitChange(row)" class="!w-full" />
             </template>
           </el-table-column>
-          <el-table-column :label="t('erp.ui.finance.glentry.list.lbl9c9a9c')" width="140" align="right">
+          <el-table-column :label="t('erp.ui.finance.glentry.list.lbl9c9a9c')" min-width="140" align="right">
             <template #default="{ row }">
               <el-input-number v-model="row.creditAmount" :precision="2" :min="0" :controls="false"
                 @change="onCreditChange(row)" class="!w-full" />
             </template>
           </el-table-column>
-          <el-table-column :label="t('common.operate')" width="80" align="center" v-if="!disabled">
+          <el-table-column :label="t('common.operate')" min-width="80" align="center" v-if="!disabled">
             <template #default="{ $index }">
               <el-button link type="danger" @click="removeItem($index)">{{ t('common.delete') }}</el-button>
             </template>

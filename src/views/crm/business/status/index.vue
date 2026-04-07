@@ -23,7 +23,7 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('crm.businessStatus.name')" align="center" prop="name" />
       <el-table-column :label="t('crm.businessStatus.deptNames')" align="center" prop="deptNames">
         <template #default="scope">
@@ -39,8 +39,7 @@
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column :label="t('common.operate')" align="center">
         <template #default="scope">
           <el-button

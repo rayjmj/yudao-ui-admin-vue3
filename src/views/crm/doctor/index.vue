@@ -34,13 +34,13 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.ui.doctor.doctor.lblabb748')" align="center" prop="name" width="120px" />
-      <el-table-column :label="t('crm.ui.doctor.doctor.lbl1137f4')" align="center" prop="customerName" width="160px" />
-      <el-table-column :label="t('crm.ui.doctor.doctor.lbl02345b')" align="center" prop="departmentName" width="120px" />
-      <el-table-column :label="t('crm.ui.doctor.doctor.lbl7e19da')" align="center" prop="title" width="120px" />
-      <el-table-column :label="t('crm.ui.doctor.doctor.lbl93b8a1')" align="center" prop="specialty" width="140px" />
-      <el-table-column :label="t('crm.ui.doctor.doctor.kOL')" align="center" prop="kolLevel" width="100px">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.ui.doctor.doctor.lblabb748')" align="center" prop="name" min-width="120px" />
+      <el-table-column :label="t('crm.ui.doctor.doctor.lbl1137f4')" align="center" prop="customerName" min-width="160px" />
+      <el-table-column :label="t('crm.ui.doctor.doctor.lbl02345b')" align="center" prop="departmentName" min-width="120px" />
+      <el-table-column :label="t('crm.ui.doctor.doctor.lbl7e19da')" align="center" prop="title" min-width="120px" />
+      <el-table-column :label="t('crm.ui.doctor.doctor.lbl93b8a1')" align="center" prop="specialty" min-width="140px" />
+      <el-table-column :label="t('crm.ui.doctor.doctor.kOL')" align="center" prop="kolLevel" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.kolLevel === 1" type="danger">国家级</el-tag>
           <el-tag v-else-if="scope.row.kolLevel === 2" type="warning">省级</el-tag>
@@ -48,15 +48,15 @@
           <el-tag v-else type="info">普通</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.doctor.doctor.lblc911b2')" align="center" prop="trainingCertified" width="100px">
+      <el-table-column :label="t('crm.ui.doctor.doctor.lblc911b2')" align="center" prop="trainingCertified" min-width="100px">
         <template #default="scope">
           <el-tag :type="scope.row.trainingCertified ? 'success' : 'info'">
             {{ scope.row.trainingCertified ? '已认证' : '未认证' }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:doctor:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:doctor:delete']">{{ t('common.delete') }}</el-button>

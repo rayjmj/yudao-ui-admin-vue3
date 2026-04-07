@@ -23,22 +23,22 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" stripe>
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" align="center" prop="dealerId" />
-      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl29d975')" align="center" prop="periodValue" />
-      <el-table-column :label="t('crm.ui.incentive.rebate.list.lbl75cb52')" align="right" prop="purchaseAmount">
+    <el-table v-loading="loading" :data="list" stripe table-layout="auto">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" align="center" prop="dealerId" min-width="120" />
+      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl29d975')" align="center" prop="periodValue" min-width="120" />
+      <el-table-column :label="t('crm.ui.incentive.rebate.list.lbl75cb52')" align="right" prop="purchaseAmount" min-width="150">
         <template #default="scope">
           {{ scope.row.purchaseAmount?.toFixed(2) }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.rebate.list.lblfb814b')" align="right" prop="rebateAmount">
+      <el-table-column :label="t('crm.ui.incentive.rebate.list.lblfb814b')" align="right" prop="rebateAmount" min-width="150">
         <template #default="scope">
           <span style="font-weight: bold; color: var(--el-color-warning)">
             {{ scope.row.rebateAmount?.toFixed(2) }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl15e697')" align="center" prop="auditStatus">
+      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl15e697')" align="center" prop="auditStatus" min-width="120">
         <template #default="scope">
           <el-tag v-if="scope.row.auditStatus === 0" type="info">待审核</el-tag>
           <el-tag v-else-if="scope.row.auditStatus === 1" type="warning">审核中</el-tag>
@@ -46,8 +46,8 @@
           <el-tag v-else-if="scope.row.auditStatus === 3" type="danger">已驳回</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="150">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)">{{ t('common.delete') }}</el-button>

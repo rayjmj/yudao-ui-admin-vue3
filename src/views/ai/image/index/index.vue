@@ -105,7 +105,6 @@ const handleRegeneration = async (image: ImageVO) => {
   } else if (image.platform === AiPlatformEnum.STABLE_DIFFUSION) {
     stableDiffusionRef.value.settingValues(image)
   }
-  // TODO @fan：貌似 other 重新设置不行？
 }
 
 /** 组件挂载的时候 */

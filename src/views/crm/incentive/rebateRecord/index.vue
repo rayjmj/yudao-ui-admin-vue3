@@ -33,25 +33,25 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column label="ID" align="center" prop="id" width="60" />
-      <el-table-column :label="t('crm.ui.incentive.rebateRecord.list.iD')" align="center" prop="dealerId" width="100" />
-      <el-table-column :label="t('crm.ui.incentive.commissionRecord.list.lblb12125')" align="center" prop="periodValue" width="100" />
-      <el-table-column :label="t('crm.ui.incentive.rebate.list.lbl75cb52')" align="right" prop="purchaseAmount" width="130">
+    <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
+      <el-table-column label="ID" align="center" prop="id" min-width="72" />
+      <el-table-column :label="t('crm.ui.incentive.rebateRecord.list.iD')" align="center" prop="dealerId" min-width="120" />
+      <el-table-column :label="t('crm.ui.incentive.commissionRecord.list.lblb12125')" align="center" prop="periodValue" min-width="120" />
+      <el-table-column :label="t('crm.ui.incentive.rebate.list.lbl75cb52')" align="right" prop="purchaseAmount" min-width="150">
         <template #default="{ row }">{{ row.purchaseAmount?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.rebate.list.lblfb814b')" align="right" prop="rebateAmount" width="130">
+      <el-table-column :label="t('crm.ui.incentive.rebate.list.lblfb814b')" align="right" prop="rebateAmount" min-width="150">
         <template #default="{ row }">
           <span style="color: #67C23A; font-weight: bold">{{ row.rebateAmount?.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.rebateRecord.rebateRecord.lbl77f05c')" align="center" prop="settleType" width="100">
+      <el-table-column :label="t('crm.ui.incentive.rebateRecord.rebateRecord.lbl77f05c')" align="center" prop="settleType" min-width="120">
         <template #default="{ row }">
           <el-tag v-if="row.settleType === 1">现金</el-tag>
           <el-tag v-else type="warning">抵扣货款</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl15e697')" align="center" prop="auditStatus" width="100">
+      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl15e697')" align="center" prop="auditStatus" min-width="120">
         <template #default="{ row }">
           <el-tag v-if="row.auditStatus === 0" type="info">待审核</el-tag>
           <el-tag v-else-if="row.auditStatus === 1" type="warning">审核中</el-tag>
@@ -59,8 +59,8 @@
           <el-tag v-else type="danger">已驳回</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:incentive:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:incentive:delete']">{{ t('common.delete') }}</el-button>

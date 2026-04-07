@@ -15,8 +15,14 @@
         </el-select>
       </el-form-item>
       <el-form-item :label="t('erp.ui.finance.glentry.list.lbl085d40')" prop="postingDate">
-        <el-date-picker v-model="postingDateRange" type="daterange" value-format="YYYY-MM-DD"
-          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')" end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')" class="!w-240px" />
+        <el-date-picker
+          v-model="postingDateRange"
+          type="daterange"
+          value-format="YYYY-MM-DD"
+          :start-placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
+          :end-placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
+          class="!w-240px"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.ui.finance.budget.budget.lbleb5d71')" prop="fiscalYearId">
         <el-select v-model="queryParams.fiscalYearId" :placeholder="t('common.selectText')" clearable filterable class="!w-200px"
@@ -37,10 +43,18 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" show-summary :summary-method="getSummary">
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl085d40')" align="center" prop="postingDate" width="110" />
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl21ae45')" align="center" prop="voucherNo" width="140" />
-      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc93172')" align="center" prop="voucherType" width="100">
+    <el-table
+      v-loading="loading"
+      :data="list"
+      :stripe="true"
+      :show-overflow-tooltip="true"
+      :show-summary="list.length > 0"
+      :summary-method="getSummary"
+      table-layout="auto"
+    >
+      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl085d40')" align="center" prop="postingDate" min-width="110" />
+      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl21ae45')" align="center" prop="voucherNo" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc93172')" align="center" prop="voucherType" min-width="100">
         <template #default="scope">
           <el-tag v-if="scope.row.voucherType === 'journal'">记账凭证</el-tag>
           <el-tag v-else-if="scope.row.voucherType === 'transfer'" type="warning">银行转账</el-tag>
@@ -49,20 +63,20 @@
           <el-tag v-else type="info">{{ scope.row.voucherType }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" width="110" />
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" min-width="110" />
       <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" align="center" prop="accountName" min-width="140" />
       <el-table-column :label="t('erp.ui.finance.glentry.list.lblc1b4e4')" align="center" prop="remark" min-width="160" />
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lblfd1c60')" align="right" prop="debitAmount" width="120">
+      <el-table-column :label="t('erp.ui.finance.glentry.list.lblfd1c60')" align="right" prop="debitAmount" min-width="120">
         <template #default="scope">
           <span v-if="scope.row.debitAmount > 0">{{ scope.row.debitAmount.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl9c9a9c')" align="right" prop="creditAmount" width="120">
+      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl9c9a9c')" align="right" prop="creditAmount" min-width="120">
         <template #default="scope">
           <span v-if="scope.row.creditAmount > 0">{{ scope.row.creditAmount.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
     </el-table>
     <Pagination :total="total" v-model:page="queryParams.pageNo" v-model:limit="queryParams.pageSize" @pagination="getList" />
   </ContentWrap>
@@ -124,11 +138,14 @@ const resetQuery = () => {
   handleQuery()
 }
 
-/** 合计行 */
+/** 表格底部合计行（第一列为文案，借/贷列汇总本页金额） */
 const getSummary = ({ columns, data }: any) => {
   const sums: string[] = []
   columns.forEach((column: any, index: number) => {
-    if (index === 0) { sums[index] = '本页合计'; return }
+    if (index === 0) {
+      sums[index] = t('erp.ui.finance.glentry.list.lblPageSubtotal')
+      return
+    }
     const field = column.property
     if (field === 'debitAmount' || field === 'creditAmount') {
       sums[index] = data.reduce((sum: number, row: any) => sum + (row[field] || 0), 0).toFixed(2)

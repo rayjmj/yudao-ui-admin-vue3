@@ -31,33 +31,33 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column label="ID" align="center" prop="id" width="60" />
-      <el-table-column :label="t('hr.salary.salaryMonth')" align="center" prop="salaryMonth" width="100" />
-      <el-table-column :label="t('hr.salary.totalEmployees')" align="right" prop="totalEmployees" width="90" />
-      <el-table-column :label="t('hr.salary.totalGross')" align="right" prop="totalGross" width="110">
+    <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
+      <el-table-column label="ID" align="center" prop="id" min-width="72" />
+      <el-table-column :label="t('hr.salary.salaryMonth')" align="center" prop="salaryMonth" min-width="120" />
+      <el-table-column :label="t('hr.salary.totalEmployees')" align="right" prop="totalEmployees" min-width="120" />
+      <el-table-column :label="t('hr.salary.totalGross')" align="right" prop="totalGross" min-width="130">
         <template #default="{ row }">
           <span class="text-[var(--el-color-success)] font-bold">{{ row.totalGross?.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.salary.totalDeduction')" align="right" prop="totalDeduction" width="110">
+      <el-table-column :label="t('hr.salary.totalDeduction')" align="right" prop="totalDeduction" min-width="130">
         <template #default="{ row }">{{ row.totalDeduction?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('hr.salary.totalNet')" align="right" prop="totalNet" width="110">
+      <el-table-column :label="t('hr.salary.totalNet')" align="right" prop="totalNet" min-width="130">
         <template #default="{ row }">
           <span class="text-[var(--el-color-warning)] font-bold">{{ row.totalNet?.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.salary.totalCompanyCost')" align="right" prop="totalCompanyCost" width="110">
+      <el-table-column :label="t('hr.salary.totalCompanyCost')" align="right" prop="totalCompanyCost" min-width="150">
         <template #default="{ row }">{{ row.totalCompanyCost?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="90">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="110">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.HR_SALARY_STATUS" :value="row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['system:hr-salary:update']">{{ t('action.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['system:hr-salary:delete']">{{ t('action.delete') }}</el-button>

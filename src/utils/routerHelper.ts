@@ -5,18 +5,48 @@ import { cloneDeep, omit } from 'lodash-es'
 import qs from 'qs'
 
 const modules = import.meta.glob('../views/**/*.{vue,tsx}')
+const modulesRoutesKeys = Object.keys(modules)
+
+/** 路径段 kebab-case → camelCase（与 views 目录命名一致，如 work-order → workOrder） */
+const kebabSegmentsToCamelPath = (p: string) =>
+  p
+    .split('/')
+    .map((seg) => seg.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()))
+    .join('/')
+
+/**
+ * 在 views 的 glob 中解析菜单 component/path 对应的模块下标。
+ * 多个候选时优先 index.vue，避免同一目录下 *Form.vue 先于 index.vue 被 includes 命中（表单页仅 Dialog，主区域空白）。
+ */
+const findModuleIndex = (componentPath: string): number => {
+  const raw = (componentPath || '').replace(/^\//, '').replace(/\.vue$/, '').trim()
+  if (!raw) return -1
+  const variants = new Set<string>()
+  variants.add(raw)
+  const camel = kebabSegmentsToCamelPath(raw)
+  if (camel !== raw) variants.add(camel)
+
+  for (const path of variants) {
+    const candidates = modulesRoutesKeys
+      .map((k, i) => ({ k, i }))
+      .filter(({ k }) => k.includes(path))
+    if (candidates.length === 0) continue
+    const indexVue = candidates.find(({ k }) => k.endsWith('/index.vue'))
+    if (indexVue) return indexVue.i
+    return candidates[0].i
+  }
+  return -1
+}
+
 /**
  * 注册一个异步组件
  * @param componentPath 例:/bpm/oa/leave/detail
  */
 export const registerComponent = (componentPath: string) => {
-  for (const item in modules) {
-    if (item.includes(componentPath)) {
-      // 使用异步组件的方式来动态加载组件
-      // @ts-ignore
-      return defineAsyncComponent(modules[item])
-    }
-  }
+  const index = findModuleIndex(componentPath)
+  if (index < 0) return undefined
+  // @ts-ignore
+  return defineAsyncComponent(modules[modulesRoutesKeys[index]])
 }
 /* Layout */
 export const Layout = () => import('@/layout/Layout.vue')
@@ -63,7 +93,6 @@ export const getRawRoute = (route: RouteLocationNormalized): RouteLocationNormal
 // 后端控制路由生成
 export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecordRaw[] => {
   const res: AppRouteRecordRaw[] = []
-  const modulesRoutesKeys = Object.keys(modules)
   for (const route of routes) {
     // 1. 生成 meta 菜单元数据
     // 后端优先下发多语言 key（i18n_key / i18nKey），没有则回退到菜单名称
@@ -121,9 +150,10 @@ export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecord
         redirect: route.redirect,
         meta: meta
       }
-      const index = route?.component
-        ? modulesRoutesKeys.findIndex((ev) => ev.includes(route.component))
-        : modulesRoutesKeys.findIndex((ev) => ev.includes(route.path))
+      const index = findModuleIndex(route?.component || route.path)
+      if (import.meta.env.DEV && index < 0) {
+        console.warn('[router] 未找到视图:', route?.component || route.path, route)
+      }
       childrenData.component = modules[modulesRoutesKeys[index]]
       data.children = [childrenData]
     } else {
@@ -158,9 +188,10 @@ export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecord
         // 菜单
       } else {
         // 对后端传component组件路径和不传做兼容（如果后端传component组件路径，那么path可以随便写，如果不传，component组件路径会根path保持一致）
-        const index = route?.component
-          ? modulesRoutesKeys.findIndex((ev) => ev.includes(route.component))
-          : modulesRoutesKeys.findIndex((ev) => ev.includes(route.path))
+        const index = findModuleIndex(route?.component || route.path)
+        if (import.meta.env.DEV && index < 0) {
+          console.warn('[router] 未找到视图:', route?.component || route.path, route)
+        }
         data.component = modules[modulesRoutesKeys[index]]
       }
       if (route.children) {

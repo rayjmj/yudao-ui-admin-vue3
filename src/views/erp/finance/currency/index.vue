@@ -18,15 +18,15 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column :label="t('erp.ui.finance.currency.currency.lblf61379')" align="center" prop="fromCurrency" width="100" />
-      <el-table-column :label="t('erp.ui.finance.currency.currency.lbl0f1fe5')" align="center" prop="toCurrency" width="100" />
-      <el-table-column :label="t('erp.ui.finance.currency.currency.lbla4bf2f')" align="right" prop="exchangeRate" width="150">
+    <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
+      <el-table-column :label="t('erp.ui.finance.currency.currency.lblf61379')" align="center" prop="fromCurrency" min-width="100" />
+      <el-table-column :label="t('erp.ui.finance.currency.currency.lbl0f1fe5')" align="center" prop="toCurrency" min-width="100" />
+      <el-table-column :label="t('erp.ui.finance.currency.currency.lbla4bf2f')" align="right" prop="exchangeRate" min-width="150">
         <template #default="scope">{{ scope.row.exchangeRate?.toFixed(6) }}</template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" align="center" prop="effectiveDate" width="130" />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="150">
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" align="center" prop="effectiveDate" min-width="130" />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180" />
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="150">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)"
             v-hasPermi="['erp:currency-exchange:update']">{{ t('common.edit') }}</el-button>

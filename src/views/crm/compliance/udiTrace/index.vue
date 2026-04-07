@@ -25,13 +25,13 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.uDI')" align="center" prop="udiCode" width="200px" />
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" align="center" prop="batchNo" width="140px" />
-      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lblf14c81')" align="center" prop="serialNo" width="140px" />
-      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lble19406')" align="center" prop="manufactureDate" width="120px" />
-      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl470096')" align="center" prop="expiryDate" width="120px" />
-      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl8bb647')" align="center" prop="traceStatus" width="100px">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.uDI')" align="center" prop="udiCode" min-width="200px" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" align="center" prop="batchNo" min-width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lblf14c81')" align="center" prop="serialNo" min-width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lble19406')" align="center" prop="manufactureDate" min-width="120px" />
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl470096')" align="center" prop="expiryDate" min-width="120px" />
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl8bb647')" align="center" prop="traceStatus" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.traceStatus === 1">在库</el-tag>
           <el-tag v-else-if="scope.row.traceStatus === 2" type="warning">已出库</el-tag>
@@ -39,8 +39,8 @@
           <el-tag v-else-if="scope.row.traceStatus === 4" type="danger">已召回</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:udi-trace:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:udi-trace:delete']">{{ t('common.delete') }}</el-button>

@@ -83,8 +83,8 @@
       </el-row>
       <!-- 检验明细 -->
       <el-divider content-position="left">{{ t('erp.quality.inspection.inspectionDetail') }}</el-divider>
-      <el-table :data="formData.items" border>
-        <el-table-column :label="t('common.index')" type="index" width="60" align="center" />
+      <el-table :data="formData.items" border table-layout="auto">
+        <el-table-column :label="t('common.index')" type="index" min-width="60" align="center" />
         <el-table-column :label="t('erp.quality.inspection.item')" min-width="150">
           <template #default="{ row }">{{ row.itemName || '-' }}</template>
         </el-table-column>
@@ -96,7 +96,7 @@
             <el-input v-model="row.actualValue" :placeholder="t('common.inputText')" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('erp.quality.inspection.itemResult')" width="120" align="center">
+        <el-table-column :label="t('erp.quality.inspection.itemResult')" min-width="120" align="center">
           <template #default="{ row }">
             <el-select v-model="row.result" :placeholder="t('common.selectText')" size="small">
               <el-option :label="t('erp.quality.inspection.itemPass')" :value="0" />

@@ -9,7 +9,7 @@
 
   <!-- 列表 -->
   <ContentWrap class="mt-10px">
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lblf277a7')" fixed="left" align="center" prop="name">
         <template #default="scope">
           <el-link type="primary" :underline="false" @click="openDetail(scope.row.id)">
@@ -23,22 +23,19 @@
         :label="t('crm.ui.backlog.components.contractAuditList.lblc195a6')"
         align="center"
         prop="totalPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('crm.ui.contract.contract.lbl8af6eb')"
         align="center"
         prop="startTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         :label="t('crm.ui.contract.contract.lbl9f49ab')"
         align="center"
         prop="endTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column align="center" :label="t('common.status')" prop="auditStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />

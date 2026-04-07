@@ -1,56 +1,51 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="600px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('pageLabels.pf016adbb92')" prop="assetName">
-        <el-input v-model="formData.assetName" :placeholder="t('pageLabels.p82c461b0ec')" />
+      <el-form-item :label="t('systemOa.asset.assetName')" prop="assetName">
+        <el-input v-model="formData.assetName" :placeholder="t('systemOa.asset.placeholderName')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p181c6cee0f')" prop="assetNo">
-        <el-input v-model="formData.assetNo" :placeholder="t('pageLabels.pe10b2d4647')" />
+      <el-form-item :label="t('systemOa.asset.assetNo')" prop="assetNo">
+        <el-input v-model="formData.assetNo" :placeholder="t('systemOa.asset.placeholderNo')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p916e767214')" prop="category">
-        <el-select v-model="formData.category" :placeholder="t('pageLabels.p382f4b5559')">
-          <el-option :label="t('pageLabels.p67e605503b')" :value="1" />
-          <el-option :label="t('pageLabels.p1fc4b50a17')" :value="2" />
-          <el-option :label="t('pageLabels.pf2cc64df3b')" :value="3" />
-          <el-option :label="t('pageLabels.p1a26edf94a')" :value="4" />
+      <el-form-item :label="t('systemOa.asset.category')" prop="category">
+        <el-select v-model="formData.category" :placeholder="t('systemOa.common.pleaseSelect')">
+          <el-option v-for="opt in categoryOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pefb4f37ed2')" prop="originalValue">
+      <el-form-item :label="t('systemOa.asset.originalValue')" prop="originalValue">
         <el-input-number v-model="formData.originalValue" :precision="2" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pf6d0ec5a8f')" prop="netValue">
+      <el-form-item :label="t('systemOa.asset.netValue')" prop="netValue">
         <el-input-number v-model="formData.netValue" :precision="2" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p0881ce426c')" prop="purchaseDate">
+      <el-form-item :label="t('systemOa.asset.purchaseDate')" prop="purchaseDate">
         <el-date-picker v-model="formData.purchaseDate" type="date" value-format="YYYY-MM-DD" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pfb92e7af76')" prop="usefulLife">
+      <el-form-item :label="t('systemOa.asset.usefulLife')" prop="usefulLife">
         <el-input-number v-model="formData.usefulLife" :min="1" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p819327eace')" prop="custodianId">
+      <el-form-item :label="t('systemOa.asset.custodian')" prop="custodianId">
         <GenericRemoteIdSelect
           v-model="formData.custodianId"
-          :placeholder="t('pageLabels.pc69c882e62')"
+          :placeholder="t('systemOa.common.pleaseSelect')"
           :build-params="(kw) => ({ keyword: kw || undefined })"
           :load-page="UserApi.getUserPage"
           :load-one="UserApi.getUser"
-          :label-formatter="(u) => `${u.nickname}（${u.username}）`"
+          :label-formatter="userLabel"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p011045d209')" prop="location">
-        <el-input v-model="formData.location" :placeholder="t('pageLabels.p7d1fa5032c')" />
+      <el-form-item :label="t('systemOa.asset.location')" prop="location">
+        <el-input v-model="formData.location" :placeholder="t('systemOa.asset.placeholderLocation')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
-        <el-select v-model="formData.status" :placeholder="t('pageLabels.p382f4b5559')">
-          <el-option :label="t('pageLabels.pae1de4ad1a')" :value="0" />
-          <el-option :label="t('pageLabels.p54c4405a74')" :value="1" />
-          <el-option :label="t('pageLabels.p11a1eb935d')" :value="2" />
+      <el-form-item :label="t('systemOa.common.status')" prop="status">
+        <el-select v-model="formData.status" :placeholder="t('systemOa.common.pleaseSelect')">
+          <el-option v-for="opt in assetStatusOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
         </el-select>
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
-      <el-button type="primary" @click="submitForm" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('systemOa.common.cancel') }}</el-button>
+      <el-button type="primary" @click="submitForm" :disabled="formLoading">{{ t('systemOa.common.confirm') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -68,11 +63,30 @@ const dialogTitle = ref('')
 const formLoading = ref(false)
 const formType = ref('')
 const formData = ref<Partial<FixedAssetVO>>({})
-const formRules = reactive({ assetName: [{ required: true, message: '资产名称不能为空', trigger: 'blur' }] })
+const formRules = computed(() => ({
+  assetName: [{ required: true, message: t('systemOa.asset.ruleName'), trigger: 'blur' }]
+}))
 const formRef = ref()
 
+const categoryKeys = ['electronic', 'furniture', 'vehicle', 'other'] as const
+const categoryOptions = computed(() =>
+  categoryKeys.map((key, i) => ({
+    value: i + 1,
+    label: t(`systemOa.asset.categories.${key}`)
+  }))
+)
+
+const assetStatusOptions = computed(() => [
+  { value: 0, label: t('systemOa.common.inUse') },
+  { value: 1, label: t('systemOa.common.idle') },
+  { value: 2, label: t('systemOa.common.scrapped') }
+])
+
+const userLabel = (u: { nickname?: string; username?: string }) =>
+  `${u.nickname ?? ''}（${u.username ?? ''}）`
+
 const open = async (type: string, id?: number) => {
-  dialogVisible.value = true; dialogTitle.value = type === 'create' ? '新增固定资产' : '编辑固定资产'; formType.value = type
+  dialogVisible.value = true; dialogTitle.value = type === 'create' ? t('systemOa.asset.titleCreate') : t('systemOa.asset.titleEdit'); formType.value = type
   formData.value = { status: 0, originalValue: 0, netValue: 0 }
   if (id) {
     formLoading.value = true

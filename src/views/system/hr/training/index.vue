@@ -19,19 +19,19 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('hr.training.name')" prop="name" min-width="160" />
       <el-table-column :label="t('hr.training.targetAudience')" prop="targetAudience" min-width="120" />
-      <el-table-column :label="t('hr.training.startDate')" align="center" prop="startDate" width="120" />
-      <el-table-column :label="t('hr.training.endDate')" align="center" prop="endDate" width="120" />
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="90">
+      <el-table-column :label="t('hr.training.startDate')" align="center" prop="startDate" min-width="130" />
+      <el-table-column :label="t('hr.training.endDate')" align="center" prop="endDate" min-width="130" />
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="110">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.HR_TRAINING_STATUS" :value="row.status" />
         </template>
       </el-table-column>
       <el-table-column :label="t('common.remark')" prop="remark" min-width="140" show-overflow-tooltip />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)">{{ t('action.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)">{{ t('action.delete') }}</el-button>

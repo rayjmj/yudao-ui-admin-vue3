@@ -12,7 +12,7 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" stripe>
+    <el-table v-loading="loading" :data="list" stripe table-layout="auto">
       <el-table-column :label="t('crm.ui.business.detail.list.lbl8552a9')" align="center" prop="productId" />
       <el-table-column :label="t('crm.ui.marketing.demo.list.lbld6617e')" align="center" prop="specParams" />
       <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl893190')" align="right" prop="quantity" />
@@ -23,8 +23,8 @@
           <el-tag v-else-if="scope.row.locationType === 3" type="warning">经销商</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="150">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)">{{ t('common.delete') }}</el-button>

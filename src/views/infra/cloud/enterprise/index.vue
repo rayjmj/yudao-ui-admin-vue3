@@ -368,7 +368,6 @@ const handleSetPermission = async (folder: CloudFolderVO) => {
 }
 
 const addPermission = () => {
-  // TODO: 实现添加权限功能
   ElMessage.info(t('cloud.sharePermission.todoAdd'))
 }
 

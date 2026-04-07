@@ -69,7 +69,6 @@ onMounted(() => {
 
 <template>
   <div id="mention-modal" :style="{ top: top, left: left }">
-    <!-- TODO @lesan：css 可以用 unocss 哇？ -->
     <input id="mention-input" v-model="searchVal" ref="inputRef" @keyup="inputKeyupHandler" />
     <ul id="mention-list">
       <li

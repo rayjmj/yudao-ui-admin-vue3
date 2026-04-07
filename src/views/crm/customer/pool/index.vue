@@ -96,14 +96,13 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
+    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true" table-layout="auto">
       <el-table-column
         align="center"
         :label="t('crm.customer.name')"
         fixed="left"
         prop="name"
-        width="160"
-      >
+        width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
@@ -114,8 +113,7 @@
         align="center"
         :label="t('crm.customer.source')"
         prop="source"
-        width="100"
-      >
+        width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
@@ -124,26 +122,22 @@
         :label="t('crm.customer.mobile')"
         align="center"
         prop="mobile"
-        width="120"
-      />
+        width="120" />
       <el-table-column
         :label="t('crm.customer.telephone')"
         align="center"
         prop="telephone"
-        width="130"
-      />
+        width="130" />
       <el-table-column
         :label="t('crm.customer.email')"
         align="center"
         prop="email"
-        width="180"
-      />
+        width="180" />
       <el-table-column
         align="center"
         :label="t('crm.customer.level')"
         prop="level"
-        width="135"
-      >
+        width="135">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
@@ -152,8 +146,7 @@
         align="center"
         :label="t('crm.customer.industry')"
         prop="industryId"
-        width="100"
-      >
+        width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
@@ -163,14 +156,12 @@
         align="center"
         :label="t('crm.customer.nextContactTime')"
         prop="contactNextTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         align="center"
         :label="t('common.remark')"
         prop="remark"
-        width="200"
-      />
+        width="200" />
       <el-table-column align="center" :label="t('crm.customer.dealStatus')" prop="dealStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.dealStatus" />
@@ -181,34 +172,29 @@
         align="center"
         :label="t('crm.customer.lastFollowUpTime')"
         prop="contactLastTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         align="center"
         :label="t('crm.customer.lastFollowUpContent')"
         prop="contactLastContent"
-        width="200"
-      />
+        width="200" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('common.updateTime')"
         prop="updateTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('common.createTime')"
         prop="createTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         align="center"
         :label="t('crm.customer.creatorName')"
         prop="creatorName"
-        width="100px"
-      />
+        width="100px" />
     </el-table>
     <!-- 分页 -->
     <Pagination

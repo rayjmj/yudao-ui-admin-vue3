@@ -57,15 +57,15 @@
       <div v-if="!queryParams.groupId" class="text-center text-gray-400 py-40px">
         {{ t('hr.attendance.schedule.needGroupTip') }}
       </div>
-        <el-table v-else :data="scheduleRows" border :show-overflow-tooltip="true">
-        <el-table-column :label="t('hr.attendance.record.user')" prop="userName" width="120" fixed />
+        <el-table v-else :data="scheduleRows" border class="w-full" :show-overflow-tooltip="true">
+        <el-table-column :label="t('hr.attendance.record.user')" prop="userName" min-width="140" fixed />
         <el-table-column
           v-for="day in monthDays"
           :key="day"
           :label="day + ''"
           :prop="'day_' + day"
           align="center"
-          width="80"
+          min-width="76"
         >
           <template #default="scope">
             <el-tag

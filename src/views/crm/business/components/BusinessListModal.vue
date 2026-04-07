@@ -35,8 +35,7 @@
         ref="businessRef"
         :data="list"
         :stripe="true"
-        :show-overflow-tooltip="true"
-      >
+        :show-overflow-tooltip="true" table-layout="auto">
         <el-table-column type="selection" width="55" />
         <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" fixed="left" align="center" prop="name">
           <template #default="scope">
@@ -49,8 +48,7 @@
           :label="t('crm.ui.business.components.businessList.lbl48ff35')"
           align="center"
           prop="totalPrice"
-          :formatter="erpPriceTableColumnFormatter"
-        />
+          :formatter="erpPriceTableColumnFormatter" />
         <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" align="center" prop="customerName" />
         <el-table-column :label="t('crm.ui.business.components.businessList.lblacee66')" align="center" prop="statusTypeName" />
         <el-table-column :label="t('crm.ui.business.businessUpdateStatus.lbl0f9a46')" align="center" prop="statusName" />

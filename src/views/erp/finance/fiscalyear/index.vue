@@ -15,10 +15,10 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column type="expand">
         <template #default="scope">
-          <el-table :data="scope.row.periods" :stripe="true" style="margin: 10px 50px">
+          <el-table :data="scope.row.periods" :stripe="true" style="margin: 10px 50px" table-layout="auto">
             <el-table-column :label="t('erp.ui.finance.fiscalyear.list.lbl6bcb96')" align="center" prop="name" />
             <el-table-column :label="t('crm.ui.statistics.customer.list.lbl196891')" align="center" prop="startDate" />
             <el-table-column :label="t('crm.ui.statistics.customer.list.lblb2b5de')" align="center" prop="endDate" />

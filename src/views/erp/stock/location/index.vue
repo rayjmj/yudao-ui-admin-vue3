@@ -88,14 +88,14 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('erp.stockLocation.locationCode')" align="center" prop="locationCode" width="160px" />
-      <el-table-column :label="t('erp.stockLocation.locationName')" align="center" prop="locationName" width="160px" />
-      <el-table-column :label="t('erp.stockLocation.belongWarehouse')" align="center" prop="warehouseName" width="140px" />
-      <el-table-column :label="t('erp.stockLocation.area')" align="center" prop="areaCode" width="80px" />
-      <el-table-column :label="t('erp.stockLocation.shelf')" align="center" prop="shelfCode" width="80px" />
-      <el-table-column :label="t('erp.stockLocation.level')" align="center" prop="level" width="60px" />
-      <el-table-column :label="t('erp.stockLocation.temperatureType')" align="center" prop="temperature" width="100px">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('erp.stockLocation.locationCode')" align="center" prop="locationCode" min-width="160px" />
+      <el-table-column :label="t('erp.stockLocation.locationName')" align="center" prop="locationName" min-width="160px" />
+      <el-table-column :label="t('erp.stockLocation.belongWarehouse')" align="center" prop="warehouseName" min-width="140px" />
+      <el-table-column :label="t('erp.stockLocation.area')" align="center" prop="areaCode" min-width="80px" />
+      <el-table-column :label="t('erp.stockLocation.shelf')" align="center" prop="shelfCode" min-width="80px" />
+      <el-table-column :label="t('erp.stockLocation.level')" align="center" prop="level" min-width="60px" />
+      <el-table-column :label="t('erp.stockLocation.temperatureType')" align="center" prop="temperature" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.temperature === 1">{{ t('erp.stockLocation.tempNormal') }}</el-tag>
           <el-tag v-else-if="scope.row.temperature === 2" type="info">{{ t('erp.stockLocation.tempCool') }}</el-tag>
@@ -103,8 +103,8 @@
           <el-tag v-else-if="scope.row.temperature === 4" type="danger">{{ t('erp.stockLocation.tempFrozen') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.stockLocation.maxCapacity')" align="center" prop="capacity" width="100px" />
-      <el-table-column :label="t('erp.stockLocation.usedCapacity')" align="center" prop="usedCapacity" width="100px">
+      <el-table-column :label="t('erp.stockLocation.maxCapacity')" align="center" prop="capacity" min-width="100px" />
+      <el-table-column :label="t('erp.stockLocation.usedCapacity')" align="center" prop="usedCapacity" min-width="100px">
         <template #default="scope">
           <span
             :class="
@@ -117,7 +117,7 @@
           </span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="80px">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="80px">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" type="success">{{ t('erp.stockLocation.enabled') }}</el-tag>
           <el-tag v-else type="danger">{{ t('erp.stockLocation.disabled') }}</el-tag>
@@ -129,9 +129,8 @@
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column :label="t('common.operate')" align="center" width="140px" fixed="right">
+        width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="140px" fixed="right">
         <template #default="scope">
           <el-button
             link

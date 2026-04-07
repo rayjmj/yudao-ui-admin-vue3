@@ -178,7 +178,6 @@ const deleteRouterGroup = (index: number) => {
 
 // 递归获取所有节点
 const getRouterNode = (node) => {
-  // TODO 最好还需要满足以下要求
   // 并行分支、包容分支内部节点不能跳转到外部节点
   // 条件分支节点可以向上跳转到外部节点
   while (true) {

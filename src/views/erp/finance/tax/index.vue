@@ -5,13 +5,13 @@
         <el-input v-model="queryParams.name" :placeholder="t('crm.ui.product.category.productCategory.lblb255a5')" clearable @keyup.enter="handleQuery" class="!w-200px" />
       </el-form-item>
       <el-form-item :label="t('erp.ui.finance.tax.taxTemplate.lbl6c7235')" prop="type">
-        <el-select v-model="queryParams.type" :placeholder="t('erp.ui.finance.tax.taxTemplate.lbl7b7801')" clearable class="!w-150px">
+        <el-select v-model="queryParams.type" :placeholder="t('erp.ui.finance.tax.taxTemplate.lbl7b7801')" clearable class="!w-240px">
           <el-option :label="t('erp.ui.finance.tax.taxTemplate.lblb7e2ce')" value="sales" />
           <el-option :label="t('erp.ui.finance.tax.taxTemplate.lblf5544c')" value="purchase" />
         </el-select>
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-150px">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
           <el-option :label="t('crm.ui.incentive.commissionRule.list.lblca3dd4')" :value="0" />
           <el-option :label="t('erp.ui.finance.dimension.dimension.lble55188')" :value="1" />
         </el-select>
@@ -27,26 +27,26 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
       <el-table-column :label="t('erp.ui.finance.tax.taxTemplate.lbl11d06d')" prop="name" min-width="160" />
-      <el-table-column :label="t('erp.ui.finance.tax.list.lbl6ad493')" align="right" prop="taxRate" width="100">
+      <el-table-column :label="t('erp.ui.finance.tax.list.lbl6ad493')" align="right" prop="taxRate" min-width="100">
         <template #default="scope">{{ scope.row.taxRate }}%</template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.tax.taxTemplate.lbl6c7235')" align="center" prop="type" width="100">
+      <el-table-column :label="t('erp.ui.finance.tax.taxTemplate.lbl6c7235')" align="center" prop="type" min-width="100">
         <template #default="scope">
           <el-tag v-if="scope.row.type === 'sales'" type="success" size="small">销项税</el-tag>
           <el-tag v-else-if="scope.row.type === 'purchase'" type="warning" size="small">进项税</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="80">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="80">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" size="small">启用</el-tag>
           <el-tag v-else type="danger" size="small">停用</el-tag>
         </template>
       </el-table-column>
       <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" min-width="140" />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="150">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180" />
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="150">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)"
             v-hasPermi="['erp:tax-template:update']">{{ t('common.edit') }}</el-button>

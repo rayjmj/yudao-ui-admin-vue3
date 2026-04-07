@@ -39,7 +39,6 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <!-- TODO 增加摘要 -->
       <el-table-column align="center" :label="t('pageLabels.pf766a7e38c')" prop="processInstanceName" min-width="180" />
       <el-table-column :label="t('pageLabels.p46d4c1b4e4')" prop="summary" min-width="180">
         <template #default="scope">

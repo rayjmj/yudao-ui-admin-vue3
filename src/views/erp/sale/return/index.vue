@@ -29,9 +29,9 @@
           :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.sale.return.returnTime')" prop="outTime">
+      <el-form-item :label="t('erp.sale.return.returnTime')" prop="returnTime">
         <el-date-picker
-          v-model="queryParams.outTime"
+          v-model="queryParams.returnTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
           :start-placeholder="t('erp.sale.return.returnTimeStartPlaceholder')"
@@ -178,56 +178,47 @@
       :data="list"
       :stripe="true"
       :show-overflow-tooltip="true"
-      @selection-change="handleSelectionChange"
-    >
+      @selection-change="handleSelectionChange" table-layout="auto">
       <el-table-column width="30" :label="t('erp.sale.return.select')" type="selection" />
       <el-table-column
         min-width="180"
         :label="t('erp.sale.return.no')"
         align="center"
-        prop="no"
-      />
+        prop="no" />
       <el-table-column
         :label="t('erp.sale.return.productInfo')"
         align="center"
         prop="productNames"
-        min-width="200"
-      />
+        min-width="200" />
       <el-table-column
         :label="t('erp.sale.return.customerName')"
         align="center"
-        prop="customerName"
-      />
+        prop="customerName" />
       <el-table-column
         :label="t('erp.sale.return.returnTime')"
         align="center"
         prop="returnTime"
         :formatter="dateFormatter2"
-        width="120px"
-      />
+        width="120px" />
       <el-table-column
         :label="t('erp.sale.return.creatorName')"
         align="center"
-        prop="creatorName"
-      />
+        prop="creatorName" />
       <el-table-column
         :label="t('erp.sale.return.totalCount')"
         align="center"
         prop="totalCount"
-        :formatter="erpCountTableColumnFormatter"
-      />
+        :formatter="erpCountTableColumnFormatter" />
       <el-table-column
         :label="t('erp.sale.return.totalPrice')"
         align="center"
         prop="totalPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('erp.sale.return.refundPrice')"
         align="center"
         prop="refundPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column :label="t('erp.sale.return.unRefundPrice')" align="center">
         <template #default="scope">
           <span v-if="scope.row.refundPrice === scope.row.totalPrice">0</span>
@@ -241,13 +232,12 @@
         align="center"
         fixed="right"
         width="90"
-        prop="status"
-      >
+        prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_AUDIT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="220">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="220">
         <template #default="scope">
           <el-button
             link
@@ -443,6 +433,4 @@ const handleSelectionChange = (rows: SaleReturnVO[]) => {
 onMounted(async () => {
   await getList()
 })
-// TODO 可优化功能：列表界面，支持导入
-// TODO 可优化功能：详情界面，支持打印
 </script>

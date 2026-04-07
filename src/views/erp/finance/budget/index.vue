@@ -27,29 +27,29 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('erp.ui.finance.budget.budget.lblcf8a4d')" align="center" prop="name" min-width="140" />
-      <el-table-column :label="t('erp.ui.finance.budget.budget.lbleb5d71')" align="center" prop="fiscalYearName" width="120" />
+      <el-table-column :label="t('erp.ui.finance.budget.budget.lbleb5d71')" align="center" prop="fiscalYearName" min-width="120" />
       <el-table-column :label="t('erp.ui.finance.budget.budget.lbl7a3c49')" align="center" prop="accountName" min-width="140">
         <template #default="scope">
           <span v-if="scope.row.accountCode">{{ scope.row.accountCode }} - {{ scope.row.accountName }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.budget.budget.lbl04047b')" align="center" prop="costCenterName" width="120" />
-      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lblf5f74c')" align="right" prop="budgetAmount" width="120">
+      <el-table-column :label="t('erp.ui.finance.budget.budget.lbl04047b')" align="center" prop="costCenterName" min-width="120" />
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lblf5f74c')" align="right" prop="budgetAmount" min-width="120">
         <template #default="scope">{{ scope.row.budgetAmount?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.budget.budget.lbl5e3742')" align="right" prop="usedAmount" width="120">
+      <el-table-column :label="t('erp.ui.finance.budget.budget.lbl5e3742')" align="right" prop="usedAmount" min-width="120">
         <template #default="scope">{{ scope.row.usedAmount?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.budget.budget.lbl726771')" align="right" width="120">
+      <el-table-column :label="t('erp.ui.finance.budget.budget.lbl726771')" align="right" min-width="120">
         <template #default="scope">
           <span :style="{ color: (scope.row.budgetAmount - scope.row.usedAmount) < 0 ? '#F56C6C' : '#67C23A' }">
             {{ ((scope.row.budgetAmount || 0) - (scope.row.usedAmount || 0)).toFixed(2) }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.budget.list.lbl2f90d1')" align="center" width="140">
+      <el-table-column :label="t('erp.ui.finance.budget.list.lbl2f90d1')" align="center" min-width="140">
         <template #default="scope">
           <el-progress
             :percentage="scope.row.budgetAmount > 0 ? Math.min(Math.round((scope.row.usedAmount || 0) / scope.row.budgetAmount * 100), 100) : 0"
@@ -57,15 +57,15 @@
             :stroke-width="10" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="90">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="90">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 10">草稿</el-tag>
           <el-tag v-else-if="scope.row.status === 20" type="success">已审批</el-tag>
           <el-tag v-else-if="scope.row.status === 30" type="danger">已驳回</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="220px">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="220px">
         <template #default="scope">
           <el-button link @click="openForm('detail', scope.row.id)" v-hasPermi="['erp:budget:query']">{{ t('erp.ui.finance.budget.list.lblee1e68') }}</el-button>
           <el-button link type="primary" @click="openForm('update', scope.row.id)"

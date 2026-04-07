@@ -165,82 +165,69 @@
       :data="list"
       :stripe="true"
       :show-overflow-tooltip="true"
-      @selection-change="handleSelectionChange"
-    >
+      @selection-change="handleSelectionChange" table-layout="auto">
       <el-table-column width="30" :label="t('erp.sale.order.select')" type="selection" />
       <el-table-column
         min-width="180"
         :label="t('erp.sale.order.no')"
-        prop="no"
-      />
+        prop="no" />
       <el-table-column
         :label="t('erp.sale.order.productInfo')"
         prop="productNames"
-        min-width="200"
-      />
+        min-width="200" />
       <el-table-column
         :label="t('erp.sale.order.customerName')"
-        prop="customerName"
-      />
+        prop="customerName" />
       <el-table-column
         :label="t('erp.sale.order.orderTime')"
         align="center"
         prop="orderTime"
         :formatter="dateFormatter2"
-        width="120px"
-      />
+        width="120px" />
       <el-table-column
         :label="t('erp.sale.order.creatorName')"
-        prop="creatorName"
-      />
+        prop="creatorName" />
       <el-table-column
         :label="t('erp.sale.order.totalCount')"
         align="right"
         prop="totalCount"
-        :formatter="erpCountTableColumnFormatter"
-      />
+        :formatter="erpCountTableColumnFormatter" />
       <el-table-column
         :label="t('erp.sale.order.outCount')"
         align="right"
         prop="outCount"
-        :formatter="erpCountTableColumnFormatter"
-      />
+        :formatter="erpCountTableColumnFormatter" />
       <el-table-column
         :label="t('erp.sale.order.returnCount')"
         align="right"
         prop="returnCount"
-        :formatter="erpCountTableColumnFormatter"
-      />
+        :formatter="erpCountTableColumnFormatter" />
       <el-table-column
         :label="t('erp.sale.order.totalProductPrice')"
         align="right"
         prop="totalProductPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('erp.sale.order.totalPrice')"
         align="right"
         prop="totalPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('erp.sale.order.depositPrice')"
         align="right"
         prop="depositPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('erp.sale.order.status')"
         align="center"
         fixed="right"
         width="90"
-        prop="status"
-      >
+        prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_AUDIT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="220">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="220">
         <template #default="scope">
           <el-button
             link
@@ -428,6 +415,4 @@ const handleSelectionChange = (rows: SaleOrderVO[]) => {
 onMounted(async () => {
   await getList()
 })
-// TODO 可优化功能：列表界面，支持导入
-// TODO 可优化功能：详情界面，支持打印
 </script>

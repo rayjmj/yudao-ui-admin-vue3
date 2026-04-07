@@ -27,27 +27,27 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column label="ID" align="center" prop="id" width="60" />
-      <el-table-column :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbla8957f')" align="center" prop="name" show-overflow-tooltip />
-      <el-table-column :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lble967a1')" align="center" prop="rebateType" width="100">
+    <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
+      <el-table-column label="ID" align="center" prop="id" min-width="72" />
+      <el-table-column :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbla8957f')" align="center" prop="name" min-width="200" show-overflow-tooltip />
+      <el-table-column :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lble967a1')" align="center" prop="rebateType" min-width="120">
         <template #default="{ row }">
           <el-tag v-if="row.rebateType === 1">年返</el-tag>
           <el-tag v-else-if="row.rebateType === 2" type="success">季返</el-tag>
           <el-tag v-else type="warning">达量奖</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl61dd35')" align="center" prop="dealerLevel" width="100" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" align="center" prop="effectiveDate" width="120" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbla4dfd8')" align="center" prop="expiryDate" width="120" />
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="80">
+      <el-table-column :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl61dd35')" align="center" prop="dealerLevel" min-width="120" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" align="center" prop="effectiveDate" min-width="130" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbla4dfd8')" align="center" prop="expiryDate" min-width="130" />
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100">
         <template #default="{ row }">
           <el-tag v-if="row.status === 0" type="success">启用</el-tag>
           <el-tag v-else type="danger">禁用</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:incentive:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:incentive:delete']">{{ t('common.delete') }}</el-button>

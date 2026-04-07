@@ -1,4 +1,5 @@
 <template>
+  <div class="min-h-0">
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
       <el-form-item :label="t('crm.ui.serviceQuality.recall.list.lbl181457')" prop="recallNo">
@@ -20,32 +21,32 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbl181457')" align="center" prop="recallNo" width="180px" />
-      <el-table-column :label="t('crm.ui.marketing.demoStock.list.iD')" align="center" prop="productId" width="100px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.lblefda21')" align="center" prop="batchNo" width="150px" />
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbl181457')" align="center" prop="recallNo" min-width="180px" />
+      <el-table-column :label="t('crm.ui.marketing.demoStock.list.iD')" align="center" prop="productId" min-width="100px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.lblefda21')" align="center" prop="batchNo" min-width="150px" />
       <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.lbl68dad9')" align="center" prop="reason" min-width="200px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.lbl8a700e')" align="center" prop="notifyStatus" width="100px">
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.lbl8a700e')" align="center" prop="notifyStatus" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.notifyStatus === 0" type="info">未通知</el-tag>
           <el-tag v-else-if="scope.row.notifyStatus === 1" type="success">已通知</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbldaaa5c')" align="center" prop="recallCount" width="80px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbl7cce9f')" align="center" prop="returnedCount" width="80px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbl804644')" align="center" prop="returnRate" width="100px">
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbldaaa5c')" align="center" prop="recallCount" min-width="80px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbl7cce9f')" align="center" prop="returnedCount" min-width="80px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbl804644')" align="center" prop="returnRate" min-width="100px">
         <template #default="scope">
           <el-progress :percentage="Number(scope.row.returnRate || 0)" :stroke-width="10" :text-inside="true" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="100px">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" type="warning">进行中</el-tag>
           <el-tag v-else-if="scope.row.status === 1" type="success">已完成</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:product-recall:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:product-recall:delete']">{{ t('common.delete') }}</el-button>
@@ -55,6 +56,7 @@
     <Pagination :total="total" v-model:page="queryParams.pageNo" v-model:limit="queryParams.pageSize" @pagination="getList" />
   </ContentWrap>
   <RecallForm ref="formRef" @success="getList" />
+  </div>
 </template>
 
 <script setup lang="ts">

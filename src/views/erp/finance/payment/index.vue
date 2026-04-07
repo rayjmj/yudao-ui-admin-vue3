@@ -145,60 +145,52 @@
       :data="list"
       :stripe="true"
       :show-overflow-tooltip="true"
-      @selection-change="handleSelectionChange"
-    >
+      @selection-change="handleSelectionChange" table-layout="auto">
       <el-table-column width="30" :label="t('erp.finance.payment.select')" type="selection" />
       <el-table-column
         min-width="180"
         :label="t('erp.finance.payment.no')"
         align="center"
-        prop="no"
-      />
+        prop="no" />
       <el-table-column :label="t('erp.finance.payment.supplier')" align="center" prop="supplierName" />
       <el-table-column
         :label="t('erp.finance.payment.paymentTime')"
         align="center"
         prop="paymentTime"
         :formatter="dateFormatter2"
-        width="120px"
-      />
+        width="120px" />
       <el-table-column :label="t('erp.finance.payment.creator')" align="center" prop="creatorName" />
       <el-table-column
         :label="t('erp.finance.payment.financeUser')"
         align="center"
-        prop="financeUserName"
-      />
+        prop="financeUserName" />
       <el-table-column :label="t('erp.finance.payment.account')" align="center" prop="accountName" />
       <el-table-column
         :label="t('erp.finance.payment.amountTotal')"
         align="center"
         prop="totalPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('erp.finance.payment.discountPrice')"
         align="center"
         prop="discountPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('erp.finance.payment.paymentPrice')"
         align="center"
         prop="paymentPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('erp.finance.payment.status')"
         align="center"
         fixed="right"
         width="90"
-        prop="status"
-      >
+        prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_AUDIT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="220">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="220">
         <template #default="scope">
           <el-button
             link
@@ -384,6 +376,4 @@ const handleSelectionChange = (rows: FinancePaymentVO[]) => {
 onMounted(async () => {
   await getList()
 })
-// TODO 可优化功能：列表界面，支持导入
-// TODO 可优化功能：详情界面，支持打印
 </script>

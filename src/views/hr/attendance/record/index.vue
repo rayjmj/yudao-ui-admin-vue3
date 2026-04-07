@@ -94,50 +94,50 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('hr.attendance.record.id')" align="center" prop="id" width="80" />
-      <el-table-column :label="t('hr.attendance.record.user')" align="center" prop="userName" width="120">
+    <el-table v-loading="loading" :data="list" :stripe="true" class="w-full" :show-overflow-tooltip="true">
+      <el-table-column :label="t('hr.attendance.record.id')" align="center" prop="id" min-width="80" />
+      <el-table-column :label="t('hr.attendance.record.user')" align="center" prop="userName" min-width="130">
         <template #default="scope">
           {{ scope.row.userName ?? scope.row.userId ?? '-' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.record.dept')" align="center" prop="deptName" width="120">
+      <el-table-column :label="t('hr.attendance.record.dept')" align="center" prop="deptName" min-width="150">
         <template #default="scope">
           {{ scope.row.deptName ?? '-' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.common.dateRange')" align="center" prop="attendanceDate" width="120">
+      <el-table-column :label="t('hr.attendance.common.dateRange')" align="center" prop="attendanceDate" min-width="120">
         <template #default="scope">
           {{ formatAttendanceDate(scope.row.attendanceDate) }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.record.checkType')" align="center" prop="type" width="100">
+      <el-table-column :label="t('hr.attendance.record.checkType')" align="center" prop="type" min-width="110">
         <template #default="scope">
           {{ getDictLabel(DICT_TYPE.ATTENDANCE_CHECK_TYPE, scope.row.type) || '-' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.record.checkTime')" align="center" prop="checkTime" width="180">
+      <el-table-column :label="t('hr.attendance.record.checkTime')" align="center" prop="checkTime" min-width="170">
         <template #default="scope">
           {{ formatCheckTime(scope.row.checkTime) }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.record.checkStatus')" align="center" prop="status" width="100">
+      <el-table-column :label="t('hr.attendance.record.checkStatus')" align="center" prop="status" min-width="120">
         <template #default="scope">
           {{ getDictLabel(DICT_TYPE.ATTENDANCE_CHECK_STATUS, scope.row.status) || '-' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.record.locationResult')" align="center" prop="locationResult" width="100">
+      <el-table-column :label="t('hr.attendance.record.locationResult')" align="center" prop="locationResult" min-width="120">
         <template #default="scope">
           {{ getDictLabel(DICT_TYPE.ATTENDANCE_LOCATION_RESULT, scope.row.locationResult) || '-' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.record.address')" align="center" prop="address" min-width="180" />
-      <el-table-column :label="t('hr.attendance.record.source')" align="center" prop="source" width="100">
+      <el-table-column :label="t('hr.attendance.record.address')" align="center" prop="address" min-width="200" />
+      <el-table-column :label="t('hr.attendance.record.source')" align="center" prop="source" min-width="110">
         <template #default="scope">
           {{ formatRecordSource(scope.row.source) }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.record.photo')" align="center" prop="photoUrl" width="80">
+      <el-table-column :label="t('hr.attendance.record.photo')" align="center" prop="photoUrl" min-width="88">
         <template #default="scope">
           <template v-if="scope.row.photoUrl">
             <a
@@ -159,7 +159,7 @@
           <span v-else>-</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.record.remark')" align="center" prop="remark" width="120" />
+      <el-table-column :label="t('hr.attendance.record.remark')" align="center" prop="remark" min-width="140" />
     </el-table>
     <Pagination
       :total="total"

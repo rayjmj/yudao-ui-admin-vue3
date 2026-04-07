@@ -120,8 +120,7 @@
       :data="list"
       :stripe="true"
       :show-overflow-tooltip="true"
-      @selection-change="handleSelectionChange"
-    >
+      @selection-change="handleSelectionChange" table-layout="auto">
       <el-table-column width="30" :label="t('crm.ui.sign.signRecord.lbl08202c')" type="selection" />
       <el-table-column min-width="180" :label="t('erp.ui.stock.move.stockMove.lbl8d919c')" align="center" prop="no" />
       <el-table-column :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl5856fa')" align="center" prop="productNames" min-width="200" />
@@ -130,27 +129,24 @@
         align="center"
         prop="moveTime"
         :formatter="dateFormatter2"
-        width="120px"
-      />
+        width="120px" />
       <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" align="center" prop="creatorName" />
       <el-table-column
         :label="t('crm.ui.business.components.businessProduct.lbl893190')"
         align="center"
         prop="totalCount"
-        :formatter="erpCountTableColumnFormatter"
-      />
+        :formatter="erpCountTableColumnFormatter" />
       <el-table-column
         :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')"
         align="center"
         prop="totalPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
-      <el-table-column :label="t('common.status')" align="center" fixed="right" width="90" prop="status">
+        :formatter="erpPriceTableColumnFormatter" />
+      <el-table-column :label="t('common.status')" align="center" fixed="right" min-width="90" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_AUDIT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="220">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="220">
         <template #default="scope">
           <el-button
             link
@@ -335,6 +331,4 @@ const handleSelectionChange = (rows: StockMoveVO[]) => {
 onMounted(async () => {
   await getList()
 })
-// TODO 可优化功能：列表界面，支持导入
-// TODO 可优化功能：详情界面，支持打印
 </script>

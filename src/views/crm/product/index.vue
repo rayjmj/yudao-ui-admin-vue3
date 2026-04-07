@@ -49,15 +49,15 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" align="center" prop="name" width="160">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" align="center" prop="name" min-width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.product.product.lblf01571')" align="center" prop="categoryName" width="160" />
+      <el-table-column :label="t('crm.ui.product.product.lblf01571')" align="center" prop="categoryName" min-width="160" />
       <el-table-column :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')" align="center" prop="unit">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="scope.row.unit" />
@@ -69,31 +69,28 @@
         align="center"
         prop="price"
         :formatter="erpPriceTableColumnFormatter"
-        width="100"
-      />
-      <el-table-column :label="t('crm.ui.product.product.lbl7006cd')" align="center" prop="description" width="150" />
-      <el-table-column :label="t('crm.ui.product.product.lbl46e9d2')" align="center" prop="status" width="120">
+        width="100" />
+      <el-table-column :label="t('crm.ui.product.product.lbl7006cd')" align="center" prop="description" min-width="150" />
+      <el-table-column :label="t('crm.ui.product.product.lbl46e9d2')" align="center" prop="status" min-width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" align="center" prop="ownerUserName" width="120" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" align="center" prop="ownerUserName" min-width="120" />
       <el-table-column
         :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')"
         align="center"
         prop="updateTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" align="center" prop="creatorName" width="120" />
+        width="180px" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" align="center" prop="creatorName" min-width="120" />
       <el-table-column
         :label="t('common.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="160">
+        width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="160">
         <template #default="scope">
           <el-button
             link

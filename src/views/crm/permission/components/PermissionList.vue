@@ -25,8 +25,7 @@
     :show-overflow-tooltip="true"
     :stripe="true"
     class="mt-20px"
-    @selection-change="handleSelectionChange"
-  >
+    @selection-change="handleSelectionChange" table-layout="auto">
     <el-table-column type="selection" width="55" />
     <el-table-column align="center" :label="t('crm.ui.followup.components.followUpRecordContact.lbl2616b1')" prop="nickname" />
     <el-table-column align="center" :label="t('crm.ui.permission.components.permissionList.lbl1a56c0')" prop="deptName" />

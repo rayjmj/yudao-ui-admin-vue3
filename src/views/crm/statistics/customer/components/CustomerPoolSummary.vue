@@ -9,21 +9,19 @@
 
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
-    <el-table v-loading="loading" :data="list">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" width="80" fixed="left" />
+    <el-table v-loading="loading" :data="list" table-layout="auto">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" min-width="80" fixed="left" />
       <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.lbl0d0536')" prop="ownerUserName" min-width="100" fixed="left" />
       <el-table-column
         :label="t('crm.ui.statistics.customer.components.customerPoolSummary.lblec1cc9')"
         align="right"
         prop="customerPutCount"
-        min-width="200"
-      />
+        min-width="200" />
       <el-table-column
         :label="t('crm.ui.statistics.customer.components.customerPoolSummary.lbl97dbf5')"
         align="right"
         prop="customerTakeCount"
-        min-width="200"
-      />
+        min-width="200" />
     </el-table>
   </el-card>
 </template>

@@ -20,18 +20,18 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.lbl7a8bf1')" align="center" prop="bankCode" width="120" />
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.lbl7a8bf1')" align="center" prop="bankCode" min-width="120" />
       <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.lbl8057d2')" align="center" prop="bankName" min-width="140" />
-      <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.lbl2502bb')" align="center" prop="merchantId" width="160" />
+      <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.lbl2502bb')" align="center" prop="merchantId" min-width="160" />
       <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.aPI')" align="center" prop="apiBaseUrl" min-width="200" />
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="90">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="90">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['erp:bank-channel:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['erp:bank-channel:delete']">{{ t('common.delete') }}</el-button>

@@ -69,15 +69,14 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('erp.purchase.supplier.name')" align="center" prop="name" />
       <el-table-column :label="t('erp.purchase.supplier.contact')" align="center" prop="contact" />
       <el-table-column :label="t('erp.purchase.supplier.mobile')" align="center" prop="mobile" />
       <el-table-column
         :label="t('erp.purchase.supplier.telephone')"
         align="center"
-        prop="telephone"
-      />
+        prop="telephone" />
       <el-table-column :label="t('erp.purchase.supplier.email')" align="center" prop="email" />
       <el-table-column :label="t('erp.purchase.supplier.remark')" align="center" prop="remark" />
       <el-table-column :label="t('erp.purchase.supplier.sort')" align="center" prop="sort" />

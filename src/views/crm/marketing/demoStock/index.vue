@@ -17,19 +17,19 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.ui.marketing.demoStock.list.iD')" align="center" prop="productId" width="100px" />
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.ui.marketing.demoStock.list.iD')" align="center" prop="productId" min-width="100px" />
       <el-table-column :label="t('crm.ui.marketing.demo.list.lbld6617e')" align="center" prop="specParams" min-width="200px" />
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl893190')" align="center" prop="quantity" width="100px" />
-      <el-table-column :label="t('crm.ui.marketing.demoStock.demoStock.lbl735c00')" align="center" prop="locationType" width="120px">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl893190')" align="center" prop="quantity" min-width="100px" />
+      <el-table-column :label="t('crm.ui.marketing.demoStock.demoStock.lbl735c00')" align="center" prop="locationType" min-width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.locationType === 1">公司</el-tag>
           <el-tag v-else-if="scope.row.locationType === 2" type="success">已铺到医院</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.marketing.demoStock.list.iD2')" align="center" prop="customerId" width="100px" />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('crm.ui.marketing.demoStock.list.iD2')" align="center" prop="customerId" min-width="100px" />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:demo-stock:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:demo-stock:delete']">{{ t('common.delete') }}</el-button>

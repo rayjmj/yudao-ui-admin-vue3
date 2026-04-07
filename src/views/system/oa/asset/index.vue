@@ -1,45 +1,43 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" :inline="true" label-width="68px">
-      <el-form-item :label="t('pageLabels.pf016adbb92')" prop="assetName">
-        <el-input v-model="queryParams.assetName" :placeholder="t('pageLabels.p601816e170')" clearable class="!w-200px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('systemOa.asset.assetName')" prop="assetName">
+        <el-input v-model="queryParams.assetName" :placeholder="t('systemOa.asset.placeholderName')" clearable class="!w-200px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('pageLabels.p382f4b5559')" clearable class="!w-200px">
-          <el-option :label="t('pageLabels.pae1de4ad1a')" :value="0" />
-          <el-option :label="t('pageLabels.p54c4405a74')" :value="1" />
-          <el-option :label="t('pageLabels.p11a1eb935d')" :value="2" />
+      <el-form-item :label="t('systemOa.common.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('systemOa.common.pleaseSelect')" clearable class="!w-200px">
+          <el-option v-for="opt in assetStatusOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />{{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('systemOa.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />{{ t('systemOa.common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['system:oa-asset:create']">
-          <Icon icon="ep:plus" class="mr-5px" />{{ t('pageLabels.p2cd9e6ce81') }}
+          <Icon icon="ep:plus" class="mr-5px" />{{ t('systemOa.common.add') }}
         </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" class="w-full">
       <el-table-column label="ID" align="center" prop="id" width="60" />
-      <el-table-column :label="t('pageLabels.p181c6cee0f')" align="center" prop="assetNo" width="120" />
-      <el-table-column :label="t('pageLabels.pf016adbb92')" align="center" prop="assetName" show-overflow-tooltip />
-      <el-table-column :label="t('pageLabels.pefb4f37ed2')" align="center" prop="originalValue" width="100" />
-      <el-table-column :label="t('pageLabels.pf6d0ec5a8f')" align="center" prop="netValue" width="100" />
-      <el-table-column :label="t('pageLabels.p011045d209')" align="center" prop="location" show-overflow-tooltip />
-      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" prop="status" width="80">
+      <el-table-column :label="t('systemOa.asset.assetNo')" align="center" prop="assetNo" min-width="110" />
+      <el-table-column :label="t('systemOa.asset.assetName')" align="center" prop="assetName" min-width="140" show-overflow-tooltip />
+      <el-table-column :label="t('systemOa.asset.originalValue')" align="center" prop="originalValue" min-width="150" />
+      <el-table-column :label="t('systemOa.asset.netValue')" align="center" prop="netValue" min-width="120" />
+      <el-table-column :label="t('systemOa.asset.location')" align="center" prop="location" show-overflow-tooltip />
+      <el-table-column :label="t('systemOa.common.status')" align="center" prop="status" width="80">
         <template #default="{ row }">
-          <el-tag v-if="row.status === 0" type="success">在用</el-tag>
-          <el-tag v-else-if="row.status === 1" type="warning">闲置</el-tag>
-          <el-tag v-else type="danger">报废</el-tag>
+          <el-tag v-if="row.status === 0" type="success">{{ t('systemOa.common.inUse') }}</el-tag>
+          <el-tag v-else-if="row.status === 1" type="warning">{{ t('systemOa.common.idle') }}</el-tag>
+          <el-tag v-else type="danger">{{ t('systemOa.common.scrapped') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p84e3802f60')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('systemOa.common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
+      <el-table-column :label="t('systemOa.common.action')" align="center" width="150" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['system:oa-asset:update']">{{ t('pageLabels.pa7f814c0a4') }}</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['system:oa-asset:delete']">{{ t('pageLabels.p3755f56f2f') }}</el-button>
+          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['system:oa-asset:update']">{{ t('systemOa.common.edit') }}</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['system:oa-asset:delete']">{{ t('systemOa.common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -60,6 +58,12 @@ const loading = ref(true)
 const total = ref(0)
 const list = ref<FixedAssetVO[]>([])
 const queryParams = reactive({ pageNo: 1, pageSize: 10, assetName: undefined, status: undefined })
+
+const assetStatusOptions = computed(() => [
+  { value: 0, label: t('systemOa.common.inUse') },
+  { value: 1, label: t('systemOa.common.idle') },
+  { value: 2, label: t('systemOa.common.scrapped') }
+])
 
 const getList = async () => { loading.value = true; try { const data = await FixedAssetApi.getPage(queryParams); list.value = data.list; total.value = data.total } catch {} finally { loading.value = false } }
 const handleQuery = () => { queryParams.pageNo = 1; getList() }

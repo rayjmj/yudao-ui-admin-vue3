@@ -33,19 +33,19 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column label="ID" align="center" prop="id" width="60" />
-      <el-table-column :label="t('crm.ui.incentive.commissionRecord.list.iD')" align="center" prop="userId" width="80" />
-      <el-table-column :label="t('crm.ui.incentive.commissionRecord.list.lblb12125')" align="center" prop="periodValue" width="100" />
-      <el-table-column :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblc8c968')" align="right" prop="baseAmount" width="130">
+    <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
+      <el-table-column label="ID" align="center" prop="id" min-width="72" />
+      <el-table-column :label="t('crm.ui.incentive.commissionRecord.list.iD')" align="center" prop="userId" min-width="120" />
+      <el-table-column :label="t('crm.ui.incentive.commissionRecord.list.lblb12125')" align="center" prop="periodValue" min-width="120" />
+      <el-table-column :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblc8c968')" align="right" prop="baseAmount" min-width="140">
         <template #default="{ row }">{{ row.baseAmount?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl57b029')" align="right" prop="commissionAmount" width="130">
+      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl57b029')" align="right" prop="commissionAmount" min-width="160">
         <template #default="{ row }">
           <span style="color: #E6A23C; font-weight: bold">{{ row.commissionAmount?.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl15e697')" align="center" prop="auditStatus" width="100">
+      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl15e697')" align="center" prop="auditStatus" min-width="120">
         <template #default="{ row }">
           <el-tag v-if="row.auditStatus === 0" type="info">待审核</el-tag>
           <el-tag v-else-if="row.auditStatus === 1" type="warning">审核中</el-tag>
@@ -53,14 +53,14 @@
           <el-tag v-else type="danger">已驳回</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lbld1d17b')" align="center" prop="paymentStatus" width="100">
+      <el-table-column :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lbld1d17b')" align="center" prop="paymentStatus" min-width="130">
         <template #default="{ row }">
           <el-tag v-if="row.paymentStatus === 0" type="info">未发放</el-tag>
           <el-tag v-else type="success">已发放</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:incentive:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:incentive:delete']">{{ t('common.delete') }}</el-button>

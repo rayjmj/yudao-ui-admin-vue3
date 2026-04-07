@@ -100,7 +100,6 @@ const setSimpleModelNodeTaskStatus = (
     } else if (finishedActivityIds.includes(simpleModel.id)) {
       simpleModel.activityStatus = TaskStatusEnum.APPROVE
     }
-    // TODO 是不是还缺一个 cancel 的状态
   }
   // 抄送节点
   if (simpleModel.type === NodeType.COPY_TASK_NODE) {

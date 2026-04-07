@@ -5,31 +5,31 @@
       <el-tab-pane :label="t('pageLabels.p778fc8f994')" name="all">
         <template #label>
           <span>全部</span>
-          <el-badge :value="counts.all" :max="99" class="tab-badge" />
+          <el-badge v-if="tabUnreadCounts.all > 0" :value="tabUnreadCounts.all" :max="99" class="tab-badge" />
         </template>
       </el-tab-pane>
       <el-tab-pane :label="t('pageLabels.p5ce60cb75d')" name="approval">
         <template #label>
           <span>审批</span>
-          <el-badge :value="counts.approval" :max="99" class="tab-badge" />
+          <el-badge v-if="tabUnreadCounts.approval > 0" :value="tabUnreadCounts.approval" :max="99" class="tab-badge" />
         </template>
       </el-tab-pane>
       <el-tab-pane :label="t('pageLabels.p0593c10334')" name="attendance">
         <template #label>
           <span>打卡</span>
-          <el-badge :value="counts.attendance" :max="99" class="tab-badge" />
+          <el-badge v-if="tabUnreadCounts.attendance > 0" :value="tabUnreadCounts.attendance" :max="99" class="tab-badge" />
         </template>
       </el-tab-pane>
       <el-tab-pane :label="t('pageLabels.p07db91053d')" name="report">
         <template #label>
           <span>汇报</span>
-          <el-badge :value="counts.report" :max="99" class="tab-badge" />
+          <el-badge v-if="tabUnreadCounts.report > 0" :value="tabUnreadCounts.report" :max="99" class="tab-badge" />
         </template>
       </el-tab-pane>
       <el-tab-pane :label="t('pageLabels.p33e9651895')" name="meeting">
         <template #label>
           <span>会议</span>
-          <el-badge :value="counts.meeting" :max="99" class="tab-badge" />
+          <el-badge v-if="tabUnreadCounts.meeting > 0" :value="tabUnreadCounts.meeting" :max="99" class="tab-badge" />
         </template>
       </el-tab-pane>
     </el-tabs>
@@ -203,7 +203,67 @@ const queryFormRef = ref() // 搜索的表单
 const tableRef = ref() // 表格的 Ref
 const selectedIds = ref<number[]>([]) // 表格的选中 ID 数组
 
-/** 查询列表（拉取较多条数以做分类统计，表格分页在前端） */
+/** Tab 角标：各分类「未读」数量（与列表筛选无关；「全部」与后端未读总数一致） */
+const tabUnreadCounts = ref({
+  all: 0,
+  approval: 0,
+  attendance: 0,
+  report: 0,
+  meeting: 0
+})
+
+/** 分页拉取当前用户全部未读站内信，用于按 getNotifyCategory 统计各 Tab（单页最大 100，多页合并） */
+const loadAllUnreadForTabCounts = async (): Promise<NotifyMessageVO[]> => {
+  const pageSize = 100
+  const maxPages = 100
+  const merged: NotifyMessageVO[] = []
+  let pageNo = 1
+  let serverTotal = 0
+  while (pageNo <= maxPages) {
+    const data = await NotifyMessageApi.getMyNotifyMessagePage({
+      pageNo,
+      pageSize,
+      readStatus: false
+    })
+    const batch = data.list ?? []
+    serverTotal = data.total ?? 0
+    merged.push(...batch)
+    if (merged.length >= serverTotal || batch.length < pageSize) break
+    pageNo++
+  }
+  return merged
+}
+
+/** 刷新 Tab 未读角标：全部=接口未读总数；各分类=未读列表按关键词归类统计 */
+const refreshTabUnreadCounts = async () => {
+  try {
+    const totalUnread = await NotifyMessageApi.getUnreadNotifyMessageCount()
+    const allNum = Number(totalUnread) || 0
+    const unreadRows = await loadAllUnreadForTabCounts()
+    let approval = 0
+    let attendance = 0
+    let report = 0
+    let meeting = 0
+    for (const row of unreadRows) {
+      const cat = getNotifyCategory(row)
+      if (cat === 'approval') approval++
+      else if (cat === 'attendance') attendance++
+      else if (cat === 'report') report++
+      else if (cat === 'meeting') meeting++
+    }
+    tabUnreadCounts.value = {
+      all: allNum,
+      approval,
+      attendance,
+      report,
+      meeting
+    }
+  } catch {
+    // 保持上次展示，避免整页 Tab 数字被清空
+  }
+}
+
+/** 查询列表（拉取较多条数，表格分页在前端） */
 const getList = async () => {
   loading.value = true
   try {
@@ -212,7 +272,10 @@ const getList = async () => {
       pageNo: 1,
       pageSize: queryParams.pageSizeForLoad
     }
-    const data = await NotifyMessageApi.getMyNotifyMessagePage(params)
+    const [data] = await Promise.all([
+      NotifyMessageApi.getMyNotifyMessagePage(params),
+      refreshTabUnreadCounts()
+    ])
     list.value = data.list ?? []
     total.value = data.total ?? 0
     queryParams.pageNo = 1
@@ -220,29 +283,6 @@ const getList = async () => {
     loading.value = false
   }
 }
-
-/** 按工作类型分类后的数量 */
-const counts = computed(() => {
-  const all = list.value
-  let approval = 0
-  let attendance = 0
-  let report = 0
-  let meeting = 0
-  all.forEach((row) => {
-    const cat = getNotifyCategory(row)
-    if (cat === 'approval') approval++
-    else if (cat === 'attendance') attendance++
-    else if (cat === 'report') report++
-    else if (cat === 'meeting') meeting++
-  })
-  return {
-    all: all.length,
-    approval,
-    attendance,
-    report,
-    meeting
-  }
-})
 
 /** 当前 Tab 筛选后的列表 */
 const filteredList = computed(() => {

@@ -66,32 +66,32 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" class="w-full" :show-overflow-tooltip="true">
       <el-table-column :label="t('hr.attendance.machine.name')" align="center" prop="name" min-width="120" />
-      <el-table-column :label="t('hr.attendance.machine.serialNumber')" align="center" prop="serialNumber" width="150" />
-      <el-table-column :label="t('hr.attendance.machine.brand')" align="center" prop="brand" width="100">
+      <el-table-column :label="t('hr.attendance.machine.serialNumber')" align="center" prop="serialNumber" min-width="150" />
+      <el-table-column :label="t('hr.attendance.machine.brand')" align="center" prop="brand" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ATTENDANCE_MACHINE_BRAND" :value="scope.row.brand" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.machine.type')" align="center" prop="deviceType" width="110">
+      <el-table-column :label="t('hr.attendance.machine.type')" align="center" prop="deviceType" min-width="110">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ATTENDANCE_MACHINE_TYPE" :value="scope.row.deviceType" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.machine.syncProtocol')" align="center" prop="syncProtocol" width="100">
+      <el-table-column :label="t('hr.attendance.machine.syncProtocol')" align="center" prop="syncProtocol" min-width="100">
         <template #default="scope">
           <el-tag size="small" type="info">{{ scope.row.syncProtocol || '-' }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column :label="t('hr.attendance.machine.location')" align="center" prop="location" min-width="120" />
-      <el-table-column :label="t('hr.attendance.machine.status')" align="center" prop="status" width="80">
+      <el-table-column :label="t('hr.attendance.machine.status')" align="center" prop="status" min-width="88">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ATTENDANCE_MACHINE_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.machine.lastHeartbeatTime')" align="center" prop="lastHeartbeatTime" :formatter="dateFormatter" width="170" />
-      <el-table-column :label="t('hr.attendance.machine.lastSyncTime')" align="center" width="170">
+      <el-table-column :label="t('hr.attendance.machine.lastHeartbeatTime')" align="center" prop="lastHeartbeatTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('hr.attendance.machine.lastSyncTime')" align="center" min-width="170">
         <template #default="scope">
           <div v-if="scope.row.lastSyncTime">
             <div>{{ formatDate(scope.row.lastSyncTime) }}</div>
@@ -100,7 +100,7 @@
           <span v-else class="text-gray-300">{{ t('hr.attendance.machine.notSynced') }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.operate')" align="center" width="200" fixed="right">
+      <el-table-column :label="t('common.operate')" align="center" min-width="200" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['attendance:machine:update']">
             {{ t('action.edit') }}

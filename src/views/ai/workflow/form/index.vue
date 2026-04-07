@@ -134,8 +134,6 @@ const initData = async () => {
     knowledge: () => [],
     internal: () => []
   }
-  // TODO @lesan：知识库（可以看下 knowledge）
-  // TODO @lesan：搜索引擎（这个之前有个 pr 搞了，，，可能来接下）
 
   // 设置当前步骤
   currentStep.value = 0
@@ -224,7 +222,6 @@ onMounted(async () => {
 })
 </script>
 
-<!-- TODO @lesan：可以用 cursor 搞成 unocss 哈 -->
 <style lang="scss" scoped>
 .border-bottom {
   border-bottom: 1px solid #dcdfe6;

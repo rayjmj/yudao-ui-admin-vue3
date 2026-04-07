@@ -28,24 +28,24 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.ui.serviceQuality.complaint.list.lbl8e0e15')" align="center" prop="complaintNo" width="180px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.complaint.list.lbl79e636')" align="center" prop="sourceType" width="100px">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.ui.serviceQuality.complaint.list.lbl8e0e15')" align="center" prop="complaintNo" min-width="180px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.complaint.list.lbl79e636')" align="center" prop="sourceType" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.sourceType === 1">经销商</el-tag>
           <el-tag v-else-if="scope.row.sourceType === 2" type="success">医院</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.lbl04679e')" align="center" prop="complaintType" width="120px">
+      <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.lbl04679e')" align="center" prop="complaintType" min-width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.complaintType === 1" type="danger">产品质量</el-tag>
           <el-tag v-else-if="scope.row.complaintType === 2" type="warning">包装问题</el-tag>
           <el-tag v-else-if="scope.row.complaintType === 3" type="info">运输损坏</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" align="center" prop="batchNo" width="150px" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" align="center" prop="batchNo" min-width="150px" />
       <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.lbl5da11a')" align="center" prop="description" min-width="200px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.lbl4c04ce')" align="center" prop="handleResult" width="110px">
+      <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.lbl4c04ce')" align="center" prop="handleResult" min-width="110px">
         <template #default="scope">
           <el-tag v-if="scope.row.handleResult === 1" type="success">换货</el-tag>
           <el-tag v-else-if="scope.row.handleResult === 2" type="warning">退款</el-tag>
@@ -54,15 +54,15 @@
           <span v-else>-</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="100px">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" type="info">待处理</el-tag>
           <el-tag v-else-if="scope.row.status === 1" type="warning">处理中</el-tag>
           <el-tag v-else-if="scope.row.status === 2" type="success">已关闭</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:quality-complaint:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:quality-complaint:delete']">{{ t('common.delete') }}</el-button>

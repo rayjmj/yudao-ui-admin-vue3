@@ -11,7 +11,7 @@
         </el-select>
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('common.selectText')" clearable class="!w-150px">
+        <el-select v-model="queryParams.status" :placeholder="t('common.selectText')" clearable class="!w-240px">
           <el-option :label="t('erp.invoiceApply.statusPending')" :value="10" />
           <el-option :label="t('erp.invoiceApply.statusApproved')" :value="20" />
           <el-option :label="t('erp.invoiceApply.statusRejected')" :value="30" />
@@ -28,7 +28,7 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('erp.invoiceApply.applyNo')" align="center" prop="applyNo" min-width="160" />
       <el-table-column :label="t('erp.invoiceApply.applyType')" align="center" prop="applyType" min-width="120">
         <template #default="scope">
@@ -37,20 +37,20 @@
         </template>
       </el-table-column>
       <el-table-column :label="t('erp.invoiceApply.invoiceTitle')" align="center" prop="invoiceTitle" min-width="160" />
-      <el-table-column :label="t('erp.invoiceApply.taxNo')" align="center" prop="taxNo" width="180" />
+      <el-table-column :label="t('erp.invoiceApply.taxNo')" align="center" prop="taxNo" min-width="180" />
       <el-table-column :label="t('erp.invoiceApply.applyAmount')" align="right" prop="applyAmount" min-width="120">
         <template #default="scope">{{ scope.row.applyAmount?.toFixed(2) }}</template>
       </el-table-column>
       <el-table-column :label="t('erp.invoiceApply.applyDate')" align="center" prop="applyDate" :formatter="dateFormatter" min-width="120" />
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="90">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="90">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 10">{{ t('erp.invoiceApply.statusPending') }}</el-tag>
           <el-tag v-else-if="scope.row.status === 20" type="success">{{ t('erp.invoiceApply.statusApproved') }}</el-tag>
           <el-tag v-else-if="scope.row.status === 30" type="danger">{{ t('erp.invoiceApply.statusRejected') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="280">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180" />
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="280">
         <template #default="scope">
           <el-button link @click="openForm('detail', scope.row.id)" v-hasPermi="['erp:invoice-apply:query']">{{ t('erp.invoiceApply.detail') }}</el-button>
           <el-button link type="warning" @click="handleSubmit(scope.row.id)"

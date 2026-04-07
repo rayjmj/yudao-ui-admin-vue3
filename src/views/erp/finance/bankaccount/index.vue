@@ -20,13 +20,13 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lbl1d989e')" align="center" prop="bankAccountNo" min-width="180" />
       <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lblc0ebb4')" align="center" prop="bankAccountName" min-width="140" />
-      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lbl4eb40c')" align="center" prop="bankName" width="130" />
-      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lbl7b1a0a')" align="center" prop="bankBranchName" width="140" />
-      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lblb5e100')" align="center" prop="currency" width="80" />
-      <el-table-column :label="t('erp.ui.finance.bankaccount.list.lbl4a0b69')" align="center" prop="channelName" width="120">
+      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lbl4eb40c')" align="center" prop="bankName" min-width="130" />
+      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lbl7b1a0a')" align="center" prop="bankBranchName" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lblb5e100')" align="center" prop="currency" min-width="80" />
+      <el-table-column :label="t('erp.ui.finance.bankaccount.list.lbl4a0b69')" align="center" prop="channelName" min-width="120">
         <template #default="scope">
           <span v-if="scope.row.channelId">
             {{ channelMap[scope.row.channelId] || '-' }}
@@ -34,13 +34,13 @@
           <span v-else>-</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="90">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="90">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['erp:bank-account:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['erp:bank-account:delete']">{{ t('common.delete') }}</el-button>

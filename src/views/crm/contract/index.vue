@@ -1,4 +1,5 @@
 <template>
+  <div class="min-h-0">
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form
@@ -74,19 +75,17 @@
         {{ t('common.export') }}
       </el-button>
     </div>
-    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
+    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true" table-layout="auto">
       <el-table-column
         fixed="left"
         :label="t('crm.contract.no')"
         prop="no"
-        width="180"
-      />
+        width="180" />
       <el-table-column
         fixed="left"
         :label="t('crm.contract.name')"
         prop="name"
-        width="160"
-      >
+        width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
@@ -96,8 +95,7 @@
       <el-table-column
         :label="t('crm.contract.customerName')"
         prop="customerName"
-        width="120"
-      >
+        width="120">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -111,8 +109,7 @@
       <el-table-column
         :label="t('crm.contract.businessName')"
         prop="businessName"
-        width="130"
-      >
+        width="130">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -128,34 +125,29 @@
         :label="t('crm.contract.amount')"
         prop="totalPrice"
         width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         align="center"
         :label="t('crm.contract.orderDate')"
         prop="orderDate"
         width="120"
-        :formatter="dateFormatter2"
-      />
+        :formatter="dateFormatter2" />
       <el-table-column
         align="center"
         :label="t('crm.contract.startDate')"
         prop="startTime"
         width="120"
-        :formatter="dateFormatter2"
-      />
+        :formatter="dateFormatter2" />
       <el-table-column
         align="center"
         :label="t('crm.contract.endDate')"
         prop="endTime"
         width="120"
-        :formatter="dateFormatter2"
-      />
+        :formatter="dateFormatter2" />
       <el-table-column
         :label="t('crm.contract.contactName')"
         prop="contactName"
-        width="130"
-      >
+        width="130">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -169,23 +161,20 @@
       <el-table-column
         :label="t('crm.contract.signUserName')"
         prop="signUserName"
-        width="130"
-      />
-      <el-table-column :label="t('crm.contract.remark')" prop="remark" width="200" />
+        width="130" />
+      <el-table-column :label="t('crm.contract.remark')" prop="remark" min-width="200" />
       <el-table-column
         align="right"
         :label="t('crm.contract.receivedAmount')"
         prop="totalReceivablePrice"
         width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         align="right"
         :label="t('crm.contract.unreceivedAmount')"
         prop="totalReceivablePrice"
         width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      >
+        :formatter="erpPriceTableColumnFormatter">
         <template #default="scope">
           {{ erpPriceInputFormatter(scope.row.totalPrice - scope.row.totalReceivablePrice) }}
         </template>
@@ -195,38 +184,32 @@
         align="center"
         :label="t('crm.contract.lastFollowUpTime')"
         prop="contactLastTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         :label="t('crm.contract.ownerUserName')"
         prop="ownerUserName"
-        width="120"
-      />
+        width="120" />
       <el-table-column
         :label="t('crm.contract.ownerUserDeptName')"
         prop="ownerUserDeptName"
-        width="100px"
-      />
+        width="100px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('crm.contract.updateTime')"
         prop="updateTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
         :label="t('crm.contract.createTime')"
         prop="createTime"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         :label="t('crm.contract.creatorName')"
         prop="creatorName"
-        width="120"
-      />
-      <el-table-column align="center" fixed="right" :label="t('crm.contract.signStatus')" prop="signStatus" width="120">
+        width="120" />
+      <el-table-column align="center" fixed="right" :label="t('crm.contract.signStatus')" prop="signStatus" min-width="120">
         <template #default="scope">
           <el-tag v-if="scope.row.signStatus === 0" type="info">{{ t('crm.contract.signStatusNotStarted') }}</el-tag>
           <el-tag v-else-if="scope.row.signStatus === 1" type="warning">{{ t('crm.contract.signStatusSigning') }}</el-tag>
@@ -240,13 +223,12 @@
         fixed="right"
         :label="t('common.status')"
         prop="auditStatus"
-        width="120"
-      >
+        width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_AUDIT_STATUS" :value="scope.row.auditStatus" />
         </template>
       </el-table-column>
-      <el-table-column fixed="right" :label="t('common.operate')" width="250">
+      <el-table-column fixed="right" :label="t('common.operate')" min-width="250">
         <template #default="scope">
           <el-button
             v-if="scope.row.auditStatus === 0"
@@ -308,6 +290,7 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <ContractForm ref="formRef" @success="getList" />
+  </div>
 </template>
 <script lang="ts" setup>
 import { dateFormatter, dateFormatter2 } from '@/utils/formatTime'

@@ -36,22 +36,67 @@
   }
 }
 
-/* 列表页搜索栏：表单项标签单行显示，避免长英文/日文换行折行 */
+/* 列表页搜索栏：标签随文案变宽；禁止 flex 子项压缩，避免日文/英文标签从左侧被裁掉（如只显示「ビリティ」） */
 .el-form--inline {
+  flex-wrap: wrap;
+  align-items: flex-start;
+
+  .el-form-item {
+    flex-shrink: 0;
+  }
+
   .el-form-item__label {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content;
+    max-width: none;
+    white-space: nowrap;
+    overflow: visible;
+    padding-right: 8px;
+  }
+}
+
+/* 侧栏菜单：标题区参与 flex 收缩，超长显示省略号；悬停见原生 title 全文 */
+.el-menu-item,
+.el-sub-menu__title {
+  /* Element Plus 菜单项为 flex，图标勿被压缩 */
+  & > .el-icon {
+    flex-shrink: 0;
+  }
+
+  .v-menu__title {
+    box-sizing: border-box;
+    min-width: 0;
+    flex: 1;
+    padding-right: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
 }
 
-/* 侧栏菜单文字区域可收缩，配合 ellipsis */
-.el-menu-item,
-.el-sub-menu__title {
-  .v-menu__title {
-    min-width: 0;
-  }
-}
-
-/* 列表表头：单行显示，减少「Apply Type」等英文在长表头里折行（过窄时由列 min-width / 横向滚动承担） */
+/* 列表表头：单行 + 省略号（列宽不足时）；表体仍用列上 show-overflow-tooltip */
 .el-table thead th.el-table__cell > .cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* 卡片内容区直接包裹的表格默认拉满宽度，避免右侧大块留白（列请用 min-width 参与分配） */
+.el-card__body > .el-table {
+  width: 100%;
+}
+
+/*
+ * 多语言下列表布局：el-table 默认 table-layout:fixed 时，若多数列写死 width、仅一列不写宽度，
+ * 该列会占满剩余宽度，左侧列被压成极窄、表头大量「…」。
+ * 修复原则：数据列优先用 min-width（随容器与文案伸缩），仅「操作」等列可 fixed="right" + min-width；
+ * 仅 show-overflow-tooltip 的列务必带 min-width，避免独吞留白。
+ */
+
+/*
+ * 多语言下列表布局：el-table 默认 table-layout:fixed，若多数列写死 width、仅一列不写宽度，
+ * 该列会吃满剩余宽度，左侧列被压成「一坨」+ 表头大量省略。
+ * 约定：数据列优先用 min-width（必要时略大于中文设计值），名称/备注等用 min-width + show-overflow-tooltip；
+ * 操作列可 fixed="right" + min-width。勿全局改 table-layout（易影响固定列）。
+ */

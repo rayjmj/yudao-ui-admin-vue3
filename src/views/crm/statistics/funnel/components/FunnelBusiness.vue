@@ -17,9 +17,9 @@
 
   <!-- 统计列表 -->
   <el-card class="mt-16px" shadow="never">
-    <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" width="80" />
-      <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.lbl9faad0')" prop="endStatus" width="200">
+    <el-table v-loading="loading" :data="list" table-layout="auto">
+      <el-table-column align="center" :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" min-width="80" />
+      <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.lbl9faad0')" prop="endStatus" min-width="200">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_BUSINESS_END_STATUS_TYPE" :value="scope.row.endStatus" />
         </template>

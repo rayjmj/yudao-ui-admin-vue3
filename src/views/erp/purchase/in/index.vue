@@ -178,56 +178,47 @@
       :data="list"
       :stripe="true"
       :show-overflow-tooltip="true"
-      @selection-change="handleSelectionChange"
-    >
+      @selection-change="handleSelectionChange" table-layout="auto">
       <el-table-column width="30" :label="t('erp.purchase.in.select')" type="selection" />
       <el-table-column
         min-width="180"
         :label="t('erp.purchase.in.no')"
         align="center"
-        prop="no"
-      />
+        prop="no" />
       <el-table-column
         :label="t('erp.purchase.in.productInfo')"
         align="center"
         prop="productNames"
-        min-width="200"
-      />
+        min-width="200" />
       <el-table-column
         :label="t('erp.purchase.in.supplierName')"
         align="center"
-        prop="supplierName"
-      />
+        prop="supplierName" />
       <el-table-column
         :label="t('erp.purchase.in.inTime')"
         align="center"
         prop="inTime"
         :formatter="dateFormatter2"
-        width="120px"
-      />
+        width="120px" />
       <el-table-column
         :label="t('erp.purchase.in.creatorName')"
         align="center"
-        prop="creatorName"
-      />
+        prop="creatorName" />
       <el-table-column
         :label="t('erp.purchase.in.totalCount')"
         align="center"
         prop="totalCount"
-        :formatter="erpCountTableColumnFormatter"
-      />
+        :formatter="erpCountTableColumnFormatter" />
       <el-table-column
         :label="t('erp.purchase.in.totalPrice')"
         align="center"
         prop="totalPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('erp.purchase.in.paymentPrice')"
         align="center"
         prop="paymentPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column :label="t('erp.purchase.in.unPaymentPrice')" align="center">
         <template #default="scope">
           <span v-if="scope.row.paymentPrice === scope.row.totalPrice">0</span>
@@ -241,13 +232,12 @@
         align="center"
         fixed="right"
         width="90"
-        prop="status"
-      >
+        prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_AUDIT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.purchase.in.operate')" align="center" fixed="right" width="220">
+      <el-table-column :label="t('erp.purchase.in.operate')" align="center" fixed="right" min-width="220">
         <template #default="scope">
           <el-button
             link
@@ -443,6 +433,4 @@ const handleSelectionChange = (rows: PurchaseInVO[]) => {
 onMounted(async () => {
   await getList()
 })
-// TODO 可优化功能：列表界面，支持导入
-// TODO 可优化功能：详情界面，支持打印
 </script>

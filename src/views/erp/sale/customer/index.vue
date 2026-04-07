@@ -70,7 +70,7 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('erp.sale.customer.name')" align="center" prop="name" />
       <el-table-column :label="t('erp.sale.customer.contact')" align="center" prop="contact" />
       <el-table-column :label="t('erp.sale.customer.mobile')" align="center" prop="mobile" />

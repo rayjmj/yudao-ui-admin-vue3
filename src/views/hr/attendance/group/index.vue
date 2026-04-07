@@ -68,20 +68,20 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('common.index')" align="center" prop="id" width="80" />
-      <el-table-column :label="t('hr.attendance.group.name')" align="center" prop="name" />
-      <el-table-column :label="t('hr.attendance.group.type')" align="center" prop="type">
+    <el-table v-loading="loading" :data="list" :stripe="true" class="w-full" :show-overflow-tooltip="true">
+      <el-table-column :label="t('common.index')" align="center" prop="id" min-width="80" />
+      <el-table-column :label="t('hr.attendance.group.name')" align="center" prop="name" min-width="160" />
+      <el-table-column :label="t('hr.attendance.group.type')" align="center" prop="type" min-width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ATTENDANCE_GROUP_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.group.memberCount')" align="center">
+      <el-table-column :label="t('hr.attendance.group.memberCount')" align="center" min-width="120">
         <template #default="scope">
           {{ (scope.row.memberUserIds?.length || 0) + (scope.row.memberDeptIds?.length || 0) }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.group.status')" align="center" prop="status">
+      <el-table-column :label="t('hr.attendance.group.status')" align="center" prop="status" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
@@ -91,9 +91,9 @@
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
+        min-width="170"
       />
-      <el-table-column :label="t('common.operate')" align="center" width="160">
+      <el-table-column :label="t('common.operate')" align="center" min-width="160" fixed="right">
         <template #default="scope">
           <el-button
             link

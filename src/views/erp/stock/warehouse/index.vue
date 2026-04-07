@@ -23,7 +23,7 @@
           v-model="queryParams.status"
           :placeholder="t('erp.ui.stock.warehouse.list.lbl9923f9')"
           clearable
-          class="!w-240px"
+          class="!w-320px"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -59,21 +59,19 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('erp.ui.stock.in.components.stockInItem.lbla5a54c')" align="center" prop="name" />
       <el-table-column :label="t('erp.ui.stock.warehouse.warehouse.lbl0c4670')" align="center" prop="address" />
       <el-table-column
         :label="t('erp.ui.stock.warehouse.warehouse.lbl32d991')"
         align="center"
         prop="warehousePrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('erp.ui.stock.warehouse.warehouse.lbl26e499')"
         align="center"
         prop="truckagePrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" align="center" prop="principal" />
       <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" align="center" prop="remark" />
       <el-table-column :label="t('erp.ui.finance.account.account.lblaf8d69')" align="center" prop="sort" />
@@ -97,8 +95,7 @@
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column :label="t('common.operate')" align="center">
         <template #default="scope">
           <el-button

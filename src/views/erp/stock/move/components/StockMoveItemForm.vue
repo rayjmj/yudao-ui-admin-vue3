@@ -8,8 +8,8 @@
     :inline-message="true"
     :disabled="disabled"
   >
-    <el-table :data="formData" show-summary :summary-method="getSummaries" class="-mt-10px">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" align="center" width="60" />
+    <el-table :data="formData" show-summary :summary-method="getSummaries" class="-mt-10px" table-layout="auto">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" align="center" min-width="60" />
       <el-table-column :label="t('erp.ui.stock.move.components.stockMoveItem.lbl066b1a')" min-width="125">
         <template #default="{ row, $index }">
           <el-form-item
@@ -123,7 +123,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="60">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" min-width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
         </template>

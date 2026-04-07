@@ -30,8 +30,7 @@
       v-loading="loading"
       :data="list"
       :show-overflow-tooltip="true"
-      :stripe="true"
-    >
+      :stripe="true" table-layout="auto">
       <el-table-column v-if="queryParams.businessId" type="selection" width="55" />
       <el-table-column align="center" fixed="left" :label="t('crm.contact.listNameColumn')" prop="name">
         <template #default="scope">

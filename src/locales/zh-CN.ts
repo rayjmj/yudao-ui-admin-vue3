@@ -1,4 +1,6 @@
 /** pageLabels 哈希表：可由抽取脚本生成后粘贴到本文件；请勿手改键名（可改中文文案） */
+import { systemOaZh } from './systemOaLocales'
+
 const pageLabelsZh: Record<string, string> = {
   p00232a88be: "API 接收结果",
   p00492a8c3b: "请选择短信渠道",
@@ -2246,6 +2248,7 @@ export default {
   /** 后端菜单 name 无 i18n_key 时，useTranslateMenuTitle 使用 backendMenu.{中文菜单名}；键集由 scripts/gen-backend-menu.py 自 SQL 写入本段 */
   // <gen:backend-menu>
   backendMenu: {
+    '回收站': '回收站',
     '多账簿': '多账簿',
     '质检单': '质检单',
     'OA行政': 'OA行政',
@@ -2255,9 +2258,14 @@ export default {
     '付款申请': '付款申请',
     '价格政策': '价格政策',
     '价格管理': '价格管理',
+    '企业云盘': '企业云盘',
+    '企业文件': '企业文件',
+    '企业空间': '企业空间',
+    '企业网盘': '企业网盘',
     '会计期间': '会计期间',
     '会计科目': '会计科目',
     '会计维度': '会计维度',
+    '传输列表': '传输列表',
     '佣金激励': '佣金激励',
     '凭证创建': '凭证创建',
     '凭证删除': '凭证删除',
@@ -2293,6 +2301,9 @@ export default {
     '开票申请': '开票申请',
     '总账分录': '总账分录',
     '成本中心': '成本中心',
+    '我的云盘': '我的云盘',
+    '我的分享': '我的分享',
+    '我的网盘': '我的网盘',
     '执行结转': '执行结转',
     '批次创建': '批次创建',
     '批次删除': '批次删除',
@@ -2363,6 +2374,8 @@ export default {
     '转账查询': '转账查询',
     '返利政策': '返利政策',
     '返利核算': '返利核算',
+    '部门云盘': '部门云盘',
+    '部门网盘': '部门网盘',
     '银企对账': '银企对账',
     '银企直连': '银企直连',
     '银行流水': '银行流水',
@@ -2556,6 +2569,9 @@ export default {
     '经销商资质导出': '经销商资质导出',
     '经销商资质更新': '经销商资质更新',
     '经销商资质查询': '经销商资质查询',
+    'Data Analysis': '数据分析',
+    'Transfer List': '传输列表',
+    'Enterprise Drive': '企业网盘',
   },
   // </gen:backend-menu>
   analysis: {
@@ -5590,7 +5606,8 @@ export default {
             "lbl21ae45": "凭证号",
             "lblc1b4e4": "摘要",
             "lblfd1c60": "借方金额",
-            "lbl9c9a9c": "贷方金额"
+            "lbl9c9a9c": "贷方金额",
+            "lblPageSubtotal": "本页合计"
           }
         },
         "journal": {
@@ -5972,6 +5989,131 @@ export default {
         nameRequired: '单位名称不能为空',
         statusRequired: '单位状态不能为空',
         exportFileName: '计量单位.xls'
+      }
+    },
+    production: {
+      bom: {
+        bomNo: 'BOM编号',
+        bomNoPlaceholder: '请输入BOM编号',
+        bomNoCol: 'BOM编号',
+        product: '产品',
+        productPlaceholder: '请选择产品',
+        productNameCol: '产品名称',
+        version: '版本',
+        versionPlaceholder: '请输入版本',
+        versionCol: '版本',
+        exportFileName: 'BOM物料清单.xls',
+        form: {
+          titleCreate: '新增BOM',
+          titleUpdate: '编辑BOM',
+          product: '成品',
+          productPlaceholder: '请选择成品',
+          productRequired: '请选择成品',
+          version: '版本号',
+          versionPlaceholder: '请输入版本号',
+          versionRequired: '版本号不能为空',
+          statusRequired: '状态不能为空',
+          remark: '备注',
+          remarkPlaceholder: '请输入备注',
+          addItem: '添加物料行',
+          material: '物料',
+          materialPlaceholder: '请选择物料',
+          quantity: '用量',
+          unit: '单位',
+          unitPlaceholder: '可选',
+          itemRemark: '行备注',
+          itemsRequired: '请至少添加一行物料',
+          itemLineInvalid: '请完善物料行（物料、用量）'
+        }
+      },
+      workOrder: {
+        workOrderNo: '工单号',
+        workOrderNoPlaceholder: '请输入工单号',
+        workOrderNoCol: '工单号',
+        product: '产品',
+        productPlaceholder: '请选择产品',
+        productNameCol: '产品名称',
+        planQuantity: '计划数量',
+        completedQuantity: '已完工数量',
+        status: '状态',
+        statusDraft: '草稿',
+        statusProgress: '生产中',
+        statusDone: '已完工',
+        statusCancelled: '已取消',
+        bomNo: 'BOM编号',
+        warehouse: '仓库',
+        planStartDate: '计划开始',
+        planEndDate: '计划结束',
+        material: '物料',
+        requiredQty: '需求数量',
+        pickedQty: '已领数量',
+        exportFileName: '生产工单.xls',
+        detailTitle: '生产工单详情',
+        actionStart: '开始生产',
+        actionComplete: '完工',
+        actionCancel: '取消',
+        confirmStart: '确认将工单设为「生产中」？',
+        confirmComplete: '确认将工单设为「已完工」？',
+        confirmCancel: '确认取消该工单？',
+        form: {
+          titleCreate: '新建生产工单',
+          product: '产品',
+          productPlaceholder: '请选择产品',
+          productRequired: '请选择产品',
+          bom: 'BOM',
+          bomPlaceholder: '请选择BOM',
+          bomRequired: '请选择BOM',
+          planQuantity: '计划数量',
+          planQtyRequired: '请填写计划数量',
+          warehouse: '入库仓库',
+          warehousePlaceholder: '可选',
+          planStartDate: '计划开始日期',
+          planEndDate: '计划结束日期',
+          remark: '备注',
+          remarkPlaceholder: '请输入备注'
+        }
+      },
+      materialPicking: {
+        pickingNo: '领料单号',
+        pickingNoPlaceholder: '请输入领料单号',
+        pickingNoCol: '领料单号',
+        workOrder: '生产工单',
+        workOrderPlaceholder: '请选择工单',
+        workOrderNoCol: '工单号',
+        warehouseNameCol: '仓库',
+        pickDateCol: '领料日期',
+        status: '状态',
+        statusDraft: '草稿',
+        statusApproved: '已审核',
+        statusReversed: '已反审核',
+        material: '物料',
+        requiredQty: '需求数量',
+        pickedQty: '领料数量',
+        exportFileName: '领料出库单.xls',
+        detailTitle: '领料单详情',
+        actionApprove: '审核',
+        actionReverse: '反审核',
+        confirmApprove: '确认审核该领料单？审核后将扣减库存。',
+        confirmReverse: '确认反审核？将回退库存。',
+        form: {
+          titleCreate: '新建领料单',
+          workOrder: '生产工单',
+          workOrderPlaceholder: '请选择生产工单',
+          workOrderRequired: '请选择生产工单',
+          warehouse: '仓库',
+          warehousePlaceholder: '请选择仓库',
+          warehouseRequired: '请选择仓库',
+          pickDate: '领料日期',
+          remark: '备注',
+          remarkPlaceholder: '请输入备注',
+          addItem: '添加明细行',
+          material: '物料',
+          materialPlaceholder: '请选择物料',
+          requiredQty: '需求数量',
+          pickedQty: '领料数量',
+          itemsRequired: '请至少添加一行明细',
+          itemLineInvalid: '请完善明细（物料、领料数量）'
+        }
       }
     },
     sale: {
@@ -8325,6 +8467,33 @@ export default {
     receivableList: {
       createReceivable: '创建回款'
     },
+    /** 统计-员工业绩（合同数量/金额/回款） */
+    statisticsPerformance: {
+      date: '日期',
+      saveChartName: '员工业绩分析',
+      quantityAxis: '数量（个）',
+      amountAxis: '金额（元）',
+      seriesMomRate: '环比增长率（%）',
+      seriesYoyRate: '同比增长率（%）',
+      contractCountSeriesCurrent: '当月合同数量（个）',
+      contractCountSeriesLastMonth: '上月合同数量（个）',
+      contractCountSeriesLastYear: '去年同月合同数量（个）',
+      contractCountTableCurrent: '当月合同数量统计（个）',
+      contractCountTableLastMonth: '上月合同数量统计（个）',
+      contractCountTableLastYear: '去年当月合同数量统计（个）',
+      contractPriceSeriesCurrent: '当月合同金额（元）',
+      contractPriceSeriesLastMonth: '上月合同金额（元）',
+      contractPriceSeriesLastYear: '去年同月合同金额（元）',
+      contractPriceTableCurrent: '当月合同金额统计（元）',
+      contractPriceTableLastMonth: '上月合同金额统计（元）',
+      contractPriceTableLastYear: '去年当月合同金额统计（元）',
+      receivableSeriesCurrent: '当月回款金额（元）',
+      receivableSeriesLastMonth: '上月回款金额（元）',
+      receivableSeriesLastYear: '去年同月回款金额（元）',
+      receivableTableCurrent: '当月回款金额统计（元）',
+      receivableTableLastMonth: '上月回款金额统计（元）',
+      receivableTableLastYear: '去年当月回款金额统计（元）'
+    },
     /** Backlog */
     backlog: {
       customerTodayContact: '今日需联系客户',
@@ -8344,6 +8513,7 @@ export default {
       dealerNoPlaceholder: '请输入经销商编号',
       level: '级别',
       levelPlaceholder: '请选择级别',
+      statusPlaceholder: '请选择状态',
       levelNational: '总代',
       levelProvincial: '省代',
       levelCity: '市代',
@@ -9086,6 +9256,16 @@ export default {
         }
       }
     },
+    apiKey: {
+      form: {
+        rules: {
+          nameRequired: '名称不能为空',
+          apiKeyRequired: '密钥不能为空',
+          platformRequired: '平台不能为空',
+          statusRequired: '状态不能为空'
+        }
+      }
+    },
     music: {
       manager: {
         userId: '用户编号',
@@ -9247,5 +9427,6 @@ export default {
       }
     }
   },
+  systemOa: systemOaZh,
   pageLabels: pageLabelsZh
 }

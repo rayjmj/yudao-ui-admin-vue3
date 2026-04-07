@@ -54,16 +54,16 @@
   </el-row>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblfa907c')" align="center" prop="transactionDate" width="110" />
-      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')" align="right" prop="amount" width="120">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblfa907c')" align="center" prop="transactionDate" min-width="110" />
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')" align="right" prop="amount" min-width="120">
         <template #default="scope">
           <span :style="{ color: scope.row.direction === 1 ? '#67C23A' : '#F56C6C', fontWeight: 'bold' }">
             {{ scope.row.direction === 2 ? '-' : '' }}{{ scope.row.amount?.toFixed(2) }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbla9d92a')" align="center" prop="direction" width="80">
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbla9d92a')" align="center" prop="direction" min-width="80">
         <template #default="scope">
           <el-tag v-if="scope.row.direction === 1" type="success" size="small">收入</el-tag>
           <el-tag v-else-if="scope.row.direction === 2" type="danger" size="small">支出</el-tag>
@@ -73,13 +73,13 @@
       <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl893e61')" align="center" prop="counterpartyAccountNo" min-width="180" />
       <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc8f25a')" align="center" prop="purpose" min-width="140" />
       <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl2f0f70')" align="center" prop="bankSerialNo" min-width="160" />
-      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbla5c3f5')" align="center" prop="reconcileStatus" width="100">
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbla5c3f5')" align="center" prop="reconcileStatus" min-width="100">
         <template #default="scope">
           <el-tag v-if="scope.row.reconcileStatus === 0" type="warning" size="small">未对账</el-tag>
           <el-tag v-else-if="scope.row.reconcileStatus === 1" type="success" size="small">已对账</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="150px">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="150px">
         <template #default="scope">
           <el-button link type="primary" @click="handleManualReconcile(scope.row)"
             v-hasPermi="['erp:bank-statement:reconcile']" v-if="scope.row.reconcileStatus === 0">{{ t('erp.ui.finance.bankstatement.list.lbl3a4510') }}</el-button>

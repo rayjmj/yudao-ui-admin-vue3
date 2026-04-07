@@ -8,15 +8,16 @@ export const useRenderMenuTitle = () => {
     const { title = 'Please set title', icon } = meta
     const displayTitle = translateMenuTitle(title as string)
 
+    const titleClass = 'v-menu__title min-w-0 flex-1'
     return icon ? (
       <>
         <Icon icon={meta.icon}></Icon>
-        <span class="v-menu__title overflow-hidden overflow-ellipsis whitespace-nowrap">
+        <span class={titleClass} title={displayTitle}>
           {displayTitle}
         </span>
       </>
     ) : (
-      <span class="v-menu__title overflow-hidden overflow-ellipsis whitespace-nowrap">
+      <span class={titleClass} title={displayTitle}>
         {displayTitle}
       </span>
     )

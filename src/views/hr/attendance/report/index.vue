@@ -57,37 +57,38 @@
       v-loading="loading"
       :data="reportList"
       border
+      class="w-full"
       :show-overflow-tooltip="true"
     >
-      <el-table-column :label="t('hr.attendance.report.user')" prop="userName" width="120" fixed />
-      <el-table-column :label="t('hr.attendance.report.dept')" prop="deptName" width="120" />
-      <el-table-column :label="t('hr.attendance.report.shouldDays')" align="center" prop="shouldDays" width="100" />
-      <el-table-column :label="t('hr.attendance.report.actualDays')" align="center" prop="actualDays" width="100" />
-      <el-table-column :label="t('hr.attendance.report.lateTimes')" align="center" prop="lateTimes" width="90">
+      <el-table-column :label="t('hr.attendance.report.user')" prop="userName" min-width="140" fixed />
+      <el-table-column :label="t('hr.attendance.report.dept')" prop="deptName" min-width="160" />
+      <el-table-column :label="t('hr.attendance.report.shouldDays')" align="center" prop="shouldDays" min-width="120" />
+      <el-table-column :label="t('hr.attendance.report.actualDays')" align="center" prop="actualDays" min-width="120" />
+      <el-table-column :label="t('hr.attendance.report.lateTimes')" align="center" prop="lateTimes" min-width="115">
         <template #default="scope">
           <span :class="{ 'text-red-500': scope.row.lateTimes > 0 }">{{ scope.row.lateTimes }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.report.earlyTimes')" align="center" prop="earlyTimes" width="90">
+      <el-table-column :label="t('hr.attendance.report.earlyTimes')" align="center" prop="earlyTimes" min-width="115">
         <template #default="scope">
           <span :class="{ 'text-red-500': scope.row.earlyTimes > 0 }">{{ scope.row.earlyTimes }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.report.missTimes')" align="center" prop="missTimes" width="90">
+      <el-table-column :label="t('hr.attendance.report.missTimes')" align="center" prop="missTimes" min-width="115">
         <template #default="scope">
           <span :class="{ 'text-red-500': scope.row.missTimes > 0 }">{{ scope.row.missTimes }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.report.absentDays')" align="center" prop="absentDays" width="90">
+      <el-table-column :label="t('hr.attendance.report.absentDays')" align="center" prop="absentDays" min-width="115">
         <template #default="scope">
           <span :class="{ 'text-red-500': scope.row.absentDays > 0 }">{{ scope.row.absentDays }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.report.correctionTimes')" align="center" prop="correctionTimes" width="90" />
-      <el-table-column :label="t('hr.attendance.report.outsideTimes')" align="center" prop="outsideTimes" width="90" />
-      <el-table-column :label="t('hr.attendance.report.overtimeHours')" align="center" prop="overtimeHours" width="90" />
-      <el-table-column :label="t('hr.attendance.report.workHours')" align="center" prop="totalWorkHours" width="110" />
-      <el-table-column :label="t('hr.attendance.report.attendanceRate')" align="center" width="100">
+      <el-table-column :label="t('hr.attendance.report.correctionTimes')" align="center" prop="correctionTimes" min-width="115" />
+      <el-table-column :label="t('hr.attendance.report.outsideTimes')" align="center" prop="outsideTimes" min-width="115" />
+      <el-table-column :label="t('hr.attendance.report.overtimeHours')" align="center" prop="overtimeHours" min-width="115" />
+      <el-table-column :label="t('hr.attendance.report.workHours')" align="center" prop="totalWorkHours" min-width="120" />
+      <el-table-column :label="t('hr.attendance.report.attendanceRate')" align="center" min-width="160">
         <template #default="scope">
           <el-progress
             :percentage="scope.row.shouldDays > 0 ? Math.round((scope.row.actualDays / scope.row.shouldDays) * 100) : 0"

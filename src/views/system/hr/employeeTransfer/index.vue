@@ -25,26 +25,26 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" :label="t('hr.transfer.id')" prop="id" width="80" />
-      <el-table-column align="center" :label="t('hr.transfer.employeeId')" prop="employeeId" width="100" />
-      <el-table-column align="center" :label="t('hr.transfer.transferType')" prop="transferType" width="100">
+    <el-table v-loading="loading" :data="list" table-layout="auto">
+      <el-table-column align="center" :label="t('hr.transfer.id')" prop="id" min-width="90" />
+      <el-table-column align="center" :label="t('hr.transfer.employeeId')" prop="employeeId" min-width="120" />
+      <el-table-column align="center" :label="t('hr.transfer.transferType')" prop="transferType" min-width="130">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.HR_TRANSFER_TYPE" :value="row.transferType" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('hr.transfer.effectiveDate')" prop="effectiveDate" width="120" />
-      <el-table-column align="center" :label="t('hr.transfer.oldDeptId')" prop="oldDeptId" width="100" />
-      <el-table-column align="center" :label="t('hr.transfer.newDeptId')" prop="newDeptId" width="100" />
-      <el-table-column align="center" :label="t('hr.transfer.oldJobLevel')" prop="oldJobLevel" width="80" />
-      <el-table-column align="center" :label="t('hr.transfer.newJobLevel')" prop="newJobLevel" width="80" />
-      <el-table-column align="center" :label="t('hr.transfer.reason')" prop="reason" show-overflow-tooltip />
-      <el-table-column align="center" :label="t('common.status')" prop="status" width="100">
+      <el-table-column align="center" :label="t('hr.transfer.effectiveDate')" prop="effectiveDate" min-width="130" />
+      <el-table-column align="center" :label="t('hr.transfer.oldDeptId')" prop="oldDeptId" min-width="120" />
+      <el-table-column align="center" :label="t('hr.transfer.newDeptId')" prop="newDeptId" min-width="120" />
+      <el-table-column align="center" :label="t('hr.transfer.oldJobLevel')" prop="oldJobLevel" min-width="110" />
+      <el-table-column align="center" :label="t('hr.transfer.newJobLevel')" prop="newJobLevel" min-width="110" />
+      <el-table-column align="center" :label="t('hr.transfer.reason')" prop="reason" min-width="160" show-overflow-tooltip />
+      <el-table-column align="center" :label="t('common.status')" prop="status" min-width="120">
         <template #default="{ row }">
           <el-tag :type="statusTagType[row.status]">{{ statusMap[row.status] }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('common.operate')" width="300">
+      <el-table-column align="center" :label="t('common.operate')" min-width="300">
         <template #default="{ row }">
           <el-button v-hasPermi="['system:hr-employee-transfer:query']" link type="primary" @click="handleDetail(row)">{{ t('common.detail') }}</el-button>
           <el-button v-if="row.status === 0 || row.status === 3" link type="warning" @click="handleSubmit(row.id)">{{ t('hr.transfer.submitForApproval') }}</el-button>

@@ -63,7 +63,7 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('erp.product.product.barCode')" align="center" prop="barCode" />
       <el-table-column :label="t('erp.product.product.name')" align="center" prop="name" />
       <el-table-column :label="t('erp.product.product.standard')" align="center" prop="standard" />
@@ -73,20 +73,17 @@
         :label="t('erp.product.product.purchasePrice')"
         align="center"
         prop="purchasePrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('erp.product.product.salePrice')"
         align="center"
         prop="salePrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('erp.product.product.minPrice')"
         align="center"
         prop="minPrice"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column :label="t('common.status')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
@@ -97,9 +94,8 @@
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
-      <el-table-column :label="t('common.operate')" align="center" width="110">
+        width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="110">
         <template #default="scope">
           <el-button
             link

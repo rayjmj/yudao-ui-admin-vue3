@@ -27,8 +27,8 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.ui.sign.signRecord.lblf2d50b')" align="center" prop="bizType" width="120px">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.ui.sign.signRecord.lblf2d50b')" align="center" prop="bizType" min-width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.bizType === 'contract'">合同签署</el-tag>
           <el-tag v-else-if="scope.row.bizType === 'order'" type="success">订单确认</el-tag>
@@ -36,8 +36,8 @@
           <el-tag v-else type="info">{{ scope.row.bizType }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.sign.list.iD')" align="center" prop="bizId" width="100px" />
-      <el-table-column :label="t('crm.ui.sign.signRecord.lbl81d187')" align="center" prop="provider" width="100px">
+      <el-table-column :label="t('crm.ui.sign.list.iD')" align="center" prop="bizId" min-width="100px" />
+      <el-table-column :label="t('crm.ui.sign.signRecord.lbl81d187')" align="center" prop="provider" min-width="100px">
         <template #default="scope">
           <span v-if="scope.row.provider === 'esign'">e签宝</span>
           <span v-else-if="scope.row.provider === 'fadada'">法大大</span>
@@ -45,8 +45,8 @@
           <span v-else>{{ scope.row.provider }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.sign.signRecord.iD')" align="center" prop="flowId" width="180px" />
-      <el-table-column :label="t('crm.ui.sign.signRecord.lbl8e696a')" align="center" prop="status" width="100px">
+      <el-table-column :label="t('crm.ui.sign.signRecord.iD')" align="center" prop="flowId" min-width="180px" />
+      <el-table-column :label="t('crm.ui.sign.signRecord.lbl8e696a')" align="center" prop="status" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" type="info">待签署</el-tag>
           <el-tag v-else-if="scope.row.status === 1" type="warning">签署中</el-tag>
@@ -55,8 +55,8 @@
           <el-tag v-else-if="scope.row.status === 4" type="info">已撤回</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.sign.list.lbl8a2e2d')" align="center" prop="completeTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
+      <el-table-column :label="t('crm.ui.sign.list.lbl8a2e2d')" align="center" prop="completeTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
       <el-table-column :label="t('common.operate')" align="center" min-width="280px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)"

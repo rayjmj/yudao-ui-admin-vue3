@@ -24,22 +24,22 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column label="ID" align="center" prop="id" width="60" />
-      <el-table-column :label="t('hr.performance.schemeName')" align="center" prop="name" show-overflow-tooltip />
-      <el-table-column :label="t('hr.performance.periodType')" align="center" prop="periodType" width="100">
+    <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
+      <el-table-column label="ID" align="center" prop="id" min-width="72" />
+      <el-table-column :label="t('hr.performance.schemeName')" align="center" prop="name" min-width="200" show-overflow-tooltip />
+      <el-table-column :label="t('hr.performance.periodType')" align="center" prop="periodType" min-width="130">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.HR_PERFORMANCE_PERIOD_TYPE" :value="row.periodType" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="80">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.HR_PERFORMANCE_STATUS" :value="row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.remark')" align="center" prop="remark" show-overflow-tooltip />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('common.remark')" align="center" prop="remark" min-width="140" show-overflow-tooltip />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['system:hr-performance:update']">{{ t('action.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['system:hr-performance:delete']">{{ t('action.delete') }}</el-button>

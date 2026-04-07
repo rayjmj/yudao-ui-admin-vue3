@@ -23,7 +23,7 @@
       <el-form-item :label="t('erp.ui.finance.banktransfer.bankTransfer.lblaa14a2')">
         <el-button type="primary" size="small" @click="addItem">{{ t('erp.ui.finance.banktransfer.bankTransfer.lbl6c2544') }}</el-button>
       </el-form-item>
-      <el-table :data="formData.items" :stripe="true" style="margin-bottom: 10px">
+      <el-table :data="formData.items" :stripe="true" style="margin-bottom: 10px" table-layout="auto">
         <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.lbld432c9')" min-width="150">
           <template #default="{ row }"><el-input v-model="row.payeeAccountNo" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.lbld432c9')" /></template>
         </el-table-column>
@@ -33,13 +33,13 @@
         <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.lblee5301')" min-width="120">
           <template #default="{ row }"><el-input v-model="row.payeeBankName" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.lblee5301')" /></template>
         </el-table-column>
-        <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')" width="130">
+        <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')" min-width="130">
           <template #default="{ row }"><el-input-number v-model="row.amount" :precision="2" :min="0" :controls="false" /></template>
         </el-table-column>
         <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc8f25a')" min-width="120">
           <template #default="{ row }"><el-input v-model="row.purpose" :placeholder="t('erp.ui.finance.bankstatement.list.lblc8f25a')" /></template>
         </el-table-column>
-        <el-table-column :label="t('common.operate')" width="80" align="center">
+        <el-table-column :label="t('common.operate')" min-width="80" align="center">
           <template #default="{ $index }"><el-button link type="danger" @click="removeItem($index)">{{ t('common.delete') }}</el-button></template>
         </el-table-column>
       </el-table>

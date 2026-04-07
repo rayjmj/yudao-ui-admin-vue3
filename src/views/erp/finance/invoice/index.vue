@@ -12,7 +12,7 @@
         </el-select>
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('common.selectText')" clearable class="!w-150px">
+        <el-select v-model="queryParams.status" :placeholder="t('common.selectText')" clearable class="!w-240px">
           <el-option :label="t('erp.invoice.statusPending')" :value="10" />
           <el-option :label="t('erp.invoice.statusVerified')" :value="20" />
           <el-option :label="t('erp.invoice.statusVoided')" :value="30" />
@@ -34,34 +34,34 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('erp.invoice.invoiceNo')" align="center" prop="invoiceNo" min-width="160" />
-      <el-table-column :label="t('erp.invoice.invoiceType')" align="center" prop="invoiceType" width="100">
+      <el-table-column :label="t('erp.invoice.invoiceType')" align="center" prop="invoiceType" min-width="100">
         <template #default="scope">
           <el-tag v-if="scope.row.invoiceType === 1">{{ t('erp.invoice.typeSales') }}</el-tag>
           <el-tag v-else-if="scope.row.invoiceType === 2" type="warning">{{ t('erp.invoice.typePurchase') }}</el-tag>
           <el-tag v-else-if="scope.row.invoiceType === 3" type="info">{{ t('erp.invoice.typeExpense') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.invoice.invoiceNumber')" align="center" prop="invoiceNumber" width="120" />
-      <el-table-column :label="t('erp.invoice.invoiceDate')" align="center" prop="invoiceDate" :formatter="dateFormatter" width="180" />
+      <el-table-column :label="t('erp.invoice.invoiceNumber')" align="center" prop="invoiceNumber" min-width="120" />
+      <el-table-column :label="t('erp.invoice.invoiceDate')" align="center" prop="invoiceDate" :formatter="dateFormatter" min-width="180" />
       <el-table-column :label="t('erp.invoice.buyerName')" align="center" prop="buyerName" min-width="140" />
       <el-table-column :label="t('erp.invoice.sellerName')" align="center" prop="sellerName" min-width="140" />
-      <el-table-column :label="t('erp.invoice.totalAmount')" align="right" prop="totalAmount" width="120">
+      <el-table-column :label="t('erp.invoice.totalAmount')" align="right" prop="totalAmount" min-width="120">
         <template #default="scope">{{ scope.row.totalAmount?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('erp.invoice.taxAmount')" align="right" prop="taxAmount" width="100">
+      <el-table-column :label="t('erp.invoice.taxAmount')" align="right" prop="taxAmount" min-width="100">
         <template #default="scope">{{ scope.row.taxAmount?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="90">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="90">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 10">{{ t('erp.invoice.statusPending') }}</el-tag>
           <el-tag v-else-if="scope.row.status === 20" type="success">{{ t('erp.invoice.statusVerified') }}</el-tag>
           <el-tag v-else-if="scope.row.status === 30" type="danger">{{ t('erp.invoice.statusVoided') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="220">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180" />
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="220">
         <template #default="scope">
           <el-button link @click="openForm('detail', scope.row.id)" v-hasPermi="['erp:invoice:query']">{{ t('erp.invoice.detail') }}</el-button>
           <el-button link type="primary" @click="openForm('update', scope.row.id)"

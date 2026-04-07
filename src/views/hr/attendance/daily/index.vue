@@ -118,15 +118,21 @@
   </el-row>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('hr.attendance.record.user')" align="center" prop="userName" width="120" />
-      <el-table-column :label="t('hr.attendance.record.dept')" align="center" prop="deptName" width="120" />
-      <el-table-column :label="t('hr.attendance.common.dateRange')" align="center" prop="attendanceDate" width="120">
+    <el-table
+      v-loading="loading"
+      :data="list"
+      :stripe="true"
+      class="w-full"
+      :show-overflow-tooltip="true"
+    >
+      <el-table-column :label="t('hr.attendance.record.user')" align="center" prop="userName" min-width="130" />
+      <el-table-column :label="t('hr.attendance.record.dept')" align="center" prop="deptName" min-width="150" />
+      <el-table-column :label="t('hr.attendance.common.dateRange')" align="center" prop="attendanceDate" min-width="120">
         <template #default="scope">
           {{ scope.row.attendanceDate?.substring(0, 10) }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.daily.checkIn')" align="center" width="100">
+      <el-table-column :label="t('hr.attendance.daily.checkIn')" align="center" min-width="110">
         <template #default="scope">
           <span v-if="scope.row.checkInTime">{{ scope.row.checkInTime?.substring(11, 16) }}</span>
           <el-tag v-else type="danger" size="small">
@@ -134,12 +140,12 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.daily.checkInStatus')" align="center" width="100">
+      <el-table-column :label="t('hr.attendance.daily.checkInStatus')" align="center" min-width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ATTENDANCE_CHECK_STATUS" :value="scope.row.checkInStatus" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.daily.checkOut')" align="center" width="100">
+      <el-table-column :label="t('hr.attendance.daily.checkOut')" align="center" min-width="110">
         <template #default="scope">
           <span v-if="scope.row.checkOutTime">{{ scope.row.checkOutTime?.substring(11, 16) }}</span>
           <el-tag v-else type="danger" size="small">
@@ -147,29 +153,29 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.daily.checkOutStatus')" align="center" width="100">
+      <el-table-column :label="t('hr.attendance.daily.checkOutStatus')" align="center" min-width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ATTENDANCE_CHECK_STATUS" :value="scope.row.checkOutStatus" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.daily.workHours')" align="center" prop="workHours" width="100">
+      <el-table-column :label="t('hr.attendance.daily.workHours')" align="center" prop="workHours" min-width="110">
         <template #default="scope">
           {{ scope.row.workHours ? scope.row.workHours + 'h' : '-' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.daily.dayResult')" align="center" prop="result" width="100">
+      <el-table-column :label="t('hr.attendance.daily.dayResult')" align="center" prop="result" min-width="110">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ATTENDANCE_DAILY_RESULT" :value="scope.row.result" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.attendance.daily.confirmed')" align="center" prop="confirmed" width="80">
+      <el-table-column :label="t('hr.attendance.daily.confirmed')" align="center" prop="confirmed" min-width="100">
         <template #default="scope">
           <el-tag :type="scope.row.confirmed ? 'success' : 'warning'" size="small">
             {{ scope.row.confirmed ? t('hr.attendance.daily.yes') : t('hr.attendance.daily.no') }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.operate')" align="center" width="100">
+      <el-table-column :label="t('common.operate')" align="center" min-width="110" fixed="right">
         <template #default="scope">
           <el-button
             link

@@ -67,12 +67,12 @@ const formData = ref({
   url: undefined,
   status: CommonStatusEnum.ENABLE
 })
-const formRules = reactive({
-  name: [{ required: true, message: '名称不能为空', trigger: 'blur' }],
-  apiKey: [{ required: true, message: '密钥不能为空', trigger: 'blur' }],
-  platform: [{ required: true, message: '平台不能为空', trigger: 'blur' }],
-  status: [{ required: true, message: '状态不能为空', trigger: 'blur' }]
-})
+const formRules = computed(() => ({
+  name: [{ required: true, message: t('ai.apiKey.form.rules.nameRequired'), trigger: 'blur' }],
+  apiKey: [{ required: true, message: t('ai.apiKey.form.rules.apiKeyRequired'), trigger: 'blur' }],
+  platform: [{ required: true, message: t('ai.apiKey.form.rules.platformRequired'), trigger: 'blur' }],
+  status: [{ required: true, message: t('ai.apiKey.form.rules.statusRequired'), trigger: 'blur' }]
+}))
 const formRef = ref() // 表单 Ref
 
 /** 打开弹窗 */

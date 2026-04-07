@@ -1,5 +1,5 @@
 <template>
-  <el-table :data="contacts" :show-overflow-tooltip="true" :stripe="true" height="150">
+  <el-table :data="contacts" :show-overflow-tooltip="true" :stripe="true" height="150" table-layout="auto">
     <el-table-column :label="t('crm.ui.followup.components.followUpRecordContact.lbl2616b1')" fixed="left" align="center" prop="name">
       <template #default="scope">
         <el-link type="primary" :underline="false" @click="openDetail(scope.row.id)">
@@ -15,7 +15,7 @@
         <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.master" />
       </template>
     </el-table-column>
-    <el-table-column align="center" fixed="right" :label="t('common.operate')" width="130">
+    <el-table-column align="center" fixed="right" :label="t('common.operate')" min-width="130">
       <template #default="scope">
         <el-button link type="danger" @click="handleDelete(scope.row.id)"> {{ t('crm.ui.followup.components.followUpRecordBusiness.lbl2c005e') }}</el-button>
       </template>

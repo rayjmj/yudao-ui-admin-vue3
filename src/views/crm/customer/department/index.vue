@@ -26,15 +26,15 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.customerDepartment.name')" align="center" prop="name" width="160px" />
-      <el-table-column :label="t('crm.customerDepartment.customerName')" align="center" prop="customerName" width="160px" />
-      <el-table-column :label="t('crm.customerDepartment.contactPerson')" align="center" prop="contactPerson" width="120px" />
-      <el-table-column :label="t('crm.customerDepartment.contactMobile')" align="center" prop="contactMobile" width="140px" />
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.customerDepartment.name')" align="center" prop="name" min-width="160px" />
+      <el-table-column :label="t('crm.customerDepartment.customerName')" align="center" prop="customerName" min-width="160px" />
+      <el-table-column :label="t('crm.customerDepartment.contactPerson')" align="center" prop="contactPerson" min-width="120px" />
+      <el-table-column :label="t('crm.customerDepartment.contactMobile')" align="center" prop="contactMobile" min-width="140px" />
       <el-table-column :label="t('crm.customerDepartment.installedDevices')" align="center" prop="installedDevices" />
       <el-table-column :label="t('common.remark')" align="center" prop="remark" />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:customer-department:update']">{{ t('action.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:customer-department:delete']">{{ t('action.delete') }}</el-button>

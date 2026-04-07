@@ -97,7 +97,7 @@ const handleNameUpdate = (value) => {
   }, 100)
 }
 // const handleDescriptionUpdate=(value)=> {
-// TODO documentation 暂时无法修改，后续在看看
+// documentation 暂不支持通过此处修改
 // this.elementBaseInfo['documentation'] = value;
 // this.updateBaseInfo('documentation');
 // }

@@ -38,32 +38,30 @@
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
+        <el-button
+          type="primary"
+          plain
+          @click="openForm('create')"
+          v-hasPermi="['erp:account:create']"
+        >
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('action.add') }}
+        </el-button>
+        <el-button
+          type="success"
+          plain
+          @click="handleExport"
+          :loading="exportLoading"
+          v-hasPermi="['erp:account:export']"
+        >
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('common.export') }}
+        </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <!-- 列表 -->
   <ContentWrap>
-    <div class="mb-10px">
-      <el-button
-        type="primary"
-        plain
-        @click="openForm('create')"
-        v-hasPermi="['erp:account:create']"
-      >
-        <Icon icon="ep:plus" class="mr-5px" /> {{ t('action.add') }}
-      </el-button>
-      <el-button
-        type="success"
-        plain
-        @click="handleExport"
-        :loading="exportLoading"
-        v-hasPermi="['erp:account:export']"
-      >
-        <Icon icon="ep:download" class="mr-5px" /> {{ t('common.export') }}
-      </el-button>
-    </div>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('erp.finance.account.name')" prop="name" />
       <el-table-column :label="t('erp.finance.account.no')" prop="no" />
       <el-table-column :label="t('erp.finance.account.remark')" prop="remark" />
@@ -88,8 +86,7 @@
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column :label="t('common.operate')" align="center" fixed="right">
         <template #default="scope">
           <el-button

@@ -66,50 +66,42 @@
         :data="list"
         :show-overflow-tooltip="true"
         :stripe="true"
-        @selection-change="handleSelectionChange"
-      >
+        @selection-change="handleSelectionChange" table-layout="auto">
         <el-table-column width="30" :label="t('erp.sale.out.receiptList.select')" type="selection" />
         <el-table-column
           min-width="180"
           :label="t('erp.sale.out.receiptList.no')"
           align="center"
-          prop="no"
-        />
+          prop="no" />
         <el-table-column
           :label="t('erp.sale.out.receiptList.customerName')"
           align="center"
-          prop="customerName"
-        />
+          prop="customerName" />
         <el-table-column
           :label="t('erp.sale.out.receiptList.productInfo')"
           align="center"
           prop="productNames"
-          min-width="200"
-        />
+          min-width="200" />
         <el-table-column
           :label="t('erp.sale.out.receiptList.outTime')"
           align="center"
           prop="outTime"
           :formatter="dateFormatter2"
-          width="120px"
-        />
+          width="120px" />
         <el-table-column
           :label="t('erp.sale.out.receiptList.creatorName')"
           align="center"
-          prop="creatorName"
-        />
+          prop="creatorName" />
         <el-table-column
           :label="t('erp.sale.out.receiptList.totalPrice')"
           align="center"
           prop="totalPrice"
-          :formatter="erpPriceTableColumnFormatter"
-        />
+          :formatter="erpPriceTableColumnFormatter" />
         <el-table-column
           :label="t('erp.sale.out.receiptList.receiptPrice')"
           align="center"
           prop="receiptPrice"
-          :formatter="erpPriceTableColumnFormatter"
-        />
+          :formatter="erpPriceTableColumnFormatter" />
         <el-table-column :label="t('erp.sale.out.receiptList.unReceiptPrice')" align="center">
           <template #default="scope">
             <span v-if="scope.row.receiptPrice === scope.row.totalPrice">0</span>

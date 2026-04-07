@@ -60,8 +60,7 @@
         :data="list"
         :show-overflow-tooltip="true"
         :stripe="true"
-        @selection-change="handleSelectionChange"
-      >
+        @selection-change="handleSelectionChange" table-layout="auto">
         <el-table-column width="30" :label="t('crm.ui.sign.signRecord.lbl08202c')" type="selection" />
         <el-table-column min-width="180" :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lble7e484')" align="center" prop="no" />
         <el-table-column :label="t('erp.ui.finance.payment.financePayment.lbl9eb0f0')" align="center" prop="supplierName" />
@@ -71,21 +70,18 @@
           align="center"
           prop="returnTime"
           :formatter="dateFormatter2"
-          width="120px"
-        />
+          width="120px" />
         <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" align="center" prop="creatorName" />
         <el-table-column
           :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl144b37')"
           align="center"
           prop="totalPrice"
-          :formatter="erpPriceTableColumnFormatter"
-        />
+          :formatter="erpPriceTableColumnFormatter" />
         <el-table-column
           :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lblb42850')"
           align="center"
           prop="refundPrice"
-          :formatter="erpPriceTableColumnFormatter"
-        />
+          :formatter="erpPriceTableColumnFormatter" />
         <el-table-column :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lble95a48')" align="center">
           <template #default="scope">
             <span v-if="scope.row.refundPrice === scope.row.totalPrice">0</span>

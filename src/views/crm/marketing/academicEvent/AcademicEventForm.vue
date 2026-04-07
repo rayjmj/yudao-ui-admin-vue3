@@ -61,13 +61,13 @@
       <el-button type="primary" plain size="small" class="mb-10px" @click="addParticipant">
         <Icon icon="ep:plus" class="mr-5px" /> {{ t('crm.ui.marketing.academicEvent.academicEvent.lbldc3b96') }}
       </el-button>
-      <el-table :data="formData.participants" border>
+      <el-table :data="formData.participants" border table-layout="auto">
         <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl133888')" min-width="260">
           <template #default="{ row }">
             <RemoteDoctorSelect v-model="row.doctorId" :placeholder="t('crm.ui.marketing.academicEvent.academicEvent.lbl979c98')" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl9352de')" width="140">
+        <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl9352de')" min-width="140">
           <template #default="{ row }">
             <el-select v-model="row.inviteStatus" size="small">
               <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbld17311')" :value="0" />
@@ -81,7 +81,7 @@
             <el-input v-model="row.remark" :placeholder="t('crm.ui.incentive.rebatePolicy.list.lbl16e170')" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('common.operate')" width="70" align="center">
+        <el-table-column :label="t('common.operate')" min-width="70" align="center">
           <template #default="{ $index }">
             <el-button link type="danger" @click="formData.participants.splice($index, 1)">{{ t('common.delete') }}</el-button>
           </template>

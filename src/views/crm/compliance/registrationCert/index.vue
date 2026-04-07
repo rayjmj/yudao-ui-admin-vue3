@@ -24,28 +24,28 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl9ba13c')" align="center" prop="certNo" width="180px" />
-      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl566020')" align="center" prop="certName" width="200px" />
-      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl14cb93')" align="center" prop="deviceClass" width="100px">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl9ba13c')" align="center" prop="certNo" min-width="180px" />
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl566020')" align="center" prop="certName" min-width="200px" />
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl14cb93')" align="center" prop="deviceClass" min-width="100px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_REGISTRATION_CERT_DEVICE_CLASS" :value="scope.row.deviceClass" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl044dea')" align="center" prop="registrant" width="140px" />
-      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl390ed7')" align="center" prop="manufacturer" width="140px" />
-      <el-table-column :label="t('crm.ui.compliance.dealerQualification.list.lbl60c095')" align="center" width="200px">
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl044dea')" align="center" prop="registrant" min-width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl390ed7')" align="center" prop="manufacturer" min-width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.dealerQualification.list.lbl60c095')" align="center" min-width="200px">
         <template #default="scope">
           {{ scope.row.validFrom }} ~ {{ scope.row.validTo }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="100px">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_REGISTRATION_CERT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:registration-cert:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:registration-cert:delete']">{{ t('common.delete') }}</el-button>

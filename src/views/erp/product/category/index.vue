@@ -77,8 +77,7 @@
       :show-overflow-tooltip="true"
       row-key="id"
       :default-expand-all="isExpandAll"
-      v-if="refreshTable"
-    >
+      v-if="refreshTable" table-layout="auto">
       <el-table-column :label="t('erp.product.category.code')" align="center" prop="code" />
       <el-table-column :label="t('erp.product.category.name')" align="center" prop="name" />
       <el-table-column :label="t('erp.product.category.sort')" align="center" prop="sort" />
@@ -92,8 +91,7 @@
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column :label="t('common.operate')" align="center">
         <template #default="scope">
           <el-button

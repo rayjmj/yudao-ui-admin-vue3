@@ -48,10 +48,10 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true"
-      @selection-change="handleSelectionChange">
+      @selection-change="handleSelectionChange" table-layout="auto">
       <el-table-column width="30" :label="t('crm.ui.sign.signRecord.lbl08202c')" type="selection" />
       <el-table-column :label="t('erp.ui.finance.glentry.list.lbl21ae45')" align="center" prop="no" min-width="140" />
-      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc93172')" align="center" prop="voucherType" width="100">
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc93172')" align="center" prop="voucherType" min-width="100">
         <template #default="scope">
           <el-tag v-if="scope.row.voucherType === 1">记账</el-tag>
           <el-tag v-else-if="scope.row.voucherType === 2" type="success">收款</el-tag>
@@ -61,22 +61,22 @@
           <el-tag v-else-if="scope.row.voucherType === 6" type="info">贷项通知</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lblce5ed1')" align="center" prop="postingDate" width="120" />
-      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lblc63e1c')" align="right" prop="totalDebit" width="120">
+      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lblce5ed1')" align="center" prop="postingDate" min-width="120" />
+      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lblc63e1c')" align="right" prop="totalDebit" min-width="120">
         <template #default="scope">{{ scope.row.totalDebit?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lbl4aac33')" align="right" prop="totalCredit" width="120">
+      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lbl4aac33')" align="right" prop="totalCredit" min-width="120">
         <template #default="scope">{{ scope.row.totalCredit?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lbl4b70a9')" align="center" prop="financeUserName" width="100" />
-      <el-table-column :label="t('erp.ui.finance.journal.list.lbl8de62b')" align="center" prop="auditorName" width="100" />
-      <el-table-column :label="t('common.status')" align="center" fixed="right" width="90" prop="status">
+      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lbl4b70a9')" align="center" prop="financeUserName" min-width="100" />
+      <el-table-column :label="t('erp.ui.finance.journal.list.lbl8de62b')" align="center" prop="auditorName" min-width="100" />
+      <el-table-column :label="t('common.status')" align="center" fixed="right" min-width="90" prop="status">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 10">未审核</el-tag>
           <el-tag v-else-if="scope.row.status === 20" type="success">已审核</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="220">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="220">
         <template #default="scope">
           <el-button link @click="openForm('detail', scope.row.id)" v-hasPermi="['erp:journal-entry:query']">
             {{ t('erp.ui.finance.budget.list.lblee1e68') }}

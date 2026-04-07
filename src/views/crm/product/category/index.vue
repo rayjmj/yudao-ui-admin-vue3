@@ -34,7 +34,7 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" row-key="id" default-expand-all>
+    <el-table v-loading="loading" :data="list" row-key="id" default-expand-all table-layout="auto">
       <el-table-column :label="t('crm.ui.product.category.list.lblb7aae1')" align="center" prop="id" />
       <el-table-column :label="t('crm.ui.product.category.list.lbl03551e')" align="center" prop="name" />
       <el-table-column
@@ -42,8 +42,7 @@
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column :label="t('common.operate')" align="center">
         <template #default="scope">
           <el-button

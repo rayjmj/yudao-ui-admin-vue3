@@ -65,7 +65,7 @@ provide('reload', reload)
       >
         <template #default="{ Component, route: routeMatch }">
           <keep-alive :include="getCaches">
-            <component :is="Component" :key="routeMatch.fullPath" />
+            <component v-if="Component" :is="Component" :key="routeMatch.fullPath" />
           </keep-alive>
         </template>
       </router-view>

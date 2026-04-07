@@ -212,7 +212,6 @@
                 />
               </el-select>
             </el-form-item>
-            <!-- TODO @jason：后续要支持选择已经存好的表达式 -->
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.EXPRESSION"
               :label="t('pageLabels.pb86130cee1')"

@@ -9,36 +9,33 @@
 
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
-    <el-table v-loading="loading" :data="list">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" width="80" fixed="left" />
+    <el-table v-loading="loading" :data="list" table-layout="auto">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" min-width="80" fixed="left" />
       <el-table-column
         :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')"
         align="center"
         prop="customerName"
         min-width="200"
-        fixed="left"
-      />
+        fixed="left" />
       <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lblf277a7')" align="center" prop="contractName" min-width="200" />
       <el-table-column
         :label="t('crm.ui.statistics.customer.components.customerConversionStat.lbl974e12')"
         align="center"
         prop="totalPrice"
         min-width="200"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('crm.ui.statistics.customer.components.customerConversionStat.lbl7ff570')"
         align="center"
         prop="receivablePrice"
         min-width="200"
-        :formatter="erpPriceTableColumnFormatter"
-      />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.lblcdaa73')" prop="source" width="100">
+        :formatter="erpPriceTableColumnFormatter" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.lblcdaa73')" prop="source" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lblef2d17')" prop="industryId" width="100">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lblef2d17')" prop="industryId" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
@@ -50,16 +47,14 @@
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        min-width="200"
-      />
+        min-width="200" />
       <el-table-column
         :label="t('crm.ui.contract.contract.lbl951876')"
         align="center"
         prop="orderDate"
         :formatter="dateFormatter"
         min-width="200"
-        fixed="right"
-      />
+        fixed="right" />
     </el-table>
   </el-card>
 </template>

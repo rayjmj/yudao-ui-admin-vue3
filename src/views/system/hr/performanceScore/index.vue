@@ -33,17 +33,17 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column label="ID" align="center" prop="id" width="60" />
-      <el-table-column :label="t('hr.performance.score.employeeId')" align="center" prop="userId" width="100" />
-      <el-table-column :label="t('hr.performance.score.period')" align="center" prop="periodValue" width="100" />
-      <el-table-column :label="t('hr.performance.score.totalScore')" align="center" prop="totalScore" width="80" />
-      <el-table-column :label="t('hr.performance.score.grade')" align="center" prop="grade" width="60">
+    <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
+      <el-table-column label="ID" align="center" prop="id" min-width="72" />
+      <el-table-column :label="t('hr.performance.score.employeeId')" align="center" prop="userId" min-width="120" />
+      <el-table-column :label="t('hr.performance.score.period')" align="center" prop="periodValue" min-width="120" />
+      <el-table-column :label="t('hr.performance.score.totalScore')" align="center" prop="totalScore" min-width="110" />
+      <el-table-column :label="t('hr.performance.score.grade')" align="center" prop="grade" min-width="90">
         <template #default="{ row }">
           <el-tag :type="row.grade === 'S' ? 'danger' : row.grade === 'A' ? 'success' : row.grade === 'B' ? '' : row.grade === 'C' ? 'warning' : 'info'">{{ row.grade }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="100">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="140">
         <template #default="{ row }">
           <el-tag v-if="row.status === 0" type="info">{{ t('hr.performance.score.statusSelfEval') }}</el-tag>
           <el-tag v-else-if="row.status === 1" type="warning">{{ t('hr.performance.score.statusManagerEval') }}</el-tag>
@@ -51,8 +51,8 @@
           <el-tag v-else type="success">{{ t('hr.performance.score.statusCompleted') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['system:hr-performance:update']">{{ t('action.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['system:hr-performance:delete']">{{ t('action.delete') }}</el-button>

@@ -28,21 +28,20 @@
         <el-table
           border
           style="width: 100%"
-          :data="formData.statuses.concat(BusinessStatusApi.DEFAULT_STATUSES)"
-        >
-          <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.lbl9faad0')" width="70">
+          :data="formData.statuses.concat(BusinessStatusApi.DEFAULT_STATUSES)" table-layout="auto">
+          <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.lbl9faad0')" min-width="70">
             <template #default="scope">
               <el-text v-if="!scope.row.defaultStatus">阶段 {{ scope.$index + 1 }}</el-text>
               <el-text v-else>结束</el-text>
             </template>
           </el-table-column>
-          <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.lbl62b1b2')" width="160" prop="name">
+          <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.lbl62b1b2')" min-width="160" prop="name">
             <template #default="{ row }">
               <el-input v-if="!row.endStatus" v-model="row.name" :placeholder="t('crm.ui.business.status.businessStatus.lbl87765b')" />
               <el-text v-else>{{ row.name }}</el-text>
             </template>
           </el-table-column>
-          <el-table-column width="140" align="center" :label="t('crm.ui.business.status.businessStatus.lbl144ab6')" prop="percent">
+          <el-table-column min-width="140" align="center" :label="t('crm.ui.business.status.businessStatus.lbl144ab6')" prop="percent">
             <template #default="{ row }">
               <el-input-number
                 v-if="!row.endStatus"
@@ -57,7 +56,7 @@
               <el-text v-else>{{ row.percent }}</el-text>
             </template>
           </el-table-column>
-          <el-table-column :label="t('common.operate')" width="110" align="center">
+          <el-table-column :label="t('common.operate')" min-width="110" align="center">
             <template #default="scope">
               <el-button
                 v-if="!scope.row.endStatus"

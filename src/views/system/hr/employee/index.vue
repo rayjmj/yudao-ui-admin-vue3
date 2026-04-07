@@ -27,36 +27,36 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column :label="t('hr.employee.employeeNo')" prop="employeeNo" width="100" />
-      <el-table-column :label="t('hr.employee.name')" prop="name" width="100" />
-      <el-table-column :label="t('hr.employee.gender')" align="center" prop="gender" width="60">
+    <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
+      <el-table-column :label="t('hr.employee.employeeNo')" prop="employeeNo" min-width="120" />
+      <el-table-column :label="t('hr.employee.name')" prop="name" min-width="120" />
+      <el-table-column :label="t('hr.employee.gender')" align="center" prop="gender" min-width="90">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.SYSTEM_USER_SEX" :value="row.gender" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.employee.education')" align="center" prop="education" width="80">
+      <el-table-column :label="t('hr.employee.education')" align="center" prop="education" min-width="110">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.HR_EMPLOYEE_EDUCATION" :value="row.education" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.employee.employeeType')" align="center" prop="employeeType" width="90">
+      <el-table-column :label="t('hr.employee.employeeType')" align="center" prop="employeeType" min-width="120">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.HR_EMPLOYEE_TYPE" :value="row.employeeType" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('hr.employee.dept')" prop="deptName" width="120" />
-      <el-table-column :label="t('hr.employee.mobile')" prop="mobile" width="130" />
-      <el-table-column :label="t('hr.employee.entryDate')" align="center" prop="entryDate" width="120" />
-      <el-table-column :label="t('hr.employee.contractEndDate')" align="center" prop="contractEndDate" width="120" />
-      <el-table-column :label="t('hr.employee.jobLevel')" align="center" prop="jobLevel" width="60" />
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="80">
+      <el-table-column :label="t('hr.employee.dept')" prop="deptName" min-width="140" />
+      <el-table-column :label="t('hr.employee.mobile')" prop="mobile" min-width="140" />
+      <el-table-column :label="t('hr.employee.entryDate')" align="center" prop="entryDate" min-width="130" />
+      <el-table-column :label="t('hr.employee.contractEndDate')" align="center" prop="contractEndDate" min-width="150" />
+      <el-table-column :label="t('hr.employee.jobLevel')" align="center" prop="jobLevel" min-width="100" />
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.HR_EMPLOYEE_STATUS" :value="row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('common.operate')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="170" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['system:hr-employee:update']">{{ t('action.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['system:hr-employee:delete']">{{ t('action.delete') }}</el-button>

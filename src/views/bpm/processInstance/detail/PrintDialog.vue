@@ -61,7 +61,6 @@ const parseFormFields = () => {
         }
         html = temp.join(',')
       }
-      // TODO 更多表单打印展示
     }
     printDataMap.value[item['field']] = html
     res.push({ id, name, html })

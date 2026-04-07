@@ -71,7 +71,6 @@
         :label="item.title"
         :prop="item.field"
       >
-        <!-- TODO @lesan：目前只支持input类型的字符串搜索 -->
         <el-input
           :disabled="item.type !== 'input'"
           v-model="queryParams.formFieldsParams[item.field]"
@@ -119,7 +118,6 @@
         :prop="item.field"
         width="120"
       >
-        <!-- TODO @lesan：可以根据formField的type进行展示方式的控制，现在全部以字符串 -->
         <template #default="scope">
           {{ scope.row.formVariables[item.field] ?? '' }}
         </template>

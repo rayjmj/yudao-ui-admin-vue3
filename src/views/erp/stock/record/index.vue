@@ -92,7 +92,7 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" align="center" prop="productName" />
       <el-table-column :label="t('erp.ui.stock.record.list.lbl0e7d02')" align="center" prop="categoryName" />
       <el-table-column :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')" align="center" prop="unitName" />
@@ -102,26 +102,23 @@
           <dict-tag :type="DICT_TYPE.ERP_STOCK_RECORD_BIZ_TYPE" :value="scope.row.bizType" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.stock.record.list.lbl0c839d')" align="center" prop="bizNo" width="200" />
+      <el-table-column :label="t('erp.ui.stock.record.list.lbl0c839d')" align="center" prop="bizNo" min-width="200" />
       <el-table-column
         :label="t('erp.ui.stock.record.list.lbl7f91e6')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
-      />
+        width="180px" />
       <el-table-column
         :label="t('erp.ui.stock.record.list.lbla0555c')"
         align="center"
         prop="count"
-        :formatter="erpCountTableColumnFormatter"
-      />
+        :formatter="erpCountTableColumnFormatter" />
       <el-table-column
         :label="t('erp.ui.stock.record.list.lbla10c3f')"
         align="center"
         prop="totalCount"
-        :formatter="erpCountTableColumnFormatter"
-      />
+        :formatter="erpCountTableColumnFormatter" />
       <el-table-column :label="t('erp.ui.stock.record.list.lbl8dfbbc')" align="center" prop="creatorName" />
     </el-table>
     <!-- 分页 -->

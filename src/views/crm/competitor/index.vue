@@ -31,20 +31,20 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.competitor.customerName')" align="center" prop="customerName" width="160px" />
-      <el-table-column :label="t('crm.competitor.departmentName')" align="center" prop="departmentName" width="120px" />
-      <el-table-column :label="t('crm.competitor.competitorBrand')" align="center" prop="competitorBrand" width="140px" />
-      <el-table-column :label="t('crm.competitor.competitorProduct')" align="center" prop="competitorProduct" width="140px" />
-      <el-table-column :label="t('crm.competitor.eventType')" align="center" prop="eventType" width="120px">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.competitor.customerName')" align="center" prop="customerName" min-width="160px" />
+      <el-table-column :label="t('crm.competitor.departmentName')" align="center" prop="departmentName" min-width="120px" />
+      <el-table-column :label="t('crm.competitor.competitorBrand')" align="center" prop="competitorBrand" min-width="140px" />
+      <el-table-column :label="t('crm.competitor.competitorProduct')" align="center" prop="competitorProduct" min-width="140px" />
+      <el-table-column :label="t('crm.competitor.eventType')" align="center" prop="eventType" min-width="120px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_COMPETITOR_EVENT_TYPE" :value="scope.row.eventType" />
         </template>
       </el-table-column>
       <el-table-column :label="t('crm.competitor.content')" align="center" prop="content" />
-      <el-table-column :label="t('crm.competitor.recordDate')" align="center" prop="recordDate" width="120px" />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('crm.competitor.recordDate')" align="center" prop="recordDate" min-width="120px" />
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:competitor-record:update']">{{ t('action.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:competitor-record:delete']">{{ t('action.delete') }}</el-button>

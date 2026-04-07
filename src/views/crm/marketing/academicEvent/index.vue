@@ -22,9 +22,9 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl0286d1')" align="center" prop="name" min-width="160px" />
-      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl7b74e3')" align="center" prop="eventType" width="120px">
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl7b74e3')" align="center" prop="eventType" min-width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.eventType === 1">全国年会</el-tag>
           <el-tag v-else-if="scope.row.eventType === 2" type="success">区域沙龙</el-tag>
@@ -33,7 +33,7 @@
           <el-tag v-else type="info">未知</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="100px">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" type="info">待启动</el-tag>
           <el-tag v-else-if="scope.row.status === 1" type="success">进行中</el-tag>
@@ -47,18 +47,18 @@
         </template>
       </el-table-column>
       <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbla3f4e5')" align="center" prop="location" min-width="140px" />
-      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lblf5f74c')" align="right" prop="budgetAmount" width="120px">
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lblf5f74c')" align="right" prop="budgetAmount" min-width="120px">
         <template #default="scope">
           {{ scope.row.budgetAmount != null ? scope.row.budgetAmount.toFixed(2) : '' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl0a1c0f')" align="right" prop="actualCost" width="120px">
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl0a1c0f')" align="right" prop="actualCost" min-width="120px">
         <template #default="scope">
           {{ scope.row.actualCost != null ? scope.row.actualCost.toFixed(2) : '' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)">{{ t('common.delete') }}</el-button>

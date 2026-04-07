@@ -118,7 +118,6 @@ export function useFormFields() {
   return parseFormCreateFields(unref(formFields))
 }
 
-// TODO @后续需要把各种类似 useFormFieldsPermission 的逻辑，抽成一个通用方法。
 /**
  * @description 获取流程表单的字段和发起人字段
  */

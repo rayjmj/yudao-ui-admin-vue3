@@ -32,10 +32,10 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true"
-      row-key="id" :default-expand-all="isExpandAll" v-if="refreshTable">
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" prop="accountCode" width="160" />
+      row-key="id" :default-expand-all="isExpandAll" v-if="refreshTable" table-layout="auto">
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" prop="accountCode" min-width="160" />
       <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="180" />
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl1cb23c')" align="center" prop="rootType" width="90">
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl1cb23c')" align="center" prop="rootType" min-width="90">
         <template #default="scope">
           <el-tag v-if="scope.row.rootType === 1">资产</el-tag>
           <el-tag v-else-if="scope.row.rootType === 2" type="warning">负债</el-tag>
@@ -45,26 +45,26 @@
           <el-tag v-else-if="scope.row.rootType === 6" type="info">损益</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbla435f1')" align="center" prop="balanceDirection" width="90">
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbla435f1')" align="center" prop="balanceDirection" min-width="90">
         <template #default="scope">
           {{ scope.row.balanceDirection === 1 ? '借' : '贷' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.list.lbl98c70a')" align="center" prop="isGroup" width="80">
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.list.lbl98c70a')" align="center" prop="isGroup" min-width="80">
         <template #default="scope">
           <el-tag :type="scope.row.isGroup ? 'warning' : 'success'" size="small">
             {{ scope.row.isGroup ? '是' : '否' }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.account.account.lblaf8d69')" align="center" prop="sort" width="80" />
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="80">
+      <el-table-column :label="t('erp.ui.finance.account.account.lblaf8d69')" align="center" prop="sort" min-width="80" />
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="80">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" align="center" prop="remark" min-width="120" />
-      <el-table-column :label="t('common.operate')" align="center" width="200">
+      <el-table-column :label="t('common.operate')" align="center" min-width="200">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('create', undefined, scope.row.id)"
             v-hasPermi="['erp:chart-of-account:create']">{{ t('erp.ui.finance.chartofaccount.list.lblc12194') }}</el-button>

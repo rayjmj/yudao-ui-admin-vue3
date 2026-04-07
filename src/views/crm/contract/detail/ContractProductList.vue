@@ -1,13 +1,12 @@
 <template>
   <ContentWrap>
-    <el-table :data="contract.products" :stripe="true" :show-overflow-tooltip="true">
+    <el-table :data="contract.products" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column
         align="center"
         :label="t('crm.ui.business.components.businessProduct.lblac7995')"
         fixed="left"
         prop="productName"
-        min-width="160"
-      >
+        min-width="160">
         <template #default="scope">
           {{ scope.row.productName }}
         </template>
@@ -23,29 +22,25 @@
         align="center"
         prop="productPrice"
         min-width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('crm.ui.contract.detail.contractProductList.lblfeb04e')"
         align="center"
         prop="contractPrice"
         min-width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         align="center"
         :label="t('crm.ui.business.components.businessProduct.lbl893190')"
         prop="count"
         min-width="100px"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :label="t('crm.ui.business.detail.businessProductList.lbl6cf4a7')"
         align="center"
         prop="totalPrice"
         min-width="140"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
     </el-table>
     <el-row class="mt-10px" justify="end">
       <el-col :span="3"> 整单折扣：{{ erpPriceInputFormatter(contract.discountPercent) }}% </el-col>

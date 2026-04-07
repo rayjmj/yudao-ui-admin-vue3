@@ -17,8 +17,8 @@
     <el-alert :title="t('erp.ui.finance.opening.list.lbld489d4')"
       type="info" :closable="false" show-icon style="margin-bottom: 16px" />
 
-    <el-table :data="formItems" :stripe="true" show-summary :summary-method="getSummary">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" width="60" align="center" />
+    <el-table :data="formItems" :stripe="true" show-summary :summary-method="getSummary" table-layout="auto">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" min-width="60" align="center" />
       <el-table-column :label="t('erp.ui.finance.budget.budget.lbl7a3c49')" min-width="250">
         <template #default="scope">
           <el-select v-model="scope.row.accountId" :placeholder="t('erp.ui.finance.glentry.list.lbl57c0b6')" filterable class="!w-full"
@@ -28,9 +28,9 @@
           </el-select>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" width="110" />
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" width="150" />
-      <el-table-column :label="t('erp.ui.finance.opening.list.lbl3ccd06')" align="center" width="90">
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" min-width="110" />
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="150" />
+      <el-table-column :label="t('erp.ui.finance.opening.list.lbl3ccd06')" align="center" min-width="90">
         <template #default="scope">
           <el-tag v-if="scope.row.rootType === 1" size="small">资产</el-tag>
           <el-tag v-else-if="scope.row.rootType === 2" type="warning" size="small">负债</el-tag>
@@ -39,19 +39,19 @@
           <el-tag v-else-if="scope.row.rootType === 6" type="info" size="small">损益</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lblfd1c60')" align="right" width="160">
+      <el-table-column :label="t('erp.ui.finance.glentry.list.lblfd1c60')" align="right" min-width="160">
         <template #default="scope">
           <el-input-number v-model="scope.row.debitAmount" :min="0" :precision="2" :controls="false"
             class="!w-full" placeholder="0.00" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl9c9a9c')" align="right" width="160">
+      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl9c9a9c')" align="right" min-width="160">
         <template #default="scope">
           <el-input-number v-model="scope.row.creditAmount" :min="0" :precision="2" :controls="false"
             class="!w-full" placeholder="0.00" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.operate')" align="center" width="80">
+      <el-table-column :label="t('common.operate')" align="center" min-width="80">
         <template #default="scope">
           <el-button link type="danger" @click="handleDeleteRow(scope.$index)">
             <Icon icon="ep:delete" />

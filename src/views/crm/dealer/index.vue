@@ -30,32 +30,32 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('crm.dealer.dealerNo')" align="center" prop="dealerNo" width="140px" />
-      <el-table-column :label="t('crm.dealer.name')" align="center" prop="name" width="180px" />
-      <el-table-column :label="t('crm.dealer.level')" align="center" prop="level" width="100px">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
+      <el-table-column :label="t('crm.dealer.dealerNo')" align="center" prop="dealerNo" min-width="140px" />
+      <el-table-column :label="t('crm.dealer.name')" align="center" prop="name" min-width="180px" />
+      <el-table-column :label="t('crm.dealer.level')" align="center" prop="level" min-width="100px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_DEALER_LEVEL" :value="scope.row.level" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.dealer.contactPerson')" align="center" prop="contactPerson" width="120px" />
-      <el-table-column :label="t('crm.dealer.mobile')" align="center" prop="mobile" width="130px" />
-      <el-table-column :label="t('crm.dealer.licenseNo')" align="center" prop="licenseNo" width="160px" />
-      <el-table-column :label="t('crm.dealer.licenseExpireDate')" align="center" prop="licenseExpireDate" width="120px">
+      <el-table-column :label="t('crm.dealer.contactPerson')" align="center" prop="contactPerson" min-width="120px" />
+      <el-table-column :label="t('crm.dealer.mobile')" align="center" prop="mobile" min-width="130px" />
+      <el-table-column :label="t('crm.dealer.licenseNo')" align="center" prop="licenseNo" min-width="160px" />
+      <el-table-column :label="t('crm.dealer.licenseExpireDate')" align="center" prop="licenseExpireDate" min-width="120px">
         <template #default="scope">
           <span :class="isExpiringSoon(scope.row.licenseExpireDate) ? 'text-red-500 font-bold' : ''">
             {{ scope.row.licenseExpireDate }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="100px">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_DEALER_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column :label="t('common.remark')" align="center" prop="remark" />
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['crm:dealer:update']">{{ t('action.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['crm:dealer:delete']">{{ t('action.delete') }}</el-button>

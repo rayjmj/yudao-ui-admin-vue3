@@ -61,8 +61,8 @@
     </ContentWrap>
 
     <ContentWrap>
-      <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-        <el-table-column align="center" width="65">
+      <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true" table-layout="auto">
+        <el-table-column align="center" min-width="65">
           <template #default="scope">
             <el-radio
               :value="scope.row.id"
@@ -77,61 +77,51 @@
           min-width="180"
           :label="t('erp.sale.order.no')"
           align="center"
-          prop="no"
-        />
+          prop="no" />
         <el-table-column
           :label="t('erp.sale.order.customerName')"
           align="center"
-          prop="customerName"
-        />
+          prop="customerName" />
         <el-table-column
           :label="t('erp.sale.order.productInfo')"
           align="center"
           prop="productNames"
-          min-width="200"
-        />
+          min-width="200" />
         <el-table-column
           :label="t('erp.sale.order.orderTime')"
           align="center"
           prop="orderTime"
           :formatter="dateFormatter2"
-          width="120px"
-        />
+          width="120px" />
         <el-table-column
           :label="t('erp.sale.order.creatorName')"
           align="center"
-          prop="creatorName"
-        />
+          prop="creatorName" />
         <el-table-column
           :label="t('erp.sale.order.totalCount')"
           align="center"
           prop="totalCount"
-          :formatter="erpCountTableColumnFormatter"
-        />
+          :formatter="erpCountTableColumnFormatter" />
         <el-table-column
           :label="t('erp.sale.order.outCount')"
           align="center"
           prop="outCount"
-          :formatter="erpCountTableColumnFormatter"
-        />
+          :formatter="erpCountTableColumnFormatter" />
         <el-table-column
           :label="t('erp.sale.order.returnCount')"
           align="center"
           prop="returnCount"
-          :formatter="erpCountTableColumnFormatter"
-        />
+          :formatter="erpCountTableColumnFormatter" />
         <el-table-column
           :label="t('erp.sale.order.totalProductPrice')"
           align="center"
           prop="totalProductPrice"
-          :formatter="erpPriceTableColumnFormatter"
-        />
+          :formatter="erpPriceTableColumnFormatter" />
         <el-table-column
           :label="t('erp.sale.order.totalPrice')"
           align="center"
           prop="totalPrice"
-          :formatter="erpPriceTableColumnFormatter"
-        />
+          :formatter="erpPriceTableColumnFormatter" />
       </el-table>
       <!-- 分页 -->
       <Pagination

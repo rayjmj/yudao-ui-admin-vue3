@@ -9,31 +9,27 @@
 
   <!-- 列表 -->
   <ContentWrap class="mt-10px">
-    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
+    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true" table-layout="auto">
       <el-table-column
         align="center"
         :label="t('crm.receivable.no')"
-        prop="no"
-      />
+        prop="no" />
       <el-table-column
         align="center"
         :label="t('crm.receivable.customerName')"
-        prop="customerName"
-      />
+        prop="customerName" />
       <el-table-column align="center" :label="t('crm.receivable.contractNo')" prop="contract.no" />
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
         :label="t('crm.receivable.returnTime')"
         prop="returnTime"
-        width="150px"
-      />
+        width="150px" />
       <el-table-column
         align="center"
         :label="t('crm.receivable.returnType')"
         prop="returnType"
-        width="130px"
-      >
+        width="130px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
         </template>
@@ -42,11 +38,10 @@
         align="center"
         :label="t('crm.receivable.price')"
         prop="price"
-        :formatter="erpPriceTableColumnFormatter"
-      />
+        :formatter="erpPriceTableColumnFormatter" />
       <el-table-column align="center" :label="t('crm.receivable.ownerUserName')" prop="ownerUserName" />
       <el-table-column align="center" :label="t('crm.receivable.remark')" prop="remark" />
-      <el-table-column align="center" fixed="right" :label="t('common.operate')" width="130px">
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" min-width="130px">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:receivable:update']"

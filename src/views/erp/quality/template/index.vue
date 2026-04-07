@@ -25,26 +25,26 @@
     </el-form>
   </ContentWrap>
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
+    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('erp.quality.template.name')" align="center" prop="name" min-width="180px" />
-      <el-table-column :label="t('erp.quality.template.inspectionType')" align="center" prop="inspectionType" width="130px">
+      <el-table-column :label="t('erp.quality.template.inspectionType')" align="center" prop="inspectionType" min-width="130px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_QUALITY_INSPECTION_TYPE" :value="scope.row.inspectionType" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.quality.template.product')" align="center" prop="productName" width="160px" />
-      <el-table-column :label="t('erp.quality.template.inspectionItemCount')" align="center" width="100px">
+      <el-table-column :label="t('erp.quality.template.product')" align="center" prop="productName" min-width="160px" />
+      <el-table-column :label="t('erp.quality.template.inspectionItemCount')" align="center" min-width="100px">
         <template #default="scope">{{ scope.row.items ? scope.row.items.length : 0 }}</template>
       </el-table-column>
-      <el-table-column :label="t('common.status')" align="center" prop="status" width="100px">
+      <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100px">
         <template #default="scope">
           <el-tag :type="scope.row.status === 0 ? 'success' : 'info'">
             {{ scope.row.status === 0 ? t('erp.quality.template.enabled') : t('erp.quality.template.disabled') }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" width="150px" fixed="right">
+      <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['erp:quality-template:update']">{{ t('action.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['erp:quality-template:delete']">{{ t('action.delete') }}</el-button>
