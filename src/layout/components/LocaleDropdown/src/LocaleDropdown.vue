@@ -3,6 +3,7 @@ import { useLocaleStore } from '@/store/modules/locale'
 import { setHtmlPageLang } from '@/plugins/vueI18n/helper'
 import { propTypes } from '@/utils/propTypes'
 import { useDesign } from '@/hooks/web/useDesign'
+import { useTagsViewStore, LOCALE_SWITCH_VISITED_PATHS_KEY } from '@/store/modules/tagsView'
 
 defineOptions({ name: 'LocaleDropdown' })
 
@@ -15,6 +16,7 @@ defineProps({
 })
 
 const localeStore = useLocaleStore()
+const tagsViewStore = useTagsViewStore()
 
 const langMap = computed(() => localeStore.getLocaleMap)
 
@@ -22,6 +24,9 @@ const currentLang = computed(() => localeStore.getCurrentLocale)
 
 const setLang = (lang: LocaleType) => {
   if (lang === unref(currentLang).lang) return
+  // 整页刷新会清空 Pinia，先保存当前打开的标签 fullPath，刷新后由 TagsView 恢复
+  const paths = tagsViewStore.getVisitedViews.map((v) => v.fullPath)
+  sessionStorage.setItem(LOCALE_SWITCH_VISITED_PATHS_KEY, JSON.stringify(paths))
   localeStore.setCurrentLocale({ lang })
   setHtmlPageLang(lang)
   window.location.reload()

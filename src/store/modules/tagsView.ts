@@ -6,6 +6,10 @@ import { store } from '../index'
 import { findIndex } from '@/utils'
 import { useUserStoreWithOut } from './user'
 import { usePermissionStore } from './permission'
+import { cloneDeep } from 'lodash-es'
+
+/** sessionStorage 键：切换语言整页刷新前保存的标签 fullPath 列表，用于恢复 */
+export const LOCALE_SWITCH_VISITED_PATHS_KEY = 'YUDAO_LOCALE_SWITCH_VISITED_PATHS'
 
 export interface TagsViewState {
   visitedViews: RouteLocationNormalizedLoaded[]
@@ -191,6 +195,32 @@ export const useTagsViewStore = defineStore('tagsView', {
           v.meta.title = title
           break
         }
+      }
+    },
+    /**
+     * 语言切换会 window.location.reload()，visitedViews 丢失；按刷新前保存的 fullPath 顺序恢复标签。
+     */
+    restoreVisitedViewsOrder(fullPaths: string[]) {
+      if (!fullPaths?.length) return
+      const prev = [...this.visitedViews]
+      this.visitedViews = []
+      for (const fp of fullPaths) {
+        try {
+          const r = router.resolve(fp)
+          if (!r.matched.length) continue
+          this.addVisitedView(cloneDeep(r) as RouteLocationNormalizedLoaded)
+        } catch {
+          /* 无效路由跳过 */
+        }
+      }
+      if (this.visitedViews.length === 0) {
+        this.visitedViews = prev
+      }
+      this.addCachedView()
+      const cur = router.currentRoute.value
+      const match = this.visitedViews.find((v) => v.fullPath === cur.fullPath)
+      if (match) {
+        this.selectedTag = match
       }
     }
   },

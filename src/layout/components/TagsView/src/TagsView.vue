@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-import { computed, nextTick, onMounted, ref, unref, watch } from 'vue'
+import { computed, nextTick, onBeforeMount, onMounted, ref, unref, watch } from 'vue'
 import type { RouteLocationNormalizedLoaded, RouterLinkProps } from 'vue-router'
 import { useRouter } from 'vue-router'
 import { usePermissionStore } from '@/store/modules/permission'
-import { useTagsViewStore } from '@/store/modules/tagsView'
+import { useTagsViewStore, LOCALE_SWITCH_VISITED_PATHS_KEY } from '@/store/modules/tagsView'
 import { useAppStore } from '@/store/modules/app'
 import { useI18n, useTranslateMenuTitle } from '@/hooks/web/useI18n'
 import { filterAffixTags } from './helper'
@@ -256,9 +256,26 @@ const canShowIcon = (item: RouteLocationNormalizedLoaded) => {
   return false
 }
 
+const restoreTabsAfterLocaleSwitch = () => {
+  const raw = sessionStorage.getItem(LOCALE_SWITCH_VISITED_PATHS_KEY)
+  if (!raw) return
+  sessionStorage.removeItem(LOCALE_SWITCH_VISITED_PATHS_KEY)
+  let paths: unknown
+  try {
+    paths = JSON.parse(raw)
+  } catch {
+    return
+  }
+  if (!Array.isArray(paths) || paths.length === 0) return
+  const fullPaths = paths.filter((p): p is string => typeof p === 'string' && p.length > 0)
+  if (fullPaths.length === 0) return
+  tagsViewStore.restoreVisitedViewsOrder(fullPaths)
+}
+
 onBeforeMount(() => {
   initTags()
   addTags()
+  restoreTabsAfterLocaleSwitch()
 })
 
 watch(
