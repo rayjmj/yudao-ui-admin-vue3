@@ -1,16 +1,53 @@
 <template>
-  <Dialog :title="dialogTitle" v-model="dialogVisible" width="600px">
-    <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
+  <Dialog :title="dialogTitle" v-model="dialogVisible" width="820px">
+    <el-form ref="formRef" :model="formData" :rules="formRules" label-width="120px" v-loading="formLoading">
       <el-form-item :label="t('systemOa.expense.expenseType')" prop="expenseType">
-        <el-select v-model="formData.expenseType" :placeholder="t('systemOa.common.pleaseSelect')">
+        <el-select v-model="formData.expenseType" :placeholder="t('systemOa.common.pleaseSelect')" class="!w-full">
           <el-option v-for="opt in expenseTypeOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('systemOa.expense.amount')" prop="totalAmount">
-        <el-input-number v-model="formData.totalAmount" :precision="2" :min="0" class="!w-full" />
+      <el-form-item :label="t('systemOa.expense.description')" prop="description">
+        <el-input v-model="formData.description" type="textarea" :rows="2" :placeholder="t('systemOa.expense.placeholderDesc')" />
       </el-form-item>
-      <el-form-item :label="t('systemOa.expense.reason')" prop="description">
-        <el-input type="textarea" v-model="formData.description" :placeholder="t('systemOa.expense.reason')" :rows="3" />
+      <el-form-item :label="t('systemOa.expense.items')">
+        <div class="w-full">
+          <el-button type="primary" link @click="addItem">
+            <Icon icon="ep:plus" class="mr-4px" />{{ t('systemOa.expense.addLine') }}
+          </el-button>
+          <el-table :data="formData.items" border class="mt-10px" size="small">
+            <el-table-column :label="t('systemOa.expense.colDate')" min-width="140">
+              <template #default="{ row }">
+                <el-date-picker v-model="row.expenseDate" type="date" value-format="YYYY-MM-DD" class="!w-full" />
+              </template>
+            </el-table-column>
+            <el-table-column :label="t('systemOa.expense.colCategory')" min-width="120">
+              <template #default="{ row }">
+                <el-input v-model="row.category" :placeholder="t('systemOa.expense.placeholderCategory')" />
+              </template>
+            </el-table-column>
+            <el-table-column :label="t('systemOa.expense.amount')" width="140">
+              <template #default="{ row }">
+                <el-input-number v-model="row.amount" :min="0" :precision="2" controls-position="right" class="!w-full" />
+              </template>
+            </el-table-column>
+            <el-table-column :label="t('systemOa.expense.remark')" min-width="100">
+              <template #default="{ row }">
+                <el-input v-model="row.remark" />
+              </template>
+            </el-table-column>
+            <el-table-column :label="t('systemOa.common.action')" width="70" align="center" fixed="right">
+              <template #default="{ $index }">
+                <el-button
+                  link
+                  type="danger"
+                  :disabled="(formData.items?.length ?? 0) <= 1"
+                  @click="removeItem($index)"
+                  >{{ t('systemOa.common.delete') }}</el-button
+                >
+              </template>
+            </el-table-column>
+          </el-table>
+        </div>
       </el-form-item>
     </el-form>
     <template #footer>
@@ -21,22 +58,46 @@
 </template>
 
 <script setup lang="ts">
-import { ExpenseApi, ExpenseVO } from '@/api/system/oa/expense'
-defineOptions({ name: 'ExpenseForm' })
+import {
+  ExpenseReimbursementApi,
+  BpmOaExpenseVO,
+  BpmOaExpenseItemVO
+} from '@/api/system/oa/expense'
+
+defineOptions({ name: 'ExpenseReimbursementForm' })
 const { t } = useI18n()
 const message = useMessage()
 const dialogVisible = ref(false)
 const dialogTitle = ref('')
 const formLoading = ref(false)
 const formType = ref('')
-const formData = ref<Partial<ExpenseVO>>({})
+
+function emptyItem(): BpmOaExpenseItemVO {
+  return { expenseDate: undefined, category: '', amount: 0, remark: '' }
+}
+
+const formData = ref<BpmOaExpenseVO>({
+  expenseType: undefined,
+  description: '',
+  items: [emptyItem()]
+})
+
 const formRules = computed(() => ({
   expenseType: [{ required: true, message: t('systemOa.expense.ruleExpenseType'), trigger: 'change' }],
-  totalAmount: [{ required: true, message: t('systemOa.expense.ruleAmount'), trigger: 'blur' }]
+  description: [{ required: true, message: t('systemOa.expense.ruleDesc'), trigger: 'blur' }]
 }))
+
 const formRef = ref()
 
-const expenseTypeKeys = ['travel', 'transport', 'meal', 'office', 'entertain', 'telecom', 'other'] as const
+const expenseTypeKeys = [
+  'travel',
+  'traffic',
+  'meal',
+  'officeSupply',
+  'entertain',
+  'comm',
+  'other'
+] as const
 const expenseTypeOptions = computed(() =>
   expenseTypeKeys.map((key, i) => ({
     value: i + 1,
@@ -44,20 +105,72 @@ const expenseTypeOptions = computed(() =>
   }))
 )
 
+const addItem = () => {
+  formData.value.items = [...(formData.value.items || []), emptyItem()]
+}
+
+const removeItem = (index: number) => {
+  const items = [...(formData.value.items || [])]
+  if (items.length <= 1) return
+  items.splice(index, 1)
+  formData.value.items = items
+}
+
 const open = async (type: string, id?: number) => {
-  dialogVisible.value = true; dialogTitle.value = type === 'create' ? t('systemOa.expense.titleCreate') : t('systemOa.expense.titleEdit'); formType.value = type
-  formData.value = { totalAmount: 0, status: 0 }
-  if (id) { formLoading.value = true; try { formData.value = await ExpenseApi.get(id) } finally { formLoading.value = false } }
+  dialogVisible.value = true
+  dialogTitle.value =
+    type === 'create' ? t('systemOa.expense.titleCreate') : t('systemOa.expense.titleEdit')
+  formType.value = type
+  formData.value = { expenseType: undefined, description: '', items: [emptyItem()] }
+  if (id) {
+    formLoading.value = true
+    try {
+      const data = await ExpenseReimbursementApi.get(id)
+      formData.value = {
+        ...data,
+        items:
+          data.items && data.items.length > 0
+            ? data.items.map((it) => ({
+                ...it,
+                expenseDate: it.expenseDate as string | undefined
+              }))
+            : [emptyItem()]
+      }
+    } finally {
+      formLoading.value = false
+    }
+  }
 }
 defineExpose({ open })
 
 const emit = defineEmits(['success'])
 const submitForm = async () => {
-  await formRef.value.validate(); formLoading.value = true
+  await formRef.value.validate()
+  const rows = formData.value.items || []
+  if (!rows.length) {
+    message.warning(t('systemOa.expense.ruleItems'))
+    return
+  }
+  for (const row of rows) {
+    if (!row.expenseDate || !String(row.category || '').trim() || row.amount == null || row.amount <= 0) {
+      message.warning(t('systemOa.expense.ruleItemFields'))
+      return
+    }
+  }
+  formLoading.value = true
   try {
-    if (formType.value === 'create') { await ExpenseApi.create(formData.value as ExpenseVO); message.success(t('common.createSuccess')) }
-    else { await ExpenseApi.update(formData.value as ExpenseVO); message.success(t('common.updateSuccess')) }
-    dialogVisible.value = false; emit('success')
-  } finally { formLoading.value = false }
+    const payload = { ...formData.value }
+    if (formType.value === 'create') {
+      await ExpenseReimbursementApi.create(payload)
+      message.success(t('common.createSuccess'))
+    } else {
+      await ExpenseReimbursementApi.update(payload)
+      message.success(t('common.updateSuccess'))
+    }
+    dialogVisible.value = false
+    emit('success')
+  } finally {
+    formLoading.value = false
+  }
 }
 </script>

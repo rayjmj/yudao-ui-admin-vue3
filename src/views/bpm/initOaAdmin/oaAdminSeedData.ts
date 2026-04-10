@@ -1,7 +1,7 @@
 /**
  * OA行政审批流程种子数据（流程分类、流程表单、流程模型）
  * 供「初始化OA行政流程」页面调用 API 创建
- * 包含：费用报销(已有)、付款申请、用印申请
+ * 包含：费用报销、付款申请、用印申请（流程 key 与后端 /bpm/oa/expense-reimbursement 等一致）
  */
 import type { FormVO } from '@/api/bpm/form'
 
@@ -65,6 +65,36 @@ function rule(
 
 // OA行政流程的表单定义（含多语言便于 App 按 lang 展示）
 export const OA_ADMIN_FORMS: Omit<FormVO, 'id' | 'createTime'>[] = [
+  {
+    name: '费用报销',
+    conf: MIN_FORM_CONF,
+    fields: [
+      rule('select', 'expenseType', '费用类型', {
+        required: true,
+        options: [
+          { label: '差旅', value: '1' },
+          { label: '招待', value: '2' },
+          { label: '办公', value: '3' },
+          { label: '其他', value: '4' }
+        ]
+      }, {
+        titleI18n: { zh: '费用类型', en: 'Expense Type', ja: '経費種別' },
+        placeholderI18n: { zh: '请选择', en: 'Please select', ja: '選択してください' },
+        optionsLabelI18n: {
+          '1': { zh: '差旅', en: 'Travel', ja: '出張' },
+          '2': { zh: '招待', en: 'Entertainment', ja: '接待' },
+          '3': { zh: '办公', en: 'Office', ja: '事務' },
+          '4': { zh: '其他', en: 'Other', ja: 'その他' }
+        }
+      }),
+      rule('input-number', 'amount', '报销金额(元)', { required: true, placeholder: '请输入报销金额' }, { titleI18n: { zh: '报销金额(元)', en: 'Amount (CNY)', ja: '精算金額（元）' }, placeholderI18n: { zh: '请输入报销金额', en: 'Enter amount', ja: '金額を入力' } }),
+      rule('date-picker', 'expenseDate', '费用发生日期', { required: true, placeholder: '选择费用发生日期' }, { titleI18n: { zh: '费用发生日期', en: 'Expense Date', ja: '発生日' }, placeholderI18n: { zh: '选择费用发生日期', en: 'Select date', ja: '日付を選択' } }),
+      rule('input', 'description', '费用说明', { required: true, type: 'textarea', placeholder: '请输入费用说明' }, { titleI18n: { zh: '费用说明', en: 'Description', ja: '内容' }, placeholderI18n: { zh: '请输入费用说明', en: 'Enter description', ja: '内容を入力' } }),
+      rule('input', 'remark', '备注', { placeholder: '选填' }, { titleI18n: { zh: '备注', en: 'Remark', ja: '備考' }, placeholderI18n: { zh: '选填', en: 'Optional', ja: '任意' } })
+    ],
+    status: COMMON_STATUS_ENABLE,
+    remark: 'OA行政-费用报销'
+  },
   {
     name: '付款申请',
     conf: MIN_FORM_CONF,
@@ -136,10 +166,13 @@ export const OA_ADMIN_FORMS: Omit<FormVO, 'id' | 'createTime'>[] = [
 
 // 流程 key 与表单在 OA_ADMIN_FORMS 中的下标对应（含多语言，便于 App 按 lang 展示）
 export const OA_ADMIN_MODELS = [
-  { key: 'oa_payment_request', name: '付款申请', formIndex: 0,
+  { key: 'oa_expense', name: '费用报销', formIndex: 0,
+    nameI18n: '{"zh":"费用报销","en":"Expense Reimbursement","ja":"経費精算"}',
+    descriptionI18n: '{"zh":"OA行政-费用报销","en":"OA - Expense Reimbursement","ja":"OA行政-経費精算"}' },
+  { key: 'oa_payment_request', name: '付款申请', formIndex: 1,
     nameI18n: '{"zh":"付款申请","en":"Payment Request","ja":"支払申請"}',
     descriptionI18n: '{"zh":"OA行政-付款申请","en":"OA - Payment Request","ja":"OA行政-支払申請"}' },
-  { key: 'oa_seal', name: '用印申请', formIndex: 1,
+  { key: 'oa_seal', name: '用印申请', formIndex: 2,
     nameI18n: '{"zh":"用印申请","en":"Seal Request","ja":"押印申請"}',
     descriptionI18n: '{"zh":"OA行政-用印申请","en":"OA - Seal Request","ja":"OA行政-押印申請"}' }
 ]

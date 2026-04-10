@@ -870,7 +870,7 @@ export default {
       infra: 'Infrastructure',
       bpm: 'Workflow',
       pay: 'Payment',
-      hrRoot: 'HR',
+      hrRoot: 'SHR',
       crmRoot: 'CRM',
       erpRoot: 'ERP',
       aiRoot: 'AI App',
@@ -926,10 +926,10 @@ export default {
       bpmProcessMy: 'My Processes',
       bpmTaskTodo: 'Todo',
       bpmTaskDone: 'Done',
-      reportManager: 'Report',
-      reportTemplate: 'Report Tmpl',
-      reportList: 'Report List',
-      reportStatistics: 'Report Stats',
+      reportManager: 'Reporting',
+      reportTemplate: 'Reporting Templates',
+      reportList: 'Reporting List',
+      reportStatistics: 'Reporting Stats',
       dataeaseRoot: 'Data Analysis',
       dataScreen: 'Data Screen',
       dataScreenGmBoard: 'GM Dashboard',
@@ -1933,7 +1933,7 @@ export default {
       oaAdmin: {
         title: 'Initialize OA admin approval workflows',
         description:
-          'Create the “OA Admin Approval” category, forms (payment / seal) and BPMN models, then publish. Ensure BPM APIs are reachable.',
+          'Create the “OA Admin Approval” category, forms (expense / payment / seal) and BPMN models, then publish. Ensure BPM APIs are reachable.',
         initButton: 'Initialize OA admin workflows',
         success: 'OA admin workflows initialized'
       },

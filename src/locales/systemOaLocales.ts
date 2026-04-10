@@ -1,4 +1,4 @@
-/** OA Admin（费用报销、付款申请、固定资产、用印、证照）三语文案 */
+/** OA Admin（固定资产、用印、证照、费用报销、付款申请）三语文案 */
 export const systemOaZh = {
   common: {
     pleaseSelect: '请选择',
@@ -20,6 +20,7 @@ export const systemOaZh = {
     approved: '已通过',
     rejected: '已驳回',
     paid: '已付款',
+    reimbursed: '已报销',
     pendingApproval: '待审批',
     sealed: '已用印',
     inUse: '在用',
@@ -29,48 +30,14 @@ export const systemOaZh = {
     certExpiring: '即将到期',
     certExpired: '已过期'
   },
-  expense: {
-    expenseType: '报销类型',
-    expenseNo: '报销单号',
-    amount: '报销金额',
-    reason: '事由说明',
-    titleCreate: '新增费用报销',
-    titleEdit: '编辑费用报销',
-    ruleExpenseType: '报销类型不能为空',
-    ruleAmount: '报销金额不能为空',
-    types: {
-      travel: '差旅',
-      transport: '交通',
-      meal: '餐饮',
-      office: '办公用品',
-      entertain: '业务招待',
-      telecom: '通讯',
-      other: '其他'
-    }
-  },
-  paymentRequest: {
-    paymentType: '付款类型',
-    requestNo: '申请单号',
-    payeeName: '收款方',
-    payeeBank: '开户银行',
-    payeeAccount: '银行账号',
-    amount: '付款金额',
-    description: '付款说明',
-    titleCreate: '新增付款申请',
-    titleEdit: '编辑付款申请',
-    placeholderPayee: '请输入收款方名称',
-    placeholderBank: '请输入开户银行',
-    placeholderAccount: '请输入银行账号',
-    placeholderDesc: '请输入付款说明',
-    rulePaymentType: '付款类型不能为空',
-    rulePayee: '收款方不能为空',
-    ruleAmount: '付款金额不能为空',
-    types: {
-      purchase: '采购款',
-      service: '服务费',
-      rent: '租金',
-      other: '其他'
-    }
+  status: {
+    draft: '草稿',
+    wait: '待审批',
+    running: '审批中',
+    approve: '已通过',
+    reject: '已驳回',
+    cancel: '已取消',
+    approving: '审批通过中'
   },
   asset: {
     assetName: '资产名称',
@@ -140,6 +107,72 @@ export const systemOaZh = {
       registration: '注册证',
       other: '其他'
     }
+  },
+  expense: {
+    expenseNo: '报销单号',
+    expenseType: '报销类型',
+    totalAmount: '总金额',
+    amount: '金额',
+    expenseDate: '费用日期',
+    description: '事由说明',
+    remark: '备注',
+    items: '报销明细',
+    addLine: '添加明细行',
+    colDate: '发生日期',
+    colCategory: '费用类别',
+    placeholderCategory: '如：交通费',
+    titleCreate: '新增费用报销',
+    titleEdit: '编辑费用报销',
+    selectDate: '请选择日期',
+    placeholderDesc: '请填写事由说明',
+    placeholderRemark: '选填',
+    ruleExpenseType: '请选择报销类型',
+    ruleAmount: '请填写金额',
+    ruleDate: '请选择费用日期',
+    ruleDesc: '请填写事由说明',
+    ruleItems: '请至少添加一行报销明细',
+    ruleItemFields: '请完善每行的日期、类别与金额',
+    types: {
+      travel: '差旅',
+      traffic: '交通',
+      meal: '餐饮',
+      officeSupply: '办公用品',
+      entertain: '业务招待',
+      comm: '通讯',
+      other: '其他'
+    }
+  },
+  payment: {
+    requestNo: '申请单号',
+    paymentType: '付款类型',
+    payeeName: '收款方名称',
+    payeeBank: '收款银行',
+    payeeAccount: '收款账号',
+    amount: '付款金额(元)',
+    contractNo: '关联合同号',
+    expectedDate: '期望付款日期',
+    invoiceReceived: '已收发票',
+    description: '付款事由',
+    remark: '备注',
+    titleCreate: '新增付款申请',
+    titleEdit: '编辑付款申请',
+    selectDate: '请选择日期',
+    placeholderPayee: '请输入收款方名称',
+    placeholderBank: '请输入收款银行',
+    placeholderAccount: '请输入收款账号',
+    placeholderContract: '请输入关联合同编号',
+    placeholderDesc: '请输入付款事由',
+    placeholderRemark: '选填',
+    rulePaymentType: '请选择付款类型',
+    rulePayee: '请输入收款方名称',
+    ruleAmount: '请填写付款金额',
+    ruleDesc: '请填写付款事由',
+    types: {
+      goods: '货款',
+      fee: '费用',
+      project: '工程款',
+      other: '其他'
+    }
   }
 }
 
@@ -164,6 +197,7 @@ export const systemOaEn = {
     approved: 'Approved',
     rejected: 'Rejected',
     paid: 'Paid',
+    reimbursed: 'Reimbursed',
     pendingApproval: 'Pending',
     sealed: 'Sealed',
     inUse: 'In use',
@@ -173,48 +207,14 @@ export const systemOaEn = {
     certExpiring: 'Expiring soon',
     certExpired: 'Expired'
   },
-  expense: {
-    expenseType: 'Expense type',
-    expenseNo: 'Expense No.',
-    amount: 'Amount',
-    reason: 'Description',
-    titleCreate: 'New expense',
-    titleEdit: 'Edit expense',
-    ruleExpenseType: 'Expense type is required',
-    ruleAmount: 'Amount is required',
-    types: {
-      travel: 'Travel',
-      transport: 'Transport',
-      meal: 'Meals',
-      office: 'Office supplies',
-      entertain: 'Entertainment',
-      telecom: 'Telecom',
-      other: 'Other'
-    }
-  },
-  paymentRequest: {
-    paymentType: 'Payment type',
-    requestNo: 'Request No.',
-    payeeName: 'Payee',
-    payeeBank: 'Bank name',
-    payeeAccount: 'Account No.',
-    amount: 'Amount',
-    description: 'Notes',
-    titleCreate: 'New payment request',
-    titleEdit: 'Edit payment request',
-    placeholderPayee: 'Enter payee name',
-    placeholderBank: 'Enter bank name',
-    placeholderAccount: 'Enter account number',
-    placeholderDesc: 'Enter notes',
-    rulePaymentType: 'Payment type is required',
-    rulePayee: 'Payee is required',
-    ruleAmount: 'Amount is required',
-    types: {
-      purchase: 'Purchase',
-      service: 'Service fee',
-      rent: 'Rent',
-      other: 'Other'
-    }
+  status: {
+    draft: 'Draft',
+    wait: 'Pending',
+    running: 'In review',
+    approve: 'Approved',
+    reject: 'Rejected',
+    cancel: 'Cancelled',
+    approving: 'Approving'
   },
   asset: {
     assetName: 'Asset name',
@@ -284,6 +284,72 @@ export const systemOaEn = {
       registration: 'Registration',
       other: 'Other'
     }
+  },
+  expense: {
+    expenseNo: 'Expense No.',
+    expenseType: 'Type',
+    totalAmount: 'Total',
+    amount: 'Amount',
+    expenseDate: 'Date',
+    description: 'Description',
+    remark: 'Remark',
+    items: 'Line items',
+    addLine: 'Add line',
+    colDate: 'Date',
+    colCategory: 'Category',
+    placeholderCategory: 'e.g. transport',
+    titleCreate: 'New expense claim',
+    titleEdit: 'Edit expense claim',
+    selectDate: 'Select date',
+    placeholderDesc: 'Enter description',
+    placeholderRemark: 'Optional',
+    ruleExpenseType: 'Select type',
+    ruleAmount: 'Enter amount',
+    ruleDate: 'Select date',
+    ruleDesc: 'Enter description',
+    ruleItems: 'Add at least one line',
+    ruleItemFields: 'Complete date, category and amount on each line',
+    types: {
+      travel: 'Travel',
+      traffic: 'Transport',
+      meal: 'Meals',
+      officeSupply: 'Office supplies',
+      entertain: 'Entertainment',
+      comm: 'Communications',
+      other: 'Other'
+    }
+  },
+  payment: {
+    requestNo: 'Request No.',
+    paymentType: 'Payment type',
+    payeeName: 'Payee',
+    payeeBank: 'Payee bank',
+    payeeAccount: 'Payee account',
+    amount: 'Amount (CNY)',
+    contractNo: 'Contract No.',
+    expectedDate: 'Expected payment date',
+    invoiceReceived: 'Invoice received',
+    description: 'Reason',
+    remark: 'Remark',
+    titleCreate: 'New payment request',
+    titleEdit: 'Edit payment request',
+    selectDate: 'Select date',
+    placeholderPayee: 'Enter payee name',
+    placeholderBank: 'Enter bank name',
+    placeholderAccount: 'Enter account number',
+    placeholderContract: 'Enter contract number',
+    placeholderDesc: 'Enter payment reason',
+    placeholderRemark: 'Optional',
+    rulePaymentType: 'Select payment type',
+    rulePayee: 'Enter payee name',
+    ruleAmount: 'Enter amount',
+    ruleDesc: 'Enter payment reason',
+    types: {
+      goods: 'Goods',
+      fee: 'Expense',
+      project: 'Project',
+      other: 'Other'
+    }
   }
 }
 
@@ -308,6 +374,7 @@ export const systemOaJa = {
     approved: '承認済',
     rejected: '却下',
     paid: '支払済',
+    reimbursed: '精算済',
     pendingApproval: '承認待ち',
     sealed: '印押済',
     inUse: '使用中',
@@ -317,48 +384,14 @@ export const systemOaJa = {
     certExpiring: '期限間近',
     certExpired: '期限切れ'
   },
-  expense: {
-    expenseType: '経費種別',
-    expenseNo: '経費番号',
-    amount: '金額',
-    reason: '事由',
-    titleCreate: '経費を新規登録',
-    titleEdit: '経費を編集',
-    ruleExpenseType: '経費種別を選択してください',
-    ruleAmount: '金額を入力してください',
-    types: {
-      travel: '出張',
-      transport: '交通',
-      meal: '飲食',
-      office: '事務用品',
-      entertain: '交際',
-      telecom: '通信',
-      other: 'その他'
-    }
-  },
-  paymentRequest: {
-    paymentType: '支払種別',
-    requestNo: '申請番号',
-    payeeName: '支払先',
-    payeeBank: '銀行名',
-    payeeAccount: '口座番号',
-    amount: '金額',
-    description: '摘要',
-    titleCreate: '支払申請を新規',
-    titleEdit: '支払申請を編集',
-    placeholderPayee: '支払先名を入力',
-    placeholderBank: '銀行名を入力',
-    placeholderAccount: '口座番号を入力',
-    placeholderDesc: '摘要を入力',
-    rulePaymentType: '支払種別を選択してください',
-    rulePayee: '支払先を入力してください',
-    ruleAmount: '金額を入力してください',
-    types: {
-      purchase: '仕入',
-      service: 'サービス料',
-      rent: '家賃',
-      other: 'その他'
-    }
+  status: {
+    draft: '下書き',
+    wait: '待機',
+    running: '承認中',
+    approve: '承認済',
+    reject: '却下',
+    cancel: '取消',
+    approving: '承認処理中'
   },
   asset: {
     assetName: '資産名',
@@ -426,6 +459,72 @@ export const systemOaJa = {
       license: '許認可',
       gsp: 'GSP',
       registration: '登録証',
+      other: 'その他'
+    }
+  },
+  expense: {
+    expenseNo: '精算番号',
+    expenseType: '精算種別',
+    totalAmount: '合計金額',
+    amount: '金額',
+    expenseDate: '発生日',
+    description: '内容',
+    remark: '備考',
+    items: '明細',
+    addLine: '明細を追加',
+    colDate: '発生日',
+    colCategory: '費目',
+    placeholderCategory: '例：交通費',
+    titleCreate: '経費精算を新規',
+    titleEdit: '経費精算を編集',
+    selectDate: '日付を選択',
+    placeholderDesc: '内容を入力',
+    placeholderRemark: '任意',
+    ruleExpenseType: '種別を選択してください',
+    ruleAmount: '金額を入力してください',
+    ruleDate: '日付を選択してください',
+    ruleDesc: '内容を入力してください',
+    ruleItems: '明細を1行以上追加してください',
+    ruleItemFields: '各行の日付・費目・金額を入力してください',
+    types: {
+      travel: '旅費',
+      traffic: '交通費',
+      meal: '飲食',
+      officeSupply: '事務用品',
+      entertain: '交際費',
+      comm: '通信費',
+      other: 'その他'
+    }
+  },
+  payment: {
+    requestNo: '申請番号',
+    paymentType: '支払種別',
+    payeeName: '受取人名',
+    payeeBank: '受取銀行',
+    payeeAccount: '口座番号',
+    amount: '金額（元）',
+    contractNo: '関連契約番号',
+    expectedDate: '希望支払日',
+    invoiceReceived: '請求書受領済',
+    description: '支払事由',
+    remark: '備考',
+    titleCreate: '支払申請を新規',
+    titleEdit: '支払申請を編集',
+    selectDate: '日付を選択',
+    placeholderPayee: '受取人名を入力',
+    placeholderBank: '銀行名を入力',
+    placeholderAccount: '口座番号を入力',
+    placeholderContract: '契約番号を入力',
+    placeholderDesc: '支払事由を入力',
+    placeholderRemark: '任意',
+    rulePaymentType: '種別を選択してください',
+    rulePayee: '受取人名を入力してください',
+    ruleAmount: '金額を入力してください',
+    ruleDesc: '支払事由を入力してください',
+    types: {
+      goods: '商品代金',
+      fee: '費用',
+      project: '工事代金',
       other: 'その他'
     }
   }

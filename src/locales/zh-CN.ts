@@ -2911,7 +2911,7 @@ export default {
       infra: '基础设施',
       bpm: '工作流',
       pay: '支付管理',
-      hrRoot: '人力资源',
+      hrRoot: 'SHR',
       crmRoot: 'CRM',
       erpRoot: 'ERP',
       aiRoot: 'AI 应用',
@@ -2967,10 +2967,10 @@ export default {
       bpmProcessMy: '我的流程',
       bpmTaskTodo: '待办任务',
       bpmTaskDone: '已办任务',
-      reportManager: '报表管理',
-      reportTemplate: '报表模板',
-      reportList: '报表列表',
-      reportStatistics: '报表统计',
+      reportManager: '汇报管理',
+      reportTemplate: '汇报模板',
+      reportList: '汇报列表',
+      reportStatistics: '汇报统计',
       dataeaseRoot: '数据分析',
       dataScreen: '数据大屏',
       dataScreenGmBoard: '总经理驾驶舱',
@@ -3974,7 +3974,7 @@ export default {
       oaAdmin: {
         title: 'OA行政审批流程初始化',
         description:
-          '一键创建「OA行政审批」分类、流程表单（付款申请/用印申请）及对应流程模型，并发布。执行前请确认当前环境可访问 BPM 接口。',
+          '一键创建「OA行政审批」分类、流程表单（费用报销/付款申请/用印申请）及对应流程模型，并发布。执行前请确认当前环境可访问 BPM 接口。',
         initButton: '一键初始化OA行政流程',
         success: 'OA行政流程初始化完成'
       },

@@ -308,11 +308,25 @@ const handlePrint = async () => {
 const activeTab = ref('form')
 
 /** 初始化 */
-const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表
+const userOptions = ref<UserApi.UserVO[]>([]) // 用户列表（接口单页 pageSize 上限 100，分页合并）
+const loadUserOptions = async () => {
+  const pageSize = 100
+  const maxUsers = 500
+  const list: UserApi.UserVO[] = []
+  for (let pageNo = 1; list.length < maxUsers; pageNo++) {
+    const res = await UserApi.getUserPage({ pageNo, pageSize })
+    const batch = res.list || []
+    list.push(...batch)
+    if (batch.length < pageSize) {
+      break
+    }
+  }
+  userOptions.value = list
+}
+
 onMounted(async () => {
   getDetail()
-  const res = await UserApi.getUserPage({ pageNo: 1, pageSize: 500 })
-  userOptions.value = res.list || []
+  await loadUserOptions()
 })
 </script>
 

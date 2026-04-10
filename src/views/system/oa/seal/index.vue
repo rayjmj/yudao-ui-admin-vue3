@@ -14,7 +14,7 @@
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('systemOa.common.search') }}</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />{{ t('systemOa.common.reset') }}</el-button>
-        <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['system:oa-seal:create']">
+        <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['bpm:oa-seal:create']">
           <Icon icon="ep:plus" class="mr-5px" />{{ t('systemOa.common.add') }}
         </el-button>
       </el-form-item>
@@ -45,15 +45,15 @@
           <el-button
 link type="warning" @click="handleSubmit(scope.row.id)"
             v-if="scope.row.status === 0 || scope.row.status === 2"
-            v-hasPermi="['system:oa-seal:update']">{{ t('systemOa.common.submitApproval') }}</el-button>
+            v-hasPermi="['bpm:oa-seal:update']">{{ t('systemOa.common.submitApproval') }}</el-button>
           <el-button
 link type="primary" @click="openForm('update', scope.row.id)"
             v-if="scope.row.status === 0 || scope.row.status === 2"
-            v-hasPermi="['system:oa-seal:update']">{{ t('systemOa.common.edit') }}</el-button>
+            v-hasPermi="['bpm:oa-seal:update']">{{ t('systemOa.common.edit') }}</el-button>
           <el-button
 link type="danger" @click="handleDelete(scope.row.id)"
             v-if="scope.row.status === 0"
-            v-hasPermi="['system:oa-seal:delete']">{{ t('systemOa.common.delete') }}</el-button>
+            v-hasPermi="['bpm:oa-seal:delete']">{{ t('systemOa.common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>

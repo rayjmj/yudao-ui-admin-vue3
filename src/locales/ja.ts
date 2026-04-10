@@ -883,7 +883,7 @@ export default {
       infra: 'インフラ',
       bpm: 'ワークフロー',
       pay: '支払い',
-      hrRoot: '人事',
+      hrRoot: 'SHR',
       crmRoot: 'CRM',
       erpRoot: 'ERP',
       aiRoot: 'AIアプリ',
@@ -939,10 +939,10 @@ export default {
       bpmProcessMy: 'マイプロセス',
       bpmTaskTodo: '未処理',
       bpmTaskDone: '処理済み',
-      reportManager: 'レポート',
-      reportTemplate: 'テンプレ',
-      reportList: 'レポート一覧',
-      reportStatistics: 'レポート統計',
+      reportManager: '報告管理',
+      reportTemplate: '報告テンプレート',
+      reportList: '報告一覧',
+      reportStatistics: '報告統計',
       dataeaseRoot: 'データ分析',
       dataScreen: 'スクリーン',
       dataScreenGmBoard: 'GMダッシュ',
@@ -1946,7 +1946,7 @@ export default {
       oaAdmin: {
         title: 'OA行政承認フローの初期化',
         description:
-          '「OA行政承認」カテゴリ、フォーム（支払申請／押印申請）および対応する BPMN モデルを作成し公開します。BPM API に接続できることを確認してください。',
+          '「OA行政承認」カテゴリ、フォーム（経費精算／支払申請／押印申請）および対応する BPMN モデルを作成し公開します。BPM API に接続できることを確認してください。',
         initButton: 'OA行政フローを初期化',
         success: 'OA行政フローの初期化が完了しました'
       },

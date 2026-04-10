@@ -23,7 +23,7 @@
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
-        <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['crm:dealer-project-filing:create']">
+        <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['crm:dealer-filing:create']">
           <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
       </el-form-item>
@@ -51,10 +51,10 @@
           <el-button link type="warning" @click="handleSubmit(scope.row.id)"
             v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('crm.ui.compliance.adverseEvent.list.lblbe0724') }}</el-button>
           <el-button link type="primary" @click="openForm('update', scope.row.id)"
-            v-hasPermi="['crm:dealer-project-filing:update']"
+            v-hasPermi="['crm:dealer-filing:update']"
             v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)"
-            v-hasPermi="['crm:dealer-project-filing:delete']"
+            v-hasPermi="['crm:dealer-filing:delete']"
             v-if="scope.row.status === 0">{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>

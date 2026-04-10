@@ -1,20 +1,15 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" :inline="true" label-width="68px">
-      <el-form-item :label="t('systemOa.expense.expenseType')" prop="expenseType">
-        <el-select v-model="queryParams.expenseType" :placeholder="t('systemOa.common.pleaseSelect')" clearable class="!w-200px">
-          <el-option v-for="opt in expenseTypeOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
-        </el-select>
-      </el-form-item>
       <el-form-item :label="t('systemOa.common.status')" prop="status">
         <el-select v-model="queryParams.status" :placeholder="t('systemOa.common.pleaseSelect')" clearable class="!w-200px">
-          <el-option v-for="opt in workflowStatusOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
+          <el-option v-for="opt in statusOptions" :key="String(opt.value)" :label="opt.label" :value="opt.value" />
         </el-select>
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('systemOa.common.search') }}</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />{{ t('systemOa.common.reset') }}</el-button>
-        <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['system:oa-expense:create']">
+        <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['bpm:oa-expense:create']">
           <Icon icon="ep:plus" class="mr-5px" />{{ t('systemOa.common.add') }}
         </el-button>
       </el-form-item>
@@ -22,39 +17,47 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column label="ID" align="center" prop="id" width="60" />
-      <el-table-column :label="t('systemOa.expense.expenseNo')" align="center" prop="expenseNo" width="140" />
-      <el-table-column :label="t('systemOa.expense.expenseType')" align="center" prop="expenseType" width="100">
+      <el-table-column label="ID" align="center" prop="id" width="70" />
+      <el-table-column :label="t('systemOa.expense.expenseNo')" align="center" prop="expenseNo" min-width="140" show-overflow-tooltip />
+      <el-table-column :label="t('systemOa.expense.expenseType')" align="center" prop="expenseType" width="110">
         <template #default="{ row }">
           {{ expenseTypeText(row.expenseType) }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('systemOa.expense.amount')" align="center" prop="totalAmount" width="120" />
-      <el-table-column :label="t('systemOa.expense.reason')" align="center" prop="description" show-overflow-tooltip />
-      <el-table-column :label="t('systemOa.common.status')" align="center" prop="status" width="80">
+      <el-table-column :label="t('systemOa.expense.totalAmount')" align="center" prop="totalAmount" width="120" />
+      <el-table-column :label="t('systemOa.expense.description')" align="center" prop="description" show-overflow-tooltip min-width="160" />
+      <el-table-column :label="t('systemOa.common.status')" align="center" prop="status" width="100">
         <template #default="{ row }">
-          <el-tag v-if="row.status === 0" type="info">{{ t('systemOa.common.draft') }}</el-tag>
-          <el-tag v-else-if="row.status === 1" type="warning">{{ t('systemOa.common.approving') }}</el-tag>
-          <el-tag v-else-if="row.status === 2" type="success">{{ t('systemOa.common.approved') }}</el-tag>
-          <el-tag v-else-if="row.status === 3" type="danger">{{ t('systemOa.common.rejected') }}</el-tag>
-          <el-tag v-else-if="row.status === 4">{{ t('systemOa.common.paid') }}</el-tag>
+          <el-tag :type="statusTagType(row.status)">{{ statusText(row.status) }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('systemOa.common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="180" />
-      <el-table-column :label="t('systemOa.common.action')" align="center" width="150" fixed="right">
+      <el-table-column :label="t('systemOa.common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" width="170" />
+      <el-table-column :label="t('systemOa.common.action')" align="center" width="200" fixed="right">
         <template #default="scope">
           <el-button
-link type="warning" @click="handleSubmit(scope.row.id)"
-            v-if="scope.row.status === 0 || scope.row.status === 3"
-            v-hasPermi="['system:oa-expense:update']">{{ t('systemOa.common.submitApproval') }}</el-button>
+            link
+            type="warning"
+            @click="handleSubmit(scope.row.id)"
+            v-if="canSubmit(scope.row.status)"
+            v-hasPermi="['bpm:oa-expense:create']"
+            >{{ t('systemOa.common.submitApproval') }}</el-button
+          >
           <el-button
-link type="primary" @click="openForm('update', scope.row.id)"
-            v-if="scope.row.status === 0 || scope.row.status === 3"
-            v-hasPermi="['system:oa-expense:update']">{{ t('systemOa.common.edit') }}</el-button>
+            link
+            type="primary"
+            @click="openForm('update', scope.row.id)"
+            v-if="canEdit(scope.row.status)"
+            v-hasPermi="['bpm:oa-expense:update']"
+            >{{ t('systemOa.common.edit') }}</el-button
+          >
           <el-button
-link type="danger" @click="handleDelete(scope.row.id)"
-            v-if="scope.row.status === 0"
-            v-hasPermi="['system:oa-expense:delete']">{{ t('systemOa.common.delete') }}</el-button>
+            link
+            type="danger"
+            @click="handleDelete(scope.row.id)"
+            v-if="canDelete(scope.row.status)"
+            v-hasPermi="['bpm:oa-expense:delete']"
+            >{{ t('systemOa.common.delete') }}</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
@@ -65,7 +68,7 @@ link type="danger" @click="handleDelete(scope.row.id)"
 
 <script setup lang="ts">
 import { dateFormatter } from '@/utils/formatTime'
-import { ExpenseApi, ExpenseVO } from '@/api/system/oa/expense'
+import { ExpenseReimbursementApi, BpmOaExpenseVO } from '@/api/system/oa/expense'
 import ExpenseForm from './ExpenseForm.vue'
 
 defineOptions({ name: 'SystemOaExpense' })
@@ -73,36 +76,109 @@ const message = useMessage()
 const { t } = useI18n()
 const loading = ref(true)
 const total = ref(0)
-const list = ref<ExpenseVO[]>([])
-const queryParams = reactive({ pageNo: 1, pageSize: 10, expenseType: undefined, status: undefined })
+const list = ref<BpmOaExpenseVO[]>([])
+const queryParams = reactive<{ pageNo: number; pageSize: number; status?: number }>({
+  pageNo: 1,
+  pageSize: 10,
+  status: undefined
+})
 
-const expenseTypeKeys = ['', 'travel', 'transport', 'meal', 'office', 'entertain', 'telecom', 'other'] as const
+/** 与 BpmTaskStatusEnum 一致：草稿 NOT_START=-1，RUNNING=1，APPROVE=2，REJECT=3 */
+const STATUS_DRAFT = -1
+const STATUS_RUNNING = 1
+const STATUS_APPROVE = 2
+const STATUS_REJECT = 3
+const STATUS_CANCEL = 4
+
+const expenseTypeKeys = [
+  '',
+  'travel',
+  'traffic',
+  'meal',
+  'officeSupply',
+  'entertain',
+  'comm',
+  'other'
+] as const
 const expenseTypeText = (type: number) => {
   const key = expenseTypeKeys[type]
   return key ? t(`systemOa.expense.types.${key}`) : ''
 }
 
-const expenseTypeOptions = computed(() =>
-  expenseTypeKeys.slice(1).map((key, i) => ({
-    value: i + 1,
-    label: t(`systemOa.expense.types.${key}`)
-  }))
-)
-
-const workflowStatusOptions = computed(() => [
-  { value: 0, label: t('systemOa.common.draft') },
-  { value: 1, label: t('systemOa.common.approving') },
-  { value: 2, label: t('systemOa.common.approved') },
-  { value: 3, label: t('systemOa.common.rejected') },
-  { value: 4, label: t('systemOa.common.paid') }
+const statusOptions = computed(() => [
+  { value: STATUS_DRAFT, label: t('systemOa.status.draft') },
+  { value: STATUS_RUNNING, label: t('systemOa.status.running') },
+  { value: STATUS_APPROVE, label: t('systemOa.status.approve') },
+  { value: STATUS_REJECT, label: t('systemOa.status.reject') },
+  { value: STATUS_CANCEL, label: t('systemOa.status.cancel') }
 ])
 
-const getList = async () => { loading.value = true; try { const data = await ExpenseApi.getPage(queryParams); list.value = data.list; total.value = data.total } catch {} finally { loading.value = false } }
-const handleQuery = () => { queryParams.pageNo = 1; getList() }
-const resetQuery = () => { queryParams.expenseType = undefined; queryParams.status = undefined; handleQuery() }
+const statusText = (s: number | undefined) => {
+  if (s === STATUS_DRAFT) return t('systemOa.status.draft')
+  if (s === STATUS_RUNNING) return t('systemOa.status.running')
+  if (s === STATUS_APPROVE) return t('systemOa.status.approve')
+  if (s === STATUS_REJECT) return t('systemOa.status.reject')
+  if (s === STATUS_CANCEL) return t('systemOa.status.cancel')
+  if (s === 0) return t('systemOa.status.wait') // WAIT
+  if (s === 7) return t('systemOa.status.approving')
+  return String(s ?? '')
+}
+
+const statusTagType = (s: number | undefined) => {
+  if (s === STATUS_DRAFT) return 'info'
+  if (s === STATUS_RUNNING) return 'warning'
+  if (s === STATUS_APPROVE) return 'success'
+  if (s === STATUS_REJECT) return 'danger'
+  return ''
+}
+
+const canEdit = (s: number | undefined) => s === STATUS_DRAFT || s === STATUS_REJECT
+const canSubmit = (s: number | undefined) => canEdit(s)
+const canDelete = (s: number | undefined) => s === STATUS_DRAFT
+
+const getList = async () => {
+  loading.value = true
+  try {
+    const data = await ExpenseReimbursementApi.getPage(queryParams)
+    list.value = data.list
+    total.value = data.total
+  } catch {
+    /* empty */
+  } finally {
+    loading.value = false
+  }
+}
+const handleQuery = () => {
+  queryParams.pageNo = 1
+  getList()
+}
+const resetQuery = () => {
+  queryParams.status = undefined
+  handleQuery()
+}
 const formRef = ref()
-const openForm = (type: string, id?: number) => { formRef.value.open(type, id) }
-const handleDelete = async (id: number) => { try { await message.delConfirm(); await ExpenseApi.delete(id); message.success(t('common.delSuccess')); await getList() } catch {} }
-const handleSubmit = async (id: number) => { try { await message.confirm(t('systemOa.common.confirmSubmitApproval')); await ExpenseApi.submit(id); message.success(t('systemOa.common.submitSuccess')); await getList() } catch {} }
+const openForm = (type: string, id?: number) => {
+  formRef.value.open(type, id)
+}
+const handleDelete = async (id: number) => {
+  try {
+    await message.delConfirm()
+    await ExpenseReimbursementApi.delete(id)
+    message.success(t('common.delSuccess'))
+    await getList()
+  } catch {
+    /* empty */
+  }
+}
+const handleSubmit = async (id: number) => {
+  try {
+    await message.confirm(t('systemOa.common.confirmSubmitApproval'))
+    await ExpenseReimbursementApi.submit(id)
+    message.success(t('systemOa.common.submitSuccess'))
+    await getList()
+  } catch {
+    /* empty */
+  }
+}
 onMounted(() => getList())
 </script>
