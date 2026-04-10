@@ -31,7 +31,7 @@
           @click="handleSelectAllFiles"
         >
           <Icon icon="ep:files" class="item-icon" />
-          <span>全部文件</span>
+          <span>{{ t('cloud.nav.allFiles') }}</span>
         </div>
         <!-- 文件夹树 -->
         <CloudFolderTree

@@ -4,7 +4,7 @@
       <el-breadcrumb-item @click="handleClick(null)">
         <span class="breadcrumb-item" :class="{ clickable: path.length > 0 }">
           <Icon :icon="rootIcon" class="root-icon" />
-          {{ rootLabel }}
+          {{ displayRootLabel }}
         </span>
       </el-breadcrumb-item>
       <el-breadcrumb-item
@@ -35,13 +35,16 @@ const props = withDefaults(
   defineProps<{
     path: CloudFolderVO[]
     spaceType?: number
+    /** 不传则使用「全部文件」多语言（cloud.breadcrumb.allFiles） */
     rootLabel?: string
   }>(),
   {
     spaceType: SPACE_TYPE.PERSONAL,
-    rootLabel: '全部文件'
+    rootLabel: undefined
   }
 )
+
+const displayRootLabel = computed(() => props.rootLabel ?? t('cloud.breadcrumb.allFiles'))
 
 const emit = defineEmits<{
   (e: 'navigate', folder: CloudFolderVO | null): void
