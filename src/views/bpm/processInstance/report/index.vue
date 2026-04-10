@@ -19,19 +19,19 @@
           :label-formatter="(u) => `${u.nickname}（${u.username}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p323a83058b')" prop="name">
+      <el-form-item :label="t('bpm.processInstance.processName')" prop="name">
         <el-input
           v-model="queryParams.name"
-          :placeholder="t('pageLabels.pe9399a1359')"
+          :placeholder="t('bpm.processInstance.namePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p3416ba2b4e')" prop="status">
+      <el-form-item :label="t('bpm.processInstance.statusLabel')" prop="status">
         <el-select
           v-model="queryParams.status"
-          :placeholder="t('pageLabels.p64c1d7f9e0')"
+          :placeholder="t('bpm.processInstance.statusPlaceholder')"
           clearable
           class="!w-240px"
         >
@@ -90,9 +90,9 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" border :data="list">
-      <el-table-column :label="t('pageLabels.p323a83058b')" align="center" prop="name" fixed="left" width="200" />
+      <el-table-column :label="t('bpm.processInstance.processName')" align="center" prop="name" fixed="left" width="200" />
       <el-table-column :label="t('pageLabels.p340010f738')" align="center" prop="startUser.nickname" width="120" />
-      <el-table-column :label="t('pageLabels.p3416ba2b4e')" prop="status" width="120">
+      <el-table-column :label="t('bpm.processInstance.statusLabel')" prop="status" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS" :value="scope.row.status" />
         </template>

@@ -311,7 +311,7 @@ const submitForm = async () => {
       name: instanceName
     })
     // 提示
-    message.success('发起流程成功')
+    message.success('发起申请成功')
     // 跳转回去
     delView(unref(currentRoute))
     await push({

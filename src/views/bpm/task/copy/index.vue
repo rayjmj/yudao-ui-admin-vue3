@@ -3,13 +3,13 @@
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form ref="queryFormRef" :inline="true" class="-mb-15px" label-width="68px">
-      <el-form-item :label="t('pageLabels.p323a83058b')" prop="name">
+      <el-form-item :label="t('bpm.processInstance.processName')" prop="name">
         <el-input
           v-model="queryParams.processInstanceName"
           @keyup.enter="handleQuery"
           class="!w-240px"
           clearable
-          :placeholder="t('pageLabels.pe9399a1359')"
+          :placeholder="t('bpm.processInstance.namePlaceholder')"
         />
       </el-form-item>
       <el-form-item :label="t('pageLabels.pe3b3387407')" prop="createTime">

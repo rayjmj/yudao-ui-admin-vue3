@@ -4,7 +4,7 @@
     <el-input
       v-model="searchName"
       class="!w-50% mb-15px"
-      :placeholder="t('pageLabels.pe9399a1359')"
+      :placeholder="t('bpm.processInstance.namePlaceholder')"
       clearable
       @input="handleQuery"
       @clear="handleQuery"
@@ -129,14 +129,14 @@ const getList = async () => {
     if (processInstanceId?.length > 0) {
       const processInstance = await ProcessInstanceApi.getProcessInstance(processInstanceId)
       if (!processInstance) {
-        message.error('重新发起流程失败，原因：流程实例不存在')
+        message.error('重新发起申请失败，原因：流程实例不存在')
         return
       }
       const processDefinition = processDefinitionList.value.find(
         (item: any) => item.key == processInstance.processDefinition?.key
       )
       if (!processDefinition) {
-        message.error('重新发起流程失败，原因：流程定义不存在')
+        message.error('重新发起申请失败，原因：流程定义不存在')
         return
       }
       await handleSelect(processDefinition, processInstance.formVariables)
