@@ -55,10 +55,12 @@ const toDocument = () => {
 </script>
 
 <template>
-  <ElDropdown class="custom-hover" :class="prefixCls" trigger="click">
-    <div class="flex items-center">
-      <ElAvatar :src="avatar" alt="" class="w-[calc(var(--logo-height)-25px)] rounded-[50%]" />
-      <span class="pl-[5px] text-14px text-[var(--top-header-text-color)] <lg:hidden">
+  <ElDropdown class="app-user-info-trigger" :class="prefixCls" trigger="click">
+    <div class="flex max-w-[200px] items-center gap-8px">
+      <ElAvatar :src="avatar" alt="" class="user-info-avatar rounded-[50%]" />
+      <span
+        class="user-info-name truncate text-[13px] text-[var(--top-header-text-color)] font-semibold tracking-tight <lg:hidden"
+      >
         {{ userName }}
       </span>
     </div>
@@ -90,6 +92,46 @@ const toDocument = () => {
 </template>
 
 <style scoped lang="scss">
+.app-user-info-trigger {
+  margin: 0;
+  padding: 3px 12px 3px 5px;
+  cursor: pointer;
+  border-radius: 999px;
+  outline: none;
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover {
+    background-color: rgba(15, 23, 42, 0.06);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--el-color-primary) 40%, transparent);
+  }
+}
+
+.user-info-avatar {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fff;
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+html.dark .app-user-info-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .user-info-avatar {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
 .fade-bottom-enter-active,
 .fade-bottom-leave-active {
   transition:

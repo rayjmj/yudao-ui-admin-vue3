@@ -98,7 +98,7 @@
       <el-tab-pane :label="t('crm.customer.tab.participate')" name="2" />
       <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
-    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true" table-layout="auto">
+    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <el-table-column
         align="center"
         fixed="left"

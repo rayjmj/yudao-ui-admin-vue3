@@ -48,37 +48,44 @@ export default defineComponent({
         id={`${variables.namespace}-tool-header`}
         class={[
           prefixCls,
-          'h-[var(--top-tool-height)] relative px-[var(--top-tool-p-x)] flex items-center justify-between',
-          'dark:bg-[var(--el-bg-color)]'
+          'tool-header__root h-[var(--top-tool-height)] relative flex items-center justify-between',
+          'app-tool-header-surface'
         ]}
       >
         {layout.value !== 'top' ? (
-          <div class="h-full flex items-center">
+          <div class="tool-header__left flex h-full min-w-0 flex-1 items-center gap-12px">
             {hamburger.value && layout.value !== 'cutMenu' ? (
               <Collapse class="custom-hover" color="var(--top-header-text-color)"></Collapse>
             ) : undefined}
-            {breadcrumb.value ? <Breadcrumb class="lt-md:hidden"></Breadcrumb> : undefined}
+            {breadcrumb.value ? <Breadcrumb class="min-w-0 lt-md:hidden"></Breadcrumb> : undefined}
           </div>
         ) : undefined}
-        <div class="h-full flex items-center">
-          {hasTenantVisitPermission.value ? <TenantVisit /> : undefined}
-          {screenfull.value ? (
-            <div class="header-icon-wrap custom-hover">
-              <Screenfull color="var(--top-header-text-color)"></Screenfull>
+        <div class="tool-header__right flex h-full flex-shrink-0 items-center">
+          {hasTenantVisitPermission.value ? (
+            <div class="tool-header__tenant mr-8px flex-shrink-0">
+              <TenantVisit />
             </div>
           ) : undefined}
-          {locale.value ? (
-            <div class="header-icon-wrap custom-hover">
-              <LocaleDropdown color="var(--top-header-text-color)"></LocaleDropdown>
-            </div>
-          ) : undefined}
-          {message.value ? (
-            <div class="header-icon-wrap custom-hover">
-              <Message color="var(--top-header-text-color)"></Message>
-            </div>
-          ) : undefined}
-          <div class="header-icon-wrap user-info-wrap">
-            <UserInfo></UserInfo>
+          <div class="tool-header__actions">
+            {screenfull.value ? (
+              <div class="tool-header__icon-btn custom-hover">
+                <Screenfull color="var(--top-header-text-color)"></Screenfull>
+              </div>
+            ) : undefined}
+            {locale.value ? (
+              <div class="tool-header__icon-btn custom-hover">
+                <LocaleDropdown color="var(--top-header-text-color)"></LocaleDropdown>
+              </div>
+            ) : undefined}
+            {message.value ? (
+              <div class="tool-header__icon-btn custom-hover">
+                <Message color="var(--top-header-text-color)"></Message>
+              </div>
+            ) : undefined}
+            {screenfull.value || locale.value || message.value ? (
+              <span class="tool-header__actions-divider" aria-hidden="true" />
+            ) : undefined}
+            <UserInfo class="tool-header__user-slot"></UserInfo>
           </div>
         </div>
       </div>
@@ -93,16 +100,96 @@ $prefix-cls: #{$namespace}-tool-header;
 .#{$prefix-cls} {
   transition: left var(--transition-time-02);
 
-  .header-icon-wrap {
+  &.tool-header__root {
+    padding-right: var(--top-tool-pad-x, 18px);
+    padding-left: var(--top-tool-pad-x, 14px);
+  }
+
+  /* 清晰实心渐变 + 轻阴影：不用 backdrop-filter，避免整片发糊、发虚 */
+  &.app-tool-header-surface {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--top-header-bg-color) 100%, #ffffff) 0%,
+      color-mix(in srgb, var(--top-header-bg-color) 94%, #e8eef5) 100%
+    );
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 4px 18px -8px rgba(15, 23, 42, 0.08);
+
+    &::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(15, 23, 42, 0.09) 50%,
+        transparent 100%
+      );
+      content: '';
+    }
+  }
+
+  /* 右侧与顶栏一体：无二次「盒子」，仅用分隔线区分 */
+  .tool-header__actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .tool-header__actions-divider {
+    flex-shrink: 0;
+    width: 1px;
+    height: 22px;
+    margin: 0 10px 0 12px;
+    border-radius: 1px;
+    background: rgba(15, 23, 42, 0.1);
+  }
+
+  .tool-header__icon-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: var(--top-tool-height);
-    padding: 0 10px;
   }
 
-  .user-info-wrap {
-    padding-right: 0;
+  :deep(.tool-header__actions .custom-hover) {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 11px;
+    margin: 0;
+    border-radius: 9px;
   }
+
+  :deep(.tool-header__user-slot) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+html.dark .#{$prefix-cls}.app-tool-header-surface {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--el-bg-color) 100%, #1e293b) 0%,
+    color-mix(in srgb, var(--el-bg-color) 92%, #0f172a) 100%
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 4px 20px -8px rgba(0, 0, 0, 0.4);
+
+  &::after {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      transparent 100%
+    );
+  }
+}
+
+html.dark .#{$prefix-cls} .tool-header__actions-divider {
+  background: rgba(255, 255, 255, 0.14);
 }
 </style>

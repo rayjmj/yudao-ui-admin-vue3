@@ -51,7 +51,7 @@
       <el-tab-pane :label="t('crm.customer.tab.participate')" name="2" />
       <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
-    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true" table-layout="auto">
+    <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
       <el-table-column
         align="center"
         fixed="left"
@@ -137,14 +137,18 @@
         fixed="right"
         :label="t('crm.business.statusTypeName')"
         prop="statusTypeName"
-        width="140" />
+        min-width="140"
+        show-overflow-tooltip
+      />
       <el-table-column
         align="center"
         fixed="right"
         :label="t('crm.business.statusName')"
         prop="statusName"
-        width="120" />
-      <el-table-column align="center" fixed="right" :label="t('common.operate')" min-width="130px">
+        min-width="120"
+        show-overflow-tooltip
+      />
+      <el-table-column align="center" fixed="right" :label="t('common.operate')" min-width="140">
         <template #default="scope">
           <el-button
             v-hasPermi="['crm:business:update']"

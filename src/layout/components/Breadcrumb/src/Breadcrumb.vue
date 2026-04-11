@@ -133,11 +133,19 @@ export default defineComponent({
 $prefix-cls: #{$elNamespace}-breadcrumb;
 
 .#{$prefix-cls} {
+  :deep(.#{$prefix-cls}__separator) {
+    margin: 0 6px;
+    font-weight: 300;
+    color: var(--el-text-color-placeholder);
+    opacity: 0.55;
+  }
+
   :deep(.#{$prefix-cls}__item) {
     display: flex;
     .#{$prefix-cls}__inner {
       display: flex;
       align-items: center;
+      font-size: 13px;
       color: var(--top-header-text-color);
 
       &:hover {
@@ -148,6 +156,7 @@ $prefix-cls: #{$elNamespace}-breadcrumb;
 
   :deep(.#{$prefix-cls}__item):not(:last-child) {
     .#{$prefix-cls}__inner {
+      font-weight: 500;
       color: var(--top-header-text-color);
 
       &:hover {
@@ -156,15 +165,45 @@ $prefix-cls: #{$elNamespace}-breadcrumb;
     }
   }
 
+  /* 当前页：中性浅灰底，不偏蓝、不抢主内容 */
   :deep(.#{$prefix-cls}__item):last-child {
     .#{$prefix-cls}__inner {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      color: var(--el-text-color-placeholder);
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--el-text-color-primary) !important;
+      background: var(--el-fill-color-light, #ebedf0);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 8px;
+      box-shadow: none;
+      transition:
+        color 0.15s ease,
+        background-color 0.15s ease,
+        border-color 0.15s ease;
 
       &:hover {
-        color: var(--el-text-color-placeholder);
+        color: var(--el-text-color-primary) !important;
+        background: var(--el-fill-color, #e4e7ed);
+        border-color: rgba(15, 23, 42, 0.09);
       }
+    }
+  }
+}
+
+html.dark .#{$prefix-cls} {
+  :deep(.#{$prefix-cls}__item):last-child .#{$prefix-cls}__inner {
+    color: rgba(248, 250, 252, 0.92) !important;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+
+    &:hover {
+      color: rgba(248, 250, 252, 0.95) !important;
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.12);
     }
   }
 }

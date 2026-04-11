@@ -89,37 +89,66 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column :label="t('infra.apiAccessLog.logId')" align="center" prop="id" width="100" fix="right" />
-      <el-table-column :label="t('infra.apiAccessLog.userId')" align="center" prop="userId" />
-      <el-table-column :label="t('infra.apiAccessLog.userType')" align="center" prop="userType">
+      <el-table-column :label="t('infra.apiAccessLog.logId')" align="center" prop="id" min-width="100" />
+      <el-table-column :label="t('infra.apiAccessLog.userId')" align="center" prop="userId" min-width="108" />
+      <el-table-column :label="t('infra.apiAccessLog.userType')" align="center" prop="userType" min-width="108">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.USER_TYPE" :value="scope.row.userType" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('infra.apiAccessLog.applicationName')" align="center" prop="applicationName" width="150" />
-      <el-table-column :label="t('infra.apiAccessLog.requestMethod')" align="center" prop="requestMethod" width="80" />
-      <el-table-column :label="t('infra.apiAccessLog.requestUrl')" align="center" prop="requestUrl" width="500" />
-      <el-table-column :label="t('infra.apiAccessLog.requestTime')" align="center" prop="beginTime" width="180">
+      <el-table-column
+        :label="t('infra.apiAccessLog.applicationName')"
+        align="center"
+        prop="applicationName"
+        min-width="120"
+        show-overflow-tooltip
+      />
+      <el-table-column
+        :label="t('infra.apiAccessLog.requestMethod')"
+        align="center"
+        prop="requestMethod"
+        min-width="88"
+      />
+      <el-table-column
+        :label="t('infra.apiAccessLog.requestUrl')"
+        align="center"
+        prop="requestUrl"
+        min-width="220"
+        show-overflow-tooltip
+      />
+      <el-table-column :label="t('infra.apiAccessLog.requestTime')" align="center" prop="beginTime" min-width="168">
         <template #default="scope">
           <span>{{ formatDate(scope.row.beginTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('infra.apiAccessLog.duration')" align="center" prop="duration" width="180">
+      <el-table-column :label="t('infra.apiAccessLog.duration')" align="center" prop="duration" min-width="112">
         <template #default="scope"> {{ scope.row.duration }} ms </template>
       </el-table-column>
-      <el-table-column :label="t('infra.apiAccessLog.result')" align="center" prop="status">
+      <el-table-column :label="t('infra.apiAccessLog.result')" align="center" prop="status" min-width="140">
         <template #default="scope">
           {{ scope.row.resultCode === 0 ? t('infra.apiAccessLog.success') : t('infra.apiAccessLog.fail') + ' (' + scope.row.resultMsg + ')' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('infra.apiAccessLog.operateModule')" align="center" prop="operateModule" width="180" />
-      <el-table-column :label="t('infra.apiAccessLog.operateName')" align="center" prop="operateName" width="180" />
-      <el-table-column :label="t('infra.apiAccessLog.operateType')" align="center" prop="operateType">
+      <el-table-column
+        :label="t('infra.apiAccessLog.operateModule')"
+        align="center"
+        prop="operateModule"
+        min-width="128"
+        show-overflow-tooltip
+      />
+      <el-table-column
+        :label="t('infra.apiAccessLog.operateName')"
+        align="center"
+        prop="operateName"
+        min-width="128"
+        show-overflow-tooltip
+      />
+      <el-table-column :label="t('infra.apiAccessLog.operateType')" align="center" prop="operateType" min-width="112">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_OPERATE_TYPE" :value="scope.row.operateType" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" width="60">
+      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="104">
         <template #default="scope">
           <el-button
             link

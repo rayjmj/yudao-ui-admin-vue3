@@ -11,7 +11,7 @@ import { store } from '../index'
 const { wsCache } = useCache()
 
 /** bump 后会对「版本低于当前」的本地缓存侧栏色做一次迁移写入 */
-const SIDEBAR_THEME_REVISION = 2
+const SIDEBAR_THEME_REVISION = 4
 
 const SIDEBAR_MENU_DEFAULTS: Pick<
   ThemeTypes,

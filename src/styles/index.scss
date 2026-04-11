@@ -75,15 +75,96 @@
   }
 }
 
-/* 列表表头：单行 + 省略号（列宽不足时）；表体仍用列上 show-overflow-tooltip */
+/*
+ * 列表表头：主表区域允许换行，减轻窄列「…」
+ * 固定列（左/右）表头必须单行 + 省略：与主表头换行混用时，EP 固定列表头会叠字、穿透
+ */
 .el-table thead th.el-table__cell > .cell {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: visible;
+  line-height: 1.35;
+  white-space: normal;
+  word-break: break-word;
 }
 
-/* 卡片内容区直接包裹的表格默认拉满宽度，避免右侧大块留白（列请用 min-width 参与分配） */
-.el-card__body > .el-table {
+.el-table__fixed,
+.el-table__fixed-right {
+  .el-table__fixed-header-wrapper th.el-table__cell > .cell {
+    overflow: hidden !important;
+    line-height: 1.3;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* 固定列穿透：主表横向滚动时，下层文字会叠在固定区上，必须给 th/td 实底（与 EP 变量一致） */
+  .el-table__fixed-header-wrapper th.el-table__cell {
+    background-color: var(--el-table-header-bg-color, var(--el-fill-color-light)) !important;
+  }
+
+  .el-table__fixed-body-wrapper td.el-table__cell {
+    background-color: var(--el-table-tr-bg-color, var(--el-bg-color)) !important;
+  }
+
+  .el-table__fixed-body-wrapper tr.el-table__row--striped > td.el-table__cell {
+    background-color: var(--el-table-tr-striped-bg-color, var(--el-fill-color-lighter)) !important;
+  }
+
+  .el-table__fixed-body-wrapper tr.hover-row > td.el-table__cell {
+    background-color: var(--el-table-row-hover-bg-color, var(--el-fill-color-light)) !important;
+  }
+}
+
+/*
+ * EP 2.x 默认用 sticky 实现固定列，并写 background:inherit（从 tr 继承表体色），
+ * 表头固定列会变成「表体底」+ 透明感，横向滚动时与其它列表头叠字穿透。需按表头/表体显式铺色。
+ */
+.el-table thead th.el-table__cell.el-table-fixed-column--left,
+.el-table thead th.el-table__cell.el-table-fixed-column--right {
+  background-color: var(--el-table-header-bg-color, var(--el-fill-color-light)) !important;
+  /* 略高于普通表头单元格，避免横向滚动时非固定列表头从下层「叠上来」 */
+  z-index: calc(var(--el-table-index, 0) + 2) !important;
+}
+
+.el-table thead th.el-table__cell.el-table-fixed-column--left > .cell,
+.el-table thead th.el-table__cell.el-table-fixed-column--right > .cell {
+  overflow: hidden !important;
+  line-height: 1.3;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  text-overflow: ellipsis !important;
+}
+
+.el-table tbody td.el-table__cell.el-table-fixed-column--left,
+.el-table tbody td.el-table__cell.el-table-fixed-column--right {
+  background-color: var(--el-table-tr-bg-color, var(--el-bg-color)) !important;
+  z-index: calc(var(--el-table-index, 0) + 1) !important;
+}
+
+.el-table.el-table--striped tbody tr.el-table__row--striped td.el-table__cell.el-table-fixed-column--left,
+.el-table.el-table--striped tbody tr.el-table__row--striped td.el-table__cell.el-table-fixed-column--right {
+  background-color: var(--el-table-tr-striped-bg-color, var(--el-fill-color-lighter)) !important;
+}
+
+.el-table tbody tr.hover-row > td.el-table__cell.el-table-fixed-column--left,
+.el-table tbody tr.hover-row > td.el-table__cell.el-table-fixed-column--right {
+  background-color: var(--el-table-row-hover-bg-color, var(--el-fill-color-light)) !important;
+}
+
+.el-table tbody tr.current-row > td.el-table__cell.el-table-fixed-column--left,
+.el-table tbody tr.current-row > td.el-table__cell.el-table-fixed-column--right {
+  background-color: var(--el-table-current-row-bg-color, var(--el-fill-color-light)) !important;
+}
+
+/*
+ * 卡片内表格铺满容器宽度。
+ * 注意：勿给内层 table 强设 min-width:100%，否则列总宽较大时浏览器会把各列压窄适配容器，表头大量省略、操作列被裁切。
+ */
+.el-card__body > .el-table,
+.el-card__body .el-table {
+  width: 100%;
+}
+
+.el-card__body .el-table .el-table__inner-wrapper {
   width: 100%;
 }
 

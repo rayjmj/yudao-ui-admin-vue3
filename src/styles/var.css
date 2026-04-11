@@ -29,18 +29,21 @@
   /* logo end */
 
   /* header start */
-  --top-header-bg-color: '#fff';
+  --top-header-bg-color: #ffffff;
 
-  --top-header-text-color: 'inherit';
+  --top-header-text-color: #334155;
 
-  --top-header-hover-color: #f6f6f6;
+  --top-header-hover-color: rgba(15, 23, 42, 0.06);
+
+  /* 预留：若以后需要极轻 backdrop，可设为 4px 以下；默认顶栏已改为实心渐变避免发糊 */
+  --top-header-blur: 0px;
 
   --top-tool-height: var(--logo-height);
 
   --top-tool-p-x: 0;
 
-  --tags-view-height: 35px;
-  /* header start */
+  --tags-view-height: 34px;
+  /* header end */
 
   /* tab menu start */
   --tab-menu-max-width: 80px;

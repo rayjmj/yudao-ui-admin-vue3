@@ -72,7 +72,6 @@ const setMenuTheme = (color: string) => {
     leftMenuBgActiveColor: isDarkColor
       ? 'var(--el-color-primary)'
       : hexToRGB(unref(primaryColor), 0.1),
-    // 左侧菜单收起选中背景颜色
     leftMenuCollapseBgActiveColor: isDarkColor
       ? 'var(--el-color-primary)'
       : hexToRGB(unref(primaryColor), 0.1),
