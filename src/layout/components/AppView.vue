@@ -59,14 +59,13 @@ provide('reload', reload)
     ]"
   >
     <div :class="isEmbedPage ? 'flex-1 min-h-0 min-w-0 flex flex-col' : ''">
-      <router-view
-        v-if="routerAlive"
-        :class="isEmbedPage ? 'flex-1 min-h-0 min-w-0 block' : ''"
-      >
+      <router-view v-if="routerAlive">
         <template #default="{ Component, route: routeMatch }">
-          <keep-alive :include="getCaches">
-            <component v-if="Component" :is="Component" :key="routeMatch.fullPath" />
-          </keep-alive>
+          <div :class="isEmbedPage ? 'flex-1 min-h-0 min-w-0 block' : undefined">
+            <keep-alive :include="getCaches">
+              <component v-if="Component" :is="Component" :key="routeMatch.fullPath" />
+            </keep-alive>
+          </div>
         </template>
       </router-view>
     </div>

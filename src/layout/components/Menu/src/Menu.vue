@@ -150,6 +150,11 @@ $prefix-cls: #{$namespace}-menu;
   position: relative;
   transition: width var(--transition-time-02);
 
+  /* 垂直侧栏：极细内高光边，和内容区形成材质分界 */
+  &.#{$prefix-cls}__vertical {
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.055);
+  }
+
   :deep(.#{$elNamespace}-menu) {
     width: 100% !important;
     border-right: none;
@@ -161,7 +166,7 @@ $prefix-cls: #{$namespace}-menu;
       }
     }
 
-    // 悬停：微亮底，避免与侧栏底色糊成一片
+    // 悬停
     .#{$elNamespace}-sub-menu__title,
     .#{$elNamespace}-menu-item {
       &:hover {
@@ -170,18 +175,14 @@ $prefix-cls: #{$namespace}-menu;
       }
     }
 
-    // 设置选中时的高亮背景和高亮颜色
     .#{$elNamespace}-menu-item.is-active {
+      position: relative;
       color: var(--left-menu-text-active-color) !important;
       background-color: var(--left-menu-bg-active-color) !important;
 
       &:hover {
         background-color: var(--left-menu-bg-active-color) !important;
       }
-    }
-
-    .#{$elNamespace}-menu-item.is-active {
-      position: relative;
     }
 
     // 子级：不再额外左 padding（层级缩进由 --el-menu-level-padding 控制，避免三级过窄栏里「…」）
@@ -198,7 +199,7 @@ $prefix-cls: #{$namespace}-menu;
       .#{$elNamespace}-sub-menu__title:hover,
       .#{$elNamespace}-menu-item:not(.is-active):hover {
         color: var(--left-menu-text-active-color) !important;
-        background-color: rgba(255, 255, 255, 0.1) !important;
+        background-color: rgba(255, 255, 255, 0.075) !important;
       }
     }
   }
@@ -247,7 +248,7 @@ $prefix-cls: #{$namespace}-menu;
 
       .#{$elNamespace}-menu-item.is-active {
         font-weight: 600;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
       }
 
       .#{$elNamespace}-menu .#{$elNamespace}-menu-item,

@@ -10,6 +10,55 @@ import { store } from '../index'
 
 const { wsCache } = useCache()
 
+/** bump 后会对「版本低于当前」的本地缓存侧栏色做一次迁移写入 */
+const SIDEBAR_THEME_REVISION = 2
+
+const SIDEBAR_MENU_DEFAULTS: Pick<
+  ThemeTypes,
+  | 'leftMenuBgColor'
+  | 'leftMenuBgLightColor'
+  | 'leftMenuBgActiveColor'
+  | 'leftMenuCollapseBgActiveColor'
+  | 'leftMenuTextColor'
+  | 'leftMenuTextActiveColor'
+> = {
+  leftMenuBgColor: '#0a1628',
+  leftMenuBgLightColor: '#111f33',
+  leftMenuBgActiveColor: 'var(--el-color-primary)',
+  leftMenuCollapseBgActiveColor: 'var(--el-color-primary)',
+  leftMenuTextColor: '#bfcbd9',
+  leftMenuTextActiveColor: '#fff'
+}
+
+/** 本地 theme 缓存会整包写入 CSS 变量，覆盖 var.css；旧缓存需按版本迁移 */
+function resolvePersistedTheme(raw: ThemeTypes | null | undefined): ThemeTypes {
+  const base: ThemeTypes = {
+    elColorPrimary: '#409eff',
+    leftMenuBorderColor: 'inherit',
+    ...SIDEBAR_MENU_DEFAULTS,
+    logoTitleTextColor: '#fff',
+    logoBorderColor: 'inherit',
+    topHeaderBgColor: '#fff',
+    topHeaderTextColor: 'inherit',
+    topHeaderHoverColor: '#f6f6f6',
+    topToolBorderColor: '#eee',
+    sidebarThemeRevision: SIDEBAR_THEME_REVISION
+  }
+
+  if (raw?.sidebarThemeRevision === SIDEBAR_THEME_REVISION) {
+    return { ...base, ...raw, sidebarThemeRevision: SIDEBAR_THEME_REVISION }
+  }
+
+  const merged: ThemeTypes = {
+    ...base,
+    ...(raw || {}),
+    ...SIDEBAR_MENU_DEFAULTS,
+    sidebarThemeRevision: SIDEBAR_THEME_REVISION
+  }
+  wsCache.set(CACHE_KEY.THEME, merged)
+  return merged
+}
+
 interface AppState {
   breadcrumb: boolean
   breadcrumbIcon: boolean
@@ -71,36 +120,7 @@ export const useAppStore = defineStore('app', {
       layout: wsCache.get(CACHE_KEY.LAYOUT) || 'classic', // layout布局
       isDark: wsCache.get(CACHE_KEY.IS_DARK) || false, // 是否是暗黑模式
       currentSize: wsCache.get('default') || 'default', // 组件尺寸
-      theme: wsCache.get(CACHE_KEY.THEME) || {
-        // 主题色
-        elColorPrimary: '#409eff',
-        // 左侧菜单边框颜色
-        leftMenuBorderColor: 'inherit',
-        // 左侧菜单背景颜色
-        leftMenuBgColor: '#0a1628',
-        // 左侧菜单浅色背景颜色
-        leftMenuBgLightColor: '#111f33',
-        // 左侧菜单选中背景颜色
-        leftMenuBgActiveColor: 'var(--el-color-primary)',
-        // 左侧菜单收起选中背景颜色
-        leftMenuCollapseBgActiveColor: 'var(--el-color-primary)',
-        // 左侧菜单字体颜色
-        leftMenuTextColor: '#a8b6ca',
-        // 左侧菜单选中字体颜色
-        leftMenuTextActiveColor: '#fff',
-        // logo字体颜色
-        logoTitleTextColor: '#fff',
-        // logo边框颜色
-        logoBorderColor: 'inherit',
-        // 头部背景颜色
-        topHeaderBgColor: '#fff',
-        // 头部字体颜色
-        topHeaderTextColor: 'inherit',
-        // 头部悬停颜色
-        topHeaderHoverColor: '#f6f6f6',
-        // 头部边框颜色
-        topToolBorderColor: '#eee'
-      }
+      theme: resolvePersistedTheme(wsCache.get(CACHE_KEY.THEME))
     }
   },
   getters: {
@@ -307,7 +327,10 @@ export const useAppStore = defineStore('app', {
     },
     setCssVarTheme() {
       for (const key in this.theme) {
-        setCssVar(`--${humpToUnderline(key)}`, this.theme[key])
+        if (key === 'sidebarThemeRevision') continue
+        const v = this.theme[key as keyof ThemeTypes]
+        if (v === undefined) continue
+        setCssVar(`--${humpToUnderline(key)}`, v as string)
       }
       this.setPrimaryLight()
     },

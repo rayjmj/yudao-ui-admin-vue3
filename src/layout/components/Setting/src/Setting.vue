@@ -148,6 +148,7 @@ const copyConfig = async () => {
       currentSize: '${appStore.getCurrentSize}',
       // 主题相关
       theme: {
+        sidebarThemeRevision: ${appStore.getTheme.sidebarThemeRevision ?? 2},
         // 主题色
         elColorPrimary: '${appStore.getTheme.elColorPrimary}',
         // 左侧菜单边框颜色
