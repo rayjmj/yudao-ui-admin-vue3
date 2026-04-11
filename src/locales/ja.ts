@@ -237,8 +237,6 @@ const messages = {
     small: '小'
   },
   login: {
-    welcome: 'システムへようこそ',
-    message: 'バックオフィス管理システム',
     tenantname: 'テナント名',
     username: 'ユーザー名',
     password: 'パスワード',

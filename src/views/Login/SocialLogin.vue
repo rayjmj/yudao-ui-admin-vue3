@@ -5,26 +5,22 @@
   >
     <div class="relative mx-auto h-full flex">
       <div
-        :class="`${prefixCls}__left flex-1 bg-gray-500 bg-opacity-20 relative p-30px lt-xl:hidden overflow-x-hidden overflow-y-auto`"
+        :class="`${prefixCls}__left flex-1 relative p-30px lt-xl:hidden overflow-x-hidden overflow-y-auto`"
       >
         <!-- 左上角的 logo + 系统标题 -->
-        <div class="relative flex items-center text-white">
+        <div class="relative z-1 flex items-center text-white">
           <img alt="" class="mr-10px h-48px w-48px" src="@/assets/imgs/logo.png" />
-          <span class="text-20px font-bold">{{ underlineToHump(appStore.getTitle) }}</span>
+          <span class="text-20px font-bold tracking-tight">{{ underlineToHump(appStore.getTitle) }}</span>
         </div>
-        <!-- 左边的背景图 + 欢迎语 -->
-        <div class="h-[calc(100%-60px)] flex items-center justify-center">
-          <TransitionGroup
-            appear
-            enter-active-class="animate__animated animate__bounceInLeft"
-            tag="div"
-          >
-            <img key="1" alt="" class="w-350px" src="@/assets/svgs/login-box-bg.svg" />
-            <div key="2" class="text-3xl text-white">{{ t('login.welcome') }}</div>
-            <div key="3" class="mt-5 text-14px font-normal text-white">
-              {{ t('login.message') }}
-            </div>
-          </TransitionGroup>
+        <!-- 左侧仅保留品牌主视觉 -->
+        <div class="relative z-1 h-[calc(100%-60px)] flex items-center justify-center px-12px">
+          <Transition appear enter-active-class="animate__animated animate__bounceInLeft">
+            <img
+              alt=""
+              class="w-full max-w-[400px] h-auto drop-shadow-[0_24px_56px_rgba(0,0,0,0.28)]"
+              src="@/assets/svgs/login-box-bg.svg"
+            />
+          </Transition>
         </div>
       </div>
       <div
@@ -330,16 +326,38 @@ $prefix-cls: #{$namespace}-login;
   overflow: auto;
 
   &__left {
+    color-scheme: dark;
+    background-color: #0f1b2e;
+    background-image:
+      radial-gradient(ellipse 120% 80% at 0% 0%, rgba(56, 189, 248, 0.22) 0%, transparent 52%),
+      radial-gradient(ellipse 90% 70% at 100% 100%, rgba(14, 165, 233, 0.14) 0%, transparent 48%),
+      linear-gradient(168deg, #1a2f4a 0%, #142a42 42%, #0c1829 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+
     &::before {
       position: absolute;
-      top: 0;
-      left: 0;
-      z-index: -1;
-      width: 100%;
-      height: 100%;
-      background-image: url('@/assets/svgs/login-bg.svg');
-      background-position: center;
-      background-repeat: no-repeat;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      background-position: center top;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 20%, transparent 72%);
+      pointer-events: none;
+      content: '';
+    }
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(
+        ellipse 55% 45% at 50% 18%,
+        rgba(255, 255, 255, 0.09) 0%,
+        transparent 65%
+      );
+      pointer-events: none;
       content: '';
     }
   }

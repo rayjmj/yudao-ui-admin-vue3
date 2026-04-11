@@ -237,8 +237,6 @@ const messages = {
     small: 'Small'
   },
   login: {
-    welcome: 'Welcome to the system',
-    message: 'Backstage management system',
     tenantname: 'TenantName',
     username: 'Username',
     password: 'Password',

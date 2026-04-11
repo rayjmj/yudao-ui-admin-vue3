@@ -237,8 +237,6 @@ const messages = {
     small: '小'
   },
   login: {
-    welcome: '欢迎登录系统',
-    message: '后台管理系统',
     tenantname: '租户名称',
     username: '用户名',
     password: '密码',
