@@ -55,43 +55,50 @@ const toDocument = () => {
 </script>
 
 <template>
-  <ElDropdown class="app-user-info-trigger" :class="prefixCls" trigger="click">
-    <div class="flex max-w-[200px] items-center gap-8px">
-      <ElAvatar :src="avatar" alt="" class="user-info-avatar rounded-[50%]" />
-      <span
-        class="user-info-name truncate text-[13px] text-[var(--top-header-text-color)] font-semibold tracking-tight <lg:hidden"
-      >
-        {{ userName }}
-      </span>
-    </div>
-    <template #dropdown>
-      <ElDropdownMenu>
-        <ElDropdownItem>
-          <Icon icon="ep:tools" />
-          <div @click="toProfile">{{ t('common.profile') }}</div>
-        </ElDropdownItem>
-        <ElDropdownItem divided>
-          <Icon icon="ep:lock" />
-          <div @click="lockScreen">{{ t('lock.lockScreen') }}</div>
-        </ElDropdownItem>
-        <ElDropdownItem divided @click="loginOut">
-          <Icon icon="ep:switch-button" />
-          <div>{{ t('common.loginOut') }}</div>
-        </ElDropdownItem>
-      </ElDropdownMenu>
-    </template>
-  </ElDropdown>
+  <div class="v-user-info-root">
+    <ElDropdown class="app-user-info-trigger" :class="prefixCls" trigger="click">
+      <div class="flex max-w-[200px] items-center gap-8px">
+        <ElAvatar :src="avatar" alt="" class="user-info-avatar rounded-[50%]" />
+        <span
+          class="user-info-name truncate text-[13px] text-[var(--top-header-text-color)] font-semibold tracking-tight <lg:hidden"
+        >
+          {{ userName }}
+        </span>
+      </div>
+      <template #dropdown>
+        <ElDropdownMenu>
+          <ElDropdownItem>
+            <Icon icon="ep:tools" />
+            <div @click="toProfile">{{ t('common.profile') }}</div>
+          </ElDropdownItem>
+          <ElDropdownItem divided>
+            <Icon icon="ep:lock" />
+            <div @click="lockScreen">{{ t('lock.lockScreen') }}</div>
+          </ElDropdownItem>
+          <ElDropdownItem divided @click="loginOut">
+            <Icon icon="ep:switch-button" />
+            <div>{{ t('common.loginOut') }}</div>
+          </ElDropdownItem>
+        </ElDropdownMenu>
+      </template>
+    </ElDropdown>
 
-  <LockDialog v-if="dialogVisible" v-model="dialogVisible" />
+    <LockDialog v-if="dialogVisible" v-model="dialogVisible" />
 
-  <teleport to="body">
-    <transition name="fade-bottom" mode="out-in">
-      <LockPage v-if="getIsLock" />
-    </transition>
-  </teleport>
+    <teleport to="body">
+      <transition name="fade-bottom" mode="out-in">
+        <LockPage v-if="getIsLock" />
+      </transition>
+    </teleport>
+  </div>
 </template>
 
 <style scoped lang="scss">
+/* 单根包裹：父级可合并 class（如 tool-header__user-slot）；min-width 避免 flex 子项撑破省略 */
+.v-user-info-root {
+  min-width: 0;
+}
+
 .app-user-info-trigger {
   margin: 0;
   padding: 3px 12px 3px 5px;

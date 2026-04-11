@@ -172,6 +172,8 @@ const statusTypeList = ref([]) // 商机状态类型列表
 /** 子表的表单 */
 const subTabsName = ref('product')
 const productFormRef = ref()
+/** 产品子表是否禁用（预留只读/详情；当前新建与编辑均允许维护产品行） */
+const disabled = ref(false)
 
 /** 计算 discountPrice、totalPrice 价格 */
 watch(

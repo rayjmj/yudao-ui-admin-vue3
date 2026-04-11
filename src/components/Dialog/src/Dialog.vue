@@ -81,25 +81,29 @@ function closedHandler() {
     :close-on-click-modal="true"
     :fullscreen="isFullscreen"
     :width="width"
+    align-center
     destroy-on-close
     lock-scroll
     draggable
     class="com-dialog"
+    modal-class="com-dialog-overlay"
     :show-close="false"
     @close="closeHandler"
     @closed="closedHandler"
   >
     <template #header="{ close }">
-      <div class="relative h-54px flex items-center justify-between pl-15px pr-15px">
-        <slot name="title">
-          {{ title }}
-        </slot>
+      <div class="com-dialog__header-bar relative flex min-h-56px items-center justify-between pl-20px pr-52px">
+        <div class="com-dialog__title-wrap min-w-0 flex-1 pr-12px">
+          <slot name="title">
+            <span class="com-dialog__title-text">{{ title }}</span>
+          </slot>
+        </div>
         <div
-          class="absolute right-15px top-[50%] h-54px flex translate-y-[-50%] items-center justify-between"
+          class="absolute right-16px top-1/2 flex h-56px -translate-y-1/2 items-center gap-2"
         >
           <Icon
             v-if="fullscreen"
-            class="is-hover mr-10px cursor-pointer"
+            class="is-hover cursor-pointer"
             :icon="isFullscreen ? 'radix-icons:exit-full-screen' : 'radix-icons:enter-full-screen'"
             color="var(--el-color-info)"
             hover-color="var(--el-color-primary)"
@@ -121,7 +125,10 @@ function closedHandler() {
     </ElScrollbar>
     <slot v-else></slot>
     <template v-if="slots.footer" #footer>
-      <div :style="{ 'pointer-events': closing ? 'none' : 'auto' }">
+      <div
+        class="com-dialog__footer-inner"
+        :style="{ 'pointer-events': closing ? 'none' : 'auto' }"
+      >
         <slot name="footer"></slot>
       </div>
     </template>
@@ -129,34 +136,101 @@ function closedHandler() {
 </template>
 
 <style lang="scss">
-.com-dialog {
-  .#{$elNamespace}-overlay-dialog {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* 蒙版：透明，仅保留点击拦截与居中布局，不压暗/不磨砂背景 */
+.#{$elNamespace}-overlay.com-dialog-overlay {
+  --#{$elNamespace}-overlay-color: transparent;
+  --#{$elNamespace}-overlay-color-lighter: transparent;
+  background-color: transparent !important;
+  backdrop-filter: none;
+}
+
+html.dark .#{$elNamespace}-overlay.com-dialog-overlay {
+  --#{$elNamespace}-overlay-color: transparent;
+  --#{$elNamespace}-overlay-color-lighter: transparent;
+  background-color: transparent !important;
+  backdrop-filter: none;
+}
+
+/* align-center 时 EP 给 overlay-dialog 设 display:flex 但未设交叉轴对齐，子项会 stretch拉高；同时用 margin:auto 居中 */
+.#{$elNamespace}-overlay.com-dialog-overlay .#{$elNamespace}-overlay-dialog {
+  align-items: center;
+  justify-content: center;
+}
+
+.com-dialog.#{$elNamespace}-dialog {
+  /* 禁止 margin:0 !important：会盖掉 is-align-center 的 margin:auto，弹窗会黏在视口左上 */
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  box-shadow:
+    0 28px 56px rgba(15, 23, 42, 0.16),
+    0 10px 24px rgba(15, 23, 42, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+
+  .#{$elNamespace}-dialog__header {
+    margin: 0;
+    padding: 0;
+    margin-right: 0 !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+    background: color-mix(in srgb, var(--el-fill-color-light) 72%, var(--el-bg-color));
   }
 
-  .#{$elNamespace}-dialog {
-    margin: 0 !important;
-
-    &__header {
-      height: 54px;
-      padding: 0;
-      margin-right: 0 !important;
-      border-bottom: 1px solid var(--el-border-color);
-    }
-
-    &__body {
-      padding: 15px !important;
-    }
-
-    &__footer {
-      border-top: 1px solid var(--el-border-color);
-    }
-
-    &__headerbtn {
-      top: 0;
-    }
+  .#{$elNamespace}-dialog__body {
+    padding: 16px 20px 18px !important;
+    background-color: var(--el-bg-color);
   }
+
+  .#{$elNamespace}-dialog__footer {
+    padding: 0 !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    background: color-mix(in srgb, var(--el-fill-color-blank) 50%, var(--el-bg-color));
+  }
+
+  .#{$elNamespace}-dialog__headerbtn {
+    top: 0;
+  }
+}
+
+.com-dialog__title-text {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--el-text-color-primary);
+}
+
+.com-dialog__footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 20px 16px;
+}
+
+html.dark .com-dialog.#{$elNamespace}-dialog {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+
+  .#{$elNamespace}-dialog__header {
+    background: rgba(255, 255, 255, 0.06);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .#{$elNamespace}-dialog__footer {
+    border-top-color: rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.22);
+  }
+}
+
+/* 全屏时弱化装饰边框，避免与视口边缘打架 */
+.com-dialog.#{$elNamespace}-dialog.is-fullscreen {
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
 }
 </style>

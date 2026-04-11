@@ -181,3 +181,92 @@
  * 约定：数据列优先用 min-width（必要时略大于中文设计值），名称/备注等用 min-width + show-overflow-tooltip；
  * 操作列可 fixed="right" + min-width。勿全局改 table-layout（易影响固定列）。
  */
+
+/* -------------------------------------------------------------------------- */
+/* ElMessageBox（确认/提示）：与封装 Dialog 统一圆角、阴影、顶栏与底栏，蒙版透明 */
+/* -------------------------------------------------------------------------- */
+
+.el-overlay.is-message-box {
+  --el-overlay-color: transparent;
+  --el-overlay-color-lighter: transparent;
+  background-color: transparent !important;
+  backdrop-filter: none;
+}
+
+html.dark .el-overlay.is-message-box {
+  --el-overlay-color: transparent;
+  --el-overlay-color-lighter: transparent;
+  background-color: transparent !important;
+  backdrop-filter: none;
+}
+
+.el-message-box {
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow:
+    0 28px 56px rgba(15, 23, 42, 0.16),
+    0 10px 24px rgba(15, 23, 42, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  overflow: hidden;
+}
+
+.el-message-box__header {
+  padding: 14px 48px 14px 20px;
+  margin: 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  background: color-mix(in srgb, var(--el-fill-color-light) 72%, var(--el-bg-color));
+}
+
+.el-message-box__title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--el-text-color-primary);
+}
+
+.el-message-box__headerbtn {
+  top: 8px;
+  right: 10px;
+}
+
+.el-message-box__content {
+  padding: 18px 20px 8px;
+}
+
+.el-message-box__container {
+  gap: 14px;
+}
+
+.el-message-box__btns {
+  padding: 4px 20px 16px;
+  margin: 0;
+  border-top: none;
+  background: transparent;
+  gap: 12px;
+}
+
+.el-message-box__btns .el-button {
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  min-width: 88px;
+}
+
+html.dark .el-message-box {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+html.dark .el-message-box__header {
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .el-message-box__btns {
+  border-top: none;
+  background: transparent;
+}

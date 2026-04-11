@@ -98,10 +98,16 @@ import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 
-const props = defineProps<{
-  products: undefined
-  disabled: false
-}>()
+const props = withDefaults(
+  defineProps<{
+    products?: any[]
+    disabled?: boolean
+  }>(),
+  {
+    products: () => [],
+    disabled: false
+  }
+)
 const formLoading = ref(false) // 表单的加载中
 const formData = ref([])
 const formRules = reactive({

@@ -13,8 +13,16 @@ export default defineComponent({
       required: true
     },
     value: {
-      type: [String, Number, Boolean, Array],
-      required: true
+      required: false,
+      default: undefined,
+      // 不设 type，否则 null 会先触发类型校验失败；接口常返回 null
+      validator: (v: unknown) =>
+        v === null ||
+        v === undefined ||
+        typeof v === 'string' ||
+        typeof v === 'number' ||
+        typeof v === 'boolean' ||
+        Array.isArray(v)
     },
     // 字符串分隔符 只有当 props.value 传入值为字符串时有效
     separator: {

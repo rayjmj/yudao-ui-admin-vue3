@@ -15,7 +15,7 @@
     @visible-change="onVisibleChange"
   >
     <el-option
-      v-for="row in options"
+      v-for="row in safeOptions"
       :key="String(row[valueKey])"
       :label="labelFormatter(row)"
       :value="row[valueKey]"
@@ -54,6 +54,8 @@ const emit = defineEmits<{
 const loading = ref(false)
 const options = ref<any[]>([])
 
+const safeOptions = computed(() => options.value.filter((r) => r != null))
+
 const fetchByKeyword = async (keyword: string) => {
   loading.value = true
   try {
@@ -62,7 +64,7 @@ const fetchByKeyword = async (keyword: string) => {
       pageSize: 20,
       ...props.buildParams(keyword)
     })
-    options.value = data.list || []
+    options.value = (data.list || []).filter((r) => r != null)
   } finally {
     loading.value = false
   }
@@ -76,10 +78,14 @@ const ensureSelected = async () => {
   const id = props.modelValue
   if (id == null || !props.loadOne) return
   const key = props.valueKey
-  if (options.value.some((r) => r[key] === id)) return
+  if (options.value.some((r) => r != null && r[key] === id)) return
   try {
     const row = await props.loadOne(id)
-    options.value = [row, ...options.value.filter((r) => r[key] !== row[key])]
+    if (row == null) return
+    options.value = [
+      row,
+      ...options.value.filter((r) => r != null && r[key] !== row[key])
+    ]
   } catch {
     // ignore
   }
