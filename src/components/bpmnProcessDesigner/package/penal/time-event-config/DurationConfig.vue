@@ -17,7 +17,7 @@
           v-model.number="custom[unit.key]"
           size="mini"
           style="width: 60px; margin-left: 8px"
-          :placeholder="t('pageLabels.pc493338e8c')"
+          :placeholder="t('bpm.u.ziDingYi')"
           @change="setUnit(unit.key, custom[unit.key])"
         />
       </el-button-group>

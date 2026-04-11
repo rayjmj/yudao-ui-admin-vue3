@@ -3,18 +3,18 @@
     <el-form label-width="90px" :model="needProps" :rules="rules">
       <div v-if="needProps.type == 'bpmn:Process'">
         <!-- 如果是 Process 信息的时候，使用自定义表单 -->
-        <el-form-item :label="t('pageLabels.p11c83e06ad')" prop="id">
+        <el-form-item :label="t('bpm.u.flowKey')" prop="id">
           <el-input
             v-model="needProps.id"
-            :placeholder="t('pageLabels.p4c13de5cd9')"
+            :placeholder="t('bpm.u.qingShuRuLiuBiaoBiaoShi')"
             :disabled="needProps.id !== undefined && needProps.id.length > 0"
             @change="handleKeyUpdate"
           />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p323a83058b')" prop="name">
+        <el-form-item :label="t('bpm.u.flowName')" prop="name">
           <el-input
             v-model="needProps.name"
-            :placeholder="t('pageLabels.pe9399a1359')"
+            :placeholder="t('bpm.u.enterFlowName')"
             clearable
             @change="handleNameUpdate"
           />
@@ -24,7 +24,7 @@
         <el-form-item label="ID">
           <el-input v-model="elementBaseInfo.id" clearable @change="updateBaseInfo('id')" />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p1be7ae4fc2')">
+        <el-form-item :label="t('bpm.u.name')">
           <el-input v-model="elementBaseInfo.name" clearable @change="updateBaseInfo('name')" />
         </el-form-item>
       </div>

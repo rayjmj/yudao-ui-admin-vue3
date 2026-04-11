@@ -10,15 +10,15 @@
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" min-width="80" fixed="left" />
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.lbl0d0536')" prop="ownerUserName" min-width="100" fixed="left" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" align="center" type="index" min-width="80" fixed="left" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.yuanGongXingMing')" prop="ownerUserName" min-width="100" fixed="left" />
       <el-table-column
-        :label="t('crm.ui.statistics.customer.components.customerPoolSummary.lblec1cc9')"
+        :label="t('crm.ui.statistics.customer.components.customerPoolSummary.jinRuGongHaiKeHuShu')"
         align="right"
         prop="customerPutCount"
         min-width="200" />
       <el-table-column
-        :label="t('crm.ui.statistics.customer.components.customerPoolSummary.lbl97dbf5')"
+        :label="t('crm.ui.statistics.customer.components.customerPoolSummary.gongHaiLingQuKeHuShu')"
         align="right"
         prop="customerTakeCount"
         min-width="200" />

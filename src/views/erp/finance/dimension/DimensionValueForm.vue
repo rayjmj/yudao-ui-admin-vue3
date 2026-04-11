@@ -1,16 +1,16 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="500">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="80px" v-loading="formLoading">
-      <el-form-item :label="t('erp.ui.finance.dimension.dimensionValue.lbl8a4eb0')" prop="value">
-        <el-input v-model="formData.value" :placeholder="t('erp.ui.finance.dimension.dimensionValue.lblca2c40')" />
+      <el-form-item :label="t('erp.ui.finance.dimension.dimensionValue.zhiMingCheng')" prop="value">
+        <el-input v-model="formData.value" :placeholder="t('erp.ui.finance.dimension.dimensionValue.qingShuRuZhiMingCheng')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.dimension.dimensionValue.lbl2949d3')" prop="code">
-        <el-input v-model="formData.code" :placeholder="t('erp.ui.finance.dimension.dimensionValue.lbla68d17')" />
+      <el-form-item :label="t('erp.ui.finance.dimension.dimensionValue.zhiBianMa')" prop="code">
+        <el-input v-model="formData.code" :placeholder="t('erp.ui.finance.dimension.dimensionValue.qingShuRuZhiBianMa')" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
         <el-select v-model="formData.status" class="!w-full">
-          <el-option :label="t('crm.ui.incentive.commissionRule.list.lblca3dd4')" :value="0" />
-          <el-option :label="t('erp.ui.finance.dimension.dimension.lble55188')" :value="1" />
+          <el-option :label="t('crm.ui.incentive.commissionRule.list.qiYong')" :value="0" />
+          <el-option :label="t('erp.ui.finance.dimension.dimension.tingYong')" :value="1" />
         </el-select>
       </el-form-item>
     </el-form>

@@ -7,14 +7,14 @@
       :rules="formRules"
       label-width="80px"
     >
-      <el-form-item :label="t('pageLabels.p547bc7967c')" prop="title">
-        <el-input v-model="formData.title" :placeholder="t('pageLabels.pd2630772da')" />
+      <el-form-item :label="t('system.u.gongGaoBiaoTi')" prop="title">
+        <el-input v-model="formData.title" :placeholder="t('system.u.qingShuRuGongGaoBiaoTi')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p7d23960dca')" prop="content">
+      <el-form-item :label="t('system.u.gongGaoNeiRong')" prop="content">
         <Editor v-model="formData.content" height="150px" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pcd0d792008')" prop="type">
-        <el-select v-model="formData.type" clearable :placeholder="t('pageLabels.pc57d6eb07a')">
+      <el-form-item :label="t('system.u.gongGaoLeiXing')" prop="type">
+        <el-select v-model="formData.type" clearable :placeholder="t('system.u.qingXuanZeGongGaoLeiXing')">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_NOTICE_TYPE)"
             :key="parseInt(dict.value as any)"
@@ -23,8 +23,8 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
-        <el-select v-model="formData.status" clearable :placeholder="t('pageLabels.pdba277df58')">
+      <el-form-item :label="t('system.pgForm.status')" prop="status">
+        <el-select v-model="formData.status" clearable :placeholder="t('system.pgForm.statusPlaceholder')">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="parseInt(dict.value as any)"
@@ -33,13 +33,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
-        <el-input v-model="formData.remark" :placeholder="t('pageLabels.p582cc3a4bb')" type="textarea" />
+      <el-form-item :label="t('system.pgForm.remark')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('system.u.qingShuBeiZhu')" type="textarea" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

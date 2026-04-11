@@ -11,10 +11,10 @@
     </el-button>
     <el-button v-if="validateOwnerUser" @click="handleDelete">
       <Icon class="mr-5px" icon="ep:delete" />
-      {{ t('crm.ui.followup.components.followUpRecordBusiness.lbl2c005e') }}
+      {{ t('crm.ui.followup.components.followUpRecordBusiness.yiChu') }}
     </el-button>
     <el-button v-if="!validateOwnerUser && list.length > 0" type="danger" @click="handleQuit">
-      {{ t('crm.ui.permission.components.permissionList.lbldd8e95') }}
+      {{ t('crm.ui.permission.components.permissionList.tuiChuTuanDui') }}
     </el-button>
   </el-row>
   <!-- 团队成员展示 -->
@@ -27,15 +27,15 @@
     class="mt-20px"
     @selection-change="handleSelectionChange" table-layout="auto">
     <el-table-column type="selection" width="55" />
-    <el-table-column align="center" :label="t('crm.ui.followup.components.followUpRecordContact.lbl2616b1')" prop="nickname" />
-    <el-table-column align="center" :label="t('crm.ui.permission.components.permissionList.lbl1a56c0')" prop="deptName" />
-    <el-table-column align="center" :label="t('crm.ui.permission.components.permissionList.lble908c2')" prop="postNames" />
-    <el-table-column align="center" :label="t('crm.ui.permission.components.permissionList.lble7f2d7')" prop="level">
+    <el-table-column align="center" :label="t('crm.ui.followup.components.followUpRecordContact.xingMing')" prop="nickname" />
+    <el-table-column align="center" :label="t('crm.ui.permission.components.permissionList.buMen')" prop="deptName" />
+    <el-table-column align="center" :label="t('crm.ui.permission.components.permissionList.gangWei')" prop="postNames" />
+    <el-table-column align="center" :label="t('crm.ui.permission.components.permissionList.quanXianJiBie')" prop="level">
       <template #default="{ row }">
         <dict-tag :type="DICT_TYPE.CRM_PERMISSION_LEVEL" :value="row.level" />
       </template>
     </el-table-column>
-    <el-table-column :formatter="dateFormatter" align="center" :label="t('crm.ui.permission.components.permissionList.lblf4d3a4')" prop="createTime" />
+    <el-table-column :formatter="dateFormatter" align="center" :label="t('crm.ui.permission.components.permissionList.jiaRuShiJian')" prop="createTime" />
   </el-table>
 
   <!-- 表单弹窗：添加/修改 -->

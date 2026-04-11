@@ -7,17 +7,17 @@
       :rules="formRules"
       label-width="130px"
     >
-      <el-form-item :label="t('pageLabels.pf0020751fc')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.p0b5e6a5cca')" />
+      <el-form-item :label="t('infra.u.peiZhiMing')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('infra.u.qingShuRuPeiZhiMing')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
-        <el-input v-model="formData.remark" :placeholder="t('pageLabels.p57e709d957')" />
+      <el-form-item :label="t('infra.pgForm.remark')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('infra.pgForm.remarkPlaceholder')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p620f816b3d')" prop="storage">
+      <el-form-item :label="t('infra.u.cunChuQi')" prop="storage">
         <el-select
           v-model="formData.storage"
           :disabled="formData.id !== undefined"
-          :placeholder="t('pageLabels.p92c2f1997a')"
+          :placeholder="t('infra.u.qingXuanZeCunChuQi')"
         >
           <el-option
             v-for="dict in getDictOptions(DICT_TYPE.INFRA_FILE_STORAGE)"
@@ -31,61 +31,61 @@
       <!-- Local / FTP / SFTP -->
       <el-form-item
         v-if="formData.storage >= 10 && formData.storage <= 12"
-        :label="t('pageLabels.pc9530c18fe')"
+        :label="t('infra.u.jiChuLuJing')"
         prop="config.basePath"
       >
-        <el-input v-model="formData.config.basePath" :placeholder="t('pageLabels.pf6d38af861')" />
+        <el-input v-model="formData.config.basePath" :placeholder="t('infra.u.qingShuRuJiChuLuJing')" />
       </el-form-item>
       <el-form-item
         v-if="formData.storage >= 11 && formData.storage <= 12"
-        :label="t('pageLabels.pc5db6b99f1')"
+        :label="t('infra.u.zhuJiDiZhi')"
         prop="config.host"
       >
-        <el-input v-model="formData.config.host" :placeholder="t('pageLabels.p35bade8f11')" />
+        <el-input v-model="formData.config.host" :placeholder="t('infra.u.qingShuRuZhuJiDiZhi')" />
       </el-form-item>
       <el-form-item
         v-if="formData.storage >= 11 && formData.storage <= 12"
-        :label="t('pageLabels.pf33e1f2da5')"
+        :label="t('infra.u.zhuJiDuanKou')"
         prop="config.port"
       >
-        <el-input-number v-model="formData.config.port" :min="0" :placeholder="t('pageLabels.p58d01da6d2')" />
+        <el-input-number v-model="formData.config.port" :min="0" :placeholder="t('infra.u.qingShuRuZhuJiDuanKou')" />
       </el-form-item>
       <el-form-item
         v-if="formData.storage >= 11 && formData.storage <= 12"
-        :label="t('pageLabels.pa1aaf352cb')"
+        :label="t('infra.u.yongHuMing')"
         prop="config.username"
       >
-        <el-input v-model="formData.config.username" :placeholder="t('pageLabels.p713b738250')" />
+        <el-input v-model="formData.config.username" :placeholder="t('infra.u.qingShuRuMiMa')" />
       </el-form-item>
       <el-form-item
         v-if="formData.storage >= 11 && formData.storage <= 12"
-        :label="t('pageLabels.pc839a8ff17')"
+        :label="t('infra.u.miMa')"
         prop="config.password"
       >
-        <el-input v-model="formData.config.password" :placeholder="t('pageLabels.p713b738250')" />
+        <el-input v-model="formData.config.password" :placeholder="t('infra.u.qingShuRuMiMa')" />
       </el-form-item>
-      <el-form-item v-if="formData.storage === 11" :label="t('pageLabels.p10b501f8f5')" prop="config.mode">
+      <el-form-item v-if="formData.storage === 11" :label="t('infra.u.lianJieMoShi')" prop="config.mode">
         <el-radio-group v-model="formData.config.mode">
           <el-radio key="Active" value="Active">主动模式</el-radio>
           <el-radio key="Passive" value="Passive">被动模式</el-radio>
         </el-radio-group>
       </el-form-item>
       <!-- S3 -->
-      <el-form-item v-if="formData.storage === 20" :label="t('pageLabels.pd33819ee81')" prop="config.endpoint">
-        <el-input v-model="formData.config.endpoint" :placeholder="t('pageLabels.pf5c43531fc')" />
+      <el-form-item v-if="formData.storage === 20" :label="t('infra.u.jieDianDiZhi')" prop="config.endpoint">
+        <el-input v-model="formData.config.endpoint" :placeholder="t('infra.u.qingShuRuJieDianDiZhi')" />
       </el-form-item>
-      <el-form-item v-if="formData.storage === 20" :label="t('pageLabels.p81338213ce')" prop="config.bucket">
-        <el-input v-model="formData.config.bucket" :placeholder="t('pageLabels.p8610b33f67')" />
+      <el-form-item v-if="formData.storage === 20" :label="t('infra.u.cunChuBucket')" prop="config.bucket">
+        <el-input v-model="formData.config.bucket" :placeholder="t('infra.u.qingShuRuBucket')" />
       </el-form-item>
       <el-form-item v-if="formData.storage === 20" label="accessKey" prop="config.accessKey">
-        <el-input v-model="formData.config.accessKey" :placeholder="t('pageLabels.pf7a0d8e54d')" />
+        <el-input v-model="formData.config.accessKey" :placeholder="t('infra.u.qingShuRuAccesskey')" />
       </el-form-item>
       <el-form-item v-if="formData.storage === 20" label="accessSecret" prop="config.accessSecret">
-        <el-input v-model="formData.config.accessSecret" :placeholder="t('pageLabels.p20418625f9')" />
+        <el-input v-model="formData.config.accessSecret" :placeholder="t('infra.u.qingShuRuAccesssecret')" />
       </el-form-item>
       <el-form-item
         v-if="formData.storage === 20"
-        :label="t('pageLabels.p1ca65d4d5a')"
+        :label="t('infra.u.shiFouPathStyle')"
         prop="config.enablePathStyleAccess"
       >
         <el-radio-group v-model="formData.config.enablePathStyleAccess">
@@ -95,7 +95,7 @@
       </el-form-item>
       <el-form-item
         v-if="formData.storage === 20"
-        :label="t('pageLabels.p6712dfc0d1')"
+        :label="t('infra.u.gongKaiFangWen')"
         prop="config.enablePublicAccess"
       >
         <el-radio-group v-model="formData.config.enablePublicAccess">
@@ -104,17 +104,17 @@
         </el-radio-group>
       </el-form-item>
       <!-- 通用 -->
-      <el-form-item v-if="formData.storage === 20" :label="t('pageLabels.p5e197395ef')">
+      <el-form-item v-if="formData.storage === 20" :label="t('infra.u.ziDingYiYuMing')">
         <!-- 无需参数校验，所以去掉 prop -->
-        <el-input v-model="formData.config.domain" :placeholder="t('pageLabels.p4f36856516')" />
+        <el-input v-model="formData.config.domain" :placeholder="t('infra.u.qingShuRuZiDingYiYuMing')" />
       </el-form-item>
-      <el-form-item v-else-if="formData.storage" :label="t('pageLabels.p5e197395ef')" prop="config.domain">
-        <el-input v-model="formData.config.domain" :placeholder="t('pageLabels.p4f36856516')" />
+      <el-form-item v-else-if="formData.storage" :label="t('infra.u.ziDingYiYuMing')" prop="config.domain">
+        <el-input v-model="formData.config.domain" :placeholder="t('infra.u.qingShuRuZiDingYiYuMing')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('infra.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('infra.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

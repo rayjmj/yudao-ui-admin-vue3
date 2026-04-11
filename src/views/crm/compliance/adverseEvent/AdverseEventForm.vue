@@ -1,52 +1,52 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="110px" v-loading="formLoading">
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblbb9ed7')" prop="eventNo">
-        <el-input v-model="formData.eventNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.lblfd6607')" />
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.shiJianBianHao')" prop="eventNo">
+        <el-input v-model="formData.eventNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.qingShuRuShiJianBianHao')" />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" prop="batchNo">
-            <el-input v-model="formData.batchNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl26f8c1')" />
+          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.piCiHao')" prop="batchNo">
+            <el-input v-model="formData.batchNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.qingShuRuPiCiHao')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl497abb')" prop="sourceType">
-            <el-select v-model="formData.sourceType" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl7beb54')" class="!w-1/1">
-              <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" :value="1" />
-              <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblb73412')" :value="2" />
+          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.laiYuanLeiXing')" prop="sourceType">
+            <el-select v-model="formData.sourceType" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.qingXuanZeLaiYuanLeiXing')" class="!w-1/1">
+              <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" :value="1" />
+              <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.yiYuan')" :value="2" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lble4778a')" prop="severity">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.yanZhongChengDu')" prop="severity">
         <el-radio-group v-model="formData.severity">
           <el-radio :value="1">一般</el-radio>
           <el-radio :value="2">严重</el-radio>
           <el-radio :value="3">危急</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl7deb77')" prop="description">
-        <el-input type="textarea" :rows="3" v-model="formData.description" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.lblc99cd8')" />
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.shiJianMiaoShu')" prop="description">
+        <el-input type="textarea" :rows="3" v-model="formData.description" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.qingShuRuShiJianMiaoShu')" />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblabb829')" prop="triggerRecall">
+          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.chuFaZhaoHui')" prop="triggerRecall">
             <el-switch v-model="formData.triggerRecall" active-text="是" inactive-text="否" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl4cfd80')" prop="nmpaReportStatus">
+          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.shangBaoZhuangTai')" prop="nmpaReportStatus">
             <el-select v-model="formData.nmpaReportStatus" :placeholder="t('common.selectText')" class="!w-1/1">
-              <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl7e32e8')" :value="0" />
-              <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6da2c4')" :value="1" />
-              <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl1a3523')" :value="2" />
+              <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.weiShangBao')" :value="0" />
+              <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.yiShangBao')" :value="1" />
+              <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.fanKuiYiShou')" :value="2" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
     </el-form>
     <template #footer>

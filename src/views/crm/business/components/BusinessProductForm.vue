@@ -9,13 +9,13 @@
     :disabled="disabled"
   >
     <el-table :data="formData" class="-mt-10px" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" align="center" min-width="60" />
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" min-width="180">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" type="index" align="center" min-width="60" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.chanPinMingCheng')" min-width="180">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productId`" :rules="formRules.productId" class="mb-0px!">
             <GenericRemoteIdSelect
               v-model="row.productId"
-              :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+              :placeholder="t('crm.ui.business.components.businessProduct.qingXuanZeChanPin')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="ProductApi.getProductPage"
               :load-one="ProductApi.getProduct"
@@ -25,26 +25,26 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl5310cb')" min-width="150">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.tiaoMa')" min-width="150">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.productNo" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc8c712')" min-width="80">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.danWei')" min-width="80">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl3cd13e')" min-width="120">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.jiaGeYuan')" min-width="120">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.productPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl12e329')" fixed="right" min-width="140">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.shouJiaYuan')" fixed="right" min-width="140">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.businessPrice`" class="mb-0px!">
             <el-input-number
@@ -57,7 +57,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl893190')" prop="count" fixed="right" min-width="120">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.shuLiang')" prop="count" fixed="right" min-width="120">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.count`" :rules="formRules.count" class="mb-0px!">
             <el-input-number
@@ -70,7 +70,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblbf71cb')" prop="totalPrice" fixed="right" min-width="140">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.heJi')" prop="totalPrice" fixed="right" min-width="140">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalPrice`" class="mb-0px!">
             <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
@@ -85,7 +85,7 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleAdd" round>{{ t('crm.ui.business.components.businessProduct.lblbac964') }}</el-button>
+    <el-button @click="handleAdd" round>{{ t('crm.ui.business.components.businessProduct.tianJiaChanPin') }}</el-button>
   </el-row>
 </template>
 <script setup lang="ts">

@@ -14,14 +14,14 @@
         </div>
         <div>
           <el-button type="primary" plain size="small" @click="handleAutoSegment">
-            {{ t('pageLabels.p32061ddb47') }}
+            {{ t('ai.u.previewChunk') }}
           </el-button>
         </div>
       </div>
 
       <div class="segment-settings mb-20px">
         <el-form label-width="120px">
-          <el-form-item :label="t('pageLabels.p9048934df7')">
+          <el-form-item :label="t('ai.u.maxTokens')">
             <el-input-number v-model="modelData.segmentMaxTokens" :min="1" :max="2048" />
           </el-form-item>
         </el-form>
@@ -85,11 +85,11 @@
     <!-- 添加底部按钮 -->
     <div class="mt-20px flex justify-between">
       <div>
-        <el-button v-if="!modelData.id" @click="handlePrevStep">{{ t('pageLabels.p75ef1241c0') }}</el-button>
+        <el-button v-if="!modelData.id" @click="handlePrevStep">{{ t('ai.u.back') }}</el-button>
       </div>
       <div>
         <el-button type="primary" :loading="submitLoading" @click="handleSave">
-          {{ t('pageLabels.p4f82c3a6d4') }}
+          {{ t('ai.u.saveAndProcess') }}
         </el-button>
       </div>
     </div>

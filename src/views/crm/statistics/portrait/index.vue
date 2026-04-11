@@ -9,19 +9,19 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl040878')" prop="orderDate">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.shiJianFanWei')" prop="orderDate">
         <el-date-picker
           v-model="queryParams.times"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           :shortcuts="defaultShortcuts"
           class="!w-240px"
-          end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
-          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
+          end-:placeholder="t('crm.ui.statistics.customer.list.jieShuRiQi')"
+          start-:placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl5484f4')" prop="deptId">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.guiShuBuMen')" prop="deptId">
         <el-tree-select
           v-model="queryParams.deptId"
           :data="deptList"
@@ -29,16 +29,16 @@
           check-strictly
           class="!w-240px"
           node-key="id"
-          :placeholder="t('crm.ui.business.status.businessStatus.lblefba14')"
+          :placeholder="t('crm.ui.business.status.businessStatus.qingXuanZeGuiShuBuMen')"
           @change="queryParams.userId = undefined"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commission.list.lblf85de5')" prop="userId">
+      <el-form-item :label="t('crm.ui.incentive.commission.list.yuanGong')" prop="userId">
         <GenericRemoteIdSelect
           v-model="queryParams.userId"
           :key="String(queryParams.deptId ?? '')"
           class="!w-240px"
-          :placeholder="t('crm.ui.incentive.commission.list.lblf85de5')"
+          :placeholder="t('crm.ui.incentive.commission.list.yuanGong')"
           :build-params="(kw) => ({ keyword: kw || undefined, deptId: queryParams.deptId })"
           :load-page="UserApi.getUserPage"
           :load-one="UserApi.getUser"
@@ -62,19 +62,19 @@
   <el-col>
     <el-tabs v-model="activeTab">
       <!-- 城市分布分析 -->
-      <el-tab-pane :label="t('crm.ui.statistics.portrait.list.lbldb4244')" lazy name="areaRef">
+      <el-tab-pane :label="t('crm.ui.statistics.portrait.list.chengShiFenBuFenXi')" lazy name="areaRef">
         <PortraitCustomerArea ref="areaRef" :query-params="queryParams" />
       </el-tab-pane>
       <!-- 客户级别分析 -->
-      <el-tab-pane :label="t('crm.ui.statistics.portrait.list.lbl9eecfc')" lazy name="levelRef">
+      <el-tab-pane :label="t('crm.ui.statistics.portrait.list.keHuJiBieFenXi')" lazy name="levelRef">
         <PortraitCustomerLevel ref="levelRef" :query-params="queryParams" />
       </el-tab-pane>
       <!-- 客户来源分析 -->
-      <el-tab-pane :label="t('crm.ui.statistics.portrait.list.lbl5f65d2')" lazy name="sourceRef">
+      <el-tab-pane :label="t('crm.ui.statistics.portrait.list.keHuLaiYuanFenXi')" lazy name="sourceRef">
         <PortraitCustomerSource ref="sourceRef" :query-params="queryParams" />
       </el-tab-pane>
       <!-- 客户行业分析 -->
-      <el-tab-pane :label="t('crm.ui.statistics.portrait.list.lbl566709')" lazy name="industryRef">
+      <el-tab-pane :label="t('crm.ui.statistics.portrait.list.keHuHangYeFenXi')" lazy name="industryRef">
         <PortraitCustomerIndustry ref="industryRef" :query-params="queryParams" />
       </el-tab-pane>
     </el-tabs>

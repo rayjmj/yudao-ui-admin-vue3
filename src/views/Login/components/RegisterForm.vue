@@ -41,7 +41,7 @@
         <el-form-item prop="nickname">
           <el-input
             v-model="registerData.registerForm.nickname"
-            :placeholder="t('pageLabels.p25124ed74c')"
+            :placeholder="t('auth.u.niCheng')"
             size="large"
             :prefix-icon="iconAvatar"
           />

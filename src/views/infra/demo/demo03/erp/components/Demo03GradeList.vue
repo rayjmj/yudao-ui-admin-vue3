@@ -7,7 +7,7 @@
       @click="openForm('create')"
       v-hasPermi="['infra:demo03-student:create']"
     >
-      <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p2cd9e6ce81') }}
+      <Icon icon="ep:plus" class="mr-5px" /> {{ t('infra.actions.add') }}
     </el-button>
       <el-button
           type="danger"
@@ -16,7 +16,7 @@
           @click="handleDeleteBatch"
           v-hasPermi="['infra:demo03-student:delete']"
       >
-        <Icon icon="ep:delete" class="mr-5px" /> {{ t('pageLabels.p362aedce37') }}
+        <Icon icon="ep:delete" class="mr-5px" /> {{ t('infra.actions.batchDelete') }}
       </el-button>
     <el-table
         row-key="id"
@@ -27,17 +27,17 @@
         @selection-change="handleRowCheckboxChange"
     >
           <el-table-column type="selection" width="55" />
-      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" />
-       <el-table-column :label="t('pageLabels.p364bd1bf05')" align="center" prop="name" />
-      <el-table-column :label="t('pageLabels.p10b965b948')" align="center" prop="teacher" />
+      <el-table-column :label="t('infra.table.id')" align="center" prop="id" />
+       <el-table-column :label="t('infra.pgForm.name')" align="center" prop="name" />
+      <el-table-column :label="t('infra.u.banZhuRen')" align="center" prop="teacher" />
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('infra.table.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
+      <el-table-column :label="t('infra.table.operation')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -45,7 +45,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['infra:demo03-student:update']"
           >
-            {{ t('pageLabels.pa7f814c0a4') }}
+            {{ t('infra.table.edit') }}
           </el-button>
           <el-button
             link
@@ -53,7 +53,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['infra:demo03-student:delete']"
           >
-            {{ t('pageLabels.p3755f56f2f') }}
+            {{ t('infra.table.delete') }}
           </el-button>
         </template>
       </el-table-column>

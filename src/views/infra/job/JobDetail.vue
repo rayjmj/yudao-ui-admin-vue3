@@ -1,34 +1,34 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="t('pageLabels.pcb1587a214')" width="700px">
+  <Dialog v-model="dialogVisible" :title="t('infra.u.renWuXiangXi')" width="700px">
     <el-descriptions :column="1" border>
-      <el-descriptions-item :label="t('pageLabels.p017af56cd5')" min-width="60">
+      <el-descriptions-item :label="t('infra.u.taskNo')" min-width="60">
         {{ detailData.id }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p2e30469899')">
+      <el-descriptions-item :label="t('infra.u.renWuMingCheng')">
         {{ detailData.name }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pb7d4128dcd')">
+      <el-descriptions-item :label="t('infra.u.renWuZhuangTai')">
         <dict-tag :type="DICT_TYPE.INFRA_JOB_STATUS" :value="detailData.status" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pec3119800b')">
+      <el-descriptions-item :label="t('infra.u.chuLiQiDeMingZi')">
         {{ detailData.handlerName }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pddc1dd16aa')">
+      <el-descriptions-item :label="t('infra.u.chuLiQiDeCanShu')">
         {{ detailData.handlerParam }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p6859f82ab2')">
+      <el-descriptions-item :label="t('infra.u.cronBiaoDaShi')">
         {{ detailData.cronExpression }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p7a35a7d3fb')">
+      <el-descriptions-item :label="t('infra.u.chongShiCiShu')">
         {{ detailData.retryCount }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pf86d661b05')">
+      <el-descriptions-item :label="t('infra.u.chongShiJianGe')">
         {{ detailData.retryInterval + ' 毫秒' }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p4bdf128cf0')">
+      <el-descriptions-item :label="t('infra.u.jianKongChaoShiShiJian')">
         {{ detailData.monitorTimeout > 0 ? detailData.monitorTimeout + ' 毫秒' : '未开启' }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pb921a6639f')">
+      <el-descriptions-item :label="t('infra.u.houXuZhiXingShiJian')">
         <el-timeline>
           <el-timeline-item
             v-for="(nextTime, index) in nextTimes"

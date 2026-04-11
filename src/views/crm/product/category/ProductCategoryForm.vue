@@ -7,9 +7,9 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('crm.ui.product.category.productCategory.lbl63d80f')" prop="parentId">
-        <el-select v-model="formData.parentId" :placeholder="t('crm.ui.product.category.productCategory.lbl2bd10f')">
-          <el-option :key="0" :label="t('crm.ui.product.category.productCategory.lblab886b')" :value="0" />
+      <el-form-item :label="t('crm.ui.product.category.productCategory.fuJiFenLei')" prop="parentId">
+        <el-select v-model="formData.parentId" :placeholder="t('crm.ui.product.category.productCategory.qingXuanZeShangJiFenLei')">
+          <el-option :key="0" :label="t('crm.ui.product.category.productCategory.dingJiFenLei')" :value="0" />
           <el-option
             v-for="item in productCategoryList"
             :key="item.id"
@@ -18,8 +18,8 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.product.category.productCategory.lblae4fc2')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('crm.ui.product.category.productCategory.lblb255a5')" />
+      <el-form-item :label="t('crm.ui.product.category.productCategory.mingCheng')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('crm.ui.product.category.productCategory.qingShuRuMingCheng')" />
       </el-form-item>
     </el-form>
     <template #footer>

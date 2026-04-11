@@ -1,10 +1,10 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.incentive.commission.list.lblf85de5')" prop="userId">
+      <el-form-item :label="t('crm.ui.incentive.commission.list.yuanGong')" prop="userId">
         <GenericRemoteIdSelect
           v-model="queryParams.userId"
-          :placeholder="t('crm.ui.business.business.lbl882e62')"
+          :placeholder="t('crm.ui.business.business.shuRuXingMingZhangHaoHuoShouJiHaoSouSuo')"
           class="!w-240px"
           :build-params="(kw) => ({ keyword: kw || undefined })"
           :load-page="UserApi.getUserPage"
@@ -12,15 +12,15 @@
           :label-formatter="(u) => `${u.nickname}（#${u.id}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblf67531')" prop="periodValue">
-        <el-input v-model="queryParams.periodValue" :placeholder="t('crm.ui.incentive.commissionRecord.commissionRecord.lbl809ab4')" clearable class="!w-240px" />
+      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.zhouQiZhi')" prop="periodValue">
+        <el-input v-model="queryParams.periodValue" :placeholder="t('crm.ui.incentive.commissionRecord.commissionRecord.ruV3')" clearable class="!w-240px" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commission.list.lbl15e697')" prop="auditStatus">
+      <el-form-item :label="t('crm.ui.incentive.commission.list.shenHeZhuangTai')" prop="auditStatus">
         <el-select v-model="queryParams.auditStatus" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lbl68002d')" :value="0" />
-          <el-option :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblc849a9')" :value="1" />
-          <el-option :label="t('crm.ui.dealer.projectFiling.list.lbl9650f8')" :value="2" />
-          <el-option :label="t('crm.ui.dealer.projectFiling.list.lble4d672')" :value="3" />
+          <el-option :label="t('crm.ui.incentive.commissionRecord.commissionRecord.daiShenHe')" :value="0" />
+          <el-option :label="t('crm.ui.incentive.commissionRecord.commissionRecord.shenHeZhong')" :value="1" />
+          <el-option :label="t('crm.ui.dealer.projectFiling.list.yiTongGuo')" :value="2" />
+          <el-option :label="t('crm.ui.dealer.projectFiling.list.yiBoHui')" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -36,16 +36,16 @@
     <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
       <el-table-column label="ID" align="center" prop="id" min-width="72" />
       <el-table-column :label="t('crm.ui.incentive.commissionRecord.list.iD')" align="center" prop="userId" min-width="120" />
-      <el-table-column :label="t('crm.ui.incentive.commissionRecord.list.lblb12125')" align="center" prop="periodValue" min-width="120" />
-      <el-table-column :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblc8c968')" align="right" prop="baseAmount" min-width="140">
+      <el-table-column :label="t('crm.ui.incentive.commissionRecord.list.zhouQi')" align="center" prop="periodValue" min-width="120" />
+      <el-table-column :label="t('crm.ui.incentive.commissionRecord.commissionRecord.jiShuJinE')" align="right" prop="baseAmount" min-width="140">
         <template #default="{ row }">{{ row.baseAmount?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl57b029')" align="right" prop="commissionAmount" min-width="160">
+      <el-table-column :label="t('crm.ui.incentive.commission.list.tiChengJinE')" align="right" prop="commissionAmount" min-width="160">
         <template #default="{ row }">
           <span style="color: #E6A23C; font-weight: bold">{{ row.commissionAmount?.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl15e697')" align="center" prop="auditStatus" min-width="120">
+      <el-table-column :label="t('crm.ui.incentive.commission.list.shenHeZhuangTai')" align="center" prop="auditStatus" min-width="120">
         <template #default="{ row }">
           <el-tag v-if="row.auditStatus === 0" type="info">待审核</el-tag>
           <el-tag v-else-if="row.auditStatus === 1" type="warning">审核中</el-tag>
@@ -53,7 +53,7 @@
           <el-tag v-else type="danger">已驳回</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lbld1d17b')" align="center" prop="paymentStatus" min-width="130">
+      <el-table-column :label="t('crm.ui.incentive.commissionRecord.commissionRecord.faFangZhuangTai')" align="center" prop="paymentStatus" min-width="130">
         <template #default="{ row }">
           <el-tag v-if="row.paymentStatus === 0" type="info">未发放</el-tag>
           <el-tag v-else type="success">已发放</el-tag>

@@ -1,13 +1,13 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.incentive.commissionRule.commissionRule.lblbcb105')" prop="name">
-        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.incentive.commissionRule.commissionRule.lblc40dc4')" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.incentive.commissionRule.commissionRule.guiZeMingCheng')" prop="name">
+        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.incentive.commissionRule.commissionRule.qingShuRuGuiZeMingCheng')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
         <el-select v-model="queryParams.status" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.incentive.commissionRule.list.lblca3dd4')" :value="0" />
-          <el-option :label="t('crm.ui.incentive.commissionRule.list.lblbe5a2e')" :value="1" />
+          <el-option :label="t('crm.ui.incentive.commissionRule.list.qiYong')" :value="0" />
+          <el-option :label="t('crm.ui.incentive.commissionRule.list.jinYong')" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -22,15 +22,15 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
       <el-table-column label="ID" align="center" prop="id" min-width="72" />
-      <el-table-column :label="t('crm.ui.incentive.commissionRule.commissionRule.lblbcb105')" align="center" prop="name" min-width="200" show-overflow-tooltip />
-      <el-table-column :label="t('crm.ui.incentive.commissionRule.commissionRule.lbl2b9e84')" align="center" prop="baseType" min-width="130">
+      <el-table-column :label="t('crm.ui.incentive.commissionRule.commissionRule.guiZeMingCheng')" align="center" prop="name" min-width="200" show-overflow-tooltip />
+      <el-table-column :label="t('crm.ui.incentive.commissionRule.commissionRule.jiShuLeiXing')" align="center" prop="baseType" min-width="130">
         <template #default="{ row }">
           <el-tag v-if="row.baseType === 1">按回款</el-tag>
           <el-tag v-else type="success">按出货</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" align="center" prop="effectiveDate" min-width="130" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbla4dfd8')" align="center" prop="expiryDate" min-width="130" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shengXiaoRiQi')" align="center" prop="effectiveDate" min-width="130" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shiXiaoRiQi')" align="center" prop="expiryDate" min-width="130" />
       <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100">
         <template #default="{ row }">
           <el-tag v-if="row.status === 0" type="success">启用</el-tag>

@@ -1,24 +1,24 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="600px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl38d0bf')" prop="dimensionType">
+      <el-form-item :label="t('crm.ui.incentive.salesTarget.salesTarget.weiDuLeiXing')" prop="dimensionType">
         <el-select v-model="formData.dimensionType" :placeholder="t('common.selectText')" @change="onDimensionTypeChange">
-          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl806d7f')" :value="1" />
-          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl087555')" :value="2" />
-          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl0c32a3')" :value="3" />
-          <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" :value="4" />
+          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.gongSi')" :value="1" />
+          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.daQu')" :value="2" />
+          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.geRen')" :value="3" />
+          <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" :value="4" />
         </el-select>
       </el-form-item>
       <el-form-item :label="dimensionLabel" prop="dimensionId" v-if="formData.dimensionType && formData.dimensionType !== 1">
         <GenericRemoteDeptIdSelect
           v-if="formData.dimensionType === 2"
           v-model="formData.dimensionId"
-          :placeholder="t('crm.ui.incentive.salesTarget.salesTarget.lblbb4031')"
+          :placeholder="t('crm.ui.incentive.salesTarget.salesTarget.shuRuBuMenMingChengSouSuoDaQu')"
         />
         <GenericRemoteIdSelect
           v-else-if="formData.dimensionType === 3"
           v-model="formData.dimensionId"
-          :placeholder="t('crm.ui.business.business.lbl882e62')"
+          :placeholder="t('crm.ui.business.business.shuRuXingMingZhangHaoHuoShouJiHaoSouSuo')"
           :build-params="(kw) => ({ keyword: kw || undefined })"
           :load-page="UserApi.getUserPage"
           :load-one="UserApi.getUser"
@@ -27,41 +27,41 @@
         <GenericRemoteIdSelect
           v-else-if="formData.dimensionType === 4"
           v-model="formData.dimensionId"
-          :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl516c09')"
+          :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.shuRuJingXiaoShangMingChengSouSuo')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="DealerApi.getDealerPage"
           :load-one="DealerApi.getDealer"
           :label-formatter="(d) => `${d.name}（${d.dealerNo}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.salesTarget.salesTarget.lble1c5ee')" prop="productLine">
+      <el-form-item :label="t('crm.ui.incentive.salesTarget.salesTarget.chanPinXian')" prop="productLine">
         <el-select v-model="formData.productLine" :placeholder="t('common.selectText')">
-          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.lblc8f994')" :value="0" />
+          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.quanBu')" :value="0" />
           <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.oK')" :value="1" />
           <el-option label="RGP" :value="2" />
-          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl70b375')" :value="3" />
+          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.huLiYe')" :value="3" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl81ce34')" prop="periodType">
+      <el-form-item :label="t('crm.ui.incentive.salesTarget.salesTarget.zhouQiLeiXing')" prop="periodType">
         <el-select v-model="formData.periodType" :placeholder="t('common.selectText')">
-          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl6d25c6')" :value="1" />
-          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.lble53588')" :value="2" />
-          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl1a7434')" :value="3" />
+          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.nianDu')" :value="1" />
+          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.jiDu')" :value="2" />
+          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.yueDu')" :value="3" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblf67531')" prop="periodValue">
+      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.zhouQiZhi')" prop="periodValue">
         <el-input v-model="formData.periodValue" :placeholder="t('crm.ui.incentive.salesTarget.salesTarget.q1202603')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl472e3b')" prop="targetAmount">
+      <el-form-item :label="t('crm.ui.incentive.salesTarget.salesTarget.muBiaoJinE')" prop="targetAmount">
         <el-input-number v-model="formData.targetAmount" :precision="2" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.salesTarget.salesTarget.lblcad41f')" prop="actualAmount">
+      <el-form-item :label="t('crm.ui.incentive.salesTarget.salesTarget.shiJiJinE')" prop="actualAmount">
         <el-input-number v-model="formData.actualAmount" :precision="2" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl5b9507')" prop="completionRate">
+      <el-form-item :label="t('crm.ui.incentive.salesTarget.salesTarget.wanChengL')" prop="completionRate">
         <el-input-number v-model="formData.completionRate" :precision="2" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
         <el-input v-model="formData.remark" type="textarea" :rows="3" />
       </el-form-item>
     </el-form>

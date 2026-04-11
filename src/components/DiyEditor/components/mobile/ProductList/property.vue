@@ -5,7 +5,7 @@
         <SpuShowcase v-model="formData.spuIds" />
       </el-card>
       <el-card header="商品样式" class="property-group" shadow="never">
-        <el-form-item :label="t('pageLabels.pb0961e172b')" prop="type">
+        <el-form-item :label="t('mall.u.buJu')" prop="type">
           <el-radio-group v-model="formData.layoutType">
             <el-tooltip class="item" content="双列" placement="bottom">
               <el-radio-button value="twoCol">
@@ -24,13 +24,13 @@
             </el-tooltip>
           </el-radio-group>
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p47b74133f2')" prop="fields.name.show">
+        <el-form-item :label="t('mall.u.shangPinMingCheng')" prop="fields.name.show">
           <div class="flex gap-8px">
             <ColorInput v-model="formData.fields.name.color" />
             <el-checkbox v-model="formData.fields.name.show" />
           </div>
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p41f54c30b2')" prop="fields.price.show">
+        <el-form-item :label="t('mall.u.shangPinJiaGe')" prop="fields.price.show">
           <div class="flex gap-8px">
             <ColorInput v-model="formData.fields.price.color" />
             <el-checkbox v-model="formData.fields.price.show" />
@@ -38,17 +38,17 @@
         </el-form-item>
       </el-card>
       <el-card header="角标" class="property-group" shadow="never">
-        <el-form-item :label="t('pageLabels.pc791950893')" prop="badge.show">
+        <el-form-item :label="t('mall.pgForm.badge')" prop="badge.show">
           <el-switch v-model="formData.badge.show" />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.pc791950893')" prop="badge.imgUrl" v-if="formData.badge.show">
+        <el-form-item :label="t('mall.pgForm.badge')" prop="badge.imgUrl" v-if="formData.badge.show">
           <UploadImg v-model="formData.badge.imgUrl" height="44px" width="72px">
             <template #tip> 建议尺寸：36 * 22 </template>
           </UploadImg>
         </el-form-item>
       </el-card>
       <el-card header="商品样式" class="property-group" shadow="never">
-        <el-form-item :label="t('pageLabels.p5e35560173')" prop="borderRadiusTop">
+        <el-form-item :label="t('mall.u.shangYuanJiao')" prop="borderRadiusTop">
           <el-slider
             v-model="formData.borderRadiusTop"
             :max="100"
@@ -58,7 +58,7 @@
             :show-input-controls="false"
           />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p7a7e9e7228')" prop="borderRadiusBottom">
+        <el-form-item :label="t('mall.u.xiaYuanJiao')" prop="borderRadiusBottom">
           <el-slider
             v-model="formData.borderRadiusBottom"
             :max="100"
@@ -68,7 +68,7 @@
             :show-input-controls="false"
           />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p940c88657e')" prop="space">
+        <el-form-item :label="t('mall.pgForm.interval')" prop="space">
           <el-slider
             v-model="formData.space"
             :max="100"

@@ -10,11 +10,11 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item :label="t('crm.ui.backlog.components.customerPutPoolRemindList.lblf5aef4')" prop="sceneType">
+      <el-form-item :label="t('crm.ui.backlog.components.customerPutPoolRemindList.guiShu')" prop="sceneType">
         <el-select
           v-model="queryParams.sceneType"
           class="!w-240px"
-          :placeholder="t('crm.ui.backlog.components.customerPutPoolRemindList.lblf5aef4')"
+          :placeholder="t('crm.ui.backlog.components.customerPutPoolRemindList.guiShu')"
           @change="handleQuery"
         >
           <el-option
@@ -29,27 +29,27 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true" table-layout="auto">
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" fixed="left" prop="name" min-width="160">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.keHuMingCheng')" fixed="left" prop="name" min-width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.lblcdaa73')" prop="source" min-width="100">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.keHuLaiYuan')" prop="source" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lblad0911')" align="center" prop="mobile" min-width="120" />
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl6b629f')" align="center" prop="telephone" min-width="130" />
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl27bcf6')" align="center" prop="email" min-width="180" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl08b846')" prop="level" min-width="135">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.shouJi')" align="center" prop="mobile" min-width="120" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.dianHua')" align="center" prop="telephone" min-width="130" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.youXiang')" align="center" prop="email" min-width="180" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.keHuJiBie')" prop="level" min-width="135">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_LEVEL" :value="scope.row.level" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lblef2d17')" prop="industryId" min-width="100">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.keHuHangYe')" prop="industryId" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
@@ -57,16 +57,16 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        :label="t('crm.ui.backlog.components.clueFollowList.lbleb13a1')"
+        :label="t('crm.ui.backlog.components.clueFollowList.xiaCiLianXiShiJian')"
         prop="contactNextTime"
         width="180px" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" min-width="200" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.lbl37eafb')" prop="lockStatus">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark" min-width="200" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.suoDingZhuangTai')" prop="lockStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.lockStatus" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.lbl0dd711')" prop="dealStatus">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.chengJiaoZhuangTai')" prop="dealStatus">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.dealStatus" />
         </template>
@@ -74,20 +74,20 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        :label="t('crm.ui.backlog.components.clueFollowList.lbl620a2f')"
+        :label="t('crm.ui.backlog.components.clueFollowList.zuiHouGenJinShiJian')"
         prop="contactLastTime"
         width="180px" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl4f9ac4')" prop="contactLastContent" min-width="200" />
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld7970f')" align="center" prop="detailAddress" min-width="180" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.lbledf48b')" prop="poolDay" min-width="140">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.zuiHouGenJinJiLu')" prop="contactLastContent" min-width="200" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.diZhi')" align="center" prop="detailAddress" min-width="180" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.juLiJinRuGongHaiTianShu')" prop="poolDay" min-width="140">
         <template #default="scope"> {{ scope.row.poolDay }} 天</template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserName" min-width="100px" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl76c0bf')" prop="ownerUserDeptName" min-width="100px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')" prop="ownerUserName" min-width="100px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.suoShuBuMen')" prop="ownerUserDeptName" min-width="100px" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')"
+        :label="t('crm.ui.backlog.components.clueFollowList.gengXinShiJian')"
         prop="updateTime"
         width="180px" />
       <el-table-column
@@ -96,7 +96,7 @@
         :label="t('common.createTime')"
         prop="createTime"
         width="180px" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creatorName" min-width="100px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.chuangJianRen')" prop="creatorName" min-width="100px" />
     </el-table>
     <!-- 分页 -->
     <Pagination

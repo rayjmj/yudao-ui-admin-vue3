@@ -11,7 +11,7 @@
           v-model="search"
           class="!w-60"
           size="default"
-          :placeholder="t('pageLabels.p50771129da')"
+          :placeholder="t('ai.u.enterSearchText')"
           :suffix-icon="Search"
           @change="getActiveTabsRole"
         />
@@ -22,12 +22,12 @@
           class="ml-20px"
         >
           <Icon icon="ep:user" class="mr-1.25" />
-          {{ t('pageLabels.pa02d1c92a9') }}
+          {{ t('ai.u.addRole') }}
         </el-button>
       </div>
       <!-- tabs -->
       <el-tabs v-model="activeTab" @tab-click="handleTabsClick" class="relative h-full">
-        <el-tab-pane :label="t('pageLabels.p243d23181f')" name="my-role" class="flex flex-col h-full overflow-y-auto">
+        <el-tab-pane :label="t('ai.u.myRoles')" name="my-role" class="flex flex-col h-full overflow-y-auto">
           <RoleList
             :loading="loading"
             :role-list="myRoleList"
@@ -39,7 +39,7 @@
             class="mt-3"
           />
         </el-tab-pane>
-        <el-tab-pane :label="t('pageLabels.pf993a4761f')" name="public-role" class="!pt-2">
+        <el-tab-pane :label="t('ai.u.publicRoles')" name="public-role" class="!pt-2">
           <RoleCategoryList
             class="mx-3"
             :category-list="categoryList"

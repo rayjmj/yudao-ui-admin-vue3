@@ -1,26 +1,26 @@
 <template>
-  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" :title="t('pageLabels.p4f55ee1e68')" width="800">
+  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" :title="t('system.table.detail')" width="800">
     <el-descriptions :column="1" border>
-      <el-descriptions-item :label="t('pageLabels.p4215760e35')" min-width="120">
+      <el-descriptions-item :label="t('system.u.riZhiZhuJian')" min-width="120">
         {{ detailData.id }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pfa8cbad280')">
+      <el-descriptions-item :label="t('system.u.youXiangZhangHao')">
         {{ accountList.find((account) => account.id === detailData.accountId)?.mail }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.peac4bfa311')">
+      <el-descriptions-item :label="t('system.u.youJianMuBan')">
         {{ detailData.templateId }} | {{ detailData.templateCode }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pc29292a331')">
+      <el-descriptions-item :label="t('system.u.moBanFaSongRenMingCheng')">
         {{ detailData.templateNickname }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p2f35bf7f1e')">
+      <el-descriptions-item :label="t('system.u.jieShouYongHu')">
         <span v-if="detailData.userType && detailData.userId">
           <dict-tag :type="DICT_TYPE.USER_TYPE" :value="detailData.userType" />
           ({{ detailData.userId }})
         </span>
         <span v-else>无</span>
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p8304cbc53f')">
+      <el-descriptions-item :label="t('system.u.jieShouXinXi')">
         <div>
           <div v-if="detailData.toMails && detailData.toMails.length > 0">
             收件：
@@ -42,28 +42,28 @@
           </div>
         </div>
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pb74ef817d0')">
+      <el-descriptions-item :label="t('system.u.youJianBiaoTi')">
         {{ detailData.templateTitle }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pc2c69a7817')">
+      <el-descriptions-item :label="t('system.u.youJianNeiRong')">
         <div v-dompurify-html="detailData.templateContent"></div>
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p319f0f915a')">
+      <el-descriptions-item :label="t('system.u.youJianCanShu')">
         {{ detailData.templateParams }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p84e3802f60')">
+      <el-descriptions-item :label="t('system.table.createTime')">
         {{ formatDate(detailData.createTime) }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p9fa54101d1')">
+      <el-descriptions-item :label="t('system.u.faSongZhuangTai')">
         <dict-tag :type="DICT_TYPE.SYSTEM_MAIL_SEND_STATUS" :value="detailData.sendStatus" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p98c64dd619')">
+      <el-descriptions-item :label="t('system.pgForm.sendTime')">
         {{ formatDate(detailData.sendTime) }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p8ab2dea578')">
+      <el-descriptions-item :label="t('system.u.faSongFanHuiDeXiaoXiBianHao')">
         {{ detailData.sendMessageId }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p4a3f849391')">
+      <el-descriptions-item :label="t('system.u.faSongYiChang')">
         {{ detailData.sendException }}
       </el-descriptions-item>
     </el-descriptions>

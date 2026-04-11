@@ -1,10 +1,10 @@
 <template>
   <ComponentContainerProperty v-model="formData.style">
     <el-form label-width="40px" :model="formData">
-      <el-form-item :label="t('pageLabels.pad3fd0f4c7')" prop="id">
+      <el-form-item :label="t('mall.u.wenZhang')" prop="id">
         <el-select
           v-model="formData.id"
-          :placeholder="t('pageLabels.pb44b07a8fd')"
+          :placeholder="t('mall.u.qingXuanZeWenZhang')"
           class="w-full"
           filterable
           remote

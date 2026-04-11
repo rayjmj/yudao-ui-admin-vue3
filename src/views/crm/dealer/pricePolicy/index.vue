@@ -1,10 +1,10 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" prop="dealerId">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" prop="dealerId">
         <GenericRemoteIdSelect
           v-model="queryParams.dealerId"
-          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl99b926')"
+          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.qingXuanZeJingXiaoShang')"
           class="!w-240px"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="DealerApi.getDealerPage"
@@ -23,12 +23,12 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" align="center" prop="dealerName" min-width="160px" />
-      <el-table-column :label="t('crm.ui.business.detail.list.lbl8552a9')" align="center" prop="productName" min-width="160px" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbl506566')" align="center" prop="dealerPrice" min-width="120px" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbl94a2dc')" align="center" prop="rebatePercent" min-width="120px" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" align="center" prop="effectiveDate" min-width="120px" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbla4dfd8')" align="center" prop="expiryDate" min-width="120px" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" align="center" prop="dealerName" min-width="160px" />
+      <el-table-column :label="t('crm.ui.business.detail.list.chanPin')" align="center" prop="productName" min-width="160px" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.gongHuoJia')" align="center" prop="dealerPrice" min-width="120px" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.fanLiBiLi')" align="center" prop="rebatePercent" min-width="120px" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shengXiaoRiQi')" align="center" prop="effectiveDate" min-width="120px" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shiXiaoRiQi')" align="center" prop="expiryDate" min-width="120px" />
       <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
       <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">

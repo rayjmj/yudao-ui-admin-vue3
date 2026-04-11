@@ -7,13 +7,13 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('pageLabels.pe28d76530c')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.pec6619b842')" />
+      <el-form-item :label="t('ai.u.toolName')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('ai.u.enterToolName')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p29e05a9bed')" prop="description">
-        <el-input type="textarea" v-model="formData.description" :placeholder="t('pageLabels.p9afa27b5ce')" />
+      <el-form-item :label="t('ai.u.toolDescription')" prop="description">
+        <el-input type="textarea" v-model="formData.description" :placeholder="t('ai.u.enterToolDescription')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
+      <el-form-item :label="t('ai.pgForm.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -26,8 +26,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('ai.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('ai.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

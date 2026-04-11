@@ -126,9 +126,9 @@
 
         <!-- 操作按钮 -->
         <div class="flex justify-end gap-8px mt-12px pt-12px border-t border-[#eee]">
-          <el-button size="small" @click="dialogVisible = false">{{ t('pageLabels.p6c14bd7f6f') }}</el-button>
+          <el-button size="small" @click="dialogVisible = false">{{ t('ai.u.close') }}</el-button>
           <el-button type="primary" size="small" @click="openUrl(selectedResult.url)">
-            {{ t('pageLabels.p33e5e2412e') }}
+            {{ t('ai.u.openSource') }}
           </el-button>
         </div>
       </div>

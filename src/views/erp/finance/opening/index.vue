@@ -1,36 +1,36 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('erp.ui.finance.budget.budget.lbleb5d71')" prop="fiscalYearId">
-        <el-select v-model="queryParams.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.lblbad322')" clearable class="!w-240px">
+      <el-form-item :label="t('erp.ui.finance.budget.budget.kuaiJiNianDu')" prop="fiscalYearId">
+        <el-select v-model="queryParams.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.qingXuanZeKuaiJiNianDu')" clearable class="!w-240px">
           <el-option v-for="item in yearList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery" type="primary"><Icon icon="ep:search" class="mr-5px" /> {{ t('crm.ui.statistics.customer.list.lbl63c424') }}</el-button>
-        <el-button @click="handleAddRow" type="success" plain><Icon icon="ep:plus" class="mr-5px" /> {{ t('erp.ui.finance.journal.journalEntry.lbl9eefe6') }}</el-button>
+        <el-button @click="handleQuery" type="primary"><Icon icon="ep:search" class="mr-5px" /> {{ t('crm.ui.statistics.customer.list.chaXun') }}</el-button>
+        <el-button @click="handleAddRow" type="success" plain><Icon icon="ep:plus" class="mr-5px" /> {{ t('erp.ui.finance.journal.journalEntry.tianJiaXing') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
 
   <ContentWrap>
-    <el-alert :title="t('erp.ui.finance.opening.list.lbld489d4')"
+    <el-alert :title="t('erp.ui.finance.opening.list.qiChuYuEYongYuXiTongShangXianShiDaoRuLiShiKeMuYuEDaoRuHouJiangShengChengKaiZhang')"
       type="info" :closable="false" show-icon style="margin-bottom: 16px" />
 
     <el-table :data="formItems" :stripe="true" show-summary :summary-method="getSummary" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" min-width="60" align="center" />
-      <el-table-column :label="t('erp.ui.finance.budget.budget.lbl7a3c49')" min-width="250">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" type="index" min-width="60" align="center" />
+      <el-table-column :label="t('erp.ui.finance.budget.budget.kuaiJiKeMu')" min-width="250">
         <template #default="scope">
-          <el-select v-model="scope.row.accountId" :placeholder="t('erp.ui.finance.glentry.list.lbl57c0b6')" filterable class="!w-full"
+          <el-select v-model="scope.row.accountId" :placeholder="t('erp.ui.finance.glentry.list.qingXuanZeKeMu')" filterable class="!w-full"
             @change="(val: any) => onAccountChange(scope.$index, val)">
             <el-option v-for="item in accountList" :key="item.id"
               :label="`${item.accountCode} - ${item.accountName}`" :value="item.id" />
           </el-select>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" min-width="110" />
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="150" />
-      <el-table-column :label="t('erp.ui.finance.opening.list.lbl3ccd06')" align="center" min-width="90">
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.keMuBianMa')" align="center" prop="accountCode" min-width="110" />
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.keMuMingCheng')" prop="accountName" min-width="150" />
+      <el-table-column :label="t('erp.ui.finance.opening.list.keMuLeiXing')" align="center" min-width="90">
         <template #default="scope">
           <el-tag v-if="scope.row.rootType === 1" size="small">资产</el-tag>
           <el-tag v-else-if="scope.row.rootType === 2" type="warning" size="small">负债</el-tag>
@@ -39,13 +39,13 @@
           <el-tag v-else-if="scope.row.rootType === 6" type="info" size="small">损益</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lblfd1c60')" align="right" min-width="160">
+      <el-table-column :label="t('erp.ui.finance.glentry.list.jieFangJinE')" align="right" min-width="160">
         <template #default="scope">
           <el-input-number v-model="scope.row.debitAmount" :min="0" :precision="2" :controls="false"
             class="!w-full" placeholder="0.00" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl9c9a9c')" align="right" min-width="160">
+      <el-table-column :label="t('erp.ui.finance.glentry.list.daiFangJinE')" align="right" min-width="160">
         <template #default="scope">
           <el-input-number v-model="scope.row.creditAmount" :min="0" :precision="2" :controls="false"
             class="!w-full" placeholder="0.00" />
@@ -63,13 +63,13 @@
     <!-- 差额提示 -->
     <el-row :gutter="16" style="margin-top: 16px">
       <el-col :span="8">
-        <el-statistic :title="t('erp.ui.finance.journal.journalEntry.lblc63e1c')" :value="totalDebit" :precision="2" />
+        <el-statistic :title="t('erp.ui.finance.journal.journalEntry.jieFangHeJi')" :value="totalDebit" :precision="2" />
       </el-col>
       <el-col :span="8">
-        <el-statistic :title="t('erp.ui.finance.journal.journalEntry.lbl4aac33')" :value="totalCredit" :precision="2" />
+        <el-statistic :title="t('erp.ui.finance.journal.journalEntry.daiFangHeJi')" :value="totalCredit" :precision="2" />
       </el-col>
       <el-col :span="8">
-        <el-statistic :title="t('erp.ui.finance.journal.journalEntry.lblb67b44')" :value="difference" :precision="2"
+        <el-statistic :title="t('erp.ui.finance.journal.journalEntry.chaE')" :value="difference" :precision="2"
           :value-style="{ color: Math.abs(difference) < 0.01 ? '#67C23A' : '#F56C6C', fontWeight: 'bold' }" />
       </el-col>
     </el-row>
@@ -78,7 +78,7 @@
       <el-button type="primary" size="large" @click="handleImport" :loading="importLoading"
         :disabled="formItems.length === 0 || Math.abs(difference) >= 0.01"
         v-hasPermi="['erp:opening-balance:create']">
-        <Icon icon="ep:upload" class="mr-5px" /> {{ t('erp.ui.finance.opening.list.lbl51d583') }}
+        <Icon icon="ep:upload" class="mr-5px" /> {{ t('erp.ui.finance.opening.list.daoRuQiChuYuE') }}
       </el-button>
     </div>
   </ContentWrap>

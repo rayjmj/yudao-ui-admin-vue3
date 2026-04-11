@@ -7,32 +7,32 @@
       :rules="formRules"
       label-width="150px"
     >
-      <el-form-item :label="t('pageLabels.p9ed627bcf6')" prop="mail">
-        <el-input v-model="formData.mail" :placeholder="t('pageLabels.pf2dc24deb8')" />
+      <el-form-item :label="t('system.u.youXiang')" prop="mail">
+        <el-input v-model="formData.mail" :placeholder="t('system.u.qingShuRuYouXiang')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pa1aaf352cb')" prop="username">
-        <el-input v-model="formData.username" :placeholder="t('pageLabels.pad5f05f1cf')" />
+      <el-form-item :label="t('system.u.yongHuMing')" prop="username">
+        <el-input v-model="formData.username" :placeholder="t('system.u.qingShuRuYongHuMing')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pc839a8ff17')" prop="password">
+      <el-form-item :label="t('system.u.miMa')" prop="password">
         <el-input
           v-model="formData.password"
-          :placeholder="t('pageLabels.p713b738250')"
+          :placeholder="t('system.u.qingShuRuMiMa')"
           type="password"
           show-password
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p67500f3969')" prop="host">
-        <el-input v-model="formData.host" :placeholder="t('pageLabels.p67332da169')" />
+      <el-form-item :label="t('system.u.smtpFuWuQiYuMing')" prop="host">
+        <el-input v-model="formData.host" :placeholder="t('system.u.qingShuRuSmtpFuWuQiYuMing')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pb2757fddab')" prop="port">
+      <el-form-item :label="t('system.u.smtpFuWuQiDuanKou')" prop="port">
         <el-input-number
           v-model="formData.port"
-          :placeholder="t('pageLabels.pe8697a298d')"
+          :placeholder="t('system.u.qingShuRuSmtpFuWuQiDuanKou')"
           :min="1"
           :max="65535"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p83228f16b8')">
+      <el-form-item :label="t('system.u.shiFouKaiQiSsl')">
         <el-radio-group v-model="formData.sslEnable">
           <el-radio
             v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
@@ -43,7 +43,7 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p8f99daeadd')">
+      <el-form-item :label="t('system.u.shiFouKaiQiStarttls')">
         <el-radio-group v-model="formData.starttlsEnable">
           <el-radio
             v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
@@ -56,8 +56,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

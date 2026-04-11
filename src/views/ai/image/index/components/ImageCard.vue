@@ -6,13 +6,13 @@
     <div class="!flex !flex-row !justify-between">
       <div>
         <el-button type="primary" text bg v-if="detail?.status === AiImageStatusEnum.IN_PROGRESS">
-          {{ t('pageLabels.p57c08c730a') }}
+          {{ t('ai.u.generating') }}
         </el-button>
         <el-button text bg v-else-if="detail?.status === AiImageStatusEnum.SUCCESS">
-          {{ t('pageLabels.pe99b48a29b') }}
+          {{ t('ai.u.completed') }}
         </el-button>
         <el-button type="danger" text bg v-else-if="detail?.status === AiImageStatusEnum.FAIL">
-          {{ t('pageLabels.p5caf279339') }}
+          {{ t('ai.u.error') }}
         </el-button>
       </div>
       <!-- 操作区 -->

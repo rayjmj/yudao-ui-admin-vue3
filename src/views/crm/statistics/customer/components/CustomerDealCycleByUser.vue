@@ -10,14 +10,14 @@
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" min-width="80" />
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerDealCycleByUser.lbld9af83')" align="center" prop="ownerUserName" min-width="200" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" align="center" type="index" min-width="80" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerDealCycleByUser.riQi')" align="center" prop="ownerUserName" min-width="200" />
       <el-table-column
-        :label="t('crm.ui.statistics.customer.components.customerDealCycleByArea.lblac43a9')"
+        :label="t('crm.ui.statistics.customer.components.customerDealCycleByArea.chengJiaoZhouQiTian')"
         align="center"
         prop="customerDealCycle"
         min-width="200" />
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerDealCycleByArea.lble0d038')" align="center" prop="customerDealCount" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerDealCycleByArea.chengJiaoKeHuShu')" align="center" prop="customerDealCount" min-width="200" />
     </el-table>
   </el-card>
 </template>

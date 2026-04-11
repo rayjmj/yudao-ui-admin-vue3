@@ -35,7 +35,7 @@
             />
           </el-form-item>
           <el-form-item
-            :label="t('pageLabels.p96530b3ffd')"
+            :label="t('bpm.u.xiaYiGeJieDianDeShenPiRen')"
             prop="nextAssignees"
             v-if="nextAssigneesActivityNode.length > 0"
           >
@@ -51,11 +51,11 @@
           </el-form-item>
           <el-form-item
             v-if="runningTask.signEnable"
-            :label="t('pageLabels.p8ba46c43fe')"
+            :label="t('bpm.u.qianMing')"
             prop="signPicUrl"
             ref="approveSignFormRef"
           >
-            <el-button @click="signRef.open()">{{ t('pageLabels.p420b20f6ec') }}</el-button>
+            <el-button @click="signRef.open()">{{ t('bpm.u.dianJiQianMing') }}</el-button>
             <el-image
               class="w-90px h-40px ml-5px"
               v-if="approveReasonForm.signPicUrl"
@@ -100,10 +100,10 @@
           :rules="rejectReasonRule"
           label-width="100px"
         >
-          <el-form-item :label="t('pageLabels.p801ab0896b')" prop="reason">
+          <el-form-item :label="t('bpm.u.shenPiYiJian')" prop="reason">
             <el-input
               v-model="rejectReasonForm.reason"
-              :placeholder="t('pageLabels.pe90e52fe2c')"
+              :placeholder="t('bpm.u.qingShuRuShenPiYiJian')"
               type="textarea"
               :rows="4"
             />
@@ -145,13 +145,13 @@
           :rules="copyFormRule"
           label-width="100px"
         >
-          <el-form-item :label="t('pageLabels.pdb9f866c44')" prop="copyUserIds">
+          <el-form-item :label="t('bpm.u.chaoSongRen')" prop="copyUserIds">
             <el-select
               v-model="copyForm.copyUserIds"
               clearable
               style="width: 100%"
               multiple
-              :placeholder="t('pageLabels.pcb96567431')"
+              :placeholder="t('bpm.u.qingXuanZeChaoSongRen')"
             >
               <el-option
                 v-for="item in userOptions"
@@ -161,11 +161,11 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item :label="t('pageLabels.pc750796b9a')" prop="copyReason">
+          <el-form-item :label="t('bpm.u.chaoSongYiJian')" prop="copyReason">
             <el-input
               v-model="copyForm.copyReason"
               clearable
-              :placeholder="t('pageLabels.p780130644f')"
+              :placeholder="t('bpm.u.qingShuRuChaoSongYiJian')"
               type="textarea"
               :rows="3"
             />
@@ -203,7 +203,7 @@
           :rules="transferFormRule"
           label-width="100px"
         >
-          <el-form-item :label="t('pageLabels.p61057e2647')" prop="assigneeUserId">
+          <el-form-item :label="t('bpm.u.xinShenPiRen')" prop="assigneeUserId">
             <el-select v-model="transferForm.assigneeUserId" clearable style="width: 100%">
               <el-option
                 v-for="item in userOptions"
@@ -213,11 +213,11 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item :label="t('pageLabels.p801ab0896b')" prop="reason">
+          <el-form-item :label="t('bpm.u.shenPiYiJian')" prop="reason">
             <el-input
               v-model="transferForm.reason"
               clearable
-              :placeholder="t('pageLabels.pe90e52fe2c')"
+              :placeholder="t('bpm.u.qingShuRuShenPiYiJian')"
               type="textarea"
               :rows="3"
             />
@@ -255,7 +255,7 @@
           :rules="delegateFormRule"
           label-width="100px"
         >
-          <el-form-item :label="t('pageLabels.p69eea8b7e5')" prop="delegateUserId">
+          <el-form-item :label="t('bpm.u.jieShouRen')" prop="delegateUserId">
             <el-select v-model="delegateForm.delegateUserId" clearable style="width: 100%">
               <el-option
                 v-for="item in userOptions"
@@ -265,11 +265,11 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item :label="t('pageLabels.p801ab0896b')" prop="reason">
+          <el-form-item :label="t('bpm.u.shenPiYiJian')" prop="reason">
             <el-input
               v-model="delegateForm.reason"
               clearable
-              :placeholder="t('pageLabels.pe90e52fe2c')"
+              :placeholder="t('bpm.u.qingShuRuShenPiYiJian')"
               type="textarea"
               :rows="3"
             />
@@ -307,7 +307,7 @@
           :rules="addSignFormRule"
           label-width="100px"
         >
-          <el-form-item :label="t('pageLabels.p7bd84ff0f1')" prop="addSignUserIds">
+          <el-form-item :label="t('bpm.u.jiaQianChuLiRen')" prop="addSignUserIds">
             <el-select v-model="addSignForm.addSignUserIds" multiple clearable style="width: 100%">
               <el-option
                 v-for="item in userOptions"
@@ -317,11 +317,11 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item :label="t('pageLabels.p801ab0896b')" prop="reason">
+          <el-form-item :label="t('bpm.u.shenPiYiJian')" prop="reason">
             <el-input
               v-model="addSignForm.reason"
               clearable
-              :placeholder="t('pageLabels.pe90e52fe2c')"
+              :placeholder="t('bpm.u.qingShuRuShenPiYiJian')"
               type="textarea"
               :rows="3"
             />
@@ -361,7 +361,7 @@
           :rules="deleteSignFormRule"
           label-width="100px"
         >
-          <el-form-item :label="t('pageLabels.p9128bc8a27')" prop="deleteSignTaskId">
+          <el-form-item :label="t('bpm.u.jianQianRenYuan')" prop="deleteSignTaskId">
             <el-select v-model="deleteSignForm.deleteSignTaskId" clearable style="width: 100%">
               <el-option
                 v-for="item in runningTask.children"
@@ -371,11 +371,11 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item :label="t('pageLabels.p801ab0896b')" prop="reason">
+          <el-form-item :label="t('bpm.u.shenPiYiJian')" prop="reason">
             <el-input
               v-model="deleteSignForm.reason"
               clearable
-              :placeholder="t('pageLabels.pe90e52fe2c')"
+              :placeholder="t('bpm.u.qingShuRuShenPiYiJian')"
               type="textarea"
               :rows="3"
             />
@@ -413,7 +413,7 @@
           :rules="returnFormRule"
           label-width="100px"
         >
-          <el-form-item :label="t('pageLabels.pb4bcbdacb8')" prop="targetTaskDefinitionKey">
+          <el-form-item :label="t('bpm.u.tuiHuiJieDian')" prop="targetTaskDefinitionKey">
             <el-select v-model="returnForm.targetTaskDefinitionKey" clearable style="width: 100%">
               <el-option
                 v-for="item in returnList"
@@ -423,11 +423,11 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item :label="t('pageLabels.pf84f9df34c')" prop="returnReason">
+          <el-form-item :label="t('bpm.u.tuiHuiLiYou')" prop="returnReason">
             <el-input
               v-model="returnForm.returnReason"
               clearable
-              :placeholder="t('pageLabels.p636c4d0e56')"
+              :placeholder="t('bpm.u.qingShuRuTuiHuiLiYou')"
               type="textarea"
               :rows="3"
             />
@@ -466,19 +466,19 @@
           :rules="cancelFormRule"
           label-width="100px"
         >
-          <el-form-item :label="t('pageLabels.p3ec03b0a51')" prop="cancelReason">
+          <el-form-item :label="t('bpm.u.quXiaoLiYou')" prop="cancelReason">
             <span class="text-#878c93 text-12px">&nbsp; 取消后，该审批流程将自动结束</span>
             <el-input
               v-model="cancelForm.cancelReason"
               clearable
-              :placeholder="t('pageLabels.pf3c60a1f5e')"
+              :placeholder="t('bpm.u.qingShuRuQuXiaoLiYou')"
               type="textarea"
               :rows="3"
             />
           </el-form-item>
           <el-form-item>
             <el-button :disabled="formLoading" type="primary" @click="handleCancel()">
-              {{ t('pageLabels.pb56d9ac6c5') }}
+              {{ t('bpm.u.queRen') }}
             </el-button>
             <el-button @click="closePopover('cancel', cancelFormRef)">{{ t('bpm.processDetail.buttons.cancel') }}</el-button>
           </el-form-item>

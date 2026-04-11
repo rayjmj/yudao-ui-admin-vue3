@@ -8,26 +8,26 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('pageLabels.p11c83e06ad')" prop="code">
+      <el-form-item :label="t('ai.u.flowKey')" prop="code">
         <el-input
           v-model="queryParams.code"
-          :placeholder="t('pageLabels.paee78752d7')"
+          :placeholder="t('ai.u.enterFlowKey')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p323a83058b')" prop="name">
+      <el-form-item :label="t('ai.u.flowName')" prop="name">
         <el-input
           v-model="queryParams.name"
-          :placeholder="t('pageLabels.pe9399a1359')"
+          :placeholder="t('ai.u.enterFlowName')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('pageLabels.p62e951a692')" clearable class="!w-240px">
+      <el-form-item :label="t('ai.pgForm.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('ai.pgForm.status')" clearable class="!w-240px">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="dict.value"
@@ -36,27 +36,27 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
+      <el-form-item :label="t('ai.table.createTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-:placeholder="t('pageLabels.p1f29196891')"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('ai.common.startDatePlaceholder')"
+          end-:placeholder="t('ai.common.endDatePlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('ai.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('ai.common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['ai:workflow:create']"
         >
-          <Icon icon="ep:plus" /> {{ t('pageLabels.p2cd9e6ce81') }}
+          <Icon icon="ep:plus" /> {{ t('ai.actions.add') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -65,22 +65,22 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" />
-      <el-table-column :label="t('pageLabels.p11c83e06ad')" align="center" prop="code" />
-      <el-table-column :label="t('pageLabels.p323a83058b')" align="center" prop="name" />
+      <el-table-column :label="t('ai.table.id')" align="center" prop="id" />
+      <el-table-column :label="t('ai.u.flowKey')" align="center" prop="code" />
+      <el-table-column :label="t('ai.u.flowName')" align="center" prop="name" />
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('ai.table.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
       />
-      <el-table-column :label="t('pageLabels.pe0361480e3')" align="center" prop="remark" />
-      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" key="status">
+      <el-table-column :label="t('ai.pgForm.remark')" align="center" prop="remark" />
+      <el-table-column :label="t('ai.pgForm.status')" align="center" key="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" fixed="right">
+      <el-table-column :label="t('ai.table.operation')" align="center" fixed="right">
         <template #default="scope">
           <el-button
             type="primary"
@@ -88,7 +88,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['ai:workflow:update']"
           >
-            {{ t('pageLabels.pc9c77517fe') }}
+            {{ t('ai.u.modify') }}
           </el-button>
           <el-button
             link
@@ -96,7 +96,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['ai:workflow:delete']"
           >
-            {{ t('pageLabels.p3755f56f2f') }}
+            {{ t('ai.table.delete') }}
           </el-button>
         </template>
       </el-table-column>

@@ -8,17 +8,17 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('crm.ui.business.components.businessProduct.lblac7995')" prop="name">
+      <el-form-item :label="t('crm.ui.business.components.businessProduct.chanPinMingCheng')" prop="name">
         <el-input
           v-model="queryParams.name"
-          :placeholder="t('crm.ui.product.product.lble9ae08')"
+          :placeholder="t('crm.ui.product.product.qingShuRuChanPinMingCheng')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.qingXuanZeZhuangTai')" clearable class="!w-240px">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_STATUS)"
             :key="dict.value"
@@ -41,7 +41,7 @@
           v-hasPermi="['crm:product:export']"
         >
           <Icon icon="ep:download" class="mr-5px" />
-          {{ t('crm.ui.product.list.lbl96795f') }}
+          {{ t('crm.ui.product.list.daoChu') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -50,40 +50,40 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" align="center" prop="name" min-width="160">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.chanPinMingCheng')" align="center" prop="name" min-width="160">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.product.product.lblf01571')" align="center" prop="categoryName" min-width="160" />
-      <el-table-column :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')" align="center" prop="unit">
+      <el-table-column :label="t('crm.ui.product.product.chanPinLeiXing')" align="center" prop="categoryName" min-width="160" />
+      <el-table-column :label="t('crm.ui.business.detail.businessProductList.chanPinDanWei')" align="center" prop="unit">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="scope.row.unit" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.product.product.lblf986bd')" align="center" prop="no" />
+      <el-table-column :label="t('crm.ui.product.product.chanPinBianMa')" align="center" prop="no" />
       <el-table-column
-        :label="t('crm.ui.business.components.businessProduct.lbl3cd13e')"
+        :label="t('crm.ui.business.components.businessProduct.jiaGeYuan')"
         align="center"
         prop="price"
         :formatter="erpPriceTableColumnFormatter"
         width="100" />
-      <el-table-column :label="t('crm.ui.product.product.lbl7006cd')" align="center" prop="description" min-width="150" />
-      <el-table-column :label="t('crm.ui.product.product.lbl46e9d2')" align="center" prop="status" min-width="120">
+      <el-table-column :label="t('crm.ui.product.product.chanPinMiaoShu')" align="center" prop="description" min-width="150" />
+      <el-table-column :label="t('crm.ui.product.product.shangJiaZhuangTai')" align="center" prop="status" min-width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" align="center" prop="ownerUserName" min-width="120" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')" align="center" prop="ownerUserName" min-width="120" />
       <el-table-column
-        :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')"
+        :label="t('crm.ui.backlog.components.clueFollowList.gengXinShiJian')"
         align="center"
         prop="updateTime"
         :formatter="dateFormatter"
         width="180px" />
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" align="center" prop="creatorName" min-width="120" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.chuangJianRen')" align="center" prop="creatorName" min-width="120" />
       <el-table-column
         :label="t('common.createTime')"
         align="center"

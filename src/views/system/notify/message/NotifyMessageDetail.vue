@@ -1,40 +1,40 @@
 <template>
-  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" :title="t('pageLabels.p4f55ee1e68')">
+  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" :title="t('system.table.detail')">
     <el-descriptions :column="1" border>
-      <el-descriptions-item :label="t('pageLabels.p9f42dac67e')" min-width="120">
+      <el-descriptions-item :label="t('system.table.id')" min-width="120">
         {{ detailData.id }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p31ab92d142')">
+      <el-descriptions-item :label="t('system.pgForm.userType')">
         <dict-tag :type="DICT_TYPE.USER_TYPE" :value="detailData.userType" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pec750ef6f4')">
+      <el-descriptions-item :label="t('system.pgForm.userNo')">
         {{ detailData.userId }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pc91253f710')">
+      <el-descriptions-item :label="t('system.u.moBanBianHao')">
         {{ detailData.templateId }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p5695a64926')">
+      <el-descriptions-item :label="t('system.pgForm.templateCode')">
         {{ detailData.templateCode }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p008bf3594b')">
+      <el-descriptions-item :label="t('system.u.faSongRenMingCheng')">
         {{ detailData.templateNickname }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p54ebbb0d24')">
+      <el-descriptions-item :label="t('system.u.moBanNeiRong')">
         {{ detailData.templateContent }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p59bcfa6448')">
+      <el-descriptions-item :label="t('system.u.moBanCanShu')">
         {{ detailData.templateParams }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p653d8b5b2a')">
+      <el-descriptions-item :label="t('system.u.moBanLeiXing')">
         <dict-tag :type="DICT_TYPE.SYSTEM_NOTIFY_TEMPLATE_TYPE" :value="detailData.templateType" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pbfc6b3297b')">
+      <el-descriptions-item :label="t('system.u.shiFouYiDu')">
         <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="detailData.readStatus" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p9af1a26279')">
+      <el-descriptions-item :label="t('system.u.yueDuShiJian')">
         {{ formatDate(detailData.readTime) }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p84e3802f60')">
+      <el-descriptions-item :label="t('system.table.createTime')">
         {{ formatDate(detailData.createTime) }}
       </el-descriptions-item>
     </el-descriptions>

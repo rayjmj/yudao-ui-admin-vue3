@@ -1,10 +1,10 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('erp.ui.finance.currency.currency.lblf61379')" prop="fromCurrency">
+      <el-form-item :label="t('erp.ui.finance.currency.currency.yuanBiZhong')" prop="fromCurrency">
         <el-input v-model="queryParams.fromCurrency" :placeholder="t('erp.ui.finance.currency.list.uSD')" clearable class="!w-150px" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.currency.currency.lbl0f1fe5')" prop="toCurrency">
+      <el-form-item :label="t('erp.ui.finance.currency.currency.muBiaoBiZhong')" prop="toCurrency">
         <el-input v-model="queryParams.toCurrency" :placeholder="t('erp.ui.finance.currency.currency.cNY')" clearable class="!w-150px" />
       </el-form-item>
       <el-form-item>
@@ -19,12 +19,12 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
-      <el-table-column :label="t('erp.ui.finance.currency.currency.lblf61379')" align="center" prop="fromCurrency" min-width="100" />
-      <el-table-column :label="t('erp.ui.finance.currency.currency.lbl0f1fe5')" align="center" prop="toCurrency" min-width="100" />
-      <el-table-column :label="t('erp.ui.finance.currency.currency.lbla4bf2f')" align="right" prop="exchangeRate" min-width="150">
+      <el-table-column :label="t('erp.ui.finance.currency.currency.yuanBiZhong')" align="center" prop="fromCurrency" min-width="100" />
+      <el-table-column :label="t('erp.ui.finance.currency.currency.muBiaoBiZhong')" align="center" prop="toCurrency" min-width="100" />
+      <el-table-column :label="t('erp.ui.finance.currency.currency.huiL')" align="right" prop="exchangeRate" min-width="150">
         <template #default="scope">{{ scope.row.exchangeRate?.toFixed(6) }}</template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" align="center" prop="effectiveDate" min-width="130" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shengXiaoRiQi')" align="center" prop="effectiveDate" min-width="130" />
       <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180" />
       <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="150">
         <template #default="scope">

@@ -8,22 +8,22 @@
     :inline-message="true"
   >
     <el-table :data="formData" class="-mt-10px">
-      <el-table-column :label="t('pageLabels.p6cd7c92cbd')" type="index" width="100" />
-      <el-table-column :label="t('pageLabels.p364bd1bf05')" min-width="150">
+      <el-table-column :label="t('infra.table.indexColumn')" type="index" width="100" />
+      <el-table-column :label="t('infra.pgForm.name')" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.name`" :rules="formRules.name" class="mb-0px!">
-            <el-input v-model="row.name" :placeholder="t('pageLabels.p010c15854e')" />
+            <el-input v-model="row.name" :placeholder="t('infra.pgForm.namePlaceholder')" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.pda335e204f')" min-width="150">
+      <el-table-column :label="t('infra.u.fenShu')" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.score`" :rules="formRules.score" class="mb-0px!">
-            <el-input v-model="row.score" :placeholder="t('pageLabels.pcdc49d0266')" />
+            <el-input v-model="row.score" :placeholder="t('infra.u.qingShuRuFenShu')" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column align="center" fixed="right" :label="t('pageLabels.pf3ea6d345e')" width="60">
+      <el-table-column align="center" fixed="right" :label="t('infra.table.operation')" width="60">
         <template #default="{ $index }">
           <el-button @click="handleDelete($index)" link>—</el-button>
         </template>
@@ -31,7 +31,7 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3">
-    <el-button @click="handleAdd" round>{{ t('pageLabels.p0c6b0bccba') }}</el-button>
+    <el-button @click="handleAdd" round>{{ t('infra.u.tianJiaXueShengKeCheng') }}</el-button>
   </el-row>
 </template>
 <script setup lang="ts">

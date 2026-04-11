@@ -2,7 +2,7 @@
   <ComponentContainerProperty v-model="formData.style">
     <!-- 表单 -->
     <el-form label-width="80px" :model="formData" class="m-t-8px">
-      <el-form-item :label="t('pageLabels.p59b308c817')" prop="imgUrl">
+      <el-form-item :label="t('mall.u.shangChuanTuPian')" prop="imgUrl">
         <UploadImg v-model="formData.imgUrl" height="50px" width="auto" class="min-w-80px">
           <template #tip>
             <el-text type="info" size="small"> 推荐宽度 750</el-text>
@@ -12,7 +12,7 @@
     </el-form>
 
     <el-button type="primary" plain class="w-full" @click="handleOpenEditDialog">
-      {{ t('pageLabels.p51c58b7857') }}
+      {{ t('mall.u.sheZhiReQu') }}
     </el-button>
   </ComponentContainerProperty>
   <!-- 热区编辑对话框 -->

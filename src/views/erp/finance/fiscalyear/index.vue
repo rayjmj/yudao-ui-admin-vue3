@@ -1,8 +1,8 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('erp.ui.finance.fiscalyear.fiscalYear.lbl9a124e')" prop="name">
-        <el-input v-model="queryParams.name" :placeholder="t('erp.ui.finance.fiscalyear.list.lblad0390')" clearable @keyup.enter="handleQuery" class="!w-240px" />
+      <el-form-item :label="t('erp.ui.finance.fiscalyear.fiscalYear.nianDuMingCheng')" prop="name">
+        <el-input v-model="queryParams.name" :placeholder="t('erp.ui.finance.fiscalyear.list.qingShuRuNianDuMingCheng')" clearable @keyup.enter="handleQuery" class="!w-240px" />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
@@ -19,10 +19,10 @@
       <el-table-column type="expand">
         <template #default="scope">
           <el-table :data="scope.row.periods" :stripe="true" style="margin: 10px 50px" table-layout="auto">
-            <el-table-column :label="t('erp.ui.finance.fiscalyear.list.lbl6bcb96')" align="center" prop="name" />
-            <el-table-column :label="t('crm.ui.statistics.customer.list.lbl196891')" align="center" prop="startDate" />
-            <el-table-column :label="t('crm.ui.statistics.customer.list.lblb2b5de')" align="center" prop="endDate" />
-            <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.lbl761bf5')" align="center" prop="closed">
+            <el-table-column :label="t('erp.ui.finance.fiscalyear.list.qiJianMingCheng')" align="center" prop="name" />
+            <el-table-column :label="t('crm.ui.statistics.customer.list.kaiShiRiQi')" align="center" prop="startDate" />
+            <el-table-column :label="t('crm.ui.statistics.customer.list.jieShuRiQi')" align="center" prop="endDate" />
+            <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.yiGuanBi')" align="center" prop="closed">
               <template #default="{ row }">
                 <el-switch v-model="row.closed" @change="handlePeriodClosedChange(row)" v-hasPermi="['erp:fiscal-year:update']" />
               </template>
@@ -30,15 +30,15 @@
           </el-table>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.fiscalyear.fiscalYear.lbl9a124e')" align="center" prop="name" />
-      <el-table-column :label="t('crm.ui.statistics.customer.list.lbl196891')" align="center" prop="startDate" />
-      <el-table-column :label="t('crm.ui.statistics.customer.list.lblb2b5de')" align="center" prop="endDate" />
-      <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.lbl761bf5')" align="center" prop="closed">
+      <el-table-column :label="t('erp.ui.finance.fiscalyear.fiscalYear.nianDuMingCheng')" align="center" prop="name" />
+      <el-table-column :label="t('crm.ui.statistics.customer.list.kaiShiRiQi')" align="center" prop="startDate" />
+      <el-table-column :label="t('crm.ui.statistics.customer.list.jieShuRiQi')" align="center" prop="endDate" />
+      <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.yiGuanBi')" align="center" prop="closed">
         <template #default="scope">
           <el-switch v-model="scope.row.closed" @change="handleClosedChange(scope.row)" v-hasPermi="['erp:fiscal-year:update']" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" align="center" prop="remark" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" align="center" prop="remark" />
       <el-table-column :label="t('common.operate')" align="center">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['erp:fiscal-year:update']">{{ t('common.edit') }}</el-button>

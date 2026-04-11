@@ -7,23 +7,23 @@
       :rules="formRules"
       label-width="80px"
     >
-      <el-form-item :label="t('pageLabels.p6dde52f3e2')" prop="type">
+      <el-form-item :label="t('system.u.ziDianLeiXing')" prop="type">
         <el-input
           v-model="formData.dictType"
           :disabled="typeof formData.id !== 'undefined'"
-          :placeholder="t('pageLabels.p6d4589a342')"
+          :placeholder="t('system.u.qingShuRuCanShuMingCheng')"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p193d6348c7')" prop="label">
-        <el-input v-model="formData.label" :placeholder="t('pageLabels.pc2aaf712a4')" />
+      <el-form-item :label="t('system.u.shuJuBiaoQian')" prop="label">
+        <el-input v-model="formData.label" :placeholder="t('system.u.qingShuRuShuJuBiaoQian')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p09e027091a')" prop="value">
-        <el-input v-model="formData.value" :placeholder="t('pageLabels.pb4b45e9529')" />
+      <el-form-item :label="t('system.u.shuJuJianZhi')" prop="value">
+        <el-input v-model="formData.value" :placeholder="t('system.u.qingShuRuShuJuJianZhi')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p424aaf17b7')" prop="sort">
+      <el-form-item :label="t('system.u.xianShiPaiXu')" prop="sort">
         <el-input-number v-model="formData.sort" :min="0" controls-position="right" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
+      <el-form-item :label="t('system.pgForm.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -34,7 +34,7 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p34f38f1f5d')" prop="colorType">
+      <el-form-item :label="t('system.u.yanSeLeiXing')" prop="colorType">
         <el-select v-model="formData.colorType">
           <el-option
             v-for="item in colorTypeOptions"
@@ -45,15 +45,15 @@
         </el-select>
       </el-form-item>
       <el-form-item label="CSS Class" prop="cssClass">
-        <el-input v-model="formData.cssClass" :placeholder="t('pageLabels.p26176263c4')" />
+        <el-input v-model="formData.cssClass" :placeholder="t('system.u.qingShuRuCssClass')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
-        <el-input v-model="formData.remark" :placeholder="t('pageLabels.pac962cb9a6')" type="textarea" />
+      <el-form-item :label="t('system.pgForm.remark')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('system.u.qingShuRuNeiRong')" type="textarea" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

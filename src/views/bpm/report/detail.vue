@@ -3,19 +3,19 @@
     <template v-if="report">
       <!-- 头部信息 -->
       <el-descriptions :column="3" border class="mb-20px">
-        <el-descriptions-item :label="t('pageLabels.p748d7dc7e3')" :span="3">{{ report.title }}</el-descriptions-item>
-        <el-descriptions-item :label="t('pageLabels.p3c75f3646a')">{{ report.userNickname || report.userId }}</el-descriptions-item>
-        <el-descriptions-item :label="t('pageLabels.p91061a56c0')">{{ report.deptName || '-' }}</el-descriptions-item>
-        <el-descriptions-item :label="t('pageLabels.p5a65077544')">{{ report.reportDate }}</el-descriptions-item>
-        <el-descriptions-item :label="t('pageLabels.p06d0f38dd2')">
+        <el-descriptions-item :label="t('bpm.u.biaoTi')" :span="3">{{ report.title }}</el-descriptions-item>
+        <el-descriptions-item :label="t('bpm.u.tiJiaoRen')">{{ report.userNickname || report.userId }}</el-descriptions-item>
+        <el-descriptions-item :label="t('bpm.u.buMen')">{{ report.deptName || '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="t('bpm.u.huiBaoRiQi')">{{ report.reportDate }}</el-descriptions-item>
+        <el-descriptions-item :label="t('bpm.u.muBan')">
           <el-tag size="small">{{ report.templateName || '-' }}</el-tag>
         </el-descriptions-item>
-        <el-descriptions-item :label="t('pageLabels.p62e951a692')">
+        <el-descriptions-item :label="t('bpm.pgForm.status')">
           <el-tag :type="report.status === 0 ? 'warning' : 'success'" size="small">
             {{ report.status === 0 ? '草稿' : '已提交' }}
           </el-tag>
         </el-descriptions-item>
-        <el-descriptions-item :label="t('pageLabels.pe2ecfd6487')">{{ formatDate(report.createTime) }}</el-descriptions-item>
+        <el-descriptions-item :label="t('bpm.u.submittedAt')">{{ formatDate(report.createTime) }}</el-descriptions-item>
       </el-descriptions>
 
       <!-- 汇报内容 -->
@@ -99,17 +99,17 @@
         <div class="flex items-center">
           <el-input
             v-model="commentText"
-            :placeholder="t('pageLabels.p79928dd922')"
+            :placeholder="t('bpm.u.xiePingLun')"
             class="mr-10px"
             @keyup.enter="handleSendComment"
           />
           <el-button type="primary" :loading="submittingComment" @click="handleSendComment" :disabled="!commentText.trim()">
-            {{ t('pageLabels.p1214d633a4') }}
+            {{ t('bpm.u.faSong') }}
           </el-button>
         </div>
       </el-card>
 
-      <el-button @click="router.back()">{{ t('pageLabels.p11d0241540') }}</el-button>
+      <el-button @click="router.back()">{{ t('bpm.u.fanHui') }}</el-button>
     </template>
   </ContentWrap>
 </template>

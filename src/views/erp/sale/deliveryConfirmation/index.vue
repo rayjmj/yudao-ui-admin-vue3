@@ -3,9 +3,9 @@
     <el-form ref="queryFormRef" :inline="true" :model="queryParams" class="-mb-15px" label-width="68px">
       <el-form-item :label="t('common.status')" prop="status">
         <el-select v-model="queryParams.status" class="!w-200px" clearable :placeholder="t('common.selectText')">
-          <el-option :label="t('erp.ui.sale.deliveryConfirmation.list.lblafbc1c')" :value="0" />
-          <el-option :label="t('erp.ui.sale.deliveryConfirmation.list.lblb94d24')" :value="1" />
-          <el-option :label="t('crm.ui.compliance.dealerQualification.list.lbl374f76')" :value="2" />
+          <el-option :label="t('erp.ui.sale.deliveryConfirmation.list.daiQianShou')" :value="0" />
+          <el-option :label="t('erp.ui.sale.deliveryConfirmation.list.yiQianShou')" :value="1" />
+          <el-option :label="t('crm.ui.compliance.dealerQualification.list.yiGuoQi')" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -17,18 +17,18 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" table-layout="auto">
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lblc93332')" prop="confirmationNo" min-width="180" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.qianShouDanHao')" prop="confirmationNo" min-width="180" />
       <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.iD')" prop="saleOutId" min-width="120" />
       <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.iD2')" prop="customerId" min-width="120" />
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lbl80f837')" prop="confirmMethod" min-width="140">
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.qianShouFangShi')" prop="confirmMethod" min-width="140">
         <template #default="{ row }">
           {{ row.confirmMethod === 1 ? 'H5签收' : row.confirmMethod === 2 ? '销售代确认' : '-' }}
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lbl5b951a')" prop="signerName" min-width="120" />
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lblb5ca59')" prop="confirmTime" min-width="170" />
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lbl213085')" prop="creditTermDays" min-width="120" />
-      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.lble836eb')" prop="dueDate" min-width="130" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.qianShouRen')" prop="signerName" min-width="120" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.qianShouShiJian')" prop="confirmTime" min-width="170" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.zhangQiTianShu')" prop="creditTermDays" min-width="120" />
+      <el-table-column align="center" :label="t('erp.ui.sale.deliveryConfirmation.list.yingShouRiQi')" prop="dueDate" min-width="130" />
       <el-table-column align="center" :label="t('common.status')" prop="status" min-width="110">
         <template #default="{ row }">
           <el-tag :type="statusTagType[row.status]">{{ statusMap[row.status] }}</el-tag>
@@ -37,14 +37,14 @@
       <el-table-column align="center" :label="t('common.operate')" min-width="200">
         <template #default="{ row }">
           <el-button v-hasPermi="['erp:delivery-confirmation:query']" link type="primary" @click="handleDetail(row)">
-            {{ t('erp.ui.finance.budget.list.lblee1e68') }}
+            {{ t('erp.ui.finance.budget.list.xiangQing') }}
           </el-button>
           <el-button v-if="row.status === 0" v-hasPermi="['erp:delivery-confirmation:update']"
                      link type="success" @click="handleConfirm(row)">
-            {{ t('erp.ui.sale.deliveryConfirmation.list.lbl64fa71') }}
+            {{ t('erp.ui.sale.deliveryConfirmation.list.daiQueRen') }}
           </el-button>
           <el-button v-if="row.status === 0" link type="warning" @click="copyLink(row)">
-            {{ t('erp.ui.sale.deliveryConfirmation.list.lbl0085e5') }}
+            {{ t('erp.ui.sale.deliveryConfirmation.list.fuZhiQianShouLianJie') }}
           </el-button>
         </template>
       </el-table-column>
@@ -53,21 +53,21 @@
   </ContentWrap>
 
   <!-- 详情弹窗 -->
-  <Dialog :title="t('erp.ui.sale.deliveryConfirmation.list.lbldfa6ab')" v-model="detailVisible" width="600px">
+  <Dialog :title="t('erp.ui.sale.deliveryConfirmation.list.qianShouQueRenXiangQing')" v-model="detailVisible" width="600px">
     <el-descriptions :column="2" border v-if="detailData">
-      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lblc93332')">{{ detailData.confirmationNo }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.qianShouDanHao')">{{ detailData.confirmationNo }}</el-descriptions-item>
       <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.iD')">{{ detailData.saleOutId }}</el-descriptions-item>
       <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.iD2')">{{ detailData.customerId }}</el-descriptions-item>
       <el-descriptions-item :label="t('common.status')">
         <el-tag :type="statusTagType[detailData.status]">{{ statusMap[detailData.status] }}</el-tag>
       </el-descriptions-item>
-      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lbl80f837')">{{ detailData.confirmMethod === 1 ? 'H5签收' : detailData.confirmMethod === 2 ? '销售代确认' : '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lbl5b951a')">{{ detailData.signerName || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lbl652e02')">{{ detailData.signerPhone || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lblb5ca59')">{{ detailData.confirmTime || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lbl213085')">{{ detailData.creditTermDays }}</el-descriptions-item>
-      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lble836eb')">{{ detailData.dueDate || '-' }}</el-descriptions-item>
-      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.lblc1c66b')" :span="2">{{ detailData.confirmationToken }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.qianShouFangShi')">{{ detailData.confirmMethod === 1 ? 'H5签收' : detailData.confirmMethod === 2 ? '销售代确认' : '-' }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.qianShouRen')">{{ detailData.signerName || '-' }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.qianShouRenDianHua')">{{ detailData.signerPhone || '-' }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.qianShouShiJian')">{{ detailData.confirmTime || '-' }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.zhangQiTianShu')">{{ detailData.creditTermDays }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.yingShouRiQi')">{{ detailData.dueDate || '-' }}</el-descriptions-item>
+      <el-descriptions-item :label="t('erp.ui.sale.deliveryConfirmation.list.qianShouLingPai')" :span="2">{{ detailData.confirmationToken }}</el-descriptions-item>
     </el-descriptions>
   </Dialog>
 </template>

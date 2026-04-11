@@ -1,10 +1,10 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.marketing.demoStock.demoStock.lbl735c00')" prop="locationType">
+      <el-form-item :label="t('crm.ui.marketing.demoStock.demoStock.weiZhiLeiXing')" prop="locationType">
         <el-select v-model="queryParams.locationType" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.lbl806d7f')" :value="1" />
-          <el-option :label="t('crm.ui.marketing.demoStock.list.lblf87a88')" :value="2" />
+          <el-option :label="t('crm.ui.incentive.salesTarget.salesTarget.gongSi')" :value="1" />
+          <el-option :label="t('crm.ui.marketing.demoStock.list.yiPuDaoYiYuan')" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -19,9 +19,9 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('crm.ui.marketing.demoStock.list.iD')" align="center" prop="productId" min-width="100px" />
-      <el-table-column :label="t('crm.ui.marketing.demo.list.lbld6617e')" align="center" prop="specParams" min-width="200px" />
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl893190')" align="center" prop="quantity" min-width="100px" />
-      <el-table-column :label="t('crm.ui.marketing.demoStock.demoStock.lbl735c00')" align="center" prop="locationType" min-width="120px">
+      <el-table-column :label="t('crm.ui.marketing.demo.list.guiGeCanShu')" align="center" prop="specParams" min-width="200px" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.shuLiang')" align="center" prop="quantity" min-width="100px" />
+      <el-table-column :label="t('crm.ui.marketing.demoStock.demoStock.weiZhiLeiXing')" align="center" prop="locationType" min-width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.locationType === 1">公司</el-tag>
           <el-tag v-else-if="scope.row.locationType === 2" type="success">已铺到医院</el-tag>

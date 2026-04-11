@@ -10,10 +10,10 @@
   <!-- 排行列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list" table-layout="auto">
-      <el-table-column :label="t('crm.ui.statistics.rank.components.contactCountRank.lbl0fc16d')" align="center" type="index" min-width="80" />
-      <el-table-column :label="t('crm.ui.incentive.commission.list.lblf85de5')" align="center" prop="nickname" min-width="200" />
-      <el-table-column :label="t('crm.ui.permission.components.permissionList.lbl1a56c0')" align="center" prop="deptName" min-width="200" />
-      <el-table-column :label="t('crm.ui.statistics.rank.components.productSalesRank.lbla646d7')" align="center" prop="count" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.rank.components.contactCountRank.gongSiPaiMing')" align="center" type="index" min-width="80" />
+      <el-table-column :label="t('crm.ui.incentive.commission.list.yuanGong')" align="center" prop="nickname" min-width="200" />
+      <el-table-column :label="t('crm.ui.permission.components.permissionList.buMen')" align="center" prop="deptName" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.rank.components.productSalesRank.chanPinXiaoLiang')" align="center" prop="count" min-width="200" />
     </el-table>
   </el-card>
 </template>

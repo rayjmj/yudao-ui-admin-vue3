@@ -1,19 +1,19 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="t('pageLabels.p4f55ee1e68')" width="800">
+  <Dialog v-model="dialogVisible" :title="t('system.table.detail')" width="800">
     <el-descriptions :column="1" border>
-      <el-descriptions-item :label="t('pageLabels.pf644555030')" min-width="160">
+      <el-descriptions-item :label="t('system.pgForm.socialPlatform')" min-width="160">
         <dict-tag :type="DICT_TYPE.SYSTEM_SOCIAL_TYPE" :value="detailData.type" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p90542e0a36')" min-width="120">
+      <el-descriptions-item :label="t('system.u.yongHuNiCheng')" min-width="120">
         {{ detailData.nickname }}
       </el-descriptions-item>
-      <el-descriptions :label="t('pageLabels.p2b78f76f26')" min-width="120">
+      <el-descriptions :label="t('system.u.yongHuTouXiang')" min-width="120">
         <el-image :src="detailData.avatar" class="h-30px w-30px" />
       </el-descriptions>
-      <el-descriptions-item :label="t('pageLabels.p7bfda319fd')" min-width="120">
+      <el-descriptions-item :label="t('system.u.sheJiaoToken')" min-width="120">
         {{ detailData.token }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pfbd1a4d138')" min-width="120">
+      <el-descriptions-item :label="t('system.u.yuanShiTokenShuJu')" min-width="120">
         <el-input
           v-model="detailData.rawTokenInfo"
           :autosize="{ maxRows: 20 }"
@@ -21,7 +21,7 @@
           type="textarea"
         />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p499d92f57d')" min-width="120">
+      <el-descriptions-item :label="t('system.u.yuanShiUserShuJu')" min-width="120">
         <el-input
           v-model="detailData.rawUserInfo"
           :autosize="{ maxRows: 20 }"
@@ -29,10 +29,10 @@
           type="textarea"
         />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p68fce9f549')" min-width="120">
+      <el-descriptions-item :label="t('system.u.zuiHouYiCiDeRenZhengCode')" min-width="120">
         {{ detailData.code }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p4997a6a3cc')" min-width="120">
+      <el-descriptions-item :label="t('system.u.zuiHouYiCiDeRenZhengState')" min-width="120">
         {{ detailData.state }}
       </el-descriptions-item>
     </el-descriptions>

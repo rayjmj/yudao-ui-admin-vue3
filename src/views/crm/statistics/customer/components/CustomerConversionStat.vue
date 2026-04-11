@@ -10,38 +10,38 @@
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" min-width="80" fixed="left" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" align="center" type="index" min-width="80" fixed="left" />
       <el-table-column
-        :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')"
+        :label="t('crm.ui.backlog.components.contractAuditList.keHuMingCheng')"
         align="center"
         prop="customerName"
         min-width="200"
         fixed="left" />
-      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lblf277a7')" align="center" prop="contractName" min-width="200" />
+      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.heTongMingCheng')" align="center" prop="contractName" min-width="200" />
       <el-table-column
-        :label="t('crm.ui.statistics.customer.components.customerConversionStat.lbl974e12')"
+        :label="t('crm.ui.statistics.customer.components.customerConversionStat.heTongZongJinE')"
         align="center"
         prop="totalPrice"
         min-width="200"
         :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
-        :label="t('crm.ui.statistics.customer.components.customerConversionStat.lbl7ff570')"
+        :label="t('crm.ui.statistics.customer.components.customerConversionStat.huiKuanJinE')"
         align="center"
         prop="receivablePrice"
         min-width="200"
         :formatter="erpPriceTableColumnFormatter" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.lblcdaa73')" prop="source" min-width="100">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.customerFollowList.keHuLaiYuan')" prop="source" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="scope.row.source" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lblef2d17')" prop="industryId" min-width="100">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.keHuHangYe')" prop="industryId" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" align="center" prop="ownerUserName" min-width="200" />
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" align="center" prop="creatorUserName" min-width="200" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')" align="center" prop="ownerUserName" min-width="200" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.chuangJianRen')" align="center" prop="creatorUserName" min-width="200" />
       <el-table-column
         :label="t('common.createTime')"
         align="center"
@@ -49,7 +49,7 @@
         :formatter="dateFormatter"
         min-width="200" />
       <el-table-column
-        :label="t('crm.ui.contract.contract.lbl951876')"
+        :label="t('crm.ui.contract.contract.xiaDanRiQi')"
         align="center"
         prop="orderDate"
         :formatter="dateFormatter"

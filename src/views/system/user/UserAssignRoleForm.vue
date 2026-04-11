@@ -1,21 +1,21 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="t('pageLabels.pd37efd4d6d')">
+  <Dialog v-model="dialogVisible" :title="t('system.u.fenPeiJueSe')">
     <el-form ref="formRef" v-loading="formLoading" :model="formData" label-width="80px">
-      <el-form-item :label="t('pageLabels.pa311ed747b')">
+      <el-form-item :label="t('system.u.yongHuMingCheng')">
         <el-input v-model="formData.username" :disabled="true" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p90542e0a36')">
+      <el-form-item :label="t('system.u.yongHuNiCheng')">
         <el-input v-model="formData.nickname" :disabled="true" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p6b26695e4d')">
-        <el-select v-model="formData.roleIds" multiple :placeholder="t('pageLabels.p30741f3cf7')">
+      <el-form-item :label="t('system.u.role')">
+        <el-select v-model="formData.roleIds" multiple :placeholder="t('system.u.qingXuanZeJueSe')">
           <el-option v-for="item in roleList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

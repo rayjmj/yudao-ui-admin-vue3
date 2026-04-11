@@ -1,21 +1,21 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.serviceQuality.complaint.list.lbl8e0e15')" prop="complaintNo">
-        <el-input v-model="queryParams.complaintNo" :placeholder="t('crm.ui.serviceQuality.complaint.list.lbl174efd')" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.serviceQuality.complaint.list.touSuBianHao')" prop="complaintNo">
+        <el-input v-model="queryParams.complaintNo" :placeholder="t('crm.ui.serviceQuality.complaint.list.qingShuRuTouSuBianHao')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.lbl04679e')" prop="complaintType">
+      <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.touSuLeiXing')" prop="complaintType">
         <el-select v-model="queryParams.complaintType" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.serviceQuality.complaint.list.lbl5e4469')" :value="1" />
-          <el-option :label="t('crm.ui.serviceQuality.complaint.list.lbl91a9c8')" :value="2" />
-          <el-option :label="t('crm.ui.serviceQuality.complaint.list.lbl04ca7a')" :value="3" />
+          <el-option :label="t('crm.ui.serviceQuality.complaint.list.chanPinZhiLiang')" :value="1" />
+          <el-option :label="t('crm.ui.serviceQuality.complaint.list.baoZhuangWenTi')" :value="2" />
+          <el-option :label="t('crm.ui.serviceQuality.complaint.list.yunShuSunHuai')" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
         <el-select v-model="queryParams.status" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbleb4e65')" :value="0" />
-          <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbl79ef0b')" :value="1" />
-          <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbl761bf5')" :value="2" />
+          <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.daiChuLi')" :value="0" />
+          <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.chuLiZhong')" :value="1" />
+          <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.yiGuanBi')" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -29,23 +29,23 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.serviceQuality.complaint.list.lbl8e0e15')" align="center" prop="complaintNo" min-width="180px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.complaint.list.lbl79e636')" align="center" prop="sourceType" min-width="100px">
+      <el-table-column :label="t('crm.ui.serviceQuality.complaint.list.touSuBianHao')" align="center" prop="complaintNo" min-width="180px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.complaint.list.laiYuan')" align="center" prop="sourceType" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.sourceType === 1">经销商</el-tag>
           <el-tag v-else-if="scope.row.sourceType === 2" type="success">医院</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.lbl04679e')" align="center" prop="complaintType" min-width="120px">
+      <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.touSuLeiXing')" align="center" prop="complaintType" min-width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.complaintType === 1" type="danger">产品质量</el-tag>
           <el-tag v-else-if="scope.row.complaintType === 2" type="warning">包装问题</el-tag>
           <el-tag v-else-if="scope.row.complaintType === 3" type="info">运输损坏</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" align="center" prop="batchNo" min-width="150px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.lbl5da11a')" align="center" prop="description" min-width="200px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.lbl4c04ce')" align="center" prop="handleResult" min-width="110px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.piCiHao')" align="center" prop="batchNo" min-width="150px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.wenTiMiaoShu')" align="center" prop="description" min-width="200px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.complaint.complaint.chuLiJieGuo')" align="center" prop="handleResult" min-width="110px">
         <template #default="scope">
           <el-tag v-if="scope.row.handleResult === 1" type="success">换货</el-tag>
           <el-tag v-else-if="scope.row.handleResult === 2" type="warning">退款</el-tag>

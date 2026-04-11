@@ -3,35 +3,35 @@
   <el-row justify="end">
     <el-button @click="openForm">
       <Icon class="mr-5px" icon="clarity:contract-line" />
-      {{ t('crm.ui.contract.components.contractList.lbl53602d') }}
+      {{ t('crm.ui.contract.components.contractList.chuangJianHeTong') }}
     </el-button>
   </el-row>
 
   <!-- 列表 -->
   <ContentWrap class="mt-10px">
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lblf277a7')" fixed="left" align="center" prop="name">
+      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.heTongMingCheng')" fixed="left" align="center" prop="name">
         <template #default="scope">
           <el-link type="primary" :underline="false" @click="openDetail(scope.row.id)">
             {{ scope.row.name }}
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lbl41733b')" align="center" prop="no" />
-      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" align="center" prop="customerName" />
+      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.heTongBianHao')" align="center" prop="no" />
+      <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.keHuMingCheng')" align="center" prop="customerName" />
       <el-table-column
-        :label="t('crm.ui.backlog.components.contractAuditList.lblc195a6')"
+        :label="t('crm.ui.backlog.components.contractAuditList.heTongJinEYuan')"
         align="center"
         prop="totalPrice"
         :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
-        :label="t('crm.ui.contract.contract.lbl8af6eb')"
+        :label="t('crm.ui.contract.contract.kaiShiShiJian')"
         align="center"
         prop="startTime"
         :formatter="dateFormatter"
         width="180px" />
       <el-table-column
-        :label="t('crm.ui.contract.contract.lbl9f49ab')"
+        :label="t('crm.ui.contract.contract.jieShuShiJian')"
         align="center"
         prop="endTime"
         :formatter="dateFormatter"

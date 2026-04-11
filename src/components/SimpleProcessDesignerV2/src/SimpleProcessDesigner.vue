@@ -7,7 +7,7 @@
       :readonly="false"
       @save="saveSimpleFlowModel"
     />
-    <Dialog v-model="errorDialogVisible" :title="t('pageLabels.p40525a7328')" width="400" :fullscreen="false">
+    <Dialog v-model="errorDialogVisible" :title="t('bpm.u.baoCunShiBai')" width="400" :fullscreen="false">
       <div class="mb-2">以下节点内容不完善，请修改后保存</div>
       <div
         class="mb-3 b-rounded-1 bg-gray-100 p-2 line-height-normal"
@@ -17,7 +17,7 @@
         {{ item.name }} : {{ NODE_DEFAULT_TEXT.get(item.type) }}
       </div>
       <template #footer>
-        <el-button type="primary" @click="errorDialogVisible = false">{{ t('pageLabels.pcb63c62e50') }}</el-button>
+        <el-button type="primary" @click="errorDialogVisible = false">{{ t('bpm.u.zhiDaoLe') }}</el-button>
       </template>
     </Dialog>
   </div>

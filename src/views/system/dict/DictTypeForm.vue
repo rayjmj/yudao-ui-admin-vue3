@@ -7,17 +7,17 @@
       :rules="formRules"
       label-width="80px"
     >
-      <el-form-item :label="t('pageLabels.p32bc831260')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.pa33e87486e')" />
+      <el-form-item :label="t('system.u.ziDianMingCheng')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('system.u.qingShuRuZiDianMingCheng')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p6dde52f3e2')" prop="type">
+      <el-form-item :label="t('system.u.ziDianLeiXing')" prop="type">
         <el-input
           v-model="formData.type"
           :disabled="typeof formData.id !== 'undefined'"
-          :placeholder="t('pageLabels.p6d4589a342')"
+          :placeholder="t('system.u.qingShuRuCanShuMingCheng')"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
+      <el-form-item :label="t('system.pgForm.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -28,13 +28,13 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
-        <el-input v-model="formData.remark" :placeholder="t('pageLabels.pac962cb9a6')" type="textarea" />
+      <el-form-item :label="t('system.pgForm.remark')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('system.u.qingShuRuNeiRong')" type="textarea" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

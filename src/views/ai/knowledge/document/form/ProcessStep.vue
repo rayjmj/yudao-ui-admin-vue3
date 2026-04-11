@@ -36,7 +36,7 @@
         :disabled="!allProcessComplete"
         @click="handleComplete"
       >
-        {{ t('pageLabels.p33246f6a5e') }}
+        {{ t('ai.u.done') }}
       </el-button>
     </div>
   </div>

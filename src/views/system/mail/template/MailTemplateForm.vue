@@ -7,8 +7,8 @@
       :rules="formRules"
       label-width="140px"
     >
-      <el-form-item :label="t('pageLabels.pfa8cbad280')" prop="accountId">
-        <el-select v-model="formData.accountId" :placeholder="t('pageLabels.p99effe1332')">
+      <el-form-item :label="t('system.u.youXiangZhangHao')" prop="accountId">
+        <el-select v-model="formData.accountId" :placeholder="t('system.u.qingXuanZeYouXiangZhangHao')">
           <el-option
             v-for="account in accountList"
             :key="account.id"
@@ -17,22 +17,22 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p5695a64926')" prop="code">
-        <el-input v-model="formData.code" :placeholder="t('pageLabels.pefa5df04c0')" />
+      <el-form-item :label="t('system.pgForm.templateCode')" prop="code">
+        <el-input v-model="formData.code" :placeholder="t('system.u.qingShuRuMuBanBianMa')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pbbc511d06d')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.p86bd4450ee')" />
+      <el-form-item :label="t('system.pgForm.templateName')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('system.u.qingShuRuMuBanMingCheng')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p008bf3594b')" prop="nickname">
-        <el-input v-model="formData.nickname" :placeholder="t('pageLabels.pe7d40acebb')" />
+      <el-form-item :label="t('system.u.faSongRenMingCheng')" prop="nickname">
+        <el-input v-model="formData.nickname" :placeholder="t('system.u.qingShuRuFaSongRenMingCheng')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p778d92f75e')" prop="title">
-        <el-input v-model="formData.title" :placeholder="t('pageLabels.p55dc2b5d9e')" />
+      <el-form-item :label="t('system.u.muBanBiaoTi')" prop="title">
+        <el-input v-model="formData.title" :placeholder="t('system.u.qingShuRuMuBanBiaoTi')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pdc3624631e')" prop="content">
+      <el-form-item :label="t('system.pgForm.templateContent')" prop="content">
         <Editor v-model="formData.content" height="200px" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p6bbda1b1be')" prop="status">
+      <el-form-item :label="t('system.pgForm.openState')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -43,13 +43,13 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
-        <el-input v-model="formData.remark" :placeholder="t('pageLabels.p57e709d957')" type="textarea" />
+      <el-form-item :label="t('system.pgForm.remark')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('system.pgForm.remarkPlaceholder')" type="textarea" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

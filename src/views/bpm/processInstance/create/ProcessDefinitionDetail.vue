@@ -8,7 +8,7 @@
         <!-- 中间主要内容 tab 栏 -->
         <el-tabs v-model="activeTab">
           <!-- 表单信息 -->
-          <el-tab-pane :label="t('pageLabels.p406d71caf1')" name="form">
+          <el-tab-pane :label="t('bpm.u.biaoDanTianXie')" name="form">
             <div class="form-scroll-area" v-loading="processInstanceStartLoading">
               <el-scrollbar>
                 <el-row>
@@ -36,7 +36,7 @@
             </div>
           </el-tab-pane>
           <!-- 流程图 -->
-          <el-tab-pane :label="t('pageLabels.p3bffba42a3')" name="diagram">
+          <el-tab-pane :label="t('bpm.u.liuChengTu')" name="diagram">
             <div class="form-scroll-area">
               <!-- BPMN 流程图预览 -->
               <ProcessInstanceBpmnViewer
@@ -61,10 +61,10 @@
             class="h-50px bottom-10 text-14px flex items-center color-#32373c dark:color-#fff font-bold btn-container"
           >
             <el-button plain type="success" @click="submitForm">
-              <Icon icon="ep:select" />{{ t('pageLabels.p39e088cdce') }}
+              <Icon icon="ep:select" />{{ t('bpm.u.faQi') }}
             </el-button>
             <el-button plain type="danger" @click="handleCancel">
-              <Icon icon="ep:close" />{{ t('pageLabels.pe5bbc8e8a4') }}
+              <Icon icon="ep:close" />{{ t('bpm.u.quXiaoV2') }}
             </el-button>
           </div>
         </div>

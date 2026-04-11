@@ -9,8 +9,8 @@
     :disabled="disabled"
   >
     <el-table :data="formData" show-summary :summary-method="getSummaries" class="-mt-10px" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" align="center" min-width="60" />
-      <el-table-column :label="t('erp.ui.stock.check.components.stockCheckItem.lbl4dc8d1')" min-width="125">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" type="index" align="center" min-width="60" />
+      <el-table-column :label="t('erp.ui.stock.check.components.stockCheckItem.cangKuMingZi')" min-width="125">
         <template #default="{ row, $index }">
           <el-form-item
             :prop="`${$index}.warehouseId`"
@@ -19,7 +19,7 @@
           >
             <GenericRemoteIdSelect
               v-model="row.warehouseId"
-              :placeholder="t('erp.ui.stock.check.components.stockCheckItem.lbl48fa8a')"
+              :placeholder="t('erp.ui.stock.check.components.stockCheckItem.qingXuanZeCangKuMingZi')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="WarehouseApi.getWarehousePage"
               :load-one="WarehouseApi.getWarehouse"
@@ -29,12 +29,12 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" min-width="180">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.chanPinMingCheng')" min-width="180">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productId`" :rules="formRules.productId" class="mb-0px!">
             <GenericRemoteIdSelect
               v-model="row.productId"
-              :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+              :placeholder="t('crm.ui.business.components.businessProduct.qingXuanZeChanPin')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="ProductApi.getProductPage"
               :load-one="ProductApi.getProduct"
@@ -44,28 +44,28 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.stock.check.components.stockCheckItem.lbl93538b')" min-width="100">
+      <el-table-column :label="t('erp.ui.stock.check.components.stockCheckItem.zhangMianKuCun')" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.stockCount" :formatter="erpCountInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl5310cb')" min-width="150">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.tiaoMa')" min-width="150">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.productBarCode" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc8c712')" min-width="80">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.danWei')" min-width="80">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.productUnitName" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.stock.check.components.stockCheckItem.lblff3ca2')" fixed="right" min-width="140">
+      <el-table-column :label="t('erp.ui.stock.check.components.stockCheckItem.shiJiKuCun')" fixed="right" min-width="140">
         <template #default="{ row, $index }">
           <el-form-item
             :prop="`${$index}.actualCount`"
@@ -81,7 +81,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.stock.check.components.stockCheckItem.lbl120521')" prop="count" fixed="right" min-width="110">
+      <el-table-column :label="t('erp.ui.stock.check.components.stockCheckItem.yingKuiShuLiang')" prop="count" fixed="right" min-width="110">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.count`" :rules="formRules.count" class="mb-0px!">
             <el-input
@@ -93,7 +93,7 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.purchase.order.components.purchaseOrderItem.lblb48323')" fixed="right" min-width="120">
+      <el-table-column :label="t('erp.ui.purchase.order.components.purchaseOrderItem.chanPinDanJia')" fixed="right" min-width="120">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.productPrice`" class="mb-0px!">
             <el-input-number
@@ -106,17 +106,17 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.stock.check.components.stockCheckItem.lbl58fc55')" prop="totalPrice" fixed="right" min-width="100">
+      <el-table-column :label="t('erp.ui.stock.check.components.stockCheckItem.heJiJinE')" prop="totalPrice" fixed="right" min-width="100">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.totalPrice`" class="mb-0px!">
             <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" min-width="150">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.remark`" class="mb-0px!">
-            <el-input v-model="row.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+            <el-input v-model="row.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -128,7 +128,7 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleAdd" round>{{ t('erp.ui.stock.check.components.stockCheckItem.lbl5b773c') }}</el-button>
+    <el-button @click="handleAdd" round>{{ t('erp.ui.stock.check.components.stockCheckItem.tianJiaPanDianChanPin') }}</el-button>
   </el-row>
 </template>
 <script setup lang="ts">

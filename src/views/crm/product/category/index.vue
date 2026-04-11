@@ -8,10 +8,10 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('crm.ui.product.category.productCategory.lblae4fc2')" prop="name">
+      <el-form-item :label="t('crm.ui.product.category.productCategory.mingCheng')" prop="name">
         <el-input
           v-model="queryParams.name"
-          :placeholder="t('crm.ui.product.category.productCategory.lblb255a5')"
+          :placeholder="t('crm.ui.product.category.productCategory.qingShuRuMingCheng')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -35,8 +35,8 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" row-key="id" default-expand-all table-layout="auto">
-      <el-table-column :label="t('crm.ui.product.category.list.lblb7aae1')" align="center" prop="id" />
-      <el-table-column :label="t('crm.ui.product.category.list.lbl03551e')" align="center" prop="name" />
+      <el-table-column :label="t('crm.ui.product.category.list.fenLeiBianHao')" align="center" prop="id" />
+      <el-table-column :label="t('crm.ui.product.category.list.fenLeiMingCheng')" align="center" prop="name" />
       <el-table-column
         :label="t('common.createTime')"
         align="center"

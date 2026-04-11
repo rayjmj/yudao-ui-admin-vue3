@@ -3,41 +3,41 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.sign.signRecord.lblf2d50b')" prop="bizType">
+          <el-form-item :label="t('crm.ui.sign.signRecord.yeWuLeiXing')" prop="bizType">
             <el-select v-model="formData.bizType" :placeholder="t('common.selectText')" class="!w-1/1" @change="onBizTypeChange">
-              <el-option :label="t('crm.ui.sign.signRecord.lbl4fbabf')" value="contract" />
-              <el-option :label="t('crm.ui.sign.signRecord.lbl759305')" value="order" />
-              <el-option :label="t('crm.ui.sign.signRecord.lbl3cf3d2')" value="receipt" />
+              <el-option :label="t('crm.ui.sign.signRecord.heTongQianShu')" value="contract" />
+              <el-option :label="t('crm.ui.sign.signRecord.dingDanQueRen')" value="order" />
+              <el-option :label="t('crm.ui.sign.signRecord.shouHuoQueRen')" value="receipt" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.sign.signRecord.lbl5dccd4')" prop="bizId">
+          <el-form-item :label="t('crm.ui.sign.signRecord.yeWuDanJu')" prop="bizId">
             <div class="flex w-full gap-8px">
-              <el-input readonly class="flex-1" :model-value="bizDisplayText" :placeholder="t('crm.ui.sign.signRecord.lblf98818')" />
-              <el-button type="primary" @click="openBizPicker">{{ t('crm.ui.sign.signRecord.lbl08202c') }}</el-button>
+              <el-input readonly class="flex-1" :model-value="bizDisplayText" :placeholder="t('crm.ui.sign.signRecord.qingXianXuanYeWuLeiXingZaiDianJiXuanZe')" />
+              <el-button type="primary" @click="openBizPicker">{{ t('crm.ui.sign.signRecord.xuanZe') }}</el-button>
             </div>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.sign.signRecord.lbl81d187')" prop="provider">
+          <el-form-item :label="t('crm.ui.sign.signRecord.fuWuShang')" prop="provider">
             <el-select v-model="formData.provider" :placeholder="t('common.selectText')" class="!w-1/1">
               <el-option :label="t('crm.ui.sign.signRecord.e')" value="esign" />
-              <el-option :label="t('crm.ui.sign.signRecord.lbl744552')" value="fadada" />
-              <el-option :label="t('crm.ui.sign.signRecord.lblaf7da6')" value="bestsign" />
+              <el-option :label="t('crm.ui.sign.signRecord.faDaDa')" value="fadada" />
+              <el-option :label="t('crm.ui.sign.signRecord.shangShangQian')" value="bestsign" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.sign.signRecord.lbl8e696a')" prop="status">
+          <el-form-item :label="t('crm.ui.sign.signRecord.qianShuZhuangTai')" prop="status">
             <el-select v-model="formData.status" :placeholder="t('common.selectText')" class="!w-1/1">
-              <el-option :label="t('crm.ui.sign.signRecord.lble5bea5')" :value="0" />
-              <el-option :label="t('crm.ui.sign.signRecord.lbl6bff94')" :value="1" />
-              <el-option :label="t('crm.ui.serviceQuality.recall.list.lbl48a29b')" :value="2" />
-              <el-option :label="t('crm.ui.sign.signRecord.lble5ab66')" :value="3" />
-              <el-option :label="t('crm.ui.sign.signRecord.lbl5feb66')" :value="4" />
+              <el-option :label="t('crm.ui.sign.signRecord.daiQianShu')" :value="0" />
+              <el-option :label="t('crm.ui.sign.signRecord.qianShuZhong')" :value="1" />
+              <el-option :label="t('crm.ui.serviceQuality.recall.list.yiWanCheng')" :value="2" />
+              <el-option :label="t('crm.ui.sign.signRecord.yiJuQian')" :value="3" />
+              <el-option :label="t('crm.ui.sign.signRecord.yiCheHui')" :value="4" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -45,13 +45,13 @@
       <el-form-item :label="t('crm.ui.sign.signRecord.iD')" prop="flowId">
         <el-input v-model="formData.flowId" :placeholder="t('crm.ui.sign.signRecord.iD2')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.sign.signRecord.lbldee0d3')" prop="documentUrl">
-        <el-input v-model="formData.documentUrl" :placeholder="t('crm.ui.sign.signRecord.lbl3c58f5')" />
+      <el-form-item :label="t('crm.ui.sign.signRecord.wenJianDiZhi')" prop="documentUrl">
+        <el-input v-model="formData.documentUrl" :placeholder="t('crm.ui.sign.signRecord.qingShuRuDaiQianShuWenJianDiZhi')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.contract.detail.contractDetailsInfo.lbl83720d')" prop="signedUrl">
-        <el-input v-model="formData.signedUrl" :placeholder="t('crm.ui.sign.signRecord.lblc62433')" />
+      <el-form-item :label="t('crm.ui.contract.detail.contractDetailsInfo.qianShuWenJian')" prop="signedUrl">
+        <el-input v-model="formData.signedUrl" :placeholder="t('crm.ui.sign.signRecord.qianShuWanChengHouDeWenJianDiZhi')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.sign.signRecord.lbl996b5f')" prop="signers">
+      <el-form-item :label="t('crm.ui.sign.signRecord.qianShuRen')" prop="signers">
         <el-input type="textarea" v-model="formData.signers" :placeholder="t('crm.ui.sign.signRecord.jSON')" :rows="3" />
       </el-form-item>
     </el-form>

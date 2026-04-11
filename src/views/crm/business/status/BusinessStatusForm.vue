@@ -7,12 +7,12 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('crm.ui.business.status.businessStatus.lbl11b180')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('crm.ui.business.status.businessStatus.lble6a696')" />
+      <el-form-item :label="t('crm.ui.business.status.businessStatus.zhuangTaiZuMing')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('crm.ui.business.status.businessStatus.qingShuRuZhuangTaiZuMing')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.business.status.businessStatus.lbl5f4508')" prop="deptIds">
+      <el-form-item :label="t('crm.ui.business.status.businessStatus.yingYongBuMen')" prop="deptIds">
         <template #label>
-          <Tooltip message="不选择部门时，默认全公司生效" :title="t('crm.ui.business.status.businessStatus.lbl5f4508')" />
+          <Tooltip message="不选择部门时，默认全公司生效" :title="t('crm.ui.business.status.businessStatus.yingYongBuMen')" />
         </template>
         <el-tree
           ref="treeRef"
@@ -20,33 +20,33 @@
           :props="defaultProps"
           :check-strictly="!checkStrictly"
           node-key="id"
-          :placeholder="t('crm.ui.business.status.businessStatus.lblefba14')"
+          :placeholder="t('crm.ui.business.status.businessStatus.qingXuanZeGuiShuBuMen')"
           show-checkbox
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.business.status.businessStatus.lbl2eb060')" prop="statuses">
+      <el-form-item :label="t('crm.ui.business.status.businessStatus.jieDuanSheZhi')" prop="statuses">
         <el-table
           border
           style="width: 100%"
           :data="formData.statuses.concat(BusinessStatusApi.DEFAULT_STATUSES)" table-layout="auto">
-          <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.lbl9faad0')" min-width="70">
+          <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.jieDuan')" min-width="70">
             <template #default="scope">
               <el-text v-if="!scope.row.defaultStatus">阶段 {{ scope.$index + 1 }}</el-text>
               <el-text v-else>结束</el-text>
             </template>
           </el-table-column>
-          <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.lbl62b1b2')" min-width="160" prop="name">
+          <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.jieDuanMingCheng')" min-width="160" prop="name">
             <template #default="{ row }">
-              <el-input v-if="!row.endStatus" v-model="row.name" :placeholder="t('crm.ui.business.status.businessStatus.lbl87765b')" />
+              <el-input v-if="!row.endStatus" v-model="row.name" :placeholder="t('crm.ui.business.status.businessStatus.qingShuRuZhuangTaiMingCheng')" />
               <el-text v-else>{{ row.name }}</el-text>
             </template>
           </el-table-column>
-          <el-table-column min-width="140" align="center" :label="t('crm.ui.business.status.businessStatus.lbl144ab6')" prop="percent">
+          <el-table-column min-width="140" align="center" :label="t('crm.ui.business.status.businessStatus.yingDanL')" prop="percent">
             <template #default="{ row }">
               <el-input-number
                 v-if="!row.endStatus"
                 v-model="row.percent"
-                :placeholder="t('crm.ui.business.status.businessStatus.lbld172b8')"
+                :placeholder="t('crm.ui.business.status.businessStatus.qingShuRuYingDanL')"
                 controls-position="right"
                 :min="0"
                 :max="100"
@@ -64,7 +64,7 @@
                 type="primary"
                 @click="addStatus(scope.$index)"
               >
-                {{ t('crm.ui.business.status.businessStatus.lbl1ce210') }}
+                {{ t('crm.ui.business.status.businessStatus.tianJia') }}
               </el-button>
               <el-button
                 v-if="!scope.row.endStatus"

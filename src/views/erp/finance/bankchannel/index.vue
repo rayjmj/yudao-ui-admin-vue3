@@ -1,11 +1,11 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('erp.ui.finance.bankchannel.bankChannel.lbl8057d2')" prop="bankName">
-        <el-input v-model="queryParams.bankName" :placeholder="t('erp.ui.finance.bankchannel.list.lbl9f1b14')" clearable @keyup.enter="handleQuery" class="!w-240px" />
+      <el-form-item :label="t('erp.ui.finance.bankchannel.bankChannel.yinHangMingCheng')" prop="bankName">
+        <el-input v-model="queryParams.bankName" :placeholder="t('erp.ui.finance.bankchannel.list.qingShuRuYinHangMingCheng')" clearable @keyup.enter="handleQuery" class="!w-240px" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.incentive.salesTarget.salesTarget.lblc8f994')" clearable class="!w-150px">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.incentive.salesTarget.salesTarget.quanBu')" clearable class="!w-150px">
           <el-option v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
@@ -21,9 +21,9 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.lbl7a8bf1')" align="center" prop="bankCode" min-width="120" />
-      <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.lbl8057d2')" align="center" prop="bankName" min-width="140" />
-      <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.lbl2502bb')" align="center" prop="merchantId" min-width="160" />
+      <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.yinHangBianMa')" align="center" prop="bankCode" min-width="120" />
+      <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.yinHangMingCheng')" align="center" prop="bankName" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.shangHuHao')" align="center" prop="merchantId" min-width="160" />
       <el-table-column :label="t('erp.ui.finance.bankchannel.bankChannel.aPI')" align="center" prop="apiBaseUrl" min-width="200" />
       <el-table-column :label="t('common.status')" align="center" prop="status" min-width="90">
         <template #default="scope">

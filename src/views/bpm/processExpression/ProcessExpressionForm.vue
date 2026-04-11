@@ -7,10 +7,10 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('pageLabels.p364bd1bf05')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.p010c15854e')" />
+      <el-form-item :label="t('bpm.pgForm.name')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('bpm.pgForm.namePlaceholder')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
+      <el-form-item :label="t('bpm.pgForm.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -21,13 +21,13 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p513c1c6355')" prop="expression">
-        <el-input type="textarea" v-model="formData.expression" :placeholder="t('pageLabels.p7634dc77cd')" />
+      <el-form-item :label="t('bpm.pgForm.expression')" prop="expression">
+        <el-input type="textarea" v-model="formData.expression" :placeholder="t('bpm.pgForm.expressionPlaceholder')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('bpm.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('bpm.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

@@ -9,13 +9,13 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lblabcea7')" prop="name">
-            <el-input v-model="formData.name" :placeholder="t('crm.ui.clue.clue.lbl53c25f')" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.xianSuoMingCheng')" prop="name">
+            <el-input v-model="formData.name" :placeholder="t('crm.ui.clue.clue.qingShuRuXianSuoMingCheng')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.backlog.components.customerFollowList.lblcdaa73')" prop="source">
-            <el-select v-model="formData.source" :placeholder="t('crm.ui.clue.clue.lbl47c0fa')" class="w-1/1">
+          <el-form-item :label="t('crm.ui.backlog.components.customerFollowList.keHuLaiYuan')" prop="source">
+            <el-select v-model="formData.source" :placeholder="t('crm.ui.clue.clue.qingXuanZeKeHuLaiYuan')" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_SOURCE)"
                 :key="dict.value"
@@ -28,16 +28,16 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lblad0911')" prop="mobile">
-            <el-input v-model="formData.mobile" :placeholder="t('crm.ui.clue.clue.lblcb2565')" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.shouJi')" prop="mobile">
+            <el-input v-model="formData.mobile" :placeholder="t('crm.ui.clue.clue.qingShuRuShouJi')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserId">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')" prop="ownerUserId">
             <GenericRemoteIdSelect
               v-model="formData.ownerUserId"
               :disabled="formType !== 'create'"
-              :placeholder="t('crm.ui.business.business.lbl882e62')"
+              :placeholder="t('crm.ui.business.business.shuRuXingMingZhangHaoHuoShouJiHaoSouSuo')"
               :build-params="(kw) => ({ keyword: kw || undefined })"
               :load-page="UserApi.getUserPage"
               :load-one="UserApi.getUser"
@@ -48,20 +48,20 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl6b629f')" prop="telephone">
-            <el-input v-model="formData.telephone" :placeholder="t('crm.ui.clue.clue.lbl7fb384')" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.dianHua')" prop="telephone">
+            <el-input v-model="formData.telephone" :placeholder="t('crm.ui.clue.clue.qingShuRuDianHua')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl27bcf6')" prop="email">
-            <el-input v-model="formData.email" :placeholder="t('crm.ui.clue.clue.lbl24deb8')" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.youXiang')" prop="email">
+            <el-input v-model="formData.email" :placeholder="t('crm.ui.clue.clue.qingShuRuYouXiang')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.clue.clue.lbl6df395')" prop="wechat">
-            <el-input v-model="formData.wechat" :placeholder="t('crm.ui.clue.clue.lbl083ddf')" />
+          <el-form-item :label="t('crm.ui.clue.clue.weiXin')" prop="wechat">
+            <el-input v-model="formData.wechat" :placeholder="t('crm.ui.clue.clue.qingShuRuWeiXin')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -72,8 +72,8 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lblef2d17')" prop="industryId">
-            <el-select v-model="formData.industryId" :placeholder="t('crm.ui.clue.clue.lbl87f104')" class="w-1/1">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.keHuHangYe')" prop="industryId">
+            <el-select v-model="formData.industryId" :placeholder="t('crm.ui.clue.clue.qingXuanZeKeHuHangYe')" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_INDUSTRY)"
                 :key="dict.value"
@@ -84,8 +84,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl08b846')" prop="level">
-            <el-select v-model="formData.level" :placeholder="t('crm.ui.clue.clue.lblf85fc1')" class="w-1/1">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.keHuJiBie')" prop="level">
+            <el-select v-model="formData.level" :placeholder="t('crm.ui.clue.clue.qingXuanZeKeHuJiBie')" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_CUSTOMER_LEVEL)"
                 :key="dict.value"
@@ -98,7 +98,7 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbld7970f')" prop="areaId">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.diZhi')" prop="areaId">
             <el-cascader
               v-model="formData.areaId"
               :options="areaList"
@@ -106,22 +106,22 @@
               class="w-1/1"
               clearable
               filterable
-              :placeholder="t('crm.ui.clue.clue.lbl54a71d')"
+              :placeholder="t('crm.ui.clue.clue.qingXuanZeChengShi')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.clue.clue.lbl453d43')" prop="detailAddress">
-            <el-input v-model="formData.detailAddress" :placeholder="t('crm.ui.clue.clue.lbl990bd9')" />
+          <el-form-item :label="t('crm.ui.clue.clue.xiangXiDiZhi')" prop="detailAddress">
+            <el-input v-model="formData.detailAddress" :placeholder="t('crm.ui.clue.clue.qingShuRuXiangXiDiZhi')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbleb13a1')" prop="contactNextTime">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.xiaCiLianXiShiJian')" prop="contactNextTime">
             <el-date-picker
               v-model="formData.contactNextTime"
-              :placeholder="t('crm.ui.clue.clue.lbla71283')"
+              :placeholder="t('crm.ui.clue.clue.xuanZeXiaCiLianXiShiJian')"
               type="datetime"
               value-format="x"
               class="!w-1/1"
@@ -129,8 +129,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-            <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+            <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
           </el-form-item>
         </el-col>
       </el-row>

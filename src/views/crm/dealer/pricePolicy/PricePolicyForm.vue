@@ -1,20 +1,20 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" prop="dealerId">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" prop="dealerId">
         <GenericRemoteIdSelect
           v-model="formData.dealerId"
-          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl99b926')"
+          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.qingXuanZeJingXiaoShang')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="DealerApi.getDealerPage"
           :load-one="DealerApi.getDealer"
           :label-formatter="(d) => `${d.name}（${d.dealerNo}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+      <el-form-item :label="t('crm.ui.business.detail.list.chanPin')" prop="productId">
         <GenericRemoteIdSelect
           v-model="formData.productId"
-          :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+          :placeholder="t('crm.ui.business.components.businessProduct.qingXuanZeChanPin')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="ProductApi.getProductPage"
           :load-one="ProductApi.getProduct"
@@ -23,24 +23,24 @@
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbl506566')" prop="dealerPrice">
+          <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.gongHuoJia')" prop="dealerPrice">
             <el-input-number v-model="formData.dealerPrice" :min="0" :precision="2" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbl94a2dc')" prop="rebatePercent">
+          <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.fanLiBiLi')" prop="rebatePercent">
             <el-input-number v-model="formData.rebatePercent" :min="0" :max="100" :precision="2" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" prop="effectiveDate">
+          <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shengXiaoRiQi')" prop="effectiveDate">
             <el-date-picker v-model="formData.effectiveDate" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbla4dfd8')" prop="expiryDate">
+          <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shiXiaoRiQi')" prop="expiryDate">
             <el-date-picker v-model="formData.expiryDate" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
           </el-form-item>
         </el-col>

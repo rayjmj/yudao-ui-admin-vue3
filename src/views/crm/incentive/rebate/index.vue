@@ -1,19 +1,19 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" prop="dealerId">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" prop="dealerId">
         <GenericRemoteIdSelect
           v-model="queryParams.dealerId"
           class="!w-240px"
-          :placeholder="t('crm.ui.incentive.rebate.list.lbl07cbf2')"
+          :placeholder="t('crm.ui.incentive.rebate.list.shuRuJingXiaoShangMingCheng')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="DealerApi.getDealerPage"
           :load-one="DealerApi.getDealer"
           :label-formatter="(d) => d.name"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commission.list.lbl29d975')" prop="periodValue">
-        <el-input v-model="queryParams.periodValue" :placeholder="t('crm.ui.incentive.commission.list.lbl0b0a5b')" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.incentive.commission.list.zhangQi')" prop="periodValue">
+        <el-input v-model="queryParams.periodValue" :placeholder="t('crm.ui.incentive.commission.list.ru')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('common.search') }}</el-button>
@@ -24,21 +24,21 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" stripe table-layout="auto">
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" align="center" prop="dealerId" min-width="120" />
-      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl29d975')" align="center" prop="periodValue" min-width="120" />
-      <el-table-column :label="t('crm.ui.incentive.rebate.list.lbl75cb52')" align="right" prop="purchaseAmount" min-width="150">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" align="center" prop="dealerId" min-width="120" />
+      <el-table-column :label="t('crm.ui.incentive.commission.list.zhangQi')" align="center" prop="periodValue" min-width="120" />
+      <el-table-column :label="t('crm.ui.incentive.rebate.list.caiGouJinE')" align="right" prop="purchaseAmount" min-width="150">
         <template #default="scope">
           {{ scope.row.purchaseAmount?.toFixed(2) }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.rebate.list.lblfb814b')" align="right" prop="rebateAmount" min-width="150">
+      <el-table-column :label="t('crm.ui.incentive.rebate.list.fanLiJinE')" align="right" prop="rebateAmount" min-width="150">
         <template #default="scope">
           <span style="font-weight: bold; color: var(--el-color-warning)">
             {{ scope.row.rebateAmount?.toFixed(2) }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.commission.list.lbl15e697')" align="center" prop="auditStatus" min-width="120">
+      <el-table-column :label="t('crm.ui.incentive.commission.list.shenHeZhuangTai')" align="center" prop="auditStatus" min-width="120">
         <template #default="scope">
           <el-tag v-if="scope.row.auditStatus === 0" type="info">待审核</el-tag>
           <el-tag v-else-if="scope.row.auditStatus === 1" type="warning">审核中</el-tag>

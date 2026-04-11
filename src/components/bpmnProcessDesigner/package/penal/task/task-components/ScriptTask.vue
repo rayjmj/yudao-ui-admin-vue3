@@ -1,6 +1,6 @@
 <template>
   <div style="margin-top: 16px">
-    <el-form-item :label="t('pageLabels.p360cbaed9f')">
+    <el-form-item :label="t('bpm.u.jiaoBenGeShi')">
       <el-input
         v-model="scriptTaskForm.scriptFormat"
         clearable
@@ -8,13 +8,13 @@
         @change="updateElementTask()"
       />
     </el-form-item>
-    <el-form-item :label="t('pageLabels.pf1574ac48f')">
+    <el-form-item :label="t('bpm.u.jiaoBenLeiXing')">
       <el-select v-model="scriptTaskForm.scriptType">
-        <el-option :label="t('pageLabels.p95a5d467e5')" value="inline" />
-        <el-option :label="t('pageLabels.p227d9de915')" value="external" />
+        <el-option :label="t('bpm.u.neiLianJiaoBen')" value="inline" />
+        <el-option :label="t('bpm.u.waiBuZiYuan')" value="external" />
       </el-select>
     </el-form-item>
-    <el-form-item :label="t('pageLabels.p7fbccbeb8a')" v-show="scriptTaskForm.scriptType === 'inline'">
+    <el-form-item :label="t('bpm.u.jiaoBen')" v-show="scriptTaskForm.scriptType === 'inline'">
       <el-input
         v-model="scriptTaskForm.script"
         type="textarea"
@@ -25,7 +25,7 @@
         @change="updateElementTask()"
       />
     </el-form-item>
-    <el-form-item :label="t('pageLabels.p2562275559')" v-show="scriptTaskForm.scriptType === 'external'">
+    <el-form-item :label="t('bpm.u.ziYuanDiZhi')" v-show="scriptTaskForm.scriptType === 'external'">
       <el-input
         v-model="scriptTaskForm.resource"
         clearable
@@ -33,7 +33,7 @@
         @change="updateElementTask()"
       />
     </el-form-item>
-    <el-form-item :label="t('pageLabels.pb7fab12b4a')">
+    <el-form-item :label="t('bpm.u.jieGuoBianLiang')">
       <el-input
         v-model="scriptTaskForm.resultVariable"
         clearable

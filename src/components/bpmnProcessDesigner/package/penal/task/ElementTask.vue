@@ -2,23 +2,23 @@
   <div class="panel-tab__content">
     <el-form size="small" label-width="90px">
       <!-- add by 由于「异步延续」暂时用不到，所以这里 display 为 none -->
-      <el-form-item :label="t('pageLabels.p02bcd55a51')" style="display: none">
+      <el-form-item :label="t('bpm.u.yiBuYanXu')" style="display: none">
         <el-checkbox
           v-model="taskConfigForm.asyncBefore"
-          :label="t('pageLabels.p027f21cef8')"
+          :label="t('bpm.u.yiBuQian')"
           value="异步前"
           @change="changeTaskAsync"
         />
         <el-checkbox
           v-model="taskConfigForm.asyncAfter"
-          :label="t('pageLabels.p02e9483370')"
+          :label="t('bpm.u.yiBuHou')"
           value="异步后"
           @change="changeTaskAsync"
         />
         <el-checkbox
           v-model="taskConfigForm.exclusive"
           v-if="taskConfigForm.asyncAfter || taskConfigForm.asyncBefore"
-          :label="t('pageLabels.p7b37cc8d1f')"
+          :label="t('bpm.u.paiChu')"
           value="排除"
           @change="changeTaskAsync"
         />

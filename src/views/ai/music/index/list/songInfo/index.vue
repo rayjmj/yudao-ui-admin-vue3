@@ -8,7 +8,7 @@
     <div class="text-[var(--el-text-color-secondary)] text-12px">
       {{ currentSong.date }}
     </div>
-    <el-button size="small" round class="my-6px">{{ t('pageLabels.pc11f660d69') }}</el-button>
+    <el-button size="small" round class="my-6px">{{ t('ai.u.reuseInfo') }}</el-button>
     <div class="text-[var(--el-text-color-secondary)] text-12px" v-html="currentSong.lyric"></div>
   </ContentWrap>
 </template>

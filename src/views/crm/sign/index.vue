@@ -1,20 +1,20 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.sign.signRecord.lblf2d50b')" prop="bizType">
+      <el-form-item :label="t('crm.ui.sign.signRecord.yeWuLeiXing')" prop="bizType">
         <el-select v-model="queryParams.bizType" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.sign.signRecord.lbl4fbabf')" value="contract" />
-          <el-option :label="t('crm.ui.sign.signRecord.lbl759305')" value="order" />
-          <el-option :label="t('crm.ui.sign.signRecord.lbl3cf3d2')" value="receipt" />
+          <el-option :label="t('crm.ui.sign.signRecord.heTongQianShu')" value="contract" />
+          <el-option :label="t('crm.ui.sign.signRecord.dingDanQueRen')" value="order" />
+          <el-option :label="t('crm.ui.sign.signRecord.shouHuoQueRen')" value="receipt" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.sign.signRecord.lbl8e696a')" prop="status">
+      <el-form-item :label="t('crm.ui.sign.signRecord.qianShuZhuangTai')" prop="status">
         <el-select v-model="queryParams.status" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.sign.signRecord.lble5bea5')" :value="0" />
-          <el-option :label="t('crm.ui.sign.signRecord.lbl6bff94')" :value="1" />
-          <el-option :label="t('crm.ui.serviceQuality.recall.list.lbl48a29b')" :value="2" />
-          <el-option :label="t('crm.ui.sign.signRecord.lble5ab66')" :value="3" />
-          <el-option :label="t('crm.ui.sign.signRecord.lbl5feb66')" :value="4" />
+          <el-option :label="t('crm.ui.sign.signRecord.daiQianShu')" :value="0" />
+          <el-option :label="t('crm.ui.sign.signRecord.qianShuZhong')" :value="1" />
+          <el-option :label="t('crm.ui.serviceQuality.recall.list.yiWanCheng')" :value="2" />
+          <el-option :label="t('crm.ui.sign.signRecord.yiJuQian')" :value="3" />
+          <el-option :label="t('crm.ui.sign.signRecord.yiCheHui')" :value="4" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -28,7 +28,7 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.sign.signRecord.lblf2d50b')" align="center" prop="bizType" min-width="120px">
+      <el-table-column :label="t('crm.ui.sign.signRecord.yeWuLeiXing')" align="center" prop="bizType" min-width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.bizType === 'contract'">合同签署</el-tag>
           <el-tag v-else-if="scope.row.bizType === 'order'" type="success">订单确认</el-tag>
@@ -37,7 +37,7 @@
         </template>
       </el-table-column>
       <el-table-column :label="t('crm.ui.sign.list.iD')" align="center" prop="bizId" min-width="100px" />
-      <el-table-column :label="t('crm.ui.sign.signRecord.lbl81d187')" align="center" prop="provider" min-width="100px">
+      <el-table-column :label="t('crm.ui.sign.signRecord.fuWuShang')" align="center" prop="provider" min-width="100px">
         <template #default="scope">
           <span v-if="scope.row.provider === 'esign'">e签宝</span>
           <span v-else-if="scope.row.provider === 'fadada'">法大大</span>
@@ -46,7 +46,7 @@
         </template>
       </el-table-column>
       <el-table-column :label="t('crm.ui.sign.signRecord.iD')" align="center" prop="flowId" min-width="180px" />
-      <el-table-column :label="t('crm.ui.sign.signRecord.lbl8e696a')" align="center" prop="status" min-width="100px">
+      <el-table-column :label="t('crm.ui.sign.signRecord.qianShuZhuangTai')" align="center" prop="status" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" type="info">待签署</el-tag>
           <el-tag v-else-if="scope.row.status === 1" type="warning">签署中</el-tag>
@@ -55,22 +55,22 @@
           <el-tag v-else-if="scope.row.status === 4" type="info">已撤回</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.sign.list.lbl8a2e2d')" align="center" prop="completeTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('crm.ui.sign.list.wanChengShiJian')" align="center" prop="completeTime" :formatter="dateFormatter" min-width="180px" />
       <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
       <el-table-column :label="t('common.operate')" align="center" min-width="280px" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)"
                      v-hasPermi="['system:electronic-sign-record:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="primary" v-if="scope.row.documentUrl"
-                     @click="handleViewDoc(scope.row.documentUrl)">{{ t('crm.ui.sign.list.lblb966f3') }}</el-button>
+                     @click="handleViewDoc(scope.row.documentUrl)">{{ t('crm.ui.sign.list.chaKanWenJian') }}</el-button>
           <el-button link type="primary" v-if="scope.row.signedUrl"
-                     @click="handleViewDoc(scope.row.signedUrl)">{{ t('crm.ui.sign.list.lbl1cbbd0') }}</el-button>
+                     @click="handleViewDoc(scope.row.signedUrl)">{{ t('crm.ui.sign.list.qianShuJian') }}</el-button>
           <el-button link type="success" v-if="scope.row.status === 0"
-                     @click="handleSign(scope.row)" v-hasPermi="['system:electronic-sign-record:sign']">{{ t('crm.ui.sign.list.lblbd65a9') }}</el-button>
+                     @click="handleSign(scope.row)" v-hasPermi="['system:electronic-sign-record:sign']">{{ t('crm.ui.sign.list.faQiQianShu') }}</el-button>
           <el-button link type="success" v-if="scope.row.status === 1"
-                     @click="handleComplete(scope.row)" v-hasPermi="['system:electronic-sign-record:sign']">{{ t('crm.ui.sign.list.lblf3c714') }}</el-button>
+                     @click="handleComplete(scope.row)" v-hasPermi="['system:electronic-sign-record:sign']">{{ t('crm.ui.sign.list.wanChengQianShu') }}</el-button>
           <el-button link type="warning" v-if="scope.row.status === 0 || scope.row.status === 1"
-                     @click="handleCancel(scope.row)" v-hasPermi="['system:electronic-sign-record:cancel']">{{ t('crm.ui.sign.list.lbl18c459') }}</el-button>
+                     @click="handleCancel(scope.row)" v-hasPermi="['system:electronic-sign-record:cancel']">{{ t('crm.ui.sign.list.cheHui') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)"
                      v-hasPermi="['system:electronic-sign-record:delete']">{{ t('common.delete') }}</el-button>
         </template>

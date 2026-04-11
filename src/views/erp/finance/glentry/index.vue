@@ -1,36 +1,36 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('erp.ui.finance.glentry.list.lbl29a614')" prop="accountId">
-        <el-select v-model="queryParams.accountId" :placeholder="t('erp.ui.finance.glentry.list.lbl57c0b6')" clearable filterable class="!w-240px">
+      <el-form-item :label="t('erp.ui.finance.glentry.list.keMu')" prop="accountId">
+        <el-select v-model="queryParams.accountId" :placeholder="t('erp.ui.finance.glentry.list.qingXuanZeKeMu')" clearable filterable class="!w-240px">
           <el-option v-for="item in accountList" :key="item.id" :label="`${item.accountCode} - ${item.accountName}`" :value="item.id" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.bankstatement.list.lblc93172')" prop="voucherType">
-        <el-select v-model="queryParams.voucherType" :placeholder="t('erp.ui.finance.bankstatement.list.lblbf2232')" clearable class="!w-150px">
-          <el-option :label="t('erp.ui.finance.glentry.list.lbl8b55f1')" value="journal" />
-          <el-option :label="t('erp.ui.finance.glentry.list.lbl6a4b6f')" value="transfer" />
-          <el-option :label="t('erp.ui.finance.bankstatement.list.lblbaf480')" value="payment" />
-          <el-option :label="t('erp.ui.finance.bankstatement.list.lbl115bfe')" value="receipt" />
+      <el-form-item :label="t('erp.ui.finance.bankstatement.list.pingZhengLeiXing')" prop="voucherType">
+        <el-select v-model="queryParams.voucherType" :placeholder="t('erp.ui.finance.bankstatement.list.qingXuanZePingZhengLeiXing')" clearable class="!w-150px">
+          <el-option :label="t('erp.ui.finance.glentry.list.jiZhangPingZheng')" value="journal" />
+          <el-option :label="t('erp.ui.finance.glentry.list.yinHangZhuanZhang')" value="transfer" />
+          <el-option :label="t('erp.ui.finance.bankstatement.list.fuKuanDan')" value="payment" />
+          <el-option :label="t('erp.ui.finance.bankstatement.list.shouKuanDan')" value="receipt" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.glentry.list.lbl085d40')" prop="postingDate">
+      <el-form-item :label="t('erp.ui.finance.glentry.list.guoZhangRiQi')" prop="postingDate">
         <el-date-picker
           v-model="postingDateRange"
           type="daterange"
           value-format="YYYY-MM-DD"
-          :start-placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
-          :end-placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
+          :start-placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')"
+          :end-placeholder="t('crm.ui.statistics.customer.list.jieShuRiQi')"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.budget.budget.lbleb5d71')" prop="fiscalYearId">
+      <el-form-item :label="t('erp.ui.finance.budget.budget.kuaiJiNianDu')" prop="fiscalYearId">
         <el-select v-model="queryParams.fiscalYearId" :placeholder="t('common.selectText')" clearable filterable class="!w-200px"
           @change="onYearChange">
           <el-option v-for="item in yearList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.closing.list.lbl9f27e7')" prop="fiscalPeriodId">
+      <el-form-item :label="t('erp.ui.finance.closing.list.kuaiJiQiJian')" prop="fiscalPeriodId">
         <el-select v-model="queryParams.fiscalPeriodId" :placeholder="t('common.selectText')" clearable class="!w-200px">
           <el-option v-for="item in periodList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
@@ -52,9 +52,9 @@
       :summary-method="getSummary"
       table-layout="auto"
     >
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl085d40')" align="center" prop="postingDate" min-width="110" />
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl21ae45')" align="center" prop="voucherNo" min-width="140" />
-      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc93172')" align="center" prop="voucherType" min-width="100">
+      <el-table-column :label="t('erp.ui.finance.glentry.list.guoZhangRiQi')" align="center" prop="postingDate" min-width="110" />
+      <el-table-column :label="t('erp.ui.finance.glentry.list.pingZhengHao')" align="center" prop="voucherNo" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.pingZhengLeiXing')" align="center" prop="voucherType" min-width="100">
         <template #default="scope">
           <el-tag v-if="scope.row.voucherType === 'journal'">记账凭证</el-tag>
           <el-tag v-else-if="scope.row.voucherType === 'transfer'" type="warning">银行转账</el-tag>
@@ -63,15 +63,15 @@
           <el-tag v-else type="info">{{ scope.row.voucherType }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" align="center" prop="accountCode" min-width="110" />
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" align="center" prop="accountName" min-width="140" />
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lblc1b4e4')" align="center" prop="remark" min-width="160" />
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lblfd1c60')" align="right" prop="debitAmount" min-width="120">
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.keMuBianMa')" align="center" prop="accountCode" min-width="110" />
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.keMuMingCheng')" align="center" prop="accountName" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.glentry.list.zhaiYao')" align="center" prop="remark" min-width="160" />
+      <el-table-column :label="t('erp.ui.finance.glentry.list.jieFangJinE')" align="right" prop="debitAmount" min-width="120">
         <template #default="scope">
           <span v-if="scope.row.debitAmount > 0">{{ scope.row.debitAmount.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl9c9a9c')" align="right" prop="creditAmount" min-width="120">
+      <el-table-column :label="t('erp.ui.finance.glentry.list.daiFangJinE')" align="right" prop="creditAmount" min-width="120">
         <template #default="scope">
           <span v-if="scope.row.creditAmount > 0">{{ scope.row.creditAmount.toFixed(2) }}</span>
         </template>

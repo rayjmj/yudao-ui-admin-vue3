@@ -3,48 +3,48 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading" :disabled="disabled">
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.glentry.list.lbl21ae45')" prop="no">
-            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.lbla47d06')" />
+          <el-form-item :label="t('erp.ui.finance.glentry.list.pingZhengHao')" prop="no">
+            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.baoCunShiZiDongShengCheng')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.bankstatement.list.lblc93172')" prop="voucherType">
-            <el-select v-model="formData.voucherType" :placeholder="t('erp.ui.finance.bankstatement.list.lblbf2232')" class="!w-full">
-              <el-option :label="t('erp.ui.finance.glentry.list.lbl8b55f1')" :value="1" />
-              <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl0d619f')" :value="2" />
-              <el-option :label="t('erp.ui.finance.journal.journalEntry.lbld8f190')" :value="3" />
-              <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl1c8148')" :value="4" />
-              <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl110340')" :value="5" />
-              <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl221228')" :value="6" />
+          <el-form-item :label="t('erp.ui.finance.bankstatement.list.pingZhengLeiXing')" prop="voucherType">
+            <el-select v-model="formData.voucherType" :placeholder="t('erp.ui.finance.bankstatement.list.qingXuanZePingZhengLeiXing')" class="!w-full">
+              <el-option :label="t('erp.ui.finance.glentry.list.jiZhangPingZheng')" :value="1" />
+              <el-option :label="t('erp.ui.finance.journal.journalEntry.shouKuanPingZheng')" :value="2" />
+              <el-option :label="t('erp.ui.finance.journal.journalEntry.fuKuanPingZheng')" :value="3" />
+              <el-option :label="t('erp.ui.finance.journal.journalEntry.zhuanZhangPingZheng')" :value="4" />
+              <el-option :label="t('erp.ui.finance.journal.journalEntry.jieXiangTongZhiDan')" :value="5" />
+              <el-option :label="t('erp.ui.finance.journal.journalEntry.daiXiangTongZhiDan')" :value="6" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.journal.journalEntry.lblce5ed1')" prop="postingDate">
+          <el-form-item :label="t('erp.ui.finance.journal.journalEntry.jiZhangRiQi')" prop="postingDate">
             <el-date-picker v-model="formData.postingDate" type="date" value-format="YYYY-MM-DD"
-              :placeholder="t('erp.ui.finance.journal.journalEntry.lbl00c5f1')" class="!w-full" />
+              :placeholder="t('erp.ui.finance.journal.journalEntry.xuanZeJiZhangRiQi')" class="!w-full" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.budget.budget.lbleb5d71')" prop="fiscalYearId">
-            <el-select v-model="formData.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.lblbad322')" class="!w-full"
+          <el-form-item :label="t('erp.ui.finance.budget.budget.kuaiJiNianDu')" prop="fiscalYearId">
+            <el-select v-model="formData.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.qingXuanZeKuaiJiNianDu')" class="!w-full"
               @change="onYearChange">
               <el-option v-for="item in yearList" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.closing.list.lbl9f27e7')" prop="fiscalPeriodId">
-            <el-select v-model="formData.fiscalPeriodId" :placeholder="t('erp.ui.finance.closing.list.lblec1d8c')" class="!w-full">
+          <el-form-item :label="t('erp.ui.finance.closing.list.kuaiJiQiJian')" prop="fiscalPeriodId">
+            <el-select v-model="formData.fiscalPeriodId" :placeholder="t('erp.ui.finance.closing.list.qingXuanZeKuaiJiQiJian')" class="!w-full">
               <el-option v-for="item in periodList" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.journal.journalEntry.lbl4b70a9')" prop="financeUserId">
+          <el-form-item :label="t('erp.ui.finance.journal.journalEntry.zhiDanRen')" prop="financeUserId">
             <GenericRemoteIdSelect
               v-model="formData.financeUserId"
-              :placeholder="t('erp.ui.finance.journal.journalEntry.lbl94e8f0')"
+              :placeholder="t('erp.ui.finance.journal.journalEntry.qingXuanZeZhiDanRen')"
               :build-params="(kw) => ({ keyword: kw || undefined })"
               :load-page="UserApi.getUserPage"
               :load-one="UserApi.getUser"
@@ -53,12 +53,12 @@
           </el-form-item>
         </el-col>
         <el-col :span="16">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-            <el-input type="textarea" v-model="formData.remark" :rows="1" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+            <el-input type="textarea" v-model="formData.remark" :rows="1" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.followup.list.lblfe6c41')" prop="attachmentUrl">
+          <el-form-item :label="t('crm.ui.followup.list.fuJian')" prop="attachmentUrl">
             <UploadFile :is-show-tip="false" v-model="formData.attachmentUrl" :limit="1" />
           </el-form-item>
         </el-col>
@@ -67,35 +67,35 @@
       <ContentWrap>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px">
           <span style="font-weight: bold">分录明细</span>
-          <el-button type="primary" size="small" @click="addItem" v-if="!disabled">{{ t('erp.ui.finance.journal.journalEntry.lbl9eefe6') }}</el-button>
+          <el-button type="primary" size="small" @click="addItem" v-if="!disabled">{{ t('erp.ui.finance.journal.journalEntry.tianJiaXing') }}</el-button>
         </div>
         <el-table :data="formData.items" :stripe="true" show-summary :summary-method="getItemSummary" table-layout="auto">
-          <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" min-width="55" align="center" />
-          <el-table-column :label="t('erp.ui.finance.glentry.list.lblc1b4e4')" min-width="160">
-            <template #default="{ row }"><el-input v-model="row.summary" :placeholder="t('erp.ui.finance.glentry.list.lblc1b4e4')" /></template>
+          <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" type="index" min-width="55" align="center" />
+          <el-table-column :label="t('erp.ui.finance.glentry.list.zhaiYao')" min-width="160">
+            <template #default="{ row }"><el-input v-model="row.summary" :placeholder="t('erp.ui.finance.glentry.list.zhaiYao')" /></template>
           </el-table-column>
-          <el-table-column :label="t('erp.ui.finance.budget.budget.lbl7a3c49')" min-width="200">
+          <el-table-column :label="t('erp.ui.finance.budget.budget.kuaiJiKeMu')" min-width="200">
             <template #default="{ row }">
-              <el-select v-model="row.accountId" :placeholder="t('erp.ui.finance.journal.journalEntry.lbl261378')" filterable class="!w-full">
+              <el-select v-model="row.accountId" :placeholder="t('erp.ui.finance.journal.journalEntry.xuanZeKeMu')" filterable class="!w-full">
                 <el-option v-for="item in accountList" :key="item.id"
                   :label="`${item.accountCode} - ${item.accountName}`" :value="item.id" />
               </el-select>
             </template>
           </el-table-column>
-          <el-table-column :label="t('erp.ui.finance.budget.budget.lbl04047b')" min-width="140">
+          <el-table-column :label="t('erp.ui.finance.budget.budget.chengBenZhongXin')" min-width="140">
             <template #default="{ row }">
-              <el-select v-model="row.costCenterId" :placeholder="t('erp.ui.finance.budget.budget.lbl04047b')" clearable filterable class="!w-full">
+              <el-select v-model="row.costCenterId" :placeholder="t('erp.ui.finance.budget.budget.chengBenZhongXin')" clearable filterable class="!w-full">
                 <el-option v-for="item in centerList" :key="item.id" :label="item.name" :value="item.id" />
               </el-select>
             </template>
           </el-table-column>
-          <el-table-column :label="t('erp.ui.finance.glentry.list.lblfd1c60')" min-width="140" align="right">
+          <el-table-column :label="t('erp.ui.finance.glentry.list.jieFangJinE')" min-width="140" align="right">
             <template #default="{ row }">
               <el-input-number v-model="row.debitAmount" :precision="2" :min="0" :controls="false"
                 @change="onDebitChange(row)" class="!w-full" />
             </template>
           </el-table-column>
-          <el-table-column :label="t('erp.ui.finance.glentry.list.lbl9c9a9c')" min-width="140" align="right">
+          <el-table-column :label="t('erp.ui.finance.glentry.list.daiFangJinE')" min-width="140" align="right">
             <template #default="{ row }">
               <el-input-number v-model="row.creditAmount" :precision="2" :min="0" :controls="false"
                 @change="onCreditChange(row)" class="!w-full" />
@@ -111,13 +111,13 @@
       <!-- 借贷平衡提示 -->
       <el-row :gutter="20" style="margin-top: 10px">
         <el-col :span="8">
-          <el-statistic :title="t('erp.ui.finance.journal.journalEntry.lblc63e1c')" :value="totalDebit" :precision="2" />
+          <el-statistic :title="t('erp.ui.finance.journal.journalEntry.jieFangHeJi')" :value="totalDebit" :precision="2" />
         </el-col>
         <el-col :span="8">
-          <el-statistic :title="t('erp.ui.finance.journal.journalEntry.lbl4aac33')" :value="totalCredit" :precision="2" />
+          <el-statistic :title="t('erp.ui.finance.journal.journalEntry.daiFangHeJi')" :value="totalCredit" :precision="2" />
         </el-col>
         <el-col :span="8">
-          <el-statistic :title="t('erp.ui.finance.journal.journalEntry.lblb67b44')">
+          <el-statistic :title="t('erp.ui.finance.journal.journalEntry.chaE')">
             <template #value>
               <span :style="{ color: Math.abs(totalDebit - totalCredit) > 0.01 ? '#F56C6C' : '#67C23A' }">
                 {{ (totalDebit - totalCredit).toFixed(2) }}

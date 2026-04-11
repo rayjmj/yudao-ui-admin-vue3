@@ -8,28 +8,28 @@
       :inline="true"
       label-width="150px"
     >
-      <el-form-item :label="t('pageLabels.p5695a64926')" prop="code">
+      <el-form-item :label="t('system.pgForm.templateCode')" prop="code">
         <el-input
           v-model="queryParams.code"
-          :placeholder="t('pageLabels.pefa5df04c0')"
+          :placeholder="t('system.u.qingShuRuMuBanBianMa')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pbbc511d06d')" prop="name">
+      <el-form-item :label="t('system.pgForm.templateName')" prop="name">
         <el-input
           v-model="queryParams.name"
-          :placeholder="t('pageLabels.p86bd4450ee')"
+          :placeholder="t('system.u.qingShuRuMuBanMingCheng')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pfa8cbad280')" prop="accountId">
+      <el-form-item :label="t('system.u.youXiangZhangHao')" prop="accountId">
         <el-select
           v-model="queryParams.accountId"
-          :placeholder="t('pageLabels.p99effe1332')"
+          :placeholder="t('system.u.qingXuanZeYouXiangZhangHao')"
           clearable
           class="!w-240px"
         >
@@ -41,10 +41,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p6bbda1b1be')" prop="status">
+      <el-form-item :label="t('system.pgForm.openState')" prop="status">
         <el-select
           v-model="queryParams.status"
-          :placeholder="t('pageLabels.p312f531061')"
+          :placeholder="t('system.u.qingXuanZeKaiQiZhuangTai')"
           clearable
           class="!w-240px"
         >
@@ -56,26 +56,26 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
+      <el-form-item :label="t('system.table.createTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
-          start-:placeholder="t('pageLabels.p1f29196891')"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('system.common.startDatePlaceholder')"
+          end-:placeholder="t('system.common.endDatePlaceholder')"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('system.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('system.common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['system:mail-template:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" />{{ t('pageLabels.p2cd9e6ce81') }}
+          <Icon icon="ep:plus" class="mr-5px" />{{ t('system.actions.add') }}
         </el-button>
         <el-button
           type="danger"
@@ -84,7 +84,7 @@
           @click="handleDeleteBatch"
           v-hasPermi="['system:mail-template:delete']"
         >
-          <Icon icon="ep:delete" class="mr-5px" />{{ t('pageLabels.p362aedce37') }}
+          <Icon icon="ep:delete" class="mr-5px" />{{ t('system.actions.batchDelete') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -95,58 +95,58 @@
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
       <el-table-column
-        :label="t('pageLabels.p5695a64926')"
+        :label="t('system.pgForm.templateCode')"
         align="center"
         prop="code"
         width="120"
         :show-overflow-tooltip="true"
       />
       <el-table-column
-        :label="t('pageLabels.pbbc511d06d')"
+        :label="t('system.pgForm.templateName')"
         align="center"
         prop="name"
         width="120"
         :show-overflow-tooltip="true"
       />
       <el-table-column
-        :label="t('pageLabels.p778d92f75e')"
+        :label="t('system.u.muBanBiaoTi')"
         align="center"
         prop="title"
         width="150"
         :show-overflow-tooltip="true"
       />
       <el-table-column
-        :label="t('pageLabels.pdc3624631e')"
+        :label="t('system.pgForm.templateContent')"
         align="center"
         prop="content"
         min-width="200"
         :show-overflow-tooltip="true"
       />
-      <el-table-column :label="t('pageLabels.pfa8cbad280')" align="center" prop="accountId" width="200">
+      <el-table-column :label="t('system.u.youXiangZhangHao')" align="center" prop="accountId" width="200">
         <template #default="scope">
           {{ getAccountMail(scope.row.accountId) }}
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p008bf3594b')"
+        :label="t('system.u.faSongRenMingCheng')"
         align="center"
         prop="nickname"
         width="120"
         :show-overflow-tooltip="true"
       />
-      <el-table-column :label="t('pageLabels.p6bbda1b1be')" align="center" prop="status" width="80">
+      <el-table-column :label="t('system.pgForm.openState')" align="center" prop="status" width="80">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('system.table.createTime')"
         align="center"
         prop="createTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" width="210" fixed="right">
+      <el-table-column :label="t('system.table.operation')" align="center" width="210" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -154,7 +154,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['system:mail-template:update']"
           >
-            {{ t('pageLabels.pc9c77517fe') }}
+            {{ t('system.u.modify') }}
           </el-button>
           <el-button
             link
@@ -162,7 +162,7 @@
             @click="openSendForm(scope.row.id)"
             v-hasPermi="['system:mail-template:send-mail']"
           >
-            {{ t('pageLabels.p0b5d7ed54b') }}
+            {{ t('system.u.test') }}
           </el-button>
           <el-button
             link
@@ -170,7 +170,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['system:mail-template:delete']"
           >
-            {{ t('pageLabels.p3755f56f2f') }}
+            {{ t('system.table.delete') }}
           </el-button>
         </template>
       </el-table-column>

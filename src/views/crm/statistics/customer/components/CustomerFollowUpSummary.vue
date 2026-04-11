@@ -10,11 +10,11 @@
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" min-width="80" />
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.lbl0d0536')" align="center" prop="ownerUserName" min-width="200" />
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.lbl54c36f')" align="right" prop="followUpRecordCount" min-width="200" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" align="center" type="index" min-width="80" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.yuanGongXingMing')" align="center" prop="ownerUserName" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.genJinCiShu')" align="right" prop="followUpRecordCount" min-width="200" />
       <el-table-column
-        :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.lblbff677')"
+        :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.genJinKeHuShu')"
         align="right"
         prop="followUpCustomerCount"
         min-width="200" />

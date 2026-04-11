@@ -11,7 +11,7 @@
           :rows="5"
           class="w-100% mt-15px"
           input-style="border-radius: 7px;"
-          :placeholder="t('pageLabels.p2dfdbdfb1c')"
+          :placeholder="t('ai.u.enterAPromptForAiToRefine')"
           show-word-limit
           type="textarea"
         />
@@ -21,7 +21,7 @@
           :loading="isGenerating"
           @click="emits('submit', formData)"
         >
-          {{ t('pageLabels.p6da30a7765') }}
+          {{ t('ai.u.aiMindMap') }}
         </el-button>
       </div>
       <div class="mt-[30px]">
@@ -32,7 +32,7 @@
           :rows="5"
           class="w-100% mt-15px"
           input-style="border-radius: 7px;"
-          :placeholder="t('pageLabels.p379873d738')"
+          :placeholder="t('ai.u.eGWhatShouldAFairyTaleCottageLookLike')"
           show-word-limit
           type="textarea"
         />
@@ -42,7 +42,7 @@
           @click="emits('directGenerate', generatedContent)"
           :disabled="isGenerating"
         >
-          {{ t('pageLabels.p747e688de3') }}
+          {{ t('ai.u.generateDirectly') }}
         </el-button>
       </div>
     </div>

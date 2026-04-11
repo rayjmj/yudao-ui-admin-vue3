@@ -1,20 +1,20 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('erp.ui.finance.budget.budget.lbleb5d71')" prop="fiscalYearId">
-        <el-select v-model="queryParams.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.lblbad322')" clearable class="!w-240px" @change="onYearChange">
+      <el-form-item :label="t('erp.ui.finance.budget.budget.kuaiJiNianDu')" prop="fiscalYearId">
+        <el-select v-model="queryParams.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.qingXuanZeKuaiJiNianDu')" clearable class="!w-240px" @change="onYearChange">
           <el-option v-for="item in yearList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.closing.list.lbl9f27e7')" prop="fiscalPeriodId">
-        <el-select v-model="queryParams.fiscalPeriodId" :placeholder="t('erp.ui.finance.closing.list.lblec1d8c')" clearable class="!w-240px">
+      <el-form-item :label="t('erp.ui.finance.closing.list.kuaiJiQiJian')" prop="fiscalPeriodId">
+        <el-select v-model="queryParams.fiscalPeriodId" :placeholder="t('erp.ui.finance.closing.list.qingXuanZeKuaiJiQiJian')" clearable class="!w-240px">
           <el-option v-for="item in periodList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="handleExecuteClosing" v-hasPermi="['erp:finance-report:period-closing']"
           :loading="closingLoading" :disabled="!queryParams.fiscalYearId || !queryParams.fiscalPeriodId">
-          <Icon icon="ep:finished" class="mr-5px" /> {{ t('erp.ui.finance.closing.list.lbl6eb59a') }}
+          <Icon icon="ep:finished" class="mr-5px" /> {{ t('erp.ui.finance.closing.list.zhiXingQiMoJieZhuan') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -28,10 +28,10 @@
             <span style="font-weight: bold">期末结转说明</span>
           </template>
           <el-descriptions :column="1" border>
-            <el-descriptions-item :label="t('erp.ui.finance.closing.list.lbl29f95a')">损益类科目(第5类)的本期发生额</el-descriptions-item>
-            <el-descriptions-item :label="t('erp.ui.finance.closing.list.lblbc4c9b')">本年利润科目</el-descriptions-item>
-            <el-descriptions-item :label="t('erp.ui.finance.closing.list.lblfed290')">系统将自动生成一张转账凭证，将所有损益科目余额结转</el-descriptions-item>
-            <el-descriptions-item :label="t('erp.ui.finance.closing.list.lblf08f39')">所选期间内所有凭证必须已审核</el-descriptions-item>
+            <el-descriptions-item :label="t('erp.ui.finance.closing.list.jieZhuanFanWei')">损益类科目(第5类)的本期发生额</el-descriptions-item>
+            <el-descriptions-item :label="t('erp.ui.finance.closing.list.muBiaoKeMu')">本年利润科目</el-descriptions-item>
+            <el-descriptions-item :label="t('erp.ui.finance.closing.list.shengChengPingZheng')">系统将自动生成一张转账凭证，将所有损益科目余额结转</el-descriptions-item>
+            <el-descriptions-item :label="t('erp.ui.finance.closing.list.qianTiTiaoJian')">所选期间内所有凭证必须已审核</el-descriptions-item>
           </el-descriptions>
           <el-alert type="warning" :closable="false" style="margin-top: 15px">
             <template #title>
@@ -61,7 +61,7 @@
               style="padding: 0" />
             <el-button v-if="closingResult.success && closingResult.entryId" type="primary" link
               @click="goToJournalEntry(closingResult.entryId)" style="margin-top: 10px">
-              {{ t('erp.ui.finance.closing.list.lbl498c6b') }}
+              {{ t('erp.ui.finance.closing.list.chaKanShengChengDePingZheng') }}
             </el-button>
           </div>
         </el-card>

@@ -7,11 +7,11 @@
       :rules="formRules"
       label-width="130px"
     >
-      <el-form-item :label="t('pageLabels.pf57fae8462')" prop="signature">
-        <el-input v-model="formData.signature" :placeholder="t('pageLabels.p4173833045')" />
+      <el-form-item :label="t('system.u.duanXinQianMing')" prop="signature">
+        <el-input v-model="formData.signature" :placeholder="t('system.u.qingShuRuDuanXinQianMing')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p8223333057')" prop="code">
-        <el-select v-model="formData.code" clearable :placeholder="t('pageLabels.p8e6c552bb6')">
+      <el-form-item :label="t('system.u.quDaoBianMa')" prop="code">
+        <el-select v-model="formData.code" clearable :placeholder="t('system.u.qingXuanZeQuDaoBianMa')">
           <el-option
             v-for="dict in getStrDictOptions(DICT_TYPE.SYSTEM_SMS_CHANNEL_CODE)"
             :key="dict.value"
@@ -20,7 +20,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p5691b3791b')">
+      <el-form-item :label="t('system.u.qiYongZhuangTai')">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -31,22 +31,22 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
-        <el-input v-model="formData.remark" :placeholder="t('pageLabels.p57e709d957')" />
+      <el-form-item :label="t('system.pgForm.remark')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('system.pgForm.remarkPlaceholder')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p4df60a5828')" prop="apiKey">
-        <el-input v-model="formData.apiKey" :placeholder="t('pageLabels.p2e48306885')" />
+      <el-form-item :label="t('system.u.duanXinApiDeZhangHao')" prop="apiKey">
+        <el-input v-model="formData.apiKey" :placeholder="t('system.u.qingShuRuDuanXinApiDeZhangHao')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pae00151276')" prop="apiSecret">
-        <el-input v-model="formData.apiSecret" :placeholder="t('pageLabels.p971dddcf09')" />
+      <el-form-item :label="t('system.u.duanXinApiDeMiYao')" prop="apiSecret">
+        <el-input v-model="formData.apiSecret" :placeholder="t('system.u.qingShuRuDuanXinApiDeMiYao')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pbe9e0cf382')" prop="callbackUrl">
-        <el-input v-model="formData.callbackUrl" :placeholder="t('pageLabels.p015a2ff7bf')" />
+      <el-form-item :label="t('system.u.duanXinFaSongHuiTiaoUrl')" prop="callbackUrl">
+        <el-input v-model="formData.callbackUrl" :placeholder="t('system.u.qingShuRuDuanXinFaSongHuiTiaoUrl')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

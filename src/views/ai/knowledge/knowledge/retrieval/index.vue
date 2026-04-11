@@ -12,7 +12,7 @@
             v-model="queryParams.content"
             type="textarea"
             :rows="8"
-            :placeholder="t('pageLabels.p9be8ac45db')"
+            :placeholder="t('ai.u.enterText')"
           />
           <div class="absolute bottom-10px right-10px text-gray-400 text-12px">
             {{ queryParams.content?.length }} / 200
@@ -33,7 +33,7 @@
           />
         </div>
         <div class="flex justify-end">
-          <el-button type="primary" @click="getRetrievalResult" :loading="loading">{{ t('pageLabels.p0b5d7ed54b') }}</el-button>
+          <el-button type="primary" @click="getRetrievalResult" :loading="loading">{{ t('ai.u.test') }}</el-button>
         </div>
       </div>
     </ContentWrap>

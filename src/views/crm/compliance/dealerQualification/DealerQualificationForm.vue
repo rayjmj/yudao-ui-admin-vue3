@@ -1,40 +1,40 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" prop="dealerId">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" prop="dealerId">
         <GenericRemoteIdSelect
           v-model="formData.dealerId"
-          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl99b926')"
+          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.qingXuanZeJingXiaoShang')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="DealerApi.getDealerPage"
           :load-one="DealerApi.getDealer"
           :label-formatter="(d) => `${d.name}（${d.dealerNo}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl72fd7d')" prop="qualType">
+      <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.ziZhiLeiXing')" prop="qualType">
         <el-radio-group v-model="formData.qualType">
           <el-radio :value="1">营业执照</el-radio>
           <el-radio :value="2">经营许可证</el-radio>
           <el-radio :value="3">GSP证书</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.lblf4f974')" prop="qualNo">
-        <el-input v-model="formData.qualNo" :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl8cf36b')" />
+      <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.ziZhiBianHao')" prop="qualNo">
+        <el-input v-model="formData.qualNo" :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.qingShuRuZiZhiBianHao')" />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.lble72c3f')" prop="validFrom">
+          <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.youXiaoQiKaiShi')" prop="validFrom">
             <el-date-picker v-model="formData.validFrom" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl3384cc')" prop="validTo">
+          <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.youXiaoQiJieZhi')" prop="validTo">
             <el-date-picker v-model="formData.validTo" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.lblf0e03b')" prop="fileUrl">
-        <el-input v-model="formData.fileUrl" :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl6734a1')" />
+      <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.ziZhiWenJian')" prop="fileUrl">
+        <el-input v-model="formData.fileUrl" :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.qingShuRuZiZhiWenJianDiZhi')" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
         <el-radio-group v-model="formData.status">

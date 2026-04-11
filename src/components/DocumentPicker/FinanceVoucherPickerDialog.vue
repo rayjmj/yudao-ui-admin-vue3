@@ -2,11 +2,11 @@
 <template>
   <Dialog v-model="visible" :title="title" width="880px" @open="onOpen">
     <el-form :inline="true" class="-mb-15px" @submit.prevent>
-      <el-form-item :label="t('pageLabels.pab266ca759')">
-        <el-input v-model="searchNo" clearable :placeholder="t('pageLabels.p3d78b1b116')" class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('shared.u.danHao')">
+        <el-input v-model="searchNo" clearable :placeholder="t('shared.u.moHuPiPeiDanHao')" class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" @click="handleQuery">{{ t('pageLabels.pf04090805c') }}</el-button>
+        <el-button type="primary" @click="handleQuery">{{ t('shared.common.search') }}</el-button>
       </el-form-item>
     </el-form>
     <el-table
@@ -19,13 +19,13 @@
       @row-dblclick="confirmRow"
     >
       <el-table-column type="index" label="#" width="50" />
-      <el-table-column prop="no" :label="t('pageLabels.pab266ca759')" min-width="160" show-overflow-tooltip />
-      <el-table-column prop="totalPrice" :label="t('pageLabels.p34943c40c9')" width="120" align="right">
+      <el-table-column prop="no" :label="t('shared.u.danHao')" min-width="160" show-overflow-tooltip />
+      <el-table-column prop="totalPrice" :label="t('shared.u.jinE')" width="120" align="right">
         <template #default="{ row }">
           {{ row.totalPrice != null ? Number(row.totalPrice).toFixed(2) : '-' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p79c63cdc1c')" width="120" align="center">
+      <el-table-column :label="t('shared.u.wangLaiDanWeiId')" width="120" align="center">
         <template #default="{ row }">
           {{ voucherType === 'receipt' ? row.customerId : row.supplierId }}
         </template>
@@ -38,8 +38,8 @@
       @pagination="getList"
     />
     <template #footer>
-      <el-button @click="visible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
-      <el-button type="primary" :disabled="!currentRow" @click="confirmRow">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="visible = false">{{ t('shared.common.cancel') }}</el-button>
+      <el-button type="primary" :disabled="!currentRow" @click="confirmRow">{{ t('shared.common.ok') }}</el-button>
     </template>
   </Dialog>
 </template>

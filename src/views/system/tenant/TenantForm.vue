@@ -7,11 +7,11 @@
       :rules="formRules"
       label-width="80px"
     >
-      <el-form-item :label="t('pageLabels.pdca5b241f0')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.pc73394f625')" />
+      <el-form-item :label="t('system.u.zuHuMing')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('system.u.qingShuRuZuHuMing')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p4c33ed7522')" prop="packageId">
-        <el-select v-model="formData.packageId" clearable :placeholder="t('pageLabels.pb9bedc4db0')">
+      <el-form-item :label="t('system.u.zuHuTaoCan')" prop="packageId">
+        <el-select v-model="formData.packageId" clearable :placeholder="t('system.u.qingXuanZeZuHuTaoCan')">
           <el-option
             v-for="item in packageList"
             :key="item.id"
@@ -20,48 +20,48 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p2425bd4bc1')" prop="contactName">
-        <el-input v-model="formData.contactName" :placeholder="t('pageLabels.p9feabe27d2')" />
+      <el-form-item :label="t('system.u.lianXiRen')" prop="contactName">
+        <el-input v-model="formData.contactName" :placeholder="t('system.u.qingShuRuLianXiRen')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pef5dfe34f2')" prop="contactMobile">
-        <el-input v-model="formData.contactMobile" :placeholder="t('pageLabels.pfd2166a99d')" />
+      <el-form-item :label="t('system.u.lianXiShouJi')" prop="contactMobile">
+        <el-input v-model="formData.contactMobile" :placeholder="t('system.u.qingShuRuLianXiShouJi')" />
       </el-form-item>
-      <el-form-item v-if="formData.id === undefined" :label="t('pageLabels.pa311ed747b')" prop="username">
-        <el-input v-model="formData.username" :placeholder="t('pageLabels.p15762992aa')" />
+      <el-form-item v-if="formData.id === undefined" :label="t('system.u.yongHuMingCheng')" prop="username">
+        <el-input v-model="formData.username" :placeholder="t('system.u.qingShuRuYongHuMingCheng')" />
       </el-form-item>
-      <el-form-item v-if="formData.id === undefined" :label="t('pageLabels.p407b6795fb')" prop="password">
+      <el-form-item v-if="formData.id === undefined" :label="t('system.u.yongHuMiMa')" prop="password">
         <el-input
           v-model="formData.password"
-          :placeholder="t('pageLabels.p323dd2f78a')"
+          :placeholder="t('system.u.qingShuRuYongHuMiMa')"
           show-password
           type="password"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p6a558db68f')" prop="accountCount">
+      <el-form-item :label="t('system.u.zhangHaoEDu')" prop="accountCount">
         <el-input-number
           v-model="formData.accountCount"
           :min="0"
           controls-position="right"
-          :placeholder="t('pageLabels.pdfd692f866')"
+          :placeholder="t('system.u.qingShuRuZhangHaoEDu')"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p27aefecf0f')" prop="expireTime">
+      <el-form-item :label="t('system.u.guoQiShiJian')" prop="expireTime">
         <el-date-picker
           v-model="formData.expireTime"
           clearable
-          :placeholder="t('pageLabels.p7bbb2185b0')"
+          :placeholder="t('system.u.qingXuanZeGuoQiShiJian')"
           type="date"
           value-format="x"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p8ff160eda5')" prop="websites">
+      <el-form-item :label="t('system.u.bangDingYuMing')" prop="websites">
         <el-input-tag
           v-model="formData.websites"
-          :placeholder="t('pageLabels.p32c9e05ded')"
+          :placeholder="t('system.u.qingShuRuBangDingYuMingAnHuiCheTianJia')"
           class="w-full"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p5f511c7751')" prop="status">
+      <el-form-item :label="t('system.u.zuHuZhuangTai')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -74,8 +74,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

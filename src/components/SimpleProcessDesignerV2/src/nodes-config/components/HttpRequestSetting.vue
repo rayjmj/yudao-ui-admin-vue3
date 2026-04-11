@@ -1,7 +1,7 @@
 <template>
   <el-form-item>
     <el-alert
-      :title="t('pageLabels.p8419a5e895')"
+      :title="t('bpm.u.jinZhiChiPostQingQiuYiQingQiuTiFangShiJieShouCanShu')"
       type="warning"
       show-icon
       :closable="false"
@@ -10,7 +10,7 @@
   <!-- 请求地址-->
   <el-form-item
     label-position="top"
-    :label="t('pageLabels.p0e84ef42ae')"
+    :label="t('bpm.u.qingQiuDiZhi')"
     :prop="`${formItemPrefix}.url`"
     :rules="{
       required: true,
@@ -24,9 +24,9 @@
   <HttpRequestParamSetting :header="setting.header" :body="setting.body" :bind="formItemPrefix" />
   <!-- 返回值设置-->
   <div v-if="responseEnable">
-    <el-form-item :label="t('pageLabels.p6483dab423')" label-position="top">
+    <el-form-item :label="t('bpm.u.fanHuiZhi')" label-position="top">
       <el-alert
-        :title="t('pageLabels.p5d7f2dfe59')"
+        :title="t('bpm.u.tongGuoQingQiuFanHuiZhiKeYiXiuGaiLiuChengBiaoDanDeZhi')"
         type="warning"
         show-icon
         :closable="false"
@@ -43,7 +43,7 @@
               trigger: 'blur'
             }"
           >
-            <el-select class="w-160px!" v-model="item.key" :placeholder="t('pageLabels.p29d0e7b7b6')">
+            <el-select class="w-160px!" v-model="item.key" :placeholder="t('bpm.u.qingXuanZeBiaoDanZiDuan')">
               <el-option
                 v-for="(field, fIdx) in formFields"
                 :key="fIdx"
@@ -63,7 +63,7 @@
               trigger: 'blur'
             }"
           >
-            <el-input class="w-160px" v-model="item.value" :placeholder="t('pageLabels.pb182e74293')" />
+            <el-input class="w-160px" v-model="item.value" :placeholder="t('bpm.u.qingQiuFanHuiZiDuan')" />
           </el-form-item>
         </div>
         <div class="mr-1 pt-1 cursor-pointer">
@@ -77,7 +77,7 @@
     </el-form-item>
     <div class="pt-1">
       <el-button type="primary" text @click="addHttpResponseSetting(setting.response!)">
-        <Icon icon="ep:plus" class="mr-5px" />{{ t('pageLabels.p1853048489') }}
+        <Icon icon="ep:plus" class="mr-5px" />{{ t('bpm.u.tianJiaYiHang') }}
       </el-button>
     </div>
   </div>

@@ -1,12 +1,12 @@
 <template>
   <el-form ref="formRef" :model="modelData" :rules="rules" label-width="120px" class="mt-20px">
-    <el-form-item :label="t('pageLabels.p11c83e06ad')" prop="key" class="mb-20px">
+    <el-form-item :label="t('bpm.u.flowKey')" prop="key" class="mb-20px">
       <div class="flex items-center">
         <el-input
           class="!w-440px"
           v-model="modelData.key"
           :disabled="!!modelData.id"
-          :placeholder="t('pageLabels.pe34b2e96c2')"
+          :placeholder="t('bpm.u.qingShuRuLiuChengBiaoShiYiZiMuHuoXiaHuaXianKaiTou')"
         />
         <el-tooltip
           class="item"
@@ -18,15 +18,15 @@
         </el-tooltip>
       </div>
     </el-form-item>
-    <el-form-item :label="t('pageLabels.p323a83058b')" prop="name" class="mb-20px">
+    <el-form-item :label="t('bpm.u.flowName')" prop="name" class="mb-20px">
       <el-input
         v-model="modelData.name"
         :disabled="!!modelData.id"
         clearable
-        :placeholder="t('pageLabels.pe9399a1359')"
+        :placeholder="t('bpm.u.enterFlowName')"
       />
     </el-form-item>
-    <el-form-item :label="t('pageLabels.p4276f25998')" class="mb-20px">
+    <el-form-item :label="t('bpm.u.duoYuYanLiuChengMingChengJson')" class="mb-20px">
       <el-input
         v-model="modelData.nameI18n"
         type="textarea"
@@ -35,12 +35,12 @@
       />
       <div class="text-gray-500 text-12px mt-1">选填，App 等按 lang 展示；zh/en/ja</div>
     </el-form-item>
-    <el-form-item :label="t('pageLabels.p8377bb0196')" prop="category" class="mb-20px">
+    <el-form-item :label="t('bpm.u.liuChengFenLei')" prop="category" class="mb-20px">
       <el-select
         class="!w-full"
         v-model="modelData.category"
         clearable
-        :placeholder="t('pageLabels.p8c96f9ce9d')"
+        :placeholder="t('bpm.u.qingXuanZeLiuChengFenLei')"
       >
         <el-option
           v-for="category in categoryList"
@@ -50,13 +50,13 @@
         />
       </el-select>
     </el-form-item>
-    <el-form-item :label="t('pageLabels.pb46a9bd426')" class="mb-20px">
+    <el-form-item :label="t('bpm.u.liuChengTuBiao')" class="mb-20px">
       <UploadImg v-model="modelData.icon" :limit="1" height="64px" width="64px" />
     </el-form-item>
-    <el-form-item :label="t('pageLabels.pd344413f12')" prop="description" class="mb-20px">
+    <el-form-item :label="t('bpm.u.liuChengMiaoShu')" prop="description" class="mb-20px">
       <el-input v-model="modelData.description" clearable type="textarea" />
     </el-form-item>
-    <el-form-item :label="t('pageLabels.pc4ee2481b5')" class="mb-20px">
+    <el-form-item :label="t('bpm.u.duoYuYanLiuChengMiaoShuJson')" class="mb-20px">
       <el-input
         v-model="modelData.descriptionI18n"
         type="textarea"
@@ -65,7 +65,7 @@
       />
       <div class="text-gray-500 text-12px mt-1">选填，App 等按 lang 展示；zh/en/ja</div>
     </el-form-item>
-    <el-form-item :label="t('pageLabels.p0adccff73b')" prop="type" class="mb-20px">
+    <el-form-item :label="t('bpm.u.liuChengLeiXing')" prop="type" class="mb-20px">
       <el-radio-group v-model="modelData.type">
         <el-radio
           v-for="dict in getIntDictOptions(DICT_TYPE.BPM_MODEL_TYPE)"
@@ -76,7 +76,7 @@
         </el-radio>
       </el-radio-group>
     </el-form-item>
-    <el-form-item :label="t('pageLabels.pb23168b425')" prop="visible" class="mb-20px">
+    <el-form-item :label="t('bpm.u.shiFouKeJian')" prop="visible" class="mb-20px">
       <el-radio-group v-model="modelData.visible">
         <el-radio
           v-for="dict in getBoolDictOptions(DICT_TYPE.INFRA_BOOLEAN_STRING)"
@@ -87,15 +87,15 @@
         </el-radio>
       </el-radio-group>
     </el-form-item>
-    <el-form-item :label="t('pageLabels.p0c236d4d29')" prop="startUserType" class="mb-20px">
+    <el-form-item :label="t('bpm.u.shuiKeYiFaQi')" prop="startUserType" class="mb-20px">
       <el-select
         v-model="modelData.startUserType"
-        :placeholder="t('pageLabels.p5797d15f61')"
+        :placeholder="t('bpm.u.qingXuanZeShuiKeYiFaQi')"
         @change="handleStartUserTypeChange"
       >
-        <el-option :label="t('pageLabels.p1fc97e3989')" :value="0" />
-        <el-option :label="t('pageLabels.pe5bbfa0965')" :value="1" />
-        <el-option :label="t('pageLabels.pf14ac805e8')" :value="2" />
+        <el-option :label="t('bpm.u.quanYuan')" :value="0" />
+        <el-option :label="t('bpm.u.zhiDingRenYuan')" :value="1" />
+        <el-option :label="t('bpm.u.zhiDingBuMen')" :value="2" />
       </el-select>
       <div v-if="modelData.startUserType === 1" class="mt-2 flex flex-wrap gap-2">
         <div
@@ -115,7 +115,7 @@
           />
         </div>
         <el-button type="primary" link @click="openStartUserSelect">
-          <Icon icon="ep:plus" /> {{ t('pageLabels.p2f9b624b49') }}
+          <Icon icon="ep:plus" /> {{ t('bpm.u.xuanZeRenYuan') }}
         </el-button>
       </div>
       <div v-if="modelData.startUserType === 2" class="mt-2 flex flex-wrap gap-2">
@@ -133,11 +133,11 @@
           />
         </div>
         <el-button type="primary" link @click="openStartDeptSelect">
-          <Icon icon="ep:plus" /> {{ t('pageLabels.p90cdbf4891') }}
+          <Icon icon="ep:plus" /> {{ t('bpm.u.xuanZeBuMen') }}
         </el-button>
       </div>
     </el-form-item>
-    <el-form-item :label="t('pageLabels.pf14a5fa749')" prop="managerUserIds" class="mb-20px">
+    <el-form-item :label="t('bpm.u.liuChengGuanLiYuan')" prop="managerUserIds" class="mb-20px">
       <div class="flex flex-wrap gap-2">
         <div
           v-for="user in selectedManagerUsers"
@@ -156,7 +156,7 @@
           />
         </div>
         <el-button type="primary" link @click="openManagerUserSelect">
-          <Icon icon="ep:plus" />{{ t('pageLabels.p2f9b624b49') }}
+          <Icon icon="ep:plus" />{{ t('bpm.u.xuanZeRenYuan') }}
         </el-button>
       </div>
     </el-form-item>

@@ -4,7 +4,7 @@
       <el-col :span="6">
         <ContentWrap class="h-1/1">
           <div class="mb-2">
-            <el-button link type="primary" @click="onShowAllUsers">{{ t('pageLabels.p4b4fbae991') }}</el-button>
+            <el-button link type="primary" @click="onShowAllUsers">{{ t('shared.u.quanBuYongHu') }}</el-button>
           </div>
           <el-tree
             ref="treeRef"
@@ -28,7 +28,7 @@
           :props="{ label: 'nickname', key: 'id' }"
         />
         <div v-if="hasMoreUsers" class="mt-2 text-center">
-          <el-button link type="primary" @click="loadMoreUsers">{{ t('pageLabels.p3a0fab4978') }}</el-button>
+          <el-button link type="primary" @click="loadMoreUsers">{{ t('shared.u.jiaZaiGengDuo') }}</el-button>
         </div>
       </el-col>
     </el-row>

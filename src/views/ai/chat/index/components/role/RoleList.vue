@@ -43,7 +43,7 @@
             </div>
           </div>
           <div class="flex flex-row-reverse mt-2px">
-            <el-button type="primary" size="small" @click="handleUseClick(role)">{{ t('pageLabels.p0e2d3a3c09') }}</el-button>
+            <el-button type="primary" size="small" @click="handleUseClick(role)">{{ t('ai.u.use') }}</el-button>
           </div>
         </div>
       </el-card>

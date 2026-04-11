@@ -1,14 +1,14 @@
 <template>
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column :label="t('pageLabels.p41fad255bc')" align="center" prop="id" min-width="250" />
-      <el-table-column :label="t('pageLabels.p323a83058b')" align="center" prop="name" min-width="150" />
-      <el-table-column :label="t('pageLabels.pb46a9bd426')" align="center" min-width="50">
+      <el-table-column :label="t('bpm.u.dingYiBianHao')" align="center" prop="id" min-width="250" />
+      <el-table-column :label="t('bpm.u.flowName')" align="center" prop="name" min-width="150" />
+      <el-table-column :label="t('bpm.u.liuChengTuBiao')" align="center" min-width="50">
         <template #default="{ row }">
           <el-image v-if="row.icon" :src="row.icon" class="h-24px w-24pxrounded" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p61890b022c')" prop="startUserIds" min-width="100">
+      <el-table-column :label="t('bpm.u.keJianFanWei')" prop="startUserIds" min-width="100">
         <template #default="{ row }">
           <el-text v-if="!row.startUsers?.length"> 全部可见 </el-text>
           <el-text v-else-if="row.startUsers.length === 1">
@@ -26,12 +26,12 @@
           </el-text>
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p0adccff73b')" prop="modelType" min-width="120">
+      <el-table-column :label="t('bpm.u.liuChengLeiXing')" prop="modelType" min-width="120">
         <template #default="{ row }">
           <dict-tag :value="row.modelType" :type="DICT_TYPE.BPM_MODEL_TYPE" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p1de85d87d5')" prop="formType" min-width="150">
+      <el-table-column :label="t('bpm.u.biaoDanXinXi')" prop="formType" min-width="150">
         <template #default="scope">
           <el-button
             v-if="scope.row.formType === BpmModelFormType.NORMAL"
@@ -52,19 +52,19 @@
           <label v-else>暂无表单</label>
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p87a5313efc')" align="center" min-width="80">
+      <el-table-column :label="t('bpm.u.liuChengBanBen')" align="center" min-width="80">
         <template #default="scope">
           <el-tag>v{{ scope.row.version }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p18a6ded42d')"
+        :label="t('bpm.u.buShuShiJian')"
         align="center"
         prop="deploymentTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
+      <el-table-column :label="t('bpm.table.operation')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -72,7 +72,7 @@
             @click="openModelForm(scope.row.id)"
             v-hasPermi="['bpm:model:update']"
           >
-            {{ t('pageLabels.p79748ca1c6') }}
+            {{ t('bpm.u.huiFu') }}
           </el-button>
         </template>
       </el-table-column>
@@ -87,7 +87,7 @@
   </ContentWrap>
 
   <!-- 弹窗：表单详情 -->
-  <Dialog :title="t('pageLabels.pa69e761cd4')" v-model="formDetailVisible" width="800">
+  <Dialog :title="t('bpm.u.biaoDanXiangQing')" v-model="formDetailVisible" width="800">
     <form-create :rule="formDetailPreview.rule" :option="formDetailPreview.option" />
   </Dialog>
 </template>

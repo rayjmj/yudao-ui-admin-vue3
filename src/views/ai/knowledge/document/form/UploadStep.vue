@@ -60,7 +60,7 @@
     <el-form-item>
       <div class="flex justify-end w-full">
         <el-button type="primary" @click="handleNextStep" :disabled="!isAllUploaded">
-          {{ t('pageLabels.pea0ef2ae72') }}
+          {{ t('ai.u.next') }}
         </el-button>
       </div>
     </el-form-item>

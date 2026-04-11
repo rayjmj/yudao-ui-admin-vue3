@@ -3,7 +3,7 @@
     <el-table :data="contract.products" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column
         align="center"
-        :label="t('crm.ui.business.components.businessProduct.lblac7995')"
+        :label="t('crm.ui.business.components.businessProduct.chanPinMingCheng')"
         fixed="left"
         prop="productName"
         min-width="160">
@@ -11,32 +11,32 @@
           {{ scope.row.productName }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.business.detail.businessProductList.lbl13c998')" align="center" prop="productNo" min-width="120" />
-      <el-table-column align="center" :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')" prop="productUnit" min-width="160">
+      <el-table-column :label="t('crm.ui.business.detail.businessProductList.chanPinTiaoMa')" align="center" prop="productNo" min-width="120" />
+      <el-table-column align="center" :label="t('crm.ui.business.detail.businessProductList.chanPinDanWei')" prop="productUnit" min-width="160">
         <template #default="{ row }">
           <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="row.productUnit" />
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('crm.ui.business.detail.businessProductList.lbl1a0368')"
+        :label="t('crm.ui.business.detail.businessProductList.chanPinJiaGeYuan')"
         align="center"
         prop="productPrice"
         min-width="140"
         :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
-        :label="t('crm.ui.contract.detail.contractProductList.lblfeb04e')"
+        :label="t('crm.ui.contract.detail.contractProductList.heTongJiaGeYuan')"
         align="center"
         prop="contractPrice"
         min-width="140"
         :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         align="center"
-        :label="t('crm.ui.business.components.businessProduct.lbl893190')"
+        :label="t('crm.ui.business.components.businessProduct.shuLiang')"
         prop="count"
         min-width="100px"
         :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
-        :label="t('crm.ui.business.detail.businessProductList.lbl6cf4a7')"
+        :label="t('crm.ui.business.detail.businessProductList.heJiJinEYuan')"
         align="center"
         prop="totalPrice"
         min-width="140"

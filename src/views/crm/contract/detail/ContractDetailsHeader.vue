@@ -17,19 +17,19 @@
   </div>
   <ContentWrap class="mt-10px">
     <el-descriptions :column="5" direction="vertical">
-      <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')">
+      <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.keHuMingCheng')">
         {{ contract.customerName }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.lblc195a6')">
+      <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.heTongJinEYuan')">
         {{ erpPriceInputFormatter(contract.totalPrice) }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.lblaecead')">
+      <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.xiaDanShiJian')">
         {{ formatDate(contract.orderDate) }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('crm.ui.contract.detail.contractDetailsHeader.lbl09b975')">
+      <el-descriptions-item :label="t('crm.ui.contract.detail.contractDetailsHeader.huiKuanJinEYuan')">
         {{ erpPriceInputFormatter(contract.totalReceivablePrice) }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')">
+      <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')">
         {{ contract.ownerUserName }}
       </el-descriptions-item>
     </el-descriptions>

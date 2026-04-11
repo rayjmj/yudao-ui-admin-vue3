@@ -1,21 +1,21 @@
 <template>
   <div class="panel-tab__content">
     <el-form :model="flowConditionForm" label-width="90px" size="small">
-      <el-form-item :label="t('pageLabels.p07e2f0dd2f')">
+      <el-form-item :label="t('bpm.u.liuZhuanLeiXing')">
         <el-select v-model="flowConditionForm.type" @change="updateFlowType">
-          <el-option :label="t('pageLabels.p14815ebed1')" value="normal" />
-          <el-option :label="t('pageLabels.p0e815a8672')" value="default" />
-          <el-option :label="t('pageLabels.p30f54d3616')" value="condition" />
+          <el-option :label="t('bpm.u.puTongLiuZhuanLuJing')" value="normal" />
+          <el-option :label="t('bpm.u.moRenLiuZhuanLuJing')" value="default" />
+          <el-option :label="t('bpm.u.tiaoJianLiuZhuanLuJing')" value="condition" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p2601176665')" v-if="flowConditionForm.type === 'condition'" key="condition">
+      <el-form-item :label="t('bpm.u.tiaoJianGeShi')" v-if="flowConditionForm.type === 'condition'" key="condition">
         <el-select v-model="flowConditionForm.conditionType">
-          <el-option :label="t('pageLabels.p513c1c6355')" value="expression" />
-          <el-option :label="t('pageLabels.p7fbccbeb8a')" value="script" />
+          <el-option :label="t('bpm.pgForm.expression')" value="expression" />
+          <el-option :label="t('bpm.u.jiaoBen')" value="script" />
         </el-select>
       </el-form-item>
       <el-form-item
-        :label="t('pageLabels.p513c1c6355')"
+        :label="t('bpm.pgForm.expression')"
         v-if="flowConditionForm.conditionType && flowConditionForm.conditionType === 'expression'"
         key="express"
       >
@@ -29,17 +29,17 @@
       <template
         v-if="flowConditionForm.conditionType && flowConditionForm.conditionType === 'script'"
       >
-        <el-form-item :label="t('pageLabels.p2bfb89decf')" key="language">
+        <el-form-item :label="t('bpm.u.jiaoBenYuYan')" key="language">
           <el-input v-model="flowConditionForm.language" clearable @change="updateFlowCondition" />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.pf1574ac48f')" key="scriptType">
+        <el-form-item :label="t('bpm.u.jiaoBenLeiXing')" key="scriptType">
           <el-select v-model="flowConditionForm.scriptType">
-            <el-option :label="t('pageLabels.p95a5d467e5')" value="inlineScript" />
-            <el-option :label="t('pageLabels.p1725e40e7b')" value="externalScript" />
+            <el-option :label="t('bpm.u.neiLianJiaoBen')" value="inlineScript" />
+            <el-option :label="t('bpm.u.waiBuJiaoBen')" value="externalScript" />
           </el-select>
         </el-form-item>
         <el-form-item
-          :label="t('pageLabels.p7fbccbeb8a')"
+          :label="t('bpm.u.jiaoBen')"
           v-if="flowConditionForm.scriptType === 'inlineScript'"
           key="body"
         >
@@ -51,7 +51,7 @@
           />
         </el-form-item>
         <el-form-item
-          :label="t('pageLabels.p2562275559')"
+          :label="t('bpm.u.ziYuanDiZhi')"
           v-if="flowConditionForm.scriptType === 'externalScript'"
           key="resource"
         >

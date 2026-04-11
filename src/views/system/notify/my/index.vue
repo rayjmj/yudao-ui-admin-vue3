@@ -2,31 +2,31 @@
   <ContentWrap>
     <!-- 工作通知分类 Tab -->
     <el-tabs v-model="activeTab" class="work-notify-tabs" @tab-change="onTabChange">
-      <el-tab-pane :label="t('pageLabels.p778fc8f994')" name="all">
+      <el-tab-pane :label="t('system.u.quanBu')" name="all">
         <template #label>
           <span>全部</span>
           <el-badge v-if="tabUnreadCounts.all > 0" :value="tabUnreadCounts.all" :max="99" class="tab-badge" />
         </template>
       </el-tab-pane>
-      <el-tab-pane :label="t('pageLabels.p5ce60cb75d')" name="approval">
+      <el-tab-pane :label="t('system.u.shenPi')" name="approval">
         <template #label>
           <span>审批</span>
           <el-badge v-if="tabUnreadCounts.approval > 0" :value="tabUnreadCounts.approval" :max="99" class="tab-badge" />
         </template>
       </el-tab-pane>
-      <el-tab-pane :label="t('pageLabels.p0593c10334')" name="attendance">
+      <el-tab-pane :label="t('system.u.daKa')" name="attendance">
         <template #label>
           <span>打卡</span>
           <el-badge v-if="tabUnreadCounts.attendance > 0" :value="tabUnreadCounts.attendance" :max="99" class="tab-badge" />
         </template>
       </el-tab-pane>
-      <el-tab-pane :label="t('pageLabels.p07db91053d')" name="report">
+      <el-tab-pane :label="t('system.u.huiBao')" name="report">
         <template #label>
           <span>汇报</span>
           <el-badge v-if="tabUnreadCounts.report > 0" :value="tabUnreadCounts.report" :max="99" class="tab-badge" />
         </template>
       </el-tab-pane>
-      <el-tab-pane :label="t('pageLabels.p33e9651895')" name="meeting">
+      <el-tab-pane :label="t('system.u.huiYi')" name="meeting">
         <template #label>
           <span>会议</span>
           <el-badge v-if="tabUnreadCounts.meeting > 0" :value="tabUnreadCounts.meeting" :max="99" class="tab-badge" />
@@ -42,10 +42,10 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('pageLabels.pbfc6b3297b')" prop="readStatus">
+      <el-form-item :label="t('system.u.shiFouYiDu')" prop="readStatus">
         <el-select
           v-model="queryParams.readStatus"
-          :placeholder="t('pageLabels.pdba277df58')"
+          :placeholder="t('system.pgForm.statusPlaceholder')"
           clearable
           class="!w-240px"
         >
@@ -57,13 +57,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p98c64dd619')" prop="createTime">
+      <el-form-item :label="t('system.pgForm.sendTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-:placeholder="t('pageLabels.p1f29196891')"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('system.common.startDatePlaceholder')"
+          end-:placeholder="t('system.common.endDatePlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
@@ -72,10 +72,10 @@
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button @click="handleUpdateList">
-          <Icon icon="ep:reading" class="mr-5px" /> {{ t('pageLabels.p504ecf732d') }}
+          <Icon icon="ep:reading" class="mr-5px" /> {{ t('system.u.biaoJiYiDu') }}
         </el-button>
         <el-button @click="handleUpdateAll">
-          <Icon icon="ep:reading" class="mr-5px" /> {{ t('pageLabels.pac210d6e7d') }}
+          <Icon icon="ep:reading" class="mr-5px" /> {{ t('system.u.quanBuYiDu') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -91,43 +91,43 @@
       @selection-change="handleSelectionChange"
     >
       <el-table-column type="selection" :selectable="selectable" :reserve-selection="true" />
-      <el-table-column v-if="activeTab === 'all'" :label="t('pageLabels.pf5f5f00011')" align="center" width="88">
+      <el-table-column v-if="activeTab === 'all'" :label="t('system.u.gongZuoLeiXing')" align="center" width="88">
         <template #default="scope">
           <el-tag size="small" type="info">{{ getCategoryLabel(scope.row) }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p3bc6e68154')" align="center" prop="templateNickname" width="180" />
+      <el-table-column :label="t('system.u.faSongRen')" align="center" prop="templateNickname" width="180" />
       <el-table-column
-        :label="t('pageLabels.p98c64dd619')"
+        :label="t('system.pgForm.sendTime')"
         align="center"
         prop="createTime"
         width="200"
         :formatter="dateFormatter"
       />
-      <el-table-column :label="t('pageLabels.pe4e46c7235')" align="center" prop="templateType" width="180">
+      <el-table-column :label="t('system.pgForm.type')" align="center" prop="templateType" width="180">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_NOTIFY_TEMPLATE_TYPE" :value="scope.row.templateType" />
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.pacbc5a5d36')"
+        :label="t('system.u.xiaoXiNeiRong')"
         align="center"
         prop="templateContent"
         show-overflow-tooltip
       />
-      <el-table-column :label="t('pageLabels.pbfc6b3297b')" align="center" prop="readStatus" width="160">
+      <el-table-column :label="t('system.u.shiFouYiDu')" align="center" prop="readStatus" width="160">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.readStatus" />
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p9af1a26279')"
+        :label="t('system.u.yueDuShiJian')"
         align="center"
         prop="readTime"
         width="200"
         :formatter="dateFormatter"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" width="200">
+      <el-table-column :label="t('system.table.operation')" align="center" width="200">
         <template #default="scope">
           <el-button
             link
@@ -142,7 +142,7 @@
             type="primary"
             @click="goToApprove(scope.row)"
           >
-            {{ t('pageLabels.p868ee8d192') }}
+            {{ t('system.u.quShenPi') }}
           </el-button>
           <el-button
             v-if="parseNotifyMeetingParams(scope.row)"
@@ -150,7 +150,7 @@
             type="success"
             @click="goToJoinMeeting(scope.row)"
           >
-            {{ t('pageLabels.pe87117eb99') }}
+            {{ t('system.u.jiaRuHuiYi') }}
           </el-button>
         </template>
       </el-table-column>

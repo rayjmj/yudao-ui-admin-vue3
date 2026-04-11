@@ -2,13 +2,13 @@
   <div class="min-h-0">
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.serviceQuality.recall.list.lbl181457')" prop="recallNo">
-        <el-input v-model="queryParams.recallNo" :placeholder="t('crm.ui.serviceQuality.recall.list.lbl640cb5')" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.serviceQuality.recall.list.zhaoHuiBianHao')" prop="recallNo">
+        <el-input v-model="queryParams.recallNo" :placeholder="t('crm.ui.serviceQuality.recall.list.qingShuRuZhaoHuiBianHao')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
         <el-select v-model="queryParams.status" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl72e48e')" :value="0" />
-          <el-option :label="t('crm.ui.serviceQuality.recall.list.lbl48a29b')" :value="1" />
+          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.jinXingZhong')" :value="0" />
+          <el-option :label="t('crm.ui.serviceQuality.recall.list.yiWanCheng')" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -22,19 +22,19 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbl181457')" align="center" prop="recallNo" min-width="180px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.zhaoHuiBianHao')" align="center" prop="recallNo" min-width="180px" />
       <el-table-column :label="t('crm.ui.marketing.demoStock.list.iD')" align="center" prop="productId" min-width="100px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.lblefda21')" align="center" prop="batchNo" min-width="150px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.lbl68dad9')" align="center" prop="reason" min-width="200px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.lbl8a700e')" align="center" prop="notifyStatus" min-width="100px">
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.zhaoHuiPiCi')" align="center" prop="batchNo" min-width="150px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.zhaoHuiYuanYin')" align="center" prop="reason" min-width="200px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.recall.tongZhiZhuangTai')" align="center" prop="notifyStatus" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.notifyStatus === 0" type="info">未通知</el-tag>
           <el-tag v-else-if="scope.row.notifyStatus === 1" type="success">已通知</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbldaaa5c')" align="center" prop="recallCount" min-width="80px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbl7cce9f')" align="center" prop="returnedCount" min-width="80px" />
-      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.lbl804644')" align="center" prop="returnRate" min-width="100px">
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.yingHuiShou')" align="center" prop="recallCount" min-width="80px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.yiHuiShou')" align="center" prop="returnedCount" min-width="80px" />
+      <el-table-column :label="t('crm.ui.serviceQuality.recall.list.huiShouL')" align="center" prop="returnRate" min-width="100px">
         <template #default="scope">
           <el-progress :percentage="Number(scope.row.returnRate || 0)" :stroke-width="10" :text-inside="true" />
         </template>

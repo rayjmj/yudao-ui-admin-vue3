@@ -8,17 +8,17 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('pageLabels.pc3313b31a0')" prop="name">
+      <el-form-item :label="t('system.u.taoCanMing')" prop="name">
         <el-input
           v-model="queryParams.name"
-          :placeholder="t('pageLabels.pe9eeb94fd6')"
+          :placeholder="t('system.u.qingShuRuTaoCanMing')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('pageLabels.pdba277df58')" clearable class="!w-240px">
+      <el-form-item :label="t('system.pgForm.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('system.pgForm.statusPlaceholder')" clearable class="!w-240px">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="dict.value"
@@ -27,19 +27,19 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
+      <el-form-item :label="t('system.table.createTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
-          start-:placeholder="t('pageLabels.p1f29196891')"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('system.common.startDatePlaceholder')"
+          end-:placeholder="t('system.common.endDatePlaceholder')"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('system.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('system.common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
@@ -47,7 +47,7 @@
           v-hasPermi="['system:tenant-package:create']"
         >
           <Icon icon="ep:plus" class="mr-5px" />
-          {{ t('pageLabels.p2cd9e6ce81') }}
+          {{ t('system.actions.add') }}
         </el-button>
         <el-button
           type="danger"
@@ -57,7 +57,7 @@
           v-hasPermi="['system:tenant-package:delete']"
         >
           <Icon icon="ep:delete" class="mr-5px" />
-          {{ t('pageLabels.p362aedce37') }}
+          {{ t('system.actions.batchDelete') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -67,22 +67,22 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
-      <el-table-column :label="t('pageLabels.p5dadffb160')" align="center" prop="id" width="120" />
-      <el-table-column :label="t('pageLabels.pc3313b31a0')" align="center" prop="name" />
-      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" prop="status" width="100">
+      <el-table-column :label="t('system.u.taoCanBianHao')" align="center" prop="id" width="120" />
+      <el-table-column :label="t('system.u.taoCanMing')" align="center" prop="name" />
+      <el-table-column :label="t('system.pgForm.status')" align="center" prop="status" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.pe0361480e3')" align="center" prop="remark" />
+      <el-table-column :label="t('system.pgForm.remark')" align="center" prop="remark" />
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('system.table.createTime')"
         align="center"
         prop="createTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" class-name="small-padding fixed-width">
+      <el-table-column :label="t('system.table.operation')" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button
             link
@@ -90,7 +90,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['system:tenant-package:update']"
           >
-            {{ t('pageLabels.pc9c77517fe') }}
+            {{ t('system.u.modify') }}
           </el-button>
           <el-button
             link
@@ -98,7 +98,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['system:tenant-package:delete']"
           >
-            {{ t('pageLabels.p3755f56f2f') }}
+            {{ t('system.table.delete') }}
           </el-button>
         </template>
       </el-table-column>

@@ -4,15 +4,15 @@
       <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.uDI')" prop="udiCode">
         <el-input v-model="queryParams.udiCode" :placeholder="t('crm.ui.compliance.udiTrace.udiTrace.uDI2')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" prop="batchNo">
-        <el-input v-model="queryParams.batchNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl26f8c1')" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.piCiHao')" prop="batchNo">
+        <el-input v-model="queryParams.batchNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.qingShuRuPiCiHao')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl8bb647')" prop="traceStatus">
-        <el-select v-model="queryParams.traceStatus" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl868853')" :value="1" />
-          <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl55c91e')" :value="2" />
-          <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl0fd4f6')" :value="3" />
-          <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lblb98aad')" :value="4" />
+      <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.zhuiSuZhuangTai')" prop="traceStatus">
+        <el-select v-model="queryParams.traceStatus" :placeholder="t('crm.ui.compliance.dealerQualification.list.qingXuanZeZhuangTai')" clearable class="!w-240px">
+          <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.zaiKu')" :value="1" />
+          <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.yiChuKu')" :value="2" />
+          <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.yiDaoYuan')" :value="3" />
+          <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.yiZhaoHui')" :value="4" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -27,11 +27,11 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
       <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.uDI')" align="center" prop="udiCode" min-width="200px" />
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" align="center" prop="batchNo" min-width="140px" />
-      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lblf14c81')" align="center" prop="serialNo" min-width="140px" />
-      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lble19406')" align="center" prop="manufactureDate" min-width="120px" />
-      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl470096')" align="center" prop="expiryDate" min-width="120px" />
-      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl8bb647')" align="center" prop="traceStatus" min-width="100px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.piCiHao')" align="center" prop="batchNo" min-width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.xuLieHao')" align="center" prop="serialNo" min-width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.shengChanRiQi')" align="center" prop="manufactureDate" min-width="120px" />
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.youXiaoQiZhi')" align="center" prop="expiryDate" min-width="120px" />
+      <el-table-column :label="t('crm.ui.compliance.udiTrace.udiTrace.zhuiSuZhuangTai')" align="center" prop="traceStatus" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.traceStatus === 1">在库</el-tag>
           <el-tag v-else-if="scope.row.traceStatus === 2" type="warning">已出库</el-tag>

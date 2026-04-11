@@ -1,7 +1,82 @@
 import { systemOaEn } from './systemOaLocales'
-import { enPageLabelsAi } from './en.pageLabels.ai'
+import { pageLabelsUserEn } from './pageLabelsUser.en'
 
-export default {
+/** 与 zh-CN 一致：按模块分 key，各模块共享同一层对象引用 */
+const PAGE_LABEL_LAYER_EN = {
+  u: pageLabelsUserEn,
+  table: {
+    operation: 'Actions',
+    createTime: 'Create time',
+    id: 'No.',
+    edit: 'Edit',
+    delete: 'Delete',
+    detail: 'Detail',
+    indexColumn: '#'
+  },
+  pgForm: {
+    status: 'Status',
+    name: 'Name',
+    namePlaceholder: 'Please enter name',
+    type: 'Type',
+    expression: 'Expression',
+    expressionPlaceholder: 'Please enter expression',
+    remark: 'Remark',
+    remarkPlaceholder: 'Please enter remark',
+    interval: 'Interval',
+    statusPlaceholder: 'Please select status',
+    gender: 'Gender',
+    endTime: 'End time',
+    link: 'Link',
+    badge: 'Badge',
+    userNo: 'User No.',
+    userType: 'User type',
+    templateName: 'Template name',
+    image: 'Image',
+    startTime: 'Start time',
+    appName: 'App name',
+    whetherEnabled: 'Enabled',
+    templateCode: 'Template code',
+    introduction: 'Introduction',
+    specify: 'Specify',
+    openState: 'Open state',
+    range: 'Range',
+    duration: 'Duration',
+    templateContent: 'Template content',
+    socialPlatform: 'Social platform',
+    sendTime: 'Send time'
+  },
+  actions: {
+    add: 'Add',
+    batchDelete: 'Batch delete',
+    export: 'Export'
+  },
+  common: {
+    ok: 'OK',
+    cancel: 'Cancel',
+    search: 'Search',
+    reset: 'Reset',
+    startDatePlaceholder: 'Start date',
+    endDatePlaceholder: 'End date'
+  }
+}
+
+const PAGE_LABEL_MODULES_EN = [
+  'bpm',
+  'system',
+  'ai',
+  'infra',
+  'crm',
+  'erp',
+  'mall',
+  'hr',
+  'dataease',
+  'auth',
+  'profile',
+  'shared',
+  'components'
+] as const
+
+const messages = {
   common: {
     inputText: 'Please input',
     selectText: 'Please select',
@@ -46,6 +121,8 @@ export default {
     batchDelete: 'Batch Delete',
     startDate: 'Start Date',
     endDate: 'End Date',
+    startDatePlaceholder: 'Start date',
+    endDatePlaceholder: 'End date',
     shrink: 'Put away',
     expand: 'Expand',
     confirmTitle: 'System Hint',
@@ -3342,183 +3419,183 @@ export default {
       "finance": {
         "account": {
           "account": {
-            "lblaa718a": "coding",
-            "lbl5b527c": "Please enter the code",
-            "lblaf8d69": "sort",
-            "lbl8da12e": "Please enter sorting"
+            "bianMa": "coding",
+            "qingShuRuBianMa": "Please enter the code",
+            "paiXu": "sort",
+            "qingShuRuPaiXu": "Please enter sorting"
           }
         },
         "bankaccount": {
           "bankAccount": {
-            "lblf7efb3": "Bank channel",
-            "lbl1c4814": "Please select a bank channel",
-            "lbl1d989e": "Account number",
-            "lblb3ef49": "Please enter bank account number",
-            "lblc0ebb4": "Account name",
-            "lblbf7a02": "Please enter account name",
-            "lbl4eb40c": "Account opening bank",
-            "lbl14e344": "Please enter the name of the account opening bank",
-            "lbl7b1a0a": "Branch name",
-            "lbldcb478": "Please enter branch name",
-            "lblb5e100": "Currency",
+            "yinHangQuDao": "Bank channel",
+            "qingXuanZeYinHangQuDao": "Please select a bank channel",
+            "zhangHuHao": "Account number",
+            "qingShuRuYinHangZhangHuHao": "Please enter bank account number",
+            "zhangHuMingCheng": "Account name",
+            "qingShuRuZhangHuMingCheng": "Please enter account name",
+            "kaiHuHang": "Account opening bank",
+            "qingShuRuKaiHuHangMingCheng": "Please enter the name of the account opening bank",
+            "zhiHangMingCheng": "Branch name",
+            "qingShuRuZhiHangMingCheng": "Please enter branch name",
+            "biZhong": "Currency",
             "cNY": "Please enter currency, such as CNY",
-            "lbl99920c": "Related accounts",
-            "lbl827afa": "Please select the relevant accounting account"
+            "guanLianKeMu": "Related accounts",
+            "qingXuanZeGuanLianKuaiJiKeMu": "Please select the relevant accounting account"
           },
           "list": {
-            "lbl4a0b69": "Related channels"
+            "guanLianQuDao": "Related channels"
           }
         },
         "bankchannel": {
           "bankChannel": {
-            "lbl7a8bf1": "bank code",
+            "yinHangBianMa": "bank code",
             "iCBCCMB": "Such as: ICBC, CMB",
-            "lbl8057d2": "Bank name",
-            "lblfe3a49": "Such as: Industrial and Commercial Bank of China",
-            "lbl2502bb": "Merchant number",
-            "lbl59305f": "Bank-enterprise direct connection merchant number",
+            "yinHangMingCheng": "Bank name",
+            "ruGongShangYinHang": "Such as: Industrial and Commercial Bank of China",
+            "shangHuHao": "Merchant number",
+            "yinQiZhiLianShangHuHao": "Bank-enterprise direct connection merchant number",
             "aPI": "API address",
             "httpsApiBankComV1": "For example: https://api.bank.com/v1",
             "aPIKey": "Please enter API Key",
             "aPISecret": "Please enter API Secret"
           },
           "list": {
-            "lbl9f1b14": "Please enter bank name"
+            "qingShuRuYinHangMingCheng": "Please enter bank name"
           }
         },
         "bankstatement": {
           "list": {
-            "lble590b2": "bank account",
-            "lblc49ba8": "Please select a bank account",
-            "lbla5c3f5": "Reconciliation status",
-            "lbl14a855": "Not reconciled",
-            "lbl62aba5": "Reconciled",
-            "lblfa907c": "transaction date",
-            "lblda9e78": "Pull running water",
-            "lblbfe2e2": "Automatic reconciliation",
-            "lbl320ec5": "Total number of transactions",
-            "lbld6aaae": "Income amount",
-            "lbl3a1ccb": "Spend amount",
-            "lblf44a9c": "Number of unreconciled transactions",
-            "lbl3c40c9": "Amount",
-            "lbla9d92a": "Income and expenditure",
-            "lblb7663c": "The other party’s account name",
-            "lbl893e61": "The other party's account",
-            "lblc8f25a": "use",
-            "lbl2f0f70": "Bank serial number",
-            "lbl3a4510": "Manual reconciliation",
-            "lble98b1c": "Cancel reconciliation",
-            "lbl6f84d5": "Pull bank statements",
-            "lblf29c30": "date range",
-            "lblc93172": "Voucher type",
-            "lblbf2232": "Please select a voucher type",
-            "lblbaf480": "payment order",
-            "lbl115bfe": "Collection slip",
-            "lblc6da44": "Voucher document",
-            "lble55d50": "Click the button on the right to select payment slip or collection slip"
+            "yinHangZhangHu": "bank account",
+            "qingXuanZeYinHangZhangHu": "Please select a bank account",
+            "duiZhangZhuangTai": "Reconciliation status",
+            "weiDuiZhang": "Not reconciled",
+            "yiDuiZhang": "Reconciled",
+            "jiaoYiRiQi": "transaction date",
+            "laQuLiuShui": "Pull running water",
+            "ziDongDuiZhang": "Automatic reconciliation",
+            "zongBiShu": "Total number of transactions",
+            "shouRuJinE": "Income amount",
+            "zhiChuJinE": "Spend amount",
+            "weiDuiZhangBiShu": "Number of unreconciled transactions",
+            "jinE": "Amount",
+            "shouZhi": "Income and expenditure",
+            "duiFangHuMing": "The other party’s account name",
+            "duiFangZhangHao": "The other party's account",
+            "yongTu": "use",
+            "yinHangLiuShuiHao": "Bank serial number",
+            "shouDongDuiZhang": "Manual reconciliation",
+            "quXiaoDuiZhang": "Cancel reconciliation",
+            "laQuYinHangLiuShui": "Pull bank statements",
+            "riQiFanWei": "date range",
+            "pingZhengLeiXing": "Voucher type",
+            "qingXuanZePingZhengLeiXing": "Please select a voucher type",
+            "fuKuanDan": "payment order",
+            "shouKuanDan": "Collection slip",
+            "pingZhengDanJu": "Voucher document",
+            "dianJiYouCeAnNiuXuanZeFuKuanDanHuoShouKuanDan": "Click the button on the right to select payment slip or collection slip"
           }
         },
         "banktransfer": {
           "bankTransfer": {
-            "lbl67df43": "payment account",
-            "lblbd6373": "Please select payment account",
-            "lblaa14a2": "Transfer details",
-            "lbl6c2544": "Add payee",
-            "lbld432c9": "Payment account number",
-            "lbl7aeff3": "Payee",
-            "lblee5301": "beneficiary bank"
+            "fuKuanZhangHu": "payment account",
+            "qingXuanZeFuKuanZhangHu": "Please select payment account",
+            "zhuanZhangMingXi": "Transfer details",
+            "tianJiaShouKuanFang": "Add payee",
+            "shouKuanZhangHao": "Payment account number",
+            "shouKuanRen": "Payee",
+            "shouKuanXing": "beneficiary bank"
           },
           "list": {
-            "lbldac67e": "serial number",
-            "lblf57ffc": "Please enter number",
-            "lbl9fd407": "To be submitted",
-            "lbl57899b": "Submitted",
-            "lbl1a5d11": "success",
-            "lbl8068bb": "fail",
-            "lbl68a11b": "lump sum",
-            "lbl940fc0": "Number of pens",
-            "lblfd6487": "Submission time",
-            "lbl68e755": "Reason for failure",
-            "lblc97ae2": "submit",
-            "lblf07a2c": "refresh status"
+            "bianHao": "serial number",
+            "qingShuRuBianHao": "Please enter number",
+            "daiTiJiao": "To be submitted",
+            "yiTiJiao": "Submitted",
+            "chengGong": "success",
+            "shiBai": "fail",
+            "zongJinE": "lump sum",
+            "biShu": "Number of pens",
+            "tiJiaoShiJian": "Submission time",
+            "shiBaiYuanYin": "Reason for failure",
+            "tiJiao": "submit",
+            "shuaXinZhuangTai": "refresh status"
           }
         },
         "budget": {
           "budget": {
-            "lblcf8a4d": "budget name",
-            "lbl664f3d": "Please enter a budget name",
-            "lbleb5d71": "fiscal year",
-            "lblbad322": "Please select a fiscal year",
-            "lbl7a3c49": "Accounting account",
-            "lbleb61ae": "Please select accounting account",
-            "lbl04047b": "cost center",
-            "lbl7386a8": "Please select a cost center",
-            "lbl5e3742": "Amount used",
-            "lbl726771": "Remaining amount"
+            "yuSuanMingCheng": "budget name",
+            "qingShuRuYuSuanMingCheng": "Please enter a budget name",
+            "kuaiJiNianDu": "fiscal year",
+            "qingXuanZeKuaiJiNianDu": "Please select a fiscal year",
+            "kuaiJiKeMu": "Accounting account",
+            "qingXuanZeKuaiJiKeMu": "Please select accounting account",
+            "chengBenZhongXin": "cost center",
+            "qingXuanZeChengBenZhongXin": "Please select a cost center",
+            "yiYongJinE": "Amount used",
+            "shengYuJinE": "Remaining amount"
           },
           "list": {
-            "lbl6818c0": "draft",
-            "lbld0fcd0": "Approved",
-            "lbl2f90d1": "Usage rate",
-            "lblee1e68": "Details",
-            "lbl0cb75d": "Approval",
-            "lbl781468": "turn down"
+            "caoGao": "draft",
+            "yiShenPi": "Approved",
+            "shiYongL": "Usage rate",
+            "xiangQing": "Details",
+            "shenPi": "Approval",
+            "boHui": "turn down"
           }
         },
         "chartofaccount": {
           "chartOfAccount": {
-            "lblcdf047": "Advanced subjects",
-            "lblde7af8": "Please select the superior subject (leave the root subject blank)",
-            "lblc6b476": "Subject code",
-            "lbla3679d": "Please enter the subject code, such as 1001",
-            "lbl56c6f5": "Subject name",
-            "lbl94bc83": "Please enter the subject name",
-            "lbl1cb23c": "root type",
-            "lbl02c934": "Please select root type",
-            "lbld96fb2": "assets",
-            "lbl24d6df": "Liabilities",
-            "lbl427e5c": "common",
-            "lblc786f5": "rights and interests",
-            "lblb098e2": "cost",
-            "lble75ab1": "profit and loss",
-            "lbla435f1": "Balance direction",
-            "lblcd2dd6": "Whether the account group"
+            "shangJiKeMu": "Advanced subjects",
+            "qingXuanZeShangJiKeMuGenKeMuLiuKong": "Please select the superior subject (leave the root subject blank)",
+            "keMuBianMa": "Subject code",
+            "qingShuRuKeMuBianMaRu": "Please enter the subject code, such as 1001",
+            "keMuMingCheng": "Subject name",
+            "qingShuRuKeMuMingCheng": "Please enter the subject name",
+            "genLeiXing": "root type",
+            "qingXuanZeGenLeiXing": "Please select root type",
+            "ziChan": "assets",
+            "fuZhai": "Liabilities",
+            "gongTong": "common",
+            "quanYi": "rights and interests",
+            "chengBen": "cost",
+            "sunYi": "profit and loss",
+            "yuEFangXiang": "Balance direction",
+            "shiFouKeMuZu": "Whether the account group"
           },
           "list": {
-            "lbl9e6045": "Please enter the subject code",
-            "lbl4d86fa": "expand/collapse",
-            "lbl98c70a": "subject group",
-            "lblc12194": "Add sub-account"
+            "qingShuRuKeMuBianMa": "Please enter the subject code",
+            "zhanKaiZheDie": "expand/collapse",
+            "keMuZu": "subject group",
+            "tianJiaZiKeMu": "Add sub-account"
           }
         },
         "closing": {
           "list": {
-            "lbl9f27e7": "accounting period",
-            "lblec1d8c": "Please select accounting period",
-            "lbl6eb59a": "Carrying forward at the end of the execution period",
-            "lbl29f95a": "Carry forward range",
-            "lblbc4c9b": "target account",
-            "lblfed290": "Generate credentials",
-            "lblf08f39": "Prerequisites",
+            "kuaiJiQiJian": "accounting period",
+            "qingXuanZeKuaiJiQiJian": "Please select accounting period",
+            "zhiXingQiMoJieZhuan": "Carrying forward at the end of the execution period",
+            "jieZhuanFanWei": "Carry forward range",
+            "muBiaoKeMu": "target account",
+            "shengChengPingZheng": "Generate credentials",
+            "qianTiTiaoJian": "Prerequisites",
             "closingResultSuccess": "closingResult.success ? 'Carryover successful' : 'Carryover failed'",
-            "lbl498c6b": "View generated credentials >>"
+            "chaKanShengChengDePingZheng": "View generated credentials >>"
           }
         },
         "costcenter": {
           "costCenter": {
-            "lbl747fd4": "superior center",
-            "lblbb4307": "Please select the parent cost center"
+            "shangJiZhongXin": "superior center",
+            "qingXuanZeShangJiChengBenZhongXin": "Please select the parent cost center"
           }
         },
         "currency": {
           "currency": {
-            "lblf61379": "Source currency",
+            "yuanBiZhong": "Source currency",
             "uSDEURJPY": "Such as USD, EUR, JPY",
-            "lbl0f1fe5": "Target currency",
+            "muBiaoBiZhong": "Target currency",
             "cNY": "Such as CNY",
-            "lbla4bf2f": "exchange rate",
-            "lbla9a1b0": "Please enter exchange rate",
-            "lbledffd6": "Please select an effective date"
+            "huiL": "exchange rate",
+            "qingShuRuHuiL": "Please enter exchange rate",
+            "qingXuanZeShengXiaoRiQi": "Please select an effective date"
           },
           "list": {
             "uSD": "Such as USD"
@@ -3526,194 +3603,194 @@ export default {
         },
         "dimension": {
           "dimension": {
-            "lblddd321": "Dimension name",
-            "lbl8fbaff": "Such as: project, department, product line",
-            "lbl714dfb": "Dimension encoding",
+            "weiDuMingCheng": "Dimension name",
+            "ruXiangMuBuMenChanPinXian": "Such as: project, department, product line",
+            "weiDuBianMa": "Dimension encoding",
             "projectDepartment": "Such as: project, department",
-            "lble55188": "deactivate"
+            "tingYong": "deactivate"
           },
           "dimensionValue": {
-            "lbl8a4eb0": "value name",
-            "lblca2c40": "Please enter a value name",
-            "lbl2949d3": "value encoding",
-            "lbla68d17": "Please enter value code"
+            "zhiMingCheng": "value name",
+            "qingShuRuZhiMingCheng": "Please enter a value name",
+            "zhiBianMa": "value encoding",
+            "qingShuRuZhiBianMa": "Please enter value code"
           },
           "list": {
-            "lbl8b374d": "Add new dimension",
-            "lblc0f632": "Dimension value management",
-            "lbl3b9855": "new value"
+            "xinZengWeiDu": "Add new dimension",
+            "weiDuZhiGuanLi": "Dimension value management",
+            "xinZengZhi": "new value"
           }
         },
         "financebook": {
           "financeBook": {
-            "lbl0397d7": "Account book name",
-            "lbl4450e3": "Such as: statutory account books, management account books",
-            "lbl54dc38": "describe",
-            "lblf9fb8d": "Please enter the account description"
+            "zhangBuMingCheng": "Account book name",
+            "ruFaDingZhangBuGuanLiZhangBu": "Such as: statutory account books, management account books",
+            "miaoShu": "describe",
+            "qingShuRuZhangBuMiaoShu": "Please enter the account description"
           }
         },
         "fiscalyear": {
           "fiscalYear": {
-            "lbl9a124e": "name of the year",
+            "nianDuMingCheng": "name of the year",
             "fY2025": "Please enter the year name, such as FY2025",
-            "lblff912a": "Please select a start date",
-            "lbldaec99": "Please select an end date"
+            "qingXuanZeKaiShiRiQi": "Please select a start date",
+            "qingXuanZeJieShuRiQi": "Please select an end date"
           },
           "list": {
-            "lblad0390": "Please enter year name",
-            "lbl6bcb96": "Period name"
+            "qingShuRuNianDuMingCheng": "Please enter year name",
+            "qiJianMingCheng": "Period name"
           }
         },
         "glentry": {
           "list": {
-            "lbl29a614": "suject",
-            "lbl57c0b6": "Please select a subject",
-            "lbl8b55f1": "Accounting voucher",
-            "lbl6a4b6f": "bank transfer",
-            "lbl085d40": "Posting date",
-            "lbl21ae45": "Voucher number",
-            "lblc1b4e4": "summary",
-            "lblfd1c60": "Debit amount",
-            "lbl9c9a9c": "Credit amount",
+            "keMu": "suject",
+            "qingXuanZeKeMu": "Please select a subject",
+            "jiZhangPingZheng": "Accounting voucher",
+            "yinHangZhuanZhang": "bank transfer",
+            "guoZhangRiQi": "Posting date",
+            "pingZhengHao": "Voucher number",
+            "zhaiYao": "summary",
+            "jieFangJinE": "Debit amount",
+            "daiFangJinE": "Credit amount",
             "lblPageSubtotal": "Page subtotal"
           }
         },
         "journal": {
           "journalEntry": {
-            "lbl0d619f": "Payment voucher",
-            "lbld8f190": "payment voucher",
-            "lbl1c8148": "Transfer voucher",
-            "lbl110340": "debit note",
-            "lbl221228": "credit memo",
-            "lblce5ed1": "Accounting date",
-            "lbl00c5f1": "Select billing date",
-            "lbl4b70a9": "Maker",
-            "lbl94e8f0": "Please select the producer",
-            "lbl9eefe6": "Add row",
-            "lbl261378": "Select subjects",
-            "lblc63e1c": "Total debits",
-            "lbl4aac33": "total credit",
-            "lblb67b44": "difference"
+            "shouKuanPingZheng": "Payment voucher",
+            "fuKuanPingZheng": "payment voucher",
+            "zhuanZhangPingZheng": "Transfer voucher",
+            "jieXiangTongZhiDan": "debit note",
+            "daiXiangTongZhiDan": "credit memo",
+            "jiZhangRiQi": "Accounting date",
+            "xuanZeJiZhangRiQi": "Select billing date",
+            "zhiDanRen": "Maker",
+            "qingXuanZeZhiDanRen": "Please select the producer",
+            "tianJiaXing": "Add row",
+            "xuanZeKeMu": "Select subjects",
+            "jieFangHeJi": "Total debits",
+            "daiFangHeJi": "total credit",
+            "chaE": "difference"
           },
           "list": {
-            "lbl7dd6bb": "Please enter the voucher number",
-            "lblc292fc": "Not reviewed",
-            "lbl8682dd": "Reviewed",
-            "lbledce37": "Batch delete",
-            "lbl8de62b": "reviewer",
-            "lbl5e5a0d": "review",
-            "lblcaca3b": "Anti-censorship"
+            "qingShuRuPingZhengHao": "Please enter the voucher number",
+            "weiShenHe": "Not reviewed",
+            "yiShenHe": "Reviewed",
+            "piLiangShanChu": "Batch delete",
+            "shenHeRen": "reviewer",
+            "shenHe": "review",
+            "fanShenHe": "Anti-censorship"
           }
         },
         "opening": {
           "list": {
-            "lbld489d4": "The opening balance is used to import historical account balances when the system goes online. After importing, the billing voucher will be generated and written into the general ledger. Make sure the total debits equal the total credits.",
-            "lbl3ccd06": "Account type",
-            "lbl51d583": "Import opening balance"
+            "qiChuYuEYongYuXiTongShangXianShiDaoRuLiShiKeMuYuEDaoRuHouJiangShengChengKaiZhang": "The opening balance is used to import historical account balances when the system goes online. After importing, the billing voucher will be generated and written into the general ledger. Make sure the total debits equal the total credits.",
+            "keMuLeiXing": "Account type",
+            "daoRuQiChuYuE": "Import opening balance"
           }
         },
         "payment": {
           "financePayment": {
-            "lbl3f87a0": "Payment order number",
-            "lbldb69d3": "payment time",
-            "lbl7e35d3": "Select payment time",
-            "lbl9eb0f0": "supplier",
-            "lble8d5df": "Please select a supplier",
-            "lblb17a0d": "financial staff",
-            "lblc1297d": "Please select financial personnel",
-            "lblc0df82": "Purchase warehousing and return orders",
-            "lbl9ca08a": "Please select a settlement account",
-            "lbl376e57": "Total payment",
-            "lblabdb4c": "Discount amount",
-            "lbl91dda6": "Please enter the discount amount",
-            "lbldb1731": "actual payment"
+            "fuKuanDanHao": "Payment order number",
+            "fuKuanShiJian": "payment time",
+            "xuanZeFuKuanShiJian": "Select payment time",
+            "gongYingShang": "supplier",
+            "qingXuanZeGongYingShang": "Please select a supplier",
+            "caiWuRenYuan": "financial staff",
+            "qingXuanZeCaiWuRenYuan": "Please select financial personnel",
+            "caiGouRuKuTuiHuoDan": "Purchase warehousing and return orders",
+            "qingXuanZeJieSuanZhangHu": "Please select a settlement account",
+            "heJiFuKuan": "Total payment",
+            "youHuiJinE": "Discount amount",
+            "qingShuRuYouHuiJinE": "Please enter the discount amount",
+            "shiJiFuKuan": "actual payment"
           },
           "components": {
             "financePaymentItem": {
-              "lbl919b68": "Purchase document number",
-              "lbl43584d": "Amount payable",
-              "lbl161fa6": "Amount paid",
-              "lbldf7a4f": "This payment",
-              "lbl124d9d": "+ Add purchase receipt order",
-              "lblb930c3": "+ Add purchase return form"
+              "caiGouDanJuBianHao": "Purchase document number",
+              "yingFuJinE": "Amount payable",
+              "yiFuJinE": "Amount paid",
+              "benCiFuKuan": "This payment",
+              "tianJiaCaiGouRuKuDan": "+ Add purchase receipt order",
+              "tianJiaCaiGouTuiHuoDan": "+ Add purchase return form"
             }
           },
           "list": {
-            "lbl19f789": "Counter-approval"
+            "fanShenPi": "Counter-approval"
           }
         },
         "receipt": {
           "financeReceipt": {
-            "lbl5bbe69": "Payment receipt number",
-            "lbl172efa": "Collection time",
-            "lblc2885b": "Select payment time",
-            "lbld54167": "Collection account",
-            "lbl57f319": "Total receipts",
-            "lblc569a7": "actual payment"
+            "shouKuanDanHao": "Payment receipt number",
+            "shouKuanShiJian": "Collection time",
+            "xuanZeShouKuanShiJian": "Select payment time",
+            "shouKuanZhangHu": "Collection account",
+            "heJiShouKuan": "Total receipts",
+            "shiJiShouKuan": "actual payment"
           },
           "components": {
             "financeReceiptItem": {
-              "lbl3f142d": "Sales document number",
-              "lblf70a75": "This collection",
-              "lblbe99d8": "+ Add sales issue order",
-              "lbldb020c": "+ Add sales return form"
+              "xiaoShouDanJuBianHao": "Sales document number",
+              "benCiShouKuan": "This collection",
+              "tianJiaXiaoShouChuKuDan": "+ Add sales issue order",
+              "tianJiaXiaoShouTuiHuoDan": "+ Add sales return form"
             }
           }
         },
         "report": {
           "list": {
-            "lbl77f0b7": "expiration date",
-            "lblda81a6": "Account balance sheet",
-            "lbl881cab": "Debit balance",
-            "lble01706": "Credit amount",
-            "lbl55073e": "balance",
-            "lbl531f32": "direction",
-            "lbld87823": "trial balance",
-            "lbl611209": "Opening balance",
-            "lbl8c59d9": "debit",
-            "lbl0bf279": "lender",
-            "lbl1c3f65": "Amount incurred this period",
-            "lbldcf3a7": "Ending balance",
-            "lbl140686": "Total debits at the end of the period",
-            "lbldda2fe": "Total credits at the end of the period",
-            "lblb3e0e5": "Debit and credit balance",
-            "lbl9a32d1": "income statement",
-            "lbl0039bd": "Amount of current period",
-            "lblc404d3": "Total operating income",
-            "lblcaa1ee": "Total operating costs",
-            "lbl0170e3": "Total expenses during the period",
-            "lblf4d90a": "operating profit",
-            "lbl6f97ca": "total profit",
-            "lblb3a316": "net profit",
-            "lbl86e61d": "balance sheet",
-            "lblba0cb6": "cash flow statement",
-            "lbl6e6b89": "project",
-            "lblf7c0d1": "Net increase in cash",
-            "lbl4c515c": "Opening cash balance",
-            "lblc2e8dc": "Closing cash balance",
-            "lbl753421": "Aging of accounts receivable",
-            "lbl045f37": "0-30 days",
-            "lbl2681dc": "31-60 days",
-            "lblef1c87": "61-90 days",
-            "lbl52710e": "More than 90 days",
-            "lbl4a7eee": "Aging of accounts payable"
+            "jieZhiRiQi": "expiration date",
+            "keMuYuEBiao": "Account balance sheet",
+            "jieFangFaShengE": "Debit balance",
+            "daiFangFaShengE": "Credit amount",
+            "yuE": "balance",
+            "fangXiang": "direction",
+            "shiSuanPingHengBiao": "trial balance",
+            "qiChuYuE": "Opening balance",
+            "jieFang": "debit",
+            "daiFang": "lender",
+            "benQiFaShengE": "Amount incurred this period",
+            "qiMoYuE": "Ending balance",
+            "qiMoJieFangHeJi": "Total debits at the end of the period",
+            "qiMoDaiFangHeJi": "Total credits at the end of the period",
+            "jieDaiChaE": "Debit and credit balance",
+            "liRunBiao": "income statement",
+            "benQiJinE": "Amount of current period",
+            "yingYeShouRuHeJi": "Total operating income",
+            "yingYeChengBenHeJi": "Total operating costs",
+            "qiJianFeiYongHeJi": "Total expenses during the period",
+            "yingYeLiRun": "operating profit",
+            "liRunZongE": "total profit",
+            "jingLiRun": "net profit",
+            "ziChanFuZhaiBiao": "balance sheet",
+            "xianJinLiuLiangBiao": "cash flow statement",
+            "xiangMu": "project",
+            "xianJinJingZengJiaE": "Net increase in cash",
+            "qiChuXianJinYuE": "Opening cash balance",
+            "qiMoXianJinYuE": "Closing cash balance",
+            "yingShouZhangLing": "Aging of accounts receivable",
+            "tian": "0-30 days",
+            "tianV2": "31-60 days",
+            "tianV3": "61-90 days",
+            "tianYiShang": "More than 90 days",
+            "yingFuZhangLing": "Aging of accounts payable"
           }
         },
         "tax": {
           "taxTemplate": {
-            "lbl11d06d": "Template name",
-            "lblfca000": "For example: VAT 13%",
-            "lbl476175": "tax rate(%)",
-            "lbl6f3546": "Such as 13",
-            "lbl6c7235": "type",
-            "lbl7b7801": "Please select type",
-            "lblb7e2ce": "Output tax",
-            "lblf5544c": "input tax",
-            "lbld2e6d9": "tax account",
-            "lbl893fc0": "Please select a tax account"
+            "muBanMingCheng": "Template name",
+            "ruZengZhiShui": "For example: VAT 13%",
+            "shuiL": "tax rate(%)",
+            "ruV2": "Such as 13",
+            "leiXing": "type",
+            "qingXuanZeLeiXing": "Please select type",
+            "xiaoXiangShui": "Output tax",
+            "jinXiangShui": "input tax",
+            "shuiJinKeMu": "tax account",
+            "qingXuanZeShuiJinKeMu": "Please select a tax account"
           },
           "list": {
-            "lbl6ad493": "tax rate"
+            "shuiLV2": "tax rate"
           }
         }
       },
@@ -3721,26 +3798,26 @@ export default {
         "order": {
           "components": {
             "purchaseOrderItem": {
-              "lblb7aab1": "in stock",
-              "lblb48323": "Product unit price",
-              "lbl9c680a": "tax rate(%)",
-              "lbl53ed62": "tax",
-              "lbl6d440c": "Total tax amount",
-              "lbl6a37cb": "+ Add purchasing products"
+              "kuCun": "in stock",
+              "chanPinDanJia": "Product unit price",
+              "shuiLV3": "tax rate(%)",
+              "shuiE": "tax",
+              "shuiEHeJi": "Total tax amount",
+              "tianJiaCaiGouChanPin": "+ Add purchasing products"
             }
           }
         },
         "return": {
           "components": {
             "purchaseReturnRefundEnableList": {
-              "lbl4b46d2": "Select Purchase Returns (only showings are refundable)",
-              "lble7e484": "Return order number",
-              "lbl1d6895": "Please enter the return order number",
-              "lbl3e81f0": "Return time",
-              "lbl5856fa": "product information",
-              "lbl144b37": "Amount due to be refunded",
-              "lblb42850": "Amount refunded",
-              "lble95a48": "Unrefunded amount"
+              "xuanZeCaiGouTuiHuoJinZhanShiKeTuiKuan": "Select Purchase Returns (only showings are refundable)",
+              "tuiHuoDanHao": "Return order number",
+              "qingShuRuTuiHuoDanHao": "Please enter the return order number",
+              "tuiHuoShiJian": "Return time",
+              "chanPinXinXi": "product information",
+              "yingTuiJinE": "Amount due to be refunded",
+              "yiTuiJinE": "Amount refunded",
+              "weiTuiJinE": "Unrefunded amount"
             }
           }
         }
@@ -3748,143 +3825,143 @@ export default {
       "sale": {
         "deliveryConfirmation": {
           "list": {
-            "lblafbc1c": "Awaiting signature",
-            "lblb94d24": "Signed for",
-            "lblc93332": "Receipt order number",
+            "daiQianShou": "Awaiting signature",
+            "yiQianShou": "Signed for",
+            "qianShouDanHao": "Receipt order number",
             "iD": "Outbound order ID",
             "iD2": "Customer ID",
-            "lbl80f837": "Signing method",
-            "lbl5b951a": "Recipient",
-            "lblb5ca59": "Signing time",
-            "lbl213085": "Account period days",
-            "lble836eb": "receivable date",
-            "lbl64fa71": "Confirm on behalf of",
-            "lbl0085e5": "Copy the receipt link",
-            "lbldfa6ab": "Signature confirmation details",
-            "lbl652e02": "Recipient's phone number",
-            "lblc1c66b": "Signing token"
+            "qianShouFangShi": "Signing method",
+            "qianShouRen": "Recipient",
+            "qianShouShiJian": "Signing time",
+            "zhangQiTianShu": "Account period days",
+            "yingShouRiQi": "receivable date",
+            "daiQueRen": "Confirm on behalf of",
+            "fuZhiQianShouLianJie": "Copy the receipt link",
+            "qianShouQueRenXiangQing": "Signature confirmation details",
+            "qianShouRenDianHua": "Recipient's phone number",
+            "qianShouLingPai": "Signing token"
           }
         },
         "productPrice": {
           "productPrice": {
-            "lbl008509": "price type",
-            "lblb9169d": "ex-factory price",
-            "lbl7a346d": "total cost",
-            "lbl47ca96": "Save cost",
-            "lbl16bba2": "market price",
-            "lbl1ad4a0": "Hospital direct selling price",
-            "lbl512490": "Reserve price"
+            "jiaGeLeiXing": "price type",
+            "chuChangJia": "ex-factory price",
+            "zongDaiJia": "total cost",
+            "shengDaiJia": "Save cost",
+            "shiDaiJia": "market price",
+            "yiYuanZhiXiaoJia": "Hospital direct selling price",
+            "diJia": "Reserve price"
           }
         }
       },
       "stock": {
         "check": {
           "stockCheck": {
-            "lblacef81": "Inventory order number",
-            "lbl7e81ab": "Inventory time",
-            "lblc95dbe": "Select inventory time",
-            "lbl3316e6": "Take inventory of product list"
+            "panDianDanHao": "Inventory order number",
+            "panDianShiJian": "Inventory time",
+            "xuanZePanDianShiJian": "Select inventory time",
+            "panDianChanPinQingDan": "Take inventory of product list"
           },
           "components": {
             "stockCheckItem": {
-              "lbl4dc8d1": "Warehouse name",
-              "lbl48fa8a": "Please select a warehouse name",
-              "lbl93538b": "book inventory",
-              "lblff3ca2": "actual inventory",
-              "lbl120521": "Profit and loss quantity",
-              "lbl58fc55": "total amount",
-              "lbl5b773c": "+ Add inventory products"
+              "cangKuMingZi": "Warehouse name",
+              "qingXuanZeCangKuMingZi": "Please select a warehouse name",
+              "zhangMianKuCun": "book inventory",
+              "shiJiKuCun": "actual inventory",
+              "yingKuiShuLiang": "Profit and loss quantity",
+              "heJiJinE": "total amount",
+              "tianJiaPanDianChanPin": "+ Add inventory products"
             }
           },
           "list": {
-            "lbl2ea6fa": "Please enter the inventory order number",
-            "lbl4e1c50": "storehouse",
-            "lbl3bbb84": "Please select a warehouse",
-            "lbl49d551": "Please select the creator"
+            "qingShuRuPanDianDanHao": "Please enter the inventory order number",
+            "cangKu": "storehouse",
+            "qingXuanZeCangKu": "Please select a warehouse",
+            "qingXuanZeChuangJianRen": "Please select the creator"
           }
         },
         "in": {
           "stockIn": {
-            "lbl7da274": "Warehouse order number",
-            "lblec8713": "Storage time",
-            "lblfbdf62": "Select storage time",
-            "lblc542aa": "Inbound product list"
+            "ruKuDanHao": "Warehouse order number",
+            "ruKuShiJian": "Storage time",
+            "xuanZeRuKuShiJian": "Select storage time",
+            "ruKuChanPinQingDan": "Inbound product list"
           },
           "components": {
             "stockInItem": {
-              "lbla5a54c": "Warehouse name",
-              "lblc00f82": "+ Add warehousing products"
+              "cangKuMingCheng": "Warehouse name",
+              "tianJiaRuKuChanPin": "+ Add warehousing products"
             }
           },
           "list": {
-            "lblb35c13": "Please enter the warehousing order number"
+            "qingShuRuRuKuDanHao": "Please enter the warehousing order number"
           }
         },
         "move": {
           "stockMove": {
-            "lbl8d919c": "dispatch order number",
-            "lble1d7e7": "Scheduling time",
-            "lbl642e5e": "Select scheduling time",
-            "lblc62f78": "Scheduling product list"
+            "diaoDuDanHao": "dispatch order number",
+            "diaoDuShiJian": "Scheduling time",
+            "xuanZeDiaoDuShiJian": "Select scheduling time",
+            "diaoDuChanPinQingDan": "Scheduling product list"
           },
           "components": {
             "stockMoveItem": {
-              "lbl066b1a": "Transfer out warehouse",
-              "lblbc9d7b": "Please select to transfer the warehouse",
-              "lbl64557f": "Transfer to warehouse",
-              "lblb4af14": "Please choose to transfer to the warehouse",
-              "lbl98c675": "+ Add scheduling product"
+              "tiaoChuCangKu": "Transfer out warehouse",
+              "qingXuanZeTiaoChuCangKu": "Please select to transfer the warehouse",
+              "tiaoRuCangKu": "Transfer to warehouse",
+              "qingXuanZeTiaoRuCangKu": "Please choose to transfer to the warehouse",
+              "tianJiaDiaoDuChanPin": "+ Add scheduling product"
             }
           },
           "list": {
-            "lblade4bc": "Please enter the dispatch order number"
+            "qingShuRuDiaoDuDanHao": "Please enter the dispatch order number"
           }
         },
         "out": {
           "stockOut": {
-            "lbl7d2756": "Outbound order number",
-            "lbld1b039": "Delivery time",
-            "lbl4f2c79": "Select delivery time",
-            "lblf88201": "Outbound product list"
+            "chuKuDanHao": "Outbound order number",
+            "chuKuShiJian": "Delivery time",
+            "xuanZeChuKuShiJian": "Select delivery time",
+            "chuKuChanPinQingDan": "Outbound product list"
           },
           "components": {
             "stockOutItem": {
-              "lbla8ed27": "+ Add outbound products"
+              "tianJiaChuKuChanPin": "+ Add outbound products"
             }
           },
           "list": {
-            "lbld20c02": "Please enter the outbound order number",
-            "lbl9ed04a": "Please select for customers"
+            "qingShuRuChuKuDanHao": "Please enter the outbound order number",
+            "qingXuanZeGongKeHu": "Please select for customers"
           }
         },
         "record": {
           "list": {
-            "lbl0628a7": "Business order number",
-            "lbl8e5799": "Please enter the business order number",
-            "lbl0e7d02": "Product classification",
-            "lbl7bf885": "Warehouse number",
-            "lbl0c839d": "Inbound and outbound order number",
-            "lbl7f91e6": "Inbound and outbound date",
-            "lbla0555c": "Inbound and outbound quantity",
-            "lbla10c3f": "Inventory",
-            "lbl8dfbbc": "operator"
+            "yeWuDanHao": "Business order number",
+            "qingShuRuYeWuDanHao": "Please enter the business order number",
+            "chanPinFenLei": "Product classification",
+            "cangKuBianHao": "Warehouse number",
+            "chuRuKuDanHao": "Inbound and outbound order number",
+            "chuRuKuRiQi": "Inbound and outbound date",
+            "chuRuKuShuLiang": "Inbound and outbound quantity",
+            "kuCunLiang": "Inventory",
+            "caoZuoRen": "operator"
           }
         },
         "warehouse": {
           "warehouse": {
-            "lbl233929": "Please enter the warehouse name",
-            "lbl0c4670": "Warehouse address",
-            "lbl511a89": "Please enter the warehouse address",
-            "lbl256522": "Warehouse status",
-            "lbl32d991": "Storage fee",
+            "qingShuRuCangKuMingCheng": "Please enter the warehouse name",
+            "cangKuDiZhi": "Warehouse address",
+            "qingShuRuCangKuDiZhi": "Please enter the warehouse address",
+            "cangKuZhuangTai": "Warehouse status",
+            "cangChuFei": "Storage fee",
             "kG": "Please enter the storage fee, unit: Yuan/day/KG",
-            "lbl26e499": "moving fee",
-            "lbl9e4cb4": "Please enter the transportation fee, unit: yuan",
-            "lbl47bfe8": "Please enter the person in charge"
+            "banYunFei": "moving fee",
+            "qingShuRuBanYunFeiDanWeiYuan": "Please enter the transportation fee, unit: yuan",
+            "qingShuRuFuZeRen": "Please enter the person in charge"
           },
           "list": {
-            "lbl9923f9": "Please select warehouse status",
-            "lblbe14cb": "Is it the default"
+            "qingXuanZeCangKuZhuangTai": "Please select warehouse status",
+            "shiFouMoRen": "Is it the default"
           }
         }
       }
@@ -5192,439 +5269,439 @@ export default {
       "backlog": {
         "components": {
           "clueFollowList": {
-            "lblabcea7": "clue name",
-            "lbl39bf02": "source of clues",
-            "lblad0911": "cell phone",
-            "lbl6b629f": "Telephone",
-            "lbl27bcf6": "Mail",
-            "lbld7970f": "address",
-            "lblef2d17": "Customer industry",
-            "lbl08b846": "Customer level",
-            "lbleb13a1": "Next contact time",
-            "lbl1480e3": "Remark",
-            "lbl620a2f": "Last follow up time",
-            "lbl4f9ac4": "Last follow up record",
-            "lbl383f36": "person in charge",
-            "lbl76c0bf": "Department",
-            "lblea88c9": "Update time",
-            "lbld1deae": "Creator"
+            "xianSuoMingCheng": "clue name",
+            "xianSuoLaiYuan": "source of clues",
+            "shouJi": "cell phone",
+            "dianHua": "Telephone",
+            "youXiang": "Mail",
+            "diZhi": "address",
+            "keHuHangYe": "Customer industry",
+            "keHuJiBie": "Customer level",
+            "xiaCiLianXiShiJian": "Next contact time",
+            "beiZhu": "Remark",
+            "zuiHouGenJinShiJian": "Last follow up time",
+            "zuiHouGenJinJiLu": "Last follow up record",
+            "fuZeRen": "person in charge",
+            "suoShuBuMen": "Department",
+            "gengXinShiJian": "Update time",
+            "chuangJianRen": "Creator"
           },
           "contractAuditList": {
-            "lblba978a": "contract status",
-            "lbl41733b": "Contract number",
-            "lblf277a7": "Contract name",
-            "lbld410f4": "Customer name",
-            "lbl92481d": "Opportunity name",
-            "lblc195a6": "Contract amount (yuan)",
-            "lblaecead": "Order time",
-            "lbl62cf43": "Contract start time",
-            "lbl71fe63": "Contract end time",
-            "lbl405e0f": "Customer Contractor",
-            "lbl34c1ac": "Company signee",
-            "lbl50e995": "Refunded amount (yuan)",
-            "lbl6a6dc1": "Amount not returned (yuan)",
-            "lblb3d372": "View approvals"
+            "heTongZhuangTai": "contract status",
+            "heTongBianHao": "Contract number",
+            "heTongMingCheng": "Contract name",
+            "keHuMingCheng": "Customer name",
+            "shangJiMingCheng": "Opportunity name",
+            "heTongJinEYuan": "Contract amount (yuan)",
+            "xiaDanShiJian": "Order time",
+            "heTongKaiShiShiJian": "Contract start time",
+            "heTongJieShuShiJian": "Contract end time",
+            "keHuQianYueRen": "Customer Contractor",
+            "gongSiQianYueRen": "Company signee",
+            "yiHuiKuanJinEYuan": "Refunded amount (yuan)",
+            "weiHuiKuanJinEYuan": "Amount not returned (yuan)",
+            "chaKanShenPi": "View approvals"
           },
           "contractRemindList": {
-            "lblb3babb": "Expiration status"
+            "daoQiZhuangTai": "Expiration status"
           },
           "customerFollowList": {
-            "lblcdaa73": "Customer source",
-            "lbl37eafb": "locked status",
-            "lbl0dd711": "Transaction status",
-            "lbledf48b": "Number of days until entering the high seas"
+            "keHuLaiYuan": "Customer source",
+            "suoDingZhuangTai": "locked status",
+            "chengJiaoZhuangTai": "Transaction status",
+            "juLiJinRuGongHaiTianShu": "Number of days until entering the high seas"
           },
           "customerPutPoolRemindList": {
-            "lblf5aef4": "Belong"
+            "guiShu": "Belong"
           },
           "receivableAuditList": {
-            "lbl60f8aa": "Payment number",
-            "lbl25038c": "Payment date",
-            "lbld15f78": "Refund amount (yuan)",
-            "lbl9ca04c": "Payment method",
-            "lbl093124": "Payment status"
+            "huiKuanBianHao": "Payment number",
+            "huiKuanRiQi": "Payment date",
+            "huiKuanJinEYuanV2": "Refund amount (yuan)",
+            "huiKuanFangShi": "Payment method",
+            "huiKuanZhuangTai": "Payment status"
           },
           "receivablePlanRemindList": {
-            "lbl72a58a": "Period",
-            "lbl48ef20": "Planned repayment amount (yuan)",
-            "lbl8bd354": "Planned repayment date",
-            "lblf0abc1": "Reminder a few days in advance",
-            "lbl4935d2": "reminder date",
-            "lbl2beb35": "Actual refund amount (yuan)",
-            "lbl9412c0": "Actual payment date",
-            "lbl0d4daa": "Create a chargeback"
+            "qiShu": "Period",
+            "jiHuaHuiKuanJinEYuan": "Planned repayment amount (yuan)",
+            "jiHuaHuiKuanRiQi": "Planned repayment date",
+            "tiQianJiTianTiXing": "Reminder a few days in advance",
+            "tiXingRiQi": "reminder date",
+            "shiJiHuiKuanJinEYuan": "Actual refund amount (yuan)",
+            "shiJiHuiKuanRiQi": "Actual payment date",
+            "chuangJianHuiKuan": "Create a chargeback"
           }
         }
       },
       "business": {
         "business": {
-          "lbl412f28": "Please enter the opportunity name",
-          "lbl882e62": "Enter name, account number or mobile phone number to search",
-          "lbl05d6ee": "Please select a customer",
-          "lbldbd11d": "Opportunity status group",
-          "lblc742fa": "Please select an opportunity status group",
-          "lbl6c11ee": "Estimated closing date",
-          "lblb72351": "Select expected closing date",
-          "lbl09d957": "Please enter remarks",
-          "lbl6854a1": "product list",
-          "lblbec29a": "Total product amount",
-          "lbld166c1": "Whole order discount (%)",
-          "lbl03bd64": "Please enter the entire order discount",
-          "lbl100b30": "Amount after discount",
-          "lbl4ce2b8": "Please enter the opportunity amount"
+          "qingShuRuShangJiMingCheng": "Please enter the opportunity name",
+          "shuRuXingMingZhangHaoHuoShouJiHaoSouSuo": "Enter name, account number or mobile phone number to search",
+          "qingXuanZeKeHu": "Please select a customer",
+          "shangJiZhuangTaiZu": "Opportunity status group",
+          "qingXuanZeShangJiZhuangTaiZu": "Please select an opportunity status group",
+          "yuJiChengJiaoRiQi": "Estimated closing date",
+          "xuanZeYuJiChengJiaoRiQi": "Select expected closing date",
+          "qingShuRuBeiZhu": "Please enter remarks",
+          "chanPinQingDan": "product list",
+          "chanPinZongJinE": "Total product amount",
+          "zhengDanZheKou": "Whole order discount (%)",
+          "qingShuRuZhengDanZheKou": "Please enter the entire order discount",
+          "zheKouHouJinE": "Amount after discount",
+          "qingShuRuShangJiJinE": "Please enter the opportunity amount"
         },
         "businessUpdateStatus": {
-          "lble80155": "Change opportunity status",
-          "lbl0f9a46": "business opportunity stage",
-          "lblc35646": "Please select the opportunity stage",
+          "bianGengShangJiZhuangTai": "Change opportunity status",
+          "shangJiJieDuan": "business opportunity stage",
+          "qingXuanZeShangJiJieDuan": "Please select the opportunity stage",
           "itemNameItemPercent": "item.name + '(Win rate: ' + item.percent + '%)'"
         },
         "components": {
           "businessList": {
-            "lbl88abe0": "Create business opportunities",
-            "lblaa56fb": "association",
-            "lbl39280f": "Disassociate",
-            "lbl48ff35": "Business opportunity amount",
-            "lblacee66": "Business opportunity group"
+            "chuangJianShangJi": "Create business opportunities",
+            "guanLian": "association",
+            "jieChuGuanLian": "Disassociate",
+            "shangJiJinE": "Business opportunity amount",
+            "shangJiZu": "Business opportunity group"
           },
           "businessListModal": {
-            "lbl721e7a": "Related business opportunities"
+            "guanLianShangJi": "Related business opportunities"
           },
           "businessProduct": {
-            "lblc92cbd": "serial number",
-            "lblac7995": "Product name",
-            "lbld3d1d4": "Please select product",
-            "lbl5310cb": "barcode",
-            "lblc8c712": "unit",
-            "lbl3cd13e": "Price (yuan)",
-            "lbl12e329": "Selling price (yuan)",
-            "lbl893190": "quantity",
-            "lblbf71cb": "total",
-            "lblbac964": "+ add product"
+            "xuHao": "serial number",
+            "chanPinMingCheng": "Product name",
+            "qingXuanZeChanPin": "Please select product",
+            "tiaoMa": "barcode",
+            "danWei": "unit",
+            "jiaGeYuan": "Price (yuan)",
+            "shouJiaYuan": "Selling price (yuan)",
+            "shuLiang": "quantity",
+            "heJi": "total",
+            "tianJiaChanPin": "+ add product"
           }
         },
         "detail": {
           "businessDetailsHeader": {
-            "lble0c1c5": "Amount of business opportunity (yuan)"
+            "shangJiJinEYuan": "Amount of business opportunity (yuan)"
           },
           "businessDetailsInfo": {
-            "lbl2d9f4f": "Opportunity name"
+            "shangJiXingMing": "Opportunity name"
           },
           "businessProductList": {
-            "lbl13c998": "Product barcode",
-            "lblf4b9b2": "product unit",
-            "lbl1a0368": "Product price (yuan)",
-            "lbld7897d": "Opportunity price (yuan)",
-            "lbl6cf4a7": "Total amount (yuan)"
+            "chanPinTiaoMa": "Product barcode",
+            "chanPinDanWei": "product unit",
+            "chanPinJiaGeYuan": "Product price (yuan)",
+            "shangJiJiaGeYuan": "Opportunity price (yuan)",
+            "heJiJinEYuan": "Total amount (yuan)"
           },
           "list": {
-            "lblae11b9": "transfer",
-            "lbl16f529": "Follow up records",
-            "lbl558407": "Details",
-            "lblbd4bc1": "Contact person",
-            "lbl8552a9": "product",
-            "lbl4d4088": "contract",
-            "lbl877cd2": "Operation log",
-            "lbl251fdd": "team member"
+            "zhuanYi": "transfer",
+            "genJinJiLu": "Follow up records",
+            "xiangXiZiLiao": "Details",
+            "lianXiRen": "Contact person",
+            "chanPin": "product",
+            "heTong": "contract",
+            "caoZuoRiZhi": "Operation log",
+            "tuanDuiChengYuan": "team member"
           }
         },
         "status": {
           "businessStatus": {
-            "lbl11b180": "Status group name",
-            "lble6a696": "Please enter status group name",
-            "lbl5f4508": "Application department",
-            "lblefba14": "Please select the department you belong to",
-            "lbl2eb060": "Stage settings",
-            "lbl9faad0": "stage",
-            "lbl62b1b2": "Stage name",
-            "lbl87765b": "Please enter a status name",
-            "lbl144ab6": "Winning rate (%)",
-            "lbld172b8": "Please enter the win rate",
-            "lbl1ce210": "Add to"
+            "zhuangTaiZuMing": "Status group name",
+            "qingShuRuZhuangTaiZuMing": "Please enter status group name",
+            "yingYongBuMen": "Application department",
+            "qingXuanZeGuiShuBuMen": "Please select the department you belong to",
+            "jieDuanSheZhi": "Stage settings",
+            "jieDuan": "stage",
+            "jieDuanMingCheng": "Stage name",
+            "qingShuRuZhuangTaiMingCheng": "Please enter a status name",
+            "yingDanL": "Winning rate (%)",
+            "qingShuRuYingDanL": "Please enter the win rate",
+            "tianJia": "Add to"
           }
         }
       },
       "clue": {
         "clue": {
-          "lbl53c25f": "Please enter a lead name",
-          "lbl47c0fa": "Please select customer source",
-          "lblcb2565": "Please enter mobile phone",
-          "lbl7fb384": "Please enter phone number",
-          "lbl24deb8": "Please enter your email",
-          "lbl6df395": "WeChat",
-          "lbl083ddf": "Please enter WeChat",
+          "qingShuRuXianSuoMingCheng": "Please enter a lead name",
+          "qingXuanZeKeHuLaiYuan": "Please select customer source",
+          "qingShuRuShouJi": "Please enter mobile phone",
+          "qingShuRuDianHua": "Please enter phone number",
+          "qingShuRuYouXiang": "Please enter your email",
+          "weiXin": "WeChat",
+          "qingShuRuWeiXin": "Please enter WeChat",
           "qQ": "Please enter QQ",
-          "lbl87f104": "Please select customer industry",
-          "lblf85fc1": "Please select customer level",
-          "lbl54a71d": "Please select a city",
-          "lbl453d43": "Detailed address",
-          "lbl990bd9": "Please enter detailed address",
-          "lbla71283": "Select next contact time"
+          "qingXuanZeKeHuHangYe": "Please select customer industry",
+          "qingXuanZeKeHuJiBie": "Please select customer level",
+          "qingXuanZeChengShi": "Please select a city",
+          "xiangXiDiZhi": "Detailed address",
+          "qingShuRuXiangXiDiZhi": "Please enter detailed address",
+          "xuanZeXiaCiLianXiShiJian": "Select next contact time"
         },
         "detail": {
           "list": {
-            "lbl86e08b": "Convert to customer",
-            "lbl32d59f": "Converted customers",
-            "lblf813d5": "Basic information"
+            "zhuanHuaWeiKeHu": "Convert to customer",
+            "yiZhuanHuaKeHu": "Converted customers",
+            "jiBenXinXi": "Basic information"
           }
         }
       },
       "compliance": {
         "adverseEvent": {
           "adverseEvent": {
-            "lblbb9ed7": "event number",
-            "lblfd6607": "Please enter event number",
-            "lbl034a3d": "Batch number",
-            "lbl26f8c1": "Please enter the batch number",
-            "lbl497abb": "Source type",
-            "lbl7beb54": "Please select source type",
-            "lbl6a62cc": "dealer",
-            "lblb73412": "Hospital",
-            "lble4778a": "Severity",
-            "lbl7deb77": "event description",
-            "lblc99cd8": "Please enter event description",
-            "lblabb829": "trigger recall",
-            "lbl4cfd80": "Report status",
-            "lbl7e32e8": "Not reported",
-            "lbl6da2c4": "Reported",
-            "lbl1a3523": "Feedback received"
+            "shiJianBianHao": "event number",
+            "qingShuRuShiJianBianHao": "Please enter event number",
+            "piCiHao": "Batch number",
+            "qingShuRuPiCiHao": "Please enter the batch number",
+            "laiYuanLeiXing": "Source type",
+            "qingXuanZeLaiYuanLeiXing": "Please select source type",
+            "jingXiaoShang": "dealer",
+            "yiYuan": "Hospital",
+            "yanZhongChengDu": "Severity",
+            "shiJianMiaoShu": "event description",
+            "qingShuRuShiJianMiaoShu": "Please enter event description",
+            "chuFaZhaoHui": "trigger recall",
+            "shangBaoZhuangTai": "Report status",
+            "weiShangBao": "Not reported",
+            "yiShangBao": "Reported",
+            "fanKuiYiShou": "Feedback received"
           },
           "list": {
-            "lblccbc0d": "generally",
-            "lblc6f5a4": "serious",
-            "lblf188a6": "critical",
-            "lblbe0724": "Submit for approval"
+            "yiBan": "generally",
+            "yanZhong": "serious",
+            "weiJi": "critical",
+            "tiJiaoShenPi": "Submit for approval"
           }
         },
         "dealerQualification": {
           "dealerQualification": {
-            "lbl99b926": "Please select a dealer",
-            "lbl72fd7d": "Qualification type",
-            "lblf4f974": "Qualification number",
-            "lbl8cf36b": "Please enter the qualification number",
-            "lble72c3f": "Validity begins",
-            "lbl3384cc": "Validity expires",
-            "lblf0e03b": "Qualification documents",
-            "lbl6734a1": "Please enter the qualification file address"
+            "qingXuanZeJingXiaoShang": "Please select a dealer",
+            "ziZhiLeiXing": "Qualification type",
+            "ziZhiBianHao": "Qualification number",
+            "qingShuRuZiZhiBianHao": "Please enter the qualification number",
+            "youXiaoQiKaiShi": "Validity begins",
+            "youXiaoQiJieZhi": "Validity expires",
+            "ziZhiWenJian": "Qualification documents",
+            "qingShuRuZiZhiWenJianDiZhi": "Please enter the qualification file address"
           },
           "list": {
-            "lbl94b03b": "business license",
-            "lblcb6dcd": "business license",
+            "yingYeZhiZhao": "business license",
+            "jingYingXuKeZheng": "business license",
             "gSP": "GSP certificate",
-            "lbl77df58": "Please select a status",
-            "lbl5d382a": "efficient",
-            "lbl5311e5": "Expires soon",
-            "lbl374f76": "Expired",
-            "lbl60c095": "Validity period"
+            "qingXuanZeZhuangTai": "Please select a status",
+            "youXiao": "efficient",
+            "jiJiangGuoQi": "Expires soon",
+            "yiGuoQi": "Expired",
+            "youXiaoQi": "Validity period"
           }
         },
         "registrationCert": {
           "registrationCert": {
-            "lbl9ba13c": "Registration certificate number",
-            "lbl31dc9d": "Please enter the registration certificate number",
-            "lbl566020": "Registration certificate name",
-            "lbl82ddf2": "Please enter the registration certificate name",
-            "lbl14cb93": "Device classification",
-            "lbl044dea": "Registrant",
-            "lbld5dbab": "Please enter the registrant/filer",
-            "lbl390ed7": "Manufacturing company",
-            "lblfa7eb5": "Please enter the production company",
-            "lblf9e0be": "Scope of application",
-            "lblf29673": "Please enter the product scope of application",
-            "lbl6afe19": "certificate file",
-            "lbl7bdeca": "Please enter the certificate file address"
+            "zhuCeZhengBianHao": "Registration certificate number",
+            "qingShuRuZhuCeZhengBianHao": "Please enter the registration certificate number",
+            "zhuCeZhengMingCheng": "Registration certificate name",
+            "qingShuRuZhuCeZhengMingCheng": "Please enter the registration certificate name",
+            "qiXieFenLei": "Device classification",
+            "zhuCeRen": "Registrant",
+            "qingShuRuZhuCeRenBeiAnRen": "Please enter the registrant/filer",
+            "shengChanQiYe": "Manufacturing company",
+            "qingShuRuShengChanQiYe": "Please enter the production company",
+            "shiYongFanWei": "Scope of application",
+            "qingShuRuChanPinShiYongFanWei": "Please enter the product scope of application",
+            "zhengShuWenJian": "certificate file",
+            "qingShuRuZhengShuWenJianDiZhi": "Please enter the certificate file address"
           }
         },
         "udiTrace": {
           "udiTrace": {
             "uDI": "UDI code",
             "uDI2": "Please enter UDI code",
-            "lblf14c81": "serial number",
-            "lbl7702d3": "Please enter serial number",
-            "lbl8bb647": "Traceability status",
-            "lbl868853": "In library",
-            "lbl55c91e": "Out of stock",
-            "lbl0fd4f6": "Already arrived at the hospital",
-            "lblb98aad": "Recalled",
-            "lble19406": "Production date",
-            "lbl470096": "Valid until"
+            "xuLieHao": "serial number",
+            "qingShuRuXuLieHao": "Please enter serial number",
+            "zhuiSuZhuangTai": "Traceability status",
+            "zaiKu": "In library",
+            "yiChuKu": "Out of stock",
+            "yiDaoYuan": "Already arrived at the hospital",
+            "yiZhaoHui": "Recalled",
+            "shengChanRiQi": "Production date",
+            "youXiaoQiZhi": "Valid until"
           }
         }
       },
       "contract": {
         "contract": {
-          "lbla47d06": "Automatically generated when saving",
-          "lbla47f1e": "Please enter the contract name",
-          "lbl951876": "Order date",
-          "lbl1352b4": "Select order date",
-          "lbl8af6eb": "start time",
-          "lbl22a22d": "Select start time",
-          "lbl9f49ab": "end time",
-          "lbla97efd": "Select end time",
-          "lbl24dbc5": "save"
+          "baoCunShiZiDongShengCheng": "Automatically generated when saving",
+          "qingShuRuHeTongMingCheng": "Please enter the contract name",
+          "xiaDanRiQi": "Order date",
+          "xuanZeXiaDanRiQi": "Select order date",
+          "kaiShiShiJian": "start time",
+          "xuanZeKaiShiShiJian": "Select start time",
+          "jieShuShiJian": "end time",
+          "xuanZeJieShuShiJian": "Select end time",
+          "baoCun": "save"
         },
         "components": {
           "contractList": {
-            "lbl53602d": "Create contract"
+            "chuangJianHeTong": "Create contract"
           }
         },
         "detail": {
           "contractDetailsHeader": {
-            "lbl09b975": "Refund amount (yuan)"
+            "huiKuanJinEYuan": "Refund amount (yuan)"
           },
           "contractDetailsInfo": {
-            "lbl82721f": "Electronic signature status",
-            "lbl83720d": "sign documents"
+            "dianZiQianShuZhuangTai": "Electronic signature status",
+            "qianShuWenJian": "sign documents"
           },
           "contractProductList": {
-            "lblfeb04e": "Contract price (yuan)"
+            "heTongJiaGeYuan": "Contract price (yuan)"
           },
           "list": {
-            "lbl7f3dfa": "Refund"
+            "huiKuan": "Refund"
           }
         }
       },
       "dealer": {
         "pricePolicy": {
           "pricePolicy": {
-            "lbl506566": "supply price",
-            "lbl94a2dc": "Rebate ratio (%)",
-            "lblf8ef29": "Effective date",
-            "lbla4dfd8": "Expiration date"
+            "gongHuoJia": "supply price",
+            "fanLiBiLi": "Rebate ratio (%)",
+            "shengXiaoRiQi": "Effective date",
+            "shiXiaoRiQi": "Expiration date"
           }
         },
         "projectFiling": {
           "projectFiling": {
-            "lbldaa982": "target hospital",
-            "lblbc5c21": "Please select the target hospital",
-            "lbl2efda1": "Registration number",
-            "lblc6f444": "Please enter the registration number",
-            "lbl58358e": "Protection period expires"
+            "muBiaoYiYuan": "target hospital",
+            "qingXuanZeMuBiaoYiYuan": "Please select the target hospital",
+            "baoBeiBianHao": "Registration number",
+            "qingShuRuBaoBeiBianHao": "Please enter the registration number",
+            "baoHuQiJieZhi": "Protection period expires"
           },
           "list": {
-            "lblc60256": "Pending trial",
-            "lbl9650f8": "Passed",
-            "lble4d672": "Dismissed"
+            "daiShen": "Pending trial",
+            "yiTongGuo": "Passed",
+            "yiBoHui": "Dismissed"
           }
         }
       },
       "doctor": {
         "doctor": {
-          "lbl1137f4": "Belonging to customers",
-          "lbl02345b": "Department",
-          "lbl6402ee": "Please select a department",
-          "lblabb748": "Doctor's name",
-          "lbl270184": "Please enter physician name",
-          "lbl7e19da": "job title",
-          "lblf75c9e": "Please enter job title",
-          "lbl93b8a1": "Professional direction",
-          "lbl412624": "Please enter professional direction",
+          "suoShuKeHu": "Belonging to customers",
+          "suoShuKeShi": "Department",
+          "qingXuanZeKeShi": "Please select a department",
+          "yiShiXingMing": "Doctor's name",
+          "qingShuRuYiShiXingMing": "Please enter physician name",
+          "zhiCheng": "job title",
+          "qingShuRuZhiCheng": "Please enter job title",
+          "zhuanYeFangXiang": "Professional direction",
+          "qingShuRuZhuanYeFangXiang": "Please enter professional direction",
           "kOL": "KOL level",
-          "lbl50f51f": "National level",
-          "lbl462120": "provincial",
-          "lblf6a93e": "regional level",
-          "lbl072d45": "ordinary",
-          "lblc911b2": "Training certification",
-          "lbl91f063": "academic information",
-          "lbled3031": "Please enter academic information"
+          "guoJiaJi": "National level",
+          "shengJi": "provincial",
+          "quYuJi": "regional level",
+          "puTong": "ordinary",
+          "peiXunRenZheng": "Training certification",
+          "xueShuXinXi": "academic information",
+          "qingShuRuXueShuXinXi": "Please enter academic information"
         },
         "list": {
-          "lbl870601": "client",
+          "keHu": "client",
           "kOL": "Please select KOL level"
         }
       },
       "followup": {
         "components": {
           "followUpRecordBusiness": {
-            "lbl2c005e": "Remove"
+            "yiChu": "Remove"
           },
           "followUpRecordContact": {
-            "lbl2616b1": "Name",
-            "lblc5e891": "Phone number",
-            "lbl2e50a1": "Position",
-            "lbl6f5050": "Immediate superior",
-            "lbl6162d7": "Is it a key decision maker?"
+            "xingMing": "Name",
+            "shouJiHao": "Phone number",
+            "zhiWei": "Position",
+            "zhiShuShangJi": "Immediate superior",
+            "shiFouGuanJianJueCeRen": "Is it a key decision maker?"
           }
         },
         "list": {
-          "lbl4c53e6": "Write a follow-up",
-          "lblbf9afe": "Follow up person",
-          "lbl0fc8d0": "Follow up type",
-          "lbl4d91c6": "Follow up content",
-          "lbla62ea1": "picture",
-          "lblfe6c41": "appendix",
-          "lbl1973d3": "Associated contacts"
+          "xieGenJin": "Write a follow-up",
+          "genJinRen": "Follow up person",
+          "genJinLeiXing": "Follow up type",
+          "genJinNeiRong": "Follow up content",
+          "tuPian": "picture",
+          "fuJian": "appendix",
+          "guanLianLianXiRen": "Associated contacts"
         }
       },
       "incentive": {
         "commission": {
           "list": {
-            "lblf85de5": "staff",
-            "lbl29d975": "Account period",
-            "lbl0b0a5b": "Such as 2026-03",
-            "lbl077d3f": "Basic amount",
-            "lbl57b029": "Commission amount",
-            "lbl15e697": "Review status"
+            "yuanGong": "staff",
+            "zhangQi": "Account period",
+            "ru": "Such as 2026-03",
+            "jiChuJinE": "Basic amount",
+            "tiChengJinE": "Commission amount",
+            "shenHeZhuangTai": "Review status"
           }
         },
         "commissionRecord": {
           "commissionRecord": {
-            "lblf67531": "period value",
-            "lbl809ab4": "Such as 2026-03",
-            "lbl443e76": "Commission rules",
-            "lblb49933": "Enter rule name to search",
-            "lblc8c968": "Base amount",
-            "lbl68002d": "Pending review",
-            "lblc849a9": "Under review",
-            "lbld1d17b": "Release status"
+            "zhouQiZhi": "period value",
+            "ruV3": "Such as 2026-03",
+            "tiChengGuiZe": "Commission rules",
+            "shuRuGuiZeMingChengSouSuo": "Enter rule name to search",
+            "jiShuJinE": "Base amount",
+            "daiShenHe": "Pending review",
+            "shenHeZhong": "Under review",
+            "faFangZhuangTai": "Release status"
           },
           "list": {
             "iD": "Employee ID",
-            "lblb12125": "cycle"
+            "zhouQi": "cycle"
           }
         },
         "commissionRule": {
           "commissionRule": {
-            "lblbcb105": "Rule name",
-            "lblc40dc4": "Please enter a rule name",
-            "lbl2b9e84": "Cardinal type",
-            "lbl77d844": "ladder rule"
+            "guiZeMingCheng": "Rule name",
+            "qingShuRuGuiZeMingCheng": "Please enter a rule name",
+            "jiShuLeiXing": "Cardinal type",
+            "jieTiGuiZe": "ladder rule"
           },
           "list": {
-            "lblca3dd4": "enable",
-            "lblbe5a2e": "Disable"
+            "qiYong": "enable",
+            "jinYong": "Disable"
           }
         },
         "rebate": {
           "list": {
-            "lbl07cbf2": "Enter dealer name",
-            "lbl75cb52": "Purchase amount",
-            "lblfb814b": "Rebate amount"
+            "shuRuJingXiaoShangMingCheng": "Enter dealer name",
+            "caiGouJinE": "Purchase amount",
+            "fanLiJinE": "Rebate amount"
           }
         },
         "rebatePolicy": {
           "rebatePolicy": {
-            "lbla8957f": "Policy name",
-            "lble770e2": "Please enter a policy name",
-            "lbl0c3aa2": "Applicable dealers",
-            "lbl516c09": "Enter dealer name to search",
-            "lbl61dd35": "Dealer level",
-            "lblac7775": "Such as: gold medal, silver medal",
-            "lble967a1": "Rebate type"
+            "zhengCeMingCheng": "Policy name",
+            "qingShuRuZhengCeMingCheng": "Please enter a policy name",
+            "shiYongJingXiaoShang": "Applicable dealers",
+            "shuRuJingXiaoShangMingChengSouSuo": "Enter dealer name to search",
+            "jingXiaoShangJiBie": "Dealer level",
+            "ruJinPaiYinPai": "Such as: gold medal, silver medal",
+            "fanLiLeiXing": "Rebate type"
           },
           "list": {
-            "lbl16e170": "Please enter",
-            "lbl8dde89": "year return",
-            "lbl35c914": "Season return",
-            "lbl6a0190": "Volume Award"
+            "qingShuRu": "Please enter",
+            "nianFan": "year return",
+            "jiFan": "Season return",
+            "daLiangJiang": "Volume Award"
           }
         },
         "rebateRecord": {
           "rebateRecord": {
-            "lblab618a": "Rebate policy",
-            "lbl3cc90b": "Enter policy name to search",
+            "fanLiZhengCe": "Rebate policy",
+            "shuRuZhengCeMingChengSouSuo": "Enter policy name to search",
             "q1": "Such as 2026, 2026-Q1",
-            "lbl77f05c": "Settlement method"
+            "jieSuanFangShi": "Settlement method"
           },
           "list": {
             "iD": "Dealer ID"
@@ -5632,371 +5709,371 @@ export default {
         },
         "salesTarget": {
           "salesTarget": {
-            "lbl38d0bf": "Dimension type",
-            "lbl806d7f": "company",
-            "lbl087555": "Region",
-            "lbl0c32a3": "personal",
-            "lblbb4031": "Enter department name to search (region)",
-            "lble1c5ee": "product line",
-            "lblc8f994": "all",
+            "weiDuLeiXing": "Dimension type",
+            "gongSi": "company",
+            "daQu": "Region",
+            "geRen": "personal",
+            "shuRuBuMenMingChengSouSuoDaQu": "Enter department name to search (region)",
+            "chanPinXian": "product line",
+            "quanBu": "all",
             "oK": "OK mirror",
-            "lbl70b375": "care solution",
-            "lbl81ce34": "Period type",
-            "lbl6d25c6": "year",
-            "lble53588": "quarter",
-            "lbl1a7434": "monthly",
+            "huLiYe": "care solution",
+            "zhouQiLeiXing": "Period type",
+            "nianDu": "year",
+            "jiDu": "quarter",
+            "yueDu": "monthly",
             "q1202603": "Such as 2026, 2026-Q1, 2026-03",
-            "lbl472e3b": "target amount",
-            "lblcad41f": "actual amount",
-            "lbl5b9507": "Completion rate (%)"
+            "muBiaoJinE": "target amount",
+            "shiJiJinE": "actual amount",
+            "wanChengL": "Completion rate (%)"
           },
           "list": {
-            "lbl828c10": "completion rate"
+            "wanChengLV2": "completion rate"
           }
         }
       },
       "marketing": {
         "academicEvent": {
           "academicEvent": {
-            "lbl0286d1": "Activity name",
-            "lbl22e909": "Please enter event name",
-            "lbl7b74e3": "Activity type",
-            "lbl170a26": "National Annual Meeting",
-            "lbleab06f": "regional salon",
-            "lbl2a032b": "Department meeting",
-            "lbla2d117": "surgery demonstration",
-            "lbla3f4e5": "Place",
-            "lbl9002d9": "Please enter event location",
-            "lblf5f74c": "budget amount",
-            "lbl0a1c0f": "actual cost",
-            "lbld19e93": "In preparation",
-            "lbl72e48e": "in progress",
-            "lbl1328c8": "ended",
-            "lbldc95ee": "Canceled",
-            "lbldc3b96": "Add participants",
-            "lbl133888": "physician",
-            "lbl979c98": "Enter name to search",
-            "lbl9352de": "invitation status",
-            "lbld17311": "Invited",
-            "lbla67ad2": "Confirmed",
-            "lbl52c706": "Rejected"
+            "huoDongMingCheng": "Activity name",
+            "qingShuRuHuoDongMingCheng": "Please enter event name",
+            "huoDongLeiXing": "Activity type",
+            "quanGuoNianHui": "National Annual Meeting",
+            "quYuShaLong": "regional salon",
+            "keShiHui": "Department meeting",
+            "shouShuYanShi": "surgery demonstration",
+            "diDian": "Place",
+            "qingShuRuHuoDongDiDian": "Please enter event location",
+            "yuSuanJinE": "budget amount",
+            "shiJiFeiYong": "actual cost",
+            "chouBeiZhong": "In preparation",
+            "jinXingZhong": "in progress",
+            "yiJieShu": "ended",
+            "yiQuXiao": "Canceled",
+            "tianJiaCanHuiRenYuan": "Add participants",
+            "yiShi": "physician",
+            "shuRuXingMingSouSuo": "Enter name to search",
+            "yaoQingZhuangTai": "invitation status",
+            "yiYaoQing": "Invited",
+            "yiQueRen": "Confirmed",
+            "yiJuJue": "Rejected"
           },
           "list": {
-            "lbl1e9cff": "To be started",
-            "lbl8f93d6": "start time ~ end time"
+            "daiQiDong": "To be started",
+            "kaiShiShiJianJieShuShiJian": "start time ~ end time"
           }
         },
         "demo": {
           "list": {
-            "lbla40e57": "Try on number",
-            "lbl4ee600": "Please enter the trial number",
-            "lbld6617e": "Specifications",
-            "lbl104fa1": "Inventory location"
+            "shiDaiBianHao": "Try on number",
+            "qingShuRuShiDaiBianHao": "Please enter the trial number",
+            "guiGeCanShu": "Specifications",
+            "kuCunWeiZhi": "Inventory location"
           }
         },
         "demoStock": {
           "demoStock": {
-            "lbl0d130b": "Enter product name to search",
-            "lbl735c00": "location type",
-            "lbl23dd9d": "Enter customer name to search"
+            "shuRuChanPinMingChengSouSuo": "Enter product name to search",
+            "weiZhiLeiXing": "location type",
+            "shuRuKeHuMingChengSouSuo": "Enter customer name to search"
           },
           "list": {
-            "lblf87a88": "Already deployed to the hospital",
+            "yiPuDaoYiYuan": "Already deployed to the hospital",
             "iD": "Product ID",
             "iD2": "Hospital ID"
           }
         },
         "training": {
           "training": {
-            "lbld07382": "Training name",
-            "lbl306a9f": "Please enter the training course name",
-            "lbl18f123": "Training type",
+            "peiXunMingCheng": "Training name",
+            "qingShuRuPeiXunKeChengMingCheng": "Please enter the training course name",
+            "peiXunLeiXing": "Training type",
             "oK": "OK mirror fitting",
             "rGP": "RGP fitting",
-            "lbl9ef3e4": "Nursing guidance",
-            "lbledf94a": "other",
-            "lbl88e6ff": "Please enter the training location",
-            "lbl02d392": "training cost",
-            "lble65b69": "Add students",
-            "lblfd8ad3": "Assessment results",
-            "lbl85bf9a": "Not referenced",
-            "lbl233255": "pass",
-            "lbl9e63a2": "failed",
-            "lble3f952": "grant qualifications",
-            "lblbe2e29": "Certification number"
+            "huLiZhiDao": "Nursing guidance",
+            "qiTa": "other",
+            "qingShuRuPeiXunDiDian": "Please enter the training location",
+            "peiXunFeiYong": "training cost",
+            "tianJiaXueYuan": "Add students",
+            "kaoHeJieGuo": "Assessment results",
+            "weiCanKao": "Not referenced",
+            "tongGuo": "pass",
+            "weiTongGuo": "failed",
+            "shouYuZiGe": "grant qualifications",
+            "renZhengBianHao": "Certification number"
           },
           "list": {
-            "lbl33cdad": "training time"
+            "peiXunShiJian": "training time"
           }
         }
       },
       "permission": {
         "components": {
           "permissionList": {
-            "lbldd8e95": "Quit the team",
-            "lbl1a56c0": "department",
-            "lble908c2": "post",
-            "lble7f2d7": "Permission level",
-            "lblf4d3a4": "Join time"
+            "tuiChuTuanDui": "Quit the team",
+            "buMen": "department",
+            "gangWei": "post",
+            "quanXianJiBie": "Permission level",
+            "jiaRuShiJian": "Join time"
           },
           "transfer": {
-            "lbl5c2c4d": "Choose a new person in charge",
-            "lbl2af1ad": "old person in charge",
-            "lbl90862b": "The authority level of the old person in charge",
-            "lble21d21": "transfer at the same time"
+            "xuanZeXinFuZeRen": "Choose a new person in charge",
+            "laoFuZeRen": "old person in charge",
+            "laoFuZeRenQuanXianJiBie": "The authority level of the old person in charge",
+            "tongShiZhuanYi": "transfer at the same time"
           }
         }
       },
       "product": {
         "product": {
-          "lble9ae08": "Please enter product name",
-          "lblf01571": "product type",
-          "lbl803c40": "Please select product type",
-          "lbl23126c": "Please select the unit",
-          "lblf986bd": "product code",
-          "lbl5c0508": "Please enter product code",
-          "lbl2d28a1": "price",
-          "lblaa542f": "Please enter price",
-          "lbl7006cd": "Product Description",
-          "lbl8ca8fc": "Please enter product description",
-          "lbl46e9d2": "Shelf status"
+          "qingShuRuChanPinMingCheng": "Please enter product name",
+          "chanPinLeiXing": "product type",
+          "qingXuanZeChanPinLeiXing": "Please select product type",
+          "qingXuanZeDanWei": "Please select the unit",
+          "chanPinBianMa": "product code",
+          "qingShuRuChanPinBianMa": "Please enter product code",
+          "jiaGe": "price",
+          "qingShuRuJiaGe": "Please enter price",
+          "chanPinMiaoShu": "Product Description",
+          "qingShuRuChanPinMiaoShu": "Please enter product description",
+          "shangJiaZhuangTai": "Shelf status"
         },
         "category": {
           "productCategory": {
-            "lbl63d80f": "Parent category",
-            "lbl2bd10f": "Please select the upper level category",
-            "lblab886b": "top categories",
-            "lblae4fc2": "name",
-            "lblb255a5": "Please enter name"
+            "fuJiFenLei": "Parent category",
+            "qingXuanZeShangJiFenLei": "Please select the upper level category",
+            "dingJiFenLei": "top categories",
+            "mingCheng": "name",
+            "qingShuRuMingCheng": "Please enter name"
           },
           "list": {
-            "lblb7aae1": "Classification number",
-            "lbl03551e": "Category name"
+            "fenLeiBianHao": "Classification number",
+            "fenLeiMingCheng": "Category name"
           }
         },
         "detail": {
           "productDetailsHeader": {
-            "lble62c64": "Product Category",
-            "lbl2bb2c5": "product price"
+            "chanPinLeiBie": "Product Category",
+            "chanPinJiaGe": "product price"
           },
           "productDetailsInfo": {
-            "lbl6ad32e": "Whether to put it on or off the shelves"
+            "shiFouShangXiaJia": "Whether to put it on or off the shelves"
           }
         },
         "list": {
-          "lbl96795f": "Export"
+          "daoChu": "Export"
         }
       },
       "serviceQuality": {
         "complaint": {
           "complaint": {
             "formDataSourceType1": "formData.sourceType === 1 ? 'Dealer' : 'Hospital'",
-            "lbl04679e": "Complaint type",
-            "lbl5da11a": "Problem description",
-            "lbl31e73f": "Please describe the problem in detail",
-            "lbld37b35": "Attachment address",
+            "touSuLeiXing": "Complaint type",
+            "wenTiMiaoShu": "Problem description",
+            "qingXiangXiMiaoShuWenTi": "Please describe the problem in detail",
+            "fuJianDiZhi": "Attachment address",
             "jSONURL": "List of attachment URLs in JSON format",
-            "lbl4c04ce": "Processing results",
-            "lbl8203e5": "Exchange",
-            "lblf83b7f": "Refund",
-            "lblee308e": "compensation",
-            "lbl977a47": "Invalid complaint",
-            "lbleb4e65": "Pending",
-            "lbl79ef0b": "Processing",
-            "lbl761bf5": "Closed"
+            "chuLiJieGuo": "Processing results",
+            "huanHuo": "Exchange",
+            "tuiKuan": "Refund",
+            "peiChang": "compensation",
+            "wuXiaoTouSu": "Invalid complaint",
+            "daiChuLi": "Pending",
+            "chuLiZhong": "Processing",
+            "yiGuanBi": "Closed"
           },
           "list": {
-            "lbl8e0e15": "Complaint number",
-            "lbl174efd": "Please enter the complaint number",
-            "lbl5e4469": "product quality",
-            "lbl91a9c8": "packaging issues",
-            "lbl04ca7a": "Shipping damage",
-            "lbl79e636": "source"
+            "touSuBianHao": "Complaint number",
+            "qingShuRuTouSuBianHao": "Please enter the complaint number",
+            "chanPinZhiLiang": "product quality",
+            "baoZhuangWenTi": "packaging issues",
+            "yunShuSunHuai": "Shipping damage",
+            "laiYuan": "source"
           }
         },
         "recall": {
           "recall": {
-            "lblefda21": "Recall batches",
-            "lbl1646a6": "Please enter the recall batch number",
-            "lbl68dad9": "Reason for recall",
-            "lbl37b07a": "Please enter the reason for recall",
-            "lbl0b1010": "Associated adverse events",
-            "lbldcca63": "Enter event number to search",
-            "lbld88bd0": "Quantity to be recycled",
-            "lbl4c4cfe": "Quantity recovered",
-            "lbl8a700e": "notification status",
-            "lbl74038d": "Recall status",
-            "lbl0a1fb5": "Dealers involved",
+            "zhaoHuiPiCi": "Recall batches",
+            "qingShuRuZhaoHuiPiCiHao": "Please enter the recall batch number",
+            "zhaoHuiYuanYin": "Reason for recall",
+            "qingShuRuZhaoHuiYuanYin": "Please enter the reason for recall",
+            "guanLianBuLiangShiJian": "Associated adverse events",
+            "shuRuShiJianBianHaoSouSuo": "Enter event number to search",
+            "yingHuiShouShuLiang": "Quantity to be recycled",
+            "yiHuiShouShuLiang": "Quantity recovered",
+            "tongZhiZhuangTai": "notification status",
+            "zhaoHuiZhuangTai": "Recall status",
+            "sheJiJingXiaoShang": "Dealers involved",
             "jSONID": "Dealer ID list in JSON format",
-            "lblbea7f2": "Involving hospitals",
+            "sheJiYiYuan": "Involving hospitals",
             "jSONID2": "List of hospital IDs in JSON format"
           },
           "list": {
-            "lbl181457": "Recall number",
-            "lbl640cb5": "Please enter recall number",
-            "lbl48a29b": "Completed",
-            "lbldaaa5c": "Should be recycled",
-            "lbl7cce9f": "Recycled",
-            "lbl804644": "recovery rate"
+            "zhaoHuiBianHao": "Recall number",
+            "qingShuRuZhaoHuiBianHao": "Please enter recall number",
+            "yiWanCheng": "Completed",
+            "yingHuiShou": "Should be recycled",
+            "yiHuiShou": "Recycled",
+            "huiShouL": "recovery rate"
           }
         }
       },
       "sign": {
         "signRecord": {
-          "lblf2d50b": "Business type",
-          "lbl4fbabf": "contract signing",
-          "lbl759305": "Order confirmation",
-          "lbl3cf3d2": "Receipt confirmation",
-          "lbl5dccd4": "Business documents",
-          "lblf98818": "Please select the business type first, then click Select",
-          "lbl08202c": "choose",
-          "lbl81d187": "service provider",
+          "yeWuLeiXing": "Business type",
+          "heTongQianShu": "contract signing",
+          "dingDanQueRen": "Order confirmation",
+          "shouHuoQueRen": "Receipt confirmation",
+          "yeWuDanJu": "Business documents",
+          "qingXianXuanYeWuLeiXingZaiDianJiXuanZe": "Please select the business type first, then click Select",
+          "xuanZe": "choose",
+          "fuWuShang": "service provider",
           "e": "e-sign treasure",
-          "lbl744552": "Fa Dada",
-          "lblaf7da6": "Sign on",
-          "lbl8e696a": "Signing status",
-          "lble5bea5": "To be signed",
-          "lbl6bff94": "Under signing",
-          "lble5ab66": "Rejected",
-          "lbl5feb66": "Withdrawn",
+          "faDaDa": "Fa Dada",
+          "shangShangQian": "Sign on",
+          "qianShuZhuangTai": "Signing status",
+          "daiQianShu": "To be signed",
+          "qianShuZhong": "Under signing",
+          "yiJuQian": "Rejected",
+          "yiCheHui": "Withdrawn",
           "iD": "Process ID",
           "iD2": "Please enter the electronic signature platform process ID",
-          "lbldee0d3": "File address",
-          "lbl3c58f5": "Please enter the address of the document to be signed",
-          "lblc62433": "Document address after signing",
-          "lbl996b5f": "Signatory",
+          "wenJianDiZhi": "File address",
+          "qingShuRuDaiQianShuWenJianDiZhi": "Please enter the address of the document to be signed",
+          "qianShuWanChengHouDeWenJianDiZhi": "Document address after signing",
+          "qianShuRen": "Signatory",
           "jSON": "Signatory information in JSON format"
         },
         "list": {
           "iD": "Business ID",
-          "lbl8a2e2d": "completion time",
-          "lblb966f3": "View files",
-          "lbl1cbbd0": "Signed copy",
-          "lblbd65a9": "Initiate signing",
-          "lblf3c714": "Complete signing",
-          "lbl18c459": "withdraw"
+          "wanChengShiJian": "completion time",
+          "chaKanWenJian": "View files",
+          "qianShuJian": "Signed copy",
+          "faQiQianShu": "Initiate signing",
+          "wanChengQianShu": "Complete signing",
+          "cheHui": "withdraw"
         }
       },
       "statistics": {
         "customer": {
           "components": {
             "customerConversionStat": {
-              "lbl974e12": "total contract amount",
-              "lbl7ff570": "Refund amount"
+              "heTongZongJinE": "total contract amount",
+              "huiKuanJinE": "Refund amount"
             },
             "customerDealCycleByArea": {
-              "lbl93c9cd": "area",
-              "lblac43a9": "Transaction cycle (days)",
-              "lble0d038": "Number of customers transacting"
+              "quYu": "area",
+              "chengJiaoZhouQiTian": "Transaction cycle (days)",
+              "chengJiaoKeHuShu": "Number of customers transacting"
             },
             "customerDealCycleByUser": {
-              "lbld9af83": "date"
+              "riQi": "date"
             },
             "customerFollowUpSummary": {
-              "lbl0d0536": "Employee name",
-              "lbl54c36f": "Number of follow-ups",
-              "lblbff677": "Follow up number of customers"
+              "yuanGongXingMing": "Employee name",
+              "genJinCiShu": "Number of follow-ups",
+              "genJinKeHuShu": "Follow up number of customers"
             },
             "customerFollowUpType": {
-              "lbl41956a": "Follow up method",
-              "lbla289ad": "number",
-              "lbl73c518": "Proportion (%)"
+              "genJinFangShi": "Follow up method",
+              "geShu": "number",
+              "zhanBi": "Proportion (%)"
             },
             "customerPoolSummary": {
-              "lblec1cc9": "Number of customers entering the high seas",
-              "lbl97dbf5": "Number of customers picked up on the high seas"
+              "jinRuGongHaiKeHuShu": "Number of customers entering the high seas",
+              "gongHaiLingQuKeHuShu": "Number of customers picked up on the high seas"
             },
             "customerSummary": {
-              "lbl68b5e1": "Number of new customers",
-              "lbl2db5b2": "Customer transaction rate (%)",
-              "lbl9a4eae": "Amount not returned",
-              "lbl0236eb": "Payment completion rate (%)"
+              "xinZengKeHuShu": "Number of new customers",
+              "keHuChengJiaoL": "Customer transaction rate (%)",
+              "weiHuiKuanJinE": "Amount not returned",
+              "huiKuanWanChengL": "Payment completion rate (%)"
             }
           },
           "list": {
-            "lbl040878": "time range",
-            "lblb2b5de": "end date",
-            "lbl196891": "start date",
-            "lbl51a4b2": "time interval",
-            "lbl59ae7d": "interval type",
-            "lbl5484f4": "Belonging department",
-            "lbl63c424": "Query",
-            "lbl379cc0": "Total customer analysis",
-            "lblf2b2f3": "Analysis of customer follow-up times",
-            "lbld31e54": "Analysis of customer follow-up methods",
-            "lblc38154": "Customer conversion rate analysis",
-            "lblcfa303": "High seas customer analysis",
-            "lbl075179": "Analysis of employee customer transaction cycle",
-            "lbl74cec6": "Regional customer transaction cycle analysis",
-            "lbl9a70fa": "Product customer transaction cycle analysis"
+            "shiJianFanWei": "time range",
+            "jieShuRiQi": "end date",
+            "kaiShiRiQi": "start date",
+            "shiJianJianGe": "time interval",
+            "jianGeLeiXing": "interval type",
+            "guiShuBuMen": "Belonging department",
+            "chaXun": "Query",
+            "keHuZongLiangFenXi": "Total customer analysis",
+            "keHuGenJinCiShuFenXi": "Analysis of customer follow-up times",
+            "keHuGenJinFangShiFenXi": "Analysis of customer follow-up methods",
+            "keHuZhuanHuaLFenXi": "Customer conversion rate analysis",
+            "gongHaiKeHuFenXi": "High seas customer analysis",
+            "yuanGongKeHuChengJiaoZhouQiFenXi": "Analysis of employee customer transaction cycle",
+            "diQuKeHuChengJiaoZhouQiFenXi": "Regional customer transaction cycle analysis",
+            "chanPinKeHuChengJiaoZhouQiFenXi": "Product customer transaction cycle analysis"
           }
         },
         "funnel": {
           "components": {
             "funnelBusiness": {
-              "lbl9ee5f7": "Customer perspective",
-              "lbld7c6e0": "dynamic perspective",
-              "lbl649feb": "Number of business opportunities",
-              "lbl3ea759": "Total amount of business opportunity (yuan)"
+              "keHuShiJiao": "Customer perspective",
+              "dongTaiShiJiao": "dynamic perspective",
+              "shangJiShu": "Number of business opportunities",
+              "shangJiZongJinEYuan": "Total amount of business opportunity (yuan)"
             }
           },
           "list": {
-            "lble70165": "Sales funnel analysis",
-            "lblba013e": "Add business opportunity analysis",
-            "lbl253195": "Business opportunity conversion rate analysis"
+            "xiaoShouLouDouFenXi": "Sales funnel analysis",
+            "xinZengShangJiFenXi": "Add business opportunity analysis",
+            "shangJiZhuanHuaLFenXi": "Business opportunity conversion rate analysis"
           }
         },
         "performance": {
           "list": {
-            "lbl5326e0": "Select year",
-            "lblfc3a91": "Statistics on the number of employee contracts",
-            "lbl6693a7": "Statistics on employee contract amounts",
-            "lbl7094b4": "Statistics on employee reimbursement amounts"
+            "xuanZeNianFen": "Select year",
+            "yuanGongHeTongShuLiangTongJi": "Statistics on the number of employee contracts",
+            "yuanGongHeTongJinETongJi": "Statistics on employee contract amounts",
+            "yuanGongHuiKuanJinETongJi": "Statistics on employee reimbursement amounts"
           }
         },
         "portrait": {
           "components": {
             "portraitCustomerIndustry": {
-              "lbl2e7fe8": "Number of customers",
-              "lbl36d8f4": "Number of transactions",
-              "lbl7d4093": "Industry share (%)",
-              "lbl0449fb": "Transaction proportion (%)"
+              "keHuGeShu": "Number of customers",
+              "chengJiaoGeShu": "Number of transactions",
+              "hangYeZhanBi": "Industry share (%)",
+              "chengJiaoZhanBi": "Transaction proportion (%)"
             },
             "portraitCustomerLevel": {
-              "lblc577f7": "Level proportion (%)"
+              "jiBieZhanBi": "Level proportion (%)"
             },
             "portraitCustomerSource": {
-              "lble4cd09": "Source proportion (%)"
+              "laiYuanZhanBi": "Source proportion (%)"
             }
           },
           "list": {
-            "lbldb4244": "City distribution analysis",
-            "lbl9eecfc": "Customer level analysis",
-            "lbl5f65d2": "Customer source analysis",
-            "lbl566709": "Customer industry analysis"
+            "chengShiFenBuFenXi": "City distribution analysis",
+            "keHuJiBieFenXi": "Customer level analysis",
+            "keHuLaiYuanFenXi": "Customer source analysis",
+            "keHuHangYeFenXi": "Customer industry analysis"
           }
         },
         "rank": {
           "components": {
             "contactCountRank": {
-              "lbl0fc16d": "Company ranking",
-              "lbl4dc3df": "Number of new contacts (number)"
+              "gongSiPaiMing": "Company ranking",
+              "xinZengLianXiRenShuGe": "Number of new contacts (number)"
             },
             "contractCountRank": {
-              "lbl0c0a4c": "Signatory",
-              "lbld08ff4": "Number of signed contracts (number)"
+              "qianDingRen": "Signatory",
+              "qianYueHeTongShuGe": "Number of signed contracts (number)"
             },
             "customerCountRank": {
-              "lbl6aa01b": "Number of new customers (number)"
+              "xinZengKeHuShuGe": "Number of new customers (number)"
             },
             "followCountRank": {
-              "lbl18e269": "Number of follow-ups (times)"
+              "genJinCiShuCi": "Number of follow-ups (times)"
             },
             "followCustomerCountRank": {
-              "lbl5243fc": "Number of customers followed up (number)"
+              "genJinKeHuShuGe": "Number of customers followed up (number)"
             },
             "productSalesRank": {
-              "lbla646d7": "Product sales"
+              "chanPinXiaoLiang": "Product sales"
             }
           }
         }
@@ -7392,7 +7469,24 @@ export default {
       }
     }
   },
-  systemOa: systemOaEn,
-  /** Override AI views pageLabels so English locale is not left as Chinese from zh-CN merge */
-  pageLabels: enPageLabelsAi
+  systemOa: systemOaEn
 }
+
+const _plEn = PAGE_LABEL_LAYER_EN
+for (const mod of PAGE_LABEL_MODULES_EN) {
+  const layer = {
+    u: _plEn.u,
+    table: _plEn.table,
+    pgForm: _plEn.pgForm,
+    actions: _plEn.actions,
+    common: _plEn.common
+  }
+  const cur = (messages as Record<string, unknown>)[mod]
+  if (cur === undefined) {
+    ;(messages as Record<string, unknown>)[mod] = layer
+  } else if (cur && typeof cur === 'object') {
+    Object.assign(cur as object, layer)
+  }
+}
+
+export default messages

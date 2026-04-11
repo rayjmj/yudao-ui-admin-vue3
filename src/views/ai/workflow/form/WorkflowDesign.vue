@@ -10,12 +10,12 @@
     />
     <div class="absolute top-30px right-30px">
       <el-button @click="testWorkflowModel" type="primary" v-hasPermi="['ai:workflow:test']">
-        {{ t('pageLabels.p0b5d7ed54b') }}
+        {{ t('ai.u.test') }}
       </el-button>
     </div>
 
     <!-- 测试窗口 -->
-    <el-drawer v-model="showTestDrawer" :title="t('pageLabels.pc1f5816cd8')" :modal="false">
+    <el-drawer v-model="showTestDrawer" :title="t('ai.u.workflowTest')" :modal="false">
       <fieldset>
         <legend class="ml-15px"><h3>运行参数配置</h3></legend>
         <div class="p-20px">
@@ -24,7 +24,7 @@
             v-for="(param, index) in params4Test"
             :key="index"
           >
-            <el-select class="w-200px!" v-model="param.key" :placeholder="t('pageLabels.pecb6c72b4c')">
+            <el-select class="w-200px!" v-model="param.key" :placeholder="t('ai.u.parameterName')">
               <el-option
                 v-for="(value, key) in paramsOfStartNode"
                 :key="key"
@@ -33,10 +33,10 @@
                 :disabled="!!value?.disabled"
               />
             </el-select>
-            <el-input class="w-200px!" v-model="param.value" :placeholder="t('pageLabels.pb9e8f6fc75')" />
+            <el-input class="w-200px!" v-model="param.value" :placeholder="t('ai.u.parameterValue')" />
             <el-button type="danger" plain :icon="Delete" circle @click="removeParam(index)" />
           </div>
-          <el-button type="primary" plain @click="addParam">{{ t('pageLabels.p4be7020cbb') }}</el-button>
+          <el-button type="primary" plain @click="addParam">{{ t('ai.u.addParameter') }}</el-button>
         </div>
       </fieldset>
       <fieldset class="mt-20px bg-#f8f9fa">
@@ -53,7 +53,7 @@
         </div>
       </fieldset>
       <el-button class="mt-20px w-100%" size="large" type="success" @click="goRun">
-        {{ t('pageLabels.p4fb89aefb1') }}
+        {{ t('ai.u.runFlow') }}
       </el-button>
     </el-drawer>
   </div>

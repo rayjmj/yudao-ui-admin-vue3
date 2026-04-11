@@ -1,24 +1,24 @@
 <template>
   <el-tabs stretch>
     <!-- 每个组件的自定义内容 -->
-    <el-tab-pane :label="t('pageLabels.p163aec9194')" v-if="$slots.default">
+    <el-tab-pane :label="t('mall.u.neiRong')" v-if="$slots.default">
       <slot></slot>
     </el-tab-pane>
 
     <!-- 每个组件的通用内容 -->
-    <el-tab-pane :label="t('pageLabels.p393a6c9117')" lazy>
+    <el-tab-pane :label="t('mall.u.yangShi')" lazy>
       <el-card header="组件样式" class="property-group">
         <el-form :model="formData" label-width="80px">
-          <el-form-item :label="t('pageLabels.p2f849f334c')" prop="bgType">
+          <el-form-item :label="t('mall.u.zuJianBeiJing')" prop="bgType">
             <el-radio-group v-model="formData.bgType">
               <el-radio value="color">纯色</el-radio>
               <el-radio value="img">图片</el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item :label="t('pageLabels.p91732e25ee')" prop="bgColor" v-if="formData.bgType === 'color'">
+          <el-form-item :label="t('mall.u.xuanZeYanSe')" prop="bgColor" v-if="formData.bgType === 'color'">
             <ColorInput v-model="formData.bgColor" />
           </el-form-item>
-          <el-form-item :label="t('pageLabels.p59b308c817')" prop="bgImg" v-else>
+          <el-form-item :label="t('mall.u.shangChuanTuPian')" prop="bgImg" v-else>
             <UploadImg v-model="formData.bgImg" :limit="1">
               <template #tip>建议宽度 750px</template>
             </UploadImg>

@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="t('pageLabels.p614cdaef43')" :max-height="500">
+  <Dialog v-model="dialogVisible" :title="t('system.u.ceShiFaSong')" :max-height="500">
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -7,15 +7,15 @@
       :rules="formRules"
       label-width="140px"
     >
-      <el-form-item :label="t('pageLabels.pdc3624631e')" prop="content">
+      <el-form-item :label="t('system.pgForm.templateContent')" prop="content">
         <el-input
           v-model="formData.content"
-          :placeholder="t('pageLabels.pb8138d5e9c')"
+          :placeholder="t('system.u.qingShuRuMuBanNeiRong')"
           readonly
           type="textarea"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p31ab92d142')" prop="userType">
+      <el-form-item :label="t('system.pgForm.userType')" prop="userType">
         <el-radio-group v-model="formData.userType">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.USER_TYPE)"
@@ -28,13 +28,13 @@
       </el-form-item>
       <el-form-item
         v-show="formData.userType === 1 || formData.userType === 2"
-        :label="formData.userType === 1 ? t('pageLabels.p18d8697479') : t('pageLabels.p69eea8b7e5')"
+        :label="formData.userType === 1 ? t('system.u.jieShouRenId') : t('system.u.jieShouRen')"
         prop="userId"
       >
         <GenericRemoteIdSelect
           v-model="formData.userId"
           class="!w-360px"
-          :placeholder="t('pageLabels.pc237cf71ab')"
+          :placeholder="t('system.u.qingXuanZeJieShouRen')"
           :build-params="(kw) => ({ keyword: kw || undefined })"
           :load-page="UserApi.getUserPage"
           :load-one="UserApi.getUser"
@@ -49,7 +49,7 @@
       >
         <el-input
           v-model="formData.templateParams[param]"
-          :placeholder="t('pageLabels.p816ec7fb5e')"
+          :placeholder="t('system.u.qingShuRuParamCanShu')"
         />
       </el-form-item>
     </el-form>

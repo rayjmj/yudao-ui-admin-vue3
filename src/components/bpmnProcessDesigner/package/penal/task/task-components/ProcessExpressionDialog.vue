@@ -1,13 +1,13 @@
 <!-- 表达式选择 -->
 <template>
-  <Dialog :title="t('pageLabels.p0a6b5566a8')" v-model="dialogVisible" width="1024px">
+  <Dialog :title="t('bpm.u.qingXuanZeBiaoDaShi')" v-model="dialogVisible" width="1024px">
     <ContentWrap>
       <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-        <el-table-column :label="t('pageLabels.p364bd1bf05')" align="center" prop="name" />
-        <el-table-column :label="t('pageLabels.p513c1c6355')" align="center" prop="expression" />
-        <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
+        <el-table-column :label="t('bpm.pgForm.name')" align="center" prop="name" />
+        <el-table-column :label="t('bpm.pgForm.expression')" align="center" prop="expression" />
+        <el-table-column :label="t('bpm.table.operation')" align="center">
           <template #default="scope">
-            <el-button link type="primary" @click="select(scope.row)"> {{ t('pageLabels.p70b208202c') }} </el-button>
+            <el-button link type="primary" @click="select(scope.row)"> {{ t('bpm.u.xuanZe') }} </el-button>
           </template>
         </el-table-column>
       </el-table>

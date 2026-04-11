@@ -1,20 +1,20 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.product.category.productCategory.lblae4fc2')" prop="name">
-        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.product.category.productCategory.lblb255a5')" clearable @keyup.enter="handleQuery" class="!w-200px" />
+      <el-form-item :label="t('crm.ui.product.category.productCategory.mingCheng')" prop="name">
+        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.product.category.productCategory.qingShuRuMingCheng')" clearable @keyup.enter="handleQuery" class="!w-200px" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.incentive.commissionRule.list.lblca3dd4')" :value="0" />
-          <el-option :label="t('erp.ui.finance.dimension.dimension.lble55188')" :value="1" />
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.qingXuanZeZhuangTai')" clearable class="!w-240px">
+          <el-option :label="t('crm.ui.incentive.commissionRule.list.qiYong')" :value="0" />
+          <el-option :label="t('erp.ui.finance.dimension.dimension.tingYong')" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['erp:accounting-dimension:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> {{ t('erp.ui.finance.dimension.list.lbl8b374d') }}
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('erp.ui.finance.dimension.list.xinZengWeiDu') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -23,8 +23,8 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" @row-click="handleRowClick"
       highlight-current-row style="cursor: pointer" table-layout="auto">
-      <el-table-column :label="t('erp.ui.finance.dimension.dimension.lblddd321')" prop="name" min-width="160" />
-      <el-table-column :label="t('erp.ui.finance.dimension.dimension.lbl714dfb')" prop="code" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.dimension.dimension.weiDuMingCheng')" prop="name" min-width="160" />
+      <el-table-column :label="t('erp.ui.finance.dimension.dimension.weiDuBianMa')" prop="code" min-width="140" />
       <el-table-column :label="t('common.status')" align="center" prop="status" min-width="80">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" size="small">启用</el-tag>
@@ -45,19 +45,19 @@
   </ContentWrap>
 
   <!-- 维度值 -->
-  <ContentWrap v-if="currentDimension" :title="t('erp.ui.finance.dimension.list.lblc0f632')">
+  <ContentWrap v-if="currentDimension" :title="t('erp.ui.finance.dimension.list.weiDuZhiGuanLi')">
     <template #header>
       <div class="flex items-center justify-between w-full">
         <span>{{ currentDimension.name }} - 维度值</span>
         <el-button type="primary" plain size="small" @click="openValueForm('create')"
           v-hasPermi="['erp:accounting-dimension:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> {{ t('erp.ui.finance.dimension.list.lbl3b9855') }}
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('erp.ui.finance.dimension.list.xinZengZhi') }}
         </el-button>
       </div>
     </template>
     <el-table v-loading="valueLoading" :data="valueList" :stripe="true" table-layout="auto">
-      <el-table-column :label="t('erp.ui.finance.dimension.dimensionValue.lbl8a4eb0')" prop="value" min-width="160" />
-      <el-table-column :label="t('erp.ui.finance.dimension.dimensionValue.lbl2949d3')" prop="code" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.dimension.dimensionValue.zhiMingCheng')" prop="value" min-width="160" />
+      <el-table-column :label="t('erp.ui.finance.dimension.dimensionValue.zhiBianMa')" prop="code" min-width="140" />
       <el-table-column :label="t('common.status')" align="center" prop="status" min-width="80">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" size="small">启用</el-tag>

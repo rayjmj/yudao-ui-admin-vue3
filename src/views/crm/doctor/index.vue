@@ -2,26 +2,26 @@
   <div>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.doctor.list.lbl870601')" prop="customerId">
+      <el-form-item :label="t('crm.ui.doctor.list.keHu')" prop="customerId">
         <GenericRemoteIdSelect
           v-model="queryParams.customerId"
           class="!w-240px"
-          :placeholder="t('crm.ui.business.business.lbl05d6ee')"
+          :placeholder="t('crm.ui.business.business.qingXuanZeKeHu')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="CustomerApi.getCustomerPage"
           :load-one="CustomerApi.getCustomer"
           :label-formatter="(c) => c.name"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.doctor.doctor.lblabb748')" prop="name">
-        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.doctor.doctor.lbl270184')" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.doctor.doctor.yiShiXingMing')" prop="name">
+        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.doctor.doctor.qingShuRuYiShiXingMing')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item :label="t('crm.ui.doctor.doctor.kOL')" prop="kolLevel">
         <el-select v-model="queryParams.kolLevel" :placeholder="t('crm.ui.doctor.list.kOL')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.doctor.doctor.lbl50f51f')" :value="1" />
-          <el-option :label="t('crm.ui.doctor.doctor.lbl462120')" :value="2" />
-          <el-option :label="t('crm.ui.doctor.doctor.lblf6a93e')" :value="3" />
-          <el-option :label="t('crm.ui.doctor.doctor.lbl072d45')" :value="4" />
+          <el-option :label="t('crm.ui.doctor.doctor.guoJiaJi')" :value="1" />
+          <el-option :label="t('crm.ui.doctor.doctor.shengJi')" :value="2" />
+          <el-option :label="t('crm.ui.doctor.doctor.quYuJi')" :value="3" />
+          <el-option :label="t('crm.ui.doctor.doctor.puTong')" :value="4" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -35,11 +35,11 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.doctor.doctor.lblabb748')" align="center" prop="name" min-width="120px" />
-      <el-table-column :label="t('crm.ui.doctor.doctor.lbl1137f4')" align="center" prop="customerName" min-width="160px" />
-      <el-table-column :label="t('crm.ui.doctor.doctor.lbl02345b')" align="center" prop="departmentName" min-width="120px" />
-      <el-table-column :label="t('crm.ui.doctor.doctor.lbl7e19da')" align="center" prop="title" min-width="120px" />
-      <el-table-column :label="t('crm.ui.doctor.doctor.lbl93b8a1')" align="center" prop="specialty" min-width="140px" />
+      <el-table-column :label="t('crm.ui.doctor.doctor.yiShiXingMing')" align="center" prop="name" min-width="120px" />
+      <el-table-column :label="t('crm.ui.doctor.doctor.suoShuKeHu')" align="center" prop="customerName" min-width="160px" />
+      <el-table-column :label="t('crm.ui.doctor.doctor.suoShuKeShi')" align="center" prop="departmentName" min-width="120px" />
+      <el-table-column :label="t('crm.ui.doctor.doctor.zhiCheng')" align="center" prop="title" min-width="120px" />
+      <el-table-column :label="t('crm.ui.doctor.doctor.zhuanYeFangXiang')" align="center" prop="specialty" min-width="140px" />
       <el-table-column :label="t('crm.ui.doctor.doctor.kOL')" align="center" prop="kolLevel" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.kolLevel === 1" type="danger">国家级</el-tag>
@@ -48,7 +48,7 @@
           <el-tag v-else type="info">普通</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.doctor.doctor.lblc911b2')" align="center" prop="trainingCertified" min-width="100px">
+      <el-table-column :label="t('crm.ui.doctor.doctor.peiXunRenZheng')" align="center" prop="trainingCertified" min-width="100px">
         <template #default="scope">
           <el-tag :type="scope.row.trainingCertified ? 'success' : 'info'">
             {{ scope.row.trainingCertified ? '已认证' : '未认证' }}

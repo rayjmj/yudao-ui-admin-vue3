@@ -1,16 +1,16 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('erp.ui.finance.banktransfer.list.lbldac67e')" prop="no">
-        <el-input v-model="queryParams.no" :placeholder="t('erp.ui.finance.banktransfer.list.lblf57ffc')" clearable @keyup.enter="handleQuery" class="!w-240px" />
+      <el-form-item :label="t('erp.ui.finance.banktransfer.list.bianHao')" prop="no">
+        <el-input v-model="queryParams.no" :placeholder="t('erp.ui.finance.banktransfer.list.qingShuRuBianHao')" clearable @keyup.enter="handleQuery" class="!w-240px" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-150px">
-          <el-option :label="t('erp.ui.finance.banktransfer.list.lbl9fd407')" :value="10" />
-          <el-option :label="t('erp.ui.finance.banktransfer.list.lbl57899b')" :value="20" />
-          <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbl79ef0b')" :value="30" />
-          <el-option :label="t('erp.ui.finance.banktransfer.list.lbl1a5d11')" :value="40" />
-          <el-option :label="t('erp.ui.finance.banktransfer.list.lbl8068bb')" :value="60" />
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.qingXuanZeZhuangTai')" clearable class="!w-150px">
+          <el-option :label="t('erp.ui.finance.banktransfer.list.daiTiJiao')" :value="10" />
+          <el-option :label="t('erp.ui.finance.banktransfer.list.yiTiJiao')" :value="20" />
+          <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.chuLiZhong')" :value="30" />
+          <el-option :label="t('erp.ui.finance.banktransfer.list.chengGong')" :value="40" />
+          <el-option :label="t('erp.ui.finance.banktransfer.list.shiBai')" :value="60" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -29,25 +29,25 @@
         <template #default="scope">
           <div style="padding: 10px 50px" v-if="scope.row.items && scope.row.items.length > 0">
             <el-table :data="scope.row.items" :stripe="true" size="small" table-layout="auto">
-              <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.lbld432c9')" prop="payeeAccountNo" min-width="180" />
-              <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.lbl7aeff3')" prop="payeeName" min-width="120" />
-              <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.lblee5301')" prop="payeeBankName" min-width="140" />
-              <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')" prop="amount" min-width="120" align="right">
+              <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.shouKuanZhangHao')" prop="payeeAccountNo" min-width="180" />
+              <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.shouKuanRen')" prop="payeeName" min-width="120" />
+              <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.shouKuanXing')" prop="payeeBankName" min-width="140" />
+              <el-table-column :label="t('erp.ui.finance.bankstatement.list.jinE')" prop="amount" min-width="120" align="right">
                 <template #default="{ row }">{{ row.amount?.toFixed(2) }}</template>
               </el-table-column>
-              <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc8f25a')" prop="purpose" min-width="140" />
+              <el-table-column :label="t('erp.ui.finance.bankstatement.list.yongTu')" prop="purpose" min-width="140" />
             </el-table>
           </div>
           <el-empty v-else description="暂无明细" :image-size="40" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.banktransfer.list.lbldac67e')" align="center" prop="no" min-width="140" />
-      <el-table-column :label="t('erp.ui.finance.banktransfer.list.lbl68a11b')" align="right" prop="totalAmount" min-width="120">
+      <el-table-column :label="t('erp.ui.finance.banktransfer.list.bianHao')" align="center" prop="no" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.banktransfer.list.zongJinE')" align="right" prop="totalAmount" min-width="120">
         <template #default="scope">
           <span style="font-weight: bold">{{ scope.row.totalAmount?.toFixed(2) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.banktransfer.list.lbl940fc0')" align="center" prop="totalCount" min-width="70" />
+      <el-table-column :label="t('erp.ui.finance.banktransfer.list.biShu')" align="center" prop="totalCount" min-width="70" />
       <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 10">待提交</el-tag>
@@ -57,10 +57,10 @@
           <el-tag v-else-if="scope.row.status === 60" type="danger">失败</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl2f0f70')" align="center" prop="bankSerialNo" min-width="160" />
-      <el-table-column :label="t('erp.ui.finance.banktransfer.list.lblfd6487')" align="center" prop="submitTime" :formatter="dateFormatter" min-width="180px" />
-      <el-table-column :label="t('crm.ui.sign.list.lbl8a2e2d')" align="center" prop="finishTime" :formatter="dateFormatter" min-width="180px" />
-      <el-table-column :label="t('erp.ui.finance.banktransfer.list.lbl68e755')" align="center" prop="failReason" min-width="140">
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.yinHangLiuShuiHao')" align="center" prop="bankSerialNo" min-width="160" />
+      <el-table-column :label="t('erp.ui.finance.banktransfer.list.tiJiaoShiJian')" align="center" prop="submitTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('crm.ui.sign.list.wanChengShiJian')" align="center" prop="finishTime" :formatter="dateFormatter" min-width="180px" />
+      <el-table-column :label="t('erp.ui.finance.banktransfer.list.shiBaiYuanYin')" align="center" prop="failReason" min-width="140">
         <template #default="scope">
           <span v-if="scope.row.failReason" style="color: #F56C6C">{{ scope.row.failReason }}</span>
         </template>
@@ -70,9 +70,9 @@
           <el-button link type="primary" @click="openForm('update', scope.row.id)"
             v-hasPermi="['erp:bank-transfer:update']" v-if="scope.row.status === 10">{{ t('common.edit') }}</el-button>
           <el-button link type="success" @click="handleSubmit(scope.row.id)"
-            v-hasPermi="['erp:bank-transfer:submit']" v-if="scope.row.status === 10">{{ t('erp.ui.finance.banktransfer.list.lblc97ae2') }}</el-button>
+            v-hasPermi="['erp:bank-transfer:submit']" v-if="scope.row.status === 10">{{ t('erp.ui.finance.banktransfer.list.tiJiao') }}</el-button>
           <el-button link type="warning" @click="handleRefresh(scope.row.id)"
-            v-if="scope.row.status === 20 || scope.row.status === 30">{{ t('erp.ui.finance.banktransfer.list.lblf07a2c') }}</el-button>
+            v-if="scope.row.status === 20 || scope.row.status === 30">{{ t('erp.ui.finance.banktransfer.list.shuaXinZhuangTai') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)"
             v-hasPermi="['erp:bank-transfer:delete']" v-if="scope.row.status === 10">{{ t('common.delete') }}</el-button>
         </template>

@@ -24,7 +24,7 @@
       </div>
     </template>
     <el-tabs type="border-card" v-model="activeTabName">
-      <el-tab-pane :label="t('pageLabels.p560165a6d7')" name="user">
+      <el-tab-pane :label="t('bpm.u.quanXian')" name="user">
         <el-text
           v-if="
             (!startUserIds || startUserIds.length === 0) &&
@@ -66,7 +66,7 @@
           </el-text>
         </div>
       </el-tab-pane>
-      <el-tab-pane :label="t('pageLabels.p4535cb0d3e')" name="fields" v-if="formType === 10">
+      <el-tab-pane :label="t('bpm.u.biaoDanZiDuanQuanXian')" name="fields" v-if="formType === 10">
         <div class="field-setting-pane">
           <div class="field-setting-desc">字段权限</div>
           <div class="field-permit-title">
@@ -122,8 +122,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
-        <el-button @click="closeDrawer">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('bpm.common.ok') }}</el-button>
+        <el-button @click="closeDrawer">{{ t('bpm.common.cancel') }}</el-button>
       </div>
     </template>
   </el-drawer>

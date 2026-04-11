@@ -7,10 +7,10 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('pageLabels.p364bd1bf05')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.p010c15854e')" />
+      <el-form-item :label="t('infra.pgForm.name')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('infra.pgForm.namePlaceholder')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pfe8aa4ef93')" prop="sex">
+      <el-form-item :label="t('infra.pgForm.gender')" prop="sex">
         <el-radio-group v-model="formData.sex">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_USER_SEX)"
@@ -21,24 +21,24 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p6165c1272b')" prop="birthday">
+      <el-form-item :label="t('infra.u.chuShengNian')" prop="birthday">
         <el-date-picker
           v-model="formData.birthday"
           type="date"
           value-format="x"
-          :placeholder="t('pageLabels.p6e0279597a')"
+          :placeholder="t('infra.u.xuanZeChuShengNian')"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p5ea2e0cde2')" prop="description">
+      <el-form-item :label="t('infra.pgForm.introduction')" prop="description">
         <Editor v-model="formData.description" height="150px" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p4ceeeb31a5')" prop="avatar">
+      <el-form-item :label="t('infra.u.touXiang')" prop="avatar">
         <UploadImg v-model="formData.avatar" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('infra.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('infra.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

@@ -9,29 +9,29 @@
     :disabled="disabled"
   >
     <el-table :data="formData" show-summary :summary-method="getSummaries" class="-mt-10px" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" align="center" min-width="60" />
-      <el-table-column :label="t('erp.ui.finance.receipt.components.financeReceiptItem.lbl3f142d')" min-width="200">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" type="index" align="center" min-width="60" />
+      <el-table-column :label="t('erp.ui.finance.receipt.components.financeReceiptItem.xiaoShouDanJuBianHao')" min-width="200">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.bizNo" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.lbl43584d')" prop="totalPrice" fixed="right" min-width="100">
+      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.yingFuJinE')" prop="totalPrice" fixed="right" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.lbl161fa6')" prop="receiptedPrice" fixed="right" min-width="100">
+      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.yiFuJinE')" prop="receiptedPrice" fixed="right" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.receiptedPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.receipt.components.financeReceiptItem.lblf70a75')" prop="receiptPrice" fixed="right" min-width="115">
+      <el-table-column :label="t('erp.ui.finance.receipt.components.financeReceiptItem.benCiShouKuan')" prop="receiptPrice" fixed="right" min-width="115">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.receiptPrice`" class="mb-0px!">
             <el-input-number
@@ -43,10 +43,10 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" min-width="150">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.remark`" class="mb-0px!">
-            <el-input v-model="row.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+            <el-input v-model="row.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -58,8 +58,8 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleOpenSaleOut" round>{{ t('erp.ui.finance.receipt.components.financeReceiptItem.lblbe99d8') }}</el-button>
-    <el-button @click="handleOpenSaleReturn" round>{{ t('erp.ui.finance.receipt.components.financeReceiptItem.lbldb020c') }}</el-button>
+    <el-button @click="handleOpenSaleOut" round>{{ t('erp.ui.finance.receipt.components.financeReceiptItem.tianJiaXiaoShouChuKuDan') }}</el-button>
+    <el-button @click="handleOpenSaleReturn" round>{{ t('erp.ui.finance.receipt.components.financeReceiptItem.tianJiaXiaoShouTuiHuoDan') }}</el-button>
   </el-row>
 
   <!-- 可收款的【销售出库单】列表 -->

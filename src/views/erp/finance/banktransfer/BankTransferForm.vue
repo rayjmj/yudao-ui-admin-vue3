@@ -3,41 +3,41 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row>
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.lblf7efb3')" prop="channelId">
-            <el-select v-model="formData.channelId" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.lbl1c4814')" class="!w-full">
+          <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.yinHangQuDao')" prop="channelId">
+            <el-select v-model="formData.channelId" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.qingXuanZeYinHangQuDao')" class="!w-full">
               <el-option v-for="item in channelList" :key="item.id" :label="item.bankName" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.banktransfer.bankTransfer.lbl67df43')" prop="bankAccountId">
-            <el-select v-model="formData.bankAccountId" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.lblbd6373')" class="!w-full">
+          <el-form-item :label="t('erp.ui.finance.banktransfer.bankTransfer.fuKuanZhangHu')" prop="bankAccountId">
+            <el-select v-model="formData.bankAccountId" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.qingXuanZeFuKuanZhangHu')" class="!w-full">
               <el-option v-for="item in accountList" :key="item.id" :label="`${item.bankAccountName} (${item.bankAccountNo})`" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.banktransfer.bankTransfer.lblaa14a2')">
-        <el-button type="primary" size="small" @click="addItem">{{ t('erp.ui.finance.banktransfer.bankTransfer.lbl6c2544') }}</el-button>
+      <el-form-item :label="t('erp.ui.finance.banktransfer.bankTransfer.zhuanZhangMingXi')">
+        <el-button type="primary" size="small" @click="addItem">{{ t('erp.ui.finance.banktransfer.bankTransfer.tianJiaShouKuanFang') }}</el-button>
       </el-form-item>
       <el-table :data="formData.items" :stripe="true" style="margin-bottom: 10px" table-layout="auto">
-        <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.lbld432c9')" min-width="150">
-          <template #default="{ row }"><el-input v-model="row.payeeAccountNo" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.lbld432c9')" /></template>
+        <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.shouKuanZhangHao')" min-width="150">
+          <template #default="{ row }"><el-input v-model="row.payeeAccountNo" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.shouKuanZhangHao')" /></template>
         </el-table-column>
-        <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.lbl7aeff3')" min-width="120">
-          <template #default="{ row }"><el-input v-model="row.payeeName" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.lbl7aeff3')" /></template>
+        <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.shouKuanRen')" min-width="120">
+          <template #default="{ row }"><el-input v-model="row.payeeName" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.shouKuanRen')" /></template>
         </el-table-column>
-        <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.lblee5301')" min-width="120">
-          <template #default="{ row }"><el-input v-model="row.payeeBankName" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.lblee5301')" /></template>
+        <el-table-column :label="t('erp.ui.finance.banktransfer.bankTransfer.shouKuanXing')" min-width="120">
+          <template #default="{ row }"><el-input v-model="row.payeeBankName" :placeholder="t('erp.ui.finance.banktransfer.bankTransfer.shouKuanXing')" /></template>
         </el-table-column>
-        <el-table-column :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')" min-width="130">
+        <el-table-column :label="t('erp.ui.finance.bankstatement.list.jinE')" min-width="130">
           <template #default="{ row }"><el-input-number v-model="row.amount" :precision="2" :min="0" :controls="false" /></template>
         </el-table-column>
-        <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc8f25a')" min-width="120">
-          <template #default="{ row }"><el-input v-model="row.purpose" :placeholder="t('erp.ui.finance.bankstatement.list.lblc8f25a')" /></template>
+        <el-table-column :label="t('erp.ui.finance.bankstatement.list.yongTu')" min-width="120">
+          <template #default="{ row }"><el-input v-model="row.purpose" :placeholder="t('erp.ui.finance.bankstatement.list.yongTu')" /></template>
         </el-table-column>
         <el-table-column :label="t('common.operate')" min-width="80" align="center">
           <template #default="{ $index }"><el-button link type="danger" @click="removeItem($index)">{{ t('common.delete') }}</el-button></template>

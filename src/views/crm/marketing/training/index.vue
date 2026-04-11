@@ -2,15 +2,15 @@
   <div class="min-h-0">
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.marketing.training.training.lbld07382')" prop="name">
-        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.incentive.rebatePolicy.list.lbl16e170')" clearable class="!w-240px" />
+      <el-form-item :label="t('crm.ui.marketing.training.training.peiXunMingCheng')" prop="name">
+        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.incentive.rebatePolicy.list.qingShuRu')" clearable class="!w-240px" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.marketing.training.training.lbl18f123')" prop="trainingType">
+      <el-form-item :label="t('crm.ui.marketing.training.training.peiXunLeiXing')" prop="trainingType">
         <el-select v-model="queryParams.trainingType" :placeholder="t('common.selectText')" clearable class="!w-240px">
           <el-option :label="t('crm.ui.marketing.training.training.oK')" :value="1" />
           <el-option :label="t('crm.ui.marketing.training.training.rGP')" :value="2" />
-          <el-option :label="t('crm.ui.marketing.training.training.lbl9ef3e4')" :value="3" />
-          <el-option :label="t('crm.ui.marketing.training.training.lbledf94a')" :value="4" />
+          <el-option :label="t('crm.ui.marketing.training.training.huLiZhiDao')" :value="3" />
+          <el-option :label="t('crm.ui.marketing.training.training.qiTa')" :value="4" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -24,8 +24,8 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.marketing.training.training.lbld07382')" align="center" prop="name" min-width="150" />
-      <el-table-column :label="t('crm.ui.marketing.training.training.lbl18f123')" align="center" prop="trainingType" min-width="120">
+      <el-table-column :label="t('crm.ui.marketing.training.training.peiXunMingCheng')" align="center" prop="name" min-width="150" />
+      <el-table-column :label="t('crm.ui.marketing.training.training.peiXunLeiXing')" align="center" prop="trainingType" min-width="120">
         <template #default="{ row }">
           <el-tag v-if="row.trainingType === 1">OK镜验配</el-tag>
           <el-tag v-else-if="row.trainingType === 2" type="success">RGP验配</el-tag>
@@ -33,15 +33,15 @@
           <el-tag v-else type="info">其他</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.marketing.training.list.lbl33cdad')" align="center" min-width="180">
+      <el-table-column :label="t('crm.ui.marketing.training.list.peiXunShiJian')" align="center" min-width="180">
         <template #default="{ row }">
           {{ row.startTime ? formatDate(row.startTime, 'YYYY-MM-DD') : '' }}
           ~
           {{ row.endTime ? formatDate(row.endTime, 'YYYY-MM-DD') : '' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbla3f4e5')" align="center" prop="location" min-width="120" />
-      <el-table-column :label="t('crm.ui.marketing.training.training.lbl02d392')" align="right" prop="budgetAmount" min-width="130">
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.diDian')" align="center" prop="location" min-width="120" />
+      <el-table-column :label="t('crm.ui.marketing.training.training.peiXunFeiYong')" align="right" prop="budgetAmount" min-width="130">
         <template #default="{ row }">{{ row.budgetAmount?.toFixed(2) }}</template>
       </el-table-column>
       <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180" />

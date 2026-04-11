@@ -120,7 +120,7 @@
             <el-input v-model="row.defaultValue" size="small" :placeholder="t('dataease.sync.variableDefaultValuePlaceholder')" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('table.action')" width="80" align="center">
+        <el-table-column :label="t('dataease.table.operation')" width="80" align="center">
           <template #default="{ $index }">
             <el-button link type="danger" size="small" @click="sysVarList.splice($index, 1)">
               {{ t('action.del') }}

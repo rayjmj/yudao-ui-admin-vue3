@@ -8,17 +8,17 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('pageLabels.pe28d76530c')" prop="name">
+      <el-form-item :label="t('ai.u.toolName')" prop="name">
         <el-input
           v-model="queryParams.name"
-          :placeholder="t('pageLabels.pec6619b842')"
+          :placeholder="t('ai.u.enterToolName')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('pageLabels.pdba277df58')" clearable class="!w-240px">
+      <el-form-item :label="t('ai.pgForm.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('ai.pgForm.statusPlaceholder')" clearable class="!w-240px">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="dict.value"
@@ -27,22 +27,22 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
+      <el-form-item :label="t('ai.table.createTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-:placeholder="t('pageLabels.p1f29196891')"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('ai.common.startDatePlaceholder')"
+          end-:placeholder="t('ai.common.endDatePlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-220px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('ai.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('ai.common.reset') }}</el-button>
         <el-button type="primary" plain @click="openForm('create')" v-hasPermi="['ai:tool:create']">
-          <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p2cd9e6ce81') }}
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('ai.actions.add') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -51,22 +51,22 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('pageLabels.pb0e741adfe')" align="center" prop="id" />
-      <el-table-column :label="t('pageLabels.pe28d76530c')" align="center" prop="name" />
-      <el-table-column :label="t('pageLabels.p29e05a9bed')" align="center" prop="description" />
-      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" prop="status">
+      <el-table-column :label="t('ai.u.toolId')" align="center" prop="id" />
+      <el-table-column :label="t('ai.u.toolName')" align="center" prop="name" />
+      <el-table-column :label="t('ai.u.toolDescription')" align="center" prop="description" />
+      <el-table-column :label="t('ai.pgForm.status')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('ai.table.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" min-width="120px">
+      <el-table-column :label="t('ai.table.operation')" align="center" min-width="120px">
         <template #default="scope">
           <el-button
             link
@@ -74,7 +74,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['ai:tool:update']"
           >
-            {{ t('pageLabels.pa7f814c0a4') }}
+            {{ t('ai.table.edit') }}
           </el-button>
           <el-button
             link
@@ -82,7 +82,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['ai:tool:delete']"
           >
-            {{ t('pageLabels.p3755f56f2f') }}
+            {{ t('ai.table.delete') }}
           </el-button>
         </template>
       </el-table-column>

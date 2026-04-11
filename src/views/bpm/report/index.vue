@@ -8,8 +8,8 @@
       :inline="true"
       label-width="80px"
     >
-      <el-form-item :label="t('pageLabels.p4f9ae590cc')" prop="templateId">
-        <el-select v-model="queryParams.templateId" :placeholder="t('pageLabels.p778fc8f994')" clearable class="!w-180px">
+      <el-form-item :label="t('bpm.u.muBanLeiXing')" prop="templateId">
+        <el-select v-model="queryParams.templateId" :placeholder="t('bpm.u.quanBu')" clearable class="!w-180px">
           <el-option
             v-for="item in templateOptions"
             :key="item.id"
@@ -18,28 +18,28 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p3c75f3646a')" prop="userId">
+      <el-form-item :label="t('bpm.u.tiJiaoRen')" prop="userId">
         <el-input
           v-model="queryParams.userId"
-          :placeholder="t('pageLabels.pe2d485fd48')"
+          :placeholder="t('bpm.u.qingShuRuYongHuId')"
           clearable
           class="!w-160px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p5a65077544')" prop="reportDateStart">
+      <el-form-item :label="t('bpm.u.huiBaoRiQi')" prop="reportDateStart">
         <el-date-picker
           v-model="dateRange"
           type="daterange"
           range-separator="至"
-          start-:placeholder="t('pageLabels.p1f29196891')"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('bpm.common.startDatePlaceholder')"
+          end-:placeholder="t('bpm.common.endDatePlaceholder')"
           value-format="YYYY-MM-DD"
           class="!w-280px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />{{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('bpm.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />{{ t('bpm.common.reset') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -47,26 +47,26 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" width="80" />
-      <el-table-column :label="t('pageLabels.p748d7dc7e3')" align="left" prop="title" min-width="200" />
-      <el-table-column :label="t('pageLabels.p06d0f38dd2')" align="center" width="120">
+      <el-table-column :label="t('bpm.table.id')" align="center" prop="id" width="80" />
+      <el-table-column :label="t('bpm.u.biaoTi')" align="left" prop="title" min-width="200" />
+      <el-table-column :label="t('bpm.u.muBan')" align="center" width="120">
         <template #default="{ row }">
           <el-tag size="small">{{ row.templateName || '-' }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p3c75f3646a')" align="center" width="120">
+      <el-table-column :label="t('bpm.u.tiJiaoRen')" align="center" width="120">
         <template #default="{ row }">
           {{ row.userNickname || row.userId }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p5a65077544')" align="center" prop="reportDate" width="120" />
-      <el-table-column :label="t('pageLabels.pe8dd46246c')" align="center" width="100">
+      <el-table-column :label="t('bpm.u.huiBaoRiQi')" align="center" prop="reportDate" width="120" />
+      <el-table-column :label="t('bpm.u.yiDuZongShu')" align="center" width="100">
         <template #default="{ row }">
           {{ row.readCount || 0 }}/{{ (row.receivers && row.receivers.length) || '-' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.pcf51056243')" align="center" prop="commentCount" width="80" />
-      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" width="80">
+      <el-table-column :label="t('bpm.u.pingLun')" align="center" prop="commentCount" width="80" />
+      <el-table-column :label="t('bpm.pgForm.status')" align="center" width="80">
         <template #default="{ row }">
           <el-tag :type="row.status === 0 ? 'warning' : 'success'" size="small">
             {{ row.status === 0 ? '草稿' : '已提交' }}
@@ -74,20 +74,20 @@
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('bpm.table.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" width="100" fixed="right">
+      <el-table-column :label="t('bpm.table.operation')" align="center" width="100" fixed="right">
         <template #default="scope">
           <el-button
             link
             type="primary"
             @click="handleDetail(scope.row.id)"
           >
-            {{ t('pageLabels.pf7acefd2d4') }}
+            {{ t('bpm.u.chaKan') }}
           </el-button>
         </template>
       </el-table-column>

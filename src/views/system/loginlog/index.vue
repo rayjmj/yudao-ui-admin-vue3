@@ -8,31 +8,31 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('pageLabels.pa311ed747b')" prop="username">
+      <el-form-item :label="t('system.u.yongHuMingCheng')" prop="username">
         <el-input
           v-model="queryParams.username"
-          :placeholder="t('pageLabels.p15762992aa')"
+          :placeholder="t('system.u.qingShuRuYongHuMingCheng')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p84dd1c57c7')" prop="userIp">
+      <el-form-item :label="t('system.u.dengLuDiZhi')" prop="userIp">
         <el-input
           v-model="queryParams.userIp"
-          :placeholder="t('pageLabels.pf21e6957c5')"
+          :placeholder="t('system.u.qingShuRuDengLuDiZhi')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p3e890a227d')" prop="createTime">
+      <el-form-item :label="t('system.u.dengLuRiQi')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-:placeholder="t('pageLabels.p1f29196891')"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('system.common.startDatePlaceholder')"
+          end-:placeholder="t('system.common.endDatePlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
@@ -47,7 +47,7 @@
           :loading="exportLoading"
           v-hasPermi="['system:login-log:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> {{ t('pageLabels.p188896795f') }}
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('system.actions.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -56,28 +56,28 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column :label="t('pageLabels.p8cac83c83b')" align="center" prop="id" />
-      <el-table-column :label="t('pageLabels.p19e41f1bea')" align="center" prop="logType">
+      <el-table-column :label="t('system.u.riZhiBianHao')" align="center" prop="id" />
+      <el-table-column :label="t('system.u.caoZuoLeiXing')" align="center" prop="logType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_LOGIN_TYPE" :value="scope.row.logType" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.pa311ed747b')" align="center" prop="username" width="180" />
-      <el-table-column :label="t('pageLabels.p84dd1c57c7')" align="center" prop="userIp" width="180" />
-      <el-table-column :label="t('pageLabels.p88d650dd4f')" align="center" prop="userAgent" />
-      <el-table-column :label="t('pageLabels.p5ba4da1753')" align="center" prop="result">
+      <el-table-column :label="t('system.u.yongHuMingCheng')" align="center" prop="username" width="180" />
+      <el-table-column :label="t('system.u.dengLuDiZhi')" align="center" prop="userIp" width="180" />
+      <el-table-column :label="t('system.u.liuLanQi')" align="center" prop="userAgent" />
+      <el-table-column :label="t('system.u.dengLuJieGuo')" align="center" prop="result">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_LOGIN_RESULT" :value="scope.row.result" />
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p3e890a227d')"
+        :label="t('system.u.dengLuRiQi')"
         align="center"
         prop="createTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
+      <el-table-column :label="t('system.table.operation')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -85,7 +85,7 @@
             @click="openDetail(scope.row)"
             v-hasPermi="['system:login-log:query']"
           >
-            {{ t('pageLabels.p4f55ee1e68') }}
+            {{ t('system.table.detail') }}
           </el-button>
         </template>
       </el-table-column>

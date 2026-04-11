@@ -5,21 +5,21 @@
       {{ t('common.edit') }}
     </el-button>
     <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transferContract">
-      {{ t('crm.ui.business.detail.list.lblae11b9') }}
+      {{ t('crm.ui.business.detail.list.zhuanYi') }}
     </el-button>
   </ContractDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl16f529')">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.genJinJiLu')">
         <FollowUpList :biz-id="contract.id" :biz-type="BizTypeEnum.CRM_CONTRACT" />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.clue.detail.list.lblf813d5')">
+      <el-tab-pane :label="t('crm.ui.clue.detail.list.jiBenXinXi')">
         <ContractDetailsInfo :contract="contract" />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl8552a9')">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.chanPin')">
         <ContractProductList :contract="contract" />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.contract.detail.list.lbl7f3dfa')">
+      <el-tab-pane :label="t('crm.ui.contract.detail.list.huiKuan')">
         <ReceivablePlanList
           :contract-id="contract.id!"
           :customer-id="contract.customerId"
@@ -31,7 +31,7 @@
           :customer-id="contract.customerId"
         />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl251fdd')">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.tuanDuiChengYuan')">
         <PermissionList
           ref="permissionListRef"
           :biz-id="contract.id!"
@@ -40,7 +40,7 @@
           @quit-team="close"
         />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl877cd2')">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.caoZuoRiZhi')">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
     </el-tabs>

@@ -1,15 +1,15 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl0286d1')" prop="name">
-        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.marketing.academicEvent.academicEvent.lbl22e909')" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.marketing.academicEvent.academicEvent.huoDongMingCheng')" prop="name">
+        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.marketing.academicEvent.academicEvent.qingShuRuHuoDongMingCheng')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.marketing.academicEvent.list.lbl1e9cff')" :value="0" />
-          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl72e48e')" :value="1" />
-          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl1328c8')" :value="2" />
-          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.lbldc95ee')" :value="3" />
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.qingXuanZeZhuangTai')" clearable class="!w-240px">
+          <el-option :label="t('crm.ui.marketing.academicEvent.list.daiQiDong')" :value="0" />
+          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.jinXingZhong')" :value="1" />
+          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.yiJieShu')" :value="2" />
+          <el-option :label="t('crm.ui.marketing.academicEvent.academicEvent.yiQuXiao')" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -23,8 +23,8 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl0286d1')" align="center" prop="name" min-width="160px" />
-      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl7b74e3')" align="center" prop="eventType" min-width="120px">
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.huoDongMingCheng')" align="center" prop="name" min-width="160px" />
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.huoDongLeiXing')" align="center" prop="eventType" min-width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.eventType === 1">全国年会</el-tag>
           <el-tag v-else-if="scope.row.eventType === 2" type="success">区域沙龙</el-tag>
@@ -41,18 +41,18 @@
           <el-tag v-else-if="scope.row.status === 3" type="danger">已取消</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.marketing.academicEvent.list.lbl8f93d6')" align="center" min-width="340px">
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.list.kaiShiShiJianJieShuShiJian')" align="center" min-width="340px">
         <template #default="scope">
           <span>{{ formatDate(scope.row.startTime) }} ~ {{ formatDate(scope.row.endTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbla3f4e5')" align="center" prop="location" min-width="140px" />
-      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lblf5f74c')" align="right" prop="budgetAmount" min-width="120px">
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.diDian')" align="center" prop="location" min-width="140px" />
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.yuSuanJinE')" align="right" prop="budgetAmount" min-width="120px">
         <template #default="scope">
           {{ scope.row.budgetAmount != null ? scope.row.budgetAmount.toFixed(2) : '' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl0a1c0f')" align="right" prop="actualCost" min-width="120px">
+      <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.shiJiFeiYong')" align="right" prop="actualCost" min-width="120px">
         <template #default="scope">
           {{ scope.row.actualCost != null ? scope.row.actualCost.toFixed(2) : '' }}
         </template>

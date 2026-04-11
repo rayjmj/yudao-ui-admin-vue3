@@ -58,7 +58,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy == CandidateStrategy.ROLE"
-              :label="t('pageLabels.pf0b09386c7')"
+              :label="t('bpm.u.zhiDingJueSe')"
               prop="roleIds"
             >
               <el-select
@@ -82,7 +82,7 @@
                 configForm.candidateStrategy == CandidateStrategy.DEPT_LEADER ||
                 configForm.candidateStrategy == CandidateStrategy.MULTI_LEVEL_DEPT_LEADER
               "
-              :label="t('pageLabels.pf14ac805e8')"
+              :label="t('bpm.u.zhiDingBuMen')"
               prop="deptIds"
               span="24"
             >
@@ -91,7 +91,7 @@
                 v-model="configForm.deptIds"
                 :data="deptTreeOptions"
                 :props="defaultProps"
-                :empty-text="t('pageLabels.p29a4e57bef')"
+                :empty-text="t('bpm.u.jiaZaiZhongQingShaoHouV2')"
                 multiple
                 node-key="id"
                 :check-strictly="true"
@@ -101,7 +101,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy == CandidateStrategy.POST"
-              :label="t('pageLabels.p5e4b64cd92')"
+              :label="t('bpm.u.zhiDingGangWei')"
               prop="postIds"
               span="24"
             >
@@ -122,7 +122,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy == CandidateStrategy.USER"
-              :label="t('pageLabels.p100f9964a1')"
+              :label="t('bpm.u.zhiDingYongHu')"
               prop="userIds"
               span="24"
             >
@@ -143,7 +143,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.USER_GROUP"
-              :label="t('pageLabels.p1ac78c1103')"
+              :label="t('bpm.u.zhiDingYongHuZu')"
               prop="userGroups"
             >
               <el-select
@@ -163,7 +163,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.FORM_USER"
-              :label="t('pageLabels.p805bd925ee')"
+              :label="t('bpm.u.biaoDanNeiYongHuZiDuan')"
               prop="formUser"
             >
               <el-select filterable v-model="configForm.formUser" clearable style="width: 100%">
@@ -178,7 +178,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.FORM_DEPT_LEADER"
-              :label="t('pageLabels.p591a69a9e0')"
+              :label="t('bpm.u.biaoDanNeiBuMenZiDuan')"
               prop="formDept"
             >
               <el-select filterable v-model="configForm.formDept" clearable style="width: 100%">
@@ -214,7 +214,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.EXPRESSION"
-              :label="t('pageLabels.pb86130cee1')"
+              :label="t('bpm.u.liuChengBiaoDaShi')"
               prop="expression"
             >
               <el-input
@@ -266,7 +266,7 @@
               </el-form-item>
               <el-form-item
                 v-if="configForm.rejectHandlerType == RejectHandlerType.RETURN_USER_TASK"
-                :label="t('pageLabels.p3403e72d3c')"
+                :label="t('bpm.u.boHuiJieDian')"
                 prop="returnNodeId"
               >
                 <el-select
@@ -287,7 +287,7 @@
 
             <div v-if="currentNode.type === NodeType.USER_TASK_NODE">
               <el-divider content-position="left">审批人超时未处理时</el-divider>
-              <el-form-item :label="t('pageLabels.pcd07afd26a')" prop="timeoutHandlerEnable">
+              <el-form-item :label="t('bpm.u.qiYongKaiGuan')" prop="timeoutHandlerEnable">
                 <el-switch
                   v-model="configForm.timeoutHandlerEnable"
                   active-text="开启"
@@ -296,7 +296,7 @@
                 />
               </el-form-item>
               <el-form-item
-                :label="t('pageLabels.paaca0c840c')"
+                :label="t('bpm.u.zhiXingDongZuo')"
                 prop="timeoutHandlerType"
                 v-if="configForm.timeoutHandlerEnable"
               >
@@ -312,7 +312,7 @@
                   />
                 </el-radio-group>
               </el-form-item>
-              <el-form-item :label="t('pageLabels.pca158a5383')" v-if="configForm.timeoutHandlerEnable">
+              <el-form-item :label="t('bpm.u.chaoShiShiJianSheZhi')" v-if="configForm.timeoutHandlerEnable">
                 <span class="mr-2">当超过</span>
                 <el-form-item prop="timeDuration">
                   <el-input-number
@@ -340,7 +340,7 @@
                 未处理
               </el-form-item>
               <el-form-item
-                :label="t('pageLabels.p0b86a0fed8')"
+                :label="t('bpm.u.zuiDaTiXingCiShu')"
                 prop="maxRemindCount"
                 v-if="configForm.timeoutHandlerEnable && configForm.timeoutHandlerType === 1"
               >
@@ -360,7 +360,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.assignEmptyHandlerType == AssignEmptyHandlerType.ASSIGN_USER"
-              :label="t('pageLabels.p100f9964a1')"
+              :label="t('bpm.u.zhiDingYongHu')"
               prop="assignEmptyHandlerUserIds"
               span="24"
             >
@@ -420,7 +420,7 @@
         </div>
       </el-tab-pane>
       <el-tab-pane
-        :label="t('pageLabels.p6148ae966a')"
+        :label="t('bpm.u.caoZuoAnNiuSheZhi')"
         v-if="currentNode.type === NodeType.USER_TASK_NODE"
         name="buttons"
       >
@@ -453,7 +453,7 @@
           </div>
         </div>
       </el-tab-pane>
-      <el-tab-pane :label="t('pageLabels.p4535cb0d3e')" name="fields" v-if="formType === 10">
+      <el-tab-pane :label="t('bpm.u.biaoDanZiDuanQuanXian')" name="fields" v-if="formType === 10">
         <div class="field-setting-pane">
           <div class="field-setting-desc">字段权限</div>
           <div class="field-permit-title">
@@ -505,7 +505,7 @@
           </div>
         </div>
       </el-tab-pane>
-      <el-tab-pane :label="t('pageLabels.p5a16c0f488')" name="listener">
+      <el-tab-pane :label="t('bpm.u.jianTingQi')" name="listener">
         <UserTaskListener
           ref="userTaskListenerRef"
           v-model="configForm"
@@ -516,8 +516,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
-        <el-button @click="closeDrawer">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('bpm.common.ok') }}</el-button>
+        <el-button @click="closeDrawer">{{ t('bpm.common.cancel') }}</el-button>
       </div>
     </template>
   </el-drawer>

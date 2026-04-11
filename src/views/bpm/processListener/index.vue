@@ -8,17 +8,17 @@
       :inline="true"
       label-width="85px"
     >
-      <el-form-item :label="t('pageLabels.p364bd1bf05')" prop="name">
+      <el-form-item :label="t('bpm.pgForm.name')" prop="name">
         <el-input
           v-model="queryParams.name"
-          :placeholder="t('pageLabels.p010c15854e')"
+          :placeholder="t('bpm.pgForm.namePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pe4e46c7235')" prop="type">
-        <el-select v-model="queryParams.type" :placeholder="t('pageLabels.p97f47b7801')" clearable class="!w-240px">
+      <el-form-item :label="t('bpm.pgForm.type')" prop="type">
+        <el-select v-model="queryParams.type" :placeholder="t('bpm.u.qingXuanZeLeiXing')" clearable class="!w-240px">
           <el-option
             v-for="dict in getStrDictOptions(DICT_TYPE.BPM_PROCESS_LISTENER_TYPE)"
             :key="dict.value"
@@ -28,15 +28,15 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('bpm.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('bpm.common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['bpm:process-listener:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p2cd9e6ce81') }}
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('bpm.actions.add') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -45,20 +45,20 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" />
-      <el-table-column :label="t('pageLabels.p364bd1bf05')" align="center" prop="name" />
-      <el-table-column :label="t('pageLabels.pe4e46c7235')" align="center" prop="type">
+      <el-table-column :label="t('bpm.table.id')" align="center" prop="id" />
+      <el-table-column :label="t('bpm.pgForm.name')" align="center" prop="name" />
+      <el-table-column :label="t('bpm.pgForm.type')" align="center" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.BPM_PROCESS_LISTENER_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" prop="status">
+      <el-table-column :label="t('bpm.pgForm.status')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p550e328062')" align="center" prop="event" />
-      <el-table-column :label="t('pageLabels.p5d6dd20210')" align="center" prop="valueType">
+      <el-table-column :label="t('bpm.u.shiJian')" align="center" prop="event" />
+      <el-table-column :label="t('bpm.u.zhiLeiXing')" align="center" prop="valueType">
         <template #default="scope">
           <dict-tag
             :type="DICT_TYPE.BPM_PROCESS_LISTENER_VALUE_TYPE"
@@ -66,15 +66,15 @@
           />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p321b955840')" align="center" prop="value" />
+      <el-table-column :label="t('bpm.u.zhi')" align="center" prop="value" />
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('bpm.table.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
+      <el-table-column :label="t('bpm.table.operation')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -82,7 +82,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['bpm:process-listener:update']"
           >
-            {{ t('pageLabels.pa7f814c0a4') }}
+            {{ t('bpm.table.edit') }}
           </el-button>
           <el-button
             link
@@ -90,7 +90,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['bpm:process-listener:delete']"
           >
-            {{ t('pageLabels.p3755f56f2f') }}
+            {{ t('bpm.table.delete') }}
           </el-button>
         </template>
       </el-table-column>

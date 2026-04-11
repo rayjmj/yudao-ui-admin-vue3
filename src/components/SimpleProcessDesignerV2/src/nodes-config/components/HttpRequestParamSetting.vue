@@ -1,5 +1,5 @@
 <template>
-  <el-form-item label-position="top" :label="t('pageLabels.p7cabf2e2bd')">
+  <el-form-item label-position="top" :label="t('bpm.u.qingQiuTou')">
     <div class="flex pb-4" v-for="(item, index) in props.header" :key="index">
       <div class="mr-2">
         <el-form-item
@@ -68,10 +68,10 @@
       </div>
     </div>
     <el-button type="primary" text @click="addHttpRequestParam(props.header)">
-      <Icon icon="ep:plus" class="mr-5px" />{{ t('pageLabels.p1853048489') }}
+      <Icon icon="ep:plus" class="mr-5px" />{{ t('bpm.u.tianJiaYiHang') }}
     </el-button>
   </el-form-item>
-  <el-form-item label-position="top" :label="t('pageLabels.pa526db39fb')">
+  <el-form-item label-position="top" :label="t('bpm.u.qingQiuTi')">
     <div class="flex pb-4" v-for="(item, index) in props.body" :key="index">
       <div class="mr-2">
         <el-form-item
@@ -140,7 +140,7 @@
       </div>
     </div>
     <el-button type="primary" text @click="addHttpRequestParam(props.body)">
-      <Icon icon="ep:plus" class="mr-5px" />{{ t('pageLabels.p1853048489') }}
+      <Icon icon="ep:plus" class="mr-5px" />{{ t('bpm.u.tianJiaYiHang') }}
     </el-button>
   </el-form-item>
 </template>

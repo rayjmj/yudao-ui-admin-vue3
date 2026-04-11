@@ -1,7 +1,7 @@
 <template>
-  <el-input v-model="appLink" :placeholder="t('pageLabels.pec45761a3a')">
+  <el-input v-model="appLink" :placeholder="t('shared.u.shuRuHuoXuanZeLianJie')">
     <template #append>
-      <el-button @click="handleOpenDialog">{{ t('pageLabels.p70b208202c') }}</el-button>
+      <el-button @click="handleOpenDialog">{{ t('shared.u.xuanZe') }}</el-button>
     </template>
   </el-input>
   <AppLinkSelectDialog ref="dialogRef" @change="handleLinkSelected" />

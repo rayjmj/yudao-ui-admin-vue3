@@ -1,7 +1,7 @@
 <template>
   <el-row :gutter="20">
     <el-col :span="16">
-      <ContentWrap :title="t('pageLabels.p0822b2ec02')">
+      <ContentWrap :title="t('bpm.u.shenQingXinXi')">
         <el-form
           ref="formRef"
           v-loading="formLoading"
@@ -9,8 +9,8 @@
           :rules="formRules"
           label-width="80px"
         >
-          <el-form-item :label="t('pageLabels.p1509ea5aa3')" prop="type">
-            <el-select v-model="formData.type" clearable :placeholder="t('pageLabels.p770d5b5dd0')">
+          <el-form-item :label="t('bpm.u.qingJiaLeiXing')" prop="type">
+            <el-select v-model="formData.type" clearable :placeholder="t('bpm.u.qingXuanZeQingJiaLeiXing')">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.BPM_OA_LEAVE_TYPE)"
                 :key="dict.value"
@@ -19,30 +19,30 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item :label="t('pageLabels.pe8868af6eb')" prop="startTime">
+          <el-form-item :label="t('bpm.pgForm.startTime')" prop="startTime">
             <el-date-picker
               v-model="formData.startTime"
               clearable
-              :placeholder="t('pageLabels.p96870563bb')"
+              :placeholder="t('bpm.u.qingXuanZeKaiShiShiJian')"
               type="datetime"
               value-format="x"
             />
           </el-form-item>
-          <el-form-item :label="t('pageLabels.pa0bb9f49ab')" prop="endTime">
+          <el-form-item :label="t('bpm.pgForm.endTime')" prop="endTime">
             <el-date-picker
               v-model="formData.endTime"
               clearable
-              :placeholder="t('pageLabels.p53579ed9bf')"
+              :placeholder="t('bpm.u.qingXuanZeJieShuShiJian')"
               type="datetime"
               value-format="x"
             />
           </el-form-item>
-          <el-form-item :label="t('pageLabels.p1ff9c3d001')" prop="reason">
-            <el-input v-model="formData.reason" :placeholder="t('pageLabels.pd18522169d')" type="textarea" />
+          <el-form-item :label="t('bpm.u.yuanYin')" prop="reason">
+            <el-input v-model="formData.reason" :placeholder="t('bpm.u.qingShuRuQingJiaYuanYin')" type="textarea" />
           </el-form-item>
           <el-form-item>
             <el-button :disabled="formLoading" type="primary" @click="submitForm">
-              {{ t('pageLabels.p31f9d85693') }}
+              {{ t('bpm.common.ok') }}
             </el-button>
           </el-form-item>
         </el-form>
@@ -51,7 +51,7 @@
 
     <!-- 审批相关：流程信息 -->
     <el-col :span="8">
-      <ContentWrap :title="t('pageLabels.p9fedb949d9')" :bodyStyle="{ padding: '0 20px 0' }">
+      <ContentWrap :title="t('bpm.u.shenPiLiuCheng')" :bodyStyle="{ padding: '0 20px 0' }">
         <ProcessInstanceTimeline
           ref="timelineRef"
           :activity-nodes="activityNodes"

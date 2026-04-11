@@ -8,23 +8,23 @@
       :rules="formRules"
       label-width="150px"
     >
-      <el-form-item :label="t('crm.ui.permission.components.transfer.lbl5c2c4d')" prop="newOwnerUserId">
+      <el-form-item :label="t('crm.ui.permission.components.transfer.xuanZeXinFuZeRen')" prop="newOwnerUserId">
         <GenericRemoteIdSelect
           v-model="formData.newOwnerUserId"
-          :placeholder="t('crm.ui.business.business.lbl882e62')"
+          :placeholder="t('crm.ui.business.business.shuRuXingMingZhangHaoHuoShouJiHaoSouSuo')"
           :build-params="(kw) => ({ keyword: kw || undefined })"
           :load-page="UserApi.getUserPage"
           :load-one="UserApi.getUser"
           :label-formatter="(u) => `${u.nickname}（${u.username}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.permission.components.transfer.lbl2af1ad')">
+      <el-form-item :label="t('crm.ui.permission.components.transfer.laoFuZeRen')">
         <el-radio-group v-model="oldOwnerHandler" @change="handleOwnerChange">
           <el-radio :value="false" size="large">移除</el-radio>
           <el-radio :value="true" size="large">加入团队</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="oldOwnerHandler" :label="t('crm.ui.permission.components.transfer.lbl90862b')" prop="oldOwnerPermissionLevel">
+      <el-form-item v-if="oldOwnerHandler" :label="t('crm.ui.permission.components.transfer.laoFuZeRenQuanXianJiBie')" prop="oldOwnerPermissionLevel">
         <el-radio-group v-model="formData.oldOwnerPermissionLevel">
           <template
             v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PERMISSION_LEVEL)"
@@ -36,7 +36,7 @@
           </template>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="bizType === BizTypeEnum.CRM_CUSTOMER" :label="t('crm.ui.permission.components.transfer.lble21d21')">
+      <el-form-item v-if="bizType === BizTypeEnum.CRM_CUSTOMER" :label="t('crm.ui.permission.components.transfer.tongShiZhuanYi')">
         <el-checkbox-group v-model="formData.toBizTypes">
           <el-checkbox :value="BizTypeEnum.CRM_CONTACT">联系人</el-checkbox>
           <el-checkbox :value="BizTypeEnum.CRM_BUSINESS">商机</el-checkbox>

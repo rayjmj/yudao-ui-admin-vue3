@@ -1,54 +1,54 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading" :disabled="disabled">
-      <el-form-item :label="t('erp.ui.finance.budget.budget.lblcf8a4d')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('erp.ui.finance.budget.budget.lbl664f3d')" />
+      <el-form-item :label="t('erp.ui.finance.budget.budget.yuSuanMingCheng')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('erp.ui.finance.budget.budget.qingShuRuYuSuanMingCheng')" />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.budget.budget.lbleb5d71')" prop="fiscalYearId">
-            <el-select v-model="formData.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.lblbad322')" class="!w-full">
+          <el-form-item :label="t('erp.ui.finance.budget.budget.kuaiJiNianDu')" prop="fiscalYearId">
+            <el-select v-model="formData.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.qingXuanZeKuaiJiNianDu')" class="!w-full">
               <el-option v-for="item in yearList" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.marketing.academicEvent.academicEvent.lblf5f74c')" prop="budgetAmount">
+          <el-form-item :label="t('crm.ui.marketing.academicEvent.academicEvent.yuSuanJinE')" prop="budgetAmount">
             <el-input-number v-model="formData.budgetAmount" :precision="2" :min="0" controls-position="right" class="!w-full" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.budget.budget.lbl7a3c49')" prop="accountId">
-            <el-select v-model="formData.accountId" :placeholder="t('erp.ui.finance.budget.budget.lbleb61ae')" filterable clearable class="!w-full">
+          <el-form-item :label="t('erp.ui.finance.budget.budget.kuaiJiKeMu')" prop="accountId">
+            <el-select v-model="formData.accountId" :placeholder="t('erp.ui.finance.budget.budget.qingXuanZeKuaiJiKeMu')" filterable clearable class="!w-full">
               <el-option v-for="item in accountList" :key="item.id" :label="`${item.accountCode} - ${item.accountName}`" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.budget.budget.lbl04047b')" prop="costCenterId">
-            <el-select v-model="formData.costCenterId" :placeholder="t('erp.ui.finance.budget.budget.lbl7386a8')" clearable filterable class="!w-full">
+          <el-form-item :label="t('erp.ui.finance.budget.budget.chengBenZhongXin')" prop="costCenterId">
+            <el-select v-model="formData.costCenterId" :placeholder="t('erp.ui.finance.budget.budget.qingXuanZeChengBenZhongXin')" clearable filterable class="!w-full">
               <el-option v-for="item in centerList" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
       <!-- 详情模式显示使用情况 -->
       <template v-if="disabled && formData.id">
         <el-divider>预算使用情况</el-divider>
         <el-row :gutter="20">
           <el-col :span="8">
-            <el-statistic :title="t('crm.ui.marketing.academicEvent.academicEvent.lblf5f74c')" :value="formData.budgetAmount || 0" :precision="2" />
+            <el-statistic :title="t('crm.ui.marketing.academicEvent.academicEvent.yuSuanJinE')" :value="formData.budgetAmount || 0" :precision="2" />
           </el-col>
           <el-col :span="8">
-            <el-statistic :title="t('erp.ui.finance.budget.budget.lbl5e3742')" :value="formData.usedAmount || 0" :precision="2" />
+            <el-statistic :title="t('erp.ui.finance.budget.budget.yiYongJinE')" :value="formData.usedAmount || 0" :precision="2" />
           </el-col>
           <el-col :span="8">
-            <el-statistic :title="t('erp.ui.finance.budget.budget.lbl726771')">
+            <el-statistic :title="t('erp.ui.finance.budget.budget.shengYuJinE')">
               <template #value>
                 <span :style="{ color: ((formData.budgetAmount || 0) - (formData.usedAmount || 0)) < 0 ? '#F56C6C' : '#67C23A' }">
                   {{ ((formData.budgetAmount || 0) - (formData.usedAmount || 0)).toFixed(2) }}

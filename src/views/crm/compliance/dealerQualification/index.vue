@@ -1,10 +1,10 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" prop="dealerId">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" prop="dealerId">
         <GenericRemoteIdSelect
           v-model="queryParams.dealerId"
-          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl99b926')"
+          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.qingXuanZeJingXiaoShang')"
           class="!w-240px"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="DealerApi.getDealerPage"
@@ -12,18 +12,18 @@
           :label-formatter="(d) => `${d.name}（${d.dealerNo}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl72fd7d')" prop="qualType">
+      <el-form-item :label="t('crm.ui.compliance.dealerQualification.dealerQualification.ziZhiLeiXing')" prop="qualType">
         <el-select v-model="queryParams.qualType" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.compliance.dealerQualification.list.lbl94b03b')" :value="1" />
-          <el-option :label="t('crm.ui.compliance.dealerQualification.list.lblcb6dcd')" :value="2" />
+          <el-option :label="t('crm.ui.compliance.dealerQualification.list.yingYeZhiZhao')" :value="1" />
+          <el-option :label="t('crm.ui.compliance.dealerQualification.list.jingYingXuKeZheng')" :value="2" />
           <el-option :label="t('crm.ui.compliance.dealerQualification.list.gSP')" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.compliance.dealerQualification.list.lbl5d382a')" :value="0" />
-          <el-option :label="t('crm.ui.compliance.dealerQualification.list.lbl5311e5')" :value="1" />
-          <el-option :label="t('crm.ui.compliance.dealerQualification.list.lbl374f76')" :value="2" />
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.qingXuanZeZhuangTai')" clearable class="!w-240px">
+          <el-option :label="t('crm.ui.compliance.dealerQualification.list.youXiao')" :value="0" />
+          <el-option :label="t('crm.ui.compliance.dealerQualification.list.jiJiangGuoQi')" :value="1" />
+          <el-option :label="t('crm.ui.compliance.dealerQualification.list.yiGuoQi')" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -37,16 +37,16 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" align="center" prop="dealerName" min-width="160px" />
-      <el-table-column :label="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl72fd7d')" align="center" prop="qualType" min-width="120px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" align="center" prop="dealerName" min-width="160px" />
+      <el-table-column :label="t('crm.ui.compliance.dealerQualification.dealerQualification.ziZhiLeiXing')" align="center" prop="qualType" min-width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.qualType === 1">营业执照</el-tag>
           <el-tag v-else-if="scope.row.qualType === 2" type="warning">经营许可证</el-tag>
           <el-tag v-else-if="scope.row.qualType === 3" type="success">GSP证书</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.compliance.dealerQualification.dealerQualification.lblf4f974')" align="center" prop="qualNo" min-width="200px" />
-      <el-table-column :label="t('crm.ui.compliance.dealerQualification.list.lbl60c095')" align="center" min-width="200px">
+      <el-table-column :label="t('crm.ui.compliance.dealerQualification.dealerQualification.ziZhiBianHao')" align="center" prop="qualNo" min-width="200px" />
+      <el-table-column :label="t('crm.ui.compliance.dealerQualification.list.youXiaoQi')" align="center" min-width="200px">
         <template #default="scope">
           {{ scope.row.validFrom }} ~ {{ scope.row.validTo }}
         </template>

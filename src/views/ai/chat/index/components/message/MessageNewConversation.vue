@@ -4,7 +4,7 @@
     <div class="flex flex-col justify-center">
       <div class="text-14px text-#858585">点击下方按钮，开始你的对话吧</div>
       <div class="flex flex-row justify-center mt-20px">
-        <el-button type="primary" round @click="handlerNewChat">{{ t('pageLabels.pb3e55858d9') }}</el-button>
+        <el-button type="primary" round @click="handlerNewChat">{{ t('ai.u.newChat') }}</el-button>
       </div>
     </div>
   </div>

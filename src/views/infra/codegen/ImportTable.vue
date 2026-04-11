@@ -1,12 +1,12 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="t('pageLabels.p42853ff349')" width="800px">
+  <Dialog v-model="dialogVisible" :title="t('infra.u.daoRuBiao')" width="800px">
     <!-- 搜索栏 -->
     <el-form ref="queryFormRef" :inline="true" :model="queryParams" label-width="68px">
-      <el-form-item :label="t('pageLabels.pa3ccf702c5')" prop="dataSourceConfigId">
+      <el-form-item :label="t('infra.u.shuJuYuan')" prop="dataSourceConfigId">
         <el-select
           v-model="queryParams.dataSourceConfigId"
           class="!w-240px"
-          :placeholder="t('pageLabels.pb6d67cda46')"
+          :placeholder="t('infra.u.qingXuanZeShuJuYuan')"
         >
           <el-option
             v-for="config in dataSourceConfigList"
@@ -16,32 +16,32 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p4b2d958f75')" prop="name">
+      <el-form-item :label="t('infra.u.biaoMingCheng')" prop="name">
         <el-input
           v-model="queryParams.name"
           class="!w-240px"
           clearable
-          :placeholder="t('pageLabels.p0abae2f6f8')"
+          :placeholder="t('infra.u.qingShuRuBiaoMingCheng')"
           @keyup.enter="getList"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pdef4ee41bc')" prop="comment">
+      <el-form-item :label="t('infra.u.biaoMiaoShu')" prop="comment">
         <el-input
           v-model="queryParams.comment"
           class="!w-240px"
           clearable
-          :placeholder="t('pageLabels.pf161574be9')"
+          :placeholder="t('infra.u.qingShuRuBiaoMiaoShu')"
           @keyup.enter="getList"
         />
       </el-form-item>
       <el-form-item>
         <el-button @click="getList">
           <Icon class="mr-5px" icon="ep:search" />
-          {{ t('pageLabels.pf04090805c') }}
+          {{ t('infra.common.search') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          {{ t('pageLabels.p3d81345303') }}
+          {{ t('infra.common.reset') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -56,8 +56,8 @@
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="55" />
-        <el-table-column :show-overflow-tooltip="true" :label="t('pageLabels.p4b2d958f75')" prop="name" />
-        <el-table-column :show-overflow-tooltip="true" :label="t('pageLabels.pdef4ee41bc')" prop="comment" />
+        <el-table-column :show-overflow-tooltip="true" :label="t('infra.u.biaoMingCheng')" prop="name" />
+        <el-table-column :show-overflow-tooltip="true" :label="t('infra.u.biaoMiaoShu')" prop="comment" />
       </el-table>
     </el-row>
     <!-- 操作 -->
@@ -67,9 +67,9 @@
         type="primary"
         @click="handleImportTable"
       >
-        {{ t('pageLabels.p60e2bcad85') }}
+        {{ t('infra.u.daoRu') }}
       </el-button>
-      <el-button @click="close">{{ t('pageLabels.p6c14bd7f6f') }}</el-button>
+      <el-button @click="close">{{ t('infra.u.close') }}</el-button>
     </template>
   </Dialog>
 </template>

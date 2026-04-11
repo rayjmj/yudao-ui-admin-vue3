@@ -1,9 +1,9 @@
 <template>
   <el-form label-width="80px" :model="formData">
-    <el-form-item :label="t('pageLabels.peea51aa44b')" prop="height">
+    <el-form-item :label="t('mall.u.height')" prop="height">
       <el-slider v-model="formData.height" :min="1" :max="100" show-input input-size="small" />
     </el-form-item>
-    <el-form-item :label="t('pageLabels.p73d4640444')" prop="borderType">
+    <el-form-item :label="t('mall.u.xuanZeYangShi')" prop="borderType">
       <el-radio-group v-model="formData!.borderType">
         <el-tooltip
           placement="top"
@@ -18,10 +18,10 @@
       </el-radio-group>
     </el-form-item>
     <template v-if="formData.borderType !== 'none'">
-      <el-form-item :label="t('pageLabels.p2db492304a')" prop="lineWidth">
+      <el-form-item :label="t('mall.u.xianKuan')" prop="lineWidth">
         <el-slider v-model="formData.lineWidth" :min="1" :max="30" show-input input-size="small" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pd5a5526b09')" prop="paddingType">
+      <el-form-item :label="t('mall.u.zuoYouBianJu')" prop="paddingType">
         <el-radio-group v-model="formData!.paddingType">
           <el-tooltip content="无边距" placement="top">
             <el-radio-button value="none">
@@ -35,7 +35,7 @@
           </el-tooltip>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p8ef4886033')">
+      <el-form-item :label="t('mall.u.yanSe')">
         <!-- 分割线颜色 -->
         <ColorInput v-model="formData.lineColor" />
       </el-form-item>

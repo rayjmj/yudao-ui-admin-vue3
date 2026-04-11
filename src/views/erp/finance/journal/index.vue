@@ -1,32 +1,32 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('erp.ui.finance.glentry.list.lbl21ae45')" prop="no">
-        <el-input v-model="queryParams.no" :placeholder="t('erp.ui.finance.journal.list.lbl7dd6bb')" clearable @keyup.enter="handleQuery" class="!w-240px" />
+      <el-form-item :label="t('erp.ui.finance.glentry.list.pingZhengHao')" prop="no">
+        <el-input v-model="queryParams.no" :placeholder="t('erp.ui.finance.journal.list.qingShuRuPingZhengHao')" clearable @keyup.enter="handleQuery" class="!w-240px" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.bankstatement.list.lblc93172')" prop="voucherType">
-        <el-select v-model="queryParams.voucherType" :placeholder="t('erp.ui.finance.bankstatement.list.lblbf2232')" clearable class="!w-240px">
-          <el-option :label="t('erp.ui.finance.glentry.list.lbl8b55f1')" :value="1" />
-          <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl0d619f')" :value="2" />
-          <el-option :label="t('erp.ui.finance.journal.journalEntry.lbld8f190')" :value="3" />
-          <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl1c8148')" :value="4" />
-          <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl110340')" :value="5" />
-          <el-option :label="t('erp.ui.finance.journal.journalEntry.lbl221228')" :value="6" />
+      <el-form-item :label="t('erp.ui.finance.bankstatement.list.pingZhengLeiXing')" prop="voucherType">
+        <el-select v-model="queryParams.voucherType" :placeholder="t('erp.ui.finance.bankstatement.list.qingXuanZePingZhengLeiXing')" clearable class="!w-240px">
+          <el-option :label="t('erp.ui.finance.glentry.list.jiZhangPingZheng')" :value="1" />
+          <el-option :label="t('erp.ui.finance.journal.journalEntry.shouKuanPingZheng')" :value="2" />
+          <el-option :label="t('erp.ui.finance.journal.journalEntry.fuKuanPingZheng')" :value="3" />
+          <el-option :label="t('erp.ui.finance.journal.journalEntry.zhuanZhangPingZheng')" :value="4" />
+          <el-option :label="t('erp.ui.finance.journal.journalEntry.jieXiangTongZhiDan')" :value="5" />
+          <el-option :label="t('erp.ui.finance.journal.journalEntry.daiXiangTongZhiDan')" :value="6" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.journal.journalEntry.lblce5ed1')" prop="postingDate">
+      <el-form-item :label="t('erp.ui.finance.journal.journalEntry.jiZhangRiQi')" prop="postingDate">
         <el-date-picker v-model="postingDateRange" type="daterange" value-format="YYYY-MM-DD"
-          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')" end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')" class="!w-240px" />
+          start-:placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')" end-:placeholder="t('crm.ui.statistics.customer.list.jieShuRiQi')" class="!w-240px" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.budget.budget.lbleb5d71')" prop="fiscalYearId">
-        <el-select v-model="queryParams.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.lblbad322')" clearable filterable class="!w-240px">
+      <el-form-item :label="t('erp.ui.finance.budget.budget.kuaiJiNianDu')" prop="fiscalYearId">
+        <el-select v-model="queryParams.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.qingXuanZeKuaiJiNianDu')" clearable filterable class="!w-240px">
           <el-option v-for="item in yearList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
-          <el-option :label="t('erp.ui.finance.journal.list.lblc292fc')" :value="10" />
-          <el-option :label="t('erp.ui.finance.journal.list.lbl8682dd')" :value="20" />
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.qingXuanZeZhuangTai')" clearable class="!w-240px">
+          <el-option :label="t('erp.ui.finance.journal.list.weiShenHe')" :value="10" />
+          <el-option :label="t('erp.ui.finance.journal.list.yiShenHe')" :value="20" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -36,11 +36,11 @@
           <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
         <el-button type="success" plain @click="handleExport" :loading="exportLoading" v-hasPermi="['erp:journal-entry:export']">
-          <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.lbl96795f') }}
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.daoChu') }}
         </el-button>
         <el-button type="danger" plain @click="handleDelete(selectionList.map(item => item.id))"
           v-hasPermi="['erp:journal-entry:delete']" :disabled="selectionList.length === 0">
-          <Icon icon="ep:delete" class="mr-5px" /> {{ t('erp.ui.finance.journal.list.lbledce37') }}
+          <Icon icon="ep:delete" class="mr-5px" /> {{ t('erp.ui.finance.journal.list.piLiangShanChu') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -49,9 +49,9 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true"
       @selection-change="handleSelectionChange" table-layout="auto">
-      <el-table-column width="30" :label="t('crm.ui.sign.signRecord.lbl08202c')" type="selection" />
-      <el-table-column :label="t('erp.ui.finance.glentry.list.lbl21ae45')" align="center" prop="no" min-width="140" />
-      <el-table-column :label="t('erp.ui.finance.bankstatement.list.lblc93172')" align="center" prop="voucherType" min-width="100">
+      <el-table-column width="30" :label="t('crm.ui.sign.signRecord.xuanZe')" type="selection" />
+      <el-table-column :label="t('erp.ui.finance.glentry.list.pingZhengHao')" align="center" prop="no" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.bankstatement.list.pingZhengLeiXing')" align="center" prop="voucherType" min-width="100">
         <template #default="scope">
           <el-tag v-if="scope.row.voucherType === 1">记账</el-tag>
           <el-tag v-else-if="scope.row.voucherType === 2" type="success">收款</el-tag>
@@ -61,15 +61,15 @@
           <el-tag v-else-if="scope.row.voucherType === 6" type="info">贷项通知</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lblce5ed1')" align="center" prop="postingDate" min-width="120" />
-      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lblc63e1c')" align="right" prop="totalDebit" min-width="120">
+      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.jiZhangRiQi')" align="center" prop="postingDate" min-width="120" />
+      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.jieFangHeJi')" align="right" prop="totalDebit" min-width="120">
         <template #default="scope">{{ scope.row.totalDebit?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lbl4aac33')" align="right" prop="totalCredit" min-width="120">
+      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.daiFangHeJi')" align="right" prop="totalCredit" min-width="120">
         <template #default="scope">{{ scope.row.totalCredit?.toFixed(2) }}</template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.lbl4b70a9')" align="center" prop="financeUserName" min-width="100" />
-      <el-table-column :label="t('erp.ui.finance.journal.list.lbl8de62b')" align="center" prop="auditorName" min-width="100" />
+      <el-table-column :label="t('erp.ui.finance.journal.journalEntry.zhiDanRen')" align="center" prop="financeUserName" min-width="100" />
+      <el-table-column :label="t('erp.ui.finance.journal.list.shenHeRen')" align="center" prop="auditorName" min-width="100" />
       <el-table-column :label="t('common.status')" align="center" fixed="right" min-width="90" prop="status">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 10">未审核</el-tag>
@@ -79,7 +79,7 @@
       <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="220">
         <template #default="scope">
           <el-button link @click="openForm('detail', scope.row.id)" v-hasPermi="['erp:journal-entry:query']">
-            {{ t('erp.ui.finance.budget.list.lblee1e68') }}
+            {{ t('erp.ui.finance.budget.list.xiangQing') }}
           </el-button>
           <el-button link type="primary" @click="openForm('update', scope.row.id)"
             v-hasPermi="['erp:journal-entry:update']" :disabled="scope.row.status === 20">
@@ -87,11 +87,11 @@
           </el-button>
           <el-button link type="primary" @click="handleUpdateStatus(scope.row.id, 20)"
             v-hasPermi="['erp:journal-entry:update-status']" v-if="scope.row.status === 10">
-            {{ t('erp.ui.finance.journal.list.lbl5e5a0d') }}
+            {{ t('erp.ui.finance.journal.list.shenHe') }}
           </el-button>
           <el-button link type="danger" @click="handleUpdateStatus(scope.row.id, 10)"
             v-hasPermi="['erp:journal-entry:update-status']" v-else>
-            {{ t('erp.ui.finance.journal.list.lblcaca3b') }}
+            {{ t('erp.ui.finance.journal.list.fanShenHe') }}
           </el-button>
           <el-button link type="danger" @click="handleDelete([scope.row.id])"
             v-hasPermi="['erp:journal-entry:delete']">

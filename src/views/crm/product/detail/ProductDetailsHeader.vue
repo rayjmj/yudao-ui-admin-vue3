@@ -18,14 +18,14 @@
   </div>
   <ContentWrap class="mt-10px">
     <el-descriptions :column="5" direction="vertical">
-      <el-descriptions-item :label="t('crm.ui.product.detail.productDetailsHeader.lble62c64')">{{ product.categoryName }}</el-descriptions-item>
-      <el-descriptions-item :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')">
+      <el-descriptions-item :label="t('crm.ui.product.detail.productDetailsHeader.chanPinLeiBie')">{{ product.categoryName }}</el-descriptions-item>
+      <el-descriptions-item :label="t('crm.ui.business.detail.businessProductList.chanPinDanWei')">
         <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="product.unit" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('crm.ui.product.detail.productDetailsHeader.lbl2bb2c5')">
+      <el-descriptions-item :label="t('crm.ui.product.detail.productDetailsHeader.chanPinJiaGe')">
         {{ erpPriceInputFormatter(product.price) }} 元
       </el-descriptions-item>
-      <el-descriptions-item :label="t('crm.ui.product.product.lblf986bd')">{{ product.no }}</el-descriptions-item>
+      <el-descriptions-item :label="t('crm.ui.product.product.chanPinBianMa')">{{ product.no }}</el-descriptions-item>
     </el-descriptions>
   </ContentWrap>
   <!-- 表单弹窗：添加/修改 -->

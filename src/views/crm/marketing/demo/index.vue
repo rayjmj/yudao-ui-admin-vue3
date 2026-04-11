@@ -1,8 +1,8 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.marketing.demo.list.lbla40e57')" prop="demoNo">
-        <el-input v-model="queryParams.demoNo" :placeholder="t('crm.ui.marketing.demo.list.lbl4ee600')" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.marketing.demo.list.shiDaiBianHao')" prop="demoNo">
+        <el-input v-model="queryParams.demoNo" :placeholder="t('crm.ui.marketing.demo.list.qingShuRuShiDaiBianHao')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />{{ t('common.search') }}</el-button>
@@ -13,10 +13,10 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" stripe table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.detail.list.lbl8552a9')" align="center" prop="productId" />
-      <el-table-column :label="t('crm.ui.marketing.demo.list.lbld6617e')" align="center" prop="specParams" />
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lbl893190')" align="right" prop="quantity" />
-      <el-table-column :label="t('crm.ui.marketing.demo.list.lbl104fa1')" align="center" prop="locationType">
+      <el-table-column :label="t('crm.ui.business.detail.list.chanPin')" align="center" prop="productId" />
+      <el-table-column :label="t('crm.ui.marketing.demo.list.guiGeCanShu')" align="center" prop="specParams" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.shuLiang')" align="right" prop="quantity" />
+      <el-table-column :label="t('crm.ui.marketing.demo.list.kuCunWeiZhi')" align="center" prop="locationType">
         <template #default="scope">
           <el-tag v-if="scope.row.locationType === 1">公司仓库</el-tag>
           <el-tag v-else-if="scope.row.locationType === 2" type="success">医院</el-tag>

@@ -1,24 +1,24 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+      <el-form-item :label="t('crm.ui.business.detail.list.chanPin')" prop="productId">
         <GenericRemoteIdSelect
           v-model="queryParams.productId"
           class="!w-240px"
-          :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+          :placeholder="t('crm.ui.business.components.businessProduct.qingXuanZeChanPin')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="ProductApi.getProductPage"
           :load-one="ProductApi.getProduct"
           :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.sale.productPrice.productPrice.lbl008509')" prop="priceType">
+      <el-form-item :label="t('erp.ui.sale.productPrice.productPrice.jiaGeLeiXing')" prop="priceType">
         <el-select v-model="queryParams.priceType" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lblb9169d')" :value="1" />
-          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lbl7a346d')" :value="2" />
-          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lbl47ca96')" :value="3" />
-          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lbl16bba2')" :value="4" />
-          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lbl1ad4a0')" :value="5" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.chuChangJia')" :value="1" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.zongDaiJia')" :value="2" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.shengDaiJia')" :value="3" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.shiDaiJia')" :value="4" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.yiYuanZhiXiaoJia')" :value="5" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -32,8 +32,8 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.detail.list.lbl8552a9')" align="center" prop="productName" min-width="200px" />
-      <el-table-column :label="t('erp.ui.sale.productPrice.productPrice.lbl008509')" align="center" prop="priceType" min-width="120px">
+      <el-table-column :label="t('crm.ui.business.detail.list.chanPin')" align="center" prop="productName" min-width="200px" />
+      <el-table-column :label="t('erp.ui.sale.productPrice.productPrice.jiaGeLeiXing')" align="center" prop="priceType" min-width="120px">
         <template #default="scope">
           <el-tag v-if="scope.row.priceType === 1">出厂价</el-tag>
           <el-tag v-else-if="scope.row.priceType === 2" type="success">总代价</el-tag>
@@ -42,8 +42,8 @@
           <el-tag v-else-if="scope.row.priceType === 5" type="danger">医院直销价</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.product.product.lbl2d28a1')" align="center" prop="price" min-width="120px" />
-      <el-table-column :label="t('erp.ui.sale.productPrice.productPrice.lbl512490')" align="center" prop="floorPrice" min-width="120px" />
+      <el-table-column :label="t('crm.ui.product.product.jiaGe')" align="center" prop="price" min-width="120px" />
+      <el-table-column :label="t('erp.ui.sale.productPrice.productPrice.diJia')" align="center" prop="floorPrice" min-width="120px" />
       <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100px">
         <template #default="scope">
           <el-tag :type="scope.row.status === 0 ? 'success' : 'info'">
@@ -51,7 +51,7 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" align="center" prop="remark" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" align="center" prop="remark" />
       <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
       <el-table-column :label="t('common.operate')" align="center" min-width="150px" fixed="right">
         <template #default="scope">

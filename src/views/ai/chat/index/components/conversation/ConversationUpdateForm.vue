@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="t('pageLabels.pa570c03bf4')" v-model="dialogVisible">
+  <Dialog :title="t('ai.u.setting')" v-model="dialogVisible">
     <el-form
       ref="formRef"
       :model="formData"
@@ -7,16 +7,16 @@
       label-width="130px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('pageLabels.p338affe37f')" prop="systemMessage">
+      <el-form-item :label="t('ai.u.roleSetting')" prop="systemMessage">
         <el-input
           type="textarea"
           v-model="formData.systemMessage"
           :rows="4"
-          :placeholder="t('pageLabels.pbb91e9c011')"
+          :placeholder="t('ai.u.enterRoleSetting')"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p98fd0cbd9c')" prop="modelId">
-        <el-select v-model="formData.modelId" :placeholder="t('pageLabels.p7330bf2340')">
+      <el-form-item :label="t('ai.u.model')" prop="modelId">
+        <el-select v-model="formData.modelId" :placeholder="t('ai.u.selectModel')">
           <el-option
             v-for="model in models"
             :key="model.id"
@@ -25,29 +25,29 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p80a0d1e00f')" prop="temperature">
+      <el-form-item :label="t('ai.u.temperature')" prop="temperature">
         <el-input-number
           v-model="formData.temperature"
-          :placeholder="t('pageLabels.pa09e02d5a9')"
+          :placeholder="t('ai.u.enterTemperature')"
           :min="0"
           :max="2"
           :precision="2"
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pd27629ce31')" prop="maxTokens">
+      <el-form-item :label="t('ai.u.replyTokensV2')" prop="maxTokens">
         <el-input-number
           v-model="formData.maxTokens"
-          :placeholder="t('pageLabels.pbf01445bc9')"
+          :placeholder="t('ai.u.enterReplyTokens')"
           :min="0"
           :max="8192"
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p3f4045aafd')" prop="maxContexts">
+      <el-form-item :label="t('ai.u.contextCount')" prop="maxContexts">
         <el-input-number
           v-model="formData.maxContexts"
-          :placeholder="t('pageLabels.p1da1d932d0')"
+          :placeholder="t('ai.u.enterContextCount')"
           :min="0"
           :max="20"
           class="!w-1/1"
@@ -55,8 +55,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('ai.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('ai.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

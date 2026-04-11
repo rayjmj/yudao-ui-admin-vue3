@@ -9,24 +9,24 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl040878')" prop="orderDate">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.shiJianFanWei')" prop="orderDate">
         <el-date-picker
           v-model="queryParams.times"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           :shortcuts="defaultShortcuts"
           class="!w-240px"
-          end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
-          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
+          end-:placeholder="t('crm.ui.statistics.customer.list.jieShuRiQi')"
+          start-:placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
           @change="handleQuery"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl51a4b2')" prop="interval">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.shiJianJianGe')" prop="interval">
         <el-select
           v-model="queryParams.interval"
           class="!w-240px"
-          :placeholder="t('crm.ui.statistics.customer.list.lbl59ae7d')"
+          :placeholder="t('crm.ui.statistics.customer.list.jianGeLeiXing')"
           @change="handleQuery"
         >
           <el-option
@@ -37,7 +37,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl5484f4')" prop="deptId">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.guiShuBuMen')" prop="deptId">
         <el-tree-select
           v-model="queryParams.deptId"
           :data="deptList"
@@ -45,16 +45,16 @@
           check-strictly
           class="!w-240px"
           node-key="id"
-          :placeholder="t('crm.ui.business.status.businessStatus.lblefba14')"
+          :placeholder="t('crm.ui.business.status.businessStatus.qingXuanZeGuiShuBuMen')"
           @change="(queryParams.userId = undefined), handleQuery()"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commission.list.lblf85de5')" prop="userId">
+      <el-form-item :label="t('crm.ui.incentive.commission.list.yuanGong')" prop="userId">
         <GenericRemoteIdSelect
           v-model="queryParams.userId"
           :key="String(queryParams.deptId ?? '')"
           class="!w-240px"
-          :placeholder="t('crm.ui.incentive.commission.list.lblf85de5')"
+          :placeholder="t('crm.ui.incentive.commission.list.yuanGong')"
           :build-params="(kw) => ({ keyword: kw || undefined, deptId: queryParams.deptId })"
           :load-page="UserApi.getUserPage"
           :load-one="UserApi.getUser"
@@ -65,7 +65,7 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          {{ t('crm.ui.statistics.customer.list.lbl63c424') }}
+          {{ t('crm.ui.statistics.customer.list.chaXun') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
@@ -78,13 +78,13 @@
   <!-- 客户统计 -->
   <el-col>
     <el-tabs v-model="activeTab">
-      <el-tab-pane :label="t('crm.ui.statistics.funnel.list.lble70165')" lazy name="funnelRef">
+      <el-tab-pane :label="t('crm.ui.statistics.funnel.list.xiaoShouLouDouFenXi')" lazy name="funnelRef">
         <FunnelBusiness ref="funnelRef" :query-params="queryParams" />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.statistics.funnel.list.lblba013e')" lazy name="businessSummaryRef">
+      <el-tab-pane :label="t('crm.ui.statistics.funnel.list.xinZengShangJiFenXi')" lazy name="businessSummaryRef">
         <BusinessSummary ref="businessSummaryRef" :query-params="queryParams" />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.statistics.funnel.list.lbl253195')" lazy name="businessInversionRateSummaryRef">
+      <el-tab-pane :label="t('crm.ui.statistics.funnel.list.shangJiZhuanHuaLFenXi')" lazy name="businessInversionRateSummaryRef">
         <BusinessInversionRateSummary
           ref="businessInversionRateSummaryRef"
           :query-params="queryParams"

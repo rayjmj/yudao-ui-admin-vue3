@@ -1,9 +1,9 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="t('pageLabels.p866554bbd1')" width="600px" :fullscreen="false">
+  <Dialog v-model="dialogVisible" :title="t('bpm.u.tiaoJianPeiZhi')" width="600px" :fullscreen="false">
     <div class="h-410px">
       <el-scrollbar wrap-class="h-full">
         <el-form ref="formRef" :model="condition" :rules="formRules" label-position="top">
-          <el-form-item :label="t('pageLabels.pf444e4c6b2')" prop="conditionType">
+          <el-form-item :label="t('bpm.u.peiZhiFangShi')" prop="conditionType">
             <el-radio-group v-model="condition.conditionType" @change="changeConditionType">
               <el-radio
                 v-for="(dict, indexConditionType) in conditionConfigTypes"
@@ -17,7 +17,7 @@
           </el-form-item>
           <el-form-item
             v-if="condition.conditionType === ConditionType.RULE && condition.conditionGroups"
-            :label="t('pageLabels.pd92b978ae9')"
+            :label="t('bpm.u.tiaoJianGuiZe')"
           >
             <div class="condition-group-tool">
               <div class="flex items-center">
@@ -122,7 +122,7 @@
                 </div>
               </el-card>
             </el-space>
-            <div :title="t('pageLabels.pdf5ad57768')" class="mt-4 cursor-pointer">
+            <div :title="t('bpm.u.tianJiaTiaoJianZu')" class="mt-4 cursor-pointer">
               <Icon
                 color="#0089ff"
                 icon="ep:plus"
@@ -133,7 +133,7 @@
           </el-form-item>
           <el-form-item
             v-if="condition.conditionType === ConditionType.EXPRESSION"
-            :label="t('pageLabels.p25290fa627')"
+            :label="t('bpm.u.tiaoJianBiaoDaShi')"
             prop="conditionExpression"
           >
             <el-input
@@ -147,8 +147,8 @@
       </el-scrollbar>
     </div>
     <template #footer>
-      <el-button type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button type="primary" @click="submitForm">{{ t('bpm.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('bpm.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

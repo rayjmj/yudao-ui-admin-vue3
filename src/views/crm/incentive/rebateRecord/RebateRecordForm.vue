@@ -1,47 +1,47 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="600px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" prop="dealerId">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" prop="dealerId">
         <GenericRemoteIdSelect
           v-model="formData.dealerId"
-          :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl516c09')"
+          :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.shuRuJingXiaoShangMingChengSouSuo')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="DealerApi.getDealerPage"
           :load-one="DealerApi.getDealer"
           :label-formatter="(d) => `${d.name}（${d.dealerNo || d.id}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.rebateRecord.rebateRecord.lblab618a')" prop="policyId">
+      <el-form-item :label="t('crm.ui.incentive.rebateRecord.rebateRecord.fanLiZhengCe')" prop="policyId">
         <GenericRemoteIdSelect
           v-model="formData.policyId"
-          :placeholder="t('crm.ui.incentive.rebateRecord.rebateRecord.lbl3cc90b')"
+          :placeholder="t('crm.ui.incentive.rebateRecord.rebateRecord.shuRuZhengCeMingChengSouSuo')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="RebatePolicyApi.getPage"
           :load-one="RebatePolicyApi.get"
           :label-formatter="(p) => p.name"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblf67531')" prop="periodValue">
+      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.zhouQiZhi')" prop="periodValue">
         <el-input v-model="formData.periodValue" :placeholder="t('crm.ui.incentive.rebateRecord.rebateRecord.q1')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.rebate.list.lbl75cb52')" prop="purchaseAmount">
+      <el-form-item :label="t('crm.ui.incentive.rebate.list.caiGouJinE')" prop="purchaseAmount">
         <el-input-number v-model="formData.purchaseAmount" :precision="2" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.rebate.list.lblfb814b')" prop="rebateAmount">
+      <el-form-item :label="t('crm.ui.incentive.rebate.list.fanLiJinE')" prop="rebateAmount">
         <el-input-number v-model="formData.rebateAmount" :precision="2" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.rebateRecord.rebateRecord.lbl77f05c')" prop="settleType">
+      <el-form-item :label="t('crm.ui.incentive.rebateRecord.rebateRecord.jieSuanFangShi')" prop="settleType">
         <el-radio-group v-model="formData.settleType">
           <el-radio :value="1">现金</el-radio>
           <el-radio :value="2">抵扣货款</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commission.list.lbl15e697')" prop="auditStatus">
+      <el-form-item :label="t('crm.ui.incentive.commission.list.shenHeZhuangTai')" prop="auditStatus">
         <el-select v-model="formData.auditStatus" :placeholder="t('common.selectText')">
-          <el-option :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lbl68002d')" :value="0" />
-          <el-option :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblc849a9')" :value="1" />
-          <el-option :label="t('crm.ui.dealer.projectFiling.list.lbl9650f8')" :value="2" />
-          <el-option :label="t('crm.ui.dealer.projectFiling.list.lble4d672')" :value="3" />
+          <el-option :label="t('crm.ui.incentive.commissionRecord.commissionRecord.daiShenHe')" :value="0" />
+          <el-option :label="t('crm.ui.incentive.commissionRecord.commissionRecord.shenHeZhong')" :value="1" />
+          <el-option :label="t('crm.ui.dealer.projectFiling.list.yiTongGuo')" :value="2" />
+          <el-option :label="t('crm.ui.dealer.projectFiling.list.yiBoHui')" :value="3" />
         </el-select>
       </el-form-item>
     </el-form>

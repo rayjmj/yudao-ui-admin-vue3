@@ -7,17 +7,17 @@
       :rules="formRules"
       label-width="80px"
     >
-      <el-form-item :label="t('pageLabels.pb14e72fe7d')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.pa4cf110533')" />
+      <el-form-item :label="t('system.u.gangWeiBiaoTi')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('system.u.qingShuRuGangWeiBiaoTi')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p0fc3644a4f')" prop="code">
-        <el-input v-model="formData.code" :placeholder="t('pageLabels.p6524110e2e')" />
+      <el-form-item :label="t('system.u.gangWeiBianMa')" prop="code">
+        <el-input v-model="formData.code" :placeholder="t('system.u.qingShuRuGangWeiBianMa')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p4d834af169')" prop="sort">
-        <el-input v-model="formData.sort" :placeholder="t('pageLabels.p3f86b6b0ab')" />
+      <el-form-item :label="t('system.u.gangWeiShunXu')" prop="sort">
+        <el-input v-model="formData.sort" :placeholder="t('system.u.qingShuRuGangWeiShunXu')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
-        <el-select v-model="formData.status" clearable :placeholder="t('pageLabels.pdba277df58')">
+      <el-form-item :label="t('system.pgForm.status')" prop="status">
+        <el-select v-model="formData.status" clearable :placeholder="t('system.pgForm.statusPlaceholder')">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="dict.value"
@@ -26,13 +26,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
-        <el-input v-model="formData.remark" :placeholder="t('pageLabels.p582cc3a4bb')" type="textarea" />
+      <el-form-item :label="t('system.pgForm.remark')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('system.u.qingShuBeiZhu')" type="textarea" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

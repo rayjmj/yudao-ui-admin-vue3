@@ -1,15 +1,15 @@
 <template>
   <div>
-    <el-form-item :label="t('pageLabels.p72bdae5483')" key="executeType">
+    <el-form-item :label="t('bpm.u.zhiXingLeiXing')" key="executeType">
       <el-select v-model="serviceTaskForm.executeType">
-        <el-option :label="t('pageLabels.pfe551e73dd')" value="class" />
-        <el-option :label="t('pageLabels.p513c1c6355')" value="expression" />
-        <el-option :label="t('pageLabels.pf5ed3fb9ed')" value="delegateExpression" />
+        <el-option :label="t('bpm.u.javaLei')" value="class" />
+        <el-option :label="t('bpm.pgForm.expression')" value="expression" />
+        <el-option :label="t('bpm.u.daiLiBiaoDaShi')" value="delegateExpression" />
       </el-select>
     </el-form-item>
     <el-form-item
       v-if="serviceTaskForm.executeType === 'class'"
-      :label="t('pageLabels.pfe551e73dd')"
+      :label="t('bpm.u.javaLei')"
       prop="class"
       key="execute-class"
     >
@@ -17,7 +17,7 @@
     </el-form-item>
     <el-form-item
       v-if="serviceTaskForm.executeType === 'expression'"
-      :label="t('pageLabels.p513c1c6355')"
+      :label="t('bpm.pgForm.expression')"
       prop="expression"
       key="execute-expression"
     >
@@ -25,7 +25,7 @@
     </el-form-item>
     <el-form-item
       v-if="serviceTaskForm.executeType === 'delegateExpression'"
-      :label="t('pageLabels.pf5ed3fb9ed')"
+      :label="t('bpm.u.daiLiBiaoDaShi')"
       prop="delegateExpression"
       key="execute-delegate"
     >

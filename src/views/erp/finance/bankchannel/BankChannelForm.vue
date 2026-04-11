@@ -3,20 +3,20 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.bankchannel.bankChannel.lbl7a8bf1')" prop="bankCode">
+          <el-form-item :label="t('erp.ui.finance.bankchannel.bankChannel.yinHangBianMa')" prop="bankCode">
             <el-input v-model="formData.bankCode" :placeholder="t('erp.ui.finance.bankchannel.bankChannel.iCBCCMB')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.bankchannel.bankChannel.lbl8057d2')" prop="bankName">
-            <el-input v-model="formData.bankName" :placeholder="t('erp.ui.finance.bankchannel.bankChannel.lblfe3a49')" />
+          <el-form-item :label="t('erp.ui.finance.bankchannel.bankChannel.yinHangMingCheng')" prop="bankName">
+            <el-input v-model="formData.bankName" :placeholder="t('erp.ui.finance.bankchannel.bankChannel.ruGongShangYinHang')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.bankchannel.bankChannel.lbl2502bb')" prop="merchantId">
-            <el-input v-model="formData.merchantId" :placeholder="t('erp.ui.finance.bankchannel.bankChannel.lbl59305f')" />
+          <el-form-item :label="t('erp.ui.finance.bankchannel.bankChannel.shangHuHao')" prop="merchantId">
+            <el-input v-model="formData.merchantId" :placeholder="t('erp.ui.finance.bankchannel.bankChannel.yinQiZhiLianShangHuHao')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -42,8 +42,8 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
     </el-form>
     <template #footer>

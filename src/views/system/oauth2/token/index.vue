@@ -8,19 +8,19 @@
       :inline="true"
       label-width="90px"
     >
-      <el-form-item :label="t('pageLabels.pec750ef6f4')" prop="userId">
+      <el-form-item :label="t('system.pgForm.userNo')" prop="userId">
         <el-input
           v-model="queryParams.userId"
-          :placeholder="t('pageLabels.pb719fb8aa0')"
+          :placeholder="t('system.u.enterUserId')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p31ab92d142')" prop="userType">
+      <el-form-item :label="t('system.pgForm.userType')" prop="userType">
         <el-select
           v-model="queryParams.userType"
-          :placeholder="t('pageLabels.p8d91841edd')"
+          :placeholder="t('system.u.qingXuanZeYongHuLeiXing')"
           clearable
           class="!w-240px"
         >
@@ -32,18 +32,18 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p090a075b86')" prop="clientId">
+      <el-form-item :label="t('system.u.keHuDuanBianHao')" prop="clientId">
         <el-input
           v-model="queryParams.clientId"
-          :placeholder="t('pageLabels.p146a2f93f9')"
+          :placeholder="t('system.u.qingShuRuKeHuDuanBianHao')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('system.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('system.common.reset') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -51,29 +51,29 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column :label="t('pageLabels.p73bf8411b8')" align="center" prop="accessToken" width="300" />
-      <el-table-column :label="t('pageLabels.pf4a36e0d44')" align="center" prop="refreshToken" width="300" />
-      <el-table-column :label="t('pageLabels.pec750ef6f4')" align="center" prop="userId" />
-      <el-table-column :label="t('pageLabels.p31ab92d142')" align="center" prop="userType">
+      <el-table-column :label="t('system.u.fangWenLingPai')" align="center" prop="accessToken" width="300" />
+      <el-table-column :label="t('system.u.shuaXinLingPai')" align="center" prop="refreshToken" width="300" />
+      <el-table-column :label="t('system.pgForm.userNo')" align="center" prop="userId" />
+      <el-table-column :label="t('system.pgForm.userType')" align="center" prop="userType">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.USER_TYPE" :value="scope.row.userType" />
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p27aefecf0f')"
+        :label="t('system.u.guoQiShiJian')"
         align="center"
         prop="expiresTime"
         :formatter="dateFormatter"
         width="180"
       />
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('system.table.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
+      <el-table-column :label="t('system.table.operation')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -81,7 +81,7 @@
             @click="handleForceLogout(scope.row.accessToken)"
             v-hasPermi="['system:oauth2-token:delete']"
           >
-            {{ t('pageLabels.p11e95fb130') }}
+            {{ t('system.u.qiangTui') }}
           </el-button>
         </template>
       </el-table-column>

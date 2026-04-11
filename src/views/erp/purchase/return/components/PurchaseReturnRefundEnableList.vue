@@ -1,7 +1,7 @@
 <!-- 可退款的采购退货单列表 -->
 <template>
   <Dialog
-    :title="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl4b46d2')"
+    :title="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.xuanZeCaiGouTuiHuoJinZhanShiKeTuiKuan')"
     v-model="dialogVisible"
     :appendToBody="true"
     :scroll="true"
@@ -16,33 +16,33 @@
         :inline="true"
         label-width="68px"
       >
-        <el-form-item :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lble7e484')" prop="no">
+        <el-form-item :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.tuiHuoDanHao')" prop="no">
           <el-input
             v-model="queryParams.no"
-            :placeholder="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl1d6895')"
+            :placeholder="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.qingShuRuTuiHuoDanHao')"
             clearable
             @keyup.enter="handleQuery"
             class="!w-160px"
           />
         </el-form-item>
-        <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+        <el-form-item :label="t('crm.ui.business.detail.list.chanPin')" prop="productId">
           <GenericRemoteIdSelect
             v-model="queryParams.productId"
             class="!w-160px"
-            :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+            :placeholder="t('crm.ui.business.components.businessProduct.qingXuanZeChanPin')"
             :build-params="(kw) => ({ name: kw || undefined })"
             :load-page="ProductApi.getProductPage"
             :load-one="ProductApi.getProduct"
             :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
           />
         </el-form-item>
-        <el-form-item :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl3e81f0')" prop="orderTime">
+        <el-form-item :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.tuiHuoShiJian')" prop="orderTime">
           <el-date-picker
             v-model="queryParams.returnTime"
             value-format="YYYY-MM-DD HH:mm:ss"
             type="daterange"
-            start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
-            end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
+            start-:placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')"
+            end-:placeholder="t('crm.ui.statistics.customer.list.jieShuRiQi')"
             :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
             class="!w-160px"
           />
@@ -61,28 +61,28 @@
         :show-overflow-tooltip="true"
         :stripe="true"
         @selection-change="handleSelectionChange" table-layout="auto">
-        <el-table-column width="30" :label="t('crm.ui.sign.signRecord.lbl08202c')" type="selection" />
-        <el-table-column min-width="180" :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lble7e484')" align="center" prop="no" />
-        <el-table-column :label="t('erp.ui.finance.payment.financePayment.lbl9eb0f0')" align="center" prop="supplierName" />
-        <el-table-column :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl5856fa')" align="center" prop="productNames" min-width="200" />
+        <el-table-column width="30" :label="t('crm.ui.sign.signRecord.xuanZe')" type="selection" />
+        <el-table-column min-width="180" :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.tuiHuoDanHao')" align="center" prop="no" />
+        <el-table-column :label="t('erp.ui.finance.payment.financePayment.gongYingShang')" align="center" prop="supplierName" />
+        <el-table-column :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.chanPinXinXi')" align="center" prop="productNames" min-width="200" />
         <el-table-column
-          :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl3e81f0')"
+          :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.tuiHuoShiJian')"
           align="center"
           prop="returnTime"
           :formatter="dateFormatter2"
           width="120px" />
-        <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" align="center" prop="creatorName" />
+        <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.chuangJianRen')" align="center" prop="creatorName" />
         <el-table-column
-          :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl144b37')"
+          :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.yingTuiJinE')"
           align="center"
           prop="totalPrice"
           :formatter="erpPriceTableColumnFormatter" />
         <el-table-column
-          :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lblb42850')"
+          :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.yiTuiJinE')"
           align="center"
           prop="refundPrice"
           :formatter="erpPriceTableColumnFormatter" />
-        <el-table-column :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lble95a48')" align="center">
+        <el-table-column :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.weiTuiJinE')" align="center">
           <template #default="scope">
             <span v-if="scope.row.refundPrice === scope.row.totalPrice">0</span>
             <el-tag type="danger" v-else>

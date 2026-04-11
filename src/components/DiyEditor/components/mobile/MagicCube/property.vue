@@ -13,15 +13,15 @@
       />
       <template v-for="(hotArea, index) in formData.list" :key="index">
         <template v-if="selectedHotAreaIndex === index">
-          <el-form-item :label="t('pageLabels.p59b308c817')" :prop="`list[${index}].imgUrl`">
+          <el-form-item :label="t('mall.u.shangChuanTuPian')" :prop="`list[${index}].imgUrl`">
             <UploadImg v-model="hotArea.imgUrl" height="80px" width="80px" />
           </el-form-item>
-          <el-form-item :label="t('pageLabels.p7150220549')" :prop="`list[${index}].url`">
+          <el-form-item :label="t('mall.pgForm.link')" :prop="`list[${index}].url`">
             <AppLinkInput v-model="hotArea.url" />
           </el-form-item>
         </template>
       </template>
-      <el-form-item :label="t('pageLabels.p5e35560173')" prop="borderRadiusTop">
+      <el-form-item :label="t('mall.u.shangYuanJiao')" prop="borderRadiusTop">
         <el-slider
           v-model="formData.borderRadiusTop"
           :max="100"
@@ -31,7 +31,7 @@
           :show-input-controls="false"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p7a7e9e7228')" prop="borderRadiusBottom">
+      <el-form-item :label="t('mall.u.xiaYuanJiao')" prop="borderRadiusBottom">
         <el-slider
           v-model="formData.borderRadiusBottom"
           :max="100"
@@ -41,7 +41,7 @@
           :show-input-controls="false"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p940c88657e')" prop="space">
+      <el-form-item :label="t('mall.pgForm.interval')" prop="space">
         <el-slider
           v-model="formData.space"
           :max="100"

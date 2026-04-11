@@ -1,10 +1,10 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('crm.ui.doctor.doctor.lbl1137f4')" prop="customerId">
+      <el-form-item :label="t('crm.ui.doctor.doctor.suoShuKeHu')" prop="customerId">
         <GenericRemoteIdSelect
           v-model="formData.customerId"
-          :placeholder="t('crm.ui.business.business.lbl05d6ee')"
+          :placeholder="t('crm.ui.business.business.qingXuanZeKeHu')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="CustomerApi.getCustomerPage"
           :load-one="CustomerApi.getCustomer"
@@ -12,48 +12,48 @@
           @update:model-value="(v) => handleCustomerChange(v)"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.doctor.doctor.lbl02345b')" prop="departmentId">
-        <el-select v-model="formData.departmentId" :placeholder="t('crm.ui.doctor.doctor.lbl6402ee')" filterable clearable class="!w-1/1">
+      <el-form-item :label="t('crm.ui.doctor.doctor.suoShuKeShi')" prop="departmentId">
+        <el-select v-model="formData.departmentId" :placeholder="t('crm.ui.doctor.doctor.qingXuanZeKeShi')" filterable clearable class="!w-1/1">
           <el-option v-for="d in departmentList" :key="d.id" :label="d.name" :value="d.id" />
         </el-select>
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.doctor.doctor.lblabb748')" prop="name">
-            <el-input v-model="formData.name" :placeholder="t('crm.ui.doctor.doctor.lbl270184')" />
+          <el-form-item :label="t('crm.ui.doctor.doctor.yiShiXingMing')" prop="name">
+            <el-input v-model="formData.name" :placeholder="t('crm.ui.doctor.doctor.qingShuRuYiShiXingMing')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.doctor.doctor.lbl7e19da')" prop="title">
-            <el-input v-model="formData.title" :placeholder="t('crm.ui.doctor.doctor.lblf75c9e')" />
+          <el-form-item :label="t('crm.ui.doctor.doctor.zhiCheng')" prop="title">
+            <el-input v-model="formData.title" :placeholder="t('crm.ui.doctor.doctor.qingShuRuZhiCheng')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.doctor.doctor.lbl93b8a1')" prop="specialty">
-            <el-input v-model="formData.specialty" :placeholder="t('crm.ui.doctor.doctor.lbl412624')" />
+          <el-form-item :label="t('crm.ui.doctor.doctor.zhuanYeFangXiang')" prop="specialty">
+            <el-input v-model="formData.specialty" :placeholder="t('crm.ui.doctor.doctor.qingShuRuZhuanYeFangXiang')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item :label="t('crm.ui.doctor.doctor.kOL')" prop="kolLevel">
             <el-select v-model="formData.kolLevel" :placeholder="t('common.selectText')" class="!w-1/1">
-              <el-option :label="t('crm.ui.doctor.doctor.lbl50f51f')" :value="1" />
-              <el-option :label="t('crm.ui.doctor.doctor.lbl462120')" :value="2" />
-              <el-option :label="t('crm.ui.doctor.doctor.lblf6a93e')" :value="3" />
-              <el-option :label="t('crm.ui.doctor.doctor.lbl072d45')" :value="4" />
+              <el-option :label="t('crm.ui.doctor.doctor.guoJiaJi')" :value="1" />
+              <el-option :label="t('crm.ui.doctor.doctor.shengJi')" :value="2" />
+              <el-option :label="t('crm.ui.doctor.doctor.quYuJi')" :value="3" />
+              <el-option :label="t('crm.ui.doctor.doctor.puTong')" :value="4" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item :label="t('crm.ui.doctor.doctor.lblc911b2')" prop="trainingCertified">
+      <el-form-item :label="t('crm.ui.doctor.doctor.peiXunRenZheng')" prop="trainingCertified">
         <el-switch v-model="formData.trainingCertified" active-text="已认证" inactive-text="未认证" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.doctor.doctor.lbl91f063')" prop="academicInfo">
-        <el-input type="textarea" v-model="formData.academicInfo" :placeholder="t('crm.ui.doctor.doctor.lbled3031')" />
+      <el-form-item :label="t('crm.ui.doctor.doctor.xueShuXinXi')" prop="academicInfo">
+        <el-input type="textarea" v-model="formData.academicInfo" :placeholder="t('crm.ui.doctor.doctor.qingShuRuXueShuXinXi')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
     </el-form>
     <template #footer>

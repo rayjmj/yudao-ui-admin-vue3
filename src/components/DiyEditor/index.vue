@@ -163,7 +163,7 @@
   </el-container>
 
   <!-- 预览弹框 -->
-  <Dialog v-model="previewDialogVisible" :title="t('pageLabels.pde61aa8e1c')" width="700">
+  <Dialog v-model="previewDialogVisible" :title="t('mall.u.preview')" width="700">
     <div class="flex justify-around">
       <IFrame
         :src="previewUrl"

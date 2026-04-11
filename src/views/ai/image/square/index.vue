@@ -4,7 +4,7 @@
       v-model="queryParams.prompt"
       class="!w-full !mb-20px"
       size="large"
-      :placeholder="t('pageLabels.pd64a92ff20')"
+      :placeholder="t('ai.u.enterSearch')"
       :suffix-icon="Search"
       @keyup.enter="handleQuery"
     />

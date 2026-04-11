@@ -1,24 +1,24 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('erp.ui.finance.costcenter.costCenter.lbl747fd4')" prop="parentId">
+      <el-form-item :label="t('erp.ui.finance.costcenter.costCenter.shangJiZhongXin')" prop="parentId">
         <el-tree-select v-model="formData.parentId" :data="centerTree"
           :props="{ label: 'name', value: 'id', children: 'children' }"
-          :placeholder="t('erp.ui.finance.costcenter.costCenter.lblbb4307')" clearable check-strictly default-expand-all />
+          :placeholder="t('erp.ui.finance.costcenter.costCenter.qingXuanZeShangJiChengBenZhongXin')" clearable check-strictly default-expand-all />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.account.account.lblaa718a')" prop="code">
-        <el-input v-model="formData.code" :placeholder="t('erp.ui.finance.account.account.lbl5b527c')" />
+      <el-form-item :label="t('erp.ui.finance.account.account.bianMa')" prop="code">
+        <el-input v-model="formData.code" :placeholder="t('erp.ui.finance.account.account.qingShuRuBianMa')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.product.category.productCategory.lblae4fc2')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('crm.ui.product.category.productCategory.lblb255a5')" />
+      <el-form-item :label="t('crm.ui.product.category.productCategory.mingCheng')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('crm.ui.product.category.productCategory.qingShuRuMingCheng')" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
     </el-form>
     <template #footer>

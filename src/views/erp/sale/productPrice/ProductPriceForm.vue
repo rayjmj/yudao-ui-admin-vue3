@@ -1,34 +1,34 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+      <el-form-item :label="t('crm.ui.business.detail.list.chanPin')" prop="productId">
         <GenericRemoteIdSelect
           v-model="formData.productId"
           class="!w-1/1"
-          :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+          :placeholder="t('crm.ui.business.components.businessProduct.qingXuanZeChanPin')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="ProductApi.getProductPage"
           :load-one="ProductApi.getProduct"
           :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.sale.productPrice.productPrice.lbl008509')" prop="priceType">
+      <el-form-item :label="t('erp.ui.sale.productPrice.productPrice.jiaGeLeiXing')" prop="priceType">
         <el-select v-model="formData.priceType" :placeholder="t('common.selectText')" class="!w-1/1">
-          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lblb9169d')" :value="1" />
-          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lbl7a346d')" :value="2" />
-          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lbl47ca96')" :value="3" />
-          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lbl16bba2')" :value="4" />
-          <el-option :label="t('erp.ui.sale.productPrice.productPrice.lbl1ad4a0')" :value="5" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.chuChangJia')" :value="1" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.zongDaiJia')" :value="2" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.shengDaiJia')" :value="3" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.shiDaiJia')" :value="4" />
+          <el-option :label="t('erp.ui.sale.productPrice.productPrice.yiYuanZhiXiaoJia')" :value="5" />
         </el-select>
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.product.product.lbl2d28a1')" prop="price">
+          <el-form-item :label="t('crm.ui.product.product.jiaGe')" prop="price">
             <el-input-number v-model="formData.price" :min="0" :precision="2" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.sale.productPrice.productPrice.lbl512490')" prop="floorPrice">
+          <el-form-item :label="t('erp.ui.sale.productPrice.productPrice.diJia')" prop="floorPrice">
             <el-input-number v-model="formData.floorPrice" :min="0" :precision="2" class="!w-1/1" />
           </el-form-item>
         </el-col>
@@ -39,8 +39,8 @@
           <el-radio :value="1">停用</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
     </el-form>
     <template #footer>

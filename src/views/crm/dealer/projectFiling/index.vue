@@ -1,10 +1,10 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" prop="dealerId">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" prop="dealerId">
         <GenericRemoteIdSelect
           v-model="queryParams.dealerId"
-          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl99b926')"
+          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.qingXuanZeJingXiaoShang')"
           class="!w-240px"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="DealerApi.getDealerPage"
@@ -13,11 +13,11 @@
         />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.dealer.projectFiling.list.lblc60256')" :value="0" />
-          <el-option :label="t('crm.ui.dealer.projectFiling.list.lbl9650f8')" :value="1" />
-          <el-option :label="t('crm.ui.dealer.projectFiling.list.lble4d672')" :value="2" />
-          <el-option :label="t('crm.ui.compliance.dealerQualification.list.lbl374f76')" :value="3" />
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.qingXuanZeZhuangTai')" clearable class="!w-240px">
+          <el-option :label="t('crm.ui.dealer.projectFiling.list.daiShen')" :value="0" />
+          <el-option :label="t('crm.ui.dealer.projectFiling.list.yiTongGuo')" :value="1" />
+          <el-option :label="t('crm.ui.dealer.projectFiling.list.yiBoHui')" :value="2" />
+          <el-option :label="t('crm.ui.compliance.dealerQualification.list.yiGuoQi')" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -31,10 +31,10 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.dealer.projectFiling.projectFiling.lbl2efda1')" align="center" prop="filingNo" min-width="160px" />
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" align="center" prop="dealerName" min-width="140px" />
-      <el-table-column :label="t('crm.ui.dealer.projectFiling.projectFiling.lbldaa982')" align="center" prop="customerName" min-width="140px" />
-      <el-table-column :label="t('crm.ui.business.detail.list.lbl8552a9')" align="center" prop="productName" min-width="140px" />
+      <el-table-column :label="t('crm.ui.dealer.projectFiling.projectFiling.baoBeiBianHao')" align="center" prop="filingNo" min-width="160px" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" align="center" prop="dealerName" min-width="140px" />
+      <el-table-column :label="t('crm.ui.dealer.projectFiling.projectFiling.muBiaoYiYuan')" align="center" prop="customerName" min-width="140px" />
+      <el-table-column :label="t('crm.ui.business.detail.list.chanPin')" align="center" prop="productName" min-width="140px" />
       <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.status === 0" type="warning">待审</el-tag>
@@ -43,13 +43,13 @@
           <el-tag v-else-if="scope.row.status === 3" type="info">已过期</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.dealer.projectFiling.projectFiling.lbl58358e')" align="center" prop="protectEndDate" min-width="120px" />
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" align="center" prop="remark" />
+      <el-table-column :label="t('crm.ui.dealer.projectFiling.projectFiling.baoHuQiJieZhi')" align="center" prop="protectEndDate" min-width="120px" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" align="center" prop="remark" />
       <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180px" />
       <el-table-column :label="t('common.operate')" align="center" min-width="200px" fixed="right">
         <template #default="scope">
           <el-button link type="warning" @click="handleSubmit(scope.row.id)"
-            v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('crm.ui.compliance.adverseEvent.list.lblbe0724') }}</el-button>
+            v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('crm.ui.compliance.adverseEvent.list.tiJiaoShenPi') }}</el-button>
           <el-button link type="primary" @click="openForm('update', scope.row.id)"
             v-hasPermi="['crm:dealer-filing:update']"
             v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('common.edit') }}</el-button>

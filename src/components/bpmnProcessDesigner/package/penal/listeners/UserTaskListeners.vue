@@ -1,21 +1,21 @@
 <template>
   <div class="panel-tab__content">
     <el-table :data="elementListenersList" size="small" border>
-      <el-table-column :label="t('pageLabels.p6cd7c92cbd')" width="50px" type="index" />
+      <el-table-column :label="t('bpm.table.indexColumn')" width="50px" type="index" />
       <el-table-column
-        :label="t('pageLabels.p5b2d75aa54')"
+        :label="t('bpm.u.shiJianLeiXing')"
         min-width="80px"
         show-overflow-tooltip
         :formatter="(row) => listenerEventTypeObject[row.event]"
       />
-      <el-table-column :label="t('pageLabels.pc1cccfccaf')" min-width="80px" prop="id" show-overflow-tooltip />
+      <el-table-column :label="t('bpm.u.shiJianId')" min-width="80px" prop="id" show-overflow-tooltip />
       <el-table-column
-        :label="t('pageLabels.pff6c93d9ee')"
+        :label="t('bpm.u.jianTingQiLeiXing')"
         min-width="80px"
         show-overflow-tooltip
         :formatter="(row) => listenerTypeObject[row.listenerType]"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="90px">
+      <el-table-column :label="t('bpm.table.operation')" width="90px">
         <template #default="scope">
           <el-button size="small" link @click="openListenerForm(scope.row, scope.$index)"
             >编辑</el-button
@@ -36,13 +36,13 @@
         size="small"
         type="primary"
         preIcon="ep:plus"
-        :title="t('pageLabels.paa18b94b77')"
+        :title="t('bpm.u.tianJiaJianTingQi')"
         @click="openListenerForm(null)"
       />
       <XButton
         type="success"
         preIcon="ep:select"
-        :title="t('pageLabels.p94866ce9f8')"
+        :title="t('bpm.u.xuanZeJianTingQi')"
         size="small"
         @click="openProcessListenerDialog"
       />
@@ -51,14 +51,14 @@
     <!-- 监听器 编辑/创建 部分 -->
     <el-drawer
       v-model="listenerFormModelVisible"
-      :title="t('pageLabels.pa23a37dc2a')"
+      :title="t('bpm.u.renWuJianTingQi')"
       :size="`${width}px`"
       append-to-body
       destroy-on-close
     >
       <el-form size="small" :model="listenerForm" label-width="96px" ref="listenerFormRef">
         <el-form-item
-          :label="t('pageLabels.p5b2d75aa54')"
+          :label="t('bpm.u.shiJianLeiXing')"
           prop="event"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
         >
@@ -72,14 +72,14 @@
           </el-select>
         </el-form-item>
         <el-form-item
-          :label="t('pageLabels.p0fe3b94455')"
+          :label="t('bpm.u.jianTingQiId')"
           prop="id"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
         >
           <el-input v-model="listenerForm.id" clearable />
         </el-form-item>
         <el-form-item
-          :label="t('pageLabels.pff6c93d9ee')"
+          :label="t('bpm.u.jianTingQiLeiXing')"
           prop="listenerType"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
         >
@@ -94,7 +94,7 @@
         </el-form-item>
         <el-form-item
           v-if="listenerForm.listenerType === 'classListener'"
-          :label="t('pageLabels.pfe551e73dd')"
+          :label="t('bpm.u.javaLei')"
           prop="class"
           key="listener-class"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
@@ -103,7 +103,7 @@
         </el-form-item>
         <el-form-item
           v-if="listenerForm.listenerType === 'expressionListener'"
-          :label="t('pageLabels.p513c1c6355')"
+          :label="t('bpm.pgForm.expression')"
           prop="expression"
           key="listener-expression"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
@@ -112,7 +112,7 @@
         </el-form-item>
         <el-form-item
           v-if="listenerForm.listenerType === 'delegateExpressionListener'"
-          :label="t('pageLabels.pf5ed3fb9ed')"
+          :label="t('bpm.u.daiLiBiaoDaShi')"
           prop="delegateExpression"
           key="listener-delegate"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
@@ -121,7 +121,7 @@
         </el-form-item>
         <template v-if="listenerForm.listenerType === 'scriptListener'">
           <el-form-item
-            :label="t('pageLabels.p360cbaed9f')"
+            :label="t('bpm.u.jiaoBenGeShi')"
             prop="scriptFormat"
             key="listener-script-format"
             :rules="{ required: true, trigger: ['blur', 'change'], message: '请填写脚本格式' }"
@@ -129,19 +129,19 @@
             <el-input v-model="listenerForm.scriptFormat" clearable />
           </el-form-item>
           <el-form-item
-            :label="t('pageLabels.pf1574ac48f')"
+            :label="t('bpm.u.jiaoBenLeiXing')"
             prop="scriptType"
             key="listener-script-type"
             :rules="{ required: true, trigger: ['blur', 'change'], message: '请选择脚本类型' }"
           >
             <el-select v-model="listenerForm.scriptType">
-              <el-option :label="t('pageLabels.p95a5d467e5')" value="inlineScript" />
-              <el-option :label="t('pageLabels.p1725e40e7b')" value="externalScript" />
+              <el-option :label="t('bpm.u.neiLianJiaoBen')" value="inlineScript" />
+              <el-option :label="t('bpm.u.waiBuJiaoBen')" value="externalScript" />
             </el-select>
           </el-form-item>
           <el-form-item
             v-if="listenerForm.scriptType === 'inlineScript'"
-            :label="t('pageLabels.p2a33eaa96d')"
+            :label="t('bpm.u.jiaoBenNeiRong')"
             prop="value"
             key="listener-script"
             :rules="{ required: true, trigger: ['blur', 'change'], message: '请填写脚本内容' }"
@@ -150,7 +150,7 @@
           </el-form-item>
           <el-form-item
             v-if="listenerForm.scriptType === 'externalScript'"
-            :label="t('pageLabels.p2562275559')"
+            :label="t('bpm.u.ziYuanDiZhi')"
             prop="resource"
             key="listener-resource"
             :rules="{ required: true, trigger: ['blur', 'change'], message: '请填写资源地址' }"
@@ -160,17 +160,17 @@
         </template>
 
         <template v-if="listenerForm.event === 'timeout'">
-          <el-form-item :label="t('pageLabels.pa91e81aedd')" prop="eventDefinitionType" key="eventDefinitionType">
+          <el-form-item :label="t('bpm.u.dingShiQiLeiXing')" prop="eventDefinitionType" key="eventDefinitionType">
             <el-select v-model="listenerForm.eventDefinitionType">
-              <el-option :label="t('pageLabels.pb6fed9af83')" value="date" />
-              <el-option :label="t('pageLabels.p5d5fe00921')" value="duration" />
-              <el-option :label="t('pageLabels.pa76d0b3031')" value="cycle" />
-              <el-option :label="t('pageLabels.p72077749f7')" value="null" />
+              <el-option :label="t('bpm.u.riQi')" value="date" />
+              <el-option :label="t('bpm.u.chiXuShiChang')" value="duration" />
+              <el-option :label="t('bpm.u.xunHuan')" value="cycle" />
+              <el-option :label="t('bpm.u.wu')" value="null" />
             </el-select>
           </el-form-item>
           <el-form-item
             v-if="!!listenerForm.eventDefinitionType && listenerForm.eventDefinitionType !== 'null'"
-            :label="t('pageLabels.p70cbf60aeb')"
+            :label="t('bpm.u.dingShiQi')"
             prop="eventTimeDefinitions"
             key="eventTimeDefinitions"
             :rules="{ required: true, trigger: ['blur', 'change'], message: '请填写定时器配置' }"
@@ -195,21 +195,21 @@
         border
         style="flex: none"
       >
-        <el-table-column :label="t('pageLabels.p6cd7c92cbd')" width="50px" type="index" />
-        <el-table-column :label="t('pageLabels.p1c68495dd5')" min-width="100px" prop="name" />
+        <el-table-column :label="t('bpm.table.indexColumn')" width="50px" type="index" />
+        <el-table-column :label="t('bpm.u.ziDuanMingCheng')" min-width="100px" prop="name" />
         <el-table-column
-          :label="t('pageLabels.p750cc3d873')"
+          :label="t('bpm.u.ziDuanLeiXing')"
           min-width="80px"
           show-overflow-tooltip
           :formatter="(row) => fieldTypeObject[row.fieldType]"
         />
         <el-table-column
-          :label="t('pageLabels.p3f2caf411d')"
+          :label="t('bpm.u.ziDuanZhiBiaoDaShi')"
           min-width="100px"
           show-overflow-tooltip
           :formatter="(row) => row.string || row.expression"
         />
-        <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="100px">
+        <el-table-column :label="t('bpm.table.operation')" width="100px">
           <template #default="scope">
             <el-button size="small" link @click="openListenerFieldForm(scope.row, scope.$index)"
               >编辑</el-button
@@ -227,14 +227,14 @@
       </el-table>
 
       <div class="element-drawer__button">
-        <el-button size="small" @click="listenerFormModelVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
-        <el-button size="small" type="primary" @click="saveListenerConfig">{{ t('pageLabels.pa36a1b46d9') }}</el-button>
+        <el-button size="small" @click="listenerFormModelVisible = false">{{ t('bpm.common.cancel') }}</el-button>
+        <el-button size="small" type="primary" @click="saveListenerConfig">{{ t('bpm.u.save') }}</el-button>
       </div>
     </el-drawer>
 
     <!-- 注入西段 编辑/创建 部分 -->
     <el-dialog
-      :title="t('pageLabels.pe33a2514ed')"
+      :title="t('bpm.u.ziDuanPeiZhi')"
       v-model="listenerFieldFormModelVisible"
       width="600px"
       append-to-body
@@ -248,14 +248,14 @@
         style="height: 136px"
       >
         <el-form-item
-          :label="t('pageLabels.p565f756978')"
+          :label="t('bpm.u.ziDuanMingChengV2')"
           prop="name"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
         >
           <el-input v-model="listenerFieldForm.name" clearable />
         </el-form-item>
         <el-form-item
-          :label="t('pageLabels.pe446287b34')"
+          :label="t('bpm.u.ziDuanLeiXingV2')"
           prop="fieldType"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
         >
@@ -270,7 +270,7 @@
         </el-form-item>
         <el-form-item
           v-if="listenerFieldForm.fieldType === 'string'"
-          :label="t('pageLabels.p755624f535')"
+          :label="t('bpm.u.ziDuanZhi')"
           prop="string"
           key="field-string"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
@@ -279,7 +279,7 @@
         </el-form-item>
         <el-form-item
           v-if="listenerFieldForm.fieldType === 'expression'"
-          :label="t('pageLabels.pcd08ae80c5')"
+          :label="t('bpm.u.biaoDaShiV2')"
           prop="expression"
           key="field-expression"
           :rules="{ required: true, trigger: ['blur', 'change'] }"
@@ -288,8 +288,8 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button size="small" @click="listenerFieldFormModelVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
-        <el-button size="small" type="primary" @click="saveListenerFiled">{{ t('pageLabels.p31f9d85693') }}</el-button>
+        <el-button size="small" @click="listenerFieldFormModelVisible = false">{{ t('bpm.common.cancel') }}</el-button>
+        <el-button size="small" type="primary" @click="saveListenerFiled">{{ t('bpm.common.ok') }}</el-button>
       </template>
     </el-dialog>
   </div>

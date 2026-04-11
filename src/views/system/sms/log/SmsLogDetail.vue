@@ -1,56 +1,56 @@
 <template>
-  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" :title="t('pageLabels.p4f55ee1e68')" width="800">
+  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" :title="t('system.table.detail')" width="800">
     <el-descriptions :column="1" border>
-      <el-descriptions-item :label="t('pageLabels.p4215760e35')" min-width="120">
+      <el-descriptions-item :label="t('system.u.riZhiZhuJian')" min-width="120">
         {{ detailData.id }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p7575f73792')">
+      <el-descriptions-item :label="t('system.u.duanXinQuDao')">
         {{ channelList.find((channel) => channel.id === detailData.channelId)?.signature }}
         <dict-tag :type="DICT_TYPE.SYSTEM_SMS_CHANNEL_CODE" :value="detailData.channelCode" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p70aa4b5b76')">
+      <el-descriptions-item :label="t('system.u.duanXinMuBan')">
         {{ detailData.templateId }} | {{ detailData.templateCode }}
         <dict-tag :type="DICT_TYPE.SYSTEM_SMS_TEMPLATE_TYPE" :value="detailData.templateType" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pf626f98e20')">
+      <el-descriptions-item :label="t('system.u.apiDeMuBanBianHao')">
         {{ detailData.apiTemplateId }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p55c26aba77')">
+      <el-descriptions-item :label="t('system.u.yongHuXinXi')">
         {{ detailData.mobile }}
         <span v-if="detailData.userType && detailData.userId">
           <dict-tag :type="DICT_TYPE.USER_TYPE" :value="detailData.userType" />
           ({{ detailData.userId }})
         </span>
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p687fd11282')">
+      <el-descriptions-item :label="t('system.u.duanXinNeiRong')">
         {{ detailData.templateContent }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p84ca12ff2f')">
+      <el-descriptions-item :label="t('system.u.duanXinCanShu')">
         {{ detailData.templateParams }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p84e3802f60')">
+      <el-descriptions-item :label="t('system.table.createTime')">
         {{ formatDate(detailData.createTime) }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p9fa54101d1')">
+      <el-descriptions-item :label="t('system.u.faSongZhuangTai')">
         <dict-tag :type="DICT_TYPE.SYSTEM_SMS_SEND_STATUS" :value="detailData.sendStatus" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p98c64dd619')">
+      <el-descriptions-item :label="t('system.pgForm.sendTime')">
         {{ formatDate(detailData.sendTime) }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p721d35f17b')">
+      <el-descriptions-item :label="t('system.u.apiFaSongJieGuo')">
         {{ detailData.apiSendCode }} | {{ detailData.apiSendMsg }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pa7eb74f93a')">
+      <el-descriptions-item :label="t('system.u.apiDuanXinBianHao')">
         {{ detailData.apiSerialNo }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p2882da047d')">
+      <el-descriptions-item :label="t('system.u.apiQingQiuBianHao')">
         {{ detailData.apiRequestId }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pbb48cecc89')">
+      <el-descriptions-item :label="t('system.u.apiJieShouZhuangTai')">
         <dict-tag :type="DICT_TYPE.SYSTEM_SMS_RECEIVE_STATUS" :value="detailData.receiveStatus" />
         {{ formatDate(detailData.receiveTime) }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p00232a88be')">
+      <el-descriptions-item :label="t('system.u.apiJieShouJieGuo')">
         {{ detailData.apiReceiveCode }} | {{ detailData.apiReceiveMsg }}
       </el-descriptions-item>
     </el-descriptions>

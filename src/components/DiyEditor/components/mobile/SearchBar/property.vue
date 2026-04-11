@@ -5,12 +5,12 @@
       <el-card header="搜索热词" class="property-group" shadow="never">
         <Draggable v-model="formData.hotKeywords" :empty-item="''" :min="0">
           <template #default="{ index }">
-            <el-input v-model="formData.hotKeywords[index]" :placeholder="t('pageLabels.p0b34c52bc2')" />
+            <el-input v-model="formData.hotKeywords[index]" :placeholder="t('mall.u.qingShuRuReCi')" />
           </template>
         </Draggable>
       </el-card>
       <el-card header="搜索样式" class="property-group" shadow="never">
-        <el-form-item :label="t('pageLabels.pce12d80ee6')">
+        <el-form-item :label="t('mall.u.kuangTiYangShi')">
           <el-radio-group v-model="formData!.borderRadius">
             <el-tooltip content="方形" placement="top">
               <el-radio-button :value="0">
@@ -24,10 +24,10 @@
             </el-tooltip>
           </el-radio-group>
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p08342e5081')" prop="placeholder">
+        <el-form-item :label="t('mall.u.tiShiWenZi')" prop="placeholder">
           <el-input v-model="formData.placeholder" />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p8074b39e13')" prop="placeholderPosition">
+        <el-form-item :label="t('mall.u.wenBenWeiZhi')" prop="placeholderPosition">
           <el-radio-group v-model="formData!.placeholderPosition">
             <el-tooltip content="居左" placement="top">
               <el-radio-button value="left">
@@ -41,16 +41,16 @@
             </el-tooltip>
           </el-radio-group>
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p41b6b9120e')" prop="showScan">
+        <el-form-item :label="t('mall.u.saoYiSao')" prop="showScan">
           <el-switch v-model="formData!.showScan" />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.pb4b60c0e15')" prop="height">
+        <el-form-item :label="t('mall.u.kuangTiGaoDu')" prop="height">
           <el-slider v-model="formData!.height" :max="50" :min="28" show-input input-size="small" />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.pe71500686d')" prop="backgroundColor">
+        <el-form-item :label="t('mall.u.kuangTiYanSe')" prop="backgroundColor">
           <ColorInput v-model="formData.backgroundColor" />
         </el-form-item>
-        <el-form-item class="lef" :label="t('pageLabels.padf0dedec9')" prop="textColor">
+        <el-form-item class="lef" :label="t('mall.u.wenBenYanSe')" prop="textColor">
           <ColorInput v-model="formData.textColor" />
         </el-form-item>
       </el-card>

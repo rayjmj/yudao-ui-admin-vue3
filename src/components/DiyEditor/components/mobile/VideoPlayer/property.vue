@@ -1,7 +1,7 @@
 <template>
   <ComponentContainerProperty v-model="formData.style">
     <template #style>
-      <el-form-item :label="t('pageLabels.peea51aa44b')" prop="height">
+      <el-form-item :label="t('mall.u.height')" prop="height">
         <el-slider
           v-model="formData.style.height"
           :max="500"
@@ -13,7 +13,7 @@
       </el-form-item>
     </template>
     <el-form label-width="80px" :model="formData">
-      <el-form-item :label="t('pageLabels.p92b31218be')" prop="videoUrl">
+      <el-form-item :label="t('mall.u.shangChuanShiPin')" prop="videoUrl">
         <UploadFile
           v-model="formData.videoUrl"
           :file-type="['mp4']"
@@ -22,7 +22,7 @@
           class="min-w-80px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pb91c06ad60')" prop="posterUrl">
+      <el-form-item :label="t('mall.u.shangChuanFengMian')" prop="posterUrl">
         <UploadImg
           v-model="formData.posterUrl"
           draggable="false"
@@ -33,7 +33,7 @@
           <template #tip> 建议宽度750 </template>
         </UploadImg>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p4db314d0f6')" prop="autoplay">
+      <el-form-item :label="t('mall.u.ziDongBoFang')" prop="autoplay">
         <el-switch v-model="formData.autoplay" />
       </el-form-item>
     </el-form>

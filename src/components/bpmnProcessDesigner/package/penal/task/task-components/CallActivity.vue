@@ -1,43 +1,43 @@
 <template>
   <div>
     <el-form label-width="100px">
-      <el-form-item :label="t('pageLabels.p9c0531d66e')" prop="processInstanceName">
+      <el-form-item :label="t('bpm.u.shiLiMingCheng')" prop="processInstanceName">
         <el-input
           v-model="formData.processInstanceName"
           clearable
-          :placeholder="t('pageLabels.pbff2afe03c')"
+          :placeholder="t('bpm.u.qingShuRuShiLiMingCheng')"
           @change="updateCallActivityAttr('processInstanceName')"
         />
       </el-form-item>
 
-      <el-form-item :label="t('pageLabels.p77d03c6675')" prop="calledElement">
+      <el-form-item :label="t('bpm.u.beiDiaoYongLiuCheng')" prop="calledElement">
         <el-input
           v-model="formData.calledElement"
           clearable
-          :placeholder="t('pageLabels.p2c3373e24c')"
+          :placeholder="t('bpm.u.qingShuRuBeiDiaoYongLiuCheng')"
           @change="updateCallActivityAttr('calledElement')"
         />
       </el-form-item>
 
-      <el-form-item :label="t('pageLabels.p4b7413792b')" prop="inheritVariables">
+      <el-form-item :label="t('bpm.u.jiChengBianLiang')" prop="inheritVariables">
         <el-switch
           v-model="formData.inheritVariables"
           @change="updateCallActivityAttr('inheritVariables')"
         />
       </el-form-item>
 
-      <el-form-item :label="t('pageLabels.pa0123d0187')" prop="inheritBusinessKey">
+      <el-form-item :label="t('bpm.u.jiChengYeWuJian')" prop="inheritBusinessKey">
         <el-switch
           v-model="formData.inheritBusinessKey"
           @change="updateCallActivityAttr('inheritBusinessKey')"
         />
       </el-form-item>
 
-      <el-form-item v-if="!formData.inheritBusinessKey" :label="t('pageLabels.pe6ff1a13c4')" prop="businessKey">
+      <el-form-item v-if="!formData.inheritBusinessKey" :label="t('bpm.u.yeWuJianBiaoDaShi')" prop="businessKey">
         <el-input
           v-model="formData.businessKey"
           clearable
-          :placeholder="t('pageLabels.pf998e870ed')"
+          :placeholder="t('bpm.u.qingShuRuYeWuJianBiaoDaShi')"
           @change="updateCallActivityAttr('businessKey')"
         />
       </el-form-item>
@@ -50,18 +50,18 @@
             class="ml-auto"
             type="primary"
             preIcon="ep:plus"
-            :title="t('pageLabels.p4be7020cbb')"
+            :title="t('bpm.u.addParameter')"
             size="small"
             @click="openVariableForm('in', null, -1)"
           />
         </div>
         <el-table :data="inVariableList" max-height="240" fit border>
-          <el-table-column :label="t('pageLabels.p9394cdbfe1')" prop="source" min-width="100px" show-overflow-tooltip />
-          <el-table-column :label="t('pageLabels.p941f08313a')" prop="target" min-width="100px" show-overflow-tooltip />
-          <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="110px">
+          <el-table-column :label="t('bpm.u.yuanV2')" prop="source" min-width="100px" show-overflow-tooltip />
+          <el-table-column :label="t('bpm.u.muBiaoV2')" prop="target" min-width="100px" show-overflow-tooltip />
+          <el-table-column :label="t('bpm.table.operation')" width="110px">
             <template #default="scope">
               <el-button link @click="openVariableForm('in', scope.row, scope.$index)" size="small">
-                {{ t('pageLabels.pa7f814c0a4') }}
+                {{ t('bpm.table.edit') }}
               </el-button>
               <el-divider direction="vertical" />
               <el-button
@@ -70,7 +70,7 @@
                 style="color: #ff4d4f"
                 @click="removeVariable('in', scope.$index)"
               >
-                {{ t('pageLabels.p2f752c005e') }}
+                {{ t('bpm.u.yiChu') }}
               </el-button>
             </template>
           </el-table-column>
@@ -85,22 +85,22 @@
             class="ml-auto"
             type="primary"
             preIcon="ep:plus"
-            :title="t('pageLabels.p4be7020cbb')"
+            :title="t('bpm.u.addParameter')"
             size="small"
             @click="openVariableForm('out', null, -1)"
           />
         </div>
         <el-table :data="outVariableList" max-height="240" fit border>
-          <el-table-column :label="t('pageLabels.p9394cdbfe1')" prop="source" min-width="100px" show-overflow-tooltip />
-          <el-table-column :label="t('pageLabels.p941f08313a')" prop="target" min-width="100px" show-overflow-tooltip />
-          <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="110px">
+          <el-table-column :label="t('bpm.u.yuanV2')" prop="source" min-width="100px" show-overflow-tooltip />
+          <el-table-column :label="t('bpm.u.muBiaoV2')" prop="target" min-width="100px" show-overflow-tooltip />
+          <el-table-column :label="t('bpm.table.operation')" width="110px">
             <template #default="scope">
               <el-button
                 link
                 @click="openVariableForm('out', scope.row, scope.$index)"
                 size="small"
               >
-                {{ t('pageLabels.pa7f814c0a4') }}
+                {{ t('bpm.table.edit') }}
               </el-button>
               <el-divider direction="vertical" />
               <el-button
@@ -109,7 +109,7 @@
                 style="color: #ff4d4f"
                 @click="removeVariable('out', scope.$index)"
               >
-                {{ t('pageLabels.p2f752c005e') }}
+                {{ t('bpm.u.yiChu') }}
               </el-button>
             </template>
           </el-table-column>
@@ -120,22 +120,22 @@
     <!-- 添加或修改参数 -->
     <el-dialog
       v-model="variableDialogVisible"
-      :title="t('pageLabels.pb8a3cb935d')"
+      :title="t('bpm.u.canShuPeiZhi')"
       width="600px"
       append-to-body
       destroy-on-close
     >
       <el-form :model="varialbeFormData" label-width="80px" ref="varialbeFormRef">
-        <el-form-item :label="t('pageLabels.p016f4923c7')" prop="source">
+        <el-form-item :label="t('bpm.u.yuan')" prop="source">
           <el-input v-model="varialbeFormData.source" clearable />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p6470544c58')" prop="target">
+        <el-form-item :label="t('bpm.u.muBiao')" prop="target">
           <el-input v-model="varialbeFormData.target" clearable />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="variableDialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
-        <el-button type="primary" @click="saveVariable">{{ t('pageLabels.p31f9d85693') }}</el-button>
+        <el-button @click="variableDialogVisible = false">{{ t('bpm.common.cancel') }}</el-button>
+        <el-button type="primary" @click="saveVariable">{{ t('bpm.common.ok') }}</el-button>
       </template>
     </el-dialog>
   </div>

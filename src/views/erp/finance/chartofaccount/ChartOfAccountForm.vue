@@ -1,38 +1,38 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblcdf047')" prop="parentId">
+      <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.shangJiKeMu')" prop="parentId">
         <el-tree-select v-model="formData.parentId" :data="accountTree"
           :props="{ label: 'accountName', value: 'id', children: 'children' }"
-          :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.lblde7af8')" clearable check-strictly default-expand-all class="!w-full" />
+          :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.qingXuanZeShangJiKeMuGenKeMuLiuKong')" clearable check-strictly default-expand-all class="!w-full" />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" prop="accountCode">
-            <el-input v-model="formData.accountCode" :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.lbla3679d')" />
+          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.keMuBianMa')" prop="accountCode">
+            <el-input v-model="formData.accountCode" :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.qingShuRuKeMuBianMaRu')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName">
-            <el-input v-model="formData.accountName" :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl94bc83')" />
+          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.keMuMingCheng')" prop="accountName">
+            <el-input v-model="formData.accountName" :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.qingShuRuKeMuMingCheng')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl1cb23c')" prop="rootType">
-            <el-select v-model="formData.rootType" :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl02c934')" class="!w-full">
-              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbld96fb2')" :value="1" />
-              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl24d6df')" :value="2" />
-              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl427e5c')" :value="3" />
-              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc786f5')" :value="4" />
-              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblb098e2')" :value="5" />
-              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lble75ab1')" :value="6" />
+          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.genLeiXing')" prop="rootType">
+            <el-select v-model="formData.rootType" :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.qingXuanZeGenLeiXing')" class="!w-full">
+              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.ziChan')" :value="1" />
+              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.fuZhai')" :value="2" />
+              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.gongTong')" :value="3" />
+              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.quanYi')" :value="4" />
+              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.chengBen')" :value="5" />
+              <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.sunYi')" :value="6" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbla435f1')" prop="balanceDirection">
+          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.yuEFangXiang')" prop="balanceDirection">
             <el-radio-group v-model="formData.balanceDirection">
               <el-radio :value="1">借</el-radio>
               <el-radio :value="2">贷</el-radio>
@@ -42,7 +42,7 @@
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblcd2dd6')" prop="isGroup">
+          <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.shiFouKeMuZu')" prop="isGroup">
             <el-radio-group v-model="formData.isGroup">
               <el-radio :value="true">是（汇总科目，不可记账）</el-radio>
               <el-radio :value="false">否（明细科目，可记账）</el-radio>
@@ -50,7 +50,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('erp.ui.finance.account.account.lblaf8d69')" prop="sort">
+          <el-form-item :label="t('erp.ui.finance.account.account.paiXu')" prop="sort">
             <el-input-number v-model="formData.sort" :min="0" controls-position="right" class="!w-full" />
           </el-form-item>
         </el-col>
@@ -62,8 +62,8 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
     </el-form>
     <template #footer>

@@ -10,26 +10,26 @@
     >
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lbl3f87a0')" prop="no">
-            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.lbla47d06')" />
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.fuKuanDanHao')" prop="no">
+            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.baoCunShiZiDongShengCheng')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lbldb69d3')" prop="paymentTime">
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.fuKuanShiJian')" prop="paymentTime">
             <el-date-picker
               v-model="formData.paymentTime"
               type="date"
               value-format="x"
-              :placeholder="t('erp.ui.finance.payment.financePayment.lbl7e35d3')"
+              :placeholder="t('erp.ui.finance.payment.financePayment.xuanZeFuKuanShiJian')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lbl9eb0f0')" prop="supplierId">
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.gongYingShang')" prop="supplierId">
             <GenericRemoteIdSelect
               v-model="formData.supplierId"
-              :placeholder="t('erp.ui.finance.payment.financePayment.lble8d5df')"
+              :placeholder="t('erp.ui.finance.payment.financePayment.qingXuanZeGongYingShang')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="SupplierApi.getSupplierPage"
               :load-one="SupplierApi.getSupplier"
@@ -38,10 +38,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lblb17a0d')" prop="financeUserId">
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.caiWuRenYuan')" prop="financeUserId">
             <GenericRemoteIdSelect
               v-model="formData.financeUserId"
-              :placeholder="t('erp.ui.finance.payment.financePayment.lblc1297d')"
+              :placeholder="t('erp.ui.finance.payment.financePayment.qingXuanZeCaiWuRenYuan')"
               :build-params="(kw) => ({ keyword: kw || undefined })"
               :load-page="UserApi.getUserPage"
               :load-one="UserApi.getUser"
@@ -50,17 +50,17 @@
           </el-form-item>
         </el-col>
         <el-col :span="16">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
             <el-input
               type="textarea"
               v-model="formData.remark"
               :rows="1"
-              :placeholder="t('crm.ui.business.business.lbl09d957')"
+              :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.followup.list.lblfe6c41')" prop="fileUrl">
+          <el-form-item :label="t('crm.ui.followup.list.fuJian')" prop="fileUrl">
             <UploadFile :is-show-tip="false" v-model="formData.fileUrl" :limit="1" />
           </el-form-item>
         </el-col>
@@ -68,7 +68,7 @@
       <!-- 子表的表单 -->
       <ContentWrap>
         <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane :label="t('erp.ui.finance.payment.financePayment.lblc0df82')" name="item">
+          <el-tab-pane :label="t('erp.ui.finance.payment.financePayment.caiGouRuKuTuiHuoDan')" name="item">
             <FinancePaymentItemForm
               ref="itemFormRef"
               :supplier-id="formData.supplierId"
@@ -80,11 +80,11 @@
       </ContentWrap>
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.banktransfer.bankTransfer.lbl67df43')" prop="accountId">
+          <el-form-item :label="t('erp.ui.finance.banktransfer.bankTransfer.fuKuanZhangHu')" prop="accountId">
             <GenericRemoteIdSelect
               v-model="formData.accountId"
               class="!w-1/1"
-              :placeholder="t('erp.ui.finance.payment.financePayment.lbl9ca08a')"
+              :placeholder="t('erp.ui.finance.payment.financePayment.qingXuanZeJieSuanZhangHu')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="AccountApi.getAccountPage"
               :load-one="AccountApi.getAccount"
@@ -93,23 +93,23 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lbl376e57')" prop="totalPrice">
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.heJiFuKuan')" prop="totalPrice">
             <el-input disabled v-model="formData.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lblabdb4c')" prop="discountPrice">
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.youHuiJinE')" prop="discountPrice">
             <el-input-number
               v-model="formData.discountPrice"
               controls-position="right"
               :precision="2"
-              :placeholder="t('erp.ui.finance.payment.financePayment.lbl91dda6')"
+              :placeholder="t('erp.ui.finance.payment.financePayment.qingShuRuYouHuiJinE')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lbldb1731')">
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.shiJiFuKuan')">
             <el-input
               disabled
               v-model="formData.paymentPrice"

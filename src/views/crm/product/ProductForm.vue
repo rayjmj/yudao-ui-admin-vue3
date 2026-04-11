@@ -9,15 +9,15 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.business.components.businessProduct.lblac7995')" prop="name">
-            <el-input v-model="formData.name" :placeholder="t('crm.ui.product.product.lble9ae08')" />
+          <el-form-item :label="t('crm.ui.business.components.businessProduct.chanPinMingCheng')" prop="name">
+            <el-input v-model="formData.name" :placeholder="t('crm.ui.product.product.qingShuRuChanPinMingCheng')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserId">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')" prop="ownerUserId">
             <GenericRemoteIdSelect
               v-model="formData.ownerUserId"
-              :placeholder="t('crm.ui.business.business.lbl882e62')"
+              :placeholder="t('crm.ui.business.business.shuRuXingMingZhangHaoHuoShouJiHaoSouSuo')"
               :disabled="!!formData.id"
               :build-params="(kw) => ({ keyword: kw || undefined })"
               :load-page="UserApi.getUserPage"
@@ -27,21 +27,21 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.product.product.lblf01571')" prop="categoryId">
+          <el-form-item :label="t('crm.ui.product.product.chanPinLeiXing')" prop="categoryId">
             <el-cascader
               v-model="formData.categoryId"
               :options="productCategoryList"
               :props="defaultProps"
               class="w-1/1"
               clearable
-              :placeholder="t('crm.ui.product.product.lbl803c40')"
+              :placeholder="t('crm.ui.product.product.qingXuanZeChanPinLeiXing')"
               filterable
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')" prop="unit">
-            <el-select v-model="formData.unit" class="w-1/1" :placeholder="t('crm.ui.product.product.lbl23126c')">
+          <el-form-item :label="t('crm.ui.business.detail.businessProductList.chanPinDanWei')" prop="unit">
+            <el-select v-model="formData.unit" class="w-1/1" :placeholder="t('crm.ui.product.product.qingXuanZeDanWei')">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_UNIT)"
                 :key="dict.value"
@@ -52,15 +52,15 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.product.product.lblf986bd')" prop="no">
-            <el-input v-model="formData.no" :placeholder="t('crm.ui.product.product.lbl5c0508')" />
+          <el-form-item :label="t('crm.ui.product.product.chanPinBianMa')" prop="no">
+            <el-input v-model="formData.no" :placeholder="t('crm.ui.product.product.qingShuRuChanPinBianMa')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.product.product.lbl2d28a1')" prop="price">
+          <el-form-item :label="t('crm.ui.product.product.jiaGe')" prop="price">
             <el-input-number
               v-model="formData.price"
-              :placeholder="t('crm.ui.product.product.lblaa542f')"
+              :placeholder="t('crm.ui.product.product.qingShuRuJiaGe')"
               :min="0"
               :precision="2"
               :step="0.1"
@@ -69,13 +69,13 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.product.product.lbl7006cd')" prop="description">
-            <el-input v-model="formData.description" :placeholder="t('crm.ui.product.product.lbl8ca8fc')" />
+          <el-form-item :label="t('crm.ui.product.product.chanPinMiaoShu')" prop="description">
+            <el-input v-model="formData.description" :placeholder="t('crm.ui.product.product.qingShuRuChanPinMiaoShu')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.product.product.lbl46e9d2')" prop="status">
-            <el-select v-model="formData.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" class="w-1/1">
+          <el-form-item :label="t('crm.ui.product.product.shangJiaZhuangTai')" prop="status">
+            <el-select v-model="formData.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.qingXuanZeZhuangTai')" class="w-1/1">
               <el-option
                 v-for="dict in getIntDictOptions(DICT_TYPE.CRM_PRODUCT_STATUS)"
                 :key="dict.value"

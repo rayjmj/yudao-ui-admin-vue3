@@ -1,26 +1,26 @@
 <template>
   <el-form label-width="80px" :model="formData">
     <el-card header="按钮配置" class="property-group" shadow="never">
-      <el-form-item :label="t('pageLabels.p56e40cc4b0')" prop="direction">
+      <el-form-item :label="t('mall.u.zhanKaiFangXiang')" prop="direction">
         <el-radio-group v-model="formData.direction">
           <el-radio value="vertical">垂直</el-radio>
           <el-radio value="horizontal">水平</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p6f95d47739')" prop="showText">
+      <el-form-item :label="t('mall.u.xianShiWenZi')" prop="showText">
         <el-switch v-model="formData.showText" />
       </el-form-item>
     </el-card>
     <el-card header="按钮列表" class="property-group" shadow="never">
       <Draggable v-model="formData.list" :empty-item="{ textColor: '#fff' }">
         <template #default="{ element, index }">
-          <el-form-item :label="t('pageLabels.p1f24c1e5aa')" :prop="`list[${index}].imgUrl`">
+          <el-form-item :label="t('mall.u.tuBiao')" :prop="`list[${index}].imgUrl`">
             <UploadImg v-model="element.imgUrl" height="56px" width="56px" />
           </el-form-item>
-          <el-form-item :label="t('pageLabels.pf4d3dab8e0')" :prop="`list[${index}].text`">
+          <el-form-item :label="t('mall.u.wenZi')" :prop="`list[${index}].text`">
             <InputWithColor v-model="element.text" v-model:color="element.textColor" />
           </el-form-item>
-          <el-form-item :label="t('pageLabels.pb0fb9e44fb')" :prop="`list[${index}].url`">
+          <el-form-item :label="t('mall.u.tiaoZhuanLianJie')" :prop="`list[${index}].url`">
             <AppLinkInput v-model="element.url" />
           </el-form-item>
         </template>

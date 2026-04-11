@@ -1,16 +1,16 @@
 <template>
   <el-form label-width="80px" :model="formData" :rules="rules">
-    <el-form-item :label="t('pageLabels.p5d4f91721f')" prop="description">
+    <el-form-item :label="t('mall.u.yeMianMiaoShu')" prop="description">
       <el-input
         type="textarea"
         v-model="formData!.description"
-        :placeholder="t('pageLabels.pb105a0df07')"
+        :placeholder="t('mall.u.yongHuTongGuoWeiXinFenXiangGeiPengYouShiHuiZiDongXianShiYeMianMiaoShu')"
       />
     </el-form-item>
-    <el-form-item :label="t('pageLabels.p4a2d8a284c')" prop="backgroundColor">
+    <el-form-item :label="t('mall.u.beiJingYanSe')" prop="backgroundColor">
       <ColorInput v-model="formData!.backgroundColor" />
     </el-form-item>
-    <el-form-item :label="t('pageLabels.p8c84186614')" prop="backgroundImage">
+    <el-form-item :label="t('mall.u.beiJingTuPian')" prop="backgroundImage">
       <UploadImg v-model="formData!.backgroundImage" :limit="1">
         <template #tip>建议宽度 750px</template>
       </UploadImg>

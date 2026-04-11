@@ -1,6 +1,6 @@
 <template>
   <div style="margin-top: 16px">
-    <el-form-item :label="t('pageLabels.pe9aad903cf')">
+    <el-form-item :label="t('bpm.u.xiaoXiShiLi')">
       <div
         style="
           display: flex;
@@ -28,21 +28,21 @@
     <el-dialog
       v-model="messageModelVisible"
       :close-on-click-modal="false"
-      :title="t('pageLabels.p79761d764f')"
+      :title="t('bpm.u.chuangJianXinXiaoXi')"
       width="400px"
       append-to-body
       destroy-on-close
     >
       <el-form :model="newMessageForm" size="small" label-width="90px">
-        <el-form-item :label="t('pageLabels.pa751d49578')">
+        <el-form-item :label="t('bpm.u.xiaoXiId')">
           <el-input v-model="newMessageForm.id" clearable />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p45229f4bb4')">
+        <el-form-item :label="t('bpm.u.xiaoXiMingCheng')">
           <el-input v-model="newMessageForm.name" clearable />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button size="small" type="primary" @click="createNewMessage">{{ t('pageLabels.pee62937529') }}</el-button>
+        <el-button size="small" type="primary" @click="createNewMessage">{{ t('bpm.u.queRenV2') }}</el-button>
       </template>
     </el-dialog>
   </div>

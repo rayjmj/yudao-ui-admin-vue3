@@ -1,44 +1,44 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="600px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('crm.ui.incentive.commission.list.lblf85de5')" prop="userId">
+      <el-form-item :label="t('crm.ui.incentive.commission.list.yuanGong')" prop="userId">
         <GenericRemoteIdSelect
           v-model="formData.userId"
-          :placeholder="t('crm.ui.business.business.lbl882e62')"
+          :placeholder="t('crm.ui.business.business.shuRuXingMingZhangHaoHuoShouJiHaoSouSuo')"
           :build-params="(kw) => ({ keyword: kw || undefined })"
           :load-page="UserApi.getUserPage"
           :load-one="UserApi.getUser"
           :label-formatter="(u) => `${u.nickname}（${u.username} #${u.id}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblf67531')" prop="periodValue">
-        <el-input v-model="formData.periodValue" :placeholder="t('crm.ui.incentive.commissionRecord.commissionRecord.lbl809ab4')" />
+      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.zhouQiZhi')" prop="periodValue">
+        <el-input v-model="formData.periodValue" :placeholder="t('crm.ui.incentive.commissionRecord.commissionRecord.ruV3')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lbl443e76')" prop="ruleId">
+      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.tiChengGuiZe')" prop="ruleId">
         <GenericRemoteIdSelect
           v-model="formData.ruleId"
-          :placeholder="t('crm.ui.incentive.commissionRecord.commissionRecord.lblb49933')"
+          :placeholder="t('crm.ui.incentive.commissionRecord.commissionRecord.shuRuGuiZeMingChengSouSuo')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="CommissionRuleApi.getPage"
           :load-one="CommissionRuleApi.get"
           :label-formatter="(r) => r.name"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblc8c968')" prop="baseAmount">
+      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.jiShuJinE')" prop="baseAmount">
         <el-input-number v-model="formData.baseAmount" :precision="2" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commission.list.lbl57b029')" prop="commissionAmount">
+      <el-form-item :label="t('crm.ui.incentive.commission.list.tiChengJinE')" prop="commissionAmount">
         <el-input-number v-model="formData.commissionAmount" :precision="2" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commission.list.lbl15e697')" prop="auditStatus">
+      <el-form-item :label="t('crm.ui.incentive.commission.list.shenHeZhuangTai')" prop="auditStatus">
         <el-select v-model="formData.auditStatus" :placeholder="t('common.selectText')">
-          <el-option :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lbl68002d')" :value="0" />
-          <el-option :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lblc849a9')" :value="1" />
-          <el-option :label="t('crm.ui.dealer.projectFiling.list.lbl9650f8')" :value="2" />
-          <el-option :label="t('crm.ui.dealer.projectFiling.list.lble4d672')" :value="3" />
+          <el-option :label="t('crm.ui.incentive.commissionRecord.commissionRecord.daiShenHe')" :value="0" />
+          <el-option :label="t('crm.ui.incentive.commissionRecord.commissionRecord.shenHeZhong')" :value="1" />
+          <el-option :label="t('crm.ui.dealer.projectFiling.list.yiTongGuo')" :value="2" />
+          <el-option :label="t('crm.ui.dealer.projectFiling.list.yiBoHui')" :value="3" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.lbld1d17b')" prop="paymentStatus">
+      <el-form-item :label="t('crm.ui.incentive.commissionRecord.commissionRecord.faFangZhuangTai')" prop="paymentStatus">
         <el-radio-group v-model="formData.paymentStatus">
           <el-radio :value="0">未发放</el-radio>
           <el-radio :value="1">已发放</el-radio>

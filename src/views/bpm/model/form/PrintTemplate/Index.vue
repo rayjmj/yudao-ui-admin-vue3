@@ -80,10 +80,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <el-dialog v-model="dialogVisible" :title="t('pageLabels.p9976433686')" fullscreen>
+  <el-dialog v-model="dialogVisible" :title="t('bpm.u.ziDingYiMuBan')" fullscreen>
     <div style="margin: 0 10px">
       <el-alert
-        :title="t('pageLabels.p1315a82eff')"
+        :title="t('bpm.u.shuRuKeXuanZeChaRuLiuChengBiaoDanXuanXiangHeMoRenXuanXiang')"
         type="info"
         show-icon
         :closable="false"
@@ -110,8 +110,8 @@ onBeforeUnmount(() => {
       />
     </div>
     <div style=" float: right;margin-right: 10px">
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
-      <el-button type="primary" @click="handleConfirm">{{ t('pageLabels.p31f9d85693') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('bpm.common.cancel') }}</el-button>
+      <el-button type="primary" @click="handleConfirm">{{ t('bpm.common.ok') }}</el-button>
     </div>
   </el-dialog>
 </template>

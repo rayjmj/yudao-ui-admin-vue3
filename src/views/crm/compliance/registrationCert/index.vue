@@ -1,16 +1,16 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="auto">
-      <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl9ba13c')" prop="certNo">
-        <el-input v-model="queryParams.certNo" :placeholder="t('crm.ui.compliance.registrationCert.registrationCert.lbl31dc9d')" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.zhuCeZhengBianHao')" prop="certNo">
+        <el-input v-model="queryParams.certNo" :placeholder="t('crm.ui.compliance.registrationCert.registrationCert.qingShuRuZhuCeZhengBianHao')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl14cb93')" prop="deviceClass">
+      <el-form-item :label="t('crm.ui.compliance.registrationCert.registrationCert.qiXieFenLei')" prop="deviceClass">
         <el-select v-model="queryParams.deviceClass" :placeholder="t('common.selectText')" clearable class="!w-240px">
           <el-option v-for="dict in getIntDictOptions(DICT_TYPE.CRM_REGISTRATION_CERT_DEVICE_CLASS)" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.qingXuanZeZhuangTai')" clearable class="!w-240px">
           <el-option v-for="dict in getIntDictOptions(DICT_TYPE.CRM_REGISTRATION_CERT_STATUS)" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
@@ -25,16 +25,16 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl9ba13c')" align="center" prop="certNo" min-width="180px" />
-      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl566020')" align="center" prop="certName" min-width="200px" />
-      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl14cb93')" align="center" prop="deviceClass" min-width="100px">
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.zhuCeZhengBianHao')" align="center" prop="certNo" min-width="180px" />
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.zhuCeZhengMingCheng')" align="center" prop="certName" min-width="200px" />
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.qiXieFenLei')" align="center" prop="deviceClass" min-width="100px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_REGISTRATION_CERT_DEVICE_CLASS" :value="scope.row.deviceClass" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl044dea')" align="center" prop="registrant" min-width="140px" />
-      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.lbl390ed7')" align="center" prop="manufacturer" min-width="140px" />
-      <el-table-column :label="t('crm.ui.compliance.dealerQualification.list.lbl60c095')" align="center" min-width="200px">
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.zhuCeRen')" align="center" prop="registrant" min-width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.registrationCert.registrationCert.shengChanQiYe')" align="center" prop="manufacturer" min-width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.dealerQualification.list.youXiaoQi')" align="center" min-width="200px">
         <template #default="scope">
           {{ scope.row.validFrom }} ~ {{ scope.row.validTo }}
         </template>

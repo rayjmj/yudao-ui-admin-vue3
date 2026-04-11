@@ -10,26 +10,26 @@
     >
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.lbl5bbe69')" prop="no">
-            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.lbla47d06')" />
+          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.shouKuanDanHao')" prop="no">
+            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.baoCunShiZiDongShengCheng')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.lbl172efa')" prop="receiptTime">
+          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.shouKuanShiJian')" prop="receiptTime">
             <el-date-picker
               v-model="formData.receiptTime"
               type="date"
               value-format="x"
-              :placeholder="t('erp.ui.finance.receipt.financeReceipt.lblc2885b')"
+              :placeholder="t('erp.ui.finance.receipt.financeReceipt.xuanZeShouKuanShiJian')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.doctor.list.lbl870601')" prop="customerId">
+          <el-form-item :label="t('crm.ui.doctor.list.keHu')" prop="customerId">
             <GenericRemoteIdSelect
               v-model="formData.customerId"
-              :placeholder="t('crm.ui.business.business.lbl05d6ee')"
+              :placeholder="t('crm.ui.business.business.qingXuanZeKeHu')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="CustomerApi.getCustomerPage"
               :load-one="CustomerApi.getCustomer"
@@ -38,10 +38,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lblb17a0d')" prop="financeUserId">
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.caiWuRenYuan')" prop="financeUserId">
             <GenericRemoteIdSelect
               v-model="formData.financeUserId"
-              :placeholder="t('erp.ui.finance.payment.financePayment.lblc1297d')"
+              :placeholder="t('erp.ui.finance.payment.financePayment.qingXuanZeCaiWuRenYuan')"
               :build-params="(kw) => ({ keyword: kw || undefined })"
               :load-page="UserApi.getUserPage"
               :load-one="UserApi.getUser"
@@ -50,17 +50,17 @@
           </el-form-item>
         </el-col>
         <el-col :span="16">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
             <el-input
               type="textarea"
               v-model="formData.remark"
               :rows="1"
-              :placeholder="t('crm.ui.business.business.lbl09d957')"
+              :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.followup.list.lblfe6c41')" prop="fileUrl">
+          <el-form-item :label="t('crm.ui.followup.list.fuJian')" prop="fileUrl">
             <UploadFile :is-show-tip="false" v-model="formData.fileUrl" :limit="1" />
           </el-form-item>
         </el-col>
@@ -68,7 +68,7 @@
       <!-- 子表的表单 -->
       <ContentWrap>
         <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane :label="t('erp.ui.finance.payment.financePayment.lblc0df82')" name="item">
+          <el-tab-pane :label="t('erp.ui.finance.payment.financePayment.caiGouRuKuTuiHuoDan')" name="item">
             <FinanceReceiptItemForm
               ref="itemFormRef"
               :customer-id="formData.customerId"
@@ -80,11 +80,11 @@
       </ContentWrap>
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.lbld54167')" prop="accountId">
+          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.shouKuanZhangHu')" prop="accountId">
             <GenericRemoteIdSelect
               v-model="formData.accountId"
               class="!w-1/1"
-              :placeholder="t('erp.ui.finance.payment.financePayment.lbl9ca08a')"
+              :placeholder="t('erp.ui.finance.payment.financePayment.qingXuanZeJieSuanZhangHu')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="AccountApi.getAccountPage"
               :load-one="AccountApi.getAccount"
@@ -93,23 +93,23 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.lbl57f319')" prop="totalPrice">
+          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.heJiShouKuan')" prop="totalPrice">
             <el-input disabled v-model="formData.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lblabdb4c')" prop="discountPrice">
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.youHuiJinE')" prop="discountPrice">
             <el-input-number
               v-model="formData.discountPrice"
               controls-position="right"
               :precision="2"
-              :placeholder="t('erp.ui.finance.payment.financePayment.lbl91dda6')"
+              :placeholder="t('erp.ui.finance.payment.financePayment.qingShuRuYouHuiJinE')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.lblc569a7')">
+          <el-form-item :label="t('erp.ui.finance.receipt.financeReceipt.shiJiShouKuan')">
             <el-input
               disabled
               v-model="formData.receiptPrice"

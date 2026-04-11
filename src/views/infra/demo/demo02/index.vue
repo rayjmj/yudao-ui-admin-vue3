@@ -8,36 +8,36 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('pageLabels.p364bd1bf05')" prop="name">
+      <el-form-item :label="t('infra.pgForm.name')" prop="name">
         <el-input
           v-model="queryParams.name"
-          :placeholder="t('pageLabels.p010c15854e')"
+          :placeholder="t('infra.pgForm.namePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
+      <el-form-item :label="t('infra.table.createTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-:placeholder="t('pageLabels.p1f29196891')"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('infra.common.startDatePlaceholder')"
+          end-:placeholder="t('infra.common.endDatePlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('infra.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('infra.common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['infra:demo02-category:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p2cd9e6ce81') }}
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('infra.actions.add') }}
         </el-button>
         <el-button
           type="success"
@@ -46,10 +46,10 @@
           :loading="exportLoading"
           v-hasPermi="['infra:demo02-category:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> {{ t('pageLabels.p188896795f') }}
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('infra.actions.export') }}
         </el-button>
         <el-button type="danger" plain @click="toggleExpandAll">
-          <Icon icon="ep:sort" class="mr-5px" /> {{ t('pageLabels.pd6dc4d86fa') }}
+          <Icon icon="ep:sort" class="mr-5px" /> {{ t('infra.u.zhanKaiZheDie') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -66,16 +66,16 @@
       :default-expand-all="isExpandAll"
       v-if="refreshTable"
     >
-      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" />
-      <el-table-column :label="t('pageLabels.p364bd1bf05')" align="center" prop="name" />
+      <el-table-column :label="t('infra.table.id')" align="center" prop="id" />
+      <el-table-column :label="t('infra.pgForm.name')" align="center" prop="name" />
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('infra.table.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
+      <el-table-column :label="t('infra.table.operation')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -83,7 +83,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['infra:demo02-category:update']"
           >
-            {{ t('pageLabels.pa7f814c0a4') }}
+            {{ t('infra.table.edit') }}
           </el-button>
           <el-button
             link
@@ -91,7 +91,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['infra:demo02-category:delete']"
           >
-            {{ t('pageLabels.p3755f56f2f') }}
+            {{ t('infra.table.delete') }}
           </el-button>
         </template>
       </el-table-column>

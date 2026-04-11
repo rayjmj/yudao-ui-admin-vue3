@@ -1,7 +1,7 @@
 <template>
   <ComponentContainerProperty v-model="formData.style">
     <el-form label-width="80px" :model="formData">
-      <el-form-item :label="t('pageLabels.p59b308c817')" prop="imgUrl">
+      <el-form-item :label="t('mall.u.shangChuanTuPian')" prop="imgUrl">
         <UploadImg
           v-model="formData.imgUrl"
           draggable="false"
@@ -12,7 +12,7 @@
           <template #tip> 建议宽度750 </template>
         </UploadImg>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p7150220549')" prop="url">
+      <el-form-item :label="t('mall.pgForm.link')" prop="url">
         <AppLinkInput v-model="formData.url" />
       </el-form-item>
     </el-form>

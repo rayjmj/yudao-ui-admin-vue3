@@ -17,11 +17,11 @@
   </div>
   <ContentWrap class="mt-10px">
     <el-descriptions :column="5" direction="vertical">
-      <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lbl39bf02')">
+      <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.xianSuoLaiYuan')">
         <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_SOURCE" :value="clue.source" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lblad0911')"> {{ clue.mobile }} </el-descriptions-item>
-      <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')">
+      <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.shouJi')"> {{ clue.mobile }} </el-descriptions-item>
+      <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')">
         {{ clue.ownerUserName }}
       </el-descriptions-item>
       <el-descriptions-item :label="t('common.createTime')">

@@ -9,16 +9,16 @@
     >
       <el-row>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" prop="name">
-            <el-input v-model="formData.name" :placeholder="t('crm.ui.business.business.lbl412f28')" />
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.shangJiMingCheng')" prop="name">
+            <el-input v-model="formData.name" :placeholder="t('crm.ui.business.business.qingShuRuShangJiMingCheng')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserId">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')" prop="ownerUserId">
             <GenericRemoteIdSelect
               v-model="formData.ownerUserId"
               :disabled="formType !== 'create'"
-              :placeholder="t('crm.ui.business.business.lbl882e62')"
+              :placeholder="t('crm.ui.business.business.shuRuXingMingZhangHaoHuoShouJiHaoSouSuo')"
               :build-params="(kw) => ({ keyword: kw || undefined })"
               :load-page="UserApi.getUserPage"
               :load-one="UserApi.getUser"
@@ -27,11 +27,11 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" prop="customerId">
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.keHuMingCheng')" prop="customerId">
             <GenericRemoteIdSelect
               v-model="formData.customerId"
               :disabled="formData.customerDefault"
-              :placeholder="t('crm.ui.business.business.lbl05d6ee')"
+              :placeholder="t('crm.ui.business.business.qingXuanZeKeHu')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="CustomerApi.getCustomerPage"
               :load-one="CustomerApi.getCustomer"
@@ -42,10 +42,10 @@
       </el-row>
       <el-row>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.business.business.lbldbd11d')" prop="statusTypeId">
+          <el-form-item :label="t('crm.ui.business.business.shangJiZhuangTaiZu')" prop="statusTypeId">
             <el-select
               v-model="formData.statusTypeId"
-              :placeholder="t('crm.ui.business.business.lblc742fa')"
+              :placeholder="t('crm.ui.business.business.qingXuanZeShangJiZhuangTaiZu')"
               clearable
               class="w-1/1"
               :disabled="formType !== 'create'"
@@ -60,26 +60,26 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.business.business.lbl6c11ee')" prop="dealTime">
+          <el-form-item :label="t('crm.ui.business.business.yuJiChengJiaoRiQi')" prop="dealTime">
             <el-date-picker
               v-model="formData.dealTime"
               type="date"
               value-format="x"
-              :placeholder="t('crm.ui.business.business.lblb72351')"
+              :placeholder="t('crm.ui.business.business.xuanZeYuJiChengJiaoRiQi')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-            <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+            <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
           </el-form-item>
         </el-col>
       </el-row>
       <!-- 子表的表单 -->
       <ContentWrap>
         <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane :label="t('crm.ui.business.business.lbl6854a1')" name="product">
+          <el-tab-pane :label="t('crm.ui.business.business.chanPinQingDan')" name="product">
             <BusinessProductForm
               ref="productFormRef"
               :products="formData.products"
@@ -90,7 +90,7 @@
       </ContentWrap>
       <el-row>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.business.business.lblbec29a')" prop="totalProductPrice">
+          <el-form-item :label="t('crm.ui.business.business.chanPinZongJinE')" prop="totalProductPrice">
             <el-input
               disabled
               v-model="formData.totalProductPrice"
@@ -99,10 +99,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.business.business.lbld166c1')" prop="discountPercent">
+          <el-form-item :label="t('crm.ui.business.business.zhengDanZheKou')" prop="discountPercent">
             <el-input-number
               v-model="formData.discountPercent"
-              :placeholder="t('crm.ui.business.business.lbl03bd64')"
+              :placeholder="t('crm.ui.business.business.qingShuRuZhengDanZheKou')"
               controls-position="right"
               :min="0"
               :precision="2"
@@ -111,11 +111,11 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.business.business.lbl100b30')" prop="price">
+          <el-form-item :label="t('crm.ui.business.business.zheKouHouJinE')" prop="price">
             <el-input
               disabled
               v-model="formData.totalPrice"
-              :placeholder="t('crm.ui.business.business.lbl4ce2b8')"
+              :placeholder="t('crm.ui.business.business.qingShuRuShangJiJinE')"
               :formatter="erpPriceInputFormatter"
             />
           </el-form-item>

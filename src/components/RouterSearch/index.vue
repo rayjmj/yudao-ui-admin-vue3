@@ -1,10 +1,10 @@
 <template>
-  <ElDialog v-if="isModal" v-model="showSearch" :show-close="false" :title="t('pageLabels.p8af587c350')">
+  <ElDialog v-if="isModal" v-model="showSearch" :show-close="false" :title="t('shared.u.caiDanSouSuo')">
     <el-select
       filterable
       :reserve-keyword="false"
       remote
-      :placeholder="t('pageLabels.pace55e304a')"
+      :placeholder="t('shared.u.qingShuRuCaiDanNeiRong')"
       :remote-method="remoteMethod"
       style="width: 100%"
       @change="handleChange"
@@ -24,7 +24,7 @@
       filterable
       :reserve-keyword="false"
       remote
-      :placeholder="t('pageLabels.pace55e304a')"
+      :placeholder="t('shared.u.qingShuRuCaiDanNeiRong')"
       :remote-method="remoteMethod"
       class="overflow-hidden transition-all-600"
       :class="showTopSearch ? '!w-220px ml2' : '!w-0'"

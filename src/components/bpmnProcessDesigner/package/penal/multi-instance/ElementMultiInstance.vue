@@ -30,16 +30,16 @@
     <div v-else> 除了UserTask以外节点的多实例待实现 </div>
     <!-- 与Simple设计器配置合并，保留以前的代码 -->
     <el-form label-width="90px" style="display: none">
-      <el-form-item :label="t('pageLabels.pb92f175d11')">
-        <el-button size="small" @click="changeConfig('依次审批')">{{ t('pageLabels.p54b1efdad1') }}</el-button>
-        <el-button size="small" @click="changeConfig('会签')">{{ t('pageLabels.p7d5b59e62b') }}</el-button>
-        <el-button size="small" @click="changeConfig('或签')">{{ t('pageLabels.p321f5ef491') }}</el-button>
+      <el-form-item :label="t('bpm.u.kuaiJiePeiZhi')">
+        <el-button size="small" @click="changeConfig('依次审批')">{{ t('bpm.u.yiCiShenPi') }}</el-button>
+        <el-button size="small" @click="changeConfig('会签')">{{ t('bpm.u.huiQian') }}</el-button>
+        <el-button size="small" @click="changeConfig('或签')">{{ t('bpm.u.huoQian') }}</el-button>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pc6b53a52fd')">
+      <el-form-item :label="t('bpm.u.huiQianLeiXing')">
         <el-select v-model="loopCharacteristics" @change="changeLoopCharacteristicsType">
-          <el-option :label="t('pageLabels.p92992114c9')" value="ParallelMultiInstance" />
-          <el-option :label="t('pageLabels.p8cfd32e6b7')" value="SequentialMultiInstance" />
-          <el-option :label="t('pageLabels.p72077749f7')" value="Null" />
+          <el-option :label="t('bpm.u.bingXingDuoChongShiJian')" value="ParallelMultiInstance" />
+          <el-option :label="t('bpm.u.shiXuDuoChongShiJian')" value="SequentialMultiInstance" />
+          <el-option :label="t('bpm.u.wu')" value="Null" />
         </el-select>
       </el-form-item>
       <template
@@ -48,21 +48,21 @@
           loopCharacteristics === 'SequentialMultiInstance'
         "
       >
-        <el-form-item :label="t('pageLabels.pcdb882061e')" key="loopCardinality">
+        <el-form-item :label="t('bpm.u.xunHuanShuLiang')" key="loopCardinality">
           <el-input
             v-model="loopInstanceForm.loopCardinality"
             clearable
             @change="updateLoopCardinality"
           />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.pf8dd3e84b8')" key="collection" v-show="false">
+        <el-form-item :label="t('bpm.u.jiHe')" key="collection" v-show="false">
           <el-input v-model="loopInstanceForm.collection" clearable @change="updateLoopBase" />
         </el-form-item>
         <!-- add by 由于「元素变量」暂时用不到，所以这里 display 为 none -->
-        <el-form-item :label="t('pageLabels.p7c0116b088')" key="elementVariable" style="display: none">
+        <el-form-item :label="t('bpm.u.yuanSuBianLiang')" key="elementVariable" style="display: none">
           <el-input v-model="loopInstanceForm.elementVariable" clearable @change="updateLoopBase" />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p04d7bd91d6')" key="completionCondition">
+        <el-form-item :label="t('bpm.u.wanChengTiaoJian')" key="completionCondition">
           <el-input
             v-model="loopInstanceForm.completionCondition"
             clearable
@@ -70,29 +70,29 @@
           />
         </el-form-item>
         <!-- add by 由于「异步状态」暂时用不到，所以这里 display 为 none -->
-        <el-form-item :label="t('pageLabels.pf4dfa6f992')" key="async" style="display: none">
+        <el-form-item :label="t('bpm.u.yiBuZhuangTai')" key="async" style="display: none">
           <el-checkbox
             v-model="loopInstanceForm.asyncBefore"
-            :label="t('pageLabels.p027f21cef8')"
+            :label="t('bpm.u.yiBuQian')"
             value="异步前"
             @change="updateLoopAsync('asyncBefore')"
           />
           <el-checkbox
             v-model="loopInstanceForm.asyncAfter"
-            :label="t('pageLabels.p02e9483370')"
+            :label="t('bpm.u.yiBuHou')"
             value="异步后"
             @change="updateLoopAsync('asyncAfter')"
           />
           <el-checkbox
             v-model="loopInstanceForm.exclusive"
             v-if="loopInstanceForm.asyncAfter || loopInstanceForm.asyncBefore"
-            :label="t('pageLabels.p7b37cc8d1f')"
+            :label="t('bpm.u.paiChu')"
             value="排除"
             @change="updateLoopAsync('exclusive')"
           />
         </el-form-item>
         <el-form-item
-          :label="t('pageLabels.p616f344863')"
+          :label="t('bpm.u.chongShiZhouQi')"
           prop="timeCycle"
           v-if="loopInstanceForm.asyncAfter || loopInstanceForm.asyncBefore"
           key="timeCycle"

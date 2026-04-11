@@ -1,16 +1,16 @@
 <template>
   <div class="panel-tab__content">
     <el-form label-width="80px">
-      <el-form-item :label="t('pageLabels.pb928cc5ca7')">
+      <el-form-item :label="t('bpm.u.liuChengBiaoDan')">
         <!--        <el-input v-model="formKey" clearable @change="updateElementFormKey" />-->
         <el-select v-model="formKey" clearable @change="updateElementFormKey">
           <el-option v-for="form in formList" :key="form.id" :label="form.name" :value="form.id" />
         </el-select>
       </el-form-item>
-      <!--      <el-form-item :label="t('pageLabels.p80727ad3cc')">-->
+      <!--      <el-form-item :label="t('bpm.u.yeWuBiaoShi')">-->
       <!--        <el-select v-model="businessKey" @change="updateElementBusinessKey">-->
       <!--          <el-option v-for="i in fieldList" :key="i.id" :value="i.id" :label="i.label" />-->
-      <!--          <el-option :label="t('pageLabels.p72077749f7')" value="" />-->
+      <!--          <el-option :label="t('bpm.u.wu')" value="" />-->
       <!--        </el-select>-->
       <!--      </el-form-item>-->
     </el-form>
@@ -19,22 +19,22 @@
     <!--    <div class="element-property list-property">-->
     <!--      <el-divider><Icon icon="ep:coin" /> 表单字段</el-divider>-->
     <!--      <el-table :data="fieldList" max-height="240" fit border>-->
-    <!--        <el-table-column :label="t('pageLabels.p6cd7c92cbd')" type="index" width="50px" />-->
-    <!--        <el-table-column :label="t('pageLabels.p1c68495dd5')" prop="label" min-width="80px" show-overflow-tooltip />-->
+    <!--        <el-table-column :label="t('bpm.table.indexColumn')" type="index" width="50px" />-->
+    <!--        <el-table-column :label="t('bpm.u.ziDuanMingCheng')" prop="label" min-width="80px" show-overflow-tooltip />-->
     <!--        <el-table-column-->
-    <!--          :label="t('pageLabels.p750cc3d873')"-->
+    <!--          :label="t('bpm.u.ziDuanLeiXing')"-->
     <!--          prop="type"-->
     <!--          min-width="80px"-->
     <!--          :formatter="(row) => fieldType[row.type] || row.type"-->
     <!--          show-overflow-tooltip-->
     <!--        />-->
     <!--        <el-table-column-->
-    <!--          :label="t('pageLabels.pd93919c37b')"-->
+    <!--          :label="t('bpm.u.moRenZhi')"-->
     <!--          prop="defaultValue"-->
     <!--          min-width="80px"-->
     <!--          show-overflow-tooltip-->
     <!--        />-->
-    <!--        <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="90px">-->
+    <!--        <el-table-column :label="t('bpm.table.operation')" width="90px">-->
     <!--          <template #default="scope">-->
     <!--            <el-button type="primary" link @click="openFieldForm(scope, scope.$index)"-->
     <!--              >编辑</el-button-->
@@ -52,41 +52,41 @@
     <!--      </el-table>-->
     <!--    </div>-->
     <!--    <div class="element-drawer__button">-->
-    <!--      <XButton type="primary" proIcon="ep:plus" :title="t('pageLabels.pf2772f08ad')" @click="openFieldForm(null, -1)" />-->
+    <!--      <XButton type="primary" proIcon="ep:plus" :title="t('bpm.u.tianJiaZiDuan')" @click="openFieldForm(null, -1)" />-->
     <!--    </div>-->
 
     <!--字段配置侧边栏-->
     <!--    <el-drawer-->
     <!--      v-model="fieldModelVisible"-->
-    <!--      :title="t('pageLabels.pe33a2514ed')"-->
+    <!--      :title="t('bpm.u.ziDuanPeiZhi')"-->
     <!--      :size="`${width}px`"-->
     <!--      append-to-body-->
     <!--      destroy-on-close-->
     <!--    >-->
     <!--      <el-form :model="formFieldForm" label-width="90px">-->
-    <!--        <el-form-item :label="t('pageLabels.pa143fed6c0')">-->
+    <!--        <el-form-item :label="t('bpm.u.ziDuanId')">-->
     <!--          <el-input v-model="formFieldForm.id" clearable />-->
     <!--        </el-form-item>-->
-    <!--        <el-form-item :label="t('pageLabels.pe4e46c7235')">-->
+    <!--        <el-form-item :label="t('bpm.pgForm.type')">-->
     <!--          <el-select-->
     <!--            v-model="formFieldForm.typeType"-->
-    <!--            :placeholder="t('pageLabels.pc466e23e7d')"-->
+    <!--            :placeholder="t('bpm.u.qingXuanZeZiDuanLeiXing')"-->
     <!--            clearable-->
     <!--            @change="changeFieldTypeType"-->
     <!--          >-->
     <!--            <el-option v-for="(value, key) of fieldType" :label="value" :value="key" :key="key" />-->
     <!--          </el-select>-->
     <!--        </el-form-item>-->
-    <!--        <el-form-item :label="t('pageLabels.pd2986e7e9b')" v-if="formFieldForm.typeType === 'custom'">-->
+    <!--        <el-form-item :label="t('bpm.u.leiXingMingCheng')" v-if="formFieldForm.typeType === 'custom'">-->
     <!--          <el-input v-model="formFieldForm.type" clearable />-->
     <!--        </el-form-item>-->
-    <!--        <el-form-item :label="t('pageLabels.p1be7ae4fc2')">-->
+    <!--        <el-form-item :label="t('bpm.u.name')">-->
     <!--          <el-input v-model="formFieldForm.label" clearable />-->
     <!--        </el-form-item>-->
-    <!--        <el-form-item :label="t('pageLabels.pb97fc0d942')" v-if="formFieldForm.typeType === 'date'">-->
+    <!--        <el-form-item :label="t('bpm.u.shiJianGeShi')" v-if="formFieldForm.typeType === 'date'">-->
     <!--          <el-input v-model="formFieldForm.datePattern" clearable />-->
     <!--        </el-form-item>-->
-    <!--        <el-form-item :label="t('pageLabels.pd93919c37b')">-->
+    <!--        <el-form-item :label="t('bpm.u.moRenZhi')">-->
     <!--          <el-input v-model="formFieldForm.defaultValue" clearable />-->
     <!--        </el-form-item>-->
     <!--      </el-form>-->
@@ -101,10 +101,10 @@
     <!--          >-->
     <!--        </p>-->
     <!--        <el-table :data="fieldEnumList" key="enum-table" max-height="240" fit border>-->
-    <!--          <el-table-column :label="t('pageLabels.p6cd7c92cbd')" width="50px" type="index" />-->
-    <!--          <el-table-column :label="t('pageLabels.p6f0d81ae94')" prop="id" min-width="100px" show-overflow-tooltip />-->
-    <!--          <el-table-column :label="t('pageLabels.pe5306ce2a8')" prop="name" min-width="100px" show-overflow-tooltip />-->
-    <!--          <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="90px">-->
+    <!--          <el-table-column :label="t('bpm.table.indexColumn')" width="50px" type="index" />-->
+    <!--          <el-table-column :label="t('bpm.u.meiJuZhiBianHao')" prop="id" min-width="100px" show-overflow-tooltip />-->
+    <!--          <el-table-column :label="t('bpm.u.meiJuZhiMingCheng')" prop="name" min-width="100px" show-overflow-tooltip />-->
+    <!--          <el-table-column :label="t('bpm.table.operation')" width="90px">-->
     <!--            <template #default="scope">-->
     <!--              <el-button-->
     <!--                type="primary"-->
@@ -134,10 +134,10 @@
     <!--        >-->
     <!--      </p>-->
     <!--      <el-table :data="fieldConstraintsList" key="validation-table" max-height="240" fit border>-->
-    <!--        <el-table-column :label="t('pageLabels.p6cd7c92cbd')" width="50px" type="index" />-->
-    <!--        <el-table-column :label="t('pageLabels.pd33397fa5d')" prop="name" min-width="100px" show-overflow-tooltip />-->
-    <!--        <el-table-column :label="t('pageLabels.p2c29b8b1ac')" prop="config" min-width="100px" show-overflow-tooltip />-->
-    <!--        <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="90px">-->
+    <!--        <el-table-column :label="t('bpm.table.indexColumn')" width="50px" type="index" />-->
+    <!--        <el-table-column :label="t('bpm.u.yueShuMingCheng')" prop="name" min-width="100px" show-overflow-tooltip />-->
+    <!--        <el-table-column :label="t('bpm.u.yueShuPeiZhi')" prop="config" min-width="100px" show-overflow-tooltip />-->
+    <!--        <el-table-column :label="t('bpm.table.operation')" width="90px">-->
     <!--          <template #default="scope">-->
     <!--            <el-button-->
     <!--              type="primary"-->
@@ -166,10 +166,10 @@
     <!--        >-->
     <!--      </p>-->
     <!--      <el-table :data="fieldPropertiesList" key="property-table" max-height="240" fit border>-->
-    <!--        <el-table-column :label="t('pageLabels.p6cd7c92cbd')" width="50px" type="index" />-->
-    <!--        <el-table-column :label="t('pageLabels.pabf37f9bc1')" prop="id" min-width="100px" show-overflow-tooltip />-->
-    <!--        <el-table-column :label="t('pageLabels.p4f7517f101')" prop="value" min-width="100px" show-overflow-tooltip />-->
-    <!--        <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="90px">-->
+    <!--        <el-table-column :label="t('bpm.table.indexColumn')" width="50px" type="index" />-->
+    <!--        <el-table-column :label="t('bpm.u.shuXingBianHao')" prop="id" min-width="100px" show-overflow-tooltip />-->
+    <!--        <el-table-column :label="t('bpm.u.shuXingZhiV2')" prop="value" min-width="100px" show-overflow-tooltip />-->
+    <!--        <el-table-column :label="t('bpm.table.operation')" width="90px">-->
     <!--          <template #default="scope">-->
     <!--            <el-button-->
     <!--              type="primary"-->
@@ -191,8 +191,8 @@
 
     <!--      &lt;!&ndash; 底部按钮 &ndash;&gt;-->
     <!--      <div class="element-drawer__button">-->
-    <!--        <el-button>{{ t('pageLabels.pd54aeadcbe') }}</el-button>-->
-    <!--        <el-button type="primary" @click="saveField">{{ t('pageLabels.pa36a1b46d9') }}</el-button>-->
+    <!--        <el-button>{{ t('bpm.common.cancel') }}</el-button>-->
+    <!--        <el-button type="primary" @click="saveField">{{ t('bpm.u.save') }}</el-button>-->
     <!--      </div>-->
     <!--    </el-drawer>-->
 
@@ -204,22 +204,22 @@
     <!--      destroy-on-close-->
     <!--    >-->
     <!--      <el-form :model="fieldOptionForm" label-width="96px">-->
-    <!--        <el-form-item :label="t('pageLabels.p76b9368af2')" v-if="fieldOptionType !== 'constraint'" key="option-id">-->
+    <!--        <el-form-item :label="t('bpm.u.bianHaoId')" v-if="fieldOptionType !== 'constraint'" key="option-id">-->
     <!--          <el-input v-model="fieldOptionForm.id" clearable />-->
     <!--        </el-form-item>-->
-    <!--        <el-form-item :label="t('pageLabels.p1be7ae4fc2')" v-if="fieldOptionType !== 'property'" key="option-name">-->
+    <!--        <el-form-item :label="t('bpm.u.name')" v-if="fieldOptionType !== 'property'" key="option-name">-->
     <!--          <el-input v-model="fieldOptionForm.name" clearable />-->
     <!--        </el-form-item>-->
-    <!--        <el-form-item :label="t('pageLabels.pd7d7ce790b')" v-if="fieldOptionType === 'constraint'" key="option-config">-->
+    <!--        <el-form-item :label="t('bpm.u.peiZhi')" v-if="fieldOptionType === 'constraint'" key="option-config">-->
     <!--          <el-input v-model="fieldOptionForm.config" clearable />-->
     <!--        </el-form-item>-->
-    <!--        <el-form-item :label="t('pageLabels.p321b955840')" v-if="fieldOptionType === 'property'" key="option-value">-->
+    <!--        <el-form-item :label="t('bpm.u.zhi')" v-if="fieldOptionType === 'property'" key="option-value">-->
     <!--          <el-input v-model="fieldOptionForm.value" clearable />-->
     <!--        </el-form-item>-->
     <!--      </el-form>-->
     <!--      <template #footer>-->
-    <!--        <el-button @click="fieldOptionModelVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>-->
-    <!--        <el-button type="primary" @click="saveFieldOption">{{ t('pageLabels.p31f9d85693') }}</el-button>-->
+    <!--        <el-button @click="fieldOptionModelVisible = false">{{ t('bpm.common.cancel') }}</el-button>-->
+    <!--        <el-button type="primary" @click="saveFieldOption">{{ t('bpm.common.ok') }}</el-button>-->
     <!--      </template>-->
     <!--    </el-dialog>-->
   </div>

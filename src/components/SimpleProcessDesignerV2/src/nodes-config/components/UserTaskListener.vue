@@ -14,14 +14,14 @@
       <div v-if="configForm[`task${listener.type}ListenerEnable`]">
         <el-form-item>
           <el-alert
-            :title="t('pageLabels.p8419a5e895')"
+            :title="t('bpm.u.jinZhiChiPostQingQiuYiQingQiuTiFangShiJieShouCanShu')"
             type="warning"
             show-icon
             :closable="false"
           />
         </el-form-item>
         <el-form-item
-          :label="t('pageLabels.p0e84ef42ae')"
+          :label="t('bpm.u.qingQiuDiZhi')"
           :prop="`task${listener.type}ListenerPath`"
           :rules="{
             required: true,

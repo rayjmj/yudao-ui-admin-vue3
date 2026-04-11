@@ -8,64 +8,64 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('erp.ui.stock.out.stockOut.lbl7d2756')" prop="no">
+      <el-form-item :label="t('erp.ui.stock.out.stockOut.chuKuDanHao')" prop="no">
         <el-input
           v-model="queryParams.no"
-          :placeholder="t('erp.ui.stock.out.list.lbld20c02')"
+          :placeholder="t('erp.ui.stock.out.list.qingShuRuChuKuDanHao')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+      <el-form-item :label="t('crm.ui.business.detail.list.chanPin')" prop="productId">
         <GenericRemoteIdSelect
           v-model="queryParams.productId"
           class="!w-240px"
-          :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+          :placeholder="t('crm.ui.business.components.businessProduct.qingXuanZeChanPin')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="ProductApi.getProductPage"
           :load-one="ProductApi.getProduct"
           :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.stock.out.stockOut.lbld1b039')" prop="outTime">
+      <el-form-item :label="t('erp.ui.stock.out.stockOut.chuKuShiJian')" prop="outTime">
         <el-date-picker
           v-model="queryParams.outTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
-          end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
+          start-:placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')"
+          end-:placeholder="t('crm.ui.statistics.customer.list.jieShuRiQi')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.doctor.list.lbl870601')" prop="customerId">
+      <el-form-item :label="t('crm.ui.doctor.list.keHu')" prop="customerId">
         <GenericRemoteIdSelect
           v-model="queryParams.customerId"
           class="!w-240px"
-          :placeholder="t('erp.ui.stock.out.list.lbl9ed04a')"
+          :placeholder="t('erp.ui.stock.out.list.qingXuanZeGongKeHu')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="CustomerApi.getCustomerPage"
           :load-one="CustomerApi.getCustomer"
           :label-formatter="(c) => c.name"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.stock.check.list.lbl4e1c50')" prop="warehouseId">
+      <el-form-item :label="t('erp.ui.stock.check.list.cangKu')" prop="warehouseId">
         <GenericRemoteIdSelect
           v-model="queryParams.warehouseId"
           class="!w-240px"
-          :placeholder="t('erp.ui.stock.check.list.lbl3bbb84')"
+          :placeholder="t('erp.ui.stock.check.list.qingXuanZeCangKu')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="WarehouseApi.getWarehousePage"
           :load-one="WarehouseApi.getWarehouse"
           :label-formatter="(w) => w.name"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creator">
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.chuangJianRen')" prop="creator">
         <GenericRemoteIdSelect
           v-model="queryParams.creator"
           class="!w-240px"
-          :placeholder="t('erp.ui.stock.check.list.lbl49d551')"
+          :placeholder="t('erp.ui.stock.check.list.qingXuanZeChuangJianRen')"
           :build-params="(kw) => ({ keyword: kw || undefined })"
           :load-page="getUserPage"
           :load-one="getUser"
@@ -73,7 +73,7 @@
         />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.lbl77df58')" clearable class="!w-240px">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.compliance.dealerQualification.list.qingXuanZeZhuangTai')" clearable class="!w-240px">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.ERP_AUDIT_STATUS)"
             :key="dict.value"
@@ -82,10 +82,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
         <el-input
           v-model="queryParams.remark"
-          :placeholder="t('crm.ui.business.business.lbl09d957')"
+          :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -109,7 +109,7 @@
           :loading="exportLoading"
           v-hasPermi="['erp:stock-out:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.lbl96795f') }}
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.daoChu') }}
         </el-button>
         <el-button
           type="danger"
@@ -132,24 +132,24 @@
       :stripe="true"
       :show-overflow-tooltip="true"
       @selection-change="handleSelectionChange" table-layout="auto">
-      <el-table-column width="30" :label="t('crm.ui.sign.signRecord.lbl08202c')" type="selection" />
-      <el-table-column min-width="180" :label="t('erp.ui.stock.out.stockOut.lbl7d2756')" align="center" prop="no" />
-      <el-table-column :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.lbl5856fa')" align="center" prop="productNames" min-width="200" />
-      <el-table-column :label="t('crm.ui.doctor.list.lbl870601')" align="center" prop="customerName" />
+      <el-table-column width="30" :label="t('crm.ui.sign.signRecord.xuanZe')" type="selection" />
+      <el-table-column min-width="180" :label="t('erp.ui.stock.out.stockOut.chuKuDanHao')" align="center" prop="no" />
+      <el-table-column :label="t('erp.ui.purchase.return.components.purchaseReturnRefundEnableList.chanPinXinXi')" align="center" prop="productNames" min-width="200" />
+      <el-table-column :label="t('crm.ui.doctor.list.keHu')" align="center" prop="customerName" />
       <el-table-column
-        :label="t('erp.ui.stock.out.stockOut.lbld1b039')"
+        :label="t('erp.ui.stock.out.stockOut.chuKuShiJian')"
         align="center"
         prop="outTime"
         :formatter="dateFormatter2"
         width="120px" />
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" align="center" prop="creatorName" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.chuangJianRen')" align="center" prop="creatorName" />
       <el-table-column
-        :label="t('crm.ui.business.components.businessProduct.lbl893190')"
+        :label="t('crm.ui.business.components.businessProduct.shuLiang')"
         align="center"
         prop="totalCount"
         :formatter="erpCountTableColumnFormatter" />
       <el-table-column
-        :label="t('erp.ui.finance.bankstatement.list.lbl3c40c9')"
+        :label="t('erp.ui.finance.bankstatement.list.jinE')"
         align="center"
         prop="totalPrice"
         :formatter="erpPriceTableColumnFormatter" />
@@ -165,7 +165,7 @@
             @click="openForm('detail', scope.row.id)"
             v-hasPermi="['erp:stock-out:query']"
           >
-            {{ t('erp.ui.finance.budget.list.lblee1e68') }}
+            {{ t('erp.ui.finance.budget.list.xiangQing') }}
           </el-button>
           <el-button
             link
@@ -183,7 +183,7 @@
             v-hasPermi="['erp:stock-out:update-status']"
             v-if="scope.row.status === 10"
           >
-            {{ t('erp.ui.finance.budget.list.lbl0cb75d') }}
+            {{ t('erp.ui.finance.budget.list.shenPi') }}
           </el-button>
           <el-button
             link
@@ -192,7 +192,7 @@
             v-hasPermi="['erp:stock-out:update-status']"
             v-else
           >
-            {{ t('erp.ui.finance.payment.list.lbl19f789') }}
+            {{ t('erp.ui.finance.payment.list.fanShenPi') }}
           </el-button>
           <el-button
             link

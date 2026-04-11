@@ -9,29 +9,29 @@
     :disabled="disabled"
   >
     <el-table :data="formData" show-summary :summary-method="getSummaries" class="-mt-10px" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" align="center" min-width="60" />
-      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.lbl919b68')" min-width="200">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" type="index" align="center" min-width="60" />
+      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.caiGouDanJuBianHao')" min-width="200">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.bizNo" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.lbl43584d')" prop="totalPrice" fixed="right" min-width="100">
+      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.yingFuJinE')" prop="totalPrice" fixed="right" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.totalPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.lbl161fa6')" prop="paidPrice" fixed="right" min-width="100">
+      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.yiFuJinE')" prop="paidPrice" fixed="right" min-width="100">
         <template #default="{ row }">
           <el-form-item class="mb-0px!">
             <el-input disabled v-model="row.paidPrice" :formatter="erpPriceInputFormatter" />
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.lbldf7a4f')" prop="paymentPrice" fixed="right" min-width="115">
+      <el-table-column :label="t('erp.ui.finance.payment.components.financePaymentItem.benCiFuKuan')" prop="paymentPrice" fixed="right" min-width="115">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.paymentPrice`" class="mb-0px!">
             <el-input-number
@@ -43,10 +43,10 @@
           </el-form-item>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" min-width="150">
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" min-width="150">
         <template #default="{ row, $index }">
           <el-form-item :prop="`${$index}.remark`" class="mb-0px!">
-            <el-input v-model="row.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+            <el-input v-model="row.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
           </el-form-item>
         </template>
       </el-table-column>
@@ -58,8 +58,8 @@
     </el-table>
   </el-form>
   <el-row justify="center" class="mt-3" v-if="!disabled">
-    <el-button @click="handleOpenPurchaseIn" round>{{ t('erp.ui.finance.payment.components.financePaymentItem.lbl124d9d') }}</el-button>
-    <el-button @click="handleOpenPurchaseReturn" round>{{ t('erp.ui.finance.payment.components.financePaymentItem.lblb930c3') }}</el-button>
+    <el-button @click="handleOpenPurchaseIn" round>{{ t('erp.ui.finance.payment.components.financePaymentItem.tianJiaCaiGouRuKuDan') }}</el-button>
+    <el-button @click="handleOpenPurchaseReturn" round>{{ t('erp.ui.finance.payment.components.financePaymentItem.tianJiaCaiGouTuiHuoDan') }}</el-button>
   </el-row>
 
   <!-- 可付款的【采购入库单】列表 -->

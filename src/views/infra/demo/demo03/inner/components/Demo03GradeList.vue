@@ -8,11 +8,11 @@
       :stripe="true"
       :show-overflow-tooltip="true"
     >
-      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" />
-      <el-table-column :label="t('pageLabels.p364bd1bf05')" align="center" prop="name" />
-      <el-table-column :label="t('pageLabels.p10b965b948')" align="center" prop="teacher" />
+      <el-table-column :label="t('infra.table.id')" align="center" prop="id" />
+      <el-table-column :label="t('infra.pgForm.name')" align="center" prop="name" />
+      <el-table-column :label="t('infra.u.banZhuRen')" align="center" prop="teacher" />
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('infra.table.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"

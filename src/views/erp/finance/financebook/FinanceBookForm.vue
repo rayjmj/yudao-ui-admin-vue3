@@ -1,16 +1,16 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="500">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="80px" v-loading="formLoading">
-      <el-form-item :label="t('erp.ui.finance.financebook.financeBook.lbl0397d7')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('erp.ui.finance.financebook.financeBook.lbl4450e3')" />
+      <el-form-item :label="t('erp.ui.finance.financebook.financeBook.zhangBuMingCheng')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('erp.ui.finance.financebook.financeBook.ruFaDingZhangBuGuanLiZhangBu')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.financebook.financeBook.lbl54dc38')" prop="description">
-        <el-input v-model="formData.description" type="textarea" :rows="3" :placeholder="t('erp.ui.finance.financebook.financeBook.lblf9fb8d')" />
+      <el-form-item :label="t('erp.ui.finance.financebook.financeBook.miaoShu')" prop="description">
+        <el-input v-model="formData.description" type="textarea" :rows="3" :placeholder="t('erp.ui.finance.financebook.financeBook.qingShuRuZhangBuMiaoShu')" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
         <el-select v-model="formData.status" class="!w-full">
-          <el-option :label="t('crm.ui.incentive.commissionRule.list.lblca3dd4')" :value="0" />
-          <el-option :label="t('erp.ui.finance.dimension.dimension.lble55188')" :value="1" />
+          <el-option :label="t('crm.ui.incentive.commissionRule.list.qiYong')" :value="0" />
+          <el-option :label="t('erp.ui.finance.dimension.dimension.tingYong')" :value="1" />
         </el-select>
       </el-form-item>
     </el-form>

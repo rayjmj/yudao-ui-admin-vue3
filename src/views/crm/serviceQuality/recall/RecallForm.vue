@@ -3,10 +3,10 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+          <el-form-item :label="t('crm.ui.business.detail.list.chanPin')" prop="productId">
             <GenericRemoteIdSelect
               v-model="formData.productId"
-              :placeholder="t('crm.ui.marketing.demoStock.demoStock.lbl0d130b')"
+              :placeholder="t('crm.ui.marketing.demoStock.demoStock.shuRuChanPinMingChengSouSuo')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="getProductPage"
               :load-one="getProduct"
@@ -15,18 +15,18 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lblefda21')" prop="batchNo">
-            <el-input v-model="formData.batchNo" :placeholder="t('crm.ui.serviceQuality.recall.recall.lbl1646a6')" />
+          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.zhaoHuiPiCi')" prop="batchNo">
+            <el-input v-model="formData.batchNo" :placeholder="t('crm.ui.serviceQuality.recall.recall.qingShuRuZhaoHuiPiCiHao')" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbl68dad9')" prop="reason">
-        <el-input type="textarea" v-model="formData.reason" :placeholder="t('crm.ui.serviceQuality.recall.recall.lbl37b07a')" :rows="3" />
+      <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.zhaoHuiYuanYin')" prop="reason">
+        <el-input type="textarea" v-model="formData.reason" :placeholder="t('crm.ui.serviceQuality.recall.recall.qingShuRuZhaoHuiYuanYin')" :rows="3" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbl0b1010')" prop="adverseEventId">
+      <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.guanLianBuLiangShiJian')" prop="adverseEventId">
         <GenericRemoteIdSelect
           v-model="formData.adverseEventId"
-          :placeholder="t('crm.ui.serviceQuality.recall.recall.lbldcca63')"
+          :placeholder="t('crm.ui.serviceQuality.recall.recall.shuRuShiJianBianHaoSouSuo')"
           :build-params="(kw) => ({ eventNo: kw || undefined })"
           :load-page="AdverseEventApi.getPage"
           :load-one="AdverseEventApi.get"
@@ -35,19 +35,19 @@
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbld88bd0')" prop="recallCount">
+          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.yingHuiShouShuLiang')" prop="recallCount">
             <el-input-number v-model="formData.recallCount" :min="0" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbl4c4cfe')" prop="returnedCount">
+          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.yiHuiShouShuLiang')" prop="returnedCount">
             <el-input-number v-model="formData.returnedCount" :min="0" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbl8a700e')" prop="notifyStatus">
+          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.tongZhiZhuangTai')" prop="notifyStatus">
             <el-radio-group v-model="formData.notifyStatus">
               <el-radio :value="0">未通知</el-radio>
               <el-radio :value="1">已通知</el-radio>
@@ -55,7 +55,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbl74038d')" prop="status">
+          <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.zhaoHuiZhuangTai')" prop="status">
             <el-radio-group v-model="formData.status">
               <el-radio :value="0">进行中</el-radio>
               <el-radio :value="1">已完成</el-radio>
@@ -63,10 +63,10 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lbl0a1fb5')" prop="affectedDealerIds">
+      <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.sheJiJingXiaoShang')" prop="affectedDealerIds">
         <el-input v-model="formData.affectedDealerIds" :placeholder="t('crm.ui.serviceQuality.recall.recall.jSONID')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.lblbea7f2')" prop="affectedCustomerIds">
+      <el-form-item :label="t('crm.ui.serviceQuality.recall.recall.sheJiYiYuan')" prop="affectedCustomerIds">
         <el-input v-model="formData.affectedCustomerIds" :placeholder="t('crm.ui.serviceQuality.recall.recall.jSONID2')" />
       </el-form-item>
     </el-form>

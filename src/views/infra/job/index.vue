@@ -79,63 +79,89 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
+    <el-table
+      v-loading="loading"
+      :data="list"
+      class="w-full"
+      table-layout="fixed"
+      @selection-change="handleRowCheckboxChange"
+    >
       <el-table-column type="selection" width="55" />
-      <el-table-column :label="t('infra.job.id')" align="center" prop="id" />
-      <el-table-column :label="t('infra.job.name')" align="center" prop="name" />
-      <el-table-column :label="t('infra.job.status')" align="center" prop="status">
+      <el-table-column :label="t('infra.job.id')" align="center" prop="id" width="90" />
+      <el-table-column :label="t('infra.job.name')" align="center" prop="name" min-width="140" show-overflow-tooltip />
+      <el-table-column :label="t('infra.job.status')" align="center" prop="status" width="110">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_JOB_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('infra.job.handlerName')" align="center" prop="handlerName" />
-      <el-table-column :label="t('infra.job.handlerParam')" align="center" prop="handlerParam" />
-      <el-table-column :label="t('infra.job.cronExpression')" align="center" prop="cronExpression" />
-      <el-table-column :label="t('common.operate')" align="center" width="200">
+      <el-table-column
+        :label="t('infra.job.handlerName')"
+        align="center"
+        prop="handlerName"
+        min-width="200"
+        show-overflow-tooltip
+      />
+      <el-table-column
+        :label="t('infra.job.handlerParam')"
+        align="center"
+        prop="handlerParam"
+        min-width="120"
+        show-overflow-tooltip
+      />
+      <el-table-column
+        :label="t('infra.job.cronExpression')"
+        align="center"
+        prop="cronExpression"
+        min-width="140"
+        show-overflow-tooltip
+      />
+      <el-table-column :label="t('common.operate')" align="center" width="280">
         <template #default="scope">
-          <el-button
-            type="primary"
-            link
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['infra:job:update']"
-          >
-            {{ t('infra.job.modify') }}
-          </el-button>
-          <el-button
-            type="primary"
-            link
-            @click="handleChangeStatus(scope.row)"
-            v-hasPermi="['infra:job:update']"
-          >
-            {{ scope.row.status === InfraJobStatusEnum.STOP ? t('infra.job.open') : t('infra.job.pause') }}
-          </el-button>
-          <el-button
-            type="danger"
-            link
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['infra:job:delete']"
-          >
-            {{ t('common.delete') }}
-          </el-button>
-          <el-dropdown
-            @command="(command) => handleCommand(command, scope.row)"
-            v-hasPermi="['infra:job:trigger', 'infra:job:query']"
-          >
-            <el-button type="primary" link><Icon icon="ep:d-arrow-right" /> {{ t('infra.job.more') }}</el-button>
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item command="handleRun" v-if="checkPermi(['infra:job:trigger'])">
-                  {{ t('infra.job.runOnce') }}
-                </el-dropdown-item>
-                <el-dropdown-item command="openDetail" v-if="checkPermi(['infra:job:query'])">
-                  {{ t('infra.job.jobDetail') }}
-                </el-dropdown-item>
-                <el-dropdown-item command="handleJobLog" v-if="checkPermi(['infra:job:query'])">
-                  {{ t('infra.job.jobLog') }}
-                </el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
+          <div class="flex flex-nowrap justify-center items-center gap-x-1">
+            <el-button
+              type="primary"
+              link
+              @click="openForm('update', scope.row.id)"
+              v-hasPermi="['infra:job:update']"
+            >
+              {{ t('infra.job.modify') }}
+            </el-button>
+            <el-button
+              type="primary"
+              link
+              @click="handleChangeStatus(scope.row)"
+              v-hasPermi="['infra:job:update']"
+            >
+              {{ scope.row.status === InfraJobStatusEnum.STOP ? t('infra.job.open') : t('infra.job.pause') }}
+            </el-button>
+            <el-button
+              type="danger"
+              link
+              @click="handleDelete(scope.row.id)"
+              v-hasPermi="['infra:job:delete']"
+            >
+              {{ t('common.delete') }}
+            </el-button>
+            <el-dropdown
+              @command="(command) => handleCommand(command, scope.row)"
+              v-hasPermi="['infra:job:trigger', 'infra:job:query']"
+            >
+              <el-button type="primary" link><Icon icon="ep:d-arrow-right" /> {{ t('infra.job.more') }}</el-button>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item command="handleRun" v-if="checkPermi(['infra:job:trigger'])">
+                    {{ t('infra.job.runOnce') }}
+                  </el-dropdown-item>
+                  <el-dropdown-item command="openDetail" v-if="checkPermi(['infra:job:query'])">
+                    {{ t('infra.job.jobDetail') }}
+                  </el-dropdown-item>
+                  <el-dropdown-item command="handleJobLog" v-if="checkPermi(['infra:job:query'])">
+                    {{ t('infra.job.jobLog') }}
+                  </el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+          </div>
         </template>
       </el-table-column>
     </el-table>

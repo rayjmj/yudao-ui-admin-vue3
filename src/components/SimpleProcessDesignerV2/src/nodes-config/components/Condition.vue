@@ -1,6 +1,6 @@
 <template>
   <el-form ref="formRef" :model="condition" :rules="formRules" label-position="top">
-    <el-form-item :label="t('pageLabels.pf444e4c6b2')" prop="conditionType">
+    <el-form-item :label="t('bpm.u.peiZhiFangShi')" prop="conditionType">
       <el-radio-group v-model="condition.conditionType" @change="changeConditionType">
         <el-radio
           v-for="(dict, indexConditionType) in conditionConfigTypes"
@@ -14,7 +14,7 @@
     </el-form-item>
     <el-form-item
       v-if="condition.conditionType === ConditionType.RULE && condition.conditionGroups"
-      :label="t('pageLabels.pd92b978ae9')"
+      :label="t('bpm.u.tiaoJianGuiZe')"
     >
       <div class="condition-group-tool">
         <div class="flex items-center">
@@ -121,7 +121,7 @@
           </div>
         </el-card>
       </el-space>
-      <div :title="t('pageLabels.pdf5ad57768')" class="mt-4 cursor-pointer">
+      <div :title="t('bpm.u.tianJiaTiaoJianZu')" class="mt-4 cursor-pointer">
         <Icon
           color="#0089ff"
           icon="ep:plus"
@@ -132,7 +132,7 @@
     </el-form-item>
     <el-form-item
       v-if="condition.conditionType === ConditionType.EXPRESSION"
-      :label="t('pageLabels.p25290fa627')"
+      :label="t('bpm.u.tiaoJianBiaoDaShi')"
       prop="conditionExpression"
     >
       <el-input

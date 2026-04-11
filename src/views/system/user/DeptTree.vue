@@ -1,6 +1,6 @@
 <template>
   <div class="head-container">
-    <el-input v-model="deptName" class="mb-20px" clearable :placeholder="t('pageLabels.p95e96ffe8a')">
+    <el-input v-model="deptName" class="mb-20px" clearable :placeholder="t('system.u.qingShuRuBuMenMingCheng')">
       <template #prefix>
         <Icon icon="ep:search" />
       </template>

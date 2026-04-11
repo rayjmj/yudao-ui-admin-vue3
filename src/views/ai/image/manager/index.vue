@@ -8,19 +8,19 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('pageLabels.pec750ef6f4')" prop="userId">
+      <el-form-item :label="t('ai.pgForm.userNo')" prop="userId">
         <GenericRemoteIdSelect
           v-model="queryParams.userId"
           class="!w-240px"
-          :placeholder="t('pageLabels.pb719fb8aa0')"
+          :placeholder="t('ai.u.enterUserId')"
           :build-params="(kw) => ({ keyword: kw || undefined })"
           :load-page="UserApi.getUserPage"
           :load-one="UserApi.getUser"
           :label-formatter="(u) => `${u.nickname}（${u.username}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pe4b9d69486')" prop="platform">
-        <el-select v-model="queryParams.status" :placeholder="t('pageLabels.pe8fbea8b56')" clearable class="!w-240px">
+      <el-form-item :label="t('ai.u.platformV2')" prop="platform">
+        <el-select v-model="queryParams.status" :placeholder="t('ai.u.selectPlatform')" clearable class="!w-240px">
           <el-option
             v-for="dict in getStrDictOptions(DICT_TYPE.AI_PLATFORM)"
             :key="dict.value"
@@ -29,10 +29,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pd85ef5d73a')" prop="status">
+      <el-form-item :label="t('ai.u.imageStatus')" prop="status">
         <el-select
           v-model="queryParams.status"
-          :placeholder="t('pageLabels.p9d44fdb2ae')"
+          :placeholder="t('ai.u.selectImageStatus')"
           clearable
           class="!w-240px"
         >
@@ -44,10 +44,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p4c44200c08')" prop="publicStatus">
+      <el-form-item :label="t('ai.u.published')" prop="publicStatus">
         <el-select
           v-model="queryParams.publicStatus"
-          :placeholder="t('pageLabels.pff9fc4c511')"
+          :placeholder="t('ai.u.selectPublishOrNot')"
           clearable
           class="!w-240px"
         >
@@ -59,20 +59,20 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
+      <el-form-item :label="t('ai.table.createTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-:placeholder="t('pageLabels.p1f29196891')"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('ai.common.startDatePlaceholder')"
+          end-:placeholder="t('ai.common.endDatePlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('ai.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('ai.common.reset') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -80,8 +80,8 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('pageLabels.p9f42dac67e')" align="center" prop="id" width="180" fixed="left" />
-      <el-table-column :label="t('pageLabels.pbe8da62ea1')" align="center" prop="picUrl" width="110px" fixed="left">
+      <el-table-column :label="t('ai.table.id')" align="center" prop="id" width="180" fixed="left" />
+      <el-table-column :label="t('ai.pgForm.image')" align="center" prop="picUrl" width="110px" fixed="left">
         <template #default="{ row }">
           <el-image
             class="h-80px w-80px"
@@ -94,23 +94,23 @@
           />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p9ba763ea34')" align="center" prop="userId" width="180">
+      <el-table-column :label="t('ai.u.user')" align="center" prop="userId" width="180">
         <template #default="scope">
           <span>{{ userNicknameMap[scope.row.userId] ?? '…' }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.pe4b9d69486')" align="center" prop="platform" width="120">
+      <el-table-column :label="t('ai.u.platformV2')" align="center" prop="platform" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.AI_PLATFORM" :value="scope.row.platform" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p98fd0cbd9c')" align="center" prop="model" width="180" />
-      <el-table-column :label="t('pageLabels.pd85ef5d73a')" align="center" prop="status" width="100">
+      <el-table-column :label="t('ai.u.model')" align="center" prop="model" width="180" />
+      <el-table-column :label="t('ai.u.imageStatus')" align="center" prop="status" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.AI_IMAGE_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p4c44200c08')" align="center" prop="publicStatus">
+      <el-table-column :label="t('ai.u.published')" align="center" prop="publicStatus">
         <template #default="scope">
           <el-switch
             v-model="scope.row.publicStatus"
@@ -121,19 +121,19 @@
           />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p2f0bb12387')" align="center" prop="prompt" width="180" />
+      <el-table-column :label="t('ai.u.prompt')" align="center" prop="prompt" width="180" />
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('ai.table.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column :label="t('pageLabels.p86ec1ca75c')" align="center" prop="width" />
-      <el-table-column :label="t('pageLabels.peea51aa44b')" align="center" prop="height" />
-      <el-table-column :label="t('pageLabels.pa38a81c9d5')" align="center" prop="errorMessage" />
-      <el-table-column :label="t('pageLabels.p017af56cd5')" align="center" prop="taskId" />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" width="100" fixed="right">
+      <el-table-column :label="t('ai.u.width')" align="center" prop="width" />
+      <el-table-column :label="t('ai.u.height')" align="center" prop="height" />
+      <el-table-column :label="t('ai.u.errorMessage')" align="center" prop="errorMessage" />
+      <el-table-column :label="t('ai.u.taskNo')" align="center" prop="taskId" />
+      <el-table-column :label="t('ai.table.operation')" align="center" width="100" fixed="right">
         <template #default="scope">
           <el-button
             link
@@ -141,7 +141,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['ai:image:delete']"
           >
-            {{ t('pageLabels.p3755f56f2f') }}
+            {{ t('ai.table.delete') }}
           </el-button>
         </template>
       </el-table-column>

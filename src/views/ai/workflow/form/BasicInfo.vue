@@ -2,18 +2,18 @@
   <el-form ref="formRef" :model="modelData" :rules="formRules" label-width="120px">
     <el-row>
       <el-col :span="24">
-        <el-form-item :label="t('pageLabels.p11c83e06ad')" prop="code">
-          <el-input v-model="modelData.code" :placeholder="t('pageLabels.paee78752d7')" />
+        <el-form-item :label="t('ai.u.flowKey')" prop="code">
+          <el-input v-model="modelData.code" :placeholder="t('ai.u.enterFlowKey')" />
         </el-form-item>
       </el-col>
       <el-col :span="24">
-        <el-form-item :label="t('pageLabels.p323a83058b')" prop="name">
-          <el-input v-model="modelData.name" :placeholder="t('pageLabels.pe9399a1359')" />
+        <el-form-item :label="t('ai.u.flowName')" prop="name">
+          <el-input v-model="modelData.name" :placeholder="t('ai.u.enterFlowName')" />
         </el-form-item>
       </el-col>
       <el-col :span="24">
-        <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
-          <el-select v-model="modelData.status" :placeholder="t('pageLabels.pdba277df58')">
+        <el-form-item :label="t('ai.pgForm.status')" prop="status">
+          <el-select v-model="modelData.status" :placeholder="t('ai.pgForm.statusPlaceholder')">
             <el-option
               v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
               :key="dict.value"
@@ -24,8 +24,8 @@
         </el-form-item>
       </el-col>
       <el-col :span="24">
-        <el-form-item :label="t('pageLabels.pe0361480e3')" prop="remark">
-          <el-input v-model="modelData.remark" :rows="2" type="textarea" :placeholder="t('pageLabels.p57e709d957')" />
+        <el-form-item :label="t('ai.pgForm.remark')" prop="remark">
+          <el-input v-model="modelData.remark" :rows="2" type="textarea" :placeholder="t('ai.pgForm.remarkPlaceholder')" />
         </el-form-item>
       </el-col>
     </el-row>

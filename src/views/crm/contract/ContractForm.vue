@@ -9,21 +9,21 @@
     >
       <el-row>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbl41733b')" prop="no">
-            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.lbla47d06')" />
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.heTongBianHao')" prop="no">
+            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.baoCunShiZiDongShengCheng')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lblf277a7')" prop="name">
-            <el-input v-model="formData.name" :placeholder="t('crm.ui.contract.contract.lbla47f1e')" />
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.heTongMingCheng')" prop="name">
+            <el-input v-model="formData.name" :placeholder="t('crm.ui.contract.contract.qingShuRuHeTongMingCheng')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserId">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')" prop="ownerUserId">
             <GenericRemoteIdSelect
               v-model="formData.ownerUserId"
               :disabled="formType !== 'create'"
-              :placeholder="t('crm.ui.business.business.lbl882e62')"
+              :placeholder="t('crm.ui.business.business.shuRuXingMingZhangHaoHuoShouJiHaoSouSuo')"
               :build-params="(kw) => ({ keyword: kw || undefined })"
               :load-page="UserApi.getUserPage"
               :load-one="UserApi.getUser"
@@ -34,11 +34,11 @@
       </el-row>
       <el-row>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" prop="customerId">
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.keHuMingCheng')" prop="customerId">
             <GenericRemoteIdSelect
               v-model="formData.customerId"
               class="w-1/1"
-              :placeholder="t('crm.ui.business.business.lbl05d6ee')"
+              :placeholder="t('crm.ui.business.business.qingXuanZeKeHu')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="CustomerApi.getCustomerPage"
               :load-one="CustomerApi.getCustomer"
@@ -48,7 +48,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" prop="businessId">
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.shangJiMingCheng')" prop="businessId">
             <el-select
               @change="handleBusinessChange"
               :disabled="!formData.customerId"
@@ -67,10 +67,10 @@
       </el-row>
       <el-row>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.contract.contract.lbl951876')" prop="orderDate">
+          <el-form-item :label="t('crm.ui.contract.contract.xiaDanRiQi')" prop="orderDate">
             <el-date-picker
               v-model="formData.orderDate"
-              :placeholder="t('crm.ui.contract.contract.lbl1352b4')"
+              :placeholder="t('crm.ui.contract.contract.xuanZeXiaDanRiQi')"
               type="date"
               value-format="x"
               class="!w-1/1"
@@ -78,10 +78,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.contract.contract.lbl8af6eb')" prop="startTime">
+          <el-form-item :label="t('crm.ui.contract.contract.kaiShiShiJian')" prop="startTime">
             <el-date-picker
               v-model="formData.startTime"
-              :placeholder="t('crm.ui.contract.contract.lbl22a22d')"
+              :placeholder="t('crm.ui.contract.contract.xuanZeKaiShiShiJian')"
               type="date"
               value-format="x"
               class="!w-1/1"
@@ -89,10 +89,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.contract.contract.lbl9f49ab')" prop="endTime">
+          <el-form-item :label="t('crm.ui.contract.contract.jieShuShiJian')" prop="endTime">
             <el-date-picker
               v-model="formData.endTime"
-              :placeholder="t('crm.ui.contract.contract.lbla97efd')"
+              :placeholder="t('crm.ui.contract.contract.xuanZeJieShuShiJian')"
               type="date"
               value-format="x"
               class="!w-1/1"
@@ -102,10 +102,10 @@
       </el-row>
       <el-row>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbl34c1ac')" prop="signUserId">
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.gongSiQianYueRen')" prop="signUserId">
             <GenericRemoteIdSelect
               v-model="formData.signUserId"
-              :placeholder="t('crm.ui.business.business.lbl882e62')"
+              :placeholder="t('crm.ui.business.business.shuRuXingMingZhangHaoHuoShouJiHaoSouSuo')"
               :build-params="(kw) => ({ keyword: kw || undefined })"
               :load-page="UserApi.getUserPage"
               :load-one="UserApi.getUser"
@@ -114,7 +114,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbl405e0f')" prop="signContactId">
+          <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.keHuQianYueRen')" prop="signContactId">
             <el-select
               v-model="formData.signContactId"
               :disabled="!formData.customerId"
@@ -130,15 +130,15 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-            <el-input v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" type="textarea" />
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+            <el-input v-model="formData.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" type="textarea" />
           </el-form-item>
         </el-col>
       </el-row>
       <!-- 子表的表单 -->
       <ContentWrap>
         <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-          <el-tab-pane :label="t('crm.ui.business.business.lbl6854a1')" name="product">
+          <el-tab-pane :label="t('crm.ui.business.business.chanPinQingDan')" name="product">
             <ContractProductForm
               ref="productFormRef"
               :products="formData.products"
@@ -149,7 +149,7 @@
       </ContentWrap>
       <el-row>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.business.business.lblbec29a')" prop="totalProductPrice">
+          <el-form-item :label="t('crm.ui.business.business.chanPinZongJinE')" prop="totalProductPrice">
             <el-input
               disabled
               v-model="formData.totalProductPrice"
@@ -158,10 +158,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.business.business.lbld166c1')" prop="discountPercent">
+          <el-form-item :label="t('crm.ui.business.business.zhengDanZheKou')" prop="discountPercent">
             <el-input-number
               v-model="formData.discountPercent"
-              :placeholder="t('crm.ui.business.business.lbl03bd64')"
+              :placeholder="t('crm.ui.business.business.qingShuRuZhengDanZheKou')"
               controls-position="right"
               :min="0"
               :precision="2"
@@ -170,11 +170,11 @@
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.business.business.lbl100b30')" prop="totalPrice">
+          <el-form-item :label="t('crm.ui.business.business.zheKouHouJinE')" prop="totalPrice">
             <el-input
               disabled
               v-model="formData.totalPrice"
-              :placeholder="t('crm.ui.business.business.lbl4ce2b8')"
+              :placeholder="t('crm.ui.business.business.qingShuRuShangJiJinE')"
               :formatter="erpPriceInputFormatter"
             />
           </el-form-item>
@@ -182,7 +182,7 @@
       </el-row>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('crm.ui.contract.contract.lbl24dbc5') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('crm.ui.contract.contract.baoCun') }}</el-button>
       <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>

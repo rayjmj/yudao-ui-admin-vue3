@@ -206,8 +206,8 @@ const printObj = ref({
     </div>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="visible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
-        <el-button type="primary" v-print="printObj"> {{ t('pageLabels.pfa23a69d9e') }}</el-button>
+        <el-button @click="visible = false">{{ t('bpm.common.cancel') }}</el-button>
+        <el-button type="primary" v-print="printObj"> {{ t('bpm.u.daYin') }}</el-button>
       </div>
     </template>
   </el-dialog>

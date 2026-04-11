@@ -1,28 +1,28 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.lblf7efb3')" prop="channelId">
-        <el-select v-model="formData.channelId" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.lbl1c4814')" class="!w-full">
+      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.yinHangQuDao')" prop="channelId">
+        <el-select v-model="formData.channelId" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.qingXuanZeYinHangQuDao')" class="!w-full">
           <el-option v-for="item in channelList" :key="item.id" :label="item.bankName" :value="item.id" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.lbl1d989e')" prop="bankAccountNo">
-        <el-input v-model="formData.bankAccountNo" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.lblb3ef49')" />
+      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.zhangHuHao')" prop="bankAccountNo">
+        <el-input v-model="formData.bankAccountNo" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.qingShuRuYinHangZhangHuHao')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.lblc0ebb4')" prop="bankAccountName">
-        <el-input v-model="formData.bankAccountName" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.lblbf7a02')" />
+      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.zhangHuMingCheng')" prop="bankAccountName">
+        <el-input v-model="formData.bankAccountName" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.qingShuRuZhangHuMingCheng')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.lbl4eb40c')" prop="bankName">
-        <el-input v-model="formData.bankName" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.lbl14e344')" />
+      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.kaiHuHang')" prop="bankName">
+        <el-input v-model="formData.bankName" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.qingShuRuKaiHuHangMingCheng')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.lbl7b1a0a')" prop="bankBranchName">
-        <el-input v-model="formData.bankBranchName" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.lbldcb478')" />
+      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.zhiHangMingCheng')" prop="bankBranchName">
+        <el-input v-model="formData.bankBranchName" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.qingShuRuZhiHangMingCheng')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.lblb5e100')" prop="currency">
+      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.biZhong')" prop="currency">
         <el-input v-model="formData.currency" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.cNY')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.lbl99920c')" prop="chartAccountId">
-        <el-select v-model="formData.chartAccountId" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.lbl827afa')" clearable filterable class="!w-full">
+      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.guanLianKeMu')" prop="chartAccountId">
+        <el-select v-model="formData.chartAccountId" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.qingXuanZeGuanLianKuaiJiKeMu')" clearable filterable class="!w-full">
           <el-option v-for="item in accountList" :key="item.id" :label="`${item.accountCode} - ${item.accountName}`" :value="item.id" />
         </el-select>
       </el-form-item>
@@ -31,8 +31,8 @@
           <el-radio v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
     </el-form>
     <template #footer>

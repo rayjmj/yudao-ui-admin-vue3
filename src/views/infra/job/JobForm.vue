@@ -7,41 +7,41 @@
       label-width="120px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('pageLabels.p2e30469899')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.p5169b9ecce')" />
+      <el-form-item :label="t('infra.u.renWuMingCheng')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('infra.u.qingShuRuRenWuMingCheng')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pec3119800b')" prop="handlerName">
+      <el-form-item :label="t('infra.u.chuLiQiDeMingZi')" prop="handlerName">
         <el-input
           :readonly="formData.id !== undefined"
           v-model="formData.handlerName"
-          :placeholder="t('pageLabels.pec87869209')"
+          :placeholder="t('infra.u.qingShuRuChuLiQiDeMingZi')"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pddc1dd16aa')" prop="handlerParam">
-        <el-input v-model="formData.handlerParam" :placeholder="t('pageLabels.p906243e5e5')" />
+      <el-form-item :label="t('infra.u.chuLiQiDeCanShu')" prop="handlerParam">
+        <el-input v-model="formData.handlerParam" :placeholder="t('infra.u.qingShuRuChuLiQiDeCanShu')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pf6b43ffcc9')" prop="cronExpression">
+      <el-form-item :label="t('infra.u.cronBiaoDaShiV3')" prop="cronExpression">
         <crontab v-model="formData.cronExpression" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p7a35a7d3fb')" prop="retryCount">
+      <el-form-item :label="t('infra.u.chongShiCiShu')" prop="retryCount">
         <el-input
           v-model="formData.retryCount"
-          :placeholder="t('pageLabels.p90627d66f9')"
+          :placeholder="t('infra.u.qingShuRuChongShiCiShuSheZhiWeiShiBuJinXingChongShi')"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pf86d661b05')" prop="retryInterval">
+      <el-form-item :label="t('infra.u.chongShiJianGe')" prop="retryInterval">
         <el-input
           v-model="formData.retryInterval"
-          :placeholder="t('pageLabels.p7370c353e5')"
+          :placeholder="t('infra.u.qingShuRuChongShiJianGeDanWeiHaoMiaoSheZhiWeiShiWuXuJianGe')"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p4bdf128cf0')" prop="monitorTimeout">
-        <el-input v-model="formData.monitorTimeout" :placeholder="t('pageLabels.p4cbb677f85')" />
+      <el-form-item :label="t('infra.u.jianKongChaoShiShiJian')" prop="monitorTimeout">
+        <el-input v-model="formData.monitorTimeout" :placeholder="t('infra.u.qingShuRuJianKongChaoShiShiJianDanWeiHaoMiao')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button type="primary" @click="submitForm" :loading="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button type="primary" @click="submitForm" :loading="formLoading">{{ t('infra.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('infra.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

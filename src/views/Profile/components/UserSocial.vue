@@ -1,21 +1,21 @@
 <template>
   <el-table :data="socialUsers" :show-header="false">
-    <el-table-column fixed="left" :title="t('pageLabels.p6cd7c92cbd')" type="seq" width="60" />
-    <el-table-column align="left" :label="t('pageLabels.pf644555030')" width="120">
+    <el-table-column fixed="left" :title="t('profile.table.indexColumn')" type="seq" width="60" />
+    <el-table-column align="left" :label="t('profile.pgForm.socialPlatform')" width="120">
       <template #default="{ row }">
         <img :src="row.img" alt="" class="h-5 align-middle" />
         <p class="mr-5">{{ row.title }}</p>
       </template>
     </el-table-column>
-    <el-table-column align="center" :label="t('pageLabels.pf3ea6d345e')">
+    <el-table-column align="center" :label="t('profile.table.operation')">
       <template #default="{ row }">
         <template v-if="row.openid">
           已绑定
-          <XTextButton class="mr-5" :title="t('pageLabels.pd52102cbfe')" type="primary" @click="unbind(row)" />
+          <XTextButton class="mr-5" :title="t('profile.u.jieBang')" type="primary" @click="unbind(row)" />
         </template>
         <template v-else>
           未绑定
-          <XTextButton class="mr-5" :title="t('pageLabels.p20fcd11333')" type="primary" @click="bind(row)" />
+          <XTextButton class="mr-5" :title="t('profile.u.bangDing')" type="primary" @click="bind(row)" />
         </template>
       </template>
     </el-table-column>

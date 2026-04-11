@@ -9,32 +9,32 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+      <el-form-item :label="t('crm.ui.business.detail.list.chanPin')" prop="productId">
         <GenericRemoteIdSelect
           v-model="queryParams.productId"
           class="!w-240px"
-          :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+          :placeholder="t('crm.ui.business.components.businessProduct.qingXuanZeChanPin')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="ProductApi.getProductPage"
           :load-one="ProductApi.getProduct"
           :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.stock.check.list.lbl4e1c50')" prop="warehouseId">
+      <el-form-item :label="t('erp.ui.stock.check.list.cangKu')" prop="warehouseId">
         <GenericRemoteIdSelect
           v-model="queryParams.warehouseId"
           class="!w-240px"
-          :placeholder="t('erp.ui.stock.check.list.lbl3bbb84')"
+          :placeholder="t('erp.ui.stock.check.list.qingXuanZeCangKu')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="WarehouseApi.getWarehousePage"
           :load-one="WarehouseApi.getWarehouse"
           :label-formatter="(w) => w.name"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.tax.taxTemplate.lbl6c7235')" prop="bizType">
+      <el-form-item :label="t('erp.ui.finance.tax.taxTemplate.leiXing')" prop="bizType">
         <el-select
           v-model="queryParams.bizType"
-          :placeholder="t('erp.ui.finance.tax.taxTemplate.lbl7b7801')"
+          :placeholder="t('erp.ui.finance.tax.taxTemplate.qingXuanZeLeiXing')"
           clearable
           class="!w-240px"
         >
@@ -46,10 +46,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('erp.ui.stock.record.list.lbl0628a7')" prop="bizNo">
+      <el-form-item :label="t('erp.ui.stock.record.list.yeWuDanHao')" prop="bizNo">
         <el-input
           v-model="queryParams.bizNo"
-          :placeholder="t('erp.ui.stock.record.list.lbl8e5799')"
+          :placeholder="t('erp.ui.stock.record.list.qingShuRuYeWuDanHao')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
@@ -60,8 +60,8 @@
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-:placeholder="t('crm.ui.statistics.customer.list.lbl196891')"
-          end-:placeholder="t('crm.ui.statistics.customer.list.lblb2b5de')"
+          start-:placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')"
+          end-:placeholder="t('crm.ui.statistics.customer.list.jieShuRiQi')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
@@ -93,33 +93,33 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" align="center" prop="productName" />
-      <el-table-column :label="t('erp.ui.stock.record.list.lbl0e7d02')" align="center" prop="categoryName" />
-      <el-table-column :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')" align="center" prop="unitName" />
-      <el-table-column :label="t('erp.ui.stock.record.list.lbl7bf885')" align="center" prop="warehouseName" />
-      <el-table-column :label="t('erp.ui.finance.tax.taxTemplate.lbl6c7235')" align="center" prop="bizType" min-width="100">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.chanPinMingCheng')" align="center" prop="productName" />
+      <el-table-column :label="t('erp.ui.stock.record.list.chanPinFenLei')" align="center" prop="categoryName" />
+      <el-table-column :label="t('crm.ui.business.detail.businessProductList.chanPinDanWei')" align="center" prop="unitName" />
+      <el-table-column :label="t('erp.ui.stock.record.list.cangKuBianHao')" align="center" prop="warehouseName" />
+      <el-table-column :label="t('erp.ui.finance.tax.taxTemplate.leiXing')" align="center" prop="bizType" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.ERP_STOCK_RECORD_BIZ_TYPE" :value="scope.row.bizType" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.stock.record.list.lbl0c839d')" align="center" prop="bizNo" min-width="200" />
+      <el-table-column :label="t('erp.ui.stock.record.list.chuRuKuDanHao')" align="center" prop="bizNo" min-width="200" />
       <el-table-column
-        :label="t('erp.ui.stock.record.list.lbl7f91e6')"
+        :label="t('erp.ui.stock.record.list.chuRuKuRiQi')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px" />
       <el-table-column
-        :label="t('erp.ui.stock.record.list.lbla0555c')"
+        :label="t('erp.ui.stock.record.list.chuRuKuShuLiang')"
         align="center"
         prop="count"
         :formatter="erpCountTableColumnFormatter" />
       <el-table-column
-        :label="t('erp.ui.stock.record.list.lbla10c3f')"
+        :label="t('erp.ui.stock.record.list.kuCunLiang')"
         align="center"
         prop="totalCount"
         :formatter="erpCountTableColumnFormatter" />
-      <el-table-column :label="t('erp.ui.stock.record.list.lbl8dfbbc')" align="center" prop="creatorName" />
+      <el-table-column :label="t('erp.ui.stock.record.list.caoZuoRen')" align="center" prop="creatorName" />
     </el-table>
     <!-- 分页 -->
     <Pagination

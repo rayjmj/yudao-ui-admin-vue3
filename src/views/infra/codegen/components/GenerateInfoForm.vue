@@ -2,7 +2,7 @@
   <el-form ref="formRef" :model="formData" :rules="rules" label-width="150px">
     <el-row>
       <el-col :span="12">
-        <el-form-item :label="t('pageLabels.p4f981957bd')" prop="templateType">
+        <el-form-item :label="t('infra.u.shengChengMuBan')" prop="templateType">
           <el-select v-model="formData.templateType">
             <el-option
               v-for="dict in getIntDictOptions(DICT_TYPE.INFRA_CODEGEN_TEMPLATE_TYPE)"
@@ -14,7 +14,7 @@
         </el-form-item>
       </el-col>
       <el-col :span="12">
-        <el-form-item :label="t('pageLabels.p8cb22782ac')" prop="frontType">
+        <el-form-item :label="t('infra.u.qianDuanLeiXing')" prop="frontType">
           <el-select v-model="formData.frontType">
             <el-option
               v-for="dict in getIntDictOptions(DICT_TYPE.INFRA_CODEGEN_FRONT_TYPE)"
@@ -27,7 +27,7 @@
       </el-col>
 
       <el-col :span="12">
-        <el-form-item :label="t('pageLabels.p3af1a4f486')" prop="scene">
+        <el-form-item :label="t('infra.u.shengChengChangJing')" prop="scene">
           <el-select v-model="formData.scene">
             <el-option
               v-for="dict in getIntDictOptions(DICT_TYPE.INFRA_CODEGEN_SCENE)"
@@ -54,7 +54,7 @@
             :props="menuTreeProps"
             check-strictly
             node-key="id"
-            :placeholder="t('pageLabels.pf2930a6e97')"
+            :placeholder="t('infra.u.qingXuanZeXiTongCaiDan')"
           />
         </el-form-item>
       </el-col>
@@ -197,7 +197,7 @@
               </el-tooltip>
             </span>
           </template>
-          <el-select v-model="formData.treeParentColumnId" :placeholder="t('pageLabels.p382f4b5559')">
+          <el-select v-model="formData.treeParentColumnId" :placeholder="t('infra.u.qingXuanZe')">
             <el-option
               v-for="(column, index) in props.columns"
               :key="index"
@@ -217,7 +217,7 @@
               </el-tooltip>
             </span>
           </template>
-          <el-select v-model="formData.treeNameColumnId" :placeholder="t('pageLabels.p382f4b5559')">
+          <el-select v-model="formData.treeNameColumnId" :placeholder="t('infra.u.qingXuanZe')">
             <el-option
               v-for="(column, index) in props.columns"
               :key="index"
@@ -244,7 +244,7 @@
               </el-tooltip>
             </span>
           </template>
-          <el-select v-model="formData.masterTableId" :placeholder="t('pageLabels.p382f4b5559')">
+          <el-select v-model="formData.masterTableId" :placeholder="t('infra.u.qingXuanZe')">
             <el-option
               v-for="(table0, index) in tables"
               :key="index"
@@ -264,7 +264,7 @@
               </el-tooltip>
             </span>
           </template>
-          <el-select v-model="formData.subJoinColumnId" :placeholder="t('pageLabels.p382f4b5559')">
+          <el-select v-model="formData.subJoinColumnId" :placeholder="t('infra.u.qingXuanZe')">
             <el-option
               v-for="(column, index) in props.columns"
               :key="index"
@@ -284,7 +284,7 @@
               </el-tooltip>
             </span>
           </template>
-          <el-radio-group v-model="formData.subJoinMany" :placeholder="t('pageLabels.p382f4b5559')">
+          <el-radio-group v-model="formData.subJoinMany" :placeholder="t('infra.u.qingXuanZe')">
             <el-radio :value="true">一对多</el-radio>
             <el-radio :value="false">一对一</el-radio>
           </el-radio-group>

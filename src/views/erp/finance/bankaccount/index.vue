@@ -1,11 +1,11 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.lblc0ebb4')" prop="bankAccountName">
-        <el-input v-model="queryParams.bankAccountName" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.lblbf7a02')" clearable @keyup.enter="handleQuery" class="!w-240px" />
+      <el-form-item :label="t('erp.ui.finance.bankaccount.bankAccount.zhangHuMingCheng')" prop="bankAccountName">
+        <el-input v-model="queryParams.bankAccountName" :placeholder="t('erp.ui.finance.bankaccount.bankAccount.qingShuRuZhangHuMingCheng')" clearable @keyup.enter="handleQuery" class="!w-240px" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.incentive.salesTarget.salesTarget.lblc8f994')" clearable class="!w-150px">
+        <el-select v-model="queryParams.status" :placeholder="t('crm.ui.incentive.salesTarget.salesTarget.quanBu')" clearable class="!w-150px">
           <el-option v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
@@ -21,12 +21,12 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lbl1d989e')" align="center" prop="bankAccountNo" min-width="180" />
-      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lblc0ebb4')" align="center" prop="bankAccountName" min-width="140" />
-      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lbl4eb40c')" align="center" prop="bankName" min-width="130" />
-      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lbl7b1a0a')" align="center" prop="bankBranchName" min-width="140" />
-      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.lblb5e100')" align="center" prop="currency" min-width="80" />
-      <el-table-column :label="t('erp.ui.finance.bankaccount.list.lbl4a0b69')" align="center" prop="channelName" min-width="120">
+      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.zhangHuHao')" align="center" prop="bankAccountNo" min-width="180" />
+      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.zhangHuMingCheng')" align="center" prop="bankAccountName" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.kaiHuHang')" align="center" prop="bankName" min-width="130" />
+      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.zhiHangMingCheng')" align="center" prop="bankBranchName" min-width="140" />
+      <el-table-column :label="t('erp.ui.finance.bankaccount.bankAccount.biZhong')" align="center" prop="currency" min-width="80" />
+      <el-table-column :label="t('erp.ui.finance.bankaccount.list.guanLianQuDao')" align="center" prop="channelName" min-width="120">
         <template #default="scope">
           <span v-if="scope.row.channelId">
             {{ channelMap[scope.row.channelId] || '-' }}

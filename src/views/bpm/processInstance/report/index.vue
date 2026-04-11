@@ -8,11 +8,11 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('pageLabels.p89d282d2fa')" prop="startUserId">
+      <el-form-item :label="t('bpm.u.faQiRen')" prop="startUserId">
         <GenericRemoteIdSelect
           v-model="queryParams.startUserId"
           class="!w-240px"
-          :placeholder="t('pageLabels.pe8bf8a6fb1')"
+          :placeholder="t('bpm.u.qingXuanZeFaQiRen')"
           :build-params="(kw) => ({ keyword: kw || undefined })"
           :load-page="UserApi.getUserPage"
           :load-one="UserApi.getUser"
@@ -43,24 +43,24 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p44042ce0bc')" prop="createTime">
+      <el-form-item :label="t('bpm.u.faQiShiJian')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-:placeholder="t('pageLabels.p1f29196891')"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('bpm.common.startDatePlaceholder')"
+          end-:placeholder="t('bpm.common.endDatePlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pa0bb9f49ab')" prop="endTime">
+      <el-form-item :label="t('bpm.pgForm.endTime')" prop="endTime">
         <el-date-picker
           v-model="queryParams.endTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
-          start-:placeholder="t('pageLabels.p1f29196891')"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
+          start-:placeholder="t('bpm.common.startDatePlaceholder')"
+          end-:placeholder="t('bpm.common.endDatePlaceholder')"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
         />
@@ -81,8 +81,8 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('bpm.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('bpm.common.reset') }}</el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -91,21 +91,21 @@
   <ContentWrap>
     <el-table v-loading="loading" border :data="list">
       <el-table-column :label="t('bpm.processInstance.processName')" align="center" prop="name" fixed="left" width="200" />
-      <el-table-column :label="t('pageLabels.p340010f738')" align="center" prop="startUser.nickname" width="120" />
+      <el-table-column :label="t('bpm.u.liuChengFaQiRen')" align="center" prop="startUser.nickname" width="120" />
       <el-table-column :label="t('bpm.processInstance.statusLabel')" prop="status" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p44042ce0bc')"
+        :label="t('bpm.u.faQiShiJian')"
         align="center"
         prop="startTime"
         width="180"
         :formatter="dateFormatter"
       />
       <el-table-column
-        :label="t('pageLabels.pa0bb9f49ab')"
+        :label="t('bpm.pgForm.endTime')"
         align="center"
         prop="endTime"
         width="180"
@@ -122,7 +122,7 @@
           {{ scope.row.formVariables[item.field] ?? '' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" fixed="right" width="180">
+      <el-table-column :label="t('bpm.table.operation')" align="center" fixed="right" width="180">
         <template #default="scope">
           <el-button
             link
@@ -130,7 +130,7 @@
             v-hasPermi="['bpm:process-instance:cancel']"
             @click="handleDetail(scope.row)"
           >
-            {{ t('pageLabels.p4f55ee1e68') }}
+            {{ t('bpm.table.detail') }}
           </el-button>
           <el-button
             link
@@ -139,7 +139,7 @@
             v-hasPermi="['bpm:process-instance:query']"
             @click="handleCancel(scope.row)"
           >
-            {{ t('pageLabels.p4d0b4688c7') }}
+            {{ t('bpm.u.quXiao') }}
           </el-button>
         </template>
       </el-table-column>

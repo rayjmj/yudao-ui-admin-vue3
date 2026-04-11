@@ -25,7 +25,7 @@
     </template>
     <div>
       <el-form ref="formRef" :model="configForm" label-position="top" :rules="formRules">
-        <el-form-item :label="t('pageLabels.p3b9fc5a02f')" prop="type">
+        <el-form-item :label="t('bpm.u.chuFaQiLeiXing')" prop="type">
           <el-select v-model="configForm.type" @change="changeTriggerType">
             <el-option
               v-for="(item, index) in TRIGGER_TYPES"
@@ -91,7 +91,7 @@
                 text
                 @click="addFormSettingCondition(index, formSetting)"
               >
-                <Icon icon="ep:link" class="mr-5px" />{{ t('pageLabels.pcf97988a59') }}
+                <Icon icon="ep:link" class="mr-5px" />{{ t('bpm.u.tianJiaTiaoJian') }}
               </el-button>
               <el-divider content-position="left">修改表单字段设置</el-divider>
               <!-- 表单字段修改设置 -->
@@ -106,7 +106,7 @@
                       class="w-160px!"
                       :model-value="key"
                       @update:model-value="(newKey) => updateFormFieldKey(formSetting, key, newKey)"
-                      :placeholder="t('pageLabels.p29d0e7b7b6')"
+                      :placeholder="t('bpm.u.qingXuanZeBiaoDanZiDuan')"
                       :disabled="key !== ''"
                     >
                       <el-option
@@ -132,7 +132,7 @@
                     <el-input
                       class="w-160px"
                       v-model="formSetting.updateFormFields![key]"
-                      :placeholder="t('pageLabels.p601816e170')"
+                      :placeholder="t('bpm.u.qingShuRu')"
                       :disabled="!key"
                     />
                   </el-form-item>
@@ -150,14 +150,14 @@
 
               <!-- 添加表单字段按钮 -->
               <el-button type="primary" text @click="addFormFieldSetting(formSetting)">
-                <Icon icon="ep:memo" class="mr-5px" />{{ t('pageLabels.p46bb7ff17d') }}
+                <Icon icon="ep:memo" class="mr-5px" />{{ t('bpm.u.tianJiaXiuGaiZiDuan') }}
               </el-button>
             </el-card>
           </div>
 
           <!-- 添加新的设置 -->
           <el-button class="mt-6" type="primary" text @click="addFormSetting">
-            <Icon icon="ep:setting" class="mr-5px" />{{ t('pageLabels.p8f6a5520dc') }}
+            <Icon icon="ep:setting" class="mr-5px" />{{ t('bpm.u.tianJiaSheZhi') }}
           </el-button>
         </div>
 
@@ -202,7 +202,7 @@
                 text
                 @click="addFormSettingCondition(index, formSetting)"
               >
-                <Icon icon="ep:link" class="mr-5px" />{{ t('pageLabels.pcf97988a59') }}
+                <Icon icon="ep:link" class="mr-5px" />{{ t('bpm.u.tianJiaTiaoJian') }}
               </el-button>
 
               <el-divider content-position="left">删除表单字段设置</el-divider>
@@ -211,7 +211,7 @@
                 <el-select
                   v-model="formSetting.deleteFields"
                   multiple
-                  :placeholder="t('pageLabels.pb14d5e2033')"
+                  :placeholder="t('bpm.u.qingXuanZeYaoShanChuDeZiDuan')"
                   class="w-full"
                 >
                   <el-option
@@ -227,7 +227,7 @@
 
           <!-- 添加新的设置 -->
           <el-button class="mt-6" type="primary" text @click="addFormSetting">
-            <Icon icon="ep:setting" class="mr-5px" />{{ t('pageLabels.p8f6a5520dc') }}
+            <Icon icon="ep:setting" class="mr-5px" />{{ t('bpm.u.tianJiaSheZhi') }}
           </el-button>
         </div>
       </el-form>
@@ -235,8 +235,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
-        <el-button @click="cancelConfig">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('bpm.common.ok') }}</el-button>
+        <el-button @click="cancelConfig">{{ t('bpm.common.cancel') }}</el-button>
       </div>
     </template>
   </el-drawer>

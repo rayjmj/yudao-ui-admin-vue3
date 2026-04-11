@@ -1,16 +1,16 @@
 <template>
   <ContentWrap>
     <el-descriptions :column="1" border>
-      <el-descriptions-item :label="t('pageLabels.p1509ea5aa3')">
+      <el-descriptions-item :label="t('bpm.u.qingJiaLeiXing')">
         <dict-tag :type="DICT_TYPE.BPM_OA_LEAVE_TYPE" :value="detailData.type" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pe8868af6eb')">
+      <el-descriptions-item :label="t('bpm.pgForm.startTime')">
         {{ formatDate(detailData.startTime, 'YYYY-MM-DD') }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pa0bb9f49ab')">
+      <el-descriptions-item :label="t('bpm.pgForm.endTime')">
         {{ formatDate(detailData.endTime, 'YYYY-MM-DD') }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p1ff9c3d001')">
+      <el-descriptions-item :label="t('bpm.u.yuanYin')">
         {{ detailData.reason }}
       </el-descriptions-item>
     </el-descriptions>

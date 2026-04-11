@@ -7,18 +7,18 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('pageLabels.p57004356be')" prop="content">
+      <el-form-item :label="t('ai.u.chunkContent')" prop="content">
         <el-input
           v-model="formData.content"
           type="textarea"
           :rows="6"
-          :placeholder="t('pageLabels.p827d44c611')"
+          :placeholder="t('ai.u.enterChunkContent')"
         />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('ai.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('ai.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

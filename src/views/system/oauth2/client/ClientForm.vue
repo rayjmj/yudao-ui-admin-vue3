@@ -7,22 +7,22 @@
       :rules="formRules"
       label-width="160px"
     >
-      <el-form-item :label="t('pageLabels.p090a075b86')" prop="clientId">
-        <el-input v-model="formData.clientId" :placeholder="t('pageLabels.p146a2f93f9')" />
+      <el-form-item :label="t('system.u.keHuDuanBianHao')" prop="clientId">
+        <el-input v-model="formData.clientId" :placeholder="t('system.u.qingShuRuKeHuDuanBianHao')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p65f8d895a1')" prop="secret">
-        <el-input v-model="formData.secret" :placeholder="t('pageLabels.p3da81e00d5')" />
+      <el-form-item :label="t('system.u.keHuDuanMiYao')" prop="secret">
+        <el-input v-model="formData.secret" :placeholder="t('system.u.qingShuRuKeHuDuanMiYao')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p6c19fe0177')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.p445d8859ce')" />
+      <el-form-item :label="t('system.pgForm.appName')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('system.u.qingShuRuYingYongMing')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pf93d423da3')">
+      <el-form-item :label="t('system.u.yingYongTuBiao')">
         <UploadImg v-model="formData.logo" :limit="1" height="100px" width="100px" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p92dad4cc1d')">
-        <el-input v-model="formData.description" :placeholder="t('pageLabels.pc104eaf5c4')" type="textarea" :rows="3" />
+      <el-form-item :label="t('system.u.yingYongMiaoShu')">
+        <el-input v-model="formData.description" :placeholder="t('system.u.qingShuRuYingYongMiaoShu')" type="textarea" :rows="3" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
+      <el-form-item :label="t('system.pgForm.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -33,18 +33,18 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.paa4907c872')" prop="accessTokenValiditySeconds">
-        <el-input-number v-model="formData.accessTokenValiditySeconds" :placeholder="t('pageLabels.pa8be7968c4')" />
+      <el-form-item :label="t('system.u.fangWenLingPaiDeYouXiaoQi')" prop="accessTokenValiditySeconds">
+        <el-input-number v-model="formData.accessTokenValiditySeconds" :placeholder="t('system.u.danWeiMiao')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p904a9d4944')" prop="refreshTokenValiditySeconds">
-        <el-input-number v-model="formData.refreshTokenValiditySeconds" :placeholder="t('pageLabels.pa8be7968c4')" />
+      <el-form-item :label="t('system.u.shuaXinLingPaiDeYouXiaoQi')" prop="refreshTokenValiditySeconds">
+        <el-input-number v-model="formData.refreshTokenValiditySeconds" :placeholder="t('system.u.danWeiMiao')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p3006e441ca')" prop="authorizedGrantTypes">
+      <el-form-item :label="t('system.u.shouQuanLeiXing')" prop="authorizedGrantTypes">
         <el-select
           v-model="formData.authorizedGrantTypes"
           filterable
           multiple
-          :placeholder="t('pageLabels.p7564cd2865')"
+          :placeholder="t('system.u.qingShuRuShouQuanLeiXing')"
           style="width: 500px"
         >
           <el-option
@@ -55,36 +55,36 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p00e778c519')" prop="scopes">
+      <el-form-item :label="t('system.u.shouQuanFanWei')" prop="scopes">
         <el-select
           v-model="formData.scopes"
           filterable
           multiple
           allow-create
-          :placeholder="t('pageLabels.p2e110e3ae0')"
+          :placeholder="t('system.u.qingShuRuShouQuanFanWei')"
           style="width: 500px"
         >
           <el-option v-for="scope in formData.scopes" :key="scope" :label="scope" :value="scope" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p8f13730a95')" prop="autoApproveScopes">
+      <el-form-item :label="t('system.u.ziDongShouQuanFanWei')" prop="autoApproveScopes">
         <el-select
           v-model="formData.autoApproveScopes"
           filterable
           multiple
-          :placeholder="t('pageLabels.p2e110e3ae0')"
+          :placeholder="t('system.u.qingShuRuShouQuanFanWei')"
           style="width: 500px"
         >
           <el-option v-for="scope in formData.scopes" :key="scope" :label="scope" :value="scope" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p3c3c5137ab')" prop="redirectUris">
+      <el-form-item :label="t('system.u.keZhongDingXiangDeUriDiZhi')" prop="redirectUris">
         <el-select
           v-model="formData.redirectUris"
           allow-create
           filterable
           multiple
-          :placeholder="t('pageLabels.p68c23ca3e6')"
+          :placeholder="t('system.u.qingShuRuKeZhongDingXiangDeUriDiZhi')"
           style="width: 500px"
         >
           <el-option
@@ -95,13 +95,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p560165a6d7')" prop="authorities">
+      <el-form-item :label="t('system.u.quanXian')" prop="authorities">
         <el-select
           v-model="formData.authorities"
           allow-create
           filterable
           multiple
-          :placeholder="t('pageLabels.p3b039a4c0e')"
+          :placeholder="t('system.u.qingShuRuQuanXian')"
           style="width: 500px"
         >
           <el-option
@@ -112,13 +112,13 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pc5ca3950cb')" prop="resourceIds">
+      <el-form-item :label="t('system.u.ziYuan')" prop="resourceIds">
         <el-select
           v-model="formData.resourceIds"
           allow-create
           filterable
           multiple
-          :placeholder="t('pageLabels.p5405c1e937')"
+          :placeholder="t('system.u.qingShuRuZiYuan')"
           style="width: 500px"
         >
           <el-option
@@ -129,17 +129,17 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pb14734ef19')" prop="additionalInformation">
+      <el-form-item :label="t('system.u.fuJiaXinXi')" prop="additionalInformation">
         <el-input
           v-model="formData.additionalInformation"
-          :placeholder="t('pageLabels.p613d70a7d5')"
+          :placeholder="t('system.u.qingShuRuFuJiaXinXiJsonGeShiShuJu')"
           type="textarea"
         />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

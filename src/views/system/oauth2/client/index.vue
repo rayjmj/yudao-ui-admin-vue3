@@ -8,17 +8,17 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('pageLabels.p6c19fe0177')" prop="name">
+      <el-form-item :label="t('system.pgForm.appName')" prop="name">
         <el-input
           v-model="queryParams.name"
-          :placeholder="t('pageLabels.p445d8859ce')"
+          :placeholder="t('system.u.qingShuRuYingYongMing')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="t('pageLabels.pdba277df58')" clearable class="!w-240px">
+      <el-form-item :label="t('system.pgForm.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="t('system.pgForm.statusPlaceholder')" clearable class="!w-240px">
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
             :key="dict.value"
@@ -28,15 +28,15 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('system.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('system.common.reset') }}</el-button>
         <el-button
           plain
           type="primary"
           @click="openForm('create')"
           v-hasPermi="['system:oauth2-client:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p2cd9e6ce81') }}
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('system.actions.add') }}
         </el-button>
         <el-button
           plain
@@ -45,7 +45,7 @@
           @click="handleDeleteBatch"
           v-hasPermi="['system:oauth2-client:delete']"
         >
-          <Icon icon="ep:delete" class="mr-5px" /> {{ t('pageLabels.p362aedce37') }}
+          <Icon icon="ep:delete" class="mr-5px" /> {{ t('system.actions.batchDelete') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -55,26 +55,26 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
-      <el-table-column :label="t('pageLabels.p090a075b86')" align="center" prop="clientId" />
-      <el-table-column :label="t('pageLabels.p65f8d895a1')" align="center" prop="secret" />
-      <el-table-column :label="t('pageLabels.p6c19fe0177')" align="center" prop="name" />
-      <el-table-column :label="t('pageLabels.pf93d423da3')" align="center" prop="logo">
+      <el-table-column :label="t('system.u.keHuDuanBianHao')" align="center" prop="clientId" />
+      <el-table-column :label="t('system.u.keHuDuanMiYao')" align="center" prop="secret" />
+      <el-table-column :label="t('system.pgForm.appName')" align="center" prop="name" />
+      <el-table-column :label="t('system.u.yingYongTuBiao')" align="center" prop="logo">
         <template #default="scope">
           <img width="40px" height="40px" :src="scope.row.logo" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" prop="status">
+      <el-table-column :label="t('system.pgForm.status')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.paa4907c872')" align="center" prop="accessTokenValiditySeconds">
+      <el-table-column :label="t('system.u.fangWenLingPaiDeYouXiaoQi')" align="center" prop="accessTokenValiditySeconds">
         <template #default="scope">{{ scope.row.accessTokenValiditySeconds }} 秒</template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p904a9d4944')" align="center" prop="refreshTokenValiditySeconds">
+      <el-table-column :label="t('system.u.shuaXinLingPaiDeYouXiaoQi')" align="center" prop="refreshTokenValiditySeconds">
         <template #default="scope">{{ scope.row.refreshTokenValiditySeconds }} 秒</template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p3006e441ca')" align="center" prop="authorizedGrantTypes">
+      <el-table-column :label="t('system.u.shouQuanLeiXing')" align="center" prop="authorizedGrantTypes">
         <template #default="scope">
           <el-tag
             :disable-transitions="true"
@@ -88,13 +88,13 @@
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('system.table.createTime')"
         align="center"
         prop="createTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
+      <el-table-column :label="t('system.table.operation')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -102,7 +102,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['system:oauth2-client:update']"
           >
-            {{ t('pageLabels.pa7f814c0a4') }}
+            {{ t('system.table.edit') }}
           </el-button>
           <el-button
             link
@@ -110,7 +110,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['system:oauth2-client:delete']"
           >
-            {{ t('pageLabels.p3755f56f2f') }}
+            {{ t('system.table.delete') }}
           </el-button>
         </template>
       </el-table-column>

@@ -6,22 +6,22 @@
           <span class="text-base font-bold">基本信息</span>
         </template>
         <el-descriptions :column="4">
-          <el-descriptions-item :label="t('crm.ui.business.detail.businessDetailsInfo.lbl2d9f4f')">{{ business.name }}</el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')">{{ business.customerName }}</el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.business.detail.businessDetailsHeader.lble0c1c5')">
+          <el-descriptions-item :label="t('crm.ui.business.detail.businessDetailsInfo.shangJiXingMing')">{{ business.name }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.keHuMingCheng')">{{ business.customerName }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.business.detail.businessDetailsHeader.shangJiJinEYuan')">
             {{ erpPriceInputFormatter(business.totalPrice) }}
           </el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.business.business.lbl6c11ee')">
+          <el-descriptions-item :label="t('crm.ui.business.business.yuJiChengJiaoRiQi')">
             {{ formatDate(business.dealTime) }}
           </el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lbleb13a1')">
+          <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.xiaCiLianXiShiJian')">
             {{ formatDate(business.contactNextTime) }}
           </el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.business.business.lbldbd11d')">
+          <el-descriptions-item :label="t('crm.ui.business.business.shangJiZhuangTaiZu')">
             {{ business.statusTypeName }}
           </el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.business.businessUpdateStatus.lbl0f9a46')">{{ business.statusName }}</el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')">{{ business.remark }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.business.businessUpdateStatus.shangJiJieDuan')">{{ business.statusName }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')">{{ business.remark }}</el-descriptions-item>
         </el-descriptions>
       </el-collapse-item>
       <el-collapse-item name="systemInfo">
@@ -29,17 +29,17 @@
           <span class="text-base font-bold">系统信息</span>
         </template>
         <el-descriptions :column="4">
-          <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')">{{ business.ownerUserName }}</el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lbl620a2f')">
+          <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')">{{ business.ownerUserName }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.zuiHouGenJinShiJian')">
             {{ formatDate(business.contactLastTime) }}
           </el-descriptions-item>
           <el-descriptions-item label="">&nbsp;</el-descriptions-item>
           <el-descriptions-item label="">&nbsp;</el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')">{{ business.creatorName }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.chuangJianRen')">{{ business.creatorName }}</el-descriptions-item>
           <el-descriptions-item :label="t('common.createTime')">
             {{ formatDate(business.createTime) }}
           </el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')">
+          <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.gengXinShiJian')">
             {{ formatDate(business.updateTime) }}
           </el-descriptions-item>
         </el-descriptions>

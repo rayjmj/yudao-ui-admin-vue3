@@ -1,13 +1,13 @@
 <template>
   <div class="panel-tab__content">
     <el-table :data="elementPropertyList" max-height="240" fit border>
-      <el-table-column :label="t('pageLabels.p6cd7c92cbd')" width="50px" type="index" />
-      <el-table-column :label="t('pageLabels.pf18a118e3d')" prop="name" min-width="100px" show-overflow-tooltip />
-      <el-table-column :label="t('pageLabels.p4f7517f101')" prop="value" min-width="100px" show-overflow-tooltip />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="110px">
+      <el-table-column :label="t('bpm.table.indexColumn')" width="50px" type="index" />
+      <el-table-column :label="t('bpm.u.shuXingMingV2')" prop="name" min-width="100px" show-overflow-tooltip />
+      <el-table-column :label="t('bpm.u.shuXingZhiV2')" prop="value" min-width="100px" show-overflow-tooltip />
+      <el-table-column :label="t('bpm.table.operation')" width="110px">
         <template #default="scope">
           <el-button link @click="openAttributesForm(scope.row, scope.$index)" size="small">
-            {{ t('pageLabels.pa7f814c0a4') }}
+            {{ t('bpm.table.edit') }}
           </el-button>
           <el-divider direction="vertical" />
           <el-button
@@ -16,7 +16,7 @@
             style="color: #ff4d4f"
             @click="removeAttributes(scope.row, scope.$index)"
           >
-            {{ t('pageLabels.p2f752c005e') }}
+            {{ t('bpm.u.yiChu') }}
           </el-button>
         </template>
       </el-table-column>
@@ -25,29 +25,29 @@
       <XButton
         type="primary"
         preIcon="ep:plus"
-        :title="t('pageLabels.p5a551cbef0')"
+        :title="t('bpm.u.tianJiaShuXing')"
         @click="openAttributesForm(null, -1)"
       />
     </div>
 
     <el-dialog
       v-model="propertyFormModelVisible"
-      :title="t('pageLabels.pff9d15d6b7')"
+      :title="t('bpm.u.shuXingPeiZhi')"
       width="600px"
       append-to-body
       destroy-on-close
     >
       <el-form :model="propertyForm" label-width="80px" ref="attributeFormRef">
-        <el-form-item :label="t('pageLabels.p030c4812fc')" prop="name">
+        <el-form-item :label="t('bpm.u.shuXingMing')" prop="name">
           <el-input v-model="propertyForm.name" clearable />
         </el-form-item>
-        <el-form-item :label="t('pageLabels.p23d78d05f6')" prop="value">
+        <el-form-item :label="t('bpm.u.shuXingZhi')" prop="value">
           <el-input v-model="propertyForm.value" clearable />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="propertyFormModelVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
-        <el-button type="primary" @click="saveAttribute">{{ t('pageLabels.p31f9d85693') }}</el-button>
+        <el-button @click="propertyFormModelVisible = false">{{ t('bpm.common.cancel') }}</el-button>
+        <el-button type="primary" @click="saveAttribute">{{ t('bpm.common.ok') }}</el-button>
       </template>
     </el-dialog>
   </div>

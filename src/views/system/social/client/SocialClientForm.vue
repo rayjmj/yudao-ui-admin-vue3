@@ -7,10 +7,10 @@
       :rules="formRules"
       label-width="120px"
     >
-      <el-form-item :label="t('pageLabels.p6c19fe0177')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.p445d8859ce')" />
+      <el-form-item :label="t('system.pgForm.appName')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('system.u.qingShuRuYingYongMing')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pf644555030')" prop="socialType">
+      <el-form-item :label="t('system.pgForm.socialPlatform')" prop="socialType">
         <el-radio-group v-model="formData.socialType">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_SOCIAL_TYPE)"
@@ -21,7 +21,7 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p31ab92d142')" prop="userType">
+      <el-form-item :label="t('system.pgForm.userType')" prop="userType">
         <el-radio-group v-model="formData.userType">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.USER_TYPE)"
@@ -32,19 +32,19 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p090a075b86')" prop="clientId">
-        <el-input v-model="formData.clientId" :placeholder="t('pageLabels.pa83317c30d')" />
+      <el-form-item :label="t('system.u.keHuDuanBianHao')" prop="clientId">
+        <el-input v-model="formData.clientId" :placeholder="t('system.u.qingShuRuKeHuDuanBianHaoDuiYingGePingTaiDeAppkey')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p65f8d895a1')" prop="clientSecret">
+      <el-form-item :label="t('system.u.keHuDuanMiYao')" prop="clientSecret">
         <el-input
           v-model="formData.clientSecret"
-          :placeholder="t('pageLabels.pa24d5197b6')"
+          :placeholder="t('system.u.qingShuRuKeHuDuanMiYaoDuiYingGePingTaiDeAppsecret')"
         />
       </el-form-item>
       <el-form-item label="agentId" prop="agentId" v-if="formData!.socialType === 30">
-        <el-input v-model="formData.agentId" :placeholder="t('pageLabels.pc1e77ed022')" />
+        <el-input v-model="formData.agentId" :placeholder="t('system.u.shouQuanFangDeWangYeYingYongIdYouZeTian')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
+      <el-form-item :label="t('system.pgForm.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -57,8 +57,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

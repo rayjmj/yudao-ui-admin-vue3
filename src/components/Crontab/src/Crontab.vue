@@ -515,20 +515,20 @@ const inputChange = () => {
 <template>
   <el-input v-model="defaultValue" class="input-with-select" v-bind="$attrs" @input="inputChange">
     <template #append>
-      <el-select v-model="select" :placeholder="t('pageLabels.pc2b0242301')" style="width: 115px">
-        <el-option :label="t('pageLabels.paf87469810')" value="0 * * * * ?" />
-        <el-option :label="t('pageLabels.p73f8f537d7')" value="0 0 * * * ?" />
-        <el-option :label="t('pageLabels.pbd041f614a')" value="0 0 0 * * ?" />
-        <el-option :label="t('pageLabels.p11df85b996')" value="0 0 0 1 * ?" />
-        <el-option :label="t('pageLabels.p25b9a0c2e4')" value="0 0 0 L * ?" />
-        <el-option :label="t('pageLabels.p2e95ae58fd')" value="0 0 0 ? * 1" />
+      <el-select v-model="select" :placeholder="t('shared.u.shengChengQi')" style="width: 115px">
+        <el-option :label="t('shared.u.meiFenZhong')" value="0 * * * * ?" />
+        <el-option :label="t('shared.u.meiXiaoShi')" value="0 0 * * * ?" />
+        <el-option :label="t('shared.u.meiTianLingDian')" value="0 0 0 * * ?" />
+        <el-option :label="t('shared.u.meiYueYiHaoLingDian')" value="0 0 0 1 * ?" />
+        <el-option :label="t('shared.u.meiYueZuiHouYiTianLingDian')" value="0 0 0 L * ?" />
+        <el-option :label="t('shared.u.meiZhouXingQiRiLingDian')" value="0 0 0 ? * 1" />
         <el-option
           v-for="(item, index) in shortcuts"
           :key="index"
           :label="item.text"
           :value="item.value"
         />
-        <el-option :label="t('pageLabels.pc493338e8c')" value="custom" />
+        <el-option :label="t('shared.u.ziDingYi')" value="custom" />
       </el-select>
     </template>
   </el-input>
@@ -538,7 +538,7 @@ const inputChange = () => {
     :width="580"
     append-to-body
     destroy-on-close
-    :title="t('pageLabels.p6621b2023e')"
+    :title="t('shared.u.cronGuiZeShengChengQi')"
   >
     <div class="sc-cron">
       <el-tabs>
@@ -550,7 +550,7 @@ const inputChange = () => {
             </div>
           </template>
           <el-form>
-            <el-form-item :label="t('pageLabels.pe4e46c7235')">
+            <el-form-item :label="t('shared.pgForm.type')">
               <el-radio-group v-model="cronValue.second.type">
                 <el-radio-button value="0">任意值</el-radio-button>
                 <el-radio-button value="1">范围</el-radio-button>
@@ -558,7 +558,7 @@ const inputChange = () => {
                 <el-radio-button value="3">指定</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <el-form-item v-if="cronValue.second.type == '1'" :label="t('pageLabels.p785b52eb97')">
+            <el-form-item v-if="cronValue.second.type == '1'" :label="t('shared.pgForm.range')">
               <el-input-number
                 v-model="cronValue.second.range.start"
                 :max="59"
@@ -573,7 +573,7 @@ const inputChange = () => {
                 controls-position="right"
               />
             </el-form-item>
-            <el-form-item v-if="cronValue.second.type == '2'" :label="t('pageLabels.p940c88657e')">
+            <el-form-item v-if="cronValue.second.type == '2'" :label="t('shared.pgForm.interval')">
               <el-input-number
                 v-model="cronValue.second.loop.start"
                 :max="59"
@@ -589,7 +589,7 @@ const inputChange = () => {
               />
               秒执行一次
             </el-form-item>
-            <el-form-item v-if="cronValue.second.type == '3'" :label="t('pageLabels.p697b6e31bc')">
+            <el-form-item v-if="cronValue.second.type == '3'" :label="t('shared.pgForm.specify')">
               <el-select v-model="cronValue.second.appoint" multiple style="width: 100%">
                 <el-option
                   v-for="(item, index) in data.second"
@@ -609,7 +609,7 @@ const inputChange = () => {
             </div>
           </template>
           <el-form>
-            <el-form-item :label="t('pageLabels.pe4e46c7235')">
+            <el-form-item :label="t('shared.pgForm.type')">
               <el-radio-group v-model="cronValue.minute.type">
                 <el-radio-button value="0">任意值</el-radio-button>
                 <el-radio-button value="1">范围</el-radio-button>
@@ -617,7 +617,7 @@ const inputChange = () => {
                 <el-radio-button value="3">指定</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <el-form-item v-if="cronValue.minute.type == '1'" :label="t('pageLabels.p785b52eb97')">
+            <el-form-item v-if="cronValue.minute.type == '1'" :label="t('shared.pgForm.range')">
               <el-input-number
                 v-model="cronValue.minute.range.start"
                 :max="59"
@@ -632,7 +632,7 @@ const inputChange = () => {
                 controls-position="right"
               />
             </el-form-item>
-            <el-form-item v-if="cronValue.minute.type == '2'" :label="t('pageLabels.p940c88657e')">
+            <el-form-item v-if="cronValue.minute.type == '2'" :label="t('shared.pgForm.interval')">
               <el-input-number
                 v-model="cronValue.minute.loop.start"
                 :max="59"
@@ -648,7 +648,7 @@ const inputChange = () => {
               />
               分钟执行一次
             </el-form-item>
-            <el-form-item v-if="cronValue.minute.type == '3'" :label="t('pageLabels.p697b6e31bc')">
+            <el-form-item v-if="cronValue.minute.type == '3'" :label="t('shared.pgForm.specify')">
               <el-select v-model="cronValue.minute.appoint" multiple style="width: 100%">
                 <el-option
                   v-for="(item, index) in data.minute"
@@ -668,7 +668,7 @@ const inputChange = () => {
             </div>
           </template>
           <el-form>
-            <el-form-item :label="t('pageLabels.pe4e46c7235')">
+            <el-form-item :label="t('shared.pgForm.type')">
               <el-radio-group v-model="cronValue.hour.type">
                 <el-radio-button value="0">任意值</el-radio-button>
                 <el-radio-button value="1">范围</el-radio-button>
@@ -676,7 +676,7 @@ const inputChange = () => {
                 <el-radio-button value="3">指定</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <el-form-item v-if="cronValue.hour.type == '1'" :label="t('pageLabels.p785b52eb97')">
+            <el-form-item v-if="cronValue.hour.type == '1'" :label="t('shared.pgForm.range')">
               <el-input-number
                 v-model="cronValue.hour.range.start"
                 :max="23"
@@ -691,7 +691,7 @@ const inputChange = () => {
                 controls-position="right"
               />
             </el-form-item>
-            <el-form-item v-if="cronValue.hour.type == '2'" :label="t('pageLabels.p940c88657e')">
+            <el-form-item v-if="cronValue.hour.type == '2'" :label="t('shared.pgForm.interval')">
               <el-input-number
                 v-model="cronValue.hour.loop.start"
                 :max="23"
@@ -707,7 +707,7 @@ const inputChange = () => {
               />
               小时执行一次
             </el-form-item>
-            <el-form-item v-if="cronValue.hour.type == '3'" :label="t('pageLabels.p697b6e31bc')">
+            <el-form-item v-if="cronValue.hour.type == '3'" :label="t('shared.pgForm.specify')">
               <el-select v-model="cronValue.hour.appoint" multiple style="width: 100%">
                 <el-option
                   v-for="(item, index) in data.hour"
@@ -727,7 +727,7 @@ const inputChange = () => {
             </div>
           </template>
           <el-form>
-            <el-form-item :label="t('pageLabels.pe4e46c7235')">
+            <el-form-item :label="t('shared.pgForm.type')">
               <el-radio-group v-model="cronValue.day.type">
                 <el-radio-button value="0">任意值</el-radio-button>
                 <el-radio-button value="1">范围</el-radio-button>
@@ -737,7 +737,7 @@ const inputChange = () => {
                 <el-radio-button value="5">不指定</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <el-form-item v-if="cronValue.day.type == '1'" :label="t('pageLabels.p785b52eb97')">
+            <el-form-item v-if="cronValue.day.type == '1'" :label="t('shared.pgForm.range')">
               <el-input-number
                 v-model="cronValue.day.range.start"
                 :max="31"
@@ -752,7 +752,7 @@ const inputChange = () => {
                 controls-position="right"
               />
             </el-form-item>
-            <el-form-item v-if="cronValue.day.type == '2'" :label="t('pageLabels.p940c88657e')">
+            <el-form-item v-if="cronValue.day.type == '2'" :label="t('shared.pgForm.interval')">
               <el-input-number
                 v-model="cronValue.day.loop.start"
                 :max="31"
@@ -768,7 +768,7 @@ const inputChange = () => {
               />
               天执行一次
             </el-form-item>
-            <el-form-item v-if="cronValue.day.type == '3'" :label="t('pageLabels.p697b6e31bc')">
+            <el-form-item v-if="cronValue.day.type == '3'" :label="t('shared.pgForm.specify')">
               <el-select v-model="cronValue.day.appoint" multiple style="width: 100%">
                 <el-option
                   v-for="(item, index) in data.day"
@@ -788,7 +788,7 @@ const inputChange = () => {
             </div>
           </template>
           <el-form>
-            <el-form-item :label="t('pageLabels.pe4e46c7235')">
+            <el-form-item :label="t('shared.pgForm.type')">
               <el-radio-group v-model="cronValue.month.type">
                 <el-radio-button value="0">任意值</el-radio-button>
                 <el-radio-button value="1">范围</el-radio-button>
@@ -796,7 +796,7 @@ const inputChange = () => {
                 <el-radio-button value="3">指定</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <el-form-item v-if="cronValue.month.type == '1'" :label="t('pageLabels.p785b52eb97')">
+            <el-form-item v-if="cronValue.month.type == '1'" :label="t('shared.pgForm.range')">
               <el-input-number
                 v-model="cronValue.month.range.start"
                 :max="12"
@@ -811,7 +811,7 @@ const inputChange = () => {
                 controls-position="right"
               />
             </el-form-item>
-            <el-form-item v-if="cronValue.month.type == '2'" :label="t('pageLabels.p940c88657e')">
+            <el-form-item v-if="cronValue.month.type == '2'" :label="t('shared.pgForm.interval')">
               <el-input-number
                 v-model="cronValue.month.loop.start"
                 :max="12"
@@ -827,7 +827,7 @@ const inputChange = () => {
               />
               月执行一次
             </el-form-item>
-            <el-form-item v-if="cronValue.month.type == '3'" :label="t('pageLabels.p697b6e31bc')">
+            <el-form-item v-if="cronValue.month.type == '3'" :label="t('shared.pgForm.specify')">
               <el-select v-model="cronValue.month.appoint" multiple style="width: 100%">
                 <el-option
                   v-for="(item, index) in data.month"
@@ -848,7 +848,7 @@ const inputChange = () => {
           </template>
           <el-form>
             <el-form>
-              <el-form-item :label="t('pageLabels.pe4e46c7235')">
+              <el-form-item :label="t('shared.pgForm.type')">
                 <el-radio-group v-model="cronValue.week.type">
                   <el-radio-button value="0">任意值</el-radio-button>
                   <el-radio-button value="1">范围</el-radio-button>
@@ -858,7 +858,7 @@ const inputChange = () => {
                   <el-radio-button value="5">不指定</el-radio-button>
                 </el-radio-group>
               </el-form-item>
-              <el-form-item v-if="cronValue.week.type == '1'" :label="t('pageLabels.p785b52eb97')">
+              <el-form-item v-if="cronValue.week.type == '1'" :label="t('shared.pgForm.range')">
                 <el-select v-model="cronValue.week.range.start">
                   <el-option
                     v-for="(item, index) in data.week"
@@ -877,7 +877,7 @@ const inputChange = () => {
                   />
                 </el-select>
               </el-form-item>
-              <el-form-item v-if="cronValue.week.type == '2'" :label="t('pageLabels.p940c88657e')">
+              <el-form-item v-if="cronValue.week.type == '2'" :label="t('shared.pgForm.interval')">
                 第
                 <el-input-number
                   v-model="cronValue.week.loop.start"
@@ -896,7 +896,7 @@ const inputChange = () => {
                 </el-select>
                 执行一次
               </el-form-item>
-              <el-form-item v-if="cronValue.week.type == '3'" :label="t('pageLabels.p697b6e31bc')">
+              <el-form-item v-if="cronValue.week.type == '3'" :label="t('shared.pgForm.specify')">
                 <el-select v-model="cronValue.week.appoint" multiple style="width: 100%">
                   <el-option
                     v-for="(item, index) in data.week"
@@ -906,7 +906,7 @@ const inputChange = () => {
                   />
                 </el-select>
               </el-form-item>
-              <el-form-item v-if="cronValue.week.type == '4'" :label="t('pageLabels.p0571bee04c')">
+              <el-form-item v-if="cronValue.week.type == '4'" :label="t('shared.u.zuiHouYiZhou')">
                 <el-select v-model="cronValue.week.last">
                   <el-option
                     v-for="(item, index) in data.week"
@@ -927,7 +927,7 @@ const inputChange = () => {
             </div>
           </template>
           <el-form>
-            <el-form-item :label="t('pageLabels.pe4e46c7235')">
+            <el-form-item :label="t('shared.pgForm.type')">
               <el-radio-group v-model="cronValue.year.type">
                 <el-radio-button value="-1">忽略</el-radio-button>
                 <el-radio-button value="0">任意值</el-radio-button>
@@ -936,12 +936,12 @@ const inputChange = () => {
                 <el-radio-button value="3">指定</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <el-form-item v-if="cronValue.year.type == '1'" :label="t('pageLabels.p785b52eb97')">
+            <el-form-item v-if="cronValue.year.type == '1'" :label="t('shared.pgForm.range')">
               <el-input-number v-model="cronValue.year.range.start" controls-position="right" />
               <span style="padding: 0 15px">-</span>
               <el-input-number v-model="cronValue.year.range.end" controls-position="right" />
             </el-form-item>
-            <el-form-item v-if="cronValue.year.type == '2'" :label="t('pageLabels.p940c88657e')">
+            <el-form-item v-if="cronValue.year.type == '2'" :label="t('shared.pgForm.interval')">
               <el-input-number v-model="cronValue.year.loop.start" controls-position="right" />
               年开始，每
               <el-input-number
@@ -951,7 +951,7 @@ const inputChange = () => {
               />
               年执行一次
             </el-form-item>
-            <el-form-item v-if="cronValue.year.type == '3'" :label="t('pageLabels.p697b6e31bc')">
+            <el-form-item v-if="cronValue.year.type == '3'" :label="t('shared.pgForm.specify')">
               <el-select v-model="cronValue.year.appoint" multiple style="width: 100%">
                 <el-option
                   v-for="(item, index) in data.year"
@@ -967,8 +967,8 @@ const inputChange = () => {
     </div>
 
     <template #footer>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
-      <el-button type="primary" @click="submit()">{{ t('pageLabels.pee62937529') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('shared.common.cancel') }}</el-button>
+      <el-button type="primary" @click="submit()">{{ t('shared.u.queRenV2') }}</el-button>
     </template>
   </el-dialog>
 </template>

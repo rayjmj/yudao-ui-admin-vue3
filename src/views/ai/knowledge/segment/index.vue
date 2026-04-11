@@ -8,19 +8,19 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('pageLabels.pa71a1e4237')" prop="documentId">
+      <el-form-item :label="t('ai.u.documentId')" prop="documentId">
         <el-input
           v-model="queryParams.documentId"
-          :placeholder="t('pageLabels.pff446bebe7')"
+          :placeholder="t('ai.u.enterDocumentId')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p3079bc7a69')" prop="status">
+      <el-form-item :label="t('ai.pgForm.whetherEnabled')" prop="status">
         <el-select
           v-model="queryParams.status"
-          :placeholder="t('pageLabels.p40e30cc33b')"
+          :placeholder="t('ai.u.selectEnabledOrNot')"
           clearable
           class="!w-240px"
         >
@@ -33,15 +33,15 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('pageLabels.pf04090805c') }}</el-button>
-        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('pageLabels.p3d81345303') }}</el-button>
+        <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('ai.common.search') }}</el-button>
+        <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('ai.common.reset') }}</el-button>
         <el-button
           type="primary"
           plain
           @click="openForm('create')"
           v-hasPermi="['ai:knowledge:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p2cd9e6ce81') }}
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('ai.actions.add') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -50,7 +50,7 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column :label="t('pageLabels.pa6cf35fbc7')" align="center" prop="id" />
+      <el-table-column :label="t('ai.u.chunkId')" align="center" prop="id" />
       <el-table-column type="expand">
         <template #default="props">
           <div
@@ -75,16 +75,16 @@
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p57004356be')"
+        :label="t('ai.u.chunkContent')"
         align="center"
         prop="content"
         min-width="250px"
         :show-overflow-tooltip="true"
       />
-      <el-table-column :label="t('pageLabels.p7858c75b14')" align="center" prop="contentLength" />
-      <el-table-column :label="t('pageLabels.p0c4edf4d7a')" align="center" prop="tokens" />
-      <el-table-column :label="t('pageLabels.p3be582c057')" align="center" prop="retrievalCount" />
-      <el-table-column :label="t('pageLabels.p3079bc7a69')" align="center" prop="status">
+      <el-table-column :label="t('ai.u.characters')" align="center" prop="contentLength" />
+      <el-table-column :label="t('ai.u.tokenCount')" align="center" prop="tokens" />
+      <el-table-column :label="t('ai.u.recallCount')" align="center" prop="retrievalCount" />
+      <el-table-column :label="t('ai.pgForm.whetherEnabled')" align="center" prop="status">
         <template #default="scope">
           <el-switch
             v-model="scope.row.status"
@@ -96,13 +96,13 @@
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('ai.table.createTime')"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
         width="180px"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center" min-width="120px">
+      <el-table-column :label="t('ai.table.operation')" align="center" min-width="120px">
         <template #default="scope">
           <el-button
             link
@@ -110,7 +110,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['ai:knowledge:update']"
           >
-            {{ t('pageLabels.pa7f814c0a4') }}
+            {{ t('ai.table.edit') }}
           </el-button>
           <el-button
             link
@@ -118,7 +118,7 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['ai:knowledge:delete']"
           >
-            {{ t('pageLabels.p3755f56f2f') }}
+            {{ t('ai.table.delete') }}
           </el-button>
         </template>
       </el-table-column>

@@ -1,6 +1,6 @@
 <template>
   <el-tabs v-model="tab">
-    <el-tab-pane :label="t('pageLabels.pc8a2aa2ee1')" name="cron">
+    <el-tab-pane :label="t('bpm.u.cronBiaoDaShiV2')" name="cron">
       <div style="margin-bottom: 10px">
         <el-input
           v-model="cronStr"
@@ -10,13 +10,13 @@
         />
       </div>
       <div style="display: flex; gap: 8px; margin-bottom: 8px">
-        <el-input v-model="fields.second" :placeholder="t('pageLabels.peb6aaba1a1')" style="width: 80px" :key="'second'" />
-        <el-input v-model="fields.minute" :placeholder="t('pageLabels.p0d7416e2e2')" style="width: 80px" :key="'minute'" />
-        <el-input v-model="fields.hour" :placeholder="t('pageLabels.pa34801ad9c')" style="width: 80px" :key="'hour'" />
-        <el-input v-model="fields.day" :placeholder="t('pageLabels.pc3304d1e49')" style="width: 80px" :key="'day'" />
-        <el-input v-model="fields.month" :placeholder="t('pageLabels.pd9b59879f3')" style="width: 80px" :key="'month'" />
-        <el-input v-model="fields.week" :placeholder="t('pageLabels.p451b86707b')" style="width: 80px" :key="'week'" />
-        <el-input v-model="fields.year" :placeholder="t('pageLabels.p6f14c2641c')" style="width: 80px" :key="'year'" />
+        <el-input v-model="fields.second" :placeholder="t('bpm.u.miao')" style="width: 80px" :key="'second'" />
+        <el-input v-model="fields.minute" :placeholder="t('bpm.u.fen')" style="width: 80px" :key="'minute'" />
+        <el-input v-model="fields.hour" :placeholder="t('bpm.u.shi')" style="width: 80px" :key="'hour'" />
+        <el-input v-model="fields.day" :placeholder="t('bpm.u.tianV2')" style="width: 80px" :key="'day'" />
+        <el-input v-model="fields.month" :placeholder="t('bpm.u.yue')" style="width: 80px" :key="'month'" />
+        <el-input v-model="fields.week" :placeholder="t('bpm.u.zhou')" style="width: 80px" :key="'week'" />
+        <el-input v-model="fields.year" :placeholder="t('bpm.u.nian')" style="width: 80px" :key="'year'" />
       </div>
       <el-tabs v-model="activeField" type="card" style="margin-bottom: 8px">
         <el-tab-pane v-for="f in cronFieldList" :label="f.label" :name="f.key" :key="f.key">
@@ -81,11 +81,11 @@
         </el-tab-pane>
       </el-tabs>
     </el-tab-pane>
-    <el-tab-pane :label="t('pageLabels.p84bae6f159')" name="iso" :key="'iso-tab'">
+    <el-tab-pane :label="t('bpm.u.biaoZhunGeShi')" name="iso" :key="'iso-tab'">
       <div style="margin-bottom: 10px">
         <el-input
           v-model="isoStr"
-          :placeholder="t('pageLabels.p7a11c61533')"
+          :placeholder="t('bpm.u.ruR1T21P3dt30m30s')"
           style="width: 400px; font-weight: bold"
           :key="'isoStr'"
         />
@@ -97,14 +97,14 @@
         >日期时间：<el-date-picker
           v-model="isoDate"
           type="datetime"
-          :placeholder="t('pageLabels.p59c1c3bbd4')"
+          :placeholder="t('bpm.u.xuanZeRiQiShiJian')"
           style="width: 200px"
           :key="'isoDate'"
       /></div>
       <div style="margin-bottom: 10px"
         >当前时长：<el-input
           v-model="isoDuration"
-          :placeholder="t('pageLabels.pdb56c02157')"
+          :placeholder="t('bpm.u.ruP3dt30m30s')"
           style="width: 200px"
           :key="'isoDuration'"
       /></div>

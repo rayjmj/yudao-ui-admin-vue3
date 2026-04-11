@@ -8,36 +8,36 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.lblf14c81')" prop="serialNo">
-            <el-input v-model="formData.serialNo" :placeholder="t('crm.ui.compliance.udiTrace.udiTrace.lbl7702d3')" />
+          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.xuLieHao')" prop="serialNo">
+            <el-input v-model="formData.serialNo" :placeholder="t('crm.ui.compliance.udiTrace.udiTrace.qingShuRuXuLieHao')" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" prop="batchNo">
-            <el-input v-model="formData.batchNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl26f8c1')" />
+          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.piCiHao')" prop="batchNo">
+            <el-input v-model="formData.batchNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.qingShuRuPiCiHao')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl8bb647')" prop="traceStatus">
+          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.zhuiSuZhuangTai')" prop="traceStatus">
             <el-select v-model="formData.traceStatus" :placeholder="t('common.selectText')" class="!w-1/1">
-              <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl868853')" :value="1" />
-              <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl55c91e')" :value="2" />
-              <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl0fd4f6')" :value="3" />
-              <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.lblb98aad')" :value="4" />
+              <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.zaiKu')" :value="1" />
+              <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.yiChuKu')" :value="2" />
+              <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.yiDaoYuan')" :value="3" />
+              <el-option :label="t('crm.ui.compliance.udiTrace.udiTrace.yiZhaoHui')" :value="4" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.lble19406')" prop="manufactureDate">
+          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.shengChanRiQi')" prop="manufactureDate">
             <el-date-picker v-model="formData.manufactureDate" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.lbl470096')" prop="expiryDate">
+          <el-form-item :label="t('crm.ui.compliance.udiTrace.udiTrace.youXiaoQiZhi')" prop="expiryDate">
             <el-date-picker v-model="formData.expiryDate" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
           </el-form-item>
         </el-col>

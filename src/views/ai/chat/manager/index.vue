@@ -1,10 +1,10 @@
 <template>
   <ContentWrap>
     <el-tabs>
-      <el-tab-pane :label="t('pageLabels.p13d00fbccf')">
+      <el-tab-pane :label="t('ai.u.conversations')">
         <ChatConversationList />
       </el-tab-pane>
-      <el-tab-pane :label="t('pageLabels.p450739982d')">
+      <el-tab-pane :label="t('ai.u.messages')">
         <ChatMessageList />
       </el-tab-pane>
     </el-tabs>

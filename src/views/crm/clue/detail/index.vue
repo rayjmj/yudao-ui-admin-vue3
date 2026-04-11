@@ -9,26 +9,26 @@
       {{ t('common.edit') }}
     </el-button>
     <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
-      {{ t('crm.ui.business.detail.list.lblae11b9') }}
+      {{ t('crm.ui.business.detail.list.zhuanYi') }}
     </el-button>
     <el-button
       v-if="permissionListRef?.validateOwnerUser && !clue.transformStatus"
       type="success"
       @click="handleTransform"
     >
-      {{ t('crm.ui.clue.detail.list.lbl86e08b') }}
+      {{ t('crm.ui.clue.detail.list.zhuanHuaWeiKeHu') }}
     </el-button>
-    <el-button v-else disabled type="success">{{ t('crm.ui.clue.detail.list.lbl32d59f') }}</el-button>
+    <el-button v-else disabled type="success">{{ t('crm.ui.clue.detail.list.yiZhuanHuaKeHu') }}</el-button>
   </ClueDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl16f529')">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.genJinJiLu')">
         <FollowUpList :biz-id="clueId" :biz-type="BizTypeEnum.CRM_CLUE" />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.clue.detail.list.lblf813d5')">
+      <el-tab-pane :label="t('crm.ui.clue.detail.list.jiBenXinXi')">
         <ClueDetailsInfo :clue="clue" />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl251fdd')">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.tuanDuiChengYuan')">
         <PermissionList
           ref="permissionListRef"
           :biz-id="clue.id!"
@@ -37,7 +37,7 @@
           @quit-team="close"
         />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl877cd2')">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.caoZuoRiZhi')">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
     </el-tabs>

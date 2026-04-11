@@ -1,5 +1,5 @@
 <template>
-  <el-dialog v-model="signDialogVisible" :title="t('pageLabels.p8ba46c43fe')" width="935">
+  <el-dialog v-model="signDialogVisible" :title="t('bpm.u.qianMing')" width="935">
     <div class="position-relative">
       <Vue3Signature class="b b-solid b-gray" ref="signature" w="900px" h="400px" />
       <el-button
@@ -10,13 +10,13 @@
         @click="signature.clear()"
       >
         <Icon icon="ep:delete" class="mr-5px" />
-        {{ t('pageLabels.p7b15e5e8e7') }}
+        {{ t('bpm.u.qingChu') }}
       </el-button>
     </div>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="signDialogVisible = false">{{ t('pageLabels.p4d0b4688c7') }}</el-button>
-        <el-button type="primary" @click="submit"> {{ t('pageLabels.p09cbc97ae2') }} </el-button>
+        <el-button @click="signDialogVisible = false">{{ t('bpm.u.quXiao') }}</el-button>
+        <el-button type="primary" @click="submit"> {{ t('bpm.u.tiJiao') }} </el-button>
       </div>
     </template>
   </el-dialog>

@@ -9,21 +9,21 @@
       type="success"
       @click="openStatusForm()"
     >
-      {{ t('crm.ui.business.businessUpdateStatus.lble80155') }}
+      {{ t('crm.ui.business.businessUpdateStatus.bianGengShangJiZhuangTai') }}
     </el-button>
     <el-button v-if="permissionListRef?.validateOwnerUser" type="primary" @click="transfer">
-      {{ t('crm.ui.business.detail.list.lblae11b9') }}
+      {{ t('crm.ui.business.detail.list.zhuanYi') }}
     </el-button>
   </BusinessDetailsHeader>
   <el-col>
     <el-tabs>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl16f529')">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.genJinJiLu')">
         <FollowUpList :biz-id="businessId" :biz-type="BizTypeEnum.CRM_BUSINESS" />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl558407')">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.xiangXiZiLiao')">
         <BusinessDetailsInfo :business="business" />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lblbd4bc1')" lazy>
+      <el-tab-pane :label="t('crm.ui.business.detail.list.lianXiRen')" lazy>
         <ContactList
           :biz-id="business.id!"
           :biz-type="BizTypeEnum.CRM_BUSINESS"
@@ -31,16 +31,16 @@
           :customer-id="business.customerId"
         />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl8552a9')">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.chanPin')">
         <BusinessProductList :business="business" />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl4d4088')" lazy>
+      <el-tab-pane :label="t('crm.ui.business.detail.list.heTong')" lazy>
         <ContractList :biz-id="business.id!" :biz-type="BizTypeEnum.CRM_BUSINESS" />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl877cd2')">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.caoZuoRiZhi')">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
-      <el-tab-pane :label="t('crm.ui.business.detail.list.lbl251fdd')">
+      <el-tab-pane :label="t('crm.ui.business.detail.list.tuanDuiChengYuan')">
         <PermissionList
           ref="permissionListRef"
           :biz-id="business.id!"

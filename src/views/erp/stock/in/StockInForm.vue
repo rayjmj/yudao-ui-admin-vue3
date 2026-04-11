@@ -10,27 +10,27 @@
     >
       <el-row :gutter="20">
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.stock.in.stockIn.lbl7da274')" prop="no">
-            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.lbla47d06')" />
+          <el-form-item :label="t('erp.ui.stock.in.stockIn.ruKuDanHao')" prop="no">
+            <el-input disabled v-model="formData.no" :placeholder="t('crm.ui.contract.contract.baoCunShiZiDongShengCheng')" />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.stock.in.stockIn.lblec8713')" prop="inTime">
+          <el-form-item :label="t('erp.ui.stock.in.stockIn.ruKuShiJian')" prop="inTime">
             <el-date-picker
               v-model="formData.inTime"
               type="date"
               value-format="x"
-              :placeholder="t('erp.ui.stock.in.stockIn.lblfbdf62')"
+              :placeholder="t('erp.ui.stock.in.stockIn.xuanZeRuKuShiJian')"
               class="!w-1/1"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('erp.ui.finance.payment.financePayment.lbl9eb0f0')" prop="supplierId">
+          <el-form-item :label="t('erp.ui.finance.payment.financePayment.gongYingShang')" prop="supplierId">
             <GenericRemoteIdSelect
               v-model="formData.supplierId"
               class="!w-1/1"
-              :placeholder="t('erp.ui.finance.payment.financePayment.lble8d5df')"
+              :placeholder="t('erp.ui.finance.payment.financePayment.qingXuanZeGongYingShang')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="SupplierApi.getSupplierPage"
               :load-one="SupplierApi.getSupplier"
@@ -40,17 +40,17 @@
           </el-form-item>
         </el-col>
         <el-col :span="16">
-          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
+          <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
             <el-input
               type="textarea"
               v-model="formData.remark"
               :rows="1"
-              :placeholder="t('crm.ui.business.business.lbl09d957')"
+              :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')"
             />
           </el-form-item>
         </el-col>
         <el-col :span="8">
-          <el-form-item :label="t('crm.ui.followup.list.lblfe6c41')" prop="fileUrl">
+          <el-form-item :label="t('crm.ui.followup.list.fuJian')" prop="fileUrl">
             <UploadFile :is-show-tip="false" v-model="formData.fileUrl" :limit="1" />
           </el-form-item>
         </el-col>
@@ -59,7 +59,7 @@
     <!-- 子表的表单 -->
     <ContentWrap>
       <el-tabs v-model="subTabsName" class="-mt-15px -mb-10px">
-        <el-tab-pane :label="t('erp.ui.stock.in.stockIn.lblc542aa')" name="item">
+        <el-tab-pane :label="t('erp.ui.stock.in.stockIn.ruKuChanPinQingDan')" name="item">
           <StockInItemForm ref="itemFormRef" :items="formData.items" :disabled="disabled" />
         </el-tab-pane>
       </el-tabs>

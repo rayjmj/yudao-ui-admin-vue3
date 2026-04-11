@@ -3,7 +3,7 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl497abb')" prop="sourceType">
+          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.laiYuanLeiXing')" prop="sourceType">
             <el-radio-group v-model="formData.sourceType" @change="formData.sourceId = undefined">
               <el-radio :value="1">经销商</el-radio>
               <el-radio :value="2">医院</el-radio>
@@ -15,7 +15,7 @@
             <GenericRemoteIdSelect
               v-if="formData.sourceType === 1"
               v-model="formData.sourceId"
-              :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl516c09')"
+              :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.shuRuJingXiaoShangMingChengSouSuo')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="DealerApi.getDealerPage"
               :load-one="DealerApi.getDealer"
@@ -24,7 +24,7 @@
             <GenericRemoteIdSelect
               v-else
               v-model="formData.sourceId"
-              :placeholder="t('crm.ui.marketing.demoStock.demoStock.lbl23dd9d')"
+              :placeholder="t('crm.ui.marketing.demoStock.demoStock.shuRuKeHuMingChengSouSuo')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="getCustomerPage"
               :load-one="getCustomer"
@@ -35,10 +35,10 @@
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+          <el-form-item :label="t('crm.ui.business.detail.list.chanPin')" prop="productId">
             <GenericRemoteIdSelect
               v-model="formData.productId"
-              :placeholder="t('crm.ui.marketing.demoStock.demoStock.lbl0d130b')"
+              :placeholder="t('crm.ui.marketing.demoStock.demoStock.shuRuChanPinMingChengSouSuo')"
               :build-params="(kw) => ({ name: kw || undefined })"
               :load-page="getProductPage"
               :load-one="getProduct"
@@ -47,41 +47,41 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" prop="batchNo">
-            <el-input v-model="formData.batchNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl26f8c1')" />
+          <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.piCiHao')" prop="batchNo">
+            <el-input v-model="formData.batchNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.qingShuRuPiCiHao')" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.lbl04679e')" prop="complaintType">
+      <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.touSuLeiXing')" prop="complaintType">
         <el-radio-group v-model="formData.complaintType">
           <el-radio :value="1">产品质量</el-radio>
           <el-radio :value="2">包装问题</el-radio>
           <el-radio :value="3">运输损坏</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.lbl5da11a')" prop="description">
-        <el-input type="textarea" v-model="formData.description" :placeholder="t('crm.ui.serviceQuality.complaint.complaint.lbl31e73f')" :rows="4" />
+      <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.wenTiMiaoShu')" prop="description">
+        <el-input type="textarea" v-model="formData.description" :placeholder="t('crm.ui.serviceQuality.complaint.complaint.qingXiangXiMiaoShuWenTi')" :rows="4" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.lbld37b35')" prop="fileUrls">
+      <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.fuJianDiZhi')" prop="fileUrls">
         <el-input v-model="formData.fileUrls" :placeholder="t('crm.ui.serviceQuality.complaint.complaint.jSONURL')" />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.lbl4c04ce')" prop="handleResult">
+          <el-form-item :label="t('crm.ui.serviceQuality.complaint.complaint.chuLiJieGuo')" prop="handleResult">
             <el-select v-model="formData.handleResult" :placeholder="t('common.selectText')" clearable class="!w-1/1">
-              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbl8203e5')" :value="1" />
-              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lblf83b7f')" :value="2" />
-              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lblee308e')" :value="3" />
-              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbl977a47')" :value="4" />
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.huanHuo')" :value="1" />
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.tuiKuan')" :value="2" />
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.peiChang')" :value="3" />
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.wuXiaoTouSu')" :value="4" />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item :label="t('common.status')" prop="status">
             <el-select v-model="formData.status" :placeholder="t('common.selectText')" class="!w-1/1">
-              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbleb4e65')" :value="0" />
-              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbl79ef0b')" :value="1" />
-              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.lbl761bf5')" :value="2" />
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.daiChuLi')" :value="0" />
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.chuLiZhong')" :value="1" />
+              <el-option :label="t('crm.ui.serviceQuality.complaint.complaint.yiGuanBi')" :value="2" />
             </el-select>
           </el-form-item>
         </el-col>

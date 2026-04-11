@@ -3,7 +3,7 @@
     <div class="flex-auto flex overflow-hidden">
       <el-tabs v-model="currentType" class="flex-auto px-[var(--app-content-padding)]">
         <!-- 我的创作 -->
-        <el-tab-pane v-loading="loading" :label="t('pageLabels.pb1f3a3a575')" name="mine">
+        <el-tab-pane v-loading="loading" :label="t('ai.u.myWorks')" name="mine">
           <el-row v-if="mySongList.length" :gutter="12">
             <el-col v-for="song in mySongList" :key="song.id" :span="24">
               <songCard :songInfo="song" @play="setCurrentSong(song)"/>
@@ -13,7 +13,7 @@
         </el-tab-pane>
 
         <!-- 试听广场 -->
-        <el-tab-pane v-loading="loading" :label="t('pageLabels.p3eeb2fa4c6')" name="square">
+        <el-tab-pane v-loading="loading" :label="t('ai.u.listenSquare')" name="square">
           <el-row v-if="squareSongList.length" v-loading="loading" :gutter="12">
             <el-col v-for="song in squareSongList" :key="song.id" :span="24">
               <songCard :songInfo="song" @play="setCurrentSong(song)"/>

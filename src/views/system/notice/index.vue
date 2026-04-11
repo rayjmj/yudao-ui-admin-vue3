@@ -8,19 +8,19 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('pageLabels.p547bc7967c')" prop="title">
+      <el-form-item :label="t('system.u.gongGaoBiaoTi')" prop="title">
         <el-input
           v-model="queryParams.title"
-          :placeholder="t('pageLabels.pd2630772da')"
+          :placeholder="t('system.u.qingShuRuGongGaoBiaoTi')"
           clearable
           @keyup.enter="handleQuery"
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pb438dc6b5f')" prop="status">
+      <el-form-item :label="t('system.u.gongGaoZhuangTai')" prop="status">
         <el-select
           v-model="queryParams.status"
-          :placeholder="t('pageLabels.pf4f9c69476')"
+          :placeholder="t('system.u.qingXuanZeGongGaoZhuangTai')"
           clearable
           class="!w-240px"
         >
@@ -41,7 +41,7 @@
           @click="openForm('create')"
           v-hasPermi="['system:notice:create']"
         >
-          <Icon icon="ep:plus" class="mr-5px" /> {{ t('pageLabels.p2cd9e6ce81') }}
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('system.actions.add') }}
         </el-button>
         <el-button
           type="danger"
@@ -50,7 +50,7 @@
           @click="handleDeleteBatch"
           v-hasPermi="['system:notice:delete']"
         >
-          <Icon icon="ep:delete" class="mr-5px" /> {{ t('pageLabels.p362aedce37') }}
+          <Icon icon="ep:delete" class="mr-5px" /> {{ t('system.actions.batchDelete') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -60,26 +60,26 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" @selection-change="handleRowCheckboxChange">
       <el-table-column type="selection" width="55" />
-      <el-table-column :label="t('pageLabels.pa0c8eb71b3')" align="center" prop="id" />
-      <el-table-column :label="t('pageLabels.p547bc7967c')" align="center" prop="title" />
-      <el-table-column :label="t('pageLabels.pcd0d792008')" align="center" prop="type">
+      <el-table-column :label="t('system.u.gongGaoBianHao')" align="center" prop="id" />
+      <el-table-column :label="t('system.u.gongGaoBiaoTi')" align="center" prop="title" />
+      <el-table-column :label="t('system.u.gongGaoLeiXing')" align="center" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_NOTICE_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('pageLabels.p62e951a692')" align="center" prop="status">
+      <el-table-column :label="t('system.pgForm.status')" align="center" prop="status">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('system.table.createTime')"
         align="center"
         prop="createTime"
         width="180"
         :formatter="dateFormatter"
       />
-      <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
+      <el-table-column :label="t('system.table.operation')" align="center">
         <template #default="scope">
           <el-button
             link
@@ -87,7 +87,7 @@
             @click="openForm('update', scope.row.id)"
             v-hasPermi="['system:notice:update']"
           >
-            {{ t('pageLabels.pa7f814c0a4') }}
+            {{ t('system.table.edit') }}
           </el-button>
           <el-button
             link
@@ -95,10 +95,10 @@
             @click="handleDelete(scope.row.id)"
             v-hasPermi="['system:notice:delete']"
           >
-            {{ t('pageLabels.p3755f56f2f') }}
+            {{ t('system.table.delete') }}
           </el-button>
           <el-button link @click="handlePush(scope.row.id)" v-hasPermi="['system:notice:update']">
-            {{ t('pageLabels.pa71772f65f') }}
+            {{ t('system.u.tuiSong') }}
           </el-button>
         </template>
       </el-table-column>

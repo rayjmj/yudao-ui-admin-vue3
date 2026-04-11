@@ -7,14 +7,14 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('crm.ui.product.category.productCategory.lblae4fc2')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('crm.ui.product.category.productCategory.lblb255a5')" />
+      <el-form-item :label="t('crm.ui.product.category.productCategory.mingCheng')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('crm.ui.product.category.productCategory.qingShuRuMingCheng')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.account.account.lblaa718a')" prop="no">
-        <el-input v-model="formData.no" :placeholder="t('erp.ui.finance.account.account.lbl5b527c')" />
+      <el-form-item :label="t('erp.ui.finance.account.account.bianMa')" prop="no">
+        <el-input v-model="formData.no" :placeholder="t('erp.ui.finance.account.account.qingShuRuBianMa')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input v-model="formData.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
         <el-radio-group v-model="formData.status">
@@ -27,8 +27,8 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.account.account.lblaf8d69')" prop="sort">
-        <el-input v-model="formData.sort" :placeholder="t('erp.ui.finance.account.account.lbl8da12e')" />
+      <el-form-item :label="t('erp.ui.finance.account.account.paiXu')" prop="sort">
+        <el-input v-model="formData.sort" :placeholder="t('erp.ui.finance.account.account.qingShuRuPaiXu')" />
       </el-form-item>
     </el-form>
     <template #footer>

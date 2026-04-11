@@ -2,7 +2,7 @@
 <template>
   <div v-if="props.isWrite">
     <el-form ref="form" label-width="120px">
-      <el-form-item :label="t('pageLabels.p043cf1bc62')">
+      <el-form-item :label="t('shared.u.dingWeiWeiZhi')">
         <el-select
           class="w-full"
           v-model="state.address"
@@ -10,7 +10,7 @@
           filterable
           remote
           reserve-keyword
-          :placeholder="t('pageLabels.p85024c90c4')"
+          :placeholder="t('shared.u.keShuRuDiZhiChaXunJingWeiDu')"
           :remote-method="autoSearch"
           @change="handleAddressSelect"
           :loading="state.loading"
@@ -23,14 +23,14 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pbc553bd267')">
+      <el-form-item :label="t('shared.u.sheBeiDiTu')">
         <div id="bdMap" class="mapContainer"></div>
       </el-form-item>
     </el-form>
   </div>
   <div v-else>
     <el-descriptions :column="2" border :labelStyle="{ 'font-weight': 'bold' }">
-      <el-descriptions-item :label="t('pageLabels.p54a0017bbe')">{{ state.address }}</el-descriptions-item>
+      <el-descriptions-item :label="t('shared.u.sheBeiWeiZhi')">{{ state.address }}</el-descriptions-item>
     </el-descriptions>
     <div id="bdMap" class="mapContainer"></div>
   </div>

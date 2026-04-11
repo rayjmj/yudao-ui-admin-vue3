@@ -10,14 +10,14 @@
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" min-width="80" />
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpType.lbl41956a')" align="center" prop="followUpType" min-width="200">
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" align="center" type="index" min-width="80" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpType.genJinFangShi')" align="center" prop="followUpType" min-width="200">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="scope.row.followUpType" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpType.lbla289ad')" align="center" prop="followUpRecordCount" min-width="200" />
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpType.lbl73c518')" align="center" prop="portion" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpType.geShu')" align="center" prop="followUpRecordCount" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpType.zhanBi')" align="center" prop="portion" min-width="200" />
     </el-table>
   </el-card>
 </template>

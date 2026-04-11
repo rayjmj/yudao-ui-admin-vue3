@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="t('crm.ui.business.businessUpdateStatus.lble80155')" v-model="dialogVisible" width="400">
+  <Dialog :title="t('crm.ui.business.businessUpdateStatus.bianGengShangJiZhuangTai')" v-model="dialogVisible" width="400">
     <el-form
       ref="formRef"
       :model="formData"
@@ -7,8 +7,8 @@
       label-width="80px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('crm.ui.business.businessUpdateStatus.lbl0f9a46')" prop="status">
-        <el-select v-model="formData.status" :placeholder="t('crm.ui.business.businessUpdateStatus.lblc35646')" class="w-1/1">
+      <el-form-item :label="t('crm.ui.business.businessUpdateStatus.shangJiJieDuan')" prop="status">
+        <el-select v-model="formData.status" :placeholder="t('crm.ui.business.businessUpdateStatus.qingXuanZeShangJiJieDuan')" class="w-1/1">
           <el-option
             v-for="item in statusList"
             :key="item.id"

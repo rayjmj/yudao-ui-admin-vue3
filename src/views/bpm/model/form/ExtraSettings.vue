@@ -5,7 +5,7 @@
         <el-text size="large" tag="b">提交人权限</el-text>
       </template>
       <div class="flex flex-col">
-        <el-checkbox v-model="modelData.allowCancelRunningProcess" :label="t('pageLabels.pe7a5a2e7bd')" />
+        <el-checkbox v-model="modelData.allowCancelRunningProcess" :label="t('bpm.u.yunXuCheXiaoShenPiZhongDeShenQing')" />
         <div class="ml-22px">
           <el-text type="info"> 第一个审批节点通过后，提交人仍可撤销申请 </el-text>
         </div>
@@ -16,7 +16,7 @@
         <el-text size="large" tag="b">审批人权限</el-text>
       </template>
       <div class="flex flex-col">
-        <el-checkbox v-model="modelData.allowWithdrawTask" :label="t('pageLabels.p080f8a36dc')" />
+        <el-checkbox v-model="modelData.allowWithdrawTask" :label="t('bpm.u.yunXuShenPiRenCheHuiRenWu')" />
         <div class="ml-22px">
           <el-text type="info"> 审批人可撤回正在审批节点的前一节点 </el-text>
         </div>
@@ -31,7 +31,7 @@
           <el-input
             v-model="modelData.processIdRule.prefix"
             class="w-130px!"
-            :placeholder="t('pageLabels.p969de5da02')"
+            :placeholder="t('bpm.u.qianZhui')"
             :disabled="!modelData.processIdRule.enable"
           >
             <template #prepend>
@@ -41,7 +41,7 @@
           <el-select
             v-model="modelData.processIdRule.infix"
             class="w-130px! ml-5px"
-            :placeholder="t('pageLabels.pcfd4e7cd55')"
+            :placeholder="t('bpm.u.zhongZhui')"
             :disabled="!modelData.processIdRule.enable"
           >
             <el-option
@@ -54,7 +54,7 @@
           <el-input
             v-model="modelData.processIdRule.postfix"
             class="w-80px! ml-5px"
-            :placeholder="t('pageLabels.pc48993524e')"
+            :placeholder="t('bpm.u.houZhui')"
             :disabled="!modelData.processIdRule.enable"
           />
           <el-input-number
@@ -140,7 +140,7 @@
           v-if="modelData.summarySetting.enable"
           v-model="modelData.summarySetting.summary"
           multiple
-          :placeholder="t('pageLabels.p62af1ff8a9')"
+          :placeholder="t('bpm.u.qingXuanZeYaoZhanShiDeBiaoDanZiDuan')"
         >
           <el-option
             v-for="item in formFieldOptions4Summary"
@@ -248,7 +248,7 @@
             link
             @click="handleEditPrintTemplate"
           >
-            {{ t('pageLabels.pf5b7afe711') }}
+            {{ t('bpm.u.bianJiMuBan') }}
           </el-button>
         </div>
       </div>

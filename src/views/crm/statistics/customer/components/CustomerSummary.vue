@@ -10,37 +10,37 @@
   <!-- 统计列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" align="center" type="index" min-width="80" fixed="left" />
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.lbl0d0536')" prop="ownerUserName" min-width="100" fixed="left" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" align="center" type="index" min-width="80" fixed="left" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerFollowUpSummary.yuanGongXingMing')" prop="ownerUserName" min-width="100" fixed="left" />
       <el-table-column
-        :label="t('crm.ui.statistics.customer.components.customerSummary.lbl68b5e1')"
+        :label="t('crm.ui.statistics.customer.components.customerSummary.xinZengKeHuShu')"
         align="right"
         prop="customerCreateCount"
         min-width="200" />
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerDealCycleByArea.lble0d038')" align="right" prop="customerDealCount" min-width="200" />
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerSummary.lbl2db5b2')" align="right" min-width="200">
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerDealCycleByArea.chengJiaoKeHuShu')" align="right" prop="customerDealCount" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerSummary.keHuChengJiaoL')" align="right" min-width="200">
         <template #default="scope">
           {{ erpCalculatePercentage(scope.row.customerDealCount, scope.row.customerCreateCount) }}
         </template>
       </el-table-column>
       <el-table-column
-        :label="t('crm.ui.statistics.customer.components.customerConversionStat.lbl974e12')"
+        :label="t('crm.ui.statistics.customer.components.customerConversionStat.heTongZongJinE')"
         align="right"
         prop="contractPrice"
         min-width="200"
         :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
-        :label="t('crm.ui.statistics.customer.components.customerConversionStat.lbl7ff570')"
+        :label="t('crm.ui.statistics.customer.components.customerConversionStat.huiKuanJinE')"
         align="right"
         prop="receivablePrice"
         min-width="200"
         :formatter="erpPriceTableColumnFormatter" />
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerSummary.lbl9a4eae')" align="right" min-width="200">
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerSummary.weiHuiKuanJinE')" align="right" min-width="200">
         <template #default="scope">
           {{ erpCalculatePercentage(scope.row.receivablePrice, scope.row.contractPrice) }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.statistics.customer.components.customerSummary.lbl0236eb')" align="right" min-width="200" fixed="right">
+      <el-table-column :label="t('crm.ui.statistics.customer.components.customerSummary.huiKuanWanChengL')" align="right" min-width="200" fixed="right">
         <template #default="scope">
           {{ erpCalculatePercentage(scope.row.receivablePrice, scope.row.contractPrice) }}
         </template>

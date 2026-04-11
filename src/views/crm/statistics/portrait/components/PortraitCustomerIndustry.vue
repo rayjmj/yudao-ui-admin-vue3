@@ -19,16 +19,16 @@
   <!-- 统计列表 -->
   <el-card class="mt-16px" shadow="never">
     <el-table v-loading="loading" :data="list" table-layout="auto">
-      <el-table-column align="center" :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" min-width="80" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lblef2d17')" prop="industryId" min-width="100">
+      <el-table-column align="center" :label="t('crm.ui.business.components.businessProduct.xuHao')" type="index" min-width="80" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.keHuHangYe')" prop="industryId" min-width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_CUSTOMER_INDUSTRY" :value="scope.row.industryId" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.lbl2e7fe8')" min-width="200" prop="customerCount" />
-      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.lbl36d8f4')" min-width="200" prop="dealCount" />
-      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.lbl7d4093')" min-width="200" prop="industryPortion" />
-      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.lbl0449fb')" min-width="200" prop="dealPortion" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.keHuGeShu')" min-width="200" prop="customerCount" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.chengJiaoGeShu')" min-width="200" prop="dealCount" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.hangYeZhanBi')" min-width="200" prop="industryPortion" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.portrait.components.portraitCustomerIndustry.chengJiaoZhanBi')" min-width="200" prop="dealPortion" />
     </el-table>
   </el-card>
 </template>

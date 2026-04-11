@@ -1,17 +1,17 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('erp.ui.finance.fiscalyear.fiscalYear.lbl9a124e')" prop="name">
+      <el-form-item :label="t('erp.ui.finance.fiscalyear.fiscalYear.nianDuMingCheng')" prop="name">
         <el-input v-model="formData.name" :placeholder="t('erp.ui.finance.fiscalyear.fiscalYear.fY2025')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl196891')" prop="startDate">
-        <el-date-picker v-model="formData.startDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('erp.ui.finance.fiscalyear.fiscalYear.lblff912a')" class="!w-full" />
+      <el-form-item :label="t('crm.ui.statistics.customer.list.kaiShiRiQi')" prop="startDate">
+        <el-date-picker v-model="formData.startDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('erp.ui.finance.fiscalyear.fiscalYear.qingXuanZeKaiShiRiQi')" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.statistics.customer.list.lblb2b5de')" prop="endDate">
-        <el-date-picker v-model="formData.endDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('erp.ui.finance.fiscalyear.fiscalYear.lbldaec99')" class="!w-full" />
+      <el-form-item :label="t('crm.ui.statistics.customer.list.jieShuRiQi')" prop="endDate">
+        <el-date-picker v-model="formData.endDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('erp.ui.finance.fiscalyear.fiscalYear.qingXuanZeJieShuRiQi')" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
     </el-form>
     <template #footer>

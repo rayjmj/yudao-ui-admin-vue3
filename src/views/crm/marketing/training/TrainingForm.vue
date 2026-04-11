@@ -3,76 +3,76 @@
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.marketing.training.training.lbld07382')" prop="name">
-            <el-input v-model="formData.name" :placeholder="t('crm.ui.marketing.training.training.lbl306a9f')" />
+          <el-form-item :label="t('crm.ui.marketing.training.training.peiXunMingCheng')" prop="name">
+            <el-input v-model="formData.name" :placeholder="t('crm.ui.marketing.training.training.qingShuRuPeiXunKeChengMingCheng')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.marketing.training.training.lbl18f123')" prop="trainingType">
+          <el-form-item :label="t('crm.ui.marketing.training.training.peiXunLeiXing')" prop="trainingType">
             <el-select v-model="formData.trainingType" :placeholder="t('common.selectText')" class="!w-1/1">
               <el-option :label="t('crm.ui.marketing.training.training.oK')" :value="1" />
               <el-option :label="t('crm.ui.marketing.training.training.rGP')" :value="2" />
-              <el-option :label="t('crm.ui.marketing.training.training.lbl9ef3e4')" :value="3" />
-              <el-option :label="t('crm.ui.marketing.training.training.lbledf94a')" :value="4" />
+              <el-option :label="t('crm.ui.marketing.training.training.huLiZhiDao')" :value="3" />
+              <el-option :label="t('crm.ui.marketing.training.training.qiTa')" :value="4" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.contract.contract.lbl8af6eb')" prop="startTime">
-            <el-date-picker v-model="formData.startTime" type="datetime" :placeholder="t('crm.ui.contract.contract.lbl22a22d')" class="!w-1/1" />
+          <el-form-item :label="t('crm.ui.contract.contract.kaiShiShiJian')" prop="startTime">
+            <el-date-picker v-model="formData.startTime" type="datetime" :placeholder="t('crm.ui.contract.contract.xuanZeKaiShiShiJian')" class="!w-1/1" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.contract.contract.lbl9f49ab')" prop="endTime">
-            <el-date-picker v-model="formData.endTime" type="datetime" :placeholder="t('crm.ui.contract.contract.lbla97efd')" class="!w-1/1" />
+          <el-form-item :label="t('crm.ui.contract.contract.jieShuShiJian')" prop="endTime">
+            <el-date-picker v-model="formData.endTime" type="datetime" :placeholder="t('crm.ui.contract.contract.xuanZeJieShuShiJian')" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.marketing.academicEvent.academicEvent.lbla3f4e5')" prop="location">
-            <el-input v-model="formData.location" :placeholder="t('crm.ui.marketing.training.training.lbl88e6ff')" />
+          <el-form-item :label="t('crm.ui.marketing.academicEvent.academicEvent.diDian')" prop="location">
+            <el-input v-model="formData.location" :placeholder="t('crm.ui.marketing.training.training.qingShuRuPeiXunDiDian')" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item :label="t('crm.ui.marketing.training.training.lbl02d392')" prop="budgetAmount">
+          <el-form-item :label="t('crm.ui.marketing.training.training.peiXunFeiYong')" prop="budgetAmount">
             <el-input-number v-model="formData.budgetAmount" :min="0" :precision="2" class="!w-1/1" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
       <!-- 培训记录 -->
       <el-divider content-position="left">培训记录</el-divider>
       <el-button type="primary" plain size="small" class="mb-10px" @click="addRecord">
-        <Icon icon="ep:plus" class="mr-5px" /> {{ t('crm.ui.marketing.training.training.lble65b69') }}
+        <Icon icon="ep:plus" class="mr-5px" /> {{ t('crm.ui.marketing.training.training.tianJiaXueYuan') }}
       </el-button>
       <el-table :data="formData.records" border table-layout="auto">
-        <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.lbl133888')" min-width="260">
+        <el-table-column :label="t('crm.ui.marketing.academicEvent.academicEvent.yiShi')" min-width="260">
           <template #default="{ row }">
-            <RemoteDoctorSelect v-model="row.doctorId" :placeholder="t('crm.ui.marketing.academicEvent.academicEvent.lbl979c98')" />
+            <RemoteDoctorSelect v-model="row.doctorId" :placeholder="t('crm.ui.marketing.academicEvent.academicEvent.shuRuXingMingSouSuo')" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('crm.ui.marketing.training.training.lblfd8ad3')" min-width="130">
+        <el-table-column :label="t('crm.ui.marketing.training.training.kaoHeJieGuo')" min-width="130">
           <template #default="{ row }">
             <el-select v-model="row.examResult" size="small">
-              <el-option :label="t('crm.ui.marketing.training.training.lbl85bf9a')" :value="0" />
-              <el-option :label="t('crm.ui.marketing.training.training.lbl233255')" :value="1" />
-              <el-option :label="t('crm.ui.marketing.training.training.lbl9e63a2')" :value="2" />
+              <el-option :label="t('crm.ui.marketing.training.training.weiCanKao')" :value="0" />
+              <el-option :label="t('crm.ui.marketing.training.training.tongGuo')" :value="1" />
+              <el-option :label="t('crm.ui.marketing.training.training.weiTongGuo')" :value="2" />
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column :label="t('crm.ui.marketing.training.training.lble3f952')" min-width="90" align="center">
+        <el-table-column :label="t('crm.ui.marketing.training.training.shouYuZiGe')" min-width="90" align="center">
           <template #default="{ row }">
             <el-switch v-model="row.certified" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('crm.ui.marketing.training.training.lblbe2e29')" min-width="120">
+        <el-table-column :label="t('crm.ui.marketing.training.training.renZhengBianHao')" min-width="120">
           <template #default="{ row }">
-            <el-input v-model="row.certNo" :placeholder="t('crm.ui.incentive.rebatePolicy.list.lbl16e170')" size="small" />
+            <el-input v-model="row.certNo" :placeholder="t('crm.ui.incentive.rebatePolicy.list.qingShuRu')" size="small" />
           </template>
         </el-table-column>
         <el-table-column :label="t('common.operate')" min-width="70" align="center">

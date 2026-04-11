@@ -149,7 +149,7 @@ watch(
             </div>
           </template>
 
-          <ElInput v-model="filterValue" class="p-2" clearable :placeholder="t('pageLabels.p4028635b7b')" />
+          <ElInput v-model="filterValue" class="p-2" clearable :placeholder="t('shared.u.souSuoTuBiao')" />
           <ElDivider border-style="dashed" />
 
           <ElTabs v-model="currentActiveType" @tab-click="handleClick">

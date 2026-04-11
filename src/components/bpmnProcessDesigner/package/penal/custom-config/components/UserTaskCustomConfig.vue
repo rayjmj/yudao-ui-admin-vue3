@@ -39,7 +39,7 @@
     </el-form-item>
     <el-form-item
       v-if="rejectHandlerType == RejectHandlerType.RETURN_USER_TASK"
-      :label="t('pageLabels.p3403e72d3c')"
+      :label="t('bpm.u.boHuiJieDian')"
       prop="returnNodeId"
     >
       <el-select v-model="returnNodeId" clearable style="width: 100%" @change="updateReturnNodeId">
@@ -64,7 +64,7 @@
     </el-form-item>
     <el-form-item
       v-if="assignEmptyHandlerType == AssignEmptyHandlerType.ASSIGN_USER"
-      :label="t('pageLabels.p100f9964a1')"
+      :label="t('bpm.u.zhiDingYongHu')"
       prop="assignEmptyHandlerUserIds"
       span="24"
     >

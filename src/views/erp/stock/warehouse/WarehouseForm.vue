@@ -8,13 +8,13 @@
       label-width="100px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('erp.ui.stock.in.components.stockInItem.lbla5a54c')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('erp.ui.stock.warehouse.warehouse.lbl233929')" />
+      <el-form-item :label="t('erp.ui.stock.in.components.stockInItem.cangKuMingCheng')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('erp.ui.stock.warehouse.warehouse.qingShuRuCangKuMingCheng')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.lbl0c4670')" prop="address">
-        <el-input v-model="formData.address" :placeholder="t('erp.ui.stock.warehouse.warehouse.lbl511a89')" />
+      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.cangKuDiZhi')" prop="address">
+        <el-input v-model="formData.address" :placeholder="t('erp.ui.stock.warehouse.warehouse.qingShuRuCangKuDiZhi')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.lbl256522')" prop="status">
+      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.cangKuZhuangTai')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -25,7 +25,7 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.lbl32d991')" prop="warehousePrice">
+      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.cangChuFei')" prop="warehousePrice">
         <el-input-number
           v-model="formData.warehousePrice"
           :placeholder="t('erp.ui.stock.warehouse.warehouse.kG')"
@@ -34,28 +34,28 @@
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.lbl26e499')" prop="truckagePrice">
+      <el-form-item :label="t('erp.ui.stock.warehouse.warehouse.banYunFei')" prop="truckagePrice">
         <el-input-number
           v-model="formData.truckagePrice"
-          :placeholder="t('erp.ui.stock.warehouse.warehouse.lbl9e4cb4')"
+          :placeholder="t('erp.ui.stock.warehouse.warehouse.qingShuRuBanYunFeiDanWeiYuan')"
           :min="0"
           :precision="2"
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="principal">
-        <el-input v-model="formData.principal" :placeholder="t('erp.ui.stock.warehouse.warehouse.lbl47bfe8')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')" prop="principal">
+        <el-input v-model="formData.principal" :placeholder="t('erp.ui.stock.warehouse.warehouse.qingShuRuFuZeRen')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.account.account.lblaf8d69')" prop="sort">
+      <el-form-item :label="t('erp.ui.finance.account.account.paiXu')" prop="sort">
         <el-input-number
           v-model="formData.sort"
-          :placeholder="t('erp.ui.finance.account.account.lbl8da12e')"
+          :placeholder="t('erp.ui.finance.account.account.qingShuRuPaiXu')"
           :precision="0"
           class="!w-1/1"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
     </el-form>
     <template #footer>

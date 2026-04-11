@@ -9,22 +9,22 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+      <el-form-item :label="t('crm.ui.business.detail.list.chanPin')" prop="productId">
         <GenericRemoteIdSelect
           v-model="queryParams.productId"
           class="!w-240px"
-          :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+          :placeholder="t('crm.ui.business.components.businessProduct.qingXuanZeChanPin')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="ProductApi.getProductPage"
           :load-one="ProductApi.getProduct"
           :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.stock.check.list.lbl4e1c50')" prop="warehouseId">
+      <el-form-item :label="t('erp.ui.stock.check.list.cangKu')" prop="warehouseId">
         <GenericRemoteIdSelect
           v-model="queryParams.warehouseId"
           class="!w-240px"
-          :placeholder="t('erp.ui.stock.check.list.lbl3bbb84')"
+          :placeholder="t('erp.ui.stock.check.list.qingXuanZeCangKu')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="WarehouseApi.getWarehousePage"
           :load-one="WarehouseApi.getWarehouse"
@@ -49,7 +49,7 @@
           :loading="exportLoading"
           v-hasPermi="['erp:stock:export']"
         >
-          <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.lbl96795f') }}
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.daoChu') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -58,15 +58,15 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.business.components.businessProduct.lblac7995')" align="center" prop="productName" />
-      <el-table-column :label="t('crm.ui.business.detail.businessProductList.lblf4b9b2')" align="center" prop="unitName" />
-      <el-table-column :label="t('erp.ui.stock.record.list.lbl0e7d02')" align="center" prop="categoryName" />
+      <el-table-column :label="t('crm.ui.business.components.businessProduct.chanPinMingCheng')" align="center" prop="productName" />
+      <el-table-column :label="t('crm.ui.business.detail.businessProductList.chanPinDanWei')" align="center" prop="unitName" />
+      <el-table-column :label="t('erp.ui.stock.record.list.chanPinFenLei')" align="center" prop="categoryName" />
       <el-table-column
-        :label="t('erp.ui.stock.record.list.lbla10c3f')"
+        :label="t('erp.ui.stock.record.list.kuCunLiang')"
         align="center"
         prop="count"
         :formatter="erpCountTableColumnFormatter" />
-      <el-table-column :label="t('erp.ui.stock.check.list.lbl4e1c50')" align="center" prop="warehouseName" />
+      <el-table-column :label="t('erp.ui.stock.check.list.cangKu')" align="center" prop="warehouseName" />
     </el-table>
     <!-- 分页 -->
     <Pagination

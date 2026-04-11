@@ -4,7 +4,7 @@
   <el-row class="mb-10px" justify="end">
     <el-button @click="openForm">
       <Icon class="mr-5px" icon="ep:edit" />
-      {{ t('crm.ui.followup.list.lbl4c53e6') }}
+      {{ t('crm.ui.followup.list.xieGenJin') }}
     </el-button>
   </el-row>
   <!-- 列表 -->
@@ -16,14 +16,14 @@
         :label="t('common.createTime')"
         prop="createTime"
         width="180px" />
-      <el-table-column align="center" :label="t('crm.ui.followup.list.lblbf9afe')" prop="creatorName" />
-      <el-table-column align="center" :label="t('crm.ui.followup.list.lbl0fc8d0')" prop="type">
+      <el-table-column align="center" :label="t('crm.ui.followup.list.genJinRen')" prop="creatorName" />
+      <el-table-column align="center" :label="t('crm.ui.followup.list.genJinLeiXing')" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_FOLLOW_UP_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.followup.list.lbl4d91c6')" prop="content" />
-      <el-table-column :label="t('crm.ui.followup.list.lbla62ea1')" align="center">
+      <el-table-column align="center" :label="t('crm.ui.followup.list.genJinNeiRong')" prop="content" />
+      <el-table-column :label="t('crm.ui.followup.list.tuPian')" align="center">
         <template #default="scope">
           <div v-if="scope.row.picUrls && scope.row.picUrls.length > 0" class="flex">
             <el-image
@@ -39,7 +39,7 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.followup.list.lblfe6c41')" align="center">
+      <el-table-column :label="t('crm.ui.followup.list.fuJian')" align="center">
         <template #default="scope">
           <div v-if="scope.row.fileUrls && scope.row.fileUrls.length > 0" class="flex flex-col">
             <el-link
@@ -58,12 +58,12 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        :label="t('crm.ui.backlog.components.clueFollowList.lbleb13a1')"
+        :label="t('crm.ui.backlog.components.clueFollowList.xiaCiLianXiShiJian')"
         prop="nextTime"
         width="180px" />
       <el-table-column
         align="center"
-        :label="t('crm.ui.followup.list.lbl1973d3')"
+        :label="t('crm.ui.followup.list.guanLianLianXiRen')"
         prop="contactIds"
         v-if="bizType === BizTypeEnum.CRM_CUSTOMER">
         <template #default="scope">
@@ -81,7 +81,7 @@
       </el-table-column>
       <el-table-column
         align="center"
-        :label="t('crm.ui.business.components.businessListModal.lbl721e7a')"
+        :label="t('crm.ui.business.components.businessListModal.guanLianShangJi')"
         prop="businessIds"
         v-if="bizType === BizTypeEnum.CRM_CUSTOMER">
         <template #default="scope">

@@ -1,20 +1,20 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbla8957f')" prop="name">
-        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.incentive.rebatePolicy.list.lbl16e170')" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.zhengCeMingCheng')" prop="name">
+        <el-input v-model="queryParams.name" :placeholder="t('crm.ui.incentive.rebatePolicy.list.qingShuRu')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lble967a1')" prop="rebateType">
+      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.fanLiLeiXing')" prop="rebateType">
         <el-select v-model="queryParams.rebateType" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.incentive.rebatePolicy.list.lbl8dde89')" :value="1" />
-          <el-option :label="t('crm.ui.incentive.rebatePolicy.list.lbl35c914')" :value="2" />
-          <el-option :label="t('crm.ui.incentive.rebatePolicy.list.lbl6a0190')" :value="3" />
+          <el-option :label="t('crm.ui.incentive.rebatePolicy.list.nianFan')" :value="1" />
+          <el-option :label="t('crm.ui.incentive.rebatePolicy.list.jiFan')" :value="2" />
+          <el-option :label="t('crm.ui.incentive.rebatePolicy.list.daLiangJiang')" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
         <el-select v-model="queryParams.status" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.incentive.commissionRule.list.lblca3dd4')" :value="0" />
-          <el-option :label="t('crm.ui.incentive.commissionRule.list.lblbe5a2e')" :value="1" />
+          <el-option :label="t('crm.ui.incentive.commissionRule.list.qiYong')" :value="0" />
+          <el-option :label="t('crm.ui.incentive.commissionRule.list.jinYong')" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -29,17 +29,17 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" table-layout="auto">
       <el-table-column label="ID" align="center" prop="id" min-width="72" />
-      <el-table-column :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbla8957f')" align="center" prop="name" min-width="200" show-overflow-tooltip />
-      <el-table-column :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lble967a1')" align="center" prop="rebateType" min-width="120">
+      <el-table-column :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.zhengCeMingCheng')" align="center" prop="name" min-width="200" show-overflow-tooltip />
+      <el-table-column :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.fanLiLeiXing')" align="center" prop="rebateType" min-width="120">
         <template #default="{ row }">
           <el-tag v-if="row.rebateType === 1">年返</el-tag>
           <el-tag v-else-if="row.rebateType === 2" type="success">季返</el-tag>
           <el-tag v-else type="warning">达量奖</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl61dd35')" align="center" prop="dealerLevel" min-width="120" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" align="center" prop="effectiveDate" min-width="130" />
-      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbla4dfd8')" align="center" prop="expiryDate" min-width="130" />
+      <el-table-column :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.jingXiaoShangJiBie')" align="center" prop="dealerLevel" min-width="120" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shengXiaoRiQi')" align="center" prop="effectiveDate" min-width="130" />
+      <el-table-column :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shiXiaoRiQi')" align="center" prop="expiryDate" min-width="130" />
       <el-table-column :label="t('common.status')" align="center" prop="status" min-width="100">
         <template #default="{ row }">
           <el-tag v-if="row.status === 0" type="success">启用</el-tag>

@@ -8,12 +8,12 @@
       class="-mb-15px"
       label-width="120px"
     >
-      <el-form-item :label="t('pageLabels.pf644555030')" prop="type">
+      <el-form-item :label="t('system.pgForm.socialPlatform')" prop="type">
         <el-select
           v-model="queryParams.type"
           class="!w-240px"
           clearable
-          :placeholder="t('pageLabels.p5ff0db5327')"
+          :placeholder="t('system.u.qingXuanZeSheJiaoPingTai')"
         >
           <el-option
             v-for="dict in getIntDictOptions(DICT_TYPE.SYSTEM_SOCIAL_TYPE)"
@@ -23,31 +23,31 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p90542e0a36')" prop="nickname">
+      <el-form-item :label="t('system.u.yongHuNiCheng')" prop="nickname">
         <el-input
           v-model="queryParams.nickname"
           class="!w-240px"
           clearable
-          :placeholder="t('pageLabels.p359da8d327')"
+          :placeholder="t('system.u.qingShuRuYongHuNiCheng')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p916d333241')" prop="openid">
+      <el-form-item :label="t('system.u.sheJiaoOpenid')" prop="openid">
         <el-input
           v-model="queryParams.openid"
           class="!w-240px"
           clearable
-          :placeholder="t('pageLabels.ped8b1d8e4d')"
+          :placeholder="t('system.u.qingShuRuSheJiaoOpenid')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
+      <el-form-item :label="t('system.table.createTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
-          start-:placeholder="t('pageLabels.p1f29196891')"
+          end-:placeholder="t('system.common.endDatePlaceholder')"
+          start-:placeholder="t('system.common.startDatePlaceholder')"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
@@ -55,11 +55,11 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          {{ t('pageLabels.pf04090805c') }}
+          {{ t('system.common.search') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          {{ t('pageLabels.p3d81345303') }}
+          {{ t('system.common.reset') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -68,14 +68,14 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true">
-      <el-table-column align="center" :label="t('pageLabels.pf644555030')" prop="type">
+      <el-table-column align="center" :label="t('system.pgForm.socialPlatform')" prop="type">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.SYSTEM_SOCIAL_TYPE" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('pageLabels.p916d333241')" prop="openid" />
-      <el-table-column align="center" :label="t('pageLabels.p90542e0a36')" prop="nickname" />
-      <el-table-column align="center" :label="t('pageLabels.p2b78f76f26')" prop="avatar">
+      <el-table-column align="center" :label="t('system.u.sheJiaoOpenid')" prop="openid" />
+      <el-table-column align="center" :label="t('system.u.yongHuNiCheng')" prop="nickname" />
+      <el-table-column align="center" :label="t('system.u.yongHuTouXiang')" prop="avatar">
         <template #default="{ row }">
           <el-image :src="row.avatar" class="h-30px w-30px" @click="imagePreview(row.avatar)" />
         </template>
@@ -83,18 +83,18 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        :label="t('pageLabels.p84e3802f60')"
+        :label="t('system.table.createTime')"
         prop="createTime"
         width="180px"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        :label="t('pageLabels.p093dea88c9')"
+        :label="t('system.u.gengXinShiJian')"
         prop="updateTime"
         width="180px"
       />
-      <el-table-column align="center" fixed="right" :label="t('pageLabels.pf3ea6d345e')">
+      <el-table-column align="center" fixed="right" :label="t('system.table.operation')">
         <template #default="scope">
           <el-button
             v-hasPermi="['system:social-user:query']"
@@ -102,7 +102,7 @@
             type="primary"
             @click="openDetail(scope.row.id)"
           >
-            {{ t('pageLabels.p4f55ee1e68') }}
+            {{ t('system.table.detail') }}
           </el-button>
         </template>
       </el-table-column>

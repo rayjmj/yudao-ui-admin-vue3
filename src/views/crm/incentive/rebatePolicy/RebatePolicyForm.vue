@@ -1,10 +1,10 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="650px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbla8957f')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lble770e2')" />
+      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.zhengCeMingCheng')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.qingShuRuZhengCeMingCheng')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl0c3aa2')" prop="dealerId">
+      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.shiYongJingXiaoShang')" prop="dealerId">
         <el-radio-group v-model="dealerScope" class="mb-10px" @change="onDealerScopeChange">
           <el-radio :value="0">通用（全经销商）</el-radio>
           <el-radio :value="1">指定经销商（远程搜索）</el-radio>
@@ -12,27 +12,27 @@
         <GenericRemoteIdSelect
           v-if="dealerScope === 1"
           v-model="formData.dealerId"
-          :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl516c09')"
+          :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.shuRuJingXiaoShangMingChengSouSuo')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="DealerApi.getDealerPage"
           :load-one="DealerApi.getDealer"
           :label-formatter="(d) => `${d.name}（${d.dealerNo || d.id}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lbl61dd35')" prop="dealerLevel">
-        <el-input v-model="formData.dealerLevel" :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lblac7775')" />
+      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.jingXiaoShangJiBie')" prop="dealerLevel">
+        <el-input v-model="formData.dealerLevel" :placeholder="t('crm.ui.incentive.rebatePolicy.rebatePolicy.ruJinPaiYinPai')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.lble967a1')" prop="rebateType">
+      <el-form-item :label="t('crm.ui.incentive.rebatePolicy.rebatePolicy.fanLiLeiXing')" prop="rebateType">
         <el-radio-group v-model="formData.rebateType">
           <el-radio :value="1">年返</el-radio>
           <el-radio :value="2">季返</el-radio>
           <el-radio :value="3">达量奖</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" prop="effectiveDate">
+      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shengXiaoRiQi')" prop="effectiveDate">
         <el-date-picker v-model="formData.effectiveDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('common.selectText')" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbla4dfd8')" prop="expiryDate">
+      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shiXiaoRiQi')" prop="expiryDate">
         <el-date-picker v-model="formData.expiryDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('common.selectText')" class="!w-full" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
@@ -41,7 +41,7 @@
           <el-radio :value="1">禁用</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commissionRule.commissionRule.lbl77d844')" prop="ladderRules">
+      <el-form-item :label="t('crm.ui.incentive.commissionRule.commissionRule.jieTiGuiZe')" prop="ladderRules">
         <el-input v-model="formData.ladderRules" type="textarea" :rows="5" placeholder='[{"min":0,"max":500000,"rate":0.02},{"min":500000,"max":1000000,"rate":0.03}]' />
       </el-form-item>
     </el-form>

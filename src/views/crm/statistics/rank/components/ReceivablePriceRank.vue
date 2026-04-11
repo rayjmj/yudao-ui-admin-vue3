@@ -10,11 +10,11 @@
   <!-- 排行列表 -->
   <el-card shadow="never" class="mt-16px">
     <el-table v-loading="loading" :data="list" table-layout="auto">
-      <el-table-column :label="t('crm.ui.statistics.rank.components.contactCountRank.lbl0fc16d')" align="center" type="index" min-width="80" />
-      <el-table-column :label="t('crm.ui.statistics.rank.components.contractCountRank.lbl0c0a4c')" align="center" prop="nickname" min-width="200" />
-      <el-table-column :label="t('crm.ui.permission.components.permissionList.lbl1a56c0')" align="center" prop="deptName" min-width="200" />
+      <el-table-column :label="t('crm.ui.statistics.rank.components.contactCountRank.gongSiPaiMing')" align="center" type="index" min-width="80" />
+      <el-table-column :label="t('crm.ui.statistics.rank.components.contractCountRank.qianDingRen')" align="center" prop="nickname" min-width="200" />
+      <el-table-column :label="t('crm.ui.permission.components.permissionList.buMen')" align="center" prop="deptName" min-width="200" />
       <el-table-column
-        :label="t('crm.ui.contract.detail.contractDetailsHeader.lbl09b975')"
+        :label="t('crm.ui.contract.detail.contractDetailsHeader.huiKuanJinEYuan')"
         align="center"
         prop="count"
         min-width="200"

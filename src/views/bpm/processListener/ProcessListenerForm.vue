@@ -7,10 +7,10 @@
       label-width="110px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('pageLabels.p364bd1bf05')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.p010c15854e')" />
+      <el-form-item :label="t('bpm.pgForm.name')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('bpm.pgForm.namePlaceholder')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
+      <el-form-item :label="t('bpm.pgForm.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -21,10 +21,10 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pe4e46c7235')" prop="type">
+      <el-form-item :label="t('bpm.pgForm.type')" prop="type">
         <el-select
           v-model="formData.type"
-          :placeholder="t('pageLabels.p97f47b7801')"
+          :placeholder="t('bpm.u.qingXuanZeLeiXing')"
           @change="formData.event = undefined"
         >
           <el-option
@@ -35,8 +35,8 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p550e328062')" prop="event">
-        <el-select v-model="formData.event" :placeholder="t('pageLabels.p1f1e1ef2ae')">
+      <el-form-item :label="t('bpm.u.shiJian')" prop="event">
+        <el-select v-model="formData.event" :placeholder="t('bpm.u.qingXuanZeShiJian')">
           <el-option
             v-for="event in formData.type == 'execution'
               ? ['start', 'end']
@@ -47,8 +47,8 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p5d6dd20210')" prop="valueType">
-        <el-select v-model="formData.valueType" :placeholder="t('pageLabels.pce72e0df8f')">
+      <el-form-item :label="t('bpm.u.zhiLeiXing')" prop="valueType">
+        <el-select v-model="formData.valueType" :placeholder="t('bpm.u.qingXuanZeZhiLeiXing')">
           <el-option
             v-for="dict in getStrDictOptions(DICT_TYPE.BPM_PROCESS_LISTENER_VALUE_TYPE)"
             :key="dict.value"
@@ -57,16 +57,16 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pd13531b1df')" prop="value" v-if="formData.type == 'class'">
-        <el-input v-model="formData.value" :placeholder="t('pageLabels.p49665cebcd')" />
+      <el-form-item :label="t('bpm.u.leiLuJing')" prop="value" v-if="formData.type == 'class'">
+        <el-input v-model="formData.value" :placeholder="t('bpm.u.qingShuRuLeiLuJing')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p513c1c6355')" prop="value" v-else>
-        <el-input v-model="formData.value" :placeholder="t('pageLabels.p7634dc77cd')" />
+      <el-form-item :label="t('bpm.pgForm.expression')" prop="value" v-else>
+        <el-input v-model="formData.value" :placeholder="t('bpm.pgForm.expressionPlaceholder')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('bpm.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('bpm.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

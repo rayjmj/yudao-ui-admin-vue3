@@ -7,16 +7,16 @@
       label-width="100px"
       v-loading="formLoading"
     >
-       <el-form-item :label="t('pageLabels.p364bd1bf05')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.p010c15854e')" />
+       <el-form-item :label="t('infra.pgForm.name')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('infra.pgForm.namePlaceholder')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p10b965b948')" prop="teacher">
-        <el-input v-model="formData.teacher" :placeholder="t('pageLabels.p5198d70826')" />
+      <el-form-item :label="t('infra.u.banZhuRen')" prop="teacher">
+        <el-input v-model="formData.teacher" :placeholder="t('infra.u.qingShuRuBanZhuRen')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('infra.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('infra.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

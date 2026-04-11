@@ -1,7 +1,82 @@
 import { systemOaJa } from './systemOaLocales'
-import { jaPageLabelsAi } from './ja.pageLabels.ai'
+import { pageLabelsUserJa } from './pageLabelsUser.ja'
 
-export default {
+/** 与 zh-CN 一致：按模块分 key，各模块共享同一层对象引用 */
+const PAGE_LABEL_LAYER_JA = {
+  u: pageLabelsUserJa,
+  table: {
+    operation: '操作',
+    createTime: '作成日時',
+    id: '番号',
+    edit: '編集',
+    delete: '削除',
+    detail: '詳細',
+    indexColumn: '番号'
+  },
+  pgForm: {
+    status: '状態',
+    name: '名前',
+    namePlaceholder: '名前を入力してください',
+    type: '種類',
+    expression: '式',
+    expressionPlaceholder: '式を入力してください',
+    remark: '備考',
+    remarkPlaceholder: '備考を入力してください',
+    interval: '間隔',
+    statusPlaceholder: '状態を選択してください',
+    gender: '性別',
+    endTime: '終了時間',
+    link: 'リンク',
+    badge: 'バッジ',
+    userNo: 'ユーザー番号',
+    userType: 'ユーザータイプ',
+    templateName: 'テンプレート名',
+    image: '画像',
+    startTime: '開始時間',
+    appName: 'アプリ名',
+    whetherEnabled: '有効にするか',
+    templateCode: 'テンプレートコード',
+    introduction: '紹介',
+    specify: '指定',
+    openState: '有効状態',
+    range: '範囲',
+    duration: '所要時間',
+    templateContent: 'テンプレート内容',
+    socialPlatform: 'ソーシャルプラットフォーム',
+    sendTime: '送信時間'
+  },
+  actions: {
+    add: '追加',
+    batchDelete: '一括削除',
+    export: 'エクスポート'
+  },
+  common: {
+    ok: '確定',
+    cancel: 'キャンセル',
+    search: '検索',
+    reset: 'リセット',
+    startDatePlaceholder: '開始日',
+    endDatePlaceholder: '終了日'
+  }
+}
+
+const PAGE_LABEL_MODULES_JA = [
+  'bpm',
+  'system',
+  'ai',
+  'infra',
+  'crm',
+  'erp',
+  'mall',
+  'hr',
+  'dataease',
+  'auth',
+  'profile',
+  'shared',
+  'components'
+] as const
+
+const messages = {
   common: {
     inputText: '入力してください',
     selectText: '選択してください',
@@ -46,6 +121,8 @@ export default {
     batchDelete: '一括削除',
     startDate: '開始日',
     endDate: '終了日',
+    startDatePlaceholder: '開始日',
+    endDatePlaceholder: '終了日',
     shrink: 'たたむ',
     expand: '展開',
     confirmTitle: 'システムメッセージ',
@@ -3514,183 +3591,183 @@ export default {
       "finance": {
         "account": {
           "account": {
-            "lblaa718a": "コーディング",
-            "lbl5b527c": "コードを入力してください",
-            "lblaf8d69": "選別",
-            "lbl8da12e": "並べ替えを入力してください"
+            "bianMa": "コーディング",
+            "qingShuRuBianMa": "コードを入力してください",
+            "paiXu": "選別",
+            "qingShuRuPaiXu": "並べ替えを入力してください"
           }
         },
         "bankaccount": {
           "bankAccount": {
-            "lblf7efb3": "銀行チャネル",
-            "lbl1c4814": "銀行チャネルを選択してください",
-            "lbl1d989e": "口座番号",
-            "lblb3ef49": "銀行口座番号を入力してください",
-            "lblc0ebb4": "アカウント名",
-            "lblbf7a02": "アカウント名を入力してください",
-            "lbl4eb40c": "口座開設銀行",
-            "lbl14e344": "口座開設銀行名を入力してください",
-            "lbl7b1a0a": "支店名",
-            "lbldcb478": "支店名を入力してください",
-            "lblb5e100": "通貨",
+            "yinHangQuDao": "銀行チャネル",
+            "qingXuanZeYinHangQuDao": "銀行チャネルを選択してください",
+            "zhangHuHao": "口座番号",
+            "qingShuRuYinHangZhangHuHao": "銀行口座番号を入力してください",
+            "zhangHuMingCheng": "アカウント名",
+            "qingShuRuZhangHuMingCheng": "アカウント名を入力してください",
+            "kaiHuHang": "口座開設銀行",
+            "qingShuRuKaiHuHangMingCheng": "口座開設銀行名を入力してください",
+            "zhiHangMingCheng": "支店名",
+            "qingShuRuZhiHangMingCheng": "支店名を入力してください",
+            "biZhong": "通貨",
             "cNY": "CNYなどの通貨を入力してください",
-            "lbl99920c": "関連アカウント",
-            "lbl827afa": "関連する会計アカウントを選択してください"
+            "guanLianKeMu": "関連アカウント",
+            "qingXuanZeGuanLianKuaiJiKeMu": "関連する会計アカウントを選択してください"
           },
           "list": {
-            "lbl4a0b69": "関連チャンネル"
+            "guanLianQuDao": "関連チャンネル"
           }
         },
         "bankchannel": {
           "bankChannel": {
-            "lbl7a8bf1": "銀行コード",
+            "yinHangBianMa": "銀行コード",
             "iCBCCMB": "例: ICBC、CMB",
-            "lbl8057d2": "銀行名",
-            "lblfe3a49": "例: 中国工商銀行",
-            "lbl2502bb": "販売者番号",
-            "lbl59305f": "銀行-企業直結加盟店番号",
+            "yinHangMingCheng": "銀行名",
+            "ruGongShangYinHang": "例: 中国工商銀行",
+            "shangHuHao": "販売者番号",
+            "yinQiZhiLianShangHuHao": "銀行-企業直結加盟店番号",
             "aPI": "APIアドレス",
             "httpsApiBankComV1": "例: https://api.bank.com/v1",
             "aPIKey": "APIキーを入力してください",
             "aPISecret": "API シークレットを入力してください"
           },
           "list": {
-            "lbl9f1b14": "銀行名を入力してください"
+            "qingShuRuYinHangMingCheng": "銀行名を入力してください"
           }
         },
         "bankstatement": {
           "list": {
-            "lble590b2": "銀行口座",
-            "lblc49ba8": "銀行口座を選択してください",
-            "lbla5c3f5": "調整状況",
-            "lbl14a855": "和解していない",
-            "lbl62aba5": "和解した",
-            "lblfa907c": "取引日",
-            "lblda9e78": "流水を引く",
-            "lblbfe2e2": "自動調整",
-            "lbl320ec5": "合計トランザクション数",
-            "lbld6aaae": "所得金額",
-            "lbl3a1ccb": "支出金額",
-            "lblf44a9c": "未照合取引の数",
-            "lbl3c40c9": "額",
-            "lbla9d92a": "収支",
-            "lblb7663c": "相手のアカウント名",
-            "lbl893e61": "相手のアカウント",
-            "lblc8f25a": "使用",
-            "lbl2f0f70": "銀行のシリアル番号",
-            "lbl3a4510": "手動調整",
-            "lble98b1c": "調整のキャンセル",
-            "lbl6f84d5": "銀行取引明細書をプルする",
-            "lblf29c30": "日付範囲",
-            "lblc93172": "バウチャーの種類",
-            "lblbf2232": "バウチャーの種類を選択してください",
-            "lblbaf480": "支払い命令",
-            "lbl115bfe": "回収票",
-            "lblc6da44": "伝票書類",
-            "lble55d50": "右側のボタンをクリックして払込票または徴収票を選択してください"
+            "yinHangZhangHu": "銀行口座",
+            "qingXuanZeYinHangZhangHu": "銀行口座を選択してください",
+            "duiZhangZhuangTai": "調整状況",
+            "weiDuiZhang": "和解していない",
+            "yiDuiZhang": "和解した",
+            "jiaoYiRiQi": "取引日",
+            "laQuLiuShui": "流水を引く",
+            "ziDongDuiZhang": "自動調整",
+            "zongBiShu": "合計トランザクション数",
+            "shouRuJinE": "所得金額",
+            "zhiChuJinE": "支出金額",
+            "weiDuiZhangBiShu": "未照合取引の数",
+            "jinE": "額",
+            "shouZhi": "収支",
+            "duiFangHuMing": "相手のアカウント名",
+            "duiFangZhangHao": "相手のアカウント",
+            "yongTu": "使用",
+            "yinHangLiuShuiHao": "銀行のシリアル番号",
+            "shouDongDuiZhang": "手動調整",
+            "quXiaoDuiZhang": "調整のキャンセル",
+            "laQuYinHangLiuShui": "銀行取引明細書をプルする",
+            "riQiFanWei": "日付範囲",
+            "pingZhengLeiXing": "バウチャーの種類",
+            "qingXuanZePingZhengLeiXing": "バウチャーの種類を選択してください",
+            "fuKuanDan": "支払い命令",
+            "shouKuanDan": "回収票",
+            "pingZhengDanJu": "伝票書類",
+            "dianJiYouCeAnNiuXuanZeFuKuanDanHuoShouKuanDan": "右側のボタンをクリックして払込票または徴収票を選択してください"
           }
         },
         "banktransfer": {
           "bankTransfer": {
-            "lbl67df43": "支払い口座",
-            "lblbd6373": "お支払いアカウントを選択してください",
-            "lblaa14a2": "転送詳細",
-            "lbl6c2544": "受取人の追加",
-            "lbld432c9": "支払い口座番号",
-            "lbl7aeff3": "受取人",
-            "lblee5301": "受取銀行"
+            "fuKuanZhangHu": "支払い口座",
+            "qingXuanZeFuKuanZhangHu": "お支払いアカウントを選択してください",
+            "zhuanZhangMingXi": "転送詳細",
+            "tianJiaShouKuanFang": "受取人の追加",
+            "shouKuanZhangHao": "支払い口座番号",
+            "shouKuanRen": "受取人",
+            "shouKuanXing": "受取銀行"
           },
           "list": {
-            "lbldac67e": "シリアルナンバー",
-            "lblf57ffc": "番号を入力してください",
-            "lbl9fd407": "提出予定",
-            "lbl57899b": "提出済み",
-            "lbl1a5d11": "成功",
-            "lbl8068bb": "失敗",
-            "lbl68a11b": "一時金",
-            "lbl940fc0": "ペンの数",
-            "lblfd6487": "提出時間",
-            "lbl68e755": "失敗の理由",
-            "lblc97ae2": "提出する",
-            "lblf07a2c": "ステータスを更新する"
+            "bianHao": "シリアルナンバー",
+            "qingShuRuBianHao": "番号を入力してください",
+            "daiTiJiao": "提出予定",
+            "yiTiJiao": "提出済み",
+            "chengGong": "成功",
+            "shiBai": "失敗",
+            "zongJinE": "一時金",
+            "biShu": "ペンの数",
+            "tiJiaoShiJian": "提出時間",
+            "shiBaiYuanYin": "失敗の理由",
+            "tiJiao": "提出する",
+            "shuaXinZhuangTai": "ステータスを更新する"
           }
         },
         "budget": {
           "budget": {
-            "lblcf8a4d": "予算名",
-            "lbl664f3d": "予算名を入力してください",
-            "lbleb5d71": "会計年度",
-            "lblbad322": "会計年度を選択してください",
-            "lbl7a3c49": "会計口座",
-            "lbleb61ae": "会計アカウントを選択してください",
-            "lbl04047b": "コストセンター",
-            "lbl7386a8": "コストセンターを選択してください",
-            "lbl5e3742": "使用量",
-            "lbl726771": "残量"
+            "yuSuanMingCheng": "予算名",
+            "qingShuRuYuSuanMingCheng": "予算名を入力してください",
+            "kuaiJiNianDu": "会計年度",
+            "qingXuanZeKuaiJiNianDu": "会計年度を選択してください",
+            "kuaiJiKeMu": "会計口座",
+            "qingXuanZeKuaiJiKeMu": "会計アカウントを選択してください",
+            "chengBenZhongXin": "コストセンター",
+            "qingXuanZeChengBenZhongXin": "コストセンターを選択してください",
+            "yiYongJinE": "使用量",
+            "shengYuJinE": "残量"
           },
           "list": {
-            "lbl6818c0": "下書き",
-            "lbld0fcd0": "承認された",
-            "lbl2f90d1": "使用率",
-            "lblee1e68": "詳細",
-            "lbl0cb75d": "承認",
-            "lbl781468": "断る"
+            "caoGao": "下書き",
+            "yiShenPi": "承認された",
+            "shiYongL": "使用率",
+            "xiangQing": "詳細",
+            "shenPi": "承認",
+            "boHui": "断る"
           }
         },
         "chartofaccount": {
           "chartOfAccount": {
-            "lblcdf047": "高度な科目",
-            "lblde7af8": "上位の件名を選択してください (ルート件名は空白のままにしてください)",
-            "lblc6b476": "件名コード",
-            "lbla3679d": "件名コード (1001 など) を入力してください",
-            "lbl56c6f5": "件名名",
-            "lbl94bc83": "件名を入力してください",
-            "lbl1cb23c": "ルートタイプ",
-            "lbl02c934": "ルートタイプを選択してください",
-            "lbld96fb2": "資産",
-            "lbl24d6df": "負債",
-            "lbl427e5c": "一般",
-            "lblc786f5": "権利と利益",
-            "lblb098e2": "料金",
-            "lble75ab1": "利益と損失",
-            "lbla435f1": "バランス方向",
-            "lblcd2dd6": "アカウントグループかどうか"
+            "shangJiKeMu": "高度な科目",
+            "qingXuanZeShangJiKeMuGenKeMuLiuKong": "上位の件名を選択してください (ルート件名は空白のままにしてください)",
+            "keMuBianMa": "件名コード",
+            "qingShuRuKeMuBianMaRu": "件名コード (1001 など) を入力してください",
+            "keMuMingCheng": "件名名",
+            "qingShuRuKeMuMingCheng": "件名を入力してください",
+            "genLeiXing": "ルートタイプ",
+            "qingXuanZeGenLeiXing": "ルートタイプを選択してください",
+            "ziChan": "資産",
+            "fuZhai": "負債",
+            "gongTong": "一般",
+            "quanYi": "権利と利益",
+            "chengBen": "料金",
+            "sunYi": "利益と損失",
+            "yuEFangXiang": "バランス方向",
+            "shiFouKeMuZu": "アカウントグループかどうか"
           },
           "list": {
-            "lbl9e6045": "件名コードを入力してください",
-            "lbl4d86fa": "展開/折りたたみ",
-            "lbl98c70a": "主題グループ",
-            "lblc12194": "サブアカウントを追加する"
+            "qingShuRuKeMuBianMa": "件名コードを入力してください",
+            "zhanKaiZheDie": "展開/折りたたみ",
+            "keMuZu": "主題グループ",
+            "tianJiaZiKeMu": "サブアカウントを追加する"
           }
         },
         "closing": {
           "list": {
-            "lbl9f27e7": "会計期間",
-            "lblec1d8c": "会計期間を選択してください",
-            "lbl6eb59a": "実行期間終了時の繰り越し",
-            "lbl29f95a": "キャリーフォワード範囲",
-            "lblbc4c9b": "対象アカウント",
-            "lblfed290": "認証情報の生成",
-            "lblf08f39": "前提条件",
+            "kuaiJiQiJian": "会計期間",
+            "qingXuanZeKuaiJiQiJian": "会計期間を選択してください",
+            "zhiXingQiMoJieZhuan": "実行期間終了時の繰り越し",
+            "jieZhuanFanWei": "キャリーフォワード範囲",
+            "muBiaoKeMu": "対象アカウント",
+            "shengChengPingZheng": "認証情報の生成",
+            "qianTiTiaoJian": "前提条件",
             "closingResultSuccess": "クロージング結果.成功? 「キャリーオーバー成功」 : 「キャリーオーバー失敗」",
-            "lbl498c6b": "生成された認証情報を表示 >>"
+            "chaKanShengChengDePingZheng": "生成された認証情報を表示 >>"
           }
         },
         "costcenter": {
           "costCenter": {
-            "lbl747fd4": "優れたセンター",
-            "lblbb4307": "親コストセンターを選択してください"
+            "shangJiZhongXin": "優れたセンター",
+            "qingXuanZeShangJiChengBenZhongXin": "親コストセンターを選択してください"
           }
         },
         "currency": {
           "currency": {
-            "lblf61379": "ソース通貨",
+            "yuanBiZhong": "ソース通貨",
             "uSDEURJPY": "米ドル、ユーロ、日本円など",
-            "lbl0f1fe5": "対象通貨",
+            "muBiaoBiZhong": "対象通貨",
             "cNY": "中国人民元など",
-            "lbla4bf2f": "為替レート",
-            "lbla9a1b0": "為替レートを入力してください",
-            "lbledffd6": "発効日を選択してください"
+            "huiL": "為替レート",
+            "qingShuRuHuiL": "為替レートを入力してください",
+            "qingXuanZeShengXiaoRiQi": "発効日を選択してください"
           },
           "list": {
             "uSD": "米ドルなど"
@@ -3698,194 +3775,194 @@ export default {
         },
         "dimension": {
           "dimension": {
-            "lblddd321": "次元名",
-            "lbl8fbaff": "例: プロジェクト、部門、製品ライン",
-            "lbl714dfb": "次元エンコード",
+            "weiDuMingCheng": "次元名",
+            "ruXiangMuBuMenChanPinXian": "例: プロジェクト、部門、製品ライン",
+            "weiDuBianMa": "次元エンコード",
             "projectDepartment": "例: プロジェクト、部門",
-            "lble55188": "非アクティブ化する"
+            "tingYong": "非アクティブ化する"
           },
           "dimensionValue": {
-            "lbl8a4eb0": "値の名前",
-            "lblca2c40": "値の名前を入力してください",
-            "lbl2949d3": "値のエンコーディング",
-            "lbla68d17": "値コードを入力してください"
+            "zhiMingCheng": "値の名前",
+            "qingShuRuZhiMingCheng": "値の名前を入力してください",
+            "zhiBianMa": "値のエンコーディング",
+            "qingShuRuZhiBianMa": "値コードを入力してください"
           },
           "list": {
-            "lbl8b374d": "新しい次元を追加する",
-            "lblc0f632": "寸法値管理",
-            "lbl3b9855": "新しい価値"
+            "xinZengWeiDu": "新しい次元を追加する",
+            "weiDuZhiGuanLi": "寸法値管理",
+            "xinZengZhi": "新しい価値"
           }
         },
         "financebook": {
           "financeBook": {
-            "lbl0397d7": "帳簿名",
-            "lbl4450e3": "例：法定帳簿、管理帳簿",
-            "lbl54dc38": "説明する",
-            "lblf9fb8d": "アカウントの説明を入力してください"
+            "zhangBuMingCheng": "帳簿名",
+            "ruFaDingZhangBuGuanLiZhangBu": "例：法定帳簿、管理帳簿",
+            "miaoShu": "説明する",
+            "qingShuRuZhangBuMiaoShu": "アカウントの説明を入力してください"
           }
         },
         "fiscalyear": {
           "fiscalYear": {
-            "lbl9a124e": "今年の名前",
+            "nianDuMingCheng": "今年の名前",
             "fY2025": "年度名を入力してください (例: 2025 年度)",
-            "lblff912a": "開始日を選択してください",
-            "lbldaec99": "終了日を選択してください"
+            "qingXuanZeKaiShiRiQi": "開始日を選択してください",
+            "qingXuanZeJieShuRiQi": "終了日を選択してください"
           },
           "list": {
-            "lblad0390": "年名を入力してください",
-            "lbl6bcb96": "時代名"
+            "qingShuRuNianDuMingCheng": "年名を入力してください",
+            "qiJianMingCheng": "時代名"
           }
         },
         "glentry": {
           "list": {
-            "lbl29a614": "対象者",
-            "lbl57c0b6": "件名を選択してください",
-            "lbl8b55f1": "お会計伝票",
-            "lbl6a4b6f": "銀行振込",
-            "lbl085d40": "投稿日",
-            "lbl21ae45": "伝票番号",
-            "lblc1b4e4": "まとめ",
-            "lblfd1c60": "借方金額",
-            "lbl9c9a9c": "クレジット金額",
+            "keMu": "対象者",
+            "qingXuanZeKeMu": "件名を選択してください",
+            "jiZhangPingZheng": "お会計伝票",
+            "yinHangZhuanZhang": "銀行振込",
+            "guoZhangRiQi": "投稿日",
+            "pingZhengHao": "伝票番号",
+            "zhaiYao": "まとめ",
+            "jieFangJinE": "借方金額",
+            "daiFangJinE": "クレジット金額",
             "lblPageSubtotal": "当ページ計"
           }
         },
         "journal": {
           "journalEntry": {
-            "lbl0d619f": "支払伝票",
-            "lbld8f190": "支払い伝票",
-            "lbl1c8148": "振替伝票",
-            "lbl110340": "デビットノート",
-            "lbl221228": "クレジットメモ",
-            "lblce5ed1": "請求日",
-            "lbl00c5f1": "請求日を選択してください",
-            "lbl4b70a9": "メーカー",
-            "lbl94e8f0": "生産者を選択してください",
-            "lbl9eefe6": "行を追加",
-            "lbl261378": "科目の選択",
-            "lblc63e1c": "借方合計",
-            "lbl4aac33": "合計クレジット",
-            "lblb67b44": "違い"
+            "shouKuanPingZheng": "支払伝票",
+            "fuKuanPingZheng": "支払い伝票",
+            "zhuanZhangPingZheng": "振替伝票",
+            "jieXiangTongZhiDan": "デビットノート",
+            "daiXiangTongZhiDan": "クレジットメモ",
+            "jiZhangRiQi": "請求日",
+            "xuanZeJiZhangRiQi": "請求日を選択してください",
+            "zhiDanRen": "メーカー",
+            "qingXuanZeZhiDanRen": "生産者を選択してください",
+            "tianJiaXing": "行を追加",
+            "xuanZeKeMu": "科目の選択",
+            "jieFangHeJi": "借方合計",
+            "daiFangHeJi": "合計クレジット",
+            "chaE": "違い"
           },
           "list": {
-            "lbl7dd6bb": "バウチャー番号を入力してください",
-            "lblc292fc": "未レビュー",
-            "lbl8682dd": "レビュー済み",
-            "lbledce37": "一括削除",
-            "lbl8de62b": "査読者",
-            "lbl5e5a0d": "レビュー",
-            "lblcaca3b": "反検閲"
+            "qingShuRuPingZhengHao": "バウチャー番号を入力してください",
+            "weiShenHe": "未レビュー",
+            "yiShenHe": "レビュー済み",
+            "piLiangShanChu": "一括削除",
+            "shenHeRen": "査読者",
+            "shenHe": "レビュー",
+            "fanShenHe": "反検閲"
           }
         },
         "opening": {
           "list": {
-            "lbld489d4": "開始残高は、システムがオンラインになったときに過去の口座残高をインポートするために使用されます。インポート後、請求伝票が生成され、総勘定元帳に書き込まれます。借方の合計が貸方の合計と等しいことを確認してください。",
-            "lbl3ccd06": "アカウントの種類",
-            "lbl51d583": "期首残高のインポート"
+            "qiChuYuEYongYuXiTongShangXianShiDaoRuLiShiKeMuYuEDaoRuHouJiangShengChengKaiZhang": "開始残高は、システムがオンラインになったときに過去の口座残高をインポートするために使用されます。インポート後、請求伝票が生成され、総勘定元帳に書き込まれます。借方の合計が貸方の合計と等しいことを確認してください。",
+            "keMuLeiXing": "アカウントの種類",
+            "daoRuQiChuYuE": "期首残高のインポート"
           }
         },
         "payment": {
           "financePayment": {
-            "lbl3f87a0": "支払い注文番号",
-            "lbldb69d3": "支払い時間",
-            "lbl7e35d3": "支払い時期を選択してください",
-            "lbl9eb0f0": "サプライヤー",
-            "lble8d5df": "サプライヤーを選択してください",
-            "lblb17a0d": "財務スタッフ",
-            "lblc1297d": "財務担当者を選択してください",
-            "lblc0df82": "倉庫保管の購入と返品注文",
-            "lbl9ca08a": "決済口座を選択してください",
-            "lbl376e57": "支払総額",
-            "lblabdb4c": "割引額",
-            "lbl91dda6": "割引額を入力してください",
-            "lbldb1731": "実際の支払い"
+            "fuKuanDanHao": "支払い注文番号",
+            "fuKuanShiJian": "支払い時間",
+            "xuanZeFuKuanShiJian": "支払い時期を選択してください",
+            "gongYingShang": "サプライヤー",
+            "qingXuanZeGongYingShang": "サプライヤーを選択してください",
+            "caiWuRenYuan": "財務スタッフ",
+            "qingXuanZeCaiWuRenYuan": "財務担当者を選択してください",
+            "caiGouRuKuTuiHuoDan": "倉庫保管の購入と返品注文",
+            "qingXuanZeJieSuanZhangHu": "決済口座を選択してください",
+            "heJiFuKuan": "支払総額",
+            "youHuiJinE": "割引額",
+            "qingShuRuYouHuiJinE": "割引額を入力してください",
+            "shiJiFuKuan": "実際の支払い"
           },
           "components": {
             "financePaymentItem": {
-              "lbl919b68": "購入書類番号",
-              "lbl43584d": "支払額",
-              "lbl161fa6": "支払った金額",
-              "lbldf7a4f": "この支払い",
-              "lbl124d9d": "+ 購入領収書の追加",
-              "lblb930c3": "+ 購入返品フォームを追加"
+              "caiGouDanJuBianHao": "購入書類番号",
+              "yingFuJinE": "支払額",
+              "yiFuJinE": "支払った金額",
+              "benCiFuKuan": "この支払い",
+              "tianJiaCaiGouRuKuDan": "+ 購入領収書の追加",
+              "tianJiaCaiGouTuiHuoDan": "+ 購入返品フォームを追加"
             }
           },
           "list": {
-            "lbl19f789": "反対承認"
+            "fanShenPi": "反対承認"
           }
         },
         "receipt": {
           "financeReceipt": {
-            "lbl5bbe69": "支払い受付番号",
-            "lbl172efa": "収集時間",
-            "lblc2885b": "支払い時期を選択してください",
-            "lbld54167": "コレクションアカウント",
-            "lbl57f319": "総領収書",
-            "lblc569a7": "実際の支払い"
+            "shouKuanDanHao": "支払い受付番号",
+            "shouKuanShiJian": "収集時間",
+            "xuanZeShouKuanShiJian": "支払い時期を選択してください",
+            "shouKuanZhangHu": "コレクションアカウント",
+            "heJiShouKuan": "総領収書",
+            "shiJiShouKuan": "実際の支払い"
           },
           "components": {
             "financeReceiptItem": {
-              "lbl3f142d": "販売伝票番号",
-              "lblf70a75": "このコレクション",
-              "lblbe99d8": "+ 販売発行注文を追加",
-              "lbldb020c": "+ 売上返品フォームを追加"
+              "xiaoShouDanJuBianHao": "販売伝票番号",
+              "benCiShouKuan": "このコレクション",
+              "tianJiaXiaoShouChuKuDan": "+ 販売発行注文を追加",
+              "tianJiaXiaoShouTuiHuoDan": "+ 売上返品フォームを追加"
             }
           }
         },
         "report": {
           "list": {
-            "lbl77f0b7": "有効期限",
-            "lblda81a6": "口座貸借対照表",
-            "lbl881cab": "デビット残高",
-            "lble01706": "クレジット金額",
-            "lbl55073e": "バランス",
-            "lbl531f32": "方向",
-            "lbld87823": "試算表",
-            "lbl611209": "期首残高",
-            "lbl8c59d9": "デビット",
-            "lbl0bf279": "貸し手",
-            "lbl1c3f65": "今期発生額",
-            "lbldcf3a7": "期末残高",
-            "lbl140686": "期末借方合計",
-            "lbldda2fe": "期間終了時の合計クレジット数",
-            "lblb3e0e5": "デビットとクレジットの残高",
-            "lbl9a32d1": "損益計算書",
-            "lbl0039bd": "当期の金額",
-            "lblc404d3": "営業利益合計",
-            "lblcaa1ee": "総運営費",
-            "lbl0170e3": "期間中の費用総額",
-            "lblf4d90a": "営業利益",
-            "lbl6f97ca": "総利益",
-            "lblb3a316": "純利益",
-            "lbl86e61d": "貸借対照表",
-            "lblba0cb6": "キャッシュフロー計算書",
-            "lbl6e6b89": "プロジェクト",
-            "lblf7c0d1": "現金純増額",
-            "lbl4c515c": "期首現金残高",
-            "lblc2e8dc": "期末現金残高",
-            "lbl753421": "売掛債権の経年劣化",
-            "lbl045f37": "0～30日",
-            "lbl2681dc": "31～60日",
-            "lblef1c87": "61～90日",
-            "lbl52710e": "90日以上",
-            "lbl4a7eee": "買掛金の老朽化"
+            "jieZhiRiQi": "有効期限",
+            "keMuYuEBiao": "口座貸借対照表",
+            "jieFangFaShengE": "デビット残高",
+            "daiFangFaShengE": "クレジット金額",
+            "yuE": "バランス",
+            "fangXiang": "方向",
+            "shiSuanPingHengBiao": "試算表",
+            "qiChuYuE": "期首残高",
+            "jieFang": "デビット",
+            "daiFang": "貸し手",
+            "benQiFaShengE": "今期発生額",
+            "qiMoYuE": "期末残高",
+            "qiMoJieFangHeJi": "期末借方合計",
+            "qiMoDaiFangHeJi": "期間終了時の合計クレジット数",
+            "jieDaiChaE": "デビットとクレジットの残高",
+            "liRunBiao": "損益計算書",
+            "benQiJinE": "当期の金額",
+            "yingYeShouRuHeJi": "営業利益合計",
+            "yingYeChengBenHeJi": "総運営費",
+            "qiJianFeiYongHeJi": "期間中の費用総額",
+            "yingYeLiRun": "営業利益",
+            "liRunZongE": "総利益",
+            "jingLiRun": "純利益",
+            "ziChanFuZhaiBiao": "貸借対照表",
+            "xianJinLiuLiangBiao": "キャッシュフロー計算書",
+            "xiangMu": "プロジェクト",
+            "xianJinJingZengJiaE": "現金純増額",
+            "qiChuXianJinYuE": "期首現金残高",
+            "qiMoXianJinYuE": "期末現金残高",
+            "yingShouZhangLing": "売掛債権の経年劣化",
+            "tian": "0～30日",
+            "tianV2": "31～60日",
+            "tianV3": "61～90日",
+            "tianYiShang": "90日以上",
+            "yingFuZhangLing": "買掛金の老朽化"
           }
         },
         "tax": {
           "taxTemplate": {
-            "lbl11d06d": "テンプレート名",
-            "lblfca000": "例: VAT 13%",
-            "lbl476175": "税率（％）",
-            "lbl6f3546": "13 など",
-            "lbl6c7235": "タイプ",
-            "lbl7b7801": "タイプを選択してください",
-            "lblb7e2ce": "出来高税",
-            "lblf5544c": "仕入税",
-            "lbld2e6d9": "税金口座",
-            "lbl893fc0": "税金口座を選択してください"
+            "muBanMingCheng": "テンプレート名",
+            "ruZengZhiShui": "例: VAT 13%",
+            "shuiL": "税率（％）",
+            "ruV2": "13 など",
+            "leiXing": "タイプ",
+            "qingXuanZeLeiXing": "タイプを選択してください",
+            "xiaoXiangShui": "出来高税",
+            "jinXiangShui": "仕入税",
+            "shuiJinKeMu": "税金口座",
+            "qingXuanZeShuiJinKeMu": "税金口座を選択してください"
           },
           "list": {
-            "lbl6ad493": "税率"
+            "shuiLV2": "税率"
           }
         }
       },
@@ -3893,26 +3970,26 @@ export default {
         "order": {
           "components": {
             "purchaseOrderItem": {
-              "lblb7aab1": "在庫あり",
-              "lblb48323": "商品単価",
-              "lbl9c680a": "税率（％）",
-              "lbl53ed62": "税",
-              "lbl6d440c": "税額の合計",
-              "lbl6a37cb": "+ 購入商品を追加"
+              "kuCun": "在庫あり",
+              "chanPinDanJia": "商品単価",
+              "shuiLV3": "税率（％）",
+              "shuiE": "税",
+              "shuiEHeJi": "税額の合計",
+              "tianJiaCaiGouChanPin": "+ 購入商品を追加"
             }
           }
         },
         "return": {
           "components": {
             "purchaseReturnRefundEnableList": {
-              "lbl4b46d2": "購入の返品を選択します (上映のみ返金可能)",
-              "lble7e484": "返品注文番号",
-              "lbl1d6895": "返品注文番号を入力してください",
-              "lbl3e81f0": "返却時間",
-              "lbl5856fa": "製品情報",
-              "lbl144b37": "返還予定額",
-              "lblb42850": "返金額",
-              "lble95a48": "返金されない金額"
+              "xuanZeCaiGouTuiHuoJinZhanShiKeTuiKuan": "購入の返品を選択します (上映のみ返金可能)",
+              "tuiHuoDanHao": "返品注文番号",
+              "qingShuRuTuiHuoDanHao": "返品注文番号を入力してください",
+              "tuiHuoShiJian": "返却時間",
+              "chanPinXinXi": "製品情報",
+              "yingTuiJinE": "返還予定額",
+              "yiTuiJinE": "返金額",
+              "weiTuiJinE": "返金されない金額"
             }
           }
         }
@@ -3920,143 +3997,143 @@ export default {
       "sale": {
         "deliveryConfirmation": {
           "list": {
-            "lblafbc1c": "署名待ち",
-            "lblb94d24": "署名済み",
-            "lblc93332": "受付注文番号",
+            "daiQianShou": "署名待ち",
+            "yiQianShou": "署名済み",
+            "qianShouDanHao": "受付注文番号",
             "iD": "アウトバウンド注文ID",
             "iD2": "顧客ID",
-            "lbl80f837": "署名方法",
-            "lbl5b951a": "受信者",
-            "lblb5ca59": "サインタイム",
-            "lbl213085": "アカウント期間日数",
-            "lble836eb": "受取可能日",
-            "lbl64fa71": "に代わって確認します",
-            "lbl0085e5": "領収書のリンクをコピーする",
-            "lbldfa6ab": "署名確認の詳細",
-            "lbl652e02": "受信者の電話番号",
-            "lblc1c66b": "署名トークン"
+            "qianShouFangShi": "署名方法",
+            "qianShouRen": "受信者",
+            "qianShouShiJian": "サインタイム",
+            "zhangQiTianShu": "アカウント期間日数",
+            "yingShouRiQi": "受取可能日",
+            "daiQueRen": "に代わって確認します",
+            "fuZhiQianShouLianJie": "領収書のリンクをコピーする",
+            "qianShouQueRenXiangQing": "署名確認の詳細",
+            "qianShouRenDianHua": "受信者の電話番号",
+            "qianShouLingPai": "署名トークン"
           }
         },
         "productPrice": {
           "productPrice": {
-            "lbl008509": "価格タイプ",
-            "lblb9169d": "工場出荷時の価格",
-            "lbl7a346d": "総コスト",
-            "lbl47ca96": "コストを節約",
-            "lbl16bba2": "市場価格",
-            "lbl1ad4a0": "病院直販価格",
-            "lbl512490": "予約価格"
+            "jiaGeLeiXing": "価格タイプ",
+            "chuChangJia": "工場出荷時の価格",
+            "zongDaiJia": "総コスト",
+            "shengDaiJia": "コストを節約",
+            "shiDaiJia": "市場価格",
+            "yiYuanZhiXiaoJia": "病院直販価格",
+            "diJia": "予約価格"
           }
         }
       },
       "stock": {
         "check": {
           "stockCheck": {
-            "lblacef81": "在庫注文番号",
-            "lbl7e81ab": "在庫時間",
-            "lblc95dbe": "在庫時間を選択してください",
-            "lbl3316e6": "製品リストの棚卸しをする"
+            "panDianDanHao": "在庫注文番号",
+            "panDianShiJian": "在庫時間",
+            "xuanZePanDianShiJian": "在庫時間を選択してください",
+            "panDianChanPinQingDan": "製品リストの棚卸しをする"
           },
           "components": {
             "stockCheckItem": {
-              "lbl4dc8d1": "倉庫名",
-              "lbl48fa8a": "倉庫名を選択してください",
-              "lbl93538b": "本の在庫",
-              "lblff3ca2": "実際の在庫",
-              "lbl120521": "損益数量",
-              "lbl58fc55": "合計金額",
-              "lbl5b773c": "+ 在庫商品を追加"
+              "cangKuMingZi": "倉庫名",
+              "qingXuanZeCangKuMingZi": "倉庫名を選択してください",
+              "zhangMianKuCun": "本の在庫",
+              "shiJiKuCun": "実際の在庫",
+              "yingKuiShuLiang": "損益数量",
+              "heJiJinE": "合計金額",
+              "tianJiaPanDianChanPin": "+ 在庫商品を追加"
             }
           },
           "list": {
-            "lbl2ea6fa": "在庫注文番号を入力してください",
-            "lbl4e1c50": "倉庫",
-            "lbl3bbb84": "倉庫を選択してください",
-            "lbl49d551": "クリエイターを選択してください"
+            "qingShuRuPanDianDanHao": "在庫注文番号を入力してください",
+            "cangKu": "倉庫",
+            "qingXuanZeCangKu": "倉庫を選択してください",
+            "qingXuanZeChuangJianRen": "クリエイターを選択してください"
           }
         },
         "in": {
           "stockIn": {
-            "lbl7da274": "倉庫注文番号",
-            "lblec8713": "保管時間",
-            "lblfbdf62": "保存時間を選択してください",
-            "lblc542aa": "インバウンド商品一覧"
+            "ruKuDanHao": "倉庫注文番号",
+            "ruKuShiJian": "保管時間",
+            "xuanZeRuKuShiJian": "保存時間を選択してください",
+            "ruKuChanPinQingDan": "インバウンド商品一覧"
           },
           "components": {
             "stockInItem": {
-              "lbla5a54c": "倉庫名",
-              "lblc00f82": "+ 倉庫製品を追加"
+              "cangKuMingCheng": "倉庫名",
+              "tianJiaRuKuChanPin": "+ 倉庫製品を追加"
             }
           },
           "list": {
-            "lblb35c13": "倉庫注文番号を入力してください"
+            "qingShuRuRuKuDanHao": "倉庫注文番号を入力してください"
           }
         },
         "move": {
           "stockMove": {
-            "lbl8d919c": "発送注文番号",
-            "lble1d7e7": "スケジュールの時間",
-            "lbl642e5e": "スケジュール時間を選択してください",
-            "lblc62f78": "スケジュール商品リスト"
+            "diaoDuDanHao": "発送注文番号",
+            "diaoDuShiJian": "スケジュールの時間",
+            "xuanZeDiaoDuShiJian": "スケジュール時間を選択してください",
+            "diaoDuChanPinQingDan": "スケジュール商品リスト"
           },
           "components": {
             "stockMoveItem": {
-              "lbl066b1a": "倉庫の搬出",
-              "lblbc9d7b": "倉庫を転送することを選択してください",
-              "lbl64557f": "倉庫への移動",
-              "lblb4af14": "倉庫への転送を選択してください",
-              "lbl98c675": "+ スケジュール製品を追加"
+              "tiaoChuCangKu": "倉庫の搬出",
+              "qingXuanZeTiaoChuCangKu": "倉庫を転送することを選択してください",
+              "tiaoRuCangKu": "倉庫への移動",
+              "qingXuanZeTiaoRuCangKu": "倉庫への転送を選択してください",
+              "tianJiaDiaoDuChanPin": "+ スケジュール製品を追加"
             }
           },
           "list": {
-            "lblade4bc": "発送注文番号を入力してください"
+            "qingShuRuDiaoDuDanHao": "発送注文番号を入力してください"
           }
         },
         "out": {
           "stockOut": {
-            "lbl7d2756": "アウトバウンド注文番号",
-            "lbld1b039": "納期",
-            "lbl4f2c79": "お届け時間を選択してください",
-            "lblf88201": "アウトバウンド商品一覧"
+            "chuKuDanHao": "アウトバウンド注文番号",
+            "chuKuShiJian": "納期",
+            "xuanZeChuKuShiJian": "お届け時間を選択してください",
+            "chuKuChanPinQingDan": "アウトバウンド商品一覧"
           },
           "components": {
             "stockOutItem": {
-              "lbla8ed27": "+ アウトバウンド商品を追加"
+              "tianJiaChuKuChanPin": "+ アウトバウンド商品を追加"
             }
           },
           "list": {
-            "lbld20c02": "送信注文番号を入力してください",
-            "lbl9ed04a": "お客様用にお選びください"
+            "qingShuRuChuKuDanHao": "送信注文番号を入力してください",
+            "qingXuanZeGongKeHu": "お客様用にお選びください"
           }
         },
         "record": {
           "list": {
-            "lbl0628a7": "業務注文番号",
-            "lbl8e5799": "業務注文番号を入力してください",
-            "lbl0e7d02": "製品分類",
-            "lbl7bf885": "倉庫番号",
-            "lbl0c839d": "インバウンドおよびアウトバウンドの注文番号",
-            "lbl7f91e6": "到着日と出発日",
-            "lbla0555c": "入出荷数量",
-            "lbla10c3f": "在庫",
-            "lbl8dfbbc": "オペレーター"
+            "yeWuDanHao": "業務注文番号",
+            "qingShuRuYeWuDanHao": "業務注文番号を入力してください",
+            "chanPinFenLei": "製品分類",
+            "cangKuBianHao": "倉庫番号",
+            "chuRuKuDanHao": "インバウンドおよびアウトバウンドの注文番号",
+            "chuRuKuRiQi": "到着日と出発日",
+            "chuRuKuShuLiang": "入出荷数量",
+            "kuCunLiang": "在庫",
+            "caoZuoRen": "オペレーター"
           }
         },
         "warehouse": {
           "warehouse": {
-            "lbl233929": "倉庫名を入力してください",
-            "lbl0c4670": "倉庫の住所",
-            "lbl511a89": "倉庫の住所を入力してください",
-            "lbl256522": "倉庫状況",
-            "lbl32d991": "保管料",
+            "qingShuRuCangKuMingCheng": "倉庫名を入力してください",
+            "cangKuDiZhi": "倉庫の住所",
+            "qingShuRuCangKuDiZhi": "倉庫の住所を入力してください",
+            "cangKuZhuangTai": "倉庫状況",
+            "cangChuFei": "保管料",
             "kG": "保管料金を入力してください。単位: 元/日/KG",
-            "lbl26e499": "引越し料金",
-            "lbl9e4cb4": "交通費を入力してください。単位: 元",
-            "lbl47bfe8": "担当者を入力してください"
+            "banYunFei": "引越し料金",
+            "qingShuRuBanYunFeiDanWeiYuan": "交通費を入力してください。単位: 元",
+            "qingShuRuFuZeRen": "担当者を入力してください"
           },
           "list": {
-            "lbl9923f9": "倉庫ステータスを選択してください",
-            "lblbe14cb": "それはデフォルトですか"
+            "qingXuanZeCangKuZhuangTai": "倉庫ステータスを選択してください",
+            "shiFouMoRen": "それはデフォルトですか"
           }
         }
       }
@@ -5258,439 +5335,439 @@ export default {
       "backlog": {
         "components": {
           "clueFollowList": {
-            "lblabcea7": "手がかりの名前",
-            "lbl39bf02": "手がかりの源",
-            "lblad0911": "携帯電話",
-            "lbl6b629f": "電話",
-            "lbl27bcf6": "郵便",
-            "lbld7970f": "住所",
-            "lblef2d17": "顧客業界",
-            "lbl08b846": "顧客レベル",
-            "lbleb13a1": "次回の連絡時間",
-            "lbl1480e3": "述べる",
-            "lbl620a2f": "最終フォローアップ時間",
-            "lbl4f9ac4": "前回のフォローアップ記録",
-            "lbl383f36": "担当者",
-            "lbl76c0bf": "部門",
-            "lblea88c9": "更新時間",
-            "lbld1deae": "クリエイター"
+            "xianSuoMingCheng": "手がかりの名前",
+            "xianSuoLaiYuan": "手がかりの源",
+            "shouJi": "携帯電話",
+            "dianHua": "電話",
+            "youXiang": "郵便",
+            "diZhi": "住所",
+            "keHuHangYe": "顧客業界",
+            "keHuJiBie": "顧客レベル",
+            "xiaCiLianXiShiJian": "次回の連絡時間",
+            "beiZhu": "述べる",
+            "zuiHouGenJinShiJian": "最終フォローアップ時間",
+            "zuiHouGenJinJiLu": "前回のフォローアップ記録",
+            "fuZeRen": "担当者",
+            "suoShuBuMen": "部門",
+            "gengXinShiJian": "更新時間",
+            "chuangJianRen": "クリエイター"
           },
           "contractAuditList": {
-            "lblba978a": "契約状況",
-            "lbl41733b": "契約番号",
-            "lblf277a7": "契約名",
-            "lbld410f4": "顧客名",
-            "lbl92481d": "オポチュニティ名",
-            "lblc195a6": "契約金額（元）",
-            "lblaecead": "注文時間",
-            "lbl62cf43": "契約開始時期",
-            "lbl71fe63": "契約終了時刻",
-            "lbl405e0f": "顧客契約者",
-            "lbl34c1ac": "会社の署名者",
-            "lbl50e995": "返金金額（元）",
-            "lbl6a6dc1": "未返金額（元）",
-            "lblb3d372": "承認の表示"
+            "heTongZhuangTai": "契約状況",
+            "heTongBianHao": "契約番号",
+            "heTongMingCheng": "契約名",
+            "keHuMingCheng": "顧客名",
+            "shangJiMingCheng": "オポチュニティ名",
+            "heTongJinEYuan": "契約金額（元）",
+            "xiaDanShiJian": "注文時間",
+            "heTongKaiShiShiJian": "契約開始時期",
+            "heTongJieShuShiJian": "契約終了時刻",
+            "keHuQianYueRen": "顧客契約者",
+            "gongSiQianYueRen": "会社の署名者",
+            "yiHuiKuanJinEYuan": "返金金額（元）",
+            "weiHuiKuanJinEYuan": "未返金額（元）",
+            "chaKanShenPi": "承認の表示"
           },
           "contractRemindList": {
-            "lblb3babb": "有効期限ステータス"
+            "daoQiZhuangTai": "有効期限ステータス"
           },
           "customerFollowList": {
-            "lblcdaa73": "顧客ソース",
-            "lbl37eafb": "ロック状態",
-            "lbl0dd711": "取引ステータス",
-            "lbledf48b": "公海に入るまでの日数"
+            "keHuLaiYuan": "顧客ソース",
+            "suoDingZhuangTai": "ロック状態",
+            "chengJiaoZhuangTai": "取引ステータス",
+            "juLiJinRuGongHaiTianShu": "公海に入るまでの日数"
           },
           "customerPutPoolRemindList": {
-            "lblf5aef4": "属する"
+            "guiShu": "属する"
           },
           "receivableAuditList": {
-            "lbl60f8aa": "支払い番号",
-            "lbl25038c": "支払日",
-            "lbld15f78": "払い戻し金額（元）",
-            "lbl9ca04c": "支払方法",
-            "lbl093124": "支払い状況"
+            "huiKuanBianHao": "支払い番号",
+            "huiKuanRiQi": "支払日",
+            "huiKuanJinEYuanV2": "払い戻し金額（元）",
+            "huiKuanFangShi": "支払方法",
+            "huiKuanZhuangTai": "支払い状況"
           },
           "receivablePlanRemindList": {
-            "lbl72a58a": "期間",
-            "lbl48ef20": "返済予定額（元）",
-            "lbl8bd354": "返済予定日",
-            "lblf0abc1": "数日前にリマインドする",
-            "lbl4935d2": "リマインダーの日付",
-            "lbl2beb35": "実際の返金金額（元）",
-            "lbl9412c0": "実際の支払い日",
-            "lbl0d4daa": "チャージバックを作成する"
+            "qiShu": "期間",
+            "jiHuaHuiKuanJinEYuan": "返済予定額（元）",
+            "jiHuaHuiKuanRiQi": "返済予定日",
+            "tiQianJiTianTiXing": "数日前にリマインドする",
+            "tiXingRiQi": "リマインダーの日付",
+            "shiJiHuiKuanJinEYuan": "実際の返金金額（元）",
+            "shiJiHuiKuanRiQi": "実際の支払い日",
+            "chuangJianHuiKuan": "チャージバックを作成する"
           }
         }
       },
       "business": {
         "business": {
-          "lbl412f28": "商談名を入力してください",
-          "lbl882e62": "名前、口座番号、または携帯電話番号を入力して検索します",
-          "lbl05d6ee": "お客様を選択してください",
-          "lbldbd11d": "商談ステータスグループ",
-          "lblc742fa": "商談ステータスグループを選択してください",
-          "lbl6c11ee": "閉店予定日",
-          "lblb72351": "終了予定日を選択してください",
-          "lbl09d957": "備考を入力してください",
-          "lbl6854a1": "製品一覧",
-          "lblbec29a": "商品合計金額",
-          "lbld166c1": "注文全体の割引 (%)",
-          "lbl03bd64": "注文割引全体を入力してください",
-          "lbl100b30": "割引後の金額",
-          "lbl4ce2b8": "機会金額を入力してください"
+          "qingShuRuShangJiMingCheng": "商談名を入力してください",
+          "shuRuXingMingZhangHaoHuoShouJiHaoSouSuo": "名前、口座番号、または携帯電話番号を入力して検索します",
+          "qingXuanZeKeHu": "お客様を選択してください",
+          "shangJiZhuangTaiZu": "商談ステータスグループ",
+          "qingXuanZeShangJiZhuangTaiZu": "商談ステータスグループを選択してください",
+          "yuJiChengJiaoRiQi": "閉店予定日",
+          "xuanZeYuJiChengJiaoRiQi": "終了予定日を選択してください",
+          "qingShuRuBeiZhu": "備考を入力してください",
+          "chanPinQingDan": "製品一覧",
+          "chanPinZongJinE": "商品合計金額",
+          "zhengDanZheKou": "注文全体の割引 (%)",
+          "qingShuRuZhengDanZheKou": "注文割引全体を入力してください",
+          "zheKouHouJinE": "割引後の金額",
+          "qingShuRuShangJiJinE": "機会金額を入力してください"
         },
         "businessUpdateStatus": {
-          "lble80155": "商談ステータスの変更",
-          "lbl0f9a46": "ビジネスチャンス段階",
-          "lblc35646": "チャンスステージを選択してください",
+          "bianGengShangJiZhuangTai": "商談ステータスの変更",
+          "shangJiJieDuan": "ビジネスチャンス段階",
+          "qingXuanZeShangJiJieDuan": "チャンスステージを選択してください",
           "itemNameItemPercent": "item.name + '(勝率: ' + item.percent + '%)'"
         },
         "components": {
           "businessList": {
-            "lbl88abe0": "ビジネスチャンスの創出",
-            "lblaa56fb": "協会",
-            "lbl39280f": "関連付けを解除する",
-            "lbl48ff35": "ビジネスチャンス額",
-            "lblacee66": "ビジネスチャンスグループ"
+            "chuangJianShangJi": "ビジネスチャンスの創出",
+            "guanLian": "協会",
+            "jieChuGuanLian": "関連付けを解除する",
+            "shangJiJinE": "ビジネスチャンス額",
+            "shangJiZu": "ビジネスチャンスグループ"
           },
           "businessListModal": {
-            "lbl721e7a": "関連するビジネスチャンス"
+            "guanLianShangJi": "関連するビジネスチャンス"
           },
           "businessProduct": {
-            "lblc92cbd": "シリアルナンバー",
-            "lblac7995": "製品名",
-            "lbld3d1d4": "製品を選択してください",
-            "lbl5310cb": "バーコード",
-            "lblc8c712": "ユニット",
-            "lbl3cd13e": "価格（元）",
-            "lbl12e329": "販売価格（元）",
-            "lbl893190": "量",
-            "lblbf71cb": "合計",
-            "lblbac964": "+ 製品を追加"
+            "xuHao": "シリアルナンバー",
+            "chanPinMingCheng": "製品名",
+            "qingXuanZeChanPin": "製品を選択してください",
+            "tiaoMa": "バーコード",
+            "danWei": "ユニット",
+            "jiaGeYuan": "価格（元）",
+            "shouJiaYuan": "販売価格（元）",
+            "shuLiang": "量",
+            "heJi": "合計",
+            "tianJiaChanPin": "+ 製品を追加"
           }
         },
         "detail": {
           "businessDetailsHeader": {
-            "lble0c1c5": "ビジネスチャンス額（元）"
+            "shangJiJinEYuan": "ビジネスチャンス額（元）"
           },
           "businessDetailsInfo": {
-            "lbl2d9f4f": "オポチュニティ名"
+            "shangJiXingMing": "オポチュニティ名"
           },
           "businessProductList": {
-            "lbl13c998": "製品バーコード",
-            "lblf4b9b2": "製品単位",
-            "lbl1a0368": "商品価格（元）",
-            "lbld7897d": "機会価格（元）",
-            "lbl6cf4a7": "合計金額（元）"
+            "chanPinTiaoMa": "製品バーコード",
+            "chanPinDanWei": "製品単位",
+            "chanPinJiaGeYuan": "商品価格（元）",
+            "shangJiJiaGeYuan": "機会価格（元）",
+            "heJiJinEYuan": "合計金額（元）"
           },
           "list": {
-            "lblae11b9": "移行",
-            "lbl16f529": "追跡記録",
-            "lbl558407": "詳細",
-            "lblbd4bc1": "連絡担当者",
-            "lbl8552a9": "製品",
-            "lbl4d4088": "契約",
-            "lbl877cd2": "操作ログ",
-            "lbl251fdd": "チームメンバー"
+            "zhuanYi": "移行",
+            "genJinJiLu": "追跡記録",
+            "xiangXiZiLiao": "詳細",
+            "lianXiRen": "連絡担当者",
+            "chanPin": "製品",
+            "heTong": "契約",
+            "caoZuoRiZhi": "操作ログ",
+            "tuanDuiChengYuan": "チームメンバー"
           }
         },
         "status": {
           "businessStatus": {
-            "lbl11b180": "ステータスグループ名",
-            "lble6a696": "ステータスグループ名を入力してください",
-            "lbl5f4508": "申請部門",
-            "lblefba14": "所属する部署を選択してください",
-            "lbl2eb060": "舞台装置",
-            "lbl9faad0": "ステージ",
-            "lbl62b1b2": "芸名",
-            "lbl87765b": "ステータス名を入力してください",
-            "lbl144ab6": "勝率(%)",
-            "lbld172b8": "勝率を入力してください",
-            "lbl1ce210": "に追加"
+            "zhuangTaiZuMing": "ステータスグループ名",
+            "qingShuRuZhuangTaiZuMing": "ステータスグループ名を入力してください",
+            "yingYongBuMen": "申請部門",
+            "qingXuanZeGuiShuBuMen": "所属する部署を選択してください",
+            "jieDuanSheZhi": "舞台装置",
+            "jieDuan": "ステージ",
+            "jieDuanMingCheng": "芸名",
+            "qingShuRuZhuangTaiMingCheng": "ステータス名を入力してください",
+            "yingDanL": "勝率(%)",
+            "qingShuRuYingDanL": "勝率を入力してください",
+            "tianJia": "に追加"
           }
         }
       },
       "clue": {
         "clue": {
-          "lbl53c25f": "リード名を入力してください",
-          "lbl47c0fa": "顧客ソースを選択してください",
-          "lblcb2565": "携帯電話番号を入力してください",
-          "lbl7fb384": "電話番号を入力してください",
-          "lbl24deb8": "メールアドレスを入力してください",
-          "lbl6df395": "ウィーチャット",
-          "lbl083ddf": "ウィーチャットを入力してください",
+          "qingShuRuXianSuoMingCheng": "リード名を入力してください",
+          "qingXuanZeKeHuLaiYuan": "顧客ソースを選択してください",
+          "qingShuRuShouJi": "携帯電話番号を入力してください",
+          "qingShuRuDianHua": "電話番号を入力してください",
+          "qingShuRuYouXiang": "メールアドレスを入力してください",
+          "weiXin": "ウィーチャット",
+          "qingShuRuWeiXin": "ウィーチャットを入力してください",
           "qQ": "QQを入力してください",
-          "lbl87f104": "お客様の業種を選択してください",
-          "lblf85fc1": "顧客レベルを選択してください",
-          "lbl54a71d": "都市を選択してください",
-          "lbl453d43": "詳しい住所",
-          "lbl990bd9": "詳細な住所を入力してください",
-          "lbla71283": "次回の連絡時間を選択してください"
+          "qingXuanZeKeHuHangYe": "お客様の業種を選択してください",
+          "qingXuanZeKeHuJiBie": "顧客レベルを選択してください",
+          "qingXuanZeChengShi": "都市を選択してください",
+          "xiangXiDiZhi": "詳しい住所",
+          "qingShuRuXiangXiDiZhi": "詳細な住所を入力してください",
+          "xuanZeXiaCiLianXiShiJian": "次回の連絡時間を選択してください"
         },
         "detail": {
           "list": {
-            "lbl86e08b": "顧客に変換する",
-            "lbl32d59f": "コンバージョンした顧客",
-            "lblf813d5": "基本情報"
+            "zhuanHuaWeiKeHu": "顧客に変換する",
+            "yiZhuanHuaKeHu": "コンバージョンした顧客",
+            "jiBenXinXi": "基本情報"
           }
         }
       },
       "compliance": {
         "adverseEvent": {
           "adverseEvent": {
-            "lblbb9ed7": "イベント番号",
-            "lblfd6607": "イベント番号を入力してください",
-            "lbl034a3d": "バッチ番号",
-            "lbl26f8c1": "バッチ番号を入力してください",
-            "lbl497abb": "ソースの種類",
-            "lbl7beb54": "ソースタイプを選択してください",
-            "lbl6a62cc": "ディーラー",
-            "lblb73412": "病院",
-            "lble4778a": "重大度",
-            "lbl7deb77": "イベントの説明",
-            "lblc99cd8": "イベントの説明を入力してください",
-            "lblabb829": "トリガーリコール",
-            "lbl4cfd80": "レポートステータス",
-            "lbl7e32e8": "報告されていない",
-            "lbl6da2c4": "報告済み",
-            "lbl1a3523": "受け取ったフィードバック"
+            "shiJianBianHao": "イベント番号",
+            "qingShuRuShiJianBianHao": "イベント番号を入力してください",
+            "piCiHao": "バッチ番号",
+            "qingShuRuPiCiHao": "バッチ番号を入力してください",
+            "laiYuanLeiXing": "ソースの種類",
+            "qingXuanZeLaiYuanLeiXing": "ソースタイプを選択してください",
+            "jingXiaoShang": "ディーラー",
+            "yiYuan": "病院",
+            "yanZhongChengDu": "重大度",
+            "shiJianMiaoShu": "イベントの説明",
+            "qingShuRuShiJianMiaoShu": "イベントの説明を入力してください",
+            "chuFaZhaoHui": "トリガーリコール",
+            "shangBaoZhuangTai": "レポートステータス",
+            "weiShangBao": "報告されていない",
+            "yiShangBao": "報告済み",
+            "fanKuiYiShou": "受け取ったフィードバック"
           },
           "list": {
-            "lblccbc0d": "一般的に",
-            "lblc6f5a4": "深刻な",
-            "lblf188a6": "致命的",
-            "lblbe0724": "承認のために送信する"
+            "yiBan": "一般的に",
+            "yanZhong": "深刻な",
+            "weiJi": "致命的",
+            "tiJiaoShenPi": "承認のために送信する"
           }
         },
         "dealerQualification": {
           "dealerQualification": {
-            "lbl99b926": "販売店を選択してください",
-            "lbl72fd7d": "資格の種類",
-            "lblf4f974": "資格番号",
-            "lbl8cf36b": "資格番号を入力してください",
-            "lble72c3f": "有効期限が始まります",
-            "lbl3384cc": "有効期限が切れます",
-            "lblf0e03b": "資格書類",
-            "lbl6734a1": "資格ファイルのアドレスを入力してください"
+            "qingXuanZeJingXiaoShang": "販売店を選択してください",
+            "ziZhiLeiXing": "資格の種類",
+            "ziZhiBianHao": "資格番号",
+            "qingShuRuZiZhiBianHao": "資格番号を入力してください",
+            "youXiaoQiKaiShi": "有効期限が始まります",
+            "youXiaoQiJieZhi": "有効期限が切れます",
+            "ziZhiWenJian": "資格書類",
+            "qingShuRuZiZhiWenJianDiZhi": "資格ファイルのアドレスを入力してください"
           },
           "list": {
-            "lbl94b03b": "営業許可証",
-            "lblcb6dcd": "営業許可証",
+            "yingYeZhiZhao": "営業許可証",
+            "jingYingXuKeZheng": "営業許可証",
             "gSP": "GSP証明書",
-            "lbl77df58": "ステータスを選択してください",
-            "lbl5d382a": "効率的",
-            "lbl5311e5": "もうすぐ期限切れになります",
-            "lbl374f76": "期限切れ",
-            "lbl60c095": "有効期間"
+            "qingXuanZeZhuangTai": "ステータスを選択してください",
+            "youXiao": "効率的",
+            "jiJiangGuoQi": "もうすぐ期限切れになります",
+            "yiGuoQi": "期限切れ",
+            "youXiaoQi": "有効期間"
           }
         },
         "registrationCert": {
           "registrationCert": {
-            "lbl9ba13c": "登録証番号",
-            "lbl31dc9d": "登録証明書番号を入力してください",
-            "lbl566020": "登録証明書名",
-            "lbl82ddf2": "登録証明書名を入力してください",
-            "lbl14cb93": "デバイスの分類",
-            "lbl044dea": "登録者",
-            "lbld5dbab": "登録者/申告者を入力してください",
-            "lbl390ed7": "製造会社",
-            "lblfa7eb5": "制作会社を入力してください",
-            "lblf9e0be": "適用範囲",
-            "lblf29673": "製品の適用範囲を入力してください",
-            "lbl6afe19": "証明書ファイル",
-            "lbl7bdeca": "証明書ファイルのアドレスを入力してください"
+            "zhuCeZhengBianHao": "登録証番号",
+            "qingShuRuZhuCeZhengBianHao": "登録証明書番号を入力してください",
+            "zhuCeZhengMingCheng": "登録証明書名",
+            "qingShuRuZhuCeZhengMingCheng": "登録証明書名を入力してください",
+            "qiXieFenLei": "デバイスの分類",
+            "zhuCeRen": "登録者",
+            "qingShuRuZhuCeRenBeiAnRen": "登録者/申告者を入力してください",
+            "shengChanQiYe": "製造会社",
+            "qingShuRuShengChanQiYe": "制作会社を入力してください",
+            "shiYongFanWei": "適用範囲",
+            "qingShuRuChanPinShiYongFanWei": "製品の適用範囲を入力してください",
+            "zhengShuWenJian": "証明書ファイル",
+            "qingShuRuZhengShuWenJianDiZhi": "証明書ファイルのアドレスを入力してください"
           }
         },
         "udiTrace": {
           "udiTrace": {
             "uDI": "UDIコード",
             "uDI2": "UDIコードを入力してください",
-            "lblf14c81": "シリアルナンバー",
-            "lbl7702d3": "シリアル番号を入力してください",
-            "lbl8bb647": "トレーサビリティ状況",
-            "lbl868853": "図書館内",
-            "lbl55c91e": "在庫切れ",
-            "lbl0fd4f6": "もう病院に到着しました",
-            "lblb98aad": "思い出した",
-            "lble19406": "製造日",
-            "lbl470096": "まで有効"
+            "xuLieHao": "シリアルナンバー",
+            "qingShuRuXuLieHao": "シリアル番号を入力してください",
+            "zhuiSuZhuangTai": "トレーサビリティ状況",
+            "zaiKu": "図書館内",
+            "yiChuKu": "在庫切れ",
+            "yiDaoYuan": "もう病院に到着しました",
+            "yiZhaoHui": "思い出した",
+            "shengChanRiQi": "製造日",
+            "youXiaoQiZhi": "まで有効"
           }
         }
       },
       "contract": {
         "contract": {
-          "lbla47d06": "保存時に自動生成される",
-          "lbla47f1e": "契約名を入力してください",
-          "lbl951876": "注文日",
-          "lbl1352b4": "注文日を選択してください",
-          "lbl8af6eb": "開始時間",
-          "lbl22a22d": "開始時間を選択してください",
-          "lbl9f49ab": "終了時間",
-          "lbla97efd": "終了時間を選択してください",
-          "lbl24dbc5": "保存"
+          "baoCunShiZiDongShengCheng": "保存時に自動生成される",
+          "qingShuRuHeTongMingCheng": "契約名を入力してください",
+          "xiaDanRiQi": "注文日",
+          "xuanZeXiaDanRiQi": "注文日を選択してください",
+          "kaiShiShiJian": "開始時間",
+          "xuanZeKaiShiShiJian": "開始時間を選択してください",
+          "jieShuShiJian": "終了時間",
+          "xuanZeJieShuShiJian": "終了時間を選択してください",
+          "baoCun": "保存"
         },
         "components": {
           "contractList": {
-            "lbl53602d": "契約書の作成"
+            "chuangJianHeTong": "契約書の作成"
           }
         },
         "detail": {
           "contractDetailsHeader": {
-            "lbl09b975": "払い戻し金額（元）"
+            "huiKuanJinEYuan": "払い戻し金額（元）"
           },
           "contractDetailsInfo": {
-            "lbl82721f": "電子署名のステータス",
-            "lbl83720d": "書類に署名する"
+            "dianZiQianShuZhuangTai": "電子署名のステータス",
+            "qianShuWenJian": "書類に署名する"
           },
           "contractProductList": {
-            "lblfeb04e": "契約価格（元）"
+            "heTongJiaGeYuan": "契約価格（元）"
           },
           "list": {
-            "lbl7f3dfa": "返金"
+            "huiKuan": "返金"
           }
         }
       },
       "dealer": {
         "pricePolicy": {
           "pricePolicy": {
-            "lbl506566": "供給価格",
-            "lbl94a2dc": "リベート率(%)",
-            "lblf8ef29": "発効日",
-            "lbla4dfd8": "有効期限"
+            "gongHuoJia": "供給価格",
+            "fanLiBiLi": "リベート率(%)",
+            "shengXiaoRiQi": "発効日",
+            "shiXiaoRiQi": "有効期限"
           }
         },
         "projectFiling": {
           "projectFiling": {
-            "lbldaa982": "対象病院",
-            "lblbc5c21": "対象の病院を選択してください",
-            "lbl2efda1": "登録番号",
-            "lblc6f444": "登録番号を入力してください",
-            "lbl58358e": "保護期間が終了します"
+            "muBiaoYiYuan": "対象病院",
+            "qingXuanZeMuBiaoYiYuan": "対象の病院を選択してください",
+            "baoBeiBianHao": "登録番号",
+            "qingShuRuBaoBeiBianHao": "登録番号を入力してください",
+            "baoHuQiJieZhi": "保護期間が終了します"
           },
           "list": {
-            "lblc60256": "裁判保留中",
-            "lbl9650f8": "合格した",
-            "lble4d672": "解雇されました"
+            "daiShen": "裁判保留中",
+            "yiTongGuo": "合格した",
+            "yiBoHui": "解雇されました"
           }
         }
       },
       "doctor": {
         "doctor": {
-          "lbl1137f4": "お客様のもの",
-          "lbl02345b": "部門",
-          "lbl6402ee": "部門を選択してください",
-          "lblabb748": "医師の名前",
-          "lbl270184": "医師名を入力してください",
-          "lbl7e19da": "役職",
-          "lblf75c9e": "役職を入力してください",
-          "lbl93b8a1": "プロフェッショナルなディレクション",
-          "lbl412624": "専門的な方向性を入力してください",
+          "suoShuKeHu": "お客様のもの",
+          "suoShuKeShi": "部門",
+          "qingXuanZeKeShi": "部門を選択してください",
+          "yiShiXingMing": "医師の名前",
+          "qingShuRuYiShiXingMing": "医師名を入力してください",
+          "zhiCheng": "役職",
+          "qingShuRuZhiCheng": "役職を入力してください",
+          "zhuanYeFangXiang": "プロフェッショナルなディレクション",
+          "qingShuRuZhuanYeFangXiang": "専門的な方向性を入力してください",
           "kOL": "KOLレベル",
-          "lbl50f51f": "全国レベル",
-          "lbl462120": "地方の",
-          "lblf6a93e": "地域レベル",
-          "lbl072d45": "普通",
-          "lblc911b2": "トレーニング認定",
-          "lbl91f063": "学術情報",
-          "lbled3031": "学術情報を入力してください"
+          "guoJiaJi": "全国レベル",
+          "shengJi": "地方の",
+          "quYuJi": "地域レベル",
+          "puTong": "普通",
+          "peiXunRenZheng": "トレーニング認定",
+          "xueShuXinXi": "学術情報",
+          "qingShuRuXueShuXinXi": "学術情報を入力してください"
         },
         "list": {
-          "lbl870601": "クライアント",
+          "keHu": "クライアント",
           "kOL": "KOLレベルを選択してください"
         }
       },
       "followup": {
         "components": {
           "followUpRecordBusiness": {
-            "lbl2c005e": "取り除く"
+            "yiChu": "取り除く"
           },
           "followUpRecordContact": {
-            "lbl2616b1": "名前",
-            "lblc5e891": "電話番号",
-            "lbl2e50a1": "位置",
-            "lbl6f5050": "直属の上司",
-            "lbl6162d7": "それは重要な意思決定者ですか?"
+            "xingMing": "名前",
+            "shouJiHao": "電話番号",
+            "zhiWei": "位置",
+            "zhiShuShangJi": "直属の上司",
+            "shiFouGuanJianJueCeRen": "それは重要な意思決定者ですか?"
           }
         },
         "list": {
-          "lbl4c53e6": "フォローアップを書く",
-          "lblbf9afe": "フォローアップ担当者",
-          "lbl0fc8d0": "フォローアップ型",
-          "lbl4d91c6": "フォローアップコンテンツ",
-          "lbla62ea1": "写真",
-          "lblfe6c41": "付録",
-          "lbl1973d3": "関連する連絡先"
+          "xieGenJin": "フォローアップを書く",
+          "genJinRen": "フォローアップ担当者",
+          "genJinLeiXing": "フォローアップ型",
+          "genJinNeiRong": "フォローアップコンテンツ",
+          "tuPian": "写真",
+          "fuJian": "付録",
+          "guanLianLianXiRen": "関連する連絡先"
         }
       },
       "incentive": {
         "commission": {
           "list": {
-            "lblf85de5": "スタッフ",
-            "lbl29d975": "口座期間",
-            "lbl0b0a5b": "2026-03 など",
-            "lbl077d3f": "基本金額",
-            "lbl57b029": "手数料金額",
-            "lbl15e697": "レビュー状況"
+            "yuanGong": "スタッフ",
+            "zhangQi": "口座期間",
+            "ru": "2026-03 など",
+            "jiChuJinE": "基本金額",
+            "tiChengJinE": "手数料金額",
+            "shenHeZhuangTai": "レビュー状況"
           }
         },
         "commissionRecord": {
           "commissionRecord": {
-            "lblf67531": "期間値",
-            "lbl809ab4": "2026-03 など",
-            "lbl443e76": "委員会規則",
-            "lblb49933": "検索するルール名を入力してください",
-            "lblc8c968": "基本額",
-            "lbl68002d": "審査待ち",
-            "lblc849a9": "検討中",
-            "lbld1d17b": "リリース状況"
+            "zhouQiZhi": "期間値",
+            "ruV3": "2026-03 など",
+            "tiChengGuiZe": "委員会規則",
+            "shuRuGuiZeMingChengSouSuo": "検索するルール名を入力してください",
+            "jiShuJinE": "基本額",
+            "daiShenHe": "審査待ち",
+            "shenHeZhong": "検討中",
+            "faFangZhuangTai": "リリース状況"
           },
           "list": {
             "iD": "従業員ID",
-            "lblb12125": "サイクル"
+            "zhouQi": "サイクル"
           }
         },
         "commissionRule": {
           "commissionRule": {
-            "lblbcb105": "ルール名",
-            "lblc40dc4": "ルール名を入力してください",
-            "lbl2b9e84": "基数型",
-            "lbl77d844": "ラダールール"
+            "guiZeMingCheng": "ルール名",
+            "qingShuRuGuiZeMingCheng": "ルール名を入力してください",
+            "jiShuLeiXing": "基数型",
+            "jieTiGuiZe": "ラダールール"
           },
           "list": {
-            "lblca3dd4": "有効にする",
-            "lblbe5a2e": "無効にする"
+            "qiYong": "有効にする",
+            "jinYong": "無効にする"
           }
         },
         "rebate": {
           "list": {
-            "lbl07cbf2": "ディーラー名を入力してください",
-            "lbl75cb52": "購入金額",
-            "lblfb814b": "リベート額"
+            "shuRuJingXiaoShangMingCheng": "ディーラー名を入力してください",
+            "caiGouJinE": "購入金額",
+            "fanLiJinE": "リベート額"
           }
         },
         "rebatePolicy": {
           "rebatePolicy": {
-            "lbla8957f": "ポリシー名",
-            "lble770e2": "ポリシー名を入力してください",
-            "lbl0c3aa2": "対象販売店",
-            "lbl516c09": "販売店名を入力して検索してください",
-            "lbl61dd35": "ディーラーレベル",
-            "lblac7775": "例：金メダル、銀メダル",
-            "lble967a1": "リベートの種類"
+            "zhengCeMingCheng": "ポリシー名",
+            "qingShuRuZhengCeMingCheng": "ポリシー名を入力してください",
+            "shiYongJingXiaoShang": "対象販売店",
+            "shuRuJingXiaoShangMingChengSouSuo": "販売店名を入力して検索してください",
+            "jingXiaoShangJiBie": "ディーラーレベル",
+            "ruJinPaiYinPai": "例：金メダル、銀メダル",
+            "fanLiLeiXing": "リベートの種類"
           },
           "list": {
-            "lbl16e170": "入力してください",
-            "lbl8dde89": "年間リターン",
-            "lbl35c914": "シーズンリターン",
-            "lbl6a0190": "ボリューム賞"
+            "qingShuRu": "入力してください",
+            "nianFan": "年間リターン",
+            "jiFan": "シーズンリターン",
+            "daLiangJiang": "ボリューム賞"
           }
         },
         "rebateRecord": {
           "rebateRecord": {
-            "lblab618a": "リベートポリシー",
-            "lbl3cc90b": "検索するポリシー名を入力してください",
+            "fanLiZhengCe": "リベートポリシー",
+            "shuRuZhengCeMingChengSouSuo": "検索するポリシー名を入力してください",
             "q1": "2026 年、2026 年第 1 四半期など",
-            "lbl77f05c": "決済方法"
+            "jieSuanFangShi": "決済方法"
           },
           "list": {
             "iD": "ディーラーID"
@@ -5698,371 +5775,371 @@ export default {
         },
         "salesTarget": {
           "salesTarget": {
-            "lbl38d0bf": "寸法タイプ",
-            "lbl806d7f": "会社",
-            "lbl087555": "地域",
-            "lbl0c32a3": "個人的",
-            "lblbb4031": "部署名を入力して検索（地域）",
-            "lble1c5ee": "製品ライン",
-            "lblc8f994": "全て",
+            "weiDuLeiXing": "寸法タイプ",
+            "gongSi": "会社",
+            "daQu": "地域",
+            "geRen": "個人的",
+            "shuRuBuMenMingChengSouSuoDaQu": "部署名を入力して検索（地域）",
+            "chanPinXian": "製品ライン",
+            "quanBu": "全て",
             "oK": "OKミラー",
-            "lbl70b375": "ケアソリューション",
-            "lbl81ce34": "期間タイプ",
-            "lbl6d25c6": "年",
-            "lble53588": "四半期",
-            "lbl1a7434": "毎月",
+            "huLiYe": "ケアソリューション",
+            "zhouQiLeiXing": "期間タイプ",
+            "nianDu": "年",
+            "jiDu": "四半期",
+            "yueDu": "毎月",
             "q1202603": "2026 年、2026 年第 1 四半期、2026 年 3 月など",
-            "lbl472e3b": "目標金額",
-            "lblcad41f": "実際の金額",
-            "lbl5b9507": "完了率(%)"
+            "muBiaoJinE": "目標金額",
+            "shiJiJinE": "実際の金額",
+            "wanChengL": "完了率(%)"
           },
           "list": {
-            "lbl828c10": "完了率"
+            "wanChengLV2": "完了率"
           }
         }
       },
       "marketing": {
         "academicEvent": {
           "academicEvent": {
-            "lbl0286d1": "アクティビティ名",
-            "lbl22e909": "イベント名を入力してください",
-            "lbl7b74e3": "アクティビティの種類",
-            "lbl170a26": "全国年次総会",
-            "lbleab06f": "地域サロン",
-            "lbl2a032b": "部門会議",
-            "lbla2d117": "手術デモンストレーション",
-            "lbla3f4e5": "場所",
-            "lbl9002d9": "イベントの場所を入力してください",
-            "lblf5f74c": "予算額",
-            "lbl0a1c0f": "実費",
-            "lbld19e93": "準備中",
-            "lbl72e48e": "進行中",
-            "lbl1328c8": "終わった",
-            "lbldc95ee": "キャンセル",
-            "lbldc3b96": "参加者を追加する",
-            "lbl133888": "医師",
-            "lbl979c98": "名前を入力して検索します",
-            "lbl9352de": "招待ステータス",
-            "lbld17311": "招待されました",
-            "lbla67ad2": "確認済み",
-            "lbl52c706": "拒否されました"
+            "huoDongMingCheng": "アクティビティ名",
+            "qingShuRuHuoDongMingCheng": "イベント名を入力してください",
+            "huoDongLeiXing": "アクティビティの種類",
+            "quanGuoNianHui": "全国年次総会",
+            "quYuShaLong": "地域サロン",
+            "keShiHui": "部門会議",
+            "shouShuYanShi": "手術デモンストレーション",
+            "diDian": "場所",
+            "qingShuRuHuoDongDiDian": "イベントの場所を入力してください",
+            "yuSuanJinE": "予算額",
+            "shiJiFeiYong": "実費",
+            "chouBeiZhong": "準備中",
+            "jinXingZhong": "進行中",
+            "yiJieShu": "終わった",
+            "yiQuXiao": "キャンセル",
+            "tianJiaCanHuiRenYuan": "参加者を追加する",
+            "yiShi": "医師",
+            "shuRuXingMingSouSuo": "名前を入力して検索します",
+            "yaoQingZhuangTai": "招待ステータス",
+            "yiYaoQing": "招待されました",
+            "yiQueRen": "確認済み",
+            "yiJuJue": "拒否されました"
           },
           "list": {
-            "lbl1e9cff": "開始予定",
-            "lbl8f93d6": "開始時間～終了時間"
+            "daiQiDong": "開始予定",
+            "kaiShiShiJianJieShuShiJian": "開始時間～終了時間"
           }
         },
         "demo": {
           "list": {
-            "lbla40e57": "試着番号",
-            "lbl4ee600": "トライアル番号を入力してください",
-            "lbld6617e": "仕様",
-            "lbl104fa1": "在庫の場所"
+            "shiDaiBianHao": "試着番号",
+            "qingShuRuShiDaiBianHao": "トライアル番号を入力してください",
+            "guiGeCanShu": "仕様",
+            "kuCunWeiZhi": "在庫の場所"
           }
         },
         "demoStock": {
           "demoStock": {
-            "lbl0d130b": "製品名を入力して検索してください",
-            "lbl735c00": "場所の種類",
-            "lbl23dd9d": "顧客名を入力して検索します"
+            "shuRuChanPinMingChengSouSuo": "製品名を入力して検索してください",
+            "weiZhiLeiXing": "場所の種類",
+            "shuRuKeHuMingChengSouSuo": "顧客名を入力して検索します"
           },
           "list": {
-            "lblf87a88": "すでに病院に配備されている",
+            "yiPuDaoYiYuan": "すでに病院に配備されている",
             "iD": "プロダクトID",
             "iD2": "病院ID"
           }
         },
         "training": {
           "training": {
-            "lbld07382": "研修名",
-            "lbl306a9f": "トレーニングコース名を入力してください",
-            "lbl18f123": "トレーニングの種類",
+            "peiXunMingCheng": "研修名",
+            "qingShuRuPeiXunKeChengMingCheng": "トレーニングコース名を入力してください",
+            "peiXunLeiXing": "トレーニングの種類",
             "oK": "ミラーフィッティングOK",
             "rGP": "RGPフィッティング",
-            "lbl9ef3e4": "看護指導",
-            "lbledf94a": "他の",
-            "lbl88e6ff": "トレーニング場所を入力してください",
-            "lbl02d392": "研修費用",
-            "lble65b69": "生徒を追加する",
-            "lblfd8ad3": "評価結果",
-            "lbl85bf9a": "参照されていない",
-            "lbl233255": "合格",
-            "lbl9e63a2": "失敗した",
-            "lble3f952": "資格を与える",
-            "lblbe2e29": "認証番号"
+            "huLiZhiDao": "看護指導",
+            "qiTa": "他の",
+            "qingShuRuPeiXunDiDian": "トレーニング場所を入力してください",
+            "peiXunFeiYong": "研修費用",
+            "tianJiaXueYuan": "生徒を追加する",
+            "kaoHeJieGuo": "評価結果",
+            "weiCanKao": "参照されていない",
+            "tongGuo": "合格",
+            "weiTongGuo": "失敗した",
+            "shouYuZiGe": "資格を与える",
+            "renZhengBianHao": "認証番号"
           },
           "list": {
-            "lbl33cdad": "トレーニング時間"
+            "peiXunShiJian": "トレーニング時間"
           }
         }
       },
       "permission": {
         "components": {
           "permissionList": {
-            "lbldd8e95": "チームを辞める",
-            "lbl1a56c0": "部門",
-            "lble908c2": "役職",
-            "lble7f2d7": "許可レベル",
-            "lblf4d3a4": "参加時間"
+            "tuiChuTuanDui": "チームを辞める",
+            "buMen": "部門",
+            "gangWei": "役職",
+            "quanXianJiBie": "許可レベル",
+            "jiaRuShiJian": "参加時間"
           },
           "transfer": {
-            "lbl5c2c4d": "新しい担当者を選ぶ",
-            "lbl2af1ad": "昔の担当者",
-            "lbl90862b": "旧担当者の権限レベル",
-            "lble21d21": "同時に転送する"
+            "xuanZeXinFuZeRen": "新しい担当者を選ぶ",
+            "laoFuZeRen": "昔の担当者",
+            "laoFuZeRenQuanXianJiBie": "旧担当者の権限レベル",
+            "tongShiZhuanYi": "同時に転送する"
           }
         }
       },
       "product": {
         "product": {
-          "lble9ae08": "製品名を入力してください",
-          "lblf01571": "製品タイプ",
-          "lbl803c40": "製品タイプを選択してください",
-          "lbl23126c": "単位を選択してください",
-          "lblf986bd": "プロダクトコード",
-          "lbl5c0508": "製品コードを入力してください",
-          "lbl2d28a1": "価格",
-          "lblaa542f": "価格を入力してください",
-          "lbl7006cd": "製品説明",
-          "lbl8ca8fc": "商品説明を入力してください",
-          "lbl46e9d2": "棚の状態"
+          "qingShuRuChanPinMingCheng": "製品名を入力してください",
+          "chanPinLeiXing": "製品タイプ",
+          "qingXuanZeChanPinLeiXing": "製品タイプを選択してください",
+          "qingXuanZeDanWei": "単位を選択してください",
+          "chanPinBianMa": "プロダクトコード",
+          "qingShuRuChanPinBianMa": "製品コードを入力してください",
+          "jiaGe": "価格",
+          "qingShuRuJiaGe": "価格を入力してください",
+          "chanPinMiaoShu": "製品説明",
+          "qingShuRuChanPinMiaoShu": "商品説明を入力してください",
+          "shangJiaZhuangTai": "棚の状態"
         },
         "category": {
           "productCategory": {
-            "lbl63d80f": "親カテゴリ",
-            "lbl2bd10f": "上位のカテゴリを選択してください",
-            "lblab886b": "トップカテゴリー",
-            "lblae4fc2": "名前",
-            "lblb255a5": "名前を入力してください"
+            "fuJiFenLei": "親カテゴリ",
+            "qingXuanZeShangJiFenLei": "上位のカテゴリを選択してください",
+            "dingJiFenLei": "トップカテゴリー",
+            "mingCheng": "名前",
+            "qingShuRuMingCheng": "名前を入力してください"
           },
           "list": {
-            "lblb7aae1": "分類番号",
-            "lbl03551e": "カテゴリ名"
+            "fenLeiBianHao": "分類番号",
+            "fenLeiMingCheng": "カテゴリ名"
           }
         },
         "detail": {
           "productDetailsHeader": {
-            "lble62c64": "製品カテゴリー",
-            "lbl2bb2c5": "製品価格"
+            "chanPinLeiBie": "製品カテゴリー",
+            "chanPinJiaGe": "製品価格"
           },
           "productDetailsInfo": {
-            "lbl6ad32e": "棚の上に置くか棚から外すか"
+            "shiFouShangXiaJia": "棚の上に置くか棚から外すか"
           }
         },
         "list": {
-          "lbl96795f": "輸出"
+          "daoChu": "輸出"
         }
       },
       "serviceQuality": {
         "complaint": {
           "complaint": {
             "formDataSourceType1": "formData.sourceType === 1 ? 「ディーラー」 : 「病院」",
-            "lbl04679e": "苦情の種類",
-            "lbl5da11a": "問題の説明",
-            "lbl31e73f": "問題を詳しく説明してください",
-            "lbld37b35": "添付ファイルのアドレス",
+            "touSuLeiXing": "苦情の種類",
+            "wenTiMiaoShu": "問題の説明",
+            "qingXiangXiMiaoShuWenTi": "問題を詳しく説明してください",
+            "fuJianDiZhi": "添付ファイルのアドレス",
             "jSONURL": "JSON形式の添付ファイルURLのリスト",
-            "lbl4c04ce": "処理結果",
-            "lbl8203e5": "交換",
-            "lblf83b7f": "返金",
-            "lblee308e": "補償",
-            "lbl977a47": "無効な苦情",
-            "lbleb4e65": "保留中",
-            "lbl79ef0b": "処理",
-            "lbl761bf5": "閉店"
+            "chuLiJieGuo": "処理結果",
+            "huanHuo": "交換",
+            "tuiKuan": "返金",
+            "peiChang": "補償",
+            "wuXiaoTouSu": "無効な苦情",
+            "daiChuLi": "保留中",
+            "chuLiZhong": "処理",
+            "yiGuanBi": "閉店"
           },
           "list": {
-            "lbl8e0e15": "苦情番号",
-            "lbl174efd": "苦情番号を入力してください",
-            "lbl5e4469": "製品の品質",
-            "lbl91a9c8": "梱包の問題",
-            "lbl04ca7a": "輸送中の損傷",
-            "lbl79e636": "ソース"
+            "touSuBianHao": "苦情番号",
+            "qingShuRuTouSuBianHao": "苦情番号を入力してください",
+            "chanPinZhiLiang": "製品の品質",
+            "baoZhuangWenTi": "梱包の問題",
+            "yunShuSunHuai": "輸送中の損傷",
+            "laiYuan": "ソース"
           }
         },
         "recall": {
           "recall": {
-            "lblefda21": "バッチのリコール",
-            "lbl1646a6": "リコールのバッチ番号を入力してください",
-            "lbl68dad9": "リコールの理由",
-            "lbl37b07a": "リコールの理由を入力してください",
-            "lbl0b1010": "関連する有害事象",
-            "lbldcca63": "イベント番号を入力して検索します",
-            "lbld88bd0": "リサイクル量",
-            "lbl4c4cfe": "回収量",
-            "lbl8a700e": "通知ステータス",
-            "lbl74038d": "リコールステータス",
-            "lbl0a1fb5": "関係するディーラー",
+            "zhaoHuiPiCi": "バッチのリコール",
+            "qingShuRuZhaoHuiPiCiHao": "リコールのバッチ番号を入力してください",
+            "zhaoHuiYuanYin": "リコールの理由",
+            "qingShuRuZhaoHuiYuanYin": "リコールの理由を入力してください",
+            "guanLianBuLiangShiJian": "関連する有害事象",
+            "shuRuShiJianBianHaoSouSuo": "イベント番号を入力して検索します",
+            "yingHuiShouShuLiang": "リサイクル量",
+            "yiHuiShouShuLiang": "回収量",
+            "tongZhiZhuangTai": "通知ステータス",
+            "zhaoHuiZhuangTai": "リコールステータス",
+            "sheJiJingXiaoShang": "関係するディーラー",
             "jSONID": "JSON形式のディーラーIDリスト",
-            "lblbea7f2": "病院の関与",
+            "sheJiYiYuan": "病院の関与",
             "jSONID2": "JSON形式の病院ID一覧"
           },
           "list": {
-            "lbl181457": "リコール番号",
-            "lbl640cb5": "リコール番号を入力してください",
-            "lbl48a29b": "完了",
-            "lbldaaa5c": "リサイクルすべき",
-            "lbl7cce9f": "リサイクル",
-            "lbl804644": "回復率"
+            "zhaoHuiBianHao": "リコール番号",
+            "qingShuRuZhaoHuiBianHao": "リコール番号を入力してください",
+            "yiWanCheng": "完了",
+            "yingHuiShou": "リサイクルすべき",
+            "yiHuiShou": "リサイクル",
+            "huiShouL": "回復率"
           }
         }
       },
       "sign": {
         "signRecord": {
-          "lblf2d50b": "業種",
-          "lbl4fbabf": "契約書への署名",
-          "lbl759305": "注文確認",
-          "lbl3cf3d2": "受領確認",
-          "lbl5dccd4": "ビジネス文書",
-          "lblf98818": "最初にビジネスタイプを選択してから、「選択」をクリックしてください",
-          "lbl08202c": "選ぶ",
-          "lbl81d187": "サービスプロバイダー",
+          "yeWuLeiXing": "業種",
+          "heTongQianShu": "契約書への署名",
+          "dingDanQueRen": "注文確認",
+          "shouHuoQueRen": "受領確認",
+          "yeWuDanJu": "ビジネス文書",
+          "qingXianXuanYeWuLeiXingZaiDianJiXuanZe": "最初にビジネスタイプを選択してから、「選択」をクリックしてください",
+          "xuanZe": "選ぶ",
+          "fuWuShang": "サービスプロバイダー",
           "e": "電子サインの宝物",
-          "lbl744552": "ファ・ダダ",
-          "lblaf7da6": "サインオン",
-          "lbl8e696a": "署名ステータス",
-          "lble5bea5": "署名される",
-          "lbl6bff94": "署名中",
-          "lble5ab66": "拒否されました",
-          "lbl5feb66": "撤回されました",
+          "faDaDa": "ファ・ダダ",
+          "shangShangQian": "サインオン",
+          "qianShuZhuangTai": "署名ステータス",
+          "daiQianShu": "署名される",
+          "qianShuZhong": "署名中",
+          "yiJuQian": "拒否されました",
+          "yiCheHui": "撤回されました",
           "iD": "プロセスID",
           "iD2": "電子署名プラットフォームのプロセスIDを入力してください",
-          "lbldee0d3": "ファイルアドレス",
-          "lbl3c58f5": "署名する書類のアドレスを入力してください",
-          "lblc62433": "署名後の書類の住所",
-          "lbl996b5f": "署名者",
+          "wenJianDiZhi": "ファイルアドレス",
+          "qingShuRuDaiQianShuWenJianDiZhi": "署名する書類のアドレスを入力してください",
+          "qianShuWanChengHouDeWenJianDiZhi": "署名後の書類の住所",
+          "qianShuRen": "署名者",
           "jSON": "JSON形式の署名情報"
         },
         "list": {
           "iD": "ビジネスID",
-          "lbl8a2e2d": "完了時間",
-          "lblb966f3": "ファイルを表示する",
-          "lbl1cbbd0": "署名入りコピー",
-          "lblbd65a9": "署名を開始する",
-          "lblf3c714": "署名を完了する",
-          "lbl18c459": "撤回する"
+          "wanChengShiJian": "完了時間",
+          "chaKanWenJian": "ファイルを表示する",
+          "qianShuJian": "署名入りコピー",
+          "faQiQianShu": "署名を開始する",
+          "wanChengQianShu": "署名を完了する",
+          "cheHui": "撤回する"
         }
       },
       "statistics": {
         "customer": {
           "components": {
             "customerConversionStat": {
-              "lbl974e12": "契約総額",
-              "lbl7ff570": "返金額"
+              "heTongZongJinE": "契約総額",
+              "huiKuanJinE": "返金額"
             },
             "customerDealCycleByArea": {
-              "lbl93c9cd": "エリア",
-              "lblac43a9": "トランザクションサイクル（日）",
-              "lble0d038": "取引顧客数"
+              "quYu": "エリア",
+              "chengJiaoZhouQiTian": "トランザクションサイクル（日）",
+              "chengJiaoKeHuShu": "取引顧客数"
             },
             "customerDealCycleByUser": {
-              "lbld9af83": "日付"
+              "riQi": "日付"
             },
             "customerFollowUpSummary": {
-              "lbl0d0536": "社員名",
-              "lbl54c36f": "フォローアップ数",
-              "lblbff677": "フォローアップ顧客数"
+              "yuanGongXingMing": "社員名",
+              "genJinCiShu": "フォローアップ数",
+              "genJinKeHuShu": "フォローアップ顧客数"
             },
             "customerFollowUpType": {
-              "lbl41956a": "フォローアップ方法",
-              "lbla289ad": "番号",
-              "lbl73c518": "割合(%)"
+              "genJinFangShi": "フォローアップ方法",
+              "geShu": "番号",
+              "zhanBi": "割合(%)"
             },
             "customerPoolSummary": {
-              "lblec1cc9": "公海に入る顧客数",
-              "lbl97dbf5": "公海上でお迎えしたお客様の数"
+              "jinRuGongHaiKeHuShu": "公海に入る顧客数",
+              "gongHaiLingQuKeHuShu": "公海上でお迎えしたお客様の数"
             },
             "customerSummary": {
-              "lbl68b5e1": "新規顧客数",
-              "lbl2db5b2": "顧客取引率 (%)",
-              "lbl9a4eae": "返金されなかった金額",
-              "lbl0236eb": "決済完了率(%)"
+              "xinZengKeHuShu": "新規顧客数",
+              "keHuChengJiaoL": "顧客取引率 (%)",
+              "weiHuiKuanJinE": "返金されなかった金額",
+              "huiKuanWanChengL": "決済完了率(%)"
             }
           },
           "list": {
-            "lbl040878": "時間範囲",
-            "lblb2b5de": "終了日",
-            "lbl196891": "開始日",
-            "lbl51a4b2": "時間間隔",
-            "lbl59ae7d": "インターバルタイプ",
-            "lbl5484f4": "所属部署",
-            "lbl63c424": "クエリ",
-            "lbl379cc0": "顧客全体の分析",
-            "lblf2b2f3": "顧客フォロー時間の分析",
-            "lbld31e54": "顧客フォロー方法の分析",
-            "lblc38154": "顧客コンバージョン率分析",
-            "lblcfa303": "公海顧客分析",
-            "lbl075179": "従業員と顧客の取引サイクルの分析",
-            "lbl74cec6": "地域の顧客トランザクションサイクル分析",
-            "lbl9a70fa": "製品顧客トランザクションサイクル分析"
+            "shiJianFanWei": "時間範囲",
+            "jieShuRiQi": "終了日",
+            "kaiShiRiQi": "開始日",
+            "shiJianJianGe": "時間間隔",
+            "jianGeLeiXing": "インターバルタイプ",
+            "guiShuBuMen": "所属部署",
+            "chaXun": "クエリ",
+            "keHuZongLiangFenXi": "顧客全体の分析",
+            "keHuGenJinCiShuFenXi": "顧客フォロー時間の分析",
+            "keHuGenJinFangShiFenXi": "顧客フォロー方法の分析",
+            "keHuZhuanHuaLFenXi": "顧客コンバージョン率分析",
+            "gongHaiKeHuFenXi": "公海顧客分析",
+            "yuanGongKeHuChengJiaoZhouQiFenXi": "従業員と顧客の取引サイクルの分析",
+            "diQuKeHuChengJiaoZhouQiFenXi": "地域の顧客トランザクションサイクル分析",
+            "chanPinKeHuChengJiaoZhouQiFenXi": "製品顧客トランザクションサイクル分析"
           }
         },
         "funnel": {
           "components": {
             "funnelBusiness": {
-              "lbl9ee5f7": "顧客の視点",
-              "lbld7c6e0": "ダイナミックな視点",
-              "lbl649feb": "ビジネスチャンスの数",
-              "lbl3ea759": "ビジネスチャンス総額（元）"
+              "keHuShiJiao": "顧客の視点",
+              "dongTaiShiJiao": "ダイナミックな視点",
+              "shangJiShu": "ビジネスチャンスの数",
+              "shangJiZongJinEYuan": "ビジネスチャンス総額（元）"
             }
           },
           "list": {
-            "lble70165": "セールスファネル分析",
-            "lblba013e": "ビジネスチャンス分析を追加",
-            "lbl253195": "ビジネスチャンスのコンバージョン率分析"
+            "xiaoShouLouDouFenXi": "セールスファネル分析",
+            "xinZengShangJiFenXi": "ビジネスチャンス分析を追加",
+            "shangJiZhuanHuaLFenXi": "ビジネスチャンスのコンバージョン率分析"
           }
         },
         "performance": {
           "list": {
-            "lbl5326e0": "年を選択してください",
-            "lblfc3a91": "従業員契約数に関する統計",
-            "lbl6693a7": "従業員契約金額統計",
-            "lbl7094b4": "従業員の償還額に関する統計"
+            "xuanZeNianFen": "年を選択してください",
+            "yuanGongHeTongShuLiangTongJi": "従業員契約数に関する統計",
+            "yuanGongHeTongJinETongJi": "従業員契約金額統計",
+            "yuanGongHuiKuanJinETongJi": "従業員の償還額に関する統計"
           }
         },
         "portrait": {
           "components": {
             "portraitCustomerIndustry": {
-              "lbl2e7fe8": "顧客数",
-              "lbl36d8f4": "トランザクション数",
-              "lbl7d4093": "業界シェア(%)",
-              "lbl0449fb": "取引割合(%)"
+              "keHuGeShu": "顧客数",
+              "chengJiaoGeShu": "トランザクション数",
+              "hangYeZhanBi": "業界シェア(%)",
+              "chengJiaoZhanBi": "取引割合(%)"
             },
             "portraitCustomerLevel": {
-              "lblc577f7": "レベル割合(%)"
+              "jiBieZhanBi": "レベル割合(%)"
             },
             "portraitCustomerSource": {
-              "lble4cd09": "ソース割合 (%)"
+              "laiYuanZhanBi": "ソース割合 (%)"
             }
           },
           "list": {
-            "lbldb4244": "都市分布分析",
-            "lbl9eecfc": "顧客レベルの分析",
-            "lbl5f65d2": "顧客ソース分析",
-            "lbl566709": "顧客の業界分析"
+            "chengShiFenBuFenXi": "都市分布分析",
+            "keHuJiBieFenXi": "顧客レベルの分析",
+            "keHuLaiYuanFenXi": "顧客ソース分析",
+            "keHuHangYeFenXi": "顧客の業界分析"
           }
         },
         "rank": {
           "components": {
             "contactCountRank": {
-              "lbl0fc16d": "企業ランキング",
-              "lbl4dc3df": "新しい連絡先の数 (数値)"
+              "gongSiPaiMing": "企業ランキング",
+              "xinZengLianXiRenShuGe": "新しい連絡先の数 (数値)"
             },
             "contractCountRank": {
-              "lbl0c0a4c": "署名者",
-              "lbld08ff4": "締結した契約数（件）"
+              "qianDingRen": "署名者",
+              "qianYueHeTongShuGe": "締結した契約数（件）"
             },
             "customerCountRank": {
-              "lbl6aa01b": "新規顧客数（件）"
+              "xinZengKeHuShuGe": "新規顧客数（件）"
             },
             "followCountRank": {
-              "lbl18e269": "フォローアップ回数（回）"
+              "genJinCiShuCi": "フォローアップ回数（回）"
             },
             "followCustomerCountRank": {
-              "lbl5243fc": "フォローアップした顧客の数 (数)"
+              "genJinKeHuShuGe": "フォローアップした顧客の数 (数)"
             },
             "productSalesRank": {
-              "lbla646d7": "商品販売"
+              "chanPinXiaoLiang": "商品販売"
             }
           }
         }
@@ -6798,7 +6875,24 @@ export default {
       }
     }
   },
-  systemOa: systemOaJa,
-  /** 覆盖 views/ai 等页使用的 pageLabels 哈希文案（日语环境下默认仍为中文的问题） */
-  pageLabels: jaPageLabelsAi
+  systemOa: systemOaJa
 }
+
+const _plJa = PAGE_LABEL_LAYER_JA
+for (const mod of PAGE_LABEL_MODULES_JA) {
+  const layer = {
+    u: _plJa.u,
+    table: _plJa.table,
+    pgForm: _plJa.pgForm,
+    actions: _plJa.actions,
+    common: _plJa.common
+  }
+  const cur = (messages as Record<string, unknown>)[mod]
+  if (cur === undefined) {
+    ;(messages as Record<string, unknown>)[mod] = layer
+  } else if (cur && typeof cur === 'object') {
+    Object.assign(cur as object, layer)
+  }
+}
+
+export default messages

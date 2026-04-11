@@ -110,7 +110,7 @@
         </el-table>
       </div>
       <template #footer>
-        <el-button @click="permissionDialogVisible = false">{{ t('pageLabels.p6c14bd7f6f') }}</el-button>
+        <el-button @click="permissionDialogVisible = false">{{ t('infra.u.close') }}</el-button>
       </template>
     </Dialog>
 

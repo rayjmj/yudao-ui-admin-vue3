@@ -1,24 +1,24 @@
 <template>
   <ComponentContainerProperty v-model="formData.style">
     <el-form label-width="80px" :model="formData" :rules="rules">
-      <el-form-item :label="t('pageLabels.p2e6872ea33')" prop="iconUrl">
+      <el-form-item :label="t('mall.u.gongGaoTuBiao')" prop="iconUrl">
         <UploadImg v-model="formData.iconUrl" height="48px">
           <template #tip>建议尺寸：24 * 24</template>
         </UploadImg>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p4a2d8a284c')" prop="backgroundColor">
+      <el-form-item :label="t('mall.u.beiJingYanSe')" prop="backgroundColor">
         <ColorInput v-model="formData.backgroundColor" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p07f568dada')" prop="文字颜色">
+      <el-form-item :label="t('mall.u.wenZiYanSe')" prop="文字颜色">
         <ColorInput v-model="formData.textColor" />
       </el-form-item>
       <el-card header="公告内容" class="property-group" shadow="never">
         <Draggable v-model="formData.contents">
           <template #default="{ element }">
-            <el-form-item :label="t('pageLabels.p3f95695328')" prop="text" label-width="40px">
-              <el-input v-model="element.text" :placeholder="t('pageLabels.pd553302ae5')" />
+            <el-form-item :label="t('mall.u.gongGao')" prop="text" label-width="40px">
+              <el-input v-model="element.text" :placeholder="t('mall.u.qingShuRuGongGao')" />
             </el-form-item>
-            <el-form-item :label="t('pageLabels.p7150220549')" prop="url" label-width="40px">
+            <el-form-item :label="t('mall.pgForm.link')" prop="url" label-width="40px">
               <AppLinkInput v-model="element.url" />
             </el-form-item>
           </template>

@@ -7,8 +7,8 @@
       label-width="130px"
       v-loading="formLoading"
     >
-      <el-form-item :label="t('pageLabels.p275b3ed85e')" prop="platform">
-        <el-select v-model="formData.platform" :placeholder="t('pageLabels.pe0377170d5')" clearable>
+      <el-form-item :label="t('ai.u.platform')" prop="platform">
+        <el-select v-model="formData.platform" :placeholder="t('ai.u.enterPlatform')" clearable>
           <el-option
             v-for="dict in getStrDictOptions(DICT_TYPE.AI_PLATFORM)"
             :key="dict.value"
@@ -17,10 +17,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pf3d44124bc')" prop="type">
+      <el-form-item :label="t('ai.u.modelType')" prop="type">
         <el-select
           v-model="formData.type"
-          :placeholder="t('pageLabels.p391ded1b42')"
+          :placeholder="t('ai.u.enterModelType')"
           clearable
           :disabled="formData.id"
         >
@@ -32,8 +32,8 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p0b2b2cbeb7')" prop="keyId">
-        <el-select v-model="formData.keyId" :placeholder="t('pageLabels.p15ee76c1c8')" clearable>
+      <el-form-item :label="t('ai.u.apiKey')" prop="keyId">
+        <el-select v-model="formData.keyId" :placeholder="t('ai.u.selectApiKey')" clearable>
           <el-option
             v-for="apiKey in apiKeyList"
             :key="apiKey.id"
@@ -42,16 +42,16 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pa11691fbef')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.p02d5516cec')" />
+      <el-form-item :label="t('ai.u.modelName')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('ai.u.enterModelName')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p3a81838785')" prop="model">
-        <el-input v-model="formData.model" :placeholder="t('pageLabels.pf34bb3b2a4')" />
+      <el-form-item :label="t('ai.u.modelId')" prop="model">
+        <el-input v-model="formData.model" :placeholder="t('ai.u.enterModelId')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pc155fdb220')" prop="sort">
-        <el-input-number v-model="formData.sort" :placeholder="t('pageLabels.p6618640d95')" class="!w-1/1" />
+      <el-form-item :label="t('ai.u.modelSort')" prop="sort">
+        <el-input-number v-model="formData.sort" :placeholder="t('ai.u.enterModelSort')" class="!w-1/1" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p6bbda1b1be')" prop="status">
+      <el-form-item :label="t('ai.pgForm.openState')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -63,13 +63,13 @@
         </el-radio-group>
       </el-form-item>
       <el-form-item
-        :label="t('pageLabels.p80a0d1e00f')"
+        :label="t('ai.u.temperature')"
         prop="temperature"
         v-if="formData.type === AiModelTypeEnum.CHAT"
       >
         <el-input-number
           v-model="formData.temperature"
-          :placeholder="t('pageLabels.pa09e02d5a9')"
+          :placeholder="t('ai.u.enterTemperature')"
           :min="0"
           :max="2"
           :precision="2"
@@ -77,26 +77,26 @@
         />
       </el-form-item>
       <el-form-item
-        :label="t('pageLabels.pd27629ce31')"
+        :label="t('ai.u.replyTokensV2')"
         prop="maxTokens"
         v-if="formData.type === AiModelTypeEnum.CHAT"
       >
         <el-input-number
           v-model="formData.maxTokens"
-          :placeholder="t('pageLabels.pbf01445bc9')"
+          :placeholder="t('ai.u.enterReplyTokens')"
           :min="0"
           :max="8192"
           class="!w-1/1"
         />
       </el-form-item>
       <el-form-item
-        :label="t('pageLabels.p3f4045aafd')"
+        :label="t('ai.u.contextCount')"
         prop="maxContexts"
         v-if="formData.type === AiModelTypeEnum.CHAT"
       >
         <el-input-number
           v-model="formData.maxContexts"
-          :placeholder="t('pageLabels.p1da1d932d0')"
+          :placeholder="t('ai.u.enterContextCount')"
           :min="0"
           :max="20"
           class="!w-1/1"
@@ -104,8 +104,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button @click="submitForm" type="primary" :disabled="formLoading">{{ t('ai.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('ai.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

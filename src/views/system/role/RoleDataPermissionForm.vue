@@ -1,13 +1,13 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="t('pageLabels.pf3d1827b64')" width="800">
+  <Dialog v-model="dialogVisible" :title="t('system.u.shuJuQuanXian')" width="800">
     <el-form ref="formRef" v-loading="formLoading" :model="formData" label-width="80px">
-      <el-form-item :label="t('pageLabels.p3aa1f085b2')">
+      <el-form-item :label="t('system.u.roleName')">
         <el-tag>{{ formData.name }}</el-tag>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p07f826b6e1')">
+      <el-form-item :label="t('system.u.jueSeBiaoShi')">
         <el-tag>{{ formData.code }}</el-tag>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pe19818a2c4')">
+      <el-form-item :label="t('system.u.quanXianFanWei')">
         <el-select v-model="formData.dataScope">
           <el-option
             v-for="item in getIntDictOptions(DICT_TYPE.SYSTEM_DATA_SCOPE)"
@@ -20,7 +20,7 @@
     </el-form>
     <el-form-item
       v-if="formData.dataScope === SystemDataScopeEnum.DEPT_CUSTOM"
-      :label="t('pageLabels.p3c481a2300')"
+      :label="t('system.u.buMenFanWei')"
       label-width="80px"
     >
       <el-card class="w-full h-400px !overflow-y-scroll" shadow="never">
@@ -50,15 +50,15 @@
           :data="deptOptions"
           :props="defaultProps"
           default-expand-all
-          :empty-text="t('pageLabels.p29a4e57bef')"
+          :empty-text="t('system.u.jiaZaiZhongQingShaoHouV2')"
           node-key="id"
           show-checkbox
         />
       </el-card>
     </el-form-item>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

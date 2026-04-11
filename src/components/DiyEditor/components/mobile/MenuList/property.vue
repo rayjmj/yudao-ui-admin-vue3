@@ -7,18 +7,18 @@
     <el-form label-width="60px" :model="formData" class="m-t-8px">
       <Draggable v-model="formData.list" :empty-item="EMPTY_MENU_LIST_ITEM_PROPERTY">
         <template #default="{ element }">
-          <el-form-item :label="t('pageLabels.p1f24c1e5aa')" prop="iconUrl">
+          <el-form-item :label="t('mall.u.tuBiao')" prop="iconUrl">
             <UploadImg v-model="element.iconUrl" height="80px" width="80px">
               <template #tip> 建议尺寸：44 * 44 </template>
             </UploadImg>
           </el-form-item>
-          <el-form-item :label="t('pageLabels.p748d7dc7e3')" prop="title">
+          <el-form-item :label="t('mall.u.biaoTi')" prop="title">
             <InputWithColor v-model="element.title" v-model:color="element.titleColor" />
           </el-form-item>
-          <el-form-item :label="t('pageLabels.p8344831e7c')" prop="subtitle">
+          <el-form-item :label="t('mall.u.fuBiaoTi')" prop="subtitle">
             <InputWithColor v-model="element.subtitle" v-model:color="element.subtitleColor" />
           </el-form-item>
-          <el-form-item :label="t('pageLabels.p7150220549')" prop="url">
+          <el-form-item :label="t('mall.pgForm.link')" prop="url">
             <AppLinkInput v-model="element.url" />
           </el-form-item>
         </template>

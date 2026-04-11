@@ -7,13 +7,13 @@
       :rules="formRules"
       label-width="100px"
     >
-      <el-form-item :label="t('pageLabels.pb834cc010a')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('pageLabels.p76f5524410')" />
+      <el-form-item :label="t('bpm.u.zuMing')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('bpm.u.qingShuRuZuMing')" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p412f54dc38')">
-        <el-input v-model="formData.description" :placeholder="t('pageLabels.pcb8698877e')" type="textarea" />
+      <el-form-item :label="t('bpm.u.miaoShu')">
+        <el-input v-model="formData.description" :placeholder="t('bpm.u.qingShuRuMiaoShu')" type="textarea" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pc1ee9f0190')" prop="userIds">
+      <el-form-item :label="t('bpm.u.chengYuan')" prop="userIds">
         <el-select
           v-model="formData.userIds"
           class="!w-1/1"
@@ -23,7 +23,7 @@
           reserve-keyword
           :loading="userRemoteLoading"
           :remote-method="onUserRemoteSearch"
-          :placeholder="t('pageLabels.p257d2cb4bd')"
+          :placeholder="t('bpm.u.qingXuanZeChengYuan')"
           @visible-change="onUserSelectVisible"
         >
           <el-option
@@ -34,7 +34,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p62e951a692')" prop="status">
+      <el-form-item :label="t('bpm.pgForm.status')" prop="status">
         <el-radio-group v-model="formData.status">
           <el-radio
             v-for="dict in getIntDictOptions(DICT_TYPE.COMMON_STATUS)"
@@ -47,8 +47,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('bpm.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('bpm.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

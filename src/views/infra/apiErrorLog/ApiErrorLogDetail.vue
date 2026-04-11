@@ -1,38 +1,38 @@
 <template>
-  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" :title="t('pageLabels.p4f55ee1e68')" width="800">
+  <Dialog v-model="dialogVisible" :max-height="500" :scroll="true" :title="t('infra.table.detail')" width="800">
     <el-descriptions :column="1" border>
-      <el-descriptions-item :label="t('pageLabels.p4215760e35')" min-width="120">
+      <el-descriptions-item :label="t('infra.u.riZhiZhuJian')" min-width="120">
         {{ detailData.id }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p71654a4d96')">
+      <el-descriptions-item :label="t('infra.u.lianLuZhuiZong')">
         {{ detailData.traceId }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p6c19fe0177')">
+      <el-descriptions-item :label="t('infra.pgForm.appName')">
         {{ detailData.applicationName }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pec750ef6f4')">
+      <el-descriptions-item :label="t('infra.pgForm.userNo')">
         {{ detailData.userId }}
         <dict-tag :type="DICT_TYPE.USER_TYPE" :value="detailData.userType" />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pcde99f3375')">
+      <el-descriptions-item :label="t('infra.u.yongHuIp')">
         {{ detailData.userIp }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p8a04157523')">
+      <el-descriptions-item :label="t('infra.u.yongHuUa')">
         {{ detailData.userAgent }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pe0d15ee300')">
+      <el-descriptions-item :label="t('infra.u.qingQiuXinXi')">
         {{ detailData.requestMethod }} {{ detailData.requestUrl }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p1f9ac54b15')">
+      <el-descriptions-item :label="t('infra.u.qingQiuCanShu')">
         {{ detailData.requestParams }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.pdf79ec03d1')">
+      <el-descriptions-item :label="t('infra.u.yiChangShiJian')">
         {{ formatDate(detailData.exceptionTime) }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.paaa3d22279')">
+      <el-descriptions-item :label="t('infra.u.yiChangMing')">
         {{ detailData.exceptionName }}
       </el-descriptions-item>
-      <el-descriptions-item v-if="detailData.exceptionStackTrace" :label="t('pageLabels.p4655510c96')">
+      <el-descriptions-item v-if="detailData.exceptionStackTrace" :label="t('infra.u.yiChangDuiZhan')">
         <el-input
           v-model="detailData.exceptionStackTrace"
           :autosize="{ maxRows: 20 }"
@@ -40,16 +40,16 @@
           type="textarea"
         />
       </el-descriptions-item>
-      <el-descriptions-item :label="t('pageLabels.p8542beb990')">
+      <el-descriptions-item :label="t('infra.u.chuLiZhuangTai')">
         <dict-tag
           :type="DICT_TYPE.INFRA_API_ERROR_LOG_PROCESS_STATUS"
           :value="detailData.processStatus"
         />
       </el-descriptions-item>
-      <el-descriptions-item v-if="detailData.processUserId" :label="t('pageLabels.p3e132a2a8e')">
+      <el-descriptions-item v-if="detailData.processUserId" :label="t('infra.u.chuLiRen')">
         {{ detailData.processUserId }}
       </el-descriptions-item>
-      <el-descriptions-item v-if="detailData.processTime" :label="t('pageLabels.pf42bdf4f95')">
+      <el-descriptions-item v-if="detailData.processTime" :label="t('infra.u.chuLiShiJian')">
         {{ formatDate(detailData.processTime) }}
       </el-descriptions-item>
     </el-descriptions>

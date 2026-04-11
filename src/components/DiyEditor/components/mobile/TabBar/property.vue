@@ -2,7 +2,7 @@
   <div class="tab-bar">
     <!-- 表单 -->
     <el-form :model="formData" label-width="80px">
-      <el-form-item :label="t('pageLabels.pe848ddd482')" prop="theme">
+      <el-form-item :label="t('mall.u.zhuTi')" prop="theme">
         <el-select v-model="formData!.theme" @change="handleThemeChange">
           <el-option
             v-for="(theme, index) in THEME_LIST"
@@ -19,22 +19,22 @@
           </el-option>
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pce0326b16a')">
+      <el-form-item :label="t('mall.u.moRenYanSe')">
         <ColorInput v-model="formData!.style.color" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p605f9aa7af')">
+      <el-form-item :label="t('mall.u.xuanZhongYanSe')">
         <ColorInput v-model="formData!.style.activeColor" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p52f09a0bcf')">
+      <el-form-item :label="t('mall.u.daoHangBeiJing')">
         <el-radio-group v-model="formData!.style.bgType">
           <el-radio-button value="color">纯色</el-radio-button>
           <el-radio-button value="img">图片</el-radio-button>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p91732e25ee')" v-if="formData!.style.bgType === 'color'">
+      <el-form-item :label="t('mall.u.xuanZeYanSe')" v-if="formData!.style.bgType === 'color'">
         <ColorInput v-model="formData!.style.bgColor" />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p18104edf89')" v-if="formData!.style.bgType === 'img'">
+      <el-form-item :label="t('mall.u.xuanZeTuPian')" v-if="formData!.style.bgType === 'img'">
         <UploadImg v-model="formData!.style.bgImg" width="100%" height="50px" class="min-w-200px">
           <template #tip> 建议尺寸 375 * 50 </template>
         </UploadImg>
@@ -66,10 +66,10 @@
               <el-text>已选中</el-text>
             </div>
           </div>
-          <el-form-item prop="text" :label="t('pageLabels.pf4d3dab8e0')" label-width="48px" class="m-b-8px!">
-            <el-input v-model="element.text" :placeholder="t('pageLabels.p2f4a99e67d')" />
+          <el-form-item prop="text" :label="t('mall.u.wenZi')" label-width="48px" class="m-b-8px!">
+            <el-input v-model="element.text" :placeholder="t('mall.u.qingShuRuWenZi')" />
           </el-form-item>
-          <el-form-item prop="url" :label="t('pageLabels.p7150220549')" label-width="48px" class="m-b-0!">
+          <el-form-item prop="url" :label="t('mall.pgForm.link')" label-width="48px" class="m-b-0!">
             <AppLinkInput v-model="element.url" />
           </el-form-item>
         </template>

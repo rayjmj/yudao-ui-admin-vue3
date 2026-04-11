@@ -1,21 +1,21 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblbb9ed7')" prop="eventNo">
-        <el-input v-model="queryParams.eventNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.lblfd6607')" clearable class="!w-240px" @keyup.enter="handleQuery" />
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.shiJianBianHao')" prop="eventNo">
+        <el-input v-model="queryParams.eventNo" :placeholder="t('crm.ui.compliance.adverseEvent.adverseEvent.qingShuRuShiJianBianHao')" clearable class="!w-240px" @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lble4778a')" prop="severity">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.yanZhongChengDu')" prop="severity">
         <el-select v-model="queryParams.severity" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.compliance.adverseEvent.list.lblccbc0d')" :value="1" />
-          <el-option :label="t('crm.ui.compliance.adverseEvent.list.lblc6f5a4')" :value="2" />
-          <el-option :label="t('crm.ui.compliance.adverseEvent.list.lblf188a6')" :value="3" />
+          <el-option :label="t('crm.ui.compliance.adverseEvent.list.yiBan')" :value="1" />
+          <el-option :label="t('crm.ui.compliance.adverseEvent.list.yanZhong')" :value="2" />
+          <el-option :label="t('crm.ui.compliance.adverseEvent.list.weiJi')" :value="3" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl4cfd80')" prop="nmpaReportStatus">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.shangBaoZhuangTai')" prop="nmpaReportStatus">
         <el-select v-model="queryParams.nmpaReportStatus" :placeholder="t('common.selectText')" clearable class="!w-240px">
-          <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl7e32e8')" :value="0" />
-          <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6da2c4')" :value="1" />
-          <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl1a3523')" :value="2" />
+          <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.weiShangBao')" :value="0" />
+          <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.yiShangBao')" :value="1" />
+          <el-option :label="t('crm.ui.compliance.adverseEvent.adverseEvent.fanKuiYiShou')" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -29,30 +29,30 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblbb9ed7')" align="center" prop="eventNo" min-width="160px" />
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl034a3d')" align="center" prop="batchNo" min-width="140px" />
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl497abb')" align="center" prop="sourceType" min-width="100px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.shiJianBianHao')" align="center" prop="eventNo" min-width="160px" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.piCiHao')" align="center" prop="batchNo" min-width="140px" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.laiYuanLeiXing')" align="center" prop="sourceType" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.sourceType === 1">经销商</el-tag>
           <el-tag v-else-if="scope.row.sourceType === 2" type="warning">医院</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lble4778a')" align="center" prop="severity" min-width="100px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.yanZhongChengDu')" align="center" prop="severity" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.severity === 1" type="info">一般</el-tag>
           <el-tag v-else-if="scope.row.severity === 2" type="warning">严重</el-tag>
           <el-tag v-else-if="scope.row.severity === 3" type="danger">危急</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl7deb77')" align="center" prop="description" />
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblabb829')" align="center" prop="triggerRecall" min-width="100px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.shiJianMiaoShu')" align="center" prop="description" />
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.chuFaZhaoHui')" align="center" prop="triggerRecall" min-width="100px">
         <template #default="scope">
           <el-tag :type="scope.row.triggerRecall ? 'danger' : 'info'">
             {{ scope.row.triggerRecall ? '是' : '否' }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl4cfd80')" align="center" prop="nmpaReportStatus" min-width="100px">
+      <el-table-column :label="t('crm.ui.compliance.adverseEvent.adverseEvent.shangBaoZhuangTai')" align="center" prop="nmpaReportStatus" min-width="100px">
         <template #default="scope">
           <el-tag v-if="scope.row.nmpaReportStatus === 0" type="info">未上报</el-tag>
           <el-tag v-else-if="scope.row.nmpaReportStatus === 1" type="warning">已上报</el-tag>
@@ -63,7 +63,7 @@
       <el-table-column :label="t('common.operate')" align="center" min-width="200px" fixed="right">
         <template #default="scope">
           <el-button link type="warning" @click="handleSubmit(scope.row.id)"
-            v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('crm.ui.compliance.adverseEvent.list.lblbe0724') }}</el-button>
+            v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('crm.ui.compliance.adverseEvent.list.tiJiaoShenPi') }}</el-button>
           <el-button link type="primary" @click="openForm('update', scope.row.id)"
             v-hasPermi="['crm:adverse-event:update']"
             v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('common.edit') }}</el-button>

@@ -16,12 +16,12 @@
   </div>
   <ContentWrap class="mt-10px">
     <el-descriptions :column="5" direction="vertical">
-      <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')">{{ business.customerName }}</el-descriptions-item>
-      <el-descriptions-item :label="t('crm.ui.business.detail.businessDetailsHeader.lble0c1c5')">
+      <el-descriptions-item :label="t('crm.ui.backlog.components.contractAuditList.keHuMingCheng')">{{ business.customerName }}</el-descriptions-item>
+      <el-descriptions-item :label="t('crm.ui.business.detail.businessDetailsHeader.shangJiJinEYuan')">
         {{ erpPriceInputFormatter(business.totalPrice) }}
       </el-descriptions-item>
-      <el-descriptions-item :label="t('crm.ui.business.components.businessList.lblacee66')">{{ business.statusTypeName }}</el-descriptions-item>
-      <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')">{{ business.ownerUserName }}</el-descriptions-item>
+      <el-descriptions-item :label="t('crm.ui.business.components.businessList.shangJiZu')">{{ business.statusTypeName }}</el-descriptions-item>
+      <el-descriptions-item :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')">{{ business.ownerUserName }}</el-descriptions-item>
       <el-descriptions-item :label="t('common.createTime')">
         {{ formatDate(business.createTime) }}
       </el-descriptions-item>

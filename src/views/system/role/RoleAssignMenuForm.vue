@@ -1,13 +1,13 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="t('pageLabels.p270eba340e')">
+  <Dialog v-model="dialogVisible" :title="t('system.u.caiDanQuanXian')">
     <el-form ref="formRef" v-loading="formLoading" :model="formData" label-width="80px">
-      <el-form-item :label="t('pageLabels.p3aa1f085b2')">
+      <el-form-item :label="t('system.u.roleName')">
         <el-tag>{{ formData.name }}</el-tag>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p07f826b6e1')">
+      <el-form-item :label="t('system.u.jueSeBiaoShi')">
         <el-tag>{{ formData.code }}</el-tag>
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p270eba340e')">
+      <el-form-item :label="t('system.u.caiDanQuanXian')">
         <el-card class="w-full h-400px !overflow-y-scroll" shadow="never">
           <template #header>
             全选/全不选:
@@ -31,7 +31,7 @@
             ref="treeRef"
             :data="menuOptions"
             :props="defaultProps"
-            :empty-text="t('pageLabels.p10805db0e8')"
+            :empty-text="t('system.u.jiaZaiZhongQingShaoHou')"
             node-key="id"
             show-checkbox
           />
@@ -39,8 +39,8 @@
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('pageLabels.p31f9d85693') }}</el-button>
-      <el-button @click="dialogVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+      <el-button :disabled="formLoading" type="primary" @click="submitForm">{{ t('system.common.ok') }}</el-button>
+      <el-button @click="dialogVisible = false">{{ t('system.common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>

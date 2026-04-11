@@ -10,7 +10,7 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lblba978a')" prop="remindType">
+      <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.heTongZhuangTai')" prop="remindType">
         <el-select
           v-model="queryParams.remindType"
           class="!w-240px"
@@ -30,7 +30,7 @@
 
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true" table-layout="auto">
-      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" prop="customerName" min-width="150">
+      <el-table-column align="center" fixed="left" :label="t('crm.ui.backlog.components.contractAuditList.keHuMingCheng')" prop="customerName" min-width="150">
         <template #default="scope">
           <el-link
             :underline="false"
@@ -41,8 +41,8 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.lbl41733b')" prop="contractNo" min-width="200px" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl72a58a')" prop="period">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.contractAuditList.heTongBianHao')" prop="contractNo" min-width="200px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.receivablePlanRemindList.qiShu')" prop="period">
         <template #default="scope">
           <el-link :underline="false" type="primary" @click="openDetail(scope.row.id)">
             {{ scope.row.period }}
@@ -51,33 +51,33 @@
       </el-table-column>
       <el-table-column
         align="center"
-        :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl48ef20')"
+        :label="t('crm.ui.backlog.components.receivablePlanRemindList.jiHuaHuiKuanJinEYuan')"
         prop="price"
         width="160"
         :formatter="erpPriceTableColumnFormatter" />
       <el-table-column
         :formatter="dateFormatter2"
         align="center"
-        :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl8bd354')"
+        :label="t('crm.ui.backlog.components.receivablePlanRemindList.jiHuaHuiKuanRiQi')"
         prop="returnTime"
         width="180px" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.receivablePlanRemindList.lblf0abc1')" prop="remindDays" min-width="150" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.receivablePlanRemindList.tiQianJiTianTiXing')" prop="remindDays" min-width="150" />
       <el-table-column
         align="center"
-        :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl4935d2')"
+        :label="t('crm.ui.backlog.components.receivablePlanRemindList.tiXingRiQi')"
         prop="remindTime"
         width="180px"
         :formatter="dateFormatter2" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.receivableAuditList.lbl9ca04c')" prop="returnType" min-width="130px">
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.receivableAuditList.huiKuanFangShi')" prop="returnType" min-width="130px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_RECEIVABLE_RETURN_TYPE" :value="scope.row.returnType" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark" />
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl383f36')" prop="ownerUserName" min-width="120" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.fuZeRen')" prop="ownerUserName" min-width="120" />
       <el-table-column
         align="center"
-        :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl2beb35')"
+        :label="t('crm.ui.backlog.components.receivablePlanRemindList.shiJiHuiKuanJinEYuan')"
         prop="receivable.price"
         width="160">
         <template #default="scope">
@@ -89,13 +89,13 @@
       </el-table-column>
       <el-table-column
         align="center"
-        :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl9412c0')"
+        :label="t('crm.ui.backlog.components.receivablePlanRemindList.shiJiHuiKuanRiQi')"
         prop="receivable.returnTime"
         width="180px"
         :formatter="dateFormatter2" />
       <el-table-column
         align="center"
-        :label="t('crm.ui.backlog.components.receivablePlanRemindList.lbl2beb35')"
+        :label="t('crm.ui.backlog.components.receivablePlanRemindList.shiJiHuiKuanJinEYuan')"
         prop="receivable.price"
         width="160">
         <template #default="scope">
@@ -108,7 +108,7 @@
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        :label="t('crm.ui.backlog.components.clueFollowList.lblea88c9')"
+        :label="t('crm.ui.backlog.components.clueFollowList.gengXinShiJian')"
         prop="updateTime"
         width="180px" />
       <el-table-column
@@ -117,7 +117,7 @@
         :label="t('common.createTime')"
         prop="createTime"
         width="180px" />
-      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.lbld1deae')" prop="creatorName" min-width="100px" />
+      <el-table-column align="center" :label="t('crm.ui.backlog.components.clueFollowList.chuangJianRen')" prop="creatorName" min-width="100px" />
       <el-table-column align="center" fixed="right" :label="t('common.operate')" min-width="180px">
         <template #default="scope">
           <el-button
@@ -127,7 +127,7 @@
             @click="openReceivableForm(scope.row)"
             :disabled="scope.row.receivableId"
           >
-            {{ t('crm.ui.backlog.components.receivablePlanRemindList.lbl0d4daa') }}
+            {{ t('crm.ui.backlog.components.receivablePlanRemindList.chuangJianHuiKuan') }}
           </el-button>
         </template>
       </el-table-column>

@@ -1,5 +1,5 @@
 <template>
-  <Dialog :title="t('crm.ui.business.components.businessListModal.lbl721e7a')" v-model="dialogVisible">
+  <Dialog :title="t('crm.ui.business.components.businessListModal.guanLianShangJi')" v-model="dialogVisible">
     <!-- 搜索工作栏 -->
     <ContentWrap>
       <el-form
@@ -9,10 +9,10 @@
         :inline="true"
         label-width="68px"
       >
-        <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" prop="name">
+        <el-form-item :label="t('crm.ui.backlog.components.contractAuditList.shangJiMingCheng')" prop="name">
           <el-input
             v-model="queryParams.name"
-            :placeholder="t('crm.ui.business.business.lbl412f28')"
+            :placeholder="t('crm.ui.business.business.qingShuRuShangJiMingCheng')"
             clearable
             @keyup.enter="handleQuery"
             class="!w-240px"
@@ -37,7 +37,7 @@
         :stripe="true"
         :show-overflow-tooltip="true" table-layout="auto">
         <el-table-column type="selection" width="55" />
-        <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lbl92481d')" fixed="left" align="center" prop="name">
+        <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.shangJiMingCheng')" fixed="left" align="center" prop="name">
           <template #default="scope">
             <el-link type="primary" :underline="false" @click="openDetail(scope.row.id)">
               {{ scope.row.name }}
@@ -45,13 +45,13 @@
           </template>
         </el-table-column>
         <el-table-column
-          :label="t('crm.ui.business.components.businessList.lbl48ff35')"
+          :label="t('crm.ui.business.components.businessList.shangJiJinE')"
           align="center"
           prop="totalPrice"
           :formatter="erpPriceTableColumnFormatter" />
-        <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.lbld410f4')" align="center" prop="customerName" />
-        <el-table-column :label="t('crm.ui.business.components.businessList.lblacee66')" align="center" prop="statusTypeName" />
-        <el-table-column :label="t('crm.ui.business.businessUpdateStatus.lbl0f9a46')" align="center" prop="statusName" />
+        <el-table-column :label="t('crm.ui.backlog.components.contractAuditList.keHuMingCheng')" align="center" prop="customerName" />
+        <el-table-column :label="t('crm.ui.business.components.businessList.shangJiZu')" align="center" prop="statusTypeName" />
+        <el-table-column :label="t('crm.ui.business.businessUpdateStatus.shangJiJieDuan')" align="center" prop="statusName" />
       </el-table>
       <!-- 分页 -->
       <Pagination

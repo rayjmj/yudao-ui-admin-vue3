@@ -32,7 +32,7 @@
             <span v-if="!formLoading">同意授权</span>
             <span v-else>授 权 中...</span>
           </el-button>
-          <el-button class="w-3/10" @click.prevent="handleAuthorize(false)">{{ t('pageLabels.p03e210a66d') }}</el-button>
+          <el-button class="w-3/10" @click.prevent="handleAuthorize(false)">{{ t('auth.u.juJue') }}</el-button>
         </el-form-item>
       </el-form>
     </div>

@@ -8,7 +8,7 @@
           <template #icon>
             <Icon icon="ph:copy-bold" />
           </template>
-          {{ t('pageLabels.p4edd1d0087') }}
+          {{ t('ai.u.copy') }}
         </el-button>
       </h3>
     </template>
@@ -25,7 +25,7 @@
           <template #icon>
             <Icon icon="material-symbols:stop" />
           </template>
-          {{ t('pageLabels.p82aa9c0a28') }}
+          {{ t('ai.u.stopGeneration') }}
         </el-button>
         <el-input
           id="inputId"
@@ -34,7 +34,7 @@
           autosize
           :input-style="{ boxShadow: 'none' }"
           resize="none"
-          :placeholder="t('pageLabels.p9a2ffee189')"
+          :placeholder="t('ai.u.generatedContent')"
         />
       </div>
     </div>

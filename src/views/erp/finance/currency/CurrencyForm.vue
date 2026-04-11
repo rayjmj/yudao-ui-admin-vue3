@@ -1,19 +1,19 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="500">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('erp.ui.finance.currency.currency.lblf61379')" prop="fromCurrency">
+      <el-form-item :label="t('erp.ui.finance.currency.currency.yuanBiZhong')" prop="fromCurrency">
         <el-input v-model="formData.fromCurrency" :placeholder="t('erp.ui.finance.currency.currency.uSDEURJPY')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.currency.currency.lbl0f1fe5')" prop="toCurrency">
+      <el-form-item :label="t('erp.ui.finance.currency.currency.muBiaoBiZhong')" prop="toCurrency">
         <el-input v-model="formData.toCurrency" :placeholder="t('erp.ui.finance.currency.currency.cNY')" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.currency.currency.lbla4bf2f')" prop="exchangeRate">
+      <el-form-item :label="t('erp.ui.finance.currency.currency.huiL')" prop="exchangeRate">
         <el-input-number v-model="formData.exchangeRate" :min="0" :precision="6" :controls="false" class="!w-full"
-          :placeholder="t('erp.ui.finance.currency.currency.lbla9a1b0')" />
+          :placeholder="t('erp.ui.finance.currency.currency.qingShuRuHuiL')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" prop="effectiveDate">
+      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shengXiaoRiQi')" prop="effectiveDate">
         <el-date-picker v-model="formData.effectiveDate" type="date" value-format="YYYY-MM-DD"
-          :placeholder="t('erp.ui.finance.currency.currency.lbledffd6')" class="!w-full" />
+          :placeholder="t('erp.ui.finance.currency.currency.qingXuanZeShengXiaoRiQi')" class="!w-full" />
       </el-form-item>
     </el-form>
     <template #footer>

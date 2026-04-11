@@ -9,7 +9,7 @@
       :rows="5"
       class="w-100% mt-15px"
       input-style="border-radius: 7px;"
-      :placeholder="t('pageLabels.p379873d738')"
+      :placeholder="t('ai.u.eGWhatShouldAFairyTaleCottageLookLike')"
       show-word-limit
       type="textarea"
     />
@@ -81,8 +81,8 @@
       <el-text tag="b">图片尺寸</el-text>
     </div>
     <el-space wrap class="mt-15px w-full">
-      <el-input v-model="width" class="w-170px" :placeholder="t('pageLabels.p5da942a553')" />
-      <el-input v-model="height" class="w-170px" :placeholder="t('pageLabels.pf3f337642f')" />
+      <el-input v-model="width" class="w-170px" :placeholder="t('ai.u.imageWidth')" />
+      <el-input v-model="height" class="w-170px" :placeholder="t('ai.u.imageHeight')" />
     </el-space>
   </div>
   <div class="mt-30px">

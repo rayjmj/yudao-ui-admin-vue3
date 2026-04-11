@@ -1,32 +1,32 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+      <el-form-item :label="t('crm.ui.business.detail.list.chanPin')" prop="productId">
         <GenericRemoteIdSelect
           v-model="formData.productId"
-          :placeholder="t('crm.ui.marketing.demoStock.demoStock.lbl0d130b')"
+          :placeholder="t('crm.ui.marketing.demoStock.demoStock.shuRuChanPinMingChengSouSuo')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="getProductPage"
           :load-one="getProduct"
           :label-formatter="(p) => `${p.name}（${p.no}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.marketing.demo.list.lbld6617e')" prop="specParams">
+      <el-form-item :label="t('crm.ui.marketing.demo.list.guiGeCanShu')" prop="specParams">
         <el-input type="textarea" v-model="formData.specParams" placeholder="JSON格式，如 {&quot;BC&quot;:8.6,&quot;DIA&quot;:14.2,&quot;Power&quot;:-3.00}" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.business.components.businessProduct.lbl893190')" prop="quantity">
+      <el-form-item :label="t('crm.ui.business.components.businessProduct.shuLiang')" prop="quantity">
         <el-input-number v-model="formData.quantity" :min="0" class="!w-1/1" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.marketing.demoStock.demoStock.lbl735c00')" prop="locationType">
+      <el-form-item :label="t('crm.ui.marketing.demoStock.demoStock.weiZhiLeiXing')" prop="locationType">
         <el-radio-group v-model="formData.locationType">
           <el-radio :value="1">公司</el-radio>
           <el-radio :value="2">已铺到医院</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lblb73412')" prop="customerId" v-if="formData.locationType === 2">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.yiYuan')" prop="customerId" v-if="formData.locationType === 2">
         <GenericRemoteIdSelect
           v-model="formData.customerId"
-          :placeholder="t('crm.ui.marketing.demoStock.demoStock.lbl23dd9d')"
+          :placeholder="t('crm.ui.marketing.demoStock.demoStock.shuRuKeHuMingChengSouSuo')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="getCustomerPage"
           :load-one="getCustomer"

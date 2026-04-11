@@ -8,7 +8,7 @@
         <!-- 左侧标题 -->
         <div class="w-200px flex items-center overflow-hidden">
           <Icon icon="ep:arrow-left" class="cursor-pointer flex-shrink-0" @click="handleBack" />
-          <span class="ml-10px text-16px truncate" ::title="t('pageLabels.pbd73afe29b')">
+          <span class="ml-10px text-16px truncate" ::title="t('ai.u.createWorkflow')">
             {{ formData.name || '创建流程' }}
           </span>
         </div>
@@ -44,7 +44,7 @@
 
         <!-- 右侧按钮 -->
         <div class="w-200px flex items-center justify-end gap-2">
-          <el-button type="primary" @click="handleSave"> {{ t('pageLabels.pa36a1b46d9') }} </el-button>
+          <el-button type="primary" @click="handleSave"> {{ t('ai.u.save') }} </el-button>
         </div>
       </div>
 

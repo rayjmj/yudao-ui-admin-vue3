@@ -1,16 +1,16 @@
 <!-- 执行器选择 -->
 <template>
-  <Dialog :title="t('pageLabels.p18d4412feb')" v-model="dialogVisible" width="1024px">
+  <Dialog :title="t('bpm.u.qingXuanZeJianTingQi')" v-model="dialogVisible" width="1024px">
     <ContentWrap>
       <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-        <el-table-column :label="t('pageLabels.p364bd1bf05')" align="center" prop="name" />
-        <el-table-column :label="t('pageLabels.pe4e46c7235')" align="center" prop="type">
+        <el-table-column :label="t('bpm.pgForm.name')" align="center" prop="name" />
+        <el-table-column :label="t('bpm.pgForm.type')" align="center" prop="type">
           <template #default="scope">
             <dict-tag :type="DICT_TYPE.BPM_PROCESS_LISTENER_TYPE" :value="scope.row.type" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('pageLabels.p550e328062')" align="center" prop="event" />
-        <el-table-column :label="t('pageLabels.p5d6dd20210')" align="center" prop="valueType">
+        <el-table-column :label="t('bpm.u.shiJian')" align="center" prop="event" />
+        <el-table-column :label="t('bpm.u.zhiLeiXing')" align="center" prop="valueType">
           <template #default="scope">
             <dict-tag
               :type="DICT_TYPE.BPM_PROCESS_LISTENER_VALUE_TYPE"
@@ -18,10 +18,10 @@
             />
           </template>
         </el-table-column>
-        <el-table-column :label="t('pageLabels.p321b955840')" align="center" prop="value" />
-        <el-table-column :label="t('pageLabels.pf3ea6d345e')" align="center">
+        <el-table-column :label="t('bpm.u.zhi')" align="center" prop="value" />
+        <el-table-column :label="t('bpm.table.operation')" align="center">
           <template #default="scope">
-            <el-button link type="primary" @click="select(scope.row)"> {{ t('pageLabels.p70b208202c') }} </el-button>
+            <el-button link type="primary" @click="select(scope.row)"> {{ t('bpm.u.xuanZe') }} </el-button>
           </template>
         </el-table-column>
       </el-table>

@@ -35,11 +35,11 @@
             @click.stop="handleModelSort"
           >
             <Icon icon="fa:sort-amount-desc" class="mr-5px" />
-            {{ t('pageLabels.pdc35af8d69') }}
+            {{ t('bpm.u.sort') }}
           </el-button>
           <el-button v-else link type="info" class="mr-20px" @click.stop="openModelForm('create')">
             <Icon icon="fa:plus" class="mr-5px" />
-            {{ t('pageLabels.p0cda8d1c71') }}
+            {{ t('bpm.u.xinJian') }}
           </el-button>
           <el-dropdown
             @command="(command) => handleCategoryCommand(command, categoryInfo)"
@@ -47,7 +47,7 @@
           >
             <el-button link type="info">
               <Icon icon="ep:setting" class="mr-5px" />
-              {{ t('pageLabels.p435c5259e4') }}
+              {{ t('bpm.u.fenLei') }}
             </el-button>
             <template #dropdown>
               <el-dropdown-menu>
@@ -58,8 +58,8 @@
           </el-dropdown>
         </template>
         <template v-else>
-          <el-button @click.stop="handleModelSortCancel"> {{ t('pageLabels.pd54aeadcbe') }} </el-button>
-          <el-button type="primary" @click.stop="handleModelSortSubmit"> {{ t('pageLabels.pec5c240e4a') }} </el-button>
+          <el-button @click.stop="handleModelSortCancel"> {{ t('bpm.common.cancel') }} </el-button>
+          <el-button type="primary" @click.stop="handleModelSortSubmit"> {{ t('bpm.u.baoCunPaiXu') }} </el-button>
         </template>
       </div>
     </div>
@@ -78,7 +78,7 @@
         :cell-style="tableCellStyle"
         :row-style="{ height: '68px' }"
       >
-        <el-table-column :label="t('pageLabels.pf766a7e38c')" prop="name" min-width="150">
+        <el-table-column :label="t('bpm.u.liuChengMing')" prop="name" min-width="150">
           <template #default="{ row }">
             <div class="flex items-center">
               <el-tooltip content="拖动排序" v-if="isModelSorting">
@@ -95,7 +95,7 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column :label="t('pageLabels.p61890b022c')" prop="startUserIds" min-width="150">
+        <el-table-column :label="t('bpm.u.keJianFanWei')" prop="startUserIds" min-width="150">
           <template #default="{ row }">
             <el-text v-if="!row.startUsers?.length && !row.startDepts?.length"> 全部可见 </el-text>
             <el-text v-else-if="row.startUsers.length === 1">
@@ -126,12 +126,12 @@
             </el-text>
           </template>
         </el-table-column>
-        <el-table-column :label="t('pageLabels.p0adccff73b')" prop="type" min-width="120">
+        <el-table-column :label="t('bpm.u.liuChengLeiXing')" prop="type" min-width="120">
           <template #default="{ row }">
             <dict-tag :value="row.type" :type="DICT_TYPE.BPM_MODEL_TYPE" />
           </template>
         </el-table-column>
-        <el-table-column :label="t('pageLabels.p1de85d87d5')" prop="formType" min-width="150">
+        <el-table-column :label="t('bpm.u.biaoDanXinXi')" prop="formType" min-width="150">
           <template #default="scope">
             <el-button
               v-if="scope.row.formType === BpmModelFormType.NORMAL"
@@ -152,7 +152,7 @@
             <label v-else>暂无表单</label>
           </template>
         </el-table-column>
-        <el-table-column :label="t('pageLabels.pecc0644963')" prop="deploymentTime" min-width="250">
+        <el-table-column :label="t('bpm.u.zuiHouFaBu')" prop="deploymentTime" min-width="250">
           <template #default="scope">
             <div class="flex items-center">
               <span v-if="scope.row.processDefinition" class="w-150px">
@@ -172,7 +172,7 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column :label="t('pageLabels.pf3ea6d345e')" width="200" fixed="right">
+        <el-table-column :label="t('bpm.table.operation')" width="200" fixed="right">
           <template #default="scope">
             <el-button
               link
@@ -181,7 +181,7 @@
               v-if="hasPermiUpdate"
               :disabled="!isManagerUser(scope.row)"
             >
-              {{ t('pageLabels.pc9c77517fe') }}
+              {{ t('bpm.u.modify') }}
             </el-button>
             <el-button
               link
@@ -190,7 +190,7 @@
               v-if="hasPermiUpdate"
               :disabled="!isManagerUser(scope.row)"
             >
-              {{ t('pageLabels.p4edd1d0087') }}
+              {{ t('bpm.u.copy') }}
             </el-button>
             <el-button
               link
@@ -200,14 +200,14 @@
               v-if="hasPermiDeploy"
               :disabled="!isManagerUser(scope.row)"
             >
-              {{ t('pageLabels.p94f172d02f') }}
+              {{ t('bpm.u.faBuV2') }}
             </el-button>
             <el-dropdown
               class="!align-middle ml-5px"
               @command="(command) => handleModelCommand(command, scope.row)"
               v-if="hasPermiMore"
             >
-              <el-button type="primary" link>{{ t('pageLabels.p9b0c6c7858') }}</el-button>
+              <el-button type="primary" link>{{ t('bpm.u.gengDuo') }}</el-button>
               <template #dropdown>
                 <el-dropdown-menu>
                   <el-dropdown-item command="handleDefinitionList" v-if="hasPermiPdQuery">
@@ -265,14 +265,14 @@
     </div>
     <template #footer>
       <div class="pr-25px pb-25px">
-        <el-button @click="renameCategoryVisible = false">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
-        <el-button type="primary" @click="handleRenameConfirm">{{ t('pageLabels.p31f9d85693') }}</el-button>
+        <el-button @click="renameCategoryVisible = false">{{ t('bpm.common.cancel') }}</el-button>
+        <el-button type="primary" @click="handleRenameConfirm">{{ t('bpm.common.ok') }}</el-button>
       </div>
     </template>
   </Dialog>
 
   <!-- 弹窗：表单详情 -->
-  <Dialog :title="t('pageLabels.pa69e761cd4')" :fullscreen="true" v-model="formDetailVisible">
+  <Dialog :title="t('bpm.u.biaoDanXiangQing')" :fullscreen="true" v-model="formDetailVisible">
     <form-create :rule="formDetailPreview.rule" :option="formDetailPreview.option" />
   </Dialog>
 </template>

@@ -8,7 +8,7 @@
     <div class="h-100%">
       <el-button class="w-1/1 py-4.5" type="primary" @click="createConversation">
         <Icon icon="ep:plus" class="mr-5px" />
-        {{ t('pageLabels.pb3e55858d9') }}
+        {{ t('ai.u.newChat') }}
       </el-button>
 
       <!-- 左顶部：搜索对话 -->
@@ -16,7 +16,7 @@
         v-model="searchName"
         size="large"
         class="mt-5"
-        :placeholder="t('pageLabels.p7a688c0a76')"
+        :placeholder="t('ai.u.searchHistory')"
         @keyup="searchConversation"
       >
         <template #prefix>
@@ -77,16 +77,16 @@
                 v-show="hoverConversationId === conversation.id"
               >
                 <el-button class="m-0" link @click.stop="handleTop(conversation)">
-                  <el-icon :title="t('pageLabels.p7bcf18641f')" v-if="!conversation.pinned"><Top /></el-icon>
-                  <el-icon :title="t('pageLabels.p7bcf18641f')" v-if="conversation.pinned"><Bottom /></el-icon>
+                  <el-icon :title="t('ai.u.pin')" v-if="!conversation.pinned"><Top /></el-icon>
+                  <el-icon :title="t('ai.u.pin')" v-if="conversation.pinned"><Bottom /></el-icon>
                 </el-button>
                 <el-button class="m-0" link @click.stop="updateConversationTitle(conversation)">
-                  <el-icon :title="t('pageLabels.pa7f814c0a4')">
+                  <el-icon :title="t('ai.table.edit')">
                     <Icon icon="ep:edit" />
                   </el-icon>
                 </el-button>
                 <el-button class="m-0" link @click.stop="deleteChatConversation(conversation)">
-                  <el-icon :title="t('pageLabels.p3559dc2da3')">
+                  <el-icon :title="t('ai.u.deleteConversation')">
                     <Icon icon="ep:delete" />
                   </el-icon>
                 </el-button>
@@ -127,7 +127,7 @@
     </div>
 
     <!-- 角色仓库抽屉 -->
-    <el-drawer v-model="roleRepositoryOpen" :title="t('pageLabels.pd92b5239e5')" size="754px">
+    <el-drawer v-model="roleRepositoryOpen" :title="t('ai.u.roleRepository')" size="754px">
       <RoleRepository />
     </el-drawer>
   </el-aside>

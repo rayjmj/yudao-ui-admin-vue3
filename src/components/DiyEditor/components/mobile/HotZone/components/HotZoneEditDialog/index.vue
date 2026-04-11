@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="t('pageLabels.p51c58b7857')" width="780" @close="handleClose">
+  <Dialog v-model="dialogVisible" :title="t('mall.u.sheZhiReQu')" width="780" @close="handleClose">
     <div ref="container" class="relative h-full w-750px">
       <el-image :src="imgUrl" class="pointer-events-none h-full w-750px select-none" />
       <div
@@ -31,11 +31,11 @@
     <template #footer>
       <el-button @click="handleAdd" type="primary" plain>
         <Icon icon="ep:plus" class="mr-5px" />
-        {{ t('pageLabels.p0468bbaa11') }}
+        {{ t('mall.u.tianJiaReQu') }}
       </el-button>
       <el-button @click="handleSubmit" type="primary" plain>
         <Icon icon="ep:check" class="mr-5px" />
-        {{ t('pageLabels.pf526c89937') }}
+        {{ t('mall.u.queDing') }}
       </el-button>
     </template>
   </Dialog>

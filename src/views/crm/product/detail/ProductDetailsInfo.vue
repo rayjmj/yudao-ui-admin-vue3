@@ -6,17 +6,17 @@
           <span class="text-base font-bold">基本信息</span>
         </template>
         <el-descriptions :column="4">
-          <el-descriptions-item :label="t('crm.ui.business.components.businessProduct.lblac7995')">{{ product.name }}</el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.product.product.lblf986bd')">{{ product.no }}</el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.product.product.lbl2d28a1')">
+          <el-descriptions-item :label="t('crm.ui.business.components.businessProduct.chanPinMingCheng')">{{ product.name }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.product.product.chanPinBianMa')">{{ product.no }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.product.product.jiaGe')">
             {{ erpPriceInputFormatter(product.price) }} 元
           </el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.product.product.lbl7006cd')">{{ product.description }}</el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.product.product.lblf01571')">{{ product.categoryName }}</el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.product.detail.productDetailsInfo.lbl6ad32e')">
+          <el-descriptions-item :label="t('crm.ui.product.product.chanPinMiaoShu')">{{ product.description }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.product.product.chanPinLeiXing')">{{ product.categoryName }}</el-descriptions-item>
+          <el-descriptions-item :label="t('crm.ui.product.detail.productDetailsInfo.shiFouShangXiaJia')">
             <dict-tag :type="DICT_TYPE.CRM_PRODUCT_STATUS" :value="product.status" />
           </el-descriptions-item>
-          <el-descriptions-item :label="t('crm.ui.business.components.businessProduct.lblc8c712')">
+          <el-descriptions-item :label="t('crm.ui.business.components.businessProduct.danWei')">
             <dict-tag :type="DICT_TYPE.CRM_PRODUCT_UNIT" :value="product.unit" />
           </el-descriptions-item>
         </el-descriptions>

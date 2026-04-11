@@ -1,19 +1,19 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="650px">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('crm.ui.incentive.commissionRule.commissionRule.lblbcb105')" prop="name">
-        <el-input v-model="formData.name" :placeholder="t('crm.ui.incentive.commissionRule.commissionRule.lblc40dc4')" />
+      <el-form-item :label="t('crm.ui.incentive.commissionRule.commissionRule.guiZeMingCheng')" prop="name">
+        <el-input v-model="formData.name" :placeholder="t('crm.ui.incentive.commissionRule.commissionRule.qingShuRuGuiZeMingCheng')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commissionRule.commissionRule.lbl2b9e84')" prop="baseType">
+      <el-form-item :label="t('crm.ui.incentive.commissionRule.commissionRule.jiShuLeiXing')" prop="baseType">
         <el-radio-group v-model="formData.baseType">
           <el-radio :value="1">按回款</el-radio>
           <el-radio :value="2">按出货</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lblf8ef29')" prop="effectiveDate">
+      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shengXiaoRiQi')" prop="effectiveDate">
         <el-date-picker v-model="formData.effectiveDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('common.selectText')" class="!w-full" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.lbla4dfd8')" prop="expiryDate">
+      <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shiXiaoRiQi')" prop="expiryDate">
         <el-date-picker v-model="formData.expiryDate" type="date" value-format="YYYY-MM-DD" :placeholder="t('common.selectText')" class="!w-full" />
       </el-form-item>
       <el-form-item :label="t('common.status')" prop="status">
@@ -22,7 +22,7 @@
           <el-radio :value="1">禁用</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commissionRule.commissionRule.lbl77d844')" prop="ladderRules">
+      <el-form-item :label="t('crm.ui.incentive.commissionRule.commissionRule.jieTiGuiZe')" prop="ladderRules">
         <el-input v-model="formData.ladderRules" type="textarea" :rows="5" placeholder='[{"min":0,"max":100000,"rate":0.03},{"min":100000,"max":500000,"rate":0.05}]' />
       </el-form-item>
     </el-form>

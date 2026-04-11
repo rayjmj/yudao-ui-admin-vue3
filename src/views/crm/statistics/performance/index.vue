@@ -9,7 +9,7 @@
       :inline="true"
       label-width="68px"
     >
-      <el-form-item :label="t('crm.ui.statistics.performance.list.lbl5326e0')" prop="orderDate">
+      <el-form-item :label="t('crm.ui.statistics.performance.list.xuanZeNianFen')" prop="orderDate">
         <el-date-picker
           v-model="queryParams.times[0]"
           class="!w-240px"
@@ -18,7 +18,7 @@
           :default-time="[new Date().getFullYear()]"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.statistics.customer.list.lbl5484f4')" prop="deptId">
+      <el-form-item :label="t('crm.ui.statistics.customer.list.guiShuBuMen')" prop="deptId">
         <el-tree-select
           v-model="queryParams.deptId"
           class="!w-240px"
@@ -26,16 +26,16 @@
           :props="defaultProps"
           check-strictly
           node-key="id"
-          :placeholder="t('crm.ui.business.status.businessStatus.lblefba14')"
+          :placeholder="t('crm.ui.business.status.businessStatus.qingXuanZeGuiShuBuMen')"
           @change="queryParams.userId = undefined"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.incentive.commission.list.lblf85de5')" prop="userId">
+      <el-form-item :label="t('crm.ui.incentive.commission.list.yuanGong')" prop="userId">
         <GenericRemoteIdSelect
           v-model="queryParams.userId"
           :key="String(queryParams.deptId ?? '')"
           class="!w-240px"
-          :placeholder="t('crm.ui.incentive.commission.list.lblf85de5')"
+          :placeholder="t('crm.ui.incentive.commission.list.yuanGong')"
           :build-params="(kw) => ({ keyword: kw || undefined, deptId: queryParams.deptId })"
           :load-page="UserApi.getUserPage"
           :load-one="UserApi.getUser"
@@ -53,15 +53,15 @@
   <el-col>
     <el-tabs v-model="activeTab">
       <!-- 员工合同统计 -->
-      <el-tab-pane :label="t('crm.ui.statistics.performance.list.lblfc3a91')" name="ContractCountPerformance" lazy>
+      <el-tab-pane :label="t('crm.ui.statistics.performance.list.yuanGongHeTongShuLiangTongJi')" name="ContractCountPerformance" lazy>
         <ContractCountPerformance :query-params="queryParams" ref="ContractCountPerformanceRef" />
       </el-tab-pane>
       <!-- 员工合同金额统计 -->
-      <el-tab-pane :label="t('crm.ui.statistics.performance.list.lbl6693a7')" name="ContractPricePerformance" lazy>
+      <el-tab-pane :label="t('crm.ui.statistics.performance.list.yuanGongHeTongJinETongJi')" name="ContractPricePerformance" lazy>
         <ContractPricePerformance :query-params="queryParams" ref="ContractPricePerformanceRef" />
       </el-tab-pane>
       <!-- 员工回款金额统计 -->
-      <el-tab-pane :label="t('crm.ui.statistics.performance.list.lbl7094b4')" name="ReceivablePricePerformance" lazy>
+      <el-tab-pane :label="t('crm.ui.statistics.performance.list.yuanGongHuiKuanJinETongJi')" name="ReceivablePricePerformance" lazy>
         <ReceivablePricePerformance
           :query-params="queryParams"
           ref="ReceivablePricePerformanceRef"

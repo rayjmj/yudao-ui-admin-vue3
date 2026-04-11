@@ -25,7 +25,7 @@
     </template>
     <div>
       <el-form ref="formRef" :model="configForm" label-position="top" :rules="formRules">
-        <el-form-item :label="t('pageLabels.p432e2a6f9d')" prop="delayType">
+        <el-form-item :label="t('bpm.u.yanChiShiJian')" prop="delayType">
           <el-radio-group v-model="configForm.delayType">
             <el-radio-button
               v-for="item in DELAY_TYPE"
@@ -60,7 +60,7 @@
             class="mr-2"
             v-model="configForm.dateTime"
             type="datetime"
-            :placeholder="t('pageLabels.pdd34273f5d')"
+            :placeholder="t('bpm.u.qingXuanZeRiQiHeShiJian')"
             value-format="YYYY-MM-DDTHH:mm:ss"
           />
           <el-text>后进入下一节点</el-text>
@@ -70,8 +70,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
-        <el-button @click="closeDrawer">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('bpm.common.ok') }}</el-button>
+        <el-button @click="closeDrawer">{{ t('bpm.common.cancel') }}</el-button>
       </div>
     </template>
   </el-drawer>

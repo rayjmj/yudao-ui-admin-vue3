@@ -24,10 +24,10 @@
       </div>
     </template>
     <el-tabs type="border-card" v-model="activeTabName">
-      <el-tab-pane :label="t('pageLabels.pdb9f866c44')" name="user">
+      <el-tab-pane :label="t('bpm.u.chaoSongRen')" name="user">
         <div>
           <el-form ref="formRef" :model="configForm" label-position="top" :rules="formRules">
-            <el-form-item :label="t('pageLabels.p3bed7ee1c6')" prop="candidateStrategy">
+            <el-form-item :label="t('bpm.u.chaoSongRenSheZhi')" prop="candidateStrategy">
               <el-radio-group
                 v-model="configForm.candidateStrategy"
                 @change="changeCandidateStrategy"
@@ -45,7 +45,7 @@
 
             <el-form-item
               v-if="configForm.candidateStrategy == CandidateStrategy.ROLE"
-              :label="t('pageLabels.pf0b09386c7')"
+              :label="t('bpm.u.zhiDingJueSe')"
               prop="roleIds"
             >
               <el-select v-model="configForm.roleIds" clearable multiple style="width: 100%">
@@ -63,7 +63,7 @@
                 configForm.candidateStrategy == CandidateStrategy.DEPT_LEADER ||
                 configForm.candidateStrategy == CandidateStrategy.MULTI_LEVEL_DEPT_LEADER
               "
-              :label="t('pageLabels.pf14ac805e8')"
+              :label="t('bpm.u.zhiDingBuMen')"
               prop="deptIds"
               span="24"
             >
@@ -72,7 +72,7 @@
                 v-model="configForm.deptIds"
                 :data="deptTreeOptions"
                 :props="defaultProps"
-                :empty-text="t('pageLabels.p29a4e57bef')"
+                :empty-text="t('bpm.u.jiaZaiZhongQingShaoHouV2')"
                 multiple
                 node-key="id"
                 style="width: 100%"
@@ -81,7 +81,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy == CandidateStrategy.POST"
-              :label="t('pageLabels.p5e4b64cd92')"
+              :label="t('bpm.u.zhiDingGangWei')"
               prop="postIds"
               span="24"
             >
@@ -96,7 +96,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy == CandidateStrategy.USER"
-              :label="t('pageLabels.p100f9964a1')"
+              :label="t('bpm.u.zhiDingYongHu')"
               prop="userIds"
               span="24"
             >
@@ -111,7 +111,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.USER_GROUP"
-              :label="t('pageLabels.p1ac78c1103')"
+              :label="t('bpm.u.zhiDingYongHuZu')"
               prop="userGroups"
             >
               <el-select v-model="configForm.userGroups" clearable multiple style="width: 100%">
@@ -125,7 +125,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.FORM_USER"
-              :label="t('pageLabels.p805bd925ee')"
+              :label="t('bpm.u.biaoDanNeiYongHuZiDuan')"
               prop="formUser"
             >
               <el-select v-model="configForm.formUser" clearable style="width: 100%">
@@ -140,7 +140,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.FORM_DEPT_LEADER"
-              :label="t('pageLabels.p591a69a9e0')"
+              :label="t('bpm.u.biaoDanNeiBuMenZiDuan')"
               prop="formDept"
             >
               <el-select v-model="configForm.formDept" clearable style="width: 100%">
@@ -176,7 +176,7 @@
             </el-form-item>
             <el-form-item
               v-if="configForm.candidateStrategy === CandidateStrategy.EXPRESSION"
-              :label="t('pageLabels.pb86130cee1')"
+              :label="t('bpm.u.liuChengBiaoDaShi')"
               prop="expression"
             >
               <el-input
@@ -189,7 +189,7 @@
           </el-form>
         </div>
       </el-tab-pane>
-      <el-tab-pane :label="t('pageLabels.p4535cb0d3e')" name="fields" v-if="formType === 10">
+      <el-tab-pane :label="t('bpm.u.biaoDanZiDuanQuanXian')" name="fields" v-if="formType === 10">
         <div class="field-setting-pane">
           <div class="field-setting-desc">字段权限</div>
           <div class="field-permit-title">
@@ -246,8 +246,8 @@
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
-        <el-button @click="closeDrawer">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('bpm.common.ok') }}</el-button>
+        <el-button @click="closeDrawer">{{ t('bpm.common.cancel') }}</el-button>
       </div>
     </template>
   </el-drawer>

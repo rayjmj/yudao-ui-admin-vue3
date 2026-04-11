@@ -38,7 +38,7 @@
                 />
               </el-select>
               <el-button class="mla" type="danger" link @click="deleteRouterGroup(index)">
-                {{ t('pageLabels.p3755f56f2f') }}
+                {{ t('bpm.table.delete') }}
               </el-button>
             </div>
           </template>
@@ -50,14 +50,14 @@
       </el-form>
 
       <el-button class="w-1/1" type="primary" :icon="Plus" @click="addRouterGroup">
-        {{ t('pageLabels.p400854e10d') }}
+        {{ t('bpm.u.xinZengLuYouFenZhi') }}
       </el-button>
     </div>
     <template #footer>
       <el-divider />
       <div>
-        <el-button type="primary" @click="saveConfig">{{ t('pageLabels.p31f9d85693') }}</el-button>
-        <el-button @click="closeDrawer">{{ t('pageLabels.pd54aeadcbe') }}</el-button>
+        <el-button type="primary" @click="saveConfig">{{ t('bpm.common.ok') }}</el-button>
+        <el-button @click="closeDrawer">{{ t('bpm.common.cancel') }}</el-button>
       </div>
     </template>
   </el-drawer>

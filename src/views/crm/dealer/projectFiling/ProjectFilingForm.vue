@@ -1,44 +1,44 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
-      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.lbl6a62cc')" prop="dealerId">
+      <el-form-item :label="t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')" prop="dealerId">
         <GenericRemoteIdSelect
           v-model="formData.dealerId"
-          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.lbl99b926')"
+          :placeholder="t('crm.ui.compliance.dealerQualification.dealerQualification.qingXuanZeJingXiaoShang')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="DealerApi.getDealerPage"
           :load-one="DealerApi.getDealer"
           :label-formatter="(d) => `${d.name}（${d.dealerNo}）`"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.dealer.projectFiling.projectFiling.lbldaa982')" prop="customerId">
+      <el-form-item :label="t('crm.ui.dealer.projectFiling.projectFiling.muBiaoYiYuan')" prop="customerId">
         <GenericRemoteIdSelect
           v-model="formData.customerId"
-          :placeholder="t('crm.ui.dealer.projectFiling.projectFiling.lblbc5c21')"
+          :placeholder="t('crm.ui.dealer.projectFiling.projectFiling.qingXuanZeMuBiaoYiYuan')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="getCustomerPage"
           :load-one="getCustomer"
           :label-formatter="(c) => c.name"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.business.detail.list.lbl8552a9')" prop="productId">
+      <el-form-item :label="t('crm.ui.business.detail.list.chanPin')" prop="productId">
         <GenericRemoteIdSelect
           v-model="formData.productId"
-          :placeholder="t('crm.ui.business.components.businessProduct.lbld3d1d4')"
+          :placeholder="t('crm.ui.business.components.businessProduct.qingXuanZeChanPin')"
           :build-params="(kw) => ({ name: kw || undefined })"
           :load-page="ProductApi.getProductPage"
           :load-one="ProductApi.getProduct"
           :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
         />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.dealer.projectFiling.projectFiling.lbl2efda1')" prop="filingNo">
-        <el-input v-model="formData.filingNo" :placeholder="t('crm.ui.dealer.projectFiling.projectFiling.lblc6f444')" />
+      <el-form-item :label="t('crm.ui.dealer.projectFiling.projectFiling.baoBeiBianHao')" prop="filingNo">
+        <el-input v-model="formData.filingNo" :placeholder="t('crm.ui.dealer.projectFiling.projectFiling.qingShuRuBaoBeiBianHao')" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.dealer.projectFiling.projectFiling.lbl58358e')" prop="protectEndDate">
+      <el-form-item :label="t('crm.ui.dealer.projectFiling.projectFiling.baoHuQiJieZhi')" prop="protectEndDate">
         <el-date-picker v-model="formData.protectEndDate" type="date" value-format="YYYY-MM-DD" class="!w-1/1" />
       </el-form-item>
-      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" prop="remark">
-        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.lbl09d957')" />
+      <el-form-item :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" prop="remark">
+        <el-input type="textarea" v-model="formData.remark" :placeholder="t('crm.ui.business.business.qingShuRuBeiZhu')" />
       </el-form-item>
     </el-form>
     <template #footer>

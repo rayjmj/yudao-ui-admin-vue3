@@ -1,20 +1,20 @@
 <template>
   <ContentWrap>
     <el-form class="-mb-15px" :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
-      <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName">
-        <el-input v-model="queryParams.accountName" :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl94bc83')" clearable @keyup.enter="handleQuery" class="!w-240px" />
+      <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.keMuMingCheng')" prop="accountName">
+        <el-input v-model="queryParams.accountName" :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.qingShuRuKeMuMingCheng')" clearable @keyup.enter="handleQuery" class="!w-240px" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" prop="accountCode">
-        <el-input v-model="queryParams.accountCode" :placeholder="t('erp.ui.finance.chartofaccount.list.lbl9e6045')" clearable @keyup.enter="handleQuery" class="!w-240px" />
+      <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.keMuBianMa')" prop="accountCode">
+        <el-input v-model="queryParams.accountCode" :placeholder="t('erp.ui.finance.chartofaccount.list.qingShuRuKeMuBianMa')" clearable @keyup.enter="handleQuery" class="!w-240px" />
       </el-form-item>
-      <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl1cb23c')" prop="rootType">
-        <el-select v-model="queryParams.rootType" :placeholder="t('crm.ui.incentive.salesTarget.salesTarget.lblc8f994')" clearable class="!w-150px">
-          <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbld96fb2')" :value="1" />
-          <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl24d6df')" :value="2" />
-          <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl427e5c')" :value="3" />
-          <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc786f5')" :value="4" />
-          <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblb098e2')" :value="5" />
-          <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lble75ab1')" :value="6" />
+      <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.genLeiXing')" prop="rootType">
+        <el-select v-model="queryParams.rootType" :placeholder="t('crm.ui.incentive.salesTarget.salesTarget.quanBu')" clearable class="!w-150px">
+          <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.ziChan')" :value="1" />
+          <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.fuZhai')" :value="2" />
+          <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.gongTong')" :value="3" />
+          <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.quanYi')" :value="4" />
+          <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.chengBen')" :value="5" />
+          <el-option :label="t('erp.ui.finance.chartofaccount.chartOfAccount.sunYi')" :value="6" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -24,7 +24,7 @@
           <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
         </el-button>
         <el-button type="danger" plain @click="toggleExpandAll">
-          <Icon icon="ep:sort" class="mr-5px" /> {{ t('erp.ui.finance.chartofaccount.list.lbl4d86fa') }}
+          <Icon icon="ep:sort" class="mr-5px" /> {{ t('erp.ui.finance.chartofaccount.list.zhanKaiZheDie') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -33,9 +33,9 @@
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true"
       row-key="id" :default-expand-all="isExpandAll" v-if="refreshTable" table-layout="auto">
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lblc6b476')" prop="accountCode" min-width="160" />
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl56c6f5')" prop="accountName" min-width="180" />
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbl1cb23c')" align="center" prop="rootType" min-width="90">
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.keMuBianMa')" prop="accountCode" min-width="160" />
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.keMuMingCheng')" prop="accountName" min-width="180" />
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.genLeiXing')" align="center" prop="rootType" min-width="90">
         <template #default="scope">
           <el-tag v-if="scope.row.rootType === 1">资产</el-tag>
           <el-tag v-else-if="scope.row.rootType === 2" type="warning">负债</el-tag>
@@ -45,29 +45,29 @@
           <el-tag v-else-if="scope.row.rootType === 6" type="info">损益</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.lbla435f1')" align="center" prop="balanceDirection" min-width="90">
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.yuEFangXiang')" align="center" prop="balanceDirection" min-width="90">
         <template #default="scope">
           {{ scope.row.balanceDirection === 1 ? '借' : '贷' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.chartofaccount.list.lbl98c70a')" align="center" prop="isGroup" min-width="80">
+      <el-table-column :label="t('erp.ui.finance.chartofaccount.list.keMuZu')" align="center" prop="isGroup" min-width="80">
         <template #default="scope">
           <el-tag :type="scope.row.isGroup ? 'warning' : 'success'" size="small">
             {{ scope.row.isGroup ? '是' : '否' }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="t('erp.ui.finance.account.account.lblaf8d69')" align="center" prop="sort" min-width="80" />
+      <el-table-column :label="t('erp.ui.finance.account.account.paiXu')" align="center" prop="sort" min-width="80" />
       <el-table-column :label="t('common.status')" align="center" prop="status" min-width="80">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.lbl1480e3')" align="center" prop="remark" min-width="120" />
+      <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" align="center" prop="remark" min-width="120" />
       <el-table-column :label="t('common.operate')" align="center" min-width="200">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('create', undefined, scope.row.id)"
-            v-hasPermi="['erp:chart-of-account:create']">{{ t('erp.ui.finance.chartofaccount.list.lblc12194') }}</el-button>
+            v-hasPermi="['erp:chart-of-account:create']">{{ t('erp.ui.finance.chartofaccount.list.tianJiaZiKeMu') }}</el-button>
           <el-button link type="primary" @click="openForm('update', scope.row.id)"
             v-hasPermi="['erp:chart-of-account:update']">{{ t('common.edit') }}</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row.id)"

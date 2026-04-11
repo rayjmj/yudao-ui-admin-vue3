@@ -5,8 +5,8 @@
     <el-row>
       <el-col :span="24">
         <el-button-group class="mb-10px">
-          <el-button type="primary" @click="handleActive(true)">{{ t('crm.ui.statistics.funnel.components.funnelBusiness.lbl9ee5f7') }}</el-button>
-          <el-button type="primary" @click="handleActive(false)">{{ t('crm.ui.statistics.funnel.components.funnelBusiness.lbld7c6e0') }}</el-button>
+          <el-button type="primary" @click="handleActive(true)">{{ t('crm.ui.statistics.funnel.components.funnelBusiness.keHuShiJiao') }}</el-button>
+          <el-button type="primary" @click="handleActive(false)">{{ t('crm.ui.statistics.funnel.components.funnelBusiness.dongTaiShiJiao') }}</el-button>
         </el-button-group>
         <el-skeleton :loading="loading" animated>
           <Echart :height="500" :options="echartsOption" />
@@ -18,14 +18,14 @@
   <!-- 统计列表 -->
   <el-card class="mt-16px" shadow="never">
     <el-table v-loading="loading" :data="list" table-layout="auto">
-      <el-table-column align="center" :label="t('crm.ui.business.components.businessProduct.lblc92cbd')" type="index" min-width="80" />
-      <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.lbl9faad0')" prop="endStatus" min-width="200">
+      <el-table-column align="center" :label="t('crm.ui.business.components.businessProduct.xuHao')" type="index" min-width="80" />
+      <el-table-column align="center" :label="t('crm.ui.business.status.businessStatus.jieDuan')" prop="endStatus" min-width="200">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.CRM_BUSINESS_END_STATUS_TYPE" :value="scope.row.endStatus" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('crm.ui.statistics.funnel.components.funnelBusiness.lbl649feb')" min-width="200" prop="businessCount" />
-      <el-table-column align="center" :label="t('crm.ui.statistics.funnel.components.funnelBusiness.lbl3ea759')" min-width="200" prop="totalPrice" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.funnel.components.funnelBusiness.shangJiShu')" min-width="200" prop="businessCount" />
+      <el-table-column align="center" :label="t('crm.ui.statistics.funnel.components.funnelBusiness.shangJiZongJinEYuan')" min-width="200" prop="totalPrice" />
     </el-table>
   </el-card>
 </template>

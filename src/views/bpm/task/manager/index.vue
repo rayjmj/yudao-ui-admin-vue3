@@ -8,22 +8,22 @@
       class="-mb-15px"
       label-width="68px"
     >
-      <el-form-item :label="t('pageLabels.p2e30469899')" prop="name">
+      <el-form-item :label="t('bpm.u.renWuMingCheng')" prop="name">
         <el-input
           v-model="queryParams.name"
           class="!w-240px"
           clearable
-          :placeholder="t('pageLabels.p5169b9ecce')"
+          :placeholder="t('bpm.u.qingShuRuRenWuMingCheng')"
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p84e3802f60')" prop="createTime">
+      <el-form-item :label="t('bpm.table.createTime')" prop="createTime">
         <el-date-picker
           v-model="queryParams.createTime"
           :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
           class="!w-240px"
-          end-:placeholder="t('pageLabels.pf4b9b2b5de')"
-          start-:placeholder="t('pageLabels.p1f29196891')"
+          end-:placeholder="t('bpm.common.endDatePlaceholder')"
+          start-:placeholder="t('bpm.common.startDatePlaceholder')"
           type="daterange"
           value-format="YYYY-MM-DD HH:mm:ss"
         />
@@ -31,11 +31,11 @@
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
-          {{ t('pageLabels.pf04090805c') }}
+          {{ t('bpm.common.search') }}
         </el-button>
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
-          {{ t('pageLabels.p3d81345303') }}
+          {{ t('bpm.common.reset') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -44,57 +44,57 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list">
-      <el-table-column align="center" :label="t('pageLabels.p09d316b965')" prop="processInstance.name" width="180" />
+      <el-table-column align="center" :label="t('bpm.u.liuCheng')" prop="processInstance.name" width="180" />
       <el-table-column
         align="center"
-        :label="t('pageLabels.p89d282d2fa')"
+        :label="t('bpm.u.faQiRen')"
         prop="processInstance.startUser.nickname"
         width="100"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        :label="t('pageLabels.p44042ce0bc')"
+        :label="t('bpm.u.faQiShiJian')"
         prop="createTime"
         width="180"
       />
-      <el-table-column align="center" :label="t('pageLabels.pe94d425276')" prop="name" width="180" />
+      <el-table-column align="center" :label="t('bpm.u.dangQianRenWu')" prop="name" width="180" />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        :label="t('pageLabels.p5c82fdcd1c')"
+        :label="t('bpm.u.renWuKaiShiShiJian')"
         prop="createTime"
         width="180"
       />
       <el-table-column
         :formatter="dateFormatter"
         align="center"
-        :label="t('pageLabels.p1dd1dfcdb1')"
+        :label="t('bpm.u.renWuJieShuShiJian')"
         prop="endTime"
         width="180"
       />
-      <el-table-column align="center" :label="t('pageLabels.p9b446de324')" prop="assigneeUser.nickname" width="100" />
-      <el-table-column align="center" :label="t('pageLabels.p9362372551')" prop="status" width="120">
+      <el-table-column align="center" :label="t('bpm.u.shenPiRen')" prop="assigneeUser.nickname" width="100" />
+      <el-table-column align="center" :label="t('bpm.u.shenPiZhuangTai')" prop="status" width="120">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.BPM_TASK_STATUS" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column align="center" :label="t('pageLabels.pd7a83bfde0')" prop="reason" min-width="180" />
-      <el-table-column align="center" :label="t('pageLabels.pa9704e1997')" prop="durationInMillis" width="160">
+      <el-table-column align="center" :label="t('bpm.u.shenPiJianYi')" prop="reason" min-width="180" />
+      <el-table-column align="center" :label="t('bpm.pgForm.duration')" prop="durationInMillis" width="160">
         <template #default="scope">
           {{ formatPast2(scope.row.durationInMillis) }}
         </template>
       </el-table-column>
       <el-table-column
         align="center"
-        :label="t('pageLabels.pa11dfb553c')"
+        :label="t('bpm.u.liuChengBianHao')"
         prop="processInstanceId"
         :show-overflow-tooltip="true"
       />
-      <el-table-column align="center" :label="t('pageLabels.p017af56cd5')" prop="id" :show-overflow-tooltip="true" />
-      <el-table-column align="center" :label="t('pageLabels.pf3ea6d345e')" fixed="right" width="80">
+      <el-table-column align="center" :label="t('bpm.u.taskNo')" prop="id" :show-overflow-tooltip="true" />
+      <el-table-column align="center" :label="t('bpm.table.operation')" fixed="right" width="80">
         <template #default="scope">
-          <el-button link type="primary" @click="handleAudit(scope.row)">{{ t('pageLabels.pbe78b20585') }}</el-button>
+          <el-button link type="primary" @click="handleAudit(scope.row)">{{ t('bpm.u.liShi') }}</el-button>
         </template>
       </el-table-column>
     </el-table>

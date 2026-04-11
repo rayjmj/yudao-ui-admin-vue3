@@ -3,7 +3,7 @@
     v-model="dialogVisible"
     align-center
     class="app-infra-codegen-preview-container"
-    :title="t('pageLabels.p41e1026b60')"
+    :title="t('infra.u.daiMaYuLan')"
     width="80%"
   >
     <div class="flex">

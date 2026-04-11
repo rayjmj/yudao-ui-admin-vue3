@@ -8,7 +8,7 @@
           <template #icon>
             <Icon icon="ph:copy-bold" />
           </template>
-          {{ t('pageLabels.p8fcf8a3987') }}
+          {{ t('ai.u.downloadImage') }}
         </el-button>
       </h3>
     </template>

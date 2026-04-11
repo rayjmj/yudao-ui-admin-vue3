@@ -215,7 +215,7 @@
             v-hasPermi="['erp:finance-payment:update-status']"
             v-if="scope.row.status === 10"
           >
-            {{ t('erp.ui.finance.budget.list.lbl0cb75d') }}
+            {{ t('erp.ui.finance.budget.list.shenPi') }}
           </el-button>
           <el-button
             link
@@ -224,7 +224,7 @@
             v-hasPermi="['erp:finance-payment:update-status']"
             v-else
           >
-            {{ t('erp.ui.finance.payment.list.lbl19f789') }}
+            {{ t('erp.ui.finance.payment.list.fanShenPi') }}
           </el-button>
           <el-button
             link

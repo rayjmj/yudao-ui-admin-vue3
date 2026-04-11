@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="dialogVisible" :title="t('pageLabels.p0b5d7ed54b')">
+  <Dialog v-model="dialogVisible" :title="t('system.u.test')">
     <el-form
       ref="formRef"
       v-loading="formLoading"
@@ -7,27 +7,27 @@
       :rules="formRules"
       label-width="140px"
     >
-      <el-form-item :label="t('pageLabels.pdc3624631e')" prop="content">
+      <el-form-item :label="t('system.pgForm.templateContent')" prop="content">
         <Editor :model-value="formData.content" height="150px" readonly />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p66104df47f')" prop="toMails">
+      <el-form-item :label="t('system.u.shouJianYouXiang')" prop="toMails">
         <el-input-tag
           v-model="formData.toMails"
-          :placeholder="t('pageLabels.p3e344e32d0')"
+          :placeholder="t('system.u.qingShuRuShouJianYouXiangDuoGeYouXiangYongHuiCheFenGe')"
           class="!w-full"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.pc8bc4afa0c')" prop="ccMails">
+      <el-form-item :label="t('system.u.chaoSongYouXiang')" prop="ccMails">
         <el-input-tag
           v-model="formData.ccMails"
-          :placeholder="t('pageLabels.p1182eb23d0')"
+          :placeholder="t('system.u.qingShuRuChaoSongYouXiangDuoGeYouXiangYongHuiCheFenGe')"
           class="!w-full"
         />
       </el-form-item>
-      <el-form-item :label="t('pageLabels.p987503b6a5')" prop="bccMails">
+      <el-form-item :label="t('system.u.miSongYouXiang')" prop="bccMails">
         <el-input-tag
           v-model="formData.bccMails"
-          :placeholder="t('pageLabels.p3174acf595')"
+          :placeholder="t('system.u.qingShuRuMiSongYouXiangDuoGeYouXiangYongHuiCheFenGe')"
           class="!w-full"
         />
       </el-form-item>
@@ -39,7 +39,7 @@
       >
         <el-input
           v-model="formData.templateParams[param]"
-          ::placeholder="t('pageLabels.p816ec7fb5e')"
+          ::placeholder="t('system.u.qingShuRuParamCanShu')"
         />
       </el-form-item>
     </el-form>

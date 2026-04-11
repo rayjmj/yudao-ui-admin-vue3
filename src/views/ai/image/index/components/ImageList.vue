@@ -6,7 +6,7 @@
   >
     <template #header>
       绘画任务
-      <el-button @click="handleViewPublic">{{ t('pageLabels.p0cb93d1971') }}</el-button>
+      <el-button @click="handleViewPublic">{{ t('ai.u.gallery') }}</el-button>
     </template>
     <!-- 图片列表 -->
     <div
