@@ -72,20 +72,9 @@ export default defineComponent({
       }
     )
 
-    const showTitle = ref(true)
-
-    watch(
-      () => collapse.value,
-      (collapse: boolean) => {
-        if (!collapse) {
-          setTimeout(() => {
-            showTitle.value = !collapse
-          }, 200)
-        } else {
-          showTitle.value = !collapse
-        }
-      }
-    )
+    // 必须与 collapse 严格同步：曾用 setTimeout 延迟显示标题，若在200ms 内再次折叠，过时回调仍会把标题打开，
+    // 窄栏里文字+图标挤作一团，表现为一闪正常后图标「消失」。
+    const showTitle = computed(() => !unref(collapse))
 
     // 是否显示菜单
     const showMenu = ref(unref(fixedMenu) ? true : false)
@@ -136,10 +125,8 @@ export default defineComponent({
     // 设置高亮
     const isActive = (currentPath: string) => {
       const { path } = unref(currentRoute)
-      if (tabPathMap[currentPath].includes(path)) {
-        return true
-      }
-      return false
+      const paths = tabPathMap[currentPath]
+      return paths ? paths.includes(path) : false
     }
 
     const mouseleave = () => {
@@ -161,7 +148,8 @@ export default defineComponent({
         onMouseleave={mouseleave}
       >
         <ElScrollbar class="!h-[calc(100%-var(--tab-menu-collapse-height))]">
-          <div>
+          {/* 顶/侧留白避免首项图标被滚动视口裁切；与折叠 Menu 项的圆角边距一致 */}
+          <div class="px-6px pt-10px pb-8px">
             {() => {
               return unref(tabRouters).map((v) => {
                 const item = (
@@ -172,11 +160,13 @@ export default defineComponent({
                         path: pathResolve(v.path, (v?.children && v?.children[0])?.path as string)
                       }
                 ) as AppRouteRecordRaw
+                const expanded = unref(showTitle)
                 return (
                   <div
                     class={[
                       `${prefixCls}__item`,
-                      'text-center text-12px relative py-12px cursor-pointer',
+                      'text-12px relative flex cursor-pointer flex-col items-center justify-center rounded-[10px] transition-colors duration-200',
+                      expanded ? 'py-12px' : 'min-h-44px py-10px',
                       {
                         'is-active': isActive(v.path)
                       }
@@ -185,11 +175,13 @@ export default defineComponent({
                       tabClick(item)
                     }}
                   >
-                    <div>
-                      <Icon icon={item?.meta?.icon}></Icon>
+                    <div class="flex h-22px w-22px flex-shrink-0 items-center justify-center">
+                      <Icon icon={item?.meta?.icon} size={18}></Icon>
                     </div>
-                    {!unref(showTitle) ? undefined : (
-                      <p class="mt-5px break-words px-2px">{translateMenuTitle(item.meta?.title)}</p>
+                    {!expanded ? undefined : (
+                      <p class="mt-5px break-words px-2px text-center leading-tight">
+                        {translateMenuTitle(item.meta?.title)}
+                      </p>
                     )}
                   </div>
                 )
@@ -236,9 +228,9 @@ $prefix-cls: #{$namespace}-tab-menu;
     color: var(--left-menu-text-color);
     transition: all var(--transition-time-02);
 
-    &:hover {
+    &:not(.is-active):hover {
       color: var(--left-menu-text-active-color);
-      // background-color: var(--left-menu-bg-active-color);
+      background-color: rgba(255, 255, 255, 0.07);
     }
   }
 
@@ -250,6 +242,13 @@ $prefix-cls: #{$namespace}-tab-menu;
   .is-active {
     color: var(--left-menu-text-active-color);
     background-color: var(--left-menu-bg-active-color);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  }
+
+  /* 避免横向裁切圆角选中块（折叠列极窄时） */
+  :deep(.el-scrollbar__view) {
+    overflow-x: visible;
   }
 }
 </style>

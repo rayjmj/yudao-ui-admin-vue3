@@ -244,10 +244,14 @@ const open = async (type: string, id?: number) => {
     }
   }
   if (!id) {
-    const { list } = await AccountApi.getAccountPage({ pageNo: 1, pageSize: 500 })
-    const defaultAccount = list.find((item) => item.defaultStatus)
-    if (defaultAccount) {
-      formData.value.accountId = defaultAccount.id
+    try {
+      const { list } = await AccountApi.getAccountPage({ pageNo: 1, pageSize: 100 })
+      const defaultAccount = list.find((item) => item.defaultStatus)
+      if (defaultAccount) {
+        formData.value.accountId = defaultAccount.id
+      }
+    } catch {
+      /* pageSize 上限等导致失败时不阻塞打开表单 */
     }
   }
 }

@@ -608,71 +608,9 @@ onMounted(() => {
 })
 </script>
 
+<style lang="scss" src="../styles/cloud-drive-premium.scss"></style>
+
 <style lang="scss" scoped>
-.cloud-drive-container {
-  display: flex;
-  height: calc(100vh - 120px);
-  background: var(--el-bg-color);
-  border-radius: 4px;
-  box-shadow: var(--el-box-shadow-light);
-}
-
-.folder-tree-panel {
-  width: 240px;
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid var(--el-border-color-lighter);
-
-  .panel-header {
-    padding: 16px;
-    border-bottom: 1px solid var(--el-border-color-lighter);
-
-    .panel-title {
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--el-text-color-primary);
-    }
-  }
-
-  .tree-wrapper {
-    flex: 1;
-    overflow-y: auto;
-    padding: 8px;
-  }
-
-  .all-files-item {
-    display: flex;
-    align-items: center;
-    height: 36px;
-    padding: 0 12px;
-    margin-bottom: 4px;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: all 0.2s;
-
-    &:hover {
-      background-color: var(--el-fill-color-light);
-    }
-
-    &.active {
-      background-color: var(--el-color-primary-light-9);
-      color: var(--el-color-primary);
-    }
-
-    .item-icon {
-      margin-right: 8px;
-      font-size: 16px;
-    }
-  }
-}
-
-.file-list-panel {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
 .move-dialog {
   max-height: 400px;
   overflow-y: auto;

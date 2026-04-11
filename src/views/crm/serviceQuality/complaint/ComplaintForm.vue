@@ -11,7 +11,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item ::label="t('crm.ui.serviceQuality.complaint.complaint.formDataSourceType1')" prop="sourceId">
+          <el-form-item :label="sourceIdLabel" prop="sourceId">
             <GenericRemoteIdSelect
               v-if="formData.sourceType === 1"
               v-model="formData.sourceId"
@@ -122,6 +122,12 @@ const formRules = reactive({
   description: [{ required: true, message: '问题描述不能为空', trigger: 'blur' }]
 })
 const formRef = ref()
+
+const sourceIdLabel = computed(() =>
+  formData.value.sourceType === 1
+    ? t('crm.ui.compliance.adverseEvent.adverseEvent.jingXiaoShang')
+    : t('crm.ui.compliance.adverseEvent.adverseEvent.yiYuan')
+)
 
 const open = async (type: string, id?: number) => {
   dialogVisible.value = true

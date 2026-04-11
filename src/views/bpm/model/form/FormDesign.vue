@@ -1,5 +1,12 @@
 <template>
-  <el-form ref="formRef" :model="modelData" :rules="rules" label-width="120px" class="mt-20px">
+  <el-form
+    ref="formRef"
+    :model="modelData"
+    :rules="rules"
+    label-position="top"
+    require-asterisk-position="right"
+    class="bpm-form-design"
+  >
     <el-form-item :label="t('bpm.u.biaoDanLeiXing')" prop="formType" class="mb-20px">
       <el-radio-group v-model="modelData.formType">
         <el-radio
@@ -17,10 +24,11 @@
       </el-select>
     </el-form-item>
     <el-form-item v-if="modelData.formType === BpmModelFormType.CUSTOM" :label="t('bpm.u.biaoDanTiJiaoLuYou')" prop="formCustomCreatePath">
+      <div class="flex max-w-full flex-wrap items-start gap-8px">
       <el-input
         v-model="modelData.formCustomCreatePath"
+        class="min-w-200px flex-1"
         :placeholder="t('bpm.u.qingShuRuBiaoDanTiJiaoLuYou')"
-        style="width: 330px"
       />
       <el-tooltip
         class="item"
@@ -28,14 +36,16 @@
         effect="light"
         placement="top"
       >
-        <Icon icon="ep:question" class="ml-5px" />
+        <Icon icon="ep:question" class="mt-10px flex-shrink-0" />
       </el-tooltip>
+      </div>
     </el-form-item>
     <el-form-item v-if="modelData.formType === BpmModelFormType.CUSTOM" :label="t('bpm.u.biaoDanChaKanDiZhi')" prop="formCustomViewPath">
+      <div class="flex max-w-full flex-wrap items-start gap-8px">
       <el-input
         v-model="modelData.formCustomViewPath"
+        class="min-w-200px flex-1"
         :placeholder="t('bpm.u.qingShuRuBiaoDanChaKanDeZuJianDiZhi')"
-        style="width: 330px"
       />
       <el-tooltip
         class="item"
@@ -43,17 +53,18 @@
         effect="light"
         placement="top"
       >
-        <Icon icon="ep:question" class="ml-5px" />
+        <Icon icon="ep:question" class="mt-10px flex-shrink-0" />
       </el-tooltip>
+      </div>
     </el-form-item>
     <!-- 表单预览 -->
     <div
       v-if="modelData.formType === BpmModelFormType.NORMAL && modelData.formId && formPreview.rule.length > 0"
       class="mt-20px"
     >
-      <div class="flex items-center mb-15px">
-        <div class="h-15px w-4px bg-[#1890ff] mr-10px"></div>
-        <span class="text-15px font-bold">表单预览</span>
+      <div class="bpm-form-design__preview-head">
+        <span class="bpm-form-design__preview-dot"></span>
+        <span class="bpm-form-design__preview-title">表单预览</span>
       </div>
       <form-create
         v-model="formPreview.formData"
@@ -131,3 +142,39 @@ defineExpose({
   validate
 })
 </script>
+
+<style lang="scss" scoped>
+.bpm-form-design {
+  :deep(.el-form-item) {
+    margin-bottom: 20px;
+  }
+
+  :deep(.el-form-item__label) {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--el-text-color-primary);
+  }
+}
+
+.bpm-form-design__preview-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.bpm-form-design__preview-dot {
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  margin-right: 10px;
+  background: var(--el-color-primary);
+  border-radius: 2px;
+}
+
+.bpm-form-design__preview-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--el-text-color-primary);
+}
+</style>

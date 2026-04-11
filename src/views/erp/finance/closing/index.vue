@@ -56,7 +56,7 @@
           <div v-else style="text-align: center; padding: 20px 0">
             <el-result
               :icon="closingResult.success ? 'success' : 'error'"
-              ::title="t('erp.ui.finance.closing.list.closingResultSuccess')"
+              :title="t('erp.ui.finance.closing.list.closingResultSuccess')"
               :sub-title="closingResult.message"
               style="padding: 0" />
             <el-button v-if="closingResult.success && closingResult.entryId" type="primary" link

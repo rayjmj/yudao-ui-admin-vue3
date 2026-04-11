@@ -12,13 +12,13 @@
           <el-option
             v-for="item in statusList"
             :key="item.id"
-            ::label="t('crm.ui.business.businessUpdateStatus.itemNameItemPercent')"
+            :label="t('crm.ui.business.businessUpdateStatus.itemNameItemPercent')"
             :value="item.id"
           />
           <el-option
             v-for="item in BusinessStatusApi.DEFAULT_STATUSES"
             :key="item.endStatus"
-            ::label="t('crm.ui.business.businessUpdateStatus.itemNameItemPercent')"
+            :label="t('crm.ui.business.businessUpdateStatus.itemNameItemPercent')"
             :value="-item.endStatus"
           />
         </el-select>

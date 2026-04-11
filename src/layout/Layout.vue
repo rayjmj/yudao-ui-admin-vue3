@@ -3,7 +3,6 @@ import { computed, defineComponent, unref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAppStore } from '@/store/modules/app'
 import { Backtop } from '@/components/Backtop'
-import { Setting } from '@/layout/components/Setting'
 import { useRenderLayout } from './components/useRenderLayout'
 import { useDesign } from '@/hooks/web/useDesign'
 
@@ -68,8 +67,7 @@ export default defineComponent({
         {renderLayout()}
 
         <Backtop></Backtop>
-        {/* 主题设置按钮 */}
-        <Setting></Setting>
+        {/* 右侧「项目设置」浮标已隐藏；恢复主题/布局抽屉可再挂 <Setting />（@/layout/components/Setting） */}
       </section>
     )
   }

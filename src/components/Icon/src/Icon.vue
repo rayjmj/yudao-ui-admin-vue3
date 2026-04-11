@@ -20,21 +20,24 @@ const props = defineProps({
   svgClass: propTypes.string.def('')
 })
 
-const elRef = ref<ElRef>(null)
-
 const isLocal = computed(() => props.icon?.startsWith('svg-icon:'))
 
 const symbolId = computed(() => {
-  return unref(isLocal) ? `#icon-${props.icon.split('svg-icon:')[1]}` : props.icon
+  if (!unref(isLocal) || !props.icon) return props.icon
+  return `#icon-${props.icon.split('svg-icon:')[1] ?? ''}`
 })
 
 const getIconifyStyle = computed(() => {
   const { color, size } = props
-  return {
+  const s: Record<string, string> = {
     fontSize: `${size}px`,
     height: '1em',
-    color
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center'
   }
+  if (color) s.color = color
+  return s
 })
 
 const getSvgClass = computed(() => {
@@ -42,45 +45,82 @@ const getSvgClass = computed(() => {
   return `iconify ${svgClass}`
 })
 
-const updateIcon = async (icon: string) => {
-  if (unref(isLocal)) return
+/**
+ * Iconify 图标必须用 v-html 交给 Vue 更新，不能对空 span 做 appendChild：
+ * 折叠菜单等场景会触发 patch，VDOM 认为 span 无子节点，会把手动插入的 SVG 整段删掉。
+ */
+const iconifyHtml = ref('')
 
-  const el = unref(elRef)
-  if (!el) return
-
-  await nextTick()
-
-  if (!icon) return
-
-  const svg = Iconify.renderSVG(icon, {})
-  if (svg) {
-    el.textContent = ''
-    el.appendChild(svg)
-  } else {
-    const span = document.createElement('span')
-    span.className = 'iconify'
-    span.dataset.icon = icon
-    el.textContent = ''
-    el.appendChild(span)
-  }
+const iconHtmlFromBundle = (icon: string) => {
+  const html = Iconify.renderHTML(icon, {}) as string | null | undefined
+  return html && html.length > 0 ? html : ''
 }
+
+let iconLoadToken = 0
 
 watch(
   () => props.icon,
-  (icon: string) => {
-    updateIcon(icon)
-  }
+  (icon: string | undefined) => {
+    const token = ++iconLoadToken
+    if (!icon || unref(isLocal)) {
+      iconifyHtml.value = ''
+      return
+    }
+    const sync = iconHtmlFromBundle(icon)
+    if (sync) {
+      iconifyHtml.value = sync
+      return
+    }
+    /* 构建时未打进包时，走异步加载后再渲染 */
+    Iconify.loadIcons([icon], () => {
+      if (token !== iconLoadToken) return
+      iconifyHtml.value = iconHtmlFromBundle(icon)
+    })
+  },
+  { immediate: true }
 )
+
+watch(isLocal, (local) => {
+  if (local) iconifyHtml.value = ''
+})
 </script>
 
 <template>
   <ElIcon :class="prefixCls" :color="color" :size="size">
-    <svg v-if="isLocal" :class="getSvgClass">
-      <use :xlink:href="symbolId" />
-    </svg>
+    <!-- 统一 1em 视口，避免 svg-icon / 异形图标在折叠菜单里忽大忽小 -->
+    <span class="v-icon__em-box">
+      <svg v-if="isLocal" :class="getSvgClass" xmlns="http://www.w3.org/2000/svg">
+        <use :xlink:href="symbolId" />
+      </svg>
 
-    <span v-else ref="elRef" :class="$attrs.class" :style="getIconifyStyle">
-      <span :class="getSvgClass" :data-icon="symbolId"></span>
+      <span
+        v-else
+        :class="[$attrs.class, getSvgClass].filter(Boolean)"
+        :style="getIconifyStyle"
+        v-html="iconifyHtml"
+      ></span>
     </span>
   </ElIcon>
 </template>
+
+<style scoped>
+.v-icon__em-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  min-width: 1em;
+  min-height: 1em;
+  font-size: inherit;
+  line-height: 0;
+}
+
+/*本地 symbol 与 Iconify 均限制在 1em 内 */
+.v-icon__em-box :deep(svg) {
+  display: block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+</style>

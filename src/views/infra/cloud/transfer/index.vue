@@ -1,7 +1,7 @@
 <template>
   <ContentWrap>
-    <!-- 工具栏（与文件页 CloudFileList 一致：左侧 Tab，右侧搜索） -->
-    <div class="transfer-toolbar">
+    <!-- 工具栏：Tab与搜索同一行靠左 -->
+    <div class="cloud-transfer-toolbar transfer-toolbar">
       <div class="toolbar-left">
         <el-radio-group v-model="subTab">
           <el-radio-button value="download">
@@ -11,14 +11,12 @@
             {{ t('cloud.transfer.tabUpload') }}
           </el-radio-button>
         </el-radio-group>
-      </div>
-      <div class="toolbar-right">
-        <!-- 搜索（与 CloudFileList 同款） -->
+        <el-divider direction="vertical" class="transfer-toolbar-divider" />
         <el-input
           v-model="searchKeyword"
+          class="transfer-search-input"
           :placeholder="t('cloud.transfer.searchPlaceholder')"
           clearable
-          style="width: 200px"
           @keyup.enter="handleSearch"
         >
           <template #prefix>
@@ -29,24 +27,25 @@
     </div>
 
     <!-- 下载记录 -->
-    <div v-show="subTab === 'download'" class="transfer-section">
+    <div v-show="subTab === 'download'" class="cloud-transfer-section transfer-section">
       <div
         v-if="filteredDownloadTasks.length === 0"
-        class="empty-state"
+        class="cloud-empty-state"
       >
-        <Icon icon="ep:download" :size="80" color="var(--el-text-color-placeholder)" class="empty-icon" />
-        <div class="empty-text">
+        <Icon icon="ep:download" :size="72" class="cloud-empty-state__icon" />
+        <div class="cloud-empty-state__title">
           {{
             searchKeyword
               ? t('cloud.transfer.emptyDownloadFiltered')
               : t('cloud.transfer.emptyDownloadTitle')
           }}
         </div>
-        <div v-if="!searchKeyword" class="empty-hint">
+        <div v-if="!searchKeyword" class="cloud-empty-state__hint">
           {{ t('cloud.transfer.emptyDownloadHint') }}
         </div>
       </div>
-      <el-table v-else :data="filteredDownloadTasks" style="width: 100%">
+      <div v-else class="cloud-table-shell">
+        <el-table :data="filteredDownloadTasks" style="width: 100%">
         <el-table-column
           :label="t('cloud.transfer.columnName')"
           min-width="220"
@@ -94,8 +93,9 @@
             </el-button>
           </template>
         </el-table-column>
-      </el-table>
-      <div v-if="filteredDownloadTasks.length > 0" class="transfer-clear">
+        </el-table>
+      </div>
+      <div v-if="filteredDownloadTasks.length > 0" class="cloud-transfer-clear transfer-clear">
         <el-button link type="primary" @click="transferStore.clearDownloadTasks()">
           {{ t('cloud.transfer.clearDownload') }}
         </el-button>
@@ -103,24 +103,25 @@
     </div>
 
     <!-- 上传记录 -->
-    <div v-show="subTab === 'upload'" class="transfer-section">
+    <div v-show="subTab === 'upload'" class="cloud-transfer-section transfer-section">
       <div
         v-if="filteredUploadTasks.length === 0"
-        class="empty-state"
+        class="cloud-empty-state"
       >
-        <Icon icon="ep:upload-filled" :size="80" color="var(--el-text-color-placeholder)" class="empty-icon" />
-        <div class="empty-text">
+        <Icon icon="ep:upload-filled" :size="72" class="cloud-empty-state__icon" />
+        <div class="cloud-empty-state__title">
           {{
             searchKeyword
               ? t('cloud.transfer.emptyUploadFiltered')
               : t('cloud.transfer.emptyUploadTitle')
           }}
         </div>
-        <div v-if="!searchKeyword" class="empty-hint">
+        <div v-if="!searchKeyword" class="cloud-empty-state__hint">
           {{ t('cloud.transfer.emptyUploadHint') }}
         </div>
       </div>
-      <el-table v-else :data="filteredUploadTasks" style="width: 100%">
+      <div v-else class="cloud-table-shell">
+        <el-table :data="filteredUploadTasks" style="width: 100%">
         <el-table-column
           :label="t('cloud.transfer.columnName')"
           min-width="220"
@@ -181,8 +182,9 @@
             </span>
           </template>
         </el-table-column>
-      </el-table>
-      <div v-if="filteredUploadTasks.length > 0" class="transfer-clear">
+        </el-table>
+      </div>
+      <div v-if="filteredUploadTasks.length > 0" class="cloud-transfer-clear transfer-clear">
         <el-button link type="primary" @click="transferStore.clearUploadTasks()">
           {{ t('cloud.transfer.clearUpload') }}
         </el-button>
@@ -259,56 +261,9 @@ const handleDownloadUpload = async (row: { fileId?: number; fileName: string }) 
 }
 </script>
 
+<style lang="scss" src="../styles/cloud-drive-premium.scss"></style>
+
 <style lang="scss" scoped>
-.transfer-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-  gap: 12px;
-
-  .toolbar-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .toolbar-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-}
-
-.transfer-section {
-  min-height: 300px;
-}
-
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 80px 24px;
-  color: var(--el-text-color-secondary);
-
-  .empty-icon {
-    margin-bottom: 16px;
-    opacity: 0.6;
-  }
-
-  .empty-text {
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-
-  .empty-hint {
-    font-size: 14px;
-    color: var(--el-text-color-placeholder);
-  }
-}
-
 .file-name-cell {
   display: flex;
   align-items: center;
@@ -328,8 +283,4 @@ const handleDownloadUpload = async (row: { fileId?: number; fileName: string }) 
   to { transform: rotate(360deg); }
 }
 
-.transfer-clear {
-  margin-top: 24px;
-  text-align: center;
-}
 </style>

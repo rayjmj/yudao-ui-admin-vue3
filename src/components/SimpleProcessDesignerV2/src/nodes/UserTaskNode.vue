@@ -61,7 +61,7 @@
   />
   <!-- 审批记录 -->
   <el-dialog
-    ::title="t('bpm.u.dialogtitleShenPiJiLu')"
+    :title="t('bpm.u.dialogtitleShenPiJiLu')"
     v-model="dialogVisible"
     width="1000px"
     append-to-body

@@ -150,6 +150,8 @@ const messages = {
     remark: '備考',
     enabled: '有効',
     disabled: '無効',
+    yes: 'はい',
+    no: 'いいえ',
     add: '追加',
     edit: '編集',
     delete: '削除',
@@ -696,7 +698,13 @@ const messages = {
     yield: '収益',
     dynamic: '動向',
     push: 'プッシュ',
-    follow: 'フォロー'
+    follow: 'フォロー',
+    dataInsight: 'データインサイト',
+    chartActivityTrend: '直近7日の活動推移',
+    chartTaskMix: '項目の構成',
+    chartWeeklyLoad: '週次負荷の概要',
+    goHandle: '開く',
+    viewSchedule: 'スケジュール'
   },
   form: {
     input: '入力',
@@ -1334,7 +1342,8 @@ const messages = {
       customVisible: '特定ユーザー',
       open: '開く',
       moveTo: '移動先',
-      empty: 'ファイルがありません'
+      empty: 'ファイルがありません',
+      emptyHint: 'ファイルをアップロードするかフォルダを作成して始めましょう'
     },
     breadcrumb: {
       allFiles: 'すべてのファイル'
@@ -1377,7 +1386,7 @@ const messages = {
       inheritTip: 'サブフォルダは親フォルダの権限を自動的に継承します',
       nameRequired: 'フォルダ名は必須です',
       nameLengthLimit: 'フォルダ名は1〜50文字で入力してください',
-      nameInvalid: 'フォルダ名に \\\\ / : * ? " < > | は使用できません',
+      nameInvalid: 'フォルダ名に \\、/、:、*、?、"、|、山括弧は使用できません',
       visibleUserRequired: '少なくとも1人のユーザーを選択してください',
       createSuccess: '作成に成功しました',
       renameSuccess: '名前変更に成功しました',
@@ -1527,7 +1536,9 @@ const messages = {
       cancelConfirm: 'この共有を解除しますか？リンクは無効になります。',
       cancelBatchConfirm: '選択した{count}件の共有を解除しますか？',
       cancelSuccess: '共有を解除しました',
-      copyToClipboardSuccess: 'クリップボードにコピーしました'
+      copyToClipboardSuccess: 'クリップボードにコピーしました',
+      listEmpty: '共有はまだありません',
+      listEmptyHint: 'ファイル一覧から共有を作成すると、ここでまとめて管理できます'
     },
     shareAccess: {
       loadingText: '共有内容を読み込み中...',
@@ -1922,6 +1933,21 @@ const messages = {
   },
   /** BPM */
   bpm: {
+    modelForm: {
+      stepProgress: 'ステップ {current} / {total}',
+      restore: '復元',
+      pageSubtitle: 'ワークフローモデル',
+      sectionBasic: '基本設定',
+      sectionBasicHint: 'キーと分類は一覧と API で使われます。',
+      sectionDisplay: '表示と説明',
+      sectionDisplayHint: '開始画面や一覧に表示される説明文です。',
+      sectionI18n: '多言語 JSON（任意）',
+      sectionI18nHint: 'クライアント向け：zh / en / ja キーを使用します。',
+      sectionType: '種類と表示',
+      sectionTypeHint: '設計ツールの種類とポータルでの表示可否。',
+      sectionPermission: '開始条件と管理者',
+      sectionPermissionHint: '開始できるユーザーとモデル管理者を設定します。',
+    },
     category: {
       name: 'カテゴリ名',
       namePlaceholder: 'カテゴリ名を入力してください',
@@ -2070,7 +2096,15 @@ const messages = {
       cancelReasonRequired: '取り消し理由は必須です',
       cancelSuccess: '取り消しに成功しました',
       loadError: 'プロセスインスタンス一覧の読み込みに失敗しました',
-      recreateError: '再作成に失敗しました：このプロセスは業務フォームを使用しており、再作成をサポートしていません'
+      recreateError: '再作成に失敗しました：このプロセスは業務フォームを使用しており、再作成をサポートしていません',
+      create: {
+        navTitle: '承認カテゴリ',
+        navSubtitle: 'カテゴリ別に表示',
+        searchPlaceholder: 'プロセス名・申請名で検索',
+        emptySearch: '一致するプロセスがありません',
+        recreateFailedNoInstance: '再申請に失敗しました：プロセスインスタンスが存在しません',
+        recreateFailedNoDefinition: '再申請に失敗しました：プロセス定義が存在しません'
+      }
     },
     processDetail: {
       tabs: {
@@ -2541,6 +2575,21 @@ const messages = {
       roomCapacity: '収容人数',
       roomEquipment: '設備',
       roomStatus: '状態',
+      form: {
+        add: '会議室を追加',
+        edit: '会議室を編集',
+        name: '会議室名',
+        namePlaceholder: '会議室名を入力してください',
+        location: '場所',
+        locationPlaceholder: '場所やフロアを入力してください',
+        capacity: '収容人数',
+        equipment: '設備',
+        equipmentPlaceholder: 'プロジェクター、Web会議機器等（任意）',
+        needApproval: '予約に承認が必要',
+        needApprovalTip: '有効にすると予約は管理者の確認が必要です',
+        nameRequired: '会議室名は必須です',
+        statusRequired: '状態は必須です',
+      },
       todayBookingsTitle: '本日の予約と時間帯',
       todayLoading: '読み込み中...',
       todayEmpty: '本日の予約はありません',
@@ -2767,7 +2816,10 @@ const messages = {
         no: 'いいえ',
         confirmTitle: 'この勤怠記録を確定しますか？',
         confirmSuccess: '確定に成功しました',
-        noGroupTip: '先に勤怠グループを選択してください'
+        noGroupTip: '先に勤怠グループを選択してください',
+        checkInStatus: '出勤打刻状態',
+        checkOutStatus: '退勤打刻状態',
+        missTimes: '未打刻'
       },
       /** Monthly report */
       report: {
@@ -2801,6 +2853,7 @@ const messages = {
           nameRequired: 'グループ名は必須です',
           typeRequired: '打刻種別は必須です',
           statusRequired: '状態は必須です',
+          remark: '備考',
           leadersPlaceholder: 'リーダーIDをカンマ区切りで入力してください',
           remarkPlaceholder: '備考を入力してください',
           deptPlaceholder: '部門を選択してください'
@@ -4657,6 +4710,23 @@ const messages = {
             productRequired: '商品は必須です',
             countRequired: '数量は必須です'
           }
+        },
+        refundList: {
+          title: '売上返品を選択（返金可能のみ）',
+          no: '返品番号',
+          noPlaceholder: '返品番号を入力してください',
+          product: '商品',
+          productPlaceholder: '商品を選択してください',
+          returnTime: '返品日時',
+          returnTimeStartPlaceholder: '開始日',
+          returnTimeEndPlaceholder: '終了日',
+          select: '選択',
+          customerName: '顧客',
+          productInfo: '商品情報',
+          creatorName: '作成者',
+          totalPrice: '返金対象金額',
+          refundPrice: '返金済み金額',
+          unRefundPrice: '未返金金額',
         }
       }
     },
@@ -5931,7 +6001,6 @@ const messages = {
       "serviceQuality": {
         "complaint": {
           "complaint": {
-            "formDataSourceType1": "formData.sourceType === 1 ? 「ディーラー」 : 「病院」",
             "touSuLeiXing": "苦情の種類",
             "wenTiMiaoShu": "問題の説明",
             "qingXiangXiMiaoShuWenTi": "問題を詳しく説明してください",

@@ -302,7 +302,11 @@ defineExpose({ validate })
 
 /** 初始化 */
 onMounted(async () => {
-  const { list } = await WarehouseApi.getWarehousePage({ pageNo: 1, pageSize: 500 })
-  defaultWarehouseId.value = list.find((item) => item.defaultStatus)?.id
+  try {
+    const { list } = await WarehouseApi.getWarehousePage({ pageNo: 1, pageSize: 100 })
+    defaultWarehouseId.value = list.find((item) => item.defaultStatus)?.id
+  } catch {
+    /* 后端每页条数上限（如 100） */
+  }
 })
 </script>

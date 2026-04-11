@@ -4,7 +4,7 @@
       ref="formRef"
       :model="formData"
       :rules="formRules"
-      label-width="80px"
+      label-width="120px"
       v-loading="formLoading"
     >
       <el-form-item :label="t('hr.meeting.form.name')" prop="name">
@@ -97,10 +97,11 @@ const formData = ref<MeetingRoomVO>({
   sort: 0,
   remark: ''
 })
-const formRules = reactive({
+/** 用 computed 在语言包与 locale 就绪后再取文案，避免 setup 极早阶段触发 zh-CN→zh 隐式回退告警 */
+const formRules = computed(() => ({
   name: [{ required: true, message: t('hr.meeting.form.nameRequired'), trigger: 'blur' }],
   status: [{ required: true, message: t('hr.meeting.form.statusRequired'), trigger: 'change' }]
-})
+}))
 const formRef = ref()
 
 const open = async (type: string, id?: number) => {

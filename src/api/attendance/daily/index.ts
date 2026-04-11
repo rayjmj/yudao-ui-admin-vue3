@@ -6,10 +6,11 @@ export interface AttendanceDailyVO {
   userId: number
   groupId: number
   shiftId: number
-  attendanceDate: string
-  checkInTime: string
+  /** 后端可能为字符串、时间戳或 LocalDate 序列化数组 [y,m,d] */
+  attendanceDate: string | number | number[]
+  checkInTime: string | number
   checkInStatus: number
-  checkOutTime: string
+  checkOutTime: string | number
   checkOutStatus: number
   workHours: number
   overtimeHours: number

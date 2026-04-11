@@ -592,68 +592,9 @@ onMounted(() => {
 })
 </script>
 
+<style lang="scss" src="../styles/cloud-drive-premium.scss"></style>
+
 <style lang="scss" scoped>
-.cloud-drive-container {
-  display: flex;
-  height: calc(100vh - 120px);
-  background: var(--el-bg-color);
-  border-radius: 4px;
-  box-shadow: var(--el-box-shadow-light);
-}
-
-.folder-tree-panel {
-  display: flex;
-  width: 240px;
-  border-right: 1px solid var(--el-border-color-lighter);
-  flex-direction: column;
-
-  .panel-header {
-    padding: 16px;
-    border-bottom: 1px solid var(--el-border-color-lighter);
-
-    .panel-title {
-      font-size: 16px;
-      font-weight: 500;
-    }
-  }
-
-  .tree-wrapper {
-    padding: 8px;
-    overflow-y: auto;
-    flex: 1;
-  }
-
-  .all-files-item {
-    display: flex;
-    align-items: center;
-    height: 36px;
-    padding: 0 12px;
-    margin-bottom: 4px;
-    cursor: pointer;
-    border-radius: 4px;
-
-    &:hover {
-      background-color: var(--el-fill-color-light);
-    }
-
-    &.active {
-      color: var(--el-color-primary);
-      background-color: var(--el-color-primary-light-9);
-    }
-
-    .item-icon {
-      margin-right: 8px;
-    }
-  }
-}
-
-.file-list-panel {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
 .permission-dialog {
   .permission-header {
     margin-bottom: 12px;

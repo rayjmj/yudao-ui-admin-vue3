@@ -150,6 +150,8 @@ const messages = {
     remark: '备注',
     enabled: '启用',
     disabled: '禁用',
+    yes: '是',
+    no: '否',
     add: '新增',
     edit: '编辑',
     delete: '删除',
@@ -696,7 +698,13 @@ const messages = {
     yield: '收益',
     dynamic: '动态',
     push: '推送',
-    follow: '关注'
+    follow: '关注',
+    dataInsight: '数据洞察',
+    chartActivityTrend: '近7日活跃趋势',
+    chartTaskMix: '事项构成',
+    chartWeeklyLoad: '本周负荷概览',
+    goHandle: '去处理',
+    viewSchedule: '查看日程'
   },
   form: {
     input: '输入框',
@@ -1333,7 +1341,8 @@ const messages = {
       customVisible: '指定用户可见',
       open: '打开',
       moveTo: '移动到',
-      empty: '暂无文件'
+      empty: '暂无文件',
+      emptyHint: '上传文件或新建文件夹，开始管理您的云盘内容'
     },
     breadcrumb: {
       allFiles: '全部文件'
@@ -1376,7 +1385,7 @@ const messages = {
       inheritTip: '子文件夹将自动继承父文件夹的权限',
       nameRequired: '文件夹名称不能为空',
       nameLengthLimit: '文件夹名称长度需在 1-50 个字符之间',
-      nameInvalid: "文件夹名称不能包含 \\\\ / : * ? \" < > {'|'}",
+      nameInvalid: '文件夹名称不能包含 \\、/、:、*、?、"、| 及尖括号',
       visibleUserRequired: '请至少选择一个用户',
       createSuccess: '创建成功',
       renameSuccess: '重命名成功',
@@ -1526,7 +1535,9 @@ const messages = {
       cancelConfirm: '确认取消该分享？链接将立即失效。',
       cancelBatchConfirm: '确认取消选中的 {count} 个分享？',
       cancelSuccess: '已取消分享',
-      copyToClipboardSuccess: '已复制到剪贴板'
+      copyToClipboardSuccess: '已复制到剪贴板',
+      listEmpty: '暂无分享记录',
+      listEmptyHint: '在文件列表中对文件或文件夹发起分享后，将在此统一管理'
     },
     shareAccess: {
       loadingText: '正在加载分享内容...',
@@ -1921,6 +1932,21 @@ const messages = {
   },
   /** BPM */
   bpm: {
+    modelForm: {
+      stepProgress: '步骤 {current} / {total}',
+      restore: '恢复',
+      pageSubtitle: '流程模型',
+      sectionBasic: '基础设置',
+      sectionBasicHint: '标识与分类用于列表展示与接口引用，请谨慎填写。',
+      sectionDisplay: '展示与描述',
+      sectionDisplayHint: '将展示在发起页与流程列表中的说明文案。',
+      sectionI18n: '多语言 JSON（选填）',
+      sectionI18nHint: '供 App 等客户端按语言展示名称与描述，键名：zh / en / ja。',
+      sectionType: '类型与可见性',
+      sectionTypeHint: '决定流程设计器类型及是否在门户中展示。',
+      sectionPermission: '发起与管理员',
+      sectionPermissionHint: '配置可发起范围及负责维护本流程的管理员。'
+    },
     category: {
       name: '分类名称',
       namePlaceholder: '请输入分类名称',
@@ -2069,7 +2095,15 @@ const messages = {
       cancelReasonRequired: '取消原因不能为空',
       cancelSuccess: '取消成功',
       loadError: '加载流程实例列表失败',
-      recreateError: '重新发起失败：该流程使用业务表单，不支持重新发起'
+      recreateError: '重新发起失败：该流程使用业务表单，不支持重新发起',
+      create: {
+        navTitle: '审批分类',
+        navSubtitle: '按业务域快速定位',
+        searchPlaceholder: '搜索流程或申请名称',
+        emptySearch: '没有找到匹配的流程',
+        recreateFailedNoInstance: '重新发起申请失败，原因：流程实例不存在',
+        recreateFailedNoDefinition: '重新发起申请失败，原因：流程定义不存在'
+      }
     },
     processDetail: {
       tabs: {
@@ -2540,6 +2574,21 @@ const messages = {
       roomCapacity: '容量',
       roomEquipment: '设备',
       roomStatus: '状态',
+      form: {
+        add: '新增会议室',
+        edit: '编辑会议室',
+        name: '会议室名称',
+        namePlaceholder: '请输入会议室名称',
+        location: '位置',
+        locationPlaceholder: '请输入位置或楼层',
+        capacity: '容纳人数',
+        equipment: '设备说明',
+        equipmentPlaceholder: '如投影仪、视频会议设备等，选填',
+        needApproval: '预定需审批',
+        needApprovalTip: '开启后员工预定需管理员确认',
+        nameRequired: '会议室名称不能为空',
+        statusRequired: '状态不能为空'
+      },
       todayBookingsTitle: '今日预定与时间段',
       todayLoading: '加载中...',
       todayEmpty: '今日暂无预定',
@@ -2766,7 +2815,10 @@ const messages = {
         no: '否',
         confirmTitle: '确认本次考勤记录？',
         confirmSuccess: '确认成功',
-        noGroupTip: '请先选择考勤组'
+        noGroupTip: '请先选择考勤组',
+        checkInStatus: '上班状态',
+        checkOutStatus: '下班状态',
+        missTimes: '缺卡'
       },
       /** Monthly report */
       report: {
@@ -2800,6 +2852,7 @@ const messages = {
           nameRequired: '考勤组名称不能为空',
           typeRequired: '打卡类型不能为空',
           statusRequired: '状态不能为空',
+          remark: '备注',
           leadersPlaceholder: '请输入负责人编号，多个用逗号分隔',
           remarkPlaceholder: '请输入备注',
           deptPlaceholder: '请选择部门'
@@ -4488,6 +4541,23 @@ const messages = {
             productRequired: '商品不能为空',
             countRequired: '数量不能为空'
           }
+        },
+        refundList: {
+          title: '选择销售退货单（仅可退款）',
+          no: '退货单号',
+          noPlaceholder: '请输入退货单号',
+          product: '商品',
+          productPlaceholder: '请选择商品',
+          returnTime: '退货时间',
+          returnTimeStartPlaceholder: '开始日期',
+          returnTimeEndPlaceholder: '结束日期',
+          select: '选择',
+          customerName: '客户',
+          productInfo: '商品信息',
+          creatorName: '创建人',
+          totalPrice: '应退金额',
+          refundPrice: '已退金额',
+          unRefundPrice: '未退金额'
         }
       }
     },
@@ -5870,7 +5940,6 @@ const messages = {
       "serviceQuality": {
         "complaint": {
           "complaint": {
-            "formDataSourceType1": "formData.sourceType === 1 ? '经销商' : '医院'",
             "touSuLeiXing": "投诉类型",
             "wenTiMiaoShu": "问题描述",
             "qingXiangXiMiaoShuWenTi": "请详细描述问题",
@@ -6574,6 +6643,7 @@ const messages = {
       regionIdsPlaceholder: '请输入授权区域（JSON数组）',
       parentDealer: '上级经销商',
       parentDealerPlaceholder: '请选择上级经销商',
+      remarkPlaceholder: '请输入备注',
       statusNormal: '正常',
       statusFrozen: '冻结',
       statusTerminated: '终止',
@@ -6635,8 +6705,11 @@ const messages = {
       competitorBrandPlaceholder: '请输入竞品品牌',
       customerName: '所属客户',
       departmentName: '所属科室',
+      departmentPlaceholder: '请选择科室',
       competitorProduct: '竞品产品',
+      competitorProductPlaceholder: '请输入竞品产品',
       content: '事件内容',
+      contentPlaceholder: '请输入事件内容',
       recordDate: '记录日期',
       eventEntry: '竞品入驻',
       eventPriceCut: '竞品降价',
@@ -6646,7 +6719,8 @@ const messages = {
       form: {
         customerRequired: '客户不能为空',
         eventTypeRequired: '事件类型不能为空',
-        competitorBrandRequired: '竞品品牌不能为空'
+        competitorBrandRequired: '竞品品牌不能为空',
+        contentRequired: '事件内容不能为空'
       }
     },
     /** Customer Department */
@@ -6657,8 +6731,14 @@ const messages = {
       namePlaceholder: '请输入科室名称',
       customerName: '所属客户',
       contactPerson: '联系人',
+      contactPersonPlaceholder: '请输入联系人',
       contactMobile: '联系电话',
+      contactMobilePlaceholder: '请输入联系电话',
       installedDevices: '已安装设备',
+      installedDevicesPlaceholder: '请输入已安装设备',
+      competitorInfo: '竞品信息',
+      competitorInfoPlaceholder: '请输入竞品信息',
+      remarkPlaceholder: '请输入备注',
       form: {
         nameRequired: '科室名称不能为空',
         customerRequired: '客户不能为空'

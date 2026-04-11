@@ -52,6 +52,12 @@ export const useI18n = (
 
 export const t = (key: string) => key
 
+/** 后端菜单名即文章/内容标题，始终原样展示（不做 backendMenu 国际化） */
+const MENU_TITLE_AS_CONTENT = new Set<string>([
+  '富文本综合示例公告',
+  '节假日加班与调休规定'
+])
+
 /**
  * 菜单标题多语言：含 . 视为 i18n key，否则视为后端菜单名用 backendMenu.xxx 解析
  * 未找到翻译时返回原标题，避免显示 backendMenu.xxx
@@ -61,6 +67,7 @@ export const useTranslateMenuTitle = () => {
   return (title: string | undefined) => {
     if (!title) return ''
     const raw = String(title).trim()
+    if (MENU_TITLE_AS_CONTENT.has(raw)) return raw
     const key = raw.includes('.') ? raw : `backendMenu.${raw}`
     const result = t(key)
     if (result === key || result.startsWith('backendMenu.')) return raw

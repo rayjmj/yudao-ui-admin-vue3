@@ -41,9 +41,14 @@ export const useRenderLayout = () => {
       <>
         <div
           class={[
-            'absolute top-0 left-0 h-full layout-border__right layout-sidebar',
-            { '!fixed z-3000': mobile.value }
+            'absolute top-0 left-0 flex h-full flex-col overflow-hidden bg-[var(--left-menu-bg-color)] layout-border__right layout-sidebar',
+            { '!fixed z-3000': mobile.value },
+            {
+              'w-[var(--left-menu-min-width)]': collapse.value && !mobile.value,
+              'w-[var(--left-menu-max-width)]': !collapse.value && !mobile.value
+            }
           ]}
+          style="transition: all var(--transition-time-02);"
         >
           {logo.value ? (
             <Logo
@@ -65,35 +70,26 @@ export const useRenderLayout = () => {
         <div
           class={[
             `${prefixCls}-content`,
-            'absolute top-0 h-[100%]',
+            'absolute top-0 flex h-[100%] min-h-0 min-w-0 flex-col',
             {
               'w-[calc(100%-var(--left-menu-min-width))] left-[var(--left-menu-min-width)]':
-                collapse.value && !mobile.value && !mobile.value,
+                collapse.value && !mobile.value,
               'w-[calc(100%-var(--left-menu-max-width))] left-[var(--left-menu-max-width)]':
-                !collapse.value && !mobile.value && !mobile.value,
+                !collapse.value && !mobile.value,
               'fixed !w-full !left-0': mobile.value
             }
           ]}
           style="transition: all var(--transition-time-02);"
         >
-          <ElScrollbar
-            v-loading={pageLoading.value}
-            class={[
-              `${prefixCls}-content-scrollbar`,
-              {
-                '!h-[calc(100%-var(--top-tool-height)-var(--tags-view-height))] mt-[calc(var(--top-tool-height)+var(--tags-view-height))]':
-                  fixedHeader.value
-              }
-            ]}
-          >
+          {fixedHeader.value ? (
             <div
               class={[
+                'fixed top-0 z-10 shrink-0',
                 {
-                  'fixed top-0 left-0 z-10': fixedHeader.value,
                   'w-[calc(100%-var(--left-menu-min-width))] !left-[var(--left-menu-min-width)]':
-                    collapse.value && fixedHeader.value && !mobile.value,
+                    collapse.value && !mobile.value,
                   'w-[calc(100%-var(--left-menu-max-width))] !left-[var(--left-menu-max-width)]':
-                    !collapse.value && fixedHeader.value && !mobile.value,
+                    !collapse.value && !mobile.value,
                   '!w-full !left-0': mobile.value
                 }
               ]}
@@ -111,6 +107,35 @@ export const useRenderLayout = () => {
                 <TagsView class="layout-border__top layout-border__bottom"></TagsView>
               ) : undefined}
             </div>
+          ) : undefined}
+
+          <ElScrollbar
+            v-loading={pageLoading.value}
+            class={[
+              `${prefixCls}-content-scrollbar`,
+              'min-h-0 min-w-0 w-full',
+              {
+                '!h-[calc(100%-var(--top-tool-height)-var(--tags-view-height))] mt-[calc(var(--top-tool-height)+var(--tags-view-height))]':
+                  fixedHeader.value,
+                'flex-1': !fixedHeader.value
+              }
+            ]}
+          >
+            {fixedHeader.value ? undefined : (
+              <>
+                <ToolHeader
+                  class={[
+                    {
+                      'layout-border__bottom': !tagsView.value
+                    }
+                  ]}
+                ></ToolHeader>
+
+                {tagsView.value ? (
+                  <TagsView class="layout-border__top layout-border__bottom"></TagsView>
+                ) : undefined}
+              </>
+            )}
 
             <AppView></AppView>
           </ElScrollbar>

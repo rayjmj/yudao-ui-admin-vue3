@@ -76,21 +76,32 @@ const handleClick = (item: CloudFolderVO | null, index?: number) => {
 
 <style lang="scss" scoped>
 .cloud-breadcrumb {
-  padding: 12px 16px;
-  background: var(--el-bg-color);
+  padding: 14px 18px 14px 20px;
+  background: linear-gradient(
+    90deg,
+    var(--el-fill-color-blank) 0%,
+    var(--el-bg-color) 40%
+  );
   border-bottom: 1px solid var(--el-border-color-lighter);
 
   :deep(.el-breadcrumb) {
     font-size: 14px;
+    line-height: 1.5;
 
     .el-breadcrumb__item {
+      .el-breadcrumb__separator {
+        color: var(--el-text-color-placeholder);
+        font-weight: 400;
+      }
+
       .el-breadcrumb__inner {
-        font-weight: normal;
-        color: var(--el-text-color-regular);
+        font-weight: 500;
+        color: var(--el-text-color-secondary);
       }
 
       &:last-child {
         .el-breadcrumb__inner {
+          font-weight: 600;
           color: var(--el-text-color-primary);
         }
       }
@@ -100,9 +111,11 @@ const handleClick = (item: CloudFolderVO | null, index?: number) => {
   .breadcrumb-item {
     display: inline-flex;
     align-items: center;
+    gap: 2px;
 
     &.clickable {
       cursor: pointer;
+      transition: color 0.15s ease;
 
       &:hover {
         color: var(--el-color-primary);
@@ -110,7 +123,9 @@ const handleClick = (item: CloudFolderVO | null, index?: number) => {
     }
 
     .root-icon {
-      margin-right: 4px;
+      margin-right: 6px;
+      font-size: 17px;
+      opacity: 0.9;
     }
   }
 }

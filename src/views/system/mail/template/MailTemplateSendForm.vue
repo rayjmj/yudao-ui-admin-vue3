@@ -39,7 +39,7 @@
       >
         <el-input
           v-model="formData.templateParams[param]"
-          ::placeholder="t('system.u.qingShuRuParamCanShu')"
+          :placeholder="t('system.u.qingShuRuParamCanShu')"
         />
       </el-form-item>
     </el-form>

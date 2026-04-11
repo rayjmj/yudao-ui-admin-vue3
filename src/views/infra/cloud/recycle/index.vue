@@ -1,7 +1,11 @@
 <template>
-  <ContentWrap>
-    <!-- 搜索 -->
-    <el-form :model="queryParams" ref="queryFormRef" :inline="true" class="-mb-15px">
+  <ContentWrap class="cloud-manage-filter-card">
+    <el-form
+      :model="queryParams"
+      ref="queryFormRef"
+      :inline="true"
+      class="cloud-manage-filter-form"
+    >
       <el-form-item :label="t('cloud.recycle.searchLabel')" prop="resourceName">
         <el-input
           v-model="queryParams.resourceName"
@@ -49,14 +53,20 @@
     </el-form>
   </ContentWrap>
 
-  <ContentWrap>
-    <!-- 回收站列表 -->
-    <el-table
-      v-loading="loading"
-      :data="list"
-      @selection-change="handleSelectionChange"
-    >
-      <el-table-column type="selection" width="50" />
+  <ContentWrap class="cloud-manage-list-card">
+    <div class="cloud-table-shell">
+      <el-table
+        v-loading="loading"
+        :data="list"
+        @selection-change="handleSelectionChange"
+      >
+        <template #empty>
+          <div class="cloud-empty-state cloud-empty-state--plain">
+            <Icon icon="ep:delete" :size="64" class="cloud-empty-state__icon" />
+            <div class="cloud-empty-state__title">{{ t('cloud.recycle.empty') }}</div>
+          </div>
+        </template>
+        <el-table-column type="selection" width="50" />
       <el-table-column
         :label="t('cloud.recycle.columns.name')"
         min-width="250"
@@ -106,31 +116,34 @@
           {{ row.deletedByName || '-' }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('cloud.recycle.columns.actions')" width="150" fixed="right">
+      <el-table-column
+        :label="t('cloud.recycle.columns.actions')"
+        min-width="190"
+        fixed="right"
+        align="center"
+      >
         <template #default="{ row }">
-          <el-button link type="primary" @click="handleRestore(row)">
-            {{ t('cloud.recycle.columns.restore') }}
-          </el-button>
-          <el-button link type="danger" @click="handlePermanentDelete(row)">
-            {{ t('cloud.recycle.columns.delete') }}
-          </el-button>
+          <div class="recycle-row-actions">
+            <el-button link type="primary" @click="handleRestore(row)">
+              {{ t('cloud.recycle.columns.restore') }}
+            </el-button>
+            <el-button link type="danger" @click="handlePermanentDelete(row)">
+              {{ t('cloud.recycle.columns.delete') }}
+            </el-button>
+          </div>
         </template>
       </el-table-column>
-    </el-table>
+      </el-table>
+    </div>
 
     <!-- 分页 -->
     <Pagination
+      class="cloud-manage-pagination"
       :total="total"
       v-model:page="queryParams.pageNo"
       v-model:limit="queryParams.pageSize"
       @pagination="getList"
     />
-
-    <!-- 空状态 -->
-    <div v-if="!loading && list.length === 0" class="empty-state">
-      <Icon icon="ep:delete" :size="64" color="#C0C4CC" />
-      <p>{{ t('cloud.recycle.empty') }}</p>
-    </div>
   </ContentWrap>
 </template>
 
@@ -334,7 +347,18 @@ onMounted(() => {
 })
 </script>
 
+<style lang="scss" src="../styles/cloud-drive-premium.scss"></style>
+
 <style lang="scss" scoped>
+.recycle-row-actions {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
 .file-name-cell {
   display: flex;
   align-items: center;
@@ -345,15 +369,4 @@ onMounted(() => {
   }
 }
 
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 60px 0;
-
-  p {
-    margin-top: 16px;
-    color: var(--el-text-color-secondary);
-  }
-}
 </style>

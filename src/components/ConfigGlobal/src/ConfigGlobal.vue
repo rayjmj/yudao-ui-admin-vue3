@@ -29,17 +29,24 @@ onMounted(() => {
 
 const { width } = useWindowSize()
 
-// 监听窗口变化
+// 监听窗口变化（须跳过 width=0 的初始帧，否则会误判为移动端并强制折叠，侧栏图标一闪后异常）
 watch(
   () => width.value,
-  (width: number) => {
-    if (width < 768) {
+  (w: number) => {
+    if (!w) {
+      return
+    }
+    if (w < 768) {
       !appStore.getMobile ? appStore.setMobile(true) : undefined
       setCssVar('--left-menu-min-width', '0')
       appStore.setCollapse(true)
       appStore.getLayout !== 'classic' ? appStore.setLayout('classic') : undefined
     } else {
-      appStore.getMobile ? appStore.setMobile(false) : undefined
+      if (appStore.getMobile) {
+        appStore.setMobile(false)
+        // 离开移动端断点前若被自动折叠，恢复展开以免桌面侧栏只剩空色块
+        appStore.setCollapse(false)
+      }
       setCssVar('--left-menu-min-width', '64px')
     }
   },

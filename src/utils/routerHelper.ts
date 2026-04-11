@@ -90,6 +90,34 @@ export const getRawRoute = (route: RouteLocationNormalized): RouteLocationNormal
   }
 }
 
+/** 发起申请：统一为文档+加号，避免后端误配 emoji / 非业务图标 */
+const BPM_PROCESS_CREATE_ICON = 'ep:document-add'
+
+function normalizeMenuIcon(
+  metaTitle: string | undefined,
+  menuPath: string | undefined,
+  componentPath: string | undefined,
+  icon: string | undefined
+): string | undefined {
+  const title = (metaTitle || '').trim()
+  const pathRaw = (menuPath || '').trim()
+  const path = pathRaw.replace(/\/+$/, '').replace(/^\/+/, '').toLowerCase()
+  const comp = (componentPath || '').replace(/^\//, '').toLowerCase()
+
+  const isProcessCreate =
+    title === 'sys.menu.bpmProcessCreate' ||
+    title === '发起申请' ||
+    path.includes('process-instance/create') ||
+    path.includes('processinstance/create') ||
+    comp.includes('processinstance/create') ||
+    comp.includes('process-instance/create')
+
+  if (isProcessCreate) {
+    return BPM_PROCESS_CREATE_ICON
+  }
+  return icon
+}
+
 // 后端控制路由生成
 export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecordRaw[] => {
   const res: AppRouteRecordRaw[] = []
@@ -97,9 +125,10 @@ export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecord
     // 1. 生成 meta 菜单元数据
     // 后端优先下发多语言 key（i18n_key / i18nKey），没有则回退到菜单名称
     const i18nKey = (route as any).i18n_key ?? (route as any).i18nKey
+    const metaTitle = i18nKey ?? route.name
     const meta = {
-      title: i18nKey ?? route.name,
-      icon: route.icon,
+      title: metaTitle,
+      icon: normalizeMenuIcon(metaTitle, route.path, route.component, route.icon),
       hidden: !route.visible,
       noCache: !route.keepAlive,
       alwaysShow:

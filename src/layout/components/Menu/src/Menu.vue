@@ -103,10 +103,15 @@ export default defineComponent({
           collapse={
             unref(layout) === 'top' || unref(layout) === 'cutMenu' ? false : unref(collapse)
           }
+          /* 关闭 EP 折叠宽度动画：过渡会给 ul 设 overflow:hidden 且整树 key 随 collapse 重建，易与 Icon 内联 SVG 注入冲突，出现「闪一下后图标没了」 */
+          collapseTransition={false}
           uniqueOpened={unref(layout) === 'top' ? false : unref(uniqueOpened)}
           backgroundColor="var(--left-menu-bg-color)"
           textColor="var(--left-menu-text-color)"
           activeTextColor="var(--left-menu-text-active-color)"
+          /* 默认仅作兜底；实际 SubMenu 按层级传 popperOffset（见 useRenderMenuItem） */
+          /* 与 var.css --menu-flyout-gap、useRenderMenuItem MENU_FLYOUT_GAP_PX 同值 */
+          popperOffset={14}
           popperClass={
             unref(menuMode) === 'vertical'
               ? `${prefixCls}-popper--vertical`
@@ -204,25 +209,7 @@ $prefix-cls: #{$namespace}-menu;
     }
   }
 
-  // 折叠时的最小宽度
-  :deep(.#{$elNamespace}-menu--collapse) {
-    width: var(--left-menu-min-width);
-
-    &>.is-active,
-    &>.is-active>.#{$elNamespace}-sub-menu__title {
-      position: relative;
-      background-color: var(--left-menu-collapse-bg-active-color) !important;
-    }
-  }
-
-  // 折叠动画的时候，就需要把文字给隐藏掉
-  :deep(.horizontal-collapse-transition) {
-
-    // transition: 0s width ease-in-out, 0s padding-left ease-in-out, 0s padding-right ease-in-out !important;
-    .#{$prefix-cls}__title {
-      display: none;
-    }
-  }
+  /* 折叠宽度由 EP 与 --left-menu-min-width 共同约束；选中态样式在 __vertical 折叠块内做胶囊形 */
 
   // 垂直菜单：留白、圆角、选中投影
   &__vertical {
@@ -288,13 +275,133 @@ $prefix-cls: #{$namespace}-menu;
     }
 
     :deep(.#{$elNamespace}-menu--vertical.#{$elNamespace}-menu--collapse) {
-      padding: 8px 6px;
+      width: var(--left-menu-min-width);
+      /* 左右对称留白，条目本身 margin 只上下，避免整条图标列视觉偏左/偏右 */
+      padding: 10px 10px;
+      box-sizing: border-box;
+      --el-menu-base-level-padding: 0px;
+      --el-menu-icon-width: 20px;
+
+      & > .#{$elNamespace}-menu-item,
+      & > .#{$elNamespace}-sub-menu {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      /*
+       * menu-item 走 Tooltip，触发区是绝对铺满；sub-menu 走普通 title 行。
+       * 两者都要同一套 flex 居中，否则上下看图标会偏左/偏右不一致。
+       */
+      .#{$elNamespace}-menu-item {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .#{$elNamespace}-menu-tooltip__trigger {
+        justify-content: center !important;
+        align-items: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      .#{$elNamespace}-sub-menu > .#{$elNamespace}-sub-menu__title {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .#{$elNamespace}-sub-menu__icon-arrow {
+        position: absolute !important;
+        right: 0 !important;
+        width: 0 !important;
+        height: 0 !important;
+        overflow: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        margin: 0 !important;
+      }
 
       .#{$elNamespace}-menu-item,
       .#{$elNamespace}-sub-menu > .#{$elNamespace}-sub-menu__title {
-        border-radius: 10px;
+        border-radius: 12px;
         margin: 4px 0;
+        min-height: 44px;
+        overflow: visible;
+      }
+
+      /* 选中：左右留白胶囊 + 轻微渐变，避免通栏死板蓝条 */
+      .#{$elNamespace}-menu-item.is-active {
+        background: linear-gradient(
+          145deg,
+          rgba(var(--el-color-primary-rgb), 0.82),
+          var(--left-menu-bg-active-color)
+        ) !important;
+        box-shadow:
+          0 4px 14px rgba(0, 0, 0, 0.18),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        font-weight: 600;
+      }
+
+      .#{$elNamespace}-sub-menu.is-active > .#{$elNamespace}-sub-menu__title {
+        background: linear-gradient(
+          145deg,
+          rgba(var(--el-color-primary-rgb), 0.82),
+          var(--left-menu-collapse-bg-active-color)
+        ) !important;
+        box-shadow:
+          0 4px 14px rgba(0, 0, 0, 0.18),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+
+      .#{$elNamespace}-menu-item.is-active:hover,
+      .#{$elNamespace}-sub-menu.is-active > .#{$elNamespace}-sub-menu__title:hover {
+        background: linear-gradient(
+          145deg,
+          rgba(var(--el-color-primary-rgb), 0.88),
+          var(--left-menu-bg-active-color)
+        ) !important;
+      }
+
+      .#{$elNamespace}-menu-item .#{$elNamespace}-icon,
+      .#{$elNamespace}-sub-menu__title .#{$elNamespace}-icon {
+        font-size: 18px !important;
+        line-height: 1 !important;
+      }
+
+      /*
+       * EP 折叠：.el-menu--collapse > .el-menu-item > span与 sub-menu__title > span
+       * 统一 height:0;width:0;visibility:hidden，用于藏标题文案。
+       * 我们用 span.v-menu__icon 包图标，也会被藏掉 → 折叠后「图标没了」。
+       * 仅恢复图标容器，不动 .v-menu__title。
+       */
+      .#{$elNamespace}-menu-item > span.v-menu__icon,
+      .#{$elNamespace}-sub-menu > .#{$elNamespace}-sub-menu__title > span.v-menu__icon,
+      .v-menu__icon {
+        display: inline-flex !important;
+        align-items: center;
         justify-content: center;
+        height: 22px !important;
+        width: 22px !important;
+        min-height: 22px !important;
+        min-width: 22px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        flex-shrink: 0;
+        overflow: visible !important;
+        visibility: visible !important;
+        opacity: 1 !important;
       }
     }
   }
@@ -336,17 +443,134 @@ $prefix-cls: #{$namespace}-menu;
 <style lang="scss">
 $prefix-cls: #{$namespace}-menu-popper;
 
-.#{$prefix-cls}--vertical,
-.#{$prefix-cls}--horizontal {
+/* 二三级弹出层：底色与侧栏一致，避免渐变/泛白；加大层级 z-index 防错位叠影 */
+.#{$prefix-cls}--vertical {
+  &.el-popper {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    z-index: var(--menu-popup-z-index) !important;
+  }
 
-  // 设置选中时子标题的颜色
+  &.el-popper.is-light {
+    background: transparent !important;
+  }
+
+  &.#{$elNamespace}-menu--popup-container,
+  .#{$elNamespace}-menu--popup-container {
+    padding: 8px !important;
+    background: var(--menu-popup-bg) !important;
+    border-radius: var(--menu-popup-radius) !important;
+    border: 1px solid var(--menu-popup-border) !important;
+    box-shadow: var(--menu-popup-shadow) !important;
+  }
+
+  .#{$elNamespace}-menu--popup {
+    min-width: 216px !important;
+    padding: 4px !important;
+    border: none !important;
+    border-radius: var(--menu-popup-inner-radius) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* 嵌套 SubMenu 的 popper 叠在上一级之上，避免视觉上「糊成一层」 */
+  .#{$elNamespace}-menu--popup-container .el-popper.#{$prefix-cls}--vertical {
+    z-index: calc(var(--menu-popup-z-index) + 30) !important;
+  }
+
+  .#{$elNamespace}-menu-item {
+    margin: 3px 6px !important;
+    padding: 0 12px !important;
+    min-height: 42px !important;
+    border-radius: 10px !important;
+    color: var(--left-menu-text-color) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.02em;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  /* 有子级的行：右侧为箭头留足空间，避免三级面板盖住箭头显得乱 */
+  .#{$elNamespace}-sub-menu > .#{$elNamespace}-sub-menu__title {
+    margin: 3px 6px !important;
+    padding: 0 12px !important;
+    padding-right: 36px !important;
+    min-height: 42px !important;
+    border-radius: 10px !important;
+    color: var(--left-menu-text-color) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.02em;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .#{$elNamespace}-menu-item .#{$elNamespace}-icon,
+  .#{$elNamespace}-sub-menu__title .#{$elNamespace}-icon {
+    margin-right: 10px !important;
+    font-size: 18px !important;
+  }
+
+  .#{$elNamespace}-sub-menu__icon-arrow {
+    right: 12px !important;
+    font-size: 12px !important;
+    opacity: 0.55 !important;
+  }
+
+  .#{$elNamespace}-menu-item:not(.is-active):hover,
+  .#{$elNamespace}-sub-menu:not(.is-disabled) > .#{$elNamespace}-sub-menu__title:hover {
+    color: var(--left-menu-text-active-color) !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .#{$elNamespace}-menu-item.is-active {
+    color: var(--left-menu-text-active-color) !important;
+    background: linear-gradient(
+      145deg,
+      rgba(var(--el-color-primary-rgb), 0.88),
+      var(--left-menu-bg-active-color)
+    ) !important;
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    font-weight: 600 !important;
+  }
+
+  .#{$elNamespace}-menu-item.is-active:hover {
+    background: linear-gradient(
+      145deg,
+      rgba(var(--el-color-primary-rgb), 0.92),
+      var(--left-menu-bg-active-color)
+    ) !important;
+  }
+
+  .is-active > .#{$elNamespace}-sub-menu__title {
+    color: var(--left-menu-text-active-color) !important;
+  }
+
+  /* 嵌套子级略缩进，层次更清晰 */
+  .#{$elNamespace}-menu .#{$elNamespace}-menu-item,
+  .#{$elNamespace}-menu .#{$elNamespace}-sub-menu > .#{$elNamespace}-sub-menu__title {
+    margin: 2px 4px !important;
+    min-height: 38px !important;
+    border-radius: 8px !important;
+  }
+}
+
+.#{$prefix-cls}--horizontal {
   .is-active {
-    &>.el-sub-menu__title {
+    & > .el-sub-menu__title {
       color: var(--left-menu-text-active-color) !important;
     }
   }
 
-  // 设置子菜单悬停的高亮和背景色
   .el-sub-menu__title,
   .el-menu-item {
     &:hover {
@@ -355,7 +579,6 @@ $prefix-cls: #{$namespace}-menu-popper;
     }
   }
 
-  // 设置选中时的高亮背景
   .el-menu-item.is-active {
     position: relative;
     background-color: var(--left-menu-bg-active-color) !important;

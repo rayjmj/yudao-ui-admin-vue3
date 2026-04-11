@@ -1,0 +1,257 @@
+/**
+ * 企业云盘模块统一视觉：双栏浏览、表格、筛选区、空状态
+ * 由各页面通过 <style lang="scss" src="..."> 引入（非 scoped）
+ */
+
+/* ========== 企业 / 我的 / 部门 双栏布局 ========== */
+.cloud-drive-container {
+  display: flex;
+  height: calc(100vh - 120px);
+  max-height: calc(100vh - 120px);
+  background: var(--el-bg-color);
+  border-radius: 14px;
+  border: 1px solid var(--el-border-color-lighter);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 28px rgba(15, 23, 42, 0.07);
+  overflow: hidden;
+}
+
+.folder-tree-panel {
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--el-fill-color-blank);
+  border-right: 1px solid var(--el-border-color-lighter);
+
+  .dept-selector {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--el-border-color-lighter);
+    background: var(--el-bg-color);
+
+    .el-select {
+      width: 100%;
+    }
+  }
+
+  .panel-header {
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--el-border-color-lighter);
+    background: var(--el-bg-color);
+
+    .panel-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--el-text-color-primary);
+    }
+  }
+
+  .tree-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 10px 16px;
+  }
+
+  .all-files-item {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--el-text-color-regular);
+    border: 1px solid transparent;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      background: var(--el-fill-color-light);
+      border-color: var(--el-border-color-lighter);
+    }
+
+    &.active {
+      color: var(--el-color-primary);
+      background: var(--el-color-primary-light-9);
+      border-color: var(--el-color-primary-light-5);
+      box-shadow: 0 1px 3px rgba(59, 130, 246, 0.12);
+    }
+
+    .item-icon {
+      margin-right: 10px;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.file-list-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--el-bg-color);
+}
+
+/* ========== 表格容器（列表视图 / 传输 / 分享 / 回收） ========== */
+.cloud-table-shell {
+  border-radius: 12px;
+  border: 1px solid var(--el-border-color-lighter);
+  overflow: hidden;
+  background: var(--el-bg-color);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+
+  .el-table {
+    --el-table-header-bg-color: var(--el-fill-color-light);
+    --el-table-row-hover-bg-color: var(--el-fill-color-light);
+  }
+
+  .el-table__header-wrapper th.el-table__cell {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--el-text-color-primary);
+  }
+
+  .el-table__body-wrapper .el-table__row {
+    transition: background 0.15s ease;
+  }
+}
+
+.cloud-table-shell--fill {
+  height: 100%;
+  min-height: 0;
+}
+
+/* ========== 传输列表工具栏 ========== */
+.cloud-transfer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+  row-gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--el-border-color-lighter);
+  background: linear-gradient(
+    180deg,
+    var(--el-fill-color-blank) 0%,
+    var(--el-bg-color) 100%
+  );
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .transfer-toolbar-divider {
+    height: 28px;
+    margin: 0 2px;
+  }
+
+  .transfer-search-input {
+    width: 200px;
+  }
+
+  .el-radio-group {
+    box-shadow: none;
+  }
+
+  .el-input {
+    --el-input-border-radius: 10px;
+  }
+}
+
+.cloud-transfer-section {
+  min-height: 320px;
+}
+
+/* ========== 分享 / 回收：双卡片；筛选区用 gap 控行距，避免「顶 padding + 底 padding + 末行 margin」导致上窄下宽 ========== */
+.cloud-manage-filter-card .cloud-manage-filter-form.el-form--inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 20px;
+  row-gap: 12px;
+}
+
+.cloud-manage-filter-card .cloud-manage-filter-form.el-form--inline .el-form-item {
+  margin-right: 0;
+  margin-bottom: 0;
+}
+
+.cloud-manage-filter-form {
+  margin-bottom: 0;
+}
+
+.cloud-manage-list-card .cloud-table-shell {
+  margin-top: 0;
+}
+
+.cloud-manage-pagination {
+  margin-top: 12px;
+}
+
+/* ========== 空状态 ========== */
+.cloud-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 24px 88px;
+  text-align: center;
+  color: var(--el-text-color-secondary);
+  border-radius: 12px;
+  border: 1px dashed var(--el-border-color);
+  background: linear-gradient(
+    180deg,
+    var(--el-fill-color-blank) 0%,
+    var(--el-bg-color) 70%
+  );
+  margin-bottom: 8px;
+
+  .cloud-empty-state__icon {
+    margin-bottom: 20px;
+    opacity: 0.55;
+  }
+
+  .cloud-empty-state__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--el-text-color-primary);
+    margin-bottom: 8px;
+  }
+
+  .cloud-empty-state__hint {
+    font-size: 14px;
+    color: var(--el-text-color-placeholder);
+    max-width: 360px;
+    line-height: 1.55;
+  }
+}
+
+.cloud-transfer-clear {
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* 嵌在 el-table 的 empty 插槽内：无外层边框 */
+.cloud-empty-state--plain {
+  margin: 0;
+  border: none;
+  background: transparent;
+  padding: 48px 20px 56px;
+  box-shadow: none;
+}

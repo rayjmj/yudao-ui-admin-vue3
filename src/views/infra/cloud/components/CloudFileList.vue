@@ -1,89 +1,97 @@
 <template>
   <div class="cloud-file-list">
     <!-- 工具栏 -->
-    <div class="toolbar">
-      <div class="toolbar-left">
-        <el-button type="primary" @click="handleUpload" v-hasPermi="['infra:cloud:file:create']">
-          <Icon icon="ep:upload" class="mr-5px" />
-          {{ t('cloud.fileList.uploadFile') }}
-        </el-button>
-        <el-button @click="handleNewFolder" v-hasPermi="['infra:cloud:folder:create']">
-          <Icon icon="ep:folder-add" class="mr-5px" />
-          {{ t('cloud.fileList.newFolder') }}
-        </el-button>
-        <!-- 批量操作按钮 -->
-        <template v-if="selectedItems.length > 0">
-          <el-divider direction="vertical" />
-          <el-button @click="handleBatchDownload">
-            <Icon icon="ep:download" class="mr-5px" />
-            {{ t('cloud.fileList.download') }}
-          </el-button>
-          <el-button @click="handleBatchMove">
-            <Icon icon="ep:rank" class="mr-5px" />
-            {{ t('cloud.fileList.move') }}
-          </el-button>
-          <el-button type="danger" @click="handleBatchDelete">
-            <Icon icon="ep:delete" class="mr-5px" />
-            {{ t('cloud.fileList.delete') }}
-          </el-button>
-          <span class="selected-count">
-            {{ t('cloud.fileList.selectedCount', { count: selectedItems.length }) }}
-          </span>
-        </template>
-      </div>
-      <div class="toolbar-right">
-        <!-- 搜索 -->
-        <el-input
-          v-model="searchKeyword"
-          :placeholder="t('cloud.fileList.searchPlaceholder')"
-          clearable
-          style="width: 200px"
-          @keyup.enter="handleSearch"
-        >
-          <template #prefix>
-            <Icon icon="ep:search" />
-          </template>
-        </el-input>
-        <!-- 排序 -->
-        <el-dropdown trigger="click" @command="handleSortChange">
-          <el-button text>
-            <Icon icon="ep:sort" class="mr-5px" />
-            {{ currentSortLabel }}
-          </el-button>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item
-                v-for="item in sortOptions"
-                :key="item.value"
-                :command="item.value"
-              >
-                {{ item.label }}
-              </el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
-        <!-- 视图切换 -->
-        <el-radio-group v-model="viewMode" size="small" class="view-switch">
-          <el-radio-button value="list">
-            <Icon icon="ep:list" />
-          </el-radio-button>
-          <el-radio-button value="grid">
-            <Icon icon="ep:grid" />
-          </el-radio-button>
-        </el-radio-group>
+    <div class="toolbar cloud-file-toolbar">
+      <div class="toolbar-row">
+        <div class="toolbar-start">
+          <div class="toolbar-search-group">
+            <el-input
+              v-model="searchKeyword"
+              class="toolbar-search-input"
+              :placeholder="t('cloud.fileList.searchPlaceholder')"
+              clearable
+              @keyup.enter="handleSearch"
+            >
+              <template #prefix>
+                <Icon icon="ep:search" />
+              </template>
+            </el-input>
+          </div>
+          <div class="toolbar-actions-group">
+            <el-button type="primary" @click="handleUpload" v-hasPermi="['infra:cloud:file:create']">
+              <Icon icon="ep:upload" class="mr-5px" />
+              {{ t('cloud.fileList.uploadFile') }}
+            </el-button>
+            <el-button @click="handleNewFolder" v-hasPermi="['infra:cloud:folder:create']">
+              <Icon icon="ep:folder-add" class="mr-5px" />
+              {{ t('cloud.fileList.newFolder') }}
+            </el-button>
+            <template v-if="selectedItems.length > 0">
+              <el-divider direction="vertical" class="toolbar-batch-divider" />
+              <el-button @click="handleBatchDownload">
+                <Icon icon="ep:download" class="mr-5px" />
+                {{ t('cloud.fileList.download') }}
+              </el-button>
+              <el-button @click="handleBatchMove">
+                <Icon icon="ep:rank" class="mr-5px" />
+                {{ t('cloud.fileList.move') }}
+              </el-button>
+              <el-button type="danger" @click="handleBatchDelete">
+                <Icon icon="ep:delete" class="mr-5px" />
+                {{ t('cloud.fileList.delete') }}
+              </el-button>
+              <span class="selected-count">
+                {{ t('cloud.fileList.selectedCount', { count: selectedItems.length }) }}
+              </span>
+            </template>
+          </div>
+        </div>
+        <div class="toolbar-view-group">
+          <el-dropdown trigger="click" @command="handleSortChange">
+            <el-button text>
+              <Icon icon="ep:sort" class="mr-5px" />
+              {{ currentSortLabel }}
+            </el-button>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item
+                  v-for="item in sortOptions"
+                  :key="item.value"
+                  :command="item.value"
+                >
+                  {{ item.label }}
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+          <el-radio-group v-model="viewMode" size="small" class="view-switch">
+            <el-radio-button value="list">
+              <Icon icon="ep:list" />
+            </el-radio-button>
+            <el-radio-button value="grid">
+              <Icon icon="ep:grid" />
+            </el-radio-button>
+          </el-radio-group>
+        </div>
       </div>
     </div>
 
     <!-- 列表视图 -->
     <div v-if="viewMode === 'list'" class="list-view" v-loading="loading">
-      <el-table
-        ref="tableRef"
-        :data="displayList"
-        @selection-change="handleSelectionChange"
-        @row-contextmenu="handleRowContextMenu"
-        row-key="uniqueKey"
-        height="100%"
-      >
+      <div v-if="displayList.length === 0 && !loading" class="list-empty cloud-empty-state">
+        <Icon icon="ep:folder-opened" :size="72" class="cloud-empty-state__icon" />
+        <div class="cloud-empty-state__title">{{ t('cloud.fileList.empty') }}</div>
+        <div class="cloud-empty-state__hint">{{ t('cloud.fileList.emptyHint') }}</div>
+      </div>
+      <div v-else class="cloud-table-shell cloud-table-shell--fill">
+        <el-table
+          ref="tableRef"
+          :data="displayList"
+          @selection-change="handleSelectionChange"
+          @row-contextmenu="handleRowContextMenu"
+          row-key="uniqueKey"
+          height="100%"
+        >
         <el-table-column type="selection" width="50" />
         <el-table-column :label="t('cloud.recycle.columns.name')" min-width="300" show-overflow-tooltip>
           <template #default="{ row }">
@@ -189,7 +197,8 @@
             </el-dropdown>
           </template>
         </el-table-column>
-      </el-table>
+        </el-table>
+      </div>
     </div>
 
     <!-- 网格视图 -->
@@ -248,9 +257,10 @@
         </div>
       </div>
       <!-- 空状态 -->
-      <div v-if="displayList.length === 0 && !loading" class="empty-state">
-        <Icon icon="ep:folder-opened" :size="64" color="#C0C4CC" />
-        <p>{{ t('cloud.fileList.empty') }}</p>
+      <div v-if="displayList.length === 0 && !loading" class="grid-empty cloud-empty-state">
+        <Icon icon="ep:folder-opened" :size="72" class="cloud-empty-state__icon" />
+        <div class="cloud-empty-state__title">{{ t('cloud.fileList.empty') }}</div>
+        <div class="cloud-empty-state__hint">{{ t('cloud.fileList.emptyHint') }}</div>
       </div>
     </div>
 
@@ -631,6 +641,8 @@ defineExpose({
 })
 </script>
 
+<style lang="scss" src="../styles/cloud-drive-premium.scss"></style>
+
 <style lang="scss" scoped>
 .cloud-file-list {
   display: flex;
@@ -638,39 +650,105 @@ defineExpose({
   height: 100%;
 }
 
-.toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--el-border-color-light);
+.toolbar.cloud-file-toolbar {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+  background: linear-gradient(
+    180deg,
+    var(--el-fill-color-blank) 0%,
+    var(--el-bg-color) 100%
+  );
 
-  .toolbar-left {
+  .toolbar-row {
     display: flex;
     align-items: center;
-    gap: 8px;
-
-    .selected-count {
-      margin-left: 8px;
-      font-size: 13px;
-      color: var(--el-text-color-secondary);
-    }
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 10px;
+    row-gap: 10px;
   }
 
-  .toolbar-right {
+  .toolbar-start {
     display: flex;
     align-items: center;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+    row-gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
 
-    .view-switch {
-      margin-left: 8px;
-    }
+  .toolbar-search-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .toolbar-search-input {
+    width: 200px;
+  }
+
+  .toolbar-actions-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    row-gap: 10px;
+    min-height: 32px;
+  }
+
+  .toolbar-view-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .toolbar-batch-divider {
+    height: 28px;
+    margin: 0 2px;
+  }
+
+  .selected-count {
+    margin-left: 8px;
+    font-size: 13px;
+    color: var(--el-text-color-secondary);
+  }
+
+  :deep(.el-input) {
+    --el-input-border-radius: 10px;
   }
 }
 
-.list-view {
+/* 列表与网格共用内容区内边距；顶部留白避免表头/网格区贴紧工具栏底边线 */
+.list-view,
+.grid-view {
   flex: 1;
+  min-height: 0;
+  padding: 14px 14px 14px;
+  box-sizing: border-box;
+}
+
+.list-view {
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  .list-empty {
+    flex: 1;
+    min-height: 240px;
+    align-self: stretch;
+  }
+
+  .cloud-table-shell--fill {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
 
   .file-name-cell {
     display: flex;
@@ -702,10 +780,9 @@ defineExpose({
 .grid-view {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  flex: 1;
   gap: 16px;
-  padding: 16px;
   overflow-y: auto;
+  align-content: start;
 
   .file-card {
     position: relative;
@@ -715,12 +792,16 @@ defineExpose({
     padding: 16px 8px;
     cursor: pointer;
     border: 1px solid var(--el-border-color-lighter);
-    border-radius: 8px;
-    transition: all 0.2s;
+    border-radius: 12px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
 
     &:hover {
       border-color: var(--el-color-primary-light-5);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      transform: translateY(-1px);
 
       .card-checkbox {
         opacity: 1;
@@ -795,18 +876,9 @@ defineExpose({
     }
   }
 
-  .empty-state {
-    display: flex;
-    flex-direction: column;
+  .grid-empty {
     grid-column: 1 / -1;
-    align-items: center;
-    justify-content: center;
-    padding: 60px 0;
-
-    p {
-      margin-top: 16px;
-      color: var(--el-text-color-secondary);
-    }
+    min-height: 280px;
   }
 }
 

@@ -300,7 +300,10 @@ defineExpose({
     background: transparent;
 
     .el-tree-node__content {
-      height: 36px;
+      height: 38px;
+      margin-bottom: 2px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
 
       &:hover {
         background-color: var(--el-fill-color-light);
@@ -309,6 +312,7 @@ defineExpose({
 
     .el-tree-node.is-current > .el-tree-node__content {
       background-color: var(--el-color-primary-light-9);
+      font-weight: 500;
     }
   }
 

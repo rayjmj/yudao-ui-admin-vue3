@@ -1,7 +1,11 @@
 <template>
-  <ContentWrap>
-    <!-- 搜索 -->
-    <el-form :model="queryParams" ref="queryFormRef" :inline="true" class="-mb-15px">
+  <ContentWrap class="cloud-manage-filter-card">
+    <el-form
+      :model="queryParams"
+      ref="queryFormRef"
+      :inline="true"
+      class="cloud-manage-filter-form"
+    >
       <el-form-item :label="t('cloud.shareManage.resourceName')" prop="resourceName">
         <el-input
           v-model="queryParams.resourceName"
@@ -39,14 +43,21 @@
     </el-form>
   </ContentWrap>
 
-  <ContentWrap>
-    <!-- 分享列表 -->
-    <el-table
-      v-loading="loading"
-      :data="list"
-      @selection-change="handleSelectionChange"
-    >
-      <el-table-column type="selection" width="50" :selectable="checkSelectable" />
+  <ContentWrap class="cloud-manage-list-card">
+    <div class="cloud-table-shell">
+      <el-table
+        v-loading="loading"
+        :data="list"
+        @selection-change="handleSelectionChange"
+      >
+        <template #empty>
+          <div class="cloud-empty-state cloud-empty-state--plain">
+            <Icon icon="ep:share" :size="64" class="cloud-empty-state__icon" />
+            <div class="cloud-empty-state__title">{{ t('cloud.shareManage.listEmpty') }}</div>
+            <div class="cloud-empty-state__hint">{{ t('cloud.shareManage.listEmptyHint') }}</div>
+          </div>
+        </template>
+        <el-table-column type="selection" width="50" :selectable="checkSelectable" />
       <el-table-column :label="t('cloud.shareManage.columnResourceName')" min-width="200" show-overflow-tooltip>
         <template #default="{ row }">
           <div class="resource-cell">
@@ -111,10 +122,12 @@
           </div>
         </template>
       </el-table-column>
-    </el-table>
+      </el-table>
+    </div>
 
     <!-- 分页 -->
     <Pagination
+      class="cloud-manage-pagination"
       :total="total"
       v-model:page="queryParams.pageNo"
       v-model:limit="queryParams.pageSize"
@@ -328,6 +341,8 @@ onMounted(() => {
   getList()
 })
 </script>
+
+<style lang="scss" src="../styles/cloud-drive-premium.scss"></style>
 
 <style lang="scss" scoped>
 .resource-cell {

@@ -4,7 +4,8 @@
   /* 侧栏略加宽，标题与图标更易呼吸 */
   --left-menu-max-width: 236px;
 
-  --left-menu-min-width: 64px;
+  /* 折叠后：与 18px 图标比例协调（原约 64px，略宽便于点击） */
+  --left-menu-min-width: 68px;
 
   --left-menu-bg-color: #0a1628;
 
@@ -17,6 +18,22 @@
   --left-menu-text-active-color: #fff;
 
   --left-menu-collapse-bg-active-color: var(--el-color-primary);
+
+  /* 折叠时二三级弹出：与侧栏同色，仅用描边/阴影与内容区分离 */
+  --menu-popup-radius: 14px;
+  --menu-popup-inner-radius: 10px;
+  --menu-popup-bg: var(--left-menu-bg-color);
+  --menu-popup-border: rgba(255, 255, 255, 0.06);
+  --menu-popup-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.35),
+    inset -1px 0 0 rgba(255, 255, 255, 0.04);
+  --menu-popup-z-index: 3400;
+
+  /*
+   * 折叠飞层：侧栏→一级、一级→二级… 与 Popper offset 使用同一数值（useRenderMenuItem 内同步改数字）
+   * 单位 px，略大防重叠，略小防「大缝」
+   */
+  --menu-flyout-gap: 14;
   /* left menu end */
 
   /* logo start */
@@ -48,7 +65,8 @@
   /* tab menu start */
   --tab-menu-max-width: 80px;
 
-  --tab-menu-min-width: 30px;
+  /* 与主菜单折叠图标尺度接近，避免 Tab 列裁切 */
+  --tab-menu-min-width: 64px;
 
   --tab-menu-collapse-height: 36px;
   /* tab menu end */

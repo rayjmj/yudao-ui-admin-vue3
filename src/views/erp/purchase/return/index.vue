@@ -29,9 +29,9 @@
           :label-formatter="(p) => (p.barCode ? `${p.name}（${p.barCode}）` : p.name)"
         />
       </el-form-item>
-      <el-form-item :label="t('erp.purchase.return.returnTime')" prop="inTime">
+      <el-form-item :label="t('erp.purchase.return.returnTime')" prop="returnTime">
         <el-date-picker
-          v-model="queryParams.inTime"
+          v-model="queryParams.returnTime"
           value-format="YYYY-MM-DD HH:mm:ss"
           type="daterange"
           :start-placeholder="t('erp.purchase.return.returnTimeStartPlaceholder')"

@@ -129,12 +129,12 @@
       <el-table-column :label="t('hr.attendance.record.dept')" align="center" prop="deptName" min-width="150" />
       <el-table-column :label="t('hr.attendance.common.dateRange')" align="center" prop="attendanceDate" min-width="120">
         <template #default="scope">
-          {{ scope.row.attendanceDate?.substring(0, 10) }}
+          {{ formatAttendanceDate(scope.row.attendanceDate) }}
         </template>
       </el-table-column>
       <el-table-column :label="t('hr.attendance.daily.checkIn')" align="center" min-width="110">
         <template #default="scope">
-          <span v-if="scope.row.checkInTime">{{ scope.row.checkInTime?.substring(11, 16) }}</span>
+          <span v-if="scope.row.checkInTime">{{ formatClockHm(scope.row.checkInTime) }}</span>
           <el-tag v-else type="danger" size="small">
             {{ t('hr.attendance.daily.missTimes') }}
           </el-tag>
@@ -147,7 +147,7 @@
       </el-table-column>
       <el-table-column :label="t('hr.attendance.daily.checkOut')" align="center" min-width="110">
         <template #default="scope">
-          <span v-if="scope.row.checkOutTime">{{ scope.row.checkOutTime?.substring(11, 16) }}</span>
+          <span v-if="scope.row.checkOutTime">{{ formatClockHm(scope.row.checkOutTime) }}</span>
           <el-tag v-else type="danger" size="small">
             {{ t('hr.attendance.daily.missTimes') }}
           </el-tag>
@@ -200,6 +200,7 @@
 
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
+import { dateFormatter } from '@/utils/formatTime'
 import { AttendanceDailyApi, AttendanceDailyVO } from '@/api/attendance/daily'
 import { AttendanceGroupApi } from '@/api/attendance/group'
 
@@ -221,6 +222,33 @@ const queryParams = reactive({
   attendanceDate: []
 })
 const queryFormRef = ref()
+
+/** 与打卡记录页一致：后端可能返回字符串、时间戳或 LocalDate 数组 [y,m,d] */
+function formatAttendanceDate(val: string | number | number[] | null | undefined): string {
+  if (val == null) return ''
+  if (Array.isArray(val) && val.length >= 3) {
+    const [y, m, d] = val
+    const pad = (n: number) => String(n).padStart(2, '0')
+    return `${y}-${pad(m)}-${pad(d)}`
+  }
+  if (typeof val === 'number') {
+    const s = dateFormatter(null, null, val)
+    return s ? s.substring(0, 10) : ''
+  }
+  if (typeof val === 'string') return val.substring(0, 10)
+  return ''
+}
+
+/** 取 HH:mm：支持 "yyyy-MM-dd HH:mm:ss" 字符串、时间戳 */
+function formatClockHm(val: string | number | null | undefined): string {
+  if (val == null || val === '') return ''
+  if (typeof val === 'string') {
+    if (val.length >= 16) return val.substring(11, 16)
+    return val
+  }
+  const s = dateFormatter(null, null, val)
+  return s.length >= 16 ? s.substring(11, 16) : s
+}
 
 // 简单统计
 const stats = computed(() => {

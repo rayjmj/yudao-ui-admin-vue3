@@ -150,6 +150,8 @@ const messages = {
     remark: 'Remark',
     enabled: 'Enabled',
     disabled: 'Disabled',
+    yes: 'Yes',
+    no: 'No',
     add: 'Add',
     edit: 'Edit',
     delete: 'Delete',
@@ -693,7 +695,13 @@ const messages = {
     yield: 'Yield',
     dynamic: 'Dynamic',
     push: 'push',
-    follow: 'Follow'
+    follow: 'Follow',
+    dataInsight: 'Insights',
+    chartActivityTrend: '7-day activity trend',
+    chartTaskMix: 'Item mix',
+    chartWeeklyLoad: 'Weekly load overview',
+    goHandle: 'Open',
+    viewSchedule: 'Calendar'
   },
   form: {
     input: 'Input',
@@ -1332,7 +1340,8 @@ const messages = {
       customVisible: 'Specific users',
       open: 'Open',
       moveTo: 'Move to',
-      empty: 'No files'
+      empty: 'No files',
+      emptyHint: 'Upload files or create a folder to get started'
     },
     breadcrumb: {
       allFiles: 'All files'
@@ -1375,7 +1384,7 @@ const messages = {
       inheritTip: 'Subfolders will automatically inherit parent folder permissions',
       nameRequired: 'Folder name is required',
       nameLengthLimit: 'Folder name length must be 1-50 characters',
-      nameInvalid: 'Folder name cannot contain \\\\ / : * ? " < > |',
+      nameInvalid: 'Folder name cannot contain \\, /, :, *, ?, ", |, or angle brackets',
       visibleUserRequired: 'Please select at least one user',
       createSuccess: 'Created successfully',
       renameSuccess: 'Renamed successfully',
@@ -1525,7 +1534,9 @@ const messages = {
       cancelConfirm: 'Cancel this share? The link will become invalid.',
       cancelBatchConfirm: 'Cancel {count} selected shares?',
       cancelSuccess: 'Cancelled successfully',
-      copyToClipboardSuccess: 'Copied to clipboard'
+      copyToClipboardSuccess: 'Copied to clipboard',
+      listEmpty: 'No shares yet',
+      listEmptyHint: 'Create a share from the file list to manage it here'
     },
     shareAccess: {
       loadingText: 'Loading share content...',
@@ -1920,6 +1931,21 @@ const messages = {
   },
   /** BPM */
   bpm: {
+    modelForm: {
+      stepProgress: 'Step {current} of {total}',
+      restore: 'Restore',
+      pageSubtitle: 'Workflow model',
+      sectionBasic: 'Basics',
+      sectionBasicHint: 'Key and category are used in APIs and listings.',
+      sectionDisplay: 'Display & description',
+      sectionDisplayHint: 'Shown on start pages and in the process list.',
+      sectionI18n: 'i18n JSON (optional)',
+      sectionI18nHint: 'For clients (e.g. App): use keys zh / en / ja.',
+      sectionType: 'Type & visibility',
+      sectionTypeHint: 'Designer type and whether the process is visible in the portal.',
+      sectionPermission: 'Start rules & admins',
+      sectionPermissionHint: 'Who can start the process and who maintains it.'
+    },
     category: {
       name: 'Category Name',
       namePlaceholder: 'Enter category name',
@@ -2068,7 +2094,15 @@ const messages = {
       cancelReasonRequired: 'Cancel reason is required',
       cancelSuccess: 'Cancelled successfully',
       loadError: 'Failed to load process instance list',
-      recreateError: 'Recreate failed: this process uses business form and does not support recreate'
+      recreateError: 'Recreate failed: this process uses business form and does not support recreate',
+      create: {
+        navTitle: 'Categories',
+        navSubtitle: 'Browse by business area',
+        searchPlaceholder: 'Search process or application name',
+        emptySearch: 'No matching processes',
+        recreateFailedNoInstance: 'Recreate failed: process instance does not exist',
+        recreateFailedNoDefinition: 'Recreate failed: process definition does not exist'
+      }
     },
     processDetail: {
       tabs: {
@@ -2539,6 +2573,21 @@ const messages = {
       roomCapacity: 'Capacity',
       roomEquipment: 'Equipment',
       roomStatus: 'Status',
+      form: {
+        add: 'Add meeting room',
+        edit: 'Edit meeting room',
+        name: 'Room name',
+        namePlaceholder: 'Enter room name',
+        location: 'Location',
+        locationPlaceholder: 'Enter location or floor',
+        capacity: 'Capacity',
+        equipment: 'Equipment',
+        equipmentPlaceholder: 'e.g. projector, VC equipment (optional)',
+        needApproval: 'Booking requires approval',
+        needApprovalTip: 'When enabled, bookings need admin confirmation',
+        nameRequired: 'Room name is required',
+        statusRequired: 'Status is required'
+      },
       todayBookingsTitle: "Today's bookings and time slots",
       todayLoading: 'Loading...',
       todayEmpty: 'No bookings today',
@@ -2765,7 +2814,10 @@ const messages = {
         no: 'No',
         confirmTitle: 'Confirm this attendance record?',
         confirmSuccess: 'Confirmed successfully',
-        noGroupTip: 'Please select an attendance group first'
+        noGroupTip: 'Please select an attendance group first',
+        checkInStatus: 'Check-in Status',
+        checkOutStatus: 'Check-out Status',
+        missTimes: 'Missing'
       },
       /** Monthly report */
       report: {
@@ -2799,6 +2851,7 @@ const messages = {
           nameRequired: 'Group name is required',
           typeRequired: 'Check type is required',
           statusRequired: 'Status is required',
+          remark: 'Remark',
           leadersPlaceholder: 'Please enter leader IDs, separated by commas',
           remarkPlaceholder: 'Please enter remark',
           deptPlaceholder: 'Please select departments'
@@ -4485,6 +4538,23 @@ const messages = {
             productRequired: 'Product is required',
             countRequired: 'Quantity is required'
           }
+        },
+        refundList: {
+          title: 'Select sales return (refundable only)',
+          no: 'Return No.',
+          noPlaceholder: 'Please enter return number',
+          product: 'Product',
+          productPlaceholder: 'Please select product',
+          returnTime: 'Return Time',
+          returnTimeStartPlaceholder: 'Start date',
+          returnTimeEndPlaceholder: 'End date',
+          select: 'Select',
+          customerName: 'Customer',
+          productInfo: 'Product Info',
+          creatorName: 'Creator',
+          totalPrice: 'Refundable Amount',
+          refundPrice: 'Refunded Amount',
+          unRefundPrice: 'Unrefunded Amount'
         }
       }
     },
@@ -5865,7 +5935,6 @@ const messages = {
       "serviceQuality": {
         "complaint": {
           "complaint": {
-            "formDataSourceType1": "formData.sourceType === 1 ? 'Dealer' : 'Hospital'",
             "touSuLeiXing": "Complaint type",
             "wenTiMiaoShu": "Problem description",
             "qingXiangXiMiaoShuWenTi": "Please describe the problem in detail",
@@ -6569,6 +6638,7 @@ const messages = {
       regionIdsPlaceholder: 'Please enter region (JSON array)',
       parentDealer: 'Parent Dealer',
       parentDealerPlaceholder: 'Please select parent dealer',
+      remarkPlaceholder: 'Please enter remark',
       statusNormal: 'Normal',
       statusFrozen: 'Frozen',
       statusTerminated: 'Terminated',
@@ -6630,8 +6700,11 @@ const messages = {
       competitorBrandPlaceholder: 'Please enter competitor brand',
       customerName: 'Customer',
       departmentName: 'Department',
+      departmentPlaceholder: 'Please select department',
       competitorProduct: 'Competitor Product',
+      competitorProductPlaceholder: 'Please enter competitor product',
       content: 'Event Content',
+      contentPlaceholder: 'Please enter event content',
       recordDate: 'Record Date',
       eventEntry: 'Competitor Entry',
       eventPriceCut: 'Price Cut',
@@ -6641,7 +6714,8 @@ const messages = {
       form: {
         customerRequired: 'Customer is required',
         eventTypeRequired: 'Event type is required',
-        competitorBrandRequired: 'Competitor brand is required'
+        competitorBrandRequired: 'Competitor brand is required',
+        contentRequired: 'Event content is required'
       }
     },
     /** Customer Department */
@@ -6652,8 +6726,14 @@ const messages = {
       namePlaceholder: 'Please enter department name',
       customerName: 'Customer',
       contactPerson: 'Contact',
+      contactPersonPlaceholder: 'Please enter contact name',
       contactMobile: 'Phone',
+      contactMobilePlaceholder: 'Please enter phone number',
       installedDevices: 'Installed Devices',
+      installedDevicesPlaceholder: 'Please enter installed devices',
+      competitorInfo: 'Competitor Info',
+      competitorInfoPlaceholder: 'Please enter competitor information',
+      remarkPlaceholder: 'Please enter remark',
       form: {
         nameRequired: 'Department name is required',
         customerRequired: 'Customer is required'

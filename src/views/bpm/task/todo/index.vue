@@ -23,7 +23,7 @@
           {{ t('common.search') }}
         </el-button>
       </el-form-item>
-      <el-form-item label="" prop="category" class="absolute right-130px">
+      <el-form-item label="" prop="category">
         <el-select
           v-model="queryParams.category"
           :placeholder="t('bpm.task.categoryPlaceholder')"
@@ -40,13 +40,13 @@
         </el-select>
       </el-form-item>
       <!-- 高级筛选 -->
-      <el-form-item class="absolute right-0">
+      <el-form-item>
         <el-popover
           :visible="showPopover"
           persistent
           :width="400"
           :show-arrow="false"
-          placement="bottom-end"
+          placement="bottom-start"
         >
           <template #reference>
             <el-button @click="showPopover = !showPopover">

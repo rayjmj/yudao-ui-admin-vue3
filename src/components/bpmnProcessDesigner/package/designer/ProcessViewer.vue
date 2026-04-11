@@ -36,7 +36,7 @@
     </defs>
 
     <!-- 审批记录 -->
-    <el-dialog ::title="t('bpm.u.dialogtitleShenPiJiLu')" v-model="dialogVisible" width="1000px">
+    <el-dialog :title="t('bpm.u.dialogtitleShenPiJiLu')" v-model="dialogVisible" width="1000px">
       <el-row>
         <el-table
           :data="selectTasks"

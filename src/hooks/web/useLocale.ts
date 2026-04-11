@@ -1,4 +1,4 @@
-import { i18n } from '@/plugins/vueI18n'
+import { buildMessages, i18n, silenceGlobalComposerWarn } from '@/plugins/vueI18n'
 import { useLocaleStoreWithOut } from '@/store/modules/locale'
 import { setHtmlPageLang } from '@/plugins/vueI18n/helper'
 
@@ -21,11 +21,16 @@ export const useLocale = () => {
   // And submit to configuration modification
   const changeLocale = async (locale: LocaleType) => {
     const globalI18n = i18n.global
-
-    const langModule = await import(`../../locales/${locale}.ts`)
-
-    globalI18n.setLocaleMessage(locale, langModule.default)
-
+    const zh = await buildMessages('zh-CN')
+    globalI18n.setLocaleMessage('zh-CN', zh)
+    globalI18n.setLocaleMessage('zh', zh)
+    globalI18n.setLocaleMessage(locale, await buildMessages(locale))
+    const fallback = locale === 'zh-CN' || locale === 'zh' ? false : (['zh-CN'] as const)
+    const g = globalI18n as any
+    if (g.fallbackLocale != null && typeof g.fallbackLocale === 'object' && 'value' in g.fallbackLocale) {
+      g.fallbackLocale.value = fallback
+    }
+    silenceGlobalComposerWarn()
     setI18nLanguage(locale)
   }
 

@@ -291,7 +291,7 @@ watch(
   <div
     :id="prefixCls"
     :class="prefixCls"
-    class="app-tags-view-surface relative z-[1] w-full flex"
+    class="relative w-full flex bg-[#fff] dark:bg-[var(--el-bg-color)]"
   >
     <span
       :class="tagsViewImmerse ? '' : `${prefixCls}__tool ${prefixCls}__tool--first`"
@@ -306,7 +306,7 @@ watch(
     </span>
     <div class="flex-1 overflow-hidden">
       <ElScrollbar ref="scrollbarRef" class="h-full" @scroll="scroll">
-        <div class="tags-view__scroll-inner h-[var(--tags-view-height)] flex items-center gap-4px px-6px">
+        <div class="h-[var(--tags-view-height)] flex">
           <ContextMenu
             v-for="item in visitedViews"
             :key="item.fullPath"
@@ -384,7 +384,7 @@ watch(
             <div>
               <router-link :ref="tagLinksRefs.set" v-slot="{ navigate }" :to="{ ...item }" custom>
                 <div
-                  :class="`h-full min-h-[22px] flex min-w-0 shrink-0 items-center justify-center whitespace-nowrap pl-8px pr-4px ${prefixCls}__item--label`"
+                  :class="`h-full flex items-center justify-center whitespace-nowrap pl-15px ${prefixCls}__item--label`"
                   @click="navigate"
                 >
                   <Icon
@@ -396,8 +396,8 @@ watch(
                           item.matched[item.matched.length - 1].meta?.icon))
                     "
                     :icon="item?.meta?.icon || item.matched[item.matched.length - 1].meta.icon"
-                    :size="11"
-                    class="mr-3px shrink-0"
+                    :size="12"
+                    class="mr-5px"
                   />
                   {{
                     translateMenuTitle(item?.meta?.title as string) +
@@ -405,8 +405,8 @@ watch(
                   }}
                   <Icon
                     :class="`${prefixCls}__item--close`"
-                    :size="11"
-                    color="var(--el-text-color-secondary)"
+                    :size="12"
+                    color="#333"
                     icon="ep:close"
                     @click.prevent.stop="closeSelectedTag(item)"
                   />
@@ -417,35 +417,29 @@ watch(
         </div>
       </ElScrollbar>
     </div>
-    <div
-      :class="[
-        'flex flex-shrink-0 items-center',
-        tagsViewImmerse ? '' : `${prefixCls}__tools-rail`
-      ]"
+    <span
+      :class="tagsViewImmerse ? '' : `${prefixCls}__tool`"
+      class="h-[var(--tags-view-height)] w-[var(--tags-view-height)] flex cursor-pointer items-center justify-center"
+      @click="move(200)"
     >
-      <span
-        :class="tagsViewImmerse ? '' : `${prefixCls}__tool`"
-        class="h-[var(--tags-view-height)] w-[var(--tags-view-height)] flex cursor-pointer items-center justify-center"
-        @click="move(200)"
-      >
-        <Icon
-          :hover-color="isDark ? '#fff' : 'var(--el-color-black)'"
-          color="var(--el-text-color-placeholder)"
-          icon="ep:d-arrow-right"
-        />
-      </span>
-      <span
-        :class="tagsViewImmerse ? '' : `${prefixCls}__tool`"
-        class="h-[var(--tags-view-height)] w-[var(--tags-view-height)] flex cursor-pointer items-center justify-center"
-        @click="refreshSelectedTag(selectedTag)"
-      >
-        <Icon
-          :hover-color="isDark ? '#fff' : 'var(--el-color-black)'"
-          color="var(--el-text-color-placeholder)"
-          icon="ep:refresh-right"
-        />
-      </span>
-      <ContextMenu
+      <Icon
+        :hover-color="isDark ? '#fff' : 'var(--el-color-black)'"
+        color="var(--el-text-color-placeholder)"
+        icon="ep:d-arrow-right"
+      />
+    </span>
+    <span
+      :class="tagsViewImmerse ? '' : `${prefixCls}__tool`"
+      class="h-[var(--tags-view-height)] w-[var(--tags-view-height)] flex cursor-pointer items-center justify-center"
+      @click="refreshSelectedTag(selectedTag)"
+    >
+      <Icon
+        :hover-color="isDark ? '#fff' : 'var(--el-color-black)'"
+        color="var(--el-text-color-placeholder)"
+        icon="ep:refresh-right"
+      />
+    </span>
+    <ContextMenu
       :schema="[
         {
           icon: 'ep:refresh',
@@ -499,18 +493,17 @@ watch(
       ]"
       trigger="click"
     >
-        <span
-          :class="tagsViewImmerse ? '' : `${prefixCls}__tool`"
-          class="block h-[var(--tags-view-height)] w-[var(--tags-view-height)] flex cursor-pointer items-center justify-center"
-        >
-          <Icon
-            :hover-color="isDark ? '#fff' : 'var(--el-color-black)'"
-            color="var(--el-text-color-placeholder)"
-            icon="ep:menu"
-          />
-        </span>
-      </ContextMenu>
-    </div>
+      <span
+        :class="tagsViewImmerse ? '' : `${prefixCls}__tool`"
+        class="block h-[var(--tags-view-height)] w-[var(--tags-view-height)] flex cursor-pointer items-center justify-center"
+      >
+        <Icon
+          :hover-color="isDark ? '#fff' : 'var(--el-color-black)'"
+          color="var(--el-text-color-placeholder)"
+          icon="ep:menu"
+        />
+      </span>
+    </ContextMenu>
   </div>
 </template>
 
@@ -522,129 +515,49 @@ $prefix-cls: #{$namespace}-tags-view;
     height: 100%;
   }
 
-  .tags-view__scroll-inner {
-    min-height: var(--tags-view-height);
-  }
-
-  &.app-tags-view-surface {
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--top-header-bg-color) 98%, var(--app-content-bg-color)) 0%,
-      color-mix(in srgb, var(--top-header-bg-color) 88%, #e2e8f0) 100%
-    );
-    box-shadow: 0 2px 12px -6px rgba(15, 23, 42, 0.1);
-  }
-
-  &.layout-border__top::before {
-    height: 1px;
-    background: rgba(15, 23, 42, 0.1) !important;
-  }
-
-  &.layout-border__bottom::after {
-    height: 1px;
-    background: rgba(15, 23, 42, 0.09) !important;
-  }
-
   &__tool {
     position: relative;
-    flex-shrink: 0;
-    transition: background-color var(--transition-time-02);
-
-    &:hover {
-      background-color: rgba(15, 23, 42, 0.04);
-    }
 
     &::before {
       position: absolute;
-      top: 20%;
+      top: 0;
       left: 0;
-      width: 1px;
-      height: 60%;
-      background: linear-gradient(
-        180deg,
-        transparent,
-        rgba(15, 23, 42, 0.12),
-        transparent
-      );
+      width: 100%;
+      height: 100%;
+      border-left: 1px solid var(--el-border-color);
       content: '';
     }
 
     &--first {
       &::before {
-        top: 20%;
-        right: 0;
-        left: auto;
-        width: 1px;
-        height: 60%;
-        background: linear-gradient(
-          180deg,
-          transparent,
-          rgba(15, 23, 42, 0.12),
-          transparent
-        );
-      }
-    }
-  }
-
-  /* 与顶栏同一平面：左侧细线分区，避免再套一层「胶囊盒子」 */
-  &__tools-rail {
-    margin-right: 10px;
-    margin-left: 6px;
-    padding-left: 8px;
-    border: none;
-    border-radius: 0;
-    border-left: 1px solid rgba(15, 23, 42, 0.1);
-    background: transparent;
-    box-shadow: none;
-    gap: 0;
-
-    .#{$prefix-cls}__tool {
-      border-radius: 9px;
-
-      &::before {
-        display: none;
-      }
-
-      &:hover {
-        background-color: rgba(15, 23, 42, 0.06);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-right: 1px solid var(--el-border-color);
+        border-left: none;
+        content: '';
       }
     }
   }
 
   &__item {
     position: relative;
-    box-sizing: border-box;
-    flex-shrink: 0;
-    width: fit-content;
-    max-width: 160px;
-    height: 26px;
-    padding-right: 18px;
-    margin-left: 0;
+    top: 3px;
+    height: calc(100% - 6px);
+    padding-right: 15px;
+    margin-left: 4px;
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0;
     cursor: pointer;
-    color: var(--el-text-color-primary);
-    border: 1px solid rgba(15, 23, 42, 0.14);
-    border-radius: 5px;
-    background: #ffffff;
-    box-shadow: none;
-    transition:
-      color 0.2s ease,
-      background 0.2s ease,
-      border-color 0.2s ease,
-      box-shadow 0.2s ease;
-
-    .#{$prefix-cls}__item--label {
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    border: 1px solid #d9d9d9;
+    border-radius: 2px;
+    box-sizing: border-box;
 
     &--close {
       position: absolute;
       top: 50%;
-      right: 3px;
+      right: 5px;
       display: none;
       transform: translate(0, -50%);
     }
@@ -652,16 +565,6 @@ $prefix-cls: #{$namespace}-tags-view;
     &:not(.#{$prefix-cls}__item--affix):hover {
       .#{$prefix-cls}__item--close {
         display: block;
-      }
-    }
-
-    &:not(.is-active) {
-      :deep(.el-icon) {
-        color: var(--el-text-color-primary);
-      }
-
-      :deep(.el-icon svg) {
-        color: inherit;
       }
     }
   }
@@ -673,54 +576,27 @@ $prefix-cls: #{$namespace}-tags-view;
   &__item:not(.is-active) {
     &:hover {
       color: var(--el-color-primary);
-      border-color: color-mix(in srgb, var(--el-color-primary) 35%, rgba(15, 23, 42, 0.14));
-      box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.12);
-
-      :deep(.el-icon) {
-        color: var(--el-color-primary);
-      }
     }
   }
 
-  /* 选中态：弱化存在感——极浅 tint + 主色细边，避免大块亮蓝底碍眼 */
-  &__item.is-active:not(.#{$prefix-cls}__item--immerse) {
-    font-weight: 600;
-    color: color-mix(in srgb, var(--el-color-primary) 22%, var(--el-text-color-primary)) !important;
-    background: color-mix(in srgb, var(--el-color-primary) 7%, #ffffff) !important;
-    background-image: none;
-    border-color: color-mix(in srgb, var(--el-color-primary) 22%, rgba(15, 23, 42, 0.1));
-    border-radius: 5px;
-    box-shadow: none;
-
-    .#{$prefix-cls}__item--label,
-    :deep(a) {
-      color: inherit !important;
-    }
-
-    :deep(.el-icon) {
-      color: inherit !important;
-    }
-
-    :deep(.el-icon svg) {
-      color: inherit !important;
-    }
+  &__item.is-active {
+    color: var(--el-color-white);
+    background-color: var(--el-color-primary);
+    border: 1px solid var(--el-color-primary);
 
     .#{$prefix-cls}__item--close {
       :deep(span) {
-        color: color-mix(in srgb, var(--el-color-primary) 35%, var(--el-text-color-secondary)) !important;
-        opacity: 0.85;
+        color: var(--el-color-white) !important;
       }
     }
   }
 
   &__item--immerse {
-    min-width: 0;
+    top: 2px;
     height: calc(100% - 3px);
     padding-right: 35px;
     margin: 0 -10px;
     border: none !important;
-    border-radius: 0;
-    box-shadow: none;
     -webkit-mask-box-image: url("data:image/svg+xml,%3Csvg width='68' height='34' viewBox='0 0 68 34' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='m27,0c-7.99582,0 -11.95105,0.00205 -12,12l0,6c0,8.284 -0.48549,16.49691 -8.76949,16.49691l54.37857,-0.11145c-8.284,0 -8.60908,-8.10146 -8.60908,-16.38546l0,-6c0.11145,-12.08445 -4.38441,-12 -12,-12l-13,0z' fill='%23409eff'/%3E%3C/svg%3E")
       12 27 15;
 
@@ -749,73 +625,12 @@ $prefix-cls: #{$namespace}-tags-view;
       }
     }
   }
-
-  &__item--immerse.is-active {
-    color: var(--el-color-white);
-    background-color: var(--el-color-primary);
-
-    .#{$prefix-cls}__item--close {
-      :deep(span) {
-        color: var(--el-color-white) !important;
-      }
-    }
-  }
 }
 
 .dark {
   .#{$prefix-cls} {
-    &.app-tags-view-surface {
-      background: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--el-bg-color) 100%, #1e293b) 0%,
-        color-mix(in srgb, var(--el-bg-color) 94%, #020617) 100%
-      );
-      box-shadow: 0 2px 14px -6px rgba(0, 0, 0, 0.45);
-    }
-
-    &.layout-border__top::before {
-      background: rgba(255, 255, 255, 0.12) !important;
-    }
-
-    &.layout-border__bottom::after {
-      background: rgba(255, 255, 255, 0.1) !important;
-    }
-
-    &__tools-rail {
-      border: none;
-      border-left: 1px solid rgba(255, 255, 255, 0.12);
-      background: transparent;
-      box-shadow: none;
-
-      .#{$prefix-cls}__tool:hover {
-        background-color: rgba(255, 255, 255, 0.06);
-      }
-    }
-
     &__tool {
-      &:hover {
-        background-color: rgba(255, 255, 255, 0.06);
-      }
-
-      &::before {
-        background: linear-gradient(
-          180deg,
-          transparent,
-          rgba(255, 255, 255, 0.14),
-          transparent
-        );
-      }
-
       &--first {
-        &::before {
-          background: linear-gradient(
-            180deg,
-            transparent,
-            rgba(255, 255, 255, 0.14),
-            transparent
-          );
-        }
-
         &::after {
           display: none;
         }
@@ -823,53 +638,23 @@ $prefix-cls: #{$namespace}-tags-view;
     }
 
     &__item {
-      color: rgba(248, 250, 252, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: color-mix(in srgb, var(--el-bg-color) 88%, #0f172a);
-      box-shadow: none;
-
-      &:not(.is-active) {
-        :deep(.el-icon) {
-          color: rgba(248, 250, 252, 0.88);
-        }
-      }
+      border: 1px solid var(--el-border-color);
     }
 
     &__item:not(.is-active) {
       &:hover {
-        color: var(--el-color-primary-light-3);
-        border-color: color-mix(in srgb, var(--el-color-primary) 40%, rgba(255, 255, 255, 0.14));
-
-        :deep(.el-icon) {
-          color: var(--el-color-primary-light-3);
-        }
+        color: var(--el-color-primary);
       }
     }
 
-    &__item.is-active:not(.#{$prefix-cls}__item--immerse) {
-      color: color-mix(in srgb, var(--el-color-primary-light-5) 55%, rgba(248, 250, 252, 0.95)) !important;
-      background: color-mix(in srgb, var(--el-color-primary) 12%, var(--el-bg-color)) !important;
-      background-image: none;
-      border-color: color-mix(in srgb, var(--el-color-primary) 28%, rgba(255, 255, 255, 0.12));
-      box-shadow: none;
-
-      .#{$prefix-cls}__item--label,
-      :deep(a) {
-        color: inherit !important;
-      }
-
-      :deep(.el-icon) {
-        color: inherit !important;
-      }
-
-      :deep(.el-icon svg) {
-        color: inherit !important;
-      }
+    &__item.is-active {
+      color: var(--el-color-white);
+      background-color: var(--el-color-primary);
+      border: 1px solid var(--el-color-primary);
 
       .#{$prefix-cls}__item--close {
         :deep(span) {
-          color: var(--el-color-primary-light-5) !important;
-          opacity: 0.9;
+          color: var(--el-color-white) !important;
         }
       }
     }

@@ -82,6 +82,14 @@ service.interceptors.request.use(
       }
     }
     const method = config.method?.toUpperCase()
+    // 与后端 PageParam 校验一致：每页条数上限 100，避免遗漏的大 pageSize（如 500）触发全局报错
+    const params = config.params as Record<string, any> | undefined
+    if (params && params.pageSize != null) {
+      const n = Number(params.pageSize)
+      if (Number.isFinite(n) && n > 100) {
+        params.pageSize = 100
+      }
+    }
     // 防止 GET 请求缓存
     if (method === 'GET') {
       config.headers['Cache-Control'] = 'no-cache'

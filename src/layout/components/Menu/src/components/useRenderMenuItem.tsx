@@ -5,7 +5,13 @@ import { isUrl } from '@/utils/is'
 import { useRenderMenuTitle } from './useRenderMenuTitle'
 import { pathResolve } from '@/utils/routerHelper'
 
-const { renderMenuTitle } = useRenderMenuTitle()
+const { renderMenuTitle, buildMenuItemSlots } = useRenderMenuTitle()
+
+/** 与 Menu.vue 中 popper 样式前缀一致（$namespace-menu-popper） */
+const MENU_POPPER = 'v-menu-popper'
+
+/** 与 `var.css` 中 `--menu-flyout-gap` 保持同一数值 */
+const MENU_FLYOUT_GAP_PX = 14
 
 /** 将 path 与 meta.query 拼接为完整导航路径（用于菜单 index） */
 const buildMenuIndex = (path: string, meta?: Recordable) => {
@@ -37,13 +43,19 @@ export const useRenderMenuItem = () =>
             return (
               <ElMenuItem index={buildMenuIndex(itemPath, itemMeta)}>
                 {{
-                  default: () => renderMenuTitle(onlyOneChild ? onlyOneChild?.meta : meta)
+                  ...buildMenuItemSlots(onlyOneChild ? onlyOneChild?.meta ?? {} : meta)
                 }}
               </ElMenuItem>
             )
           } else {
             return (
-              <ElSubMenu index={fullPath}>
+              <ElSubMenu
+                index={fullPath}
+                /* 默认仅第一层 teleport；嵌套留在父面板 DOM 里时 Popper 参照系易偏，14px 会叠在上一级上。统一挂 body 后一二三级间距一致 */
+                teleported={true}
+                popperOffset={MENU_FLYOUT_GAP_PX}
+                popperClass={`${MENU_POPPER}--vertical`}
+              >
                 {{
                   title: () => renderMenuTitle(meta),
                   default: () => renderMenuItem(v.children!, fullPath)

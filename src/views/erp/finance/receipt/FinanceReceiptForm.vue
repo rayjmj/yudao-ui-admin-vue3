@@ -195,15 +195,24 @@ const open = async (type: string, id?: number) => {
     formLoading.value = true
     try {
       formData.value = await FinanceReceiptApi.getFinanceReceipt(id)
+      if (formData.value.fileUrl == null) {
+        formData.value.fileUrl = ''
+      }
+    } catch {
+      /* 加载失败由全局拦截器提示，避免未捕获的 Promise */
     } finally {
       formLoading.value = false
     }
   }
   if (!id) {
-    const { list } = await AccountApi.getAccountPage({ pageNo: 1, pageSize: 500 })
-    const defaultAccount = list.find((item) => item.defaultStatus)
-    if (defaultAccount) {
-      formData.value.accountId = defaultAccount.id
+    try {
+      const { list } = await AccountApi.getAccountPage({ pageNo: 1, pageSize: 100 })
+      const defaultAccount = list.find((item) => item.defaultStatus)
+      if (defaultAccount) {
+        formData.value.accountId = defaultAccount.id
+      }
+    } catch {
+      /* pageSize 上限等导致失败时不阻塞打开表单 */
     }
   }
 }
@@ -243,7 +252,7 @@ const resetForm = () => {
     financeUserId: undefined,
     receiptTime: undefined,
     remark: undefined,
-    fileUrl: undefined,
+    fileUrl: '',
     totalPrice: 0,
     discountPrice: 0,
     receiptPrice: 0,

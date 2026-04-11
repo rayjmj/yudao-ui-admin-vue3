@@ -165,29 +165,25 @@ $prefix-cls: #{$elNamespace}-breadcrumb;
     }
   }
 
-  /* 当前页：中性浅灰底，不偏蓝、不抢主内容 */
+  /* 当前页：无底色，仅用字重与主色区分 */
   :deep(.#{$prefix-cls}__item):last-child {
     .#{$prefix-cls}__inner {
       display: inline-flex;
       align-items: center;
-      padding: 5px 14px;
+      padding: 0;
       font-size: 13px;
       font-weight: 600;
       letter-spacing: 0.01em;
       color: var(--el-text-color-primary) !important;
-      background: var(--el-fill-color-light, #ebedf0);
-      border: 1px solid rgba(15, 23, 42, 0.06);
-      border-radius: 8px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
       box-shadow: none;
-      transition:
-        color 0.15s ease,
-        background-color 0.15s ease,
-        border-color 0.15s ease;
+      transition: color 0.15s ease;
 
       &:hover {
-        color: var(--el-text-color-primary) !important;
-        background: var(--el-fill-color, #e4e7ed);
-        border-color: rgba(15, 23, 42, 0.09);
+        color: var(--el-color-primary) !important;
+        background: transparent;
       }
     }
   }
@@ -196,14 +192,13 @@ $prefix-cls: #{$elNamespace}-breadcrumb;
 html.dark .#{$prefix-cls} {
   :deep(.#{$prefix-cls}__item):last-child .#{$prefix-cls}__inner {
     color: rgba(248, 250, 252, 0.92) !important;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: transparent;
+    border: none;
     box-shadow: none;
 
     &:hover {
-      color: rgba(248, 250, 252, 0.95) !important;
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--el-color-primary) !important;
+      background: transparent;
     }
   }
 }
