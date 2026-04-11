@@ -1,18 +1,18 @@
 :root {
   --login-bg-color: #293146;
 
-  /* 窄侧栏；超长项靠译名适度缩短 + 标题 title 悬停看全 */
-  --left-menu-max-width: 220px;
+  /* 侧栏略加宽，标题与图标更易呼吸 */
+  --left-menu-max-width: 236px;
 
   --left-menu-min-width: 64px;
 
-  --left-menu-bg-color: #001529;
+  --left-menu-bg-color: #0a1628;
 
-  --left-menu-bg-light-color: #0f2438;
+  --left-menu-bg-light-color: #111f33;
 
   --left-menu-bg-active-color: var(--el-color-primary);
 
-  --left-menu-text-color: #bfcbd9;
+  --left-menu-text-color: #a8b6ca;
 
   --left-menu-text-active-color: #fff;
 
@@ -21,6 +21,9 @@
 
   /* logo start */
   --logo-height: 50px;
+
+  /* classic 侧栏：Logo+标题上下排时占用高度，需与菜单 calc(100% - x) 一致 */
+  --sidebar-logo-height: 100px;
 
   --logo-title-text-color: #fff;
   /* logo end */

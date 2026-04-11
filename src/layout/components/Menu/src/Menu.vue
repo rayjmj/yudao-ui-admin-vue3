@@ -161,12 +161,12 @@ $prefix-cls: #{$namespace}-menu;
       }
     }
 
-    // 设置子菜单悬停的高亮和背景色
+    // 悬停：微亮底，避免与侧栏底色糊成一片
     .#{$elNamespace}-sub-menu__title,
     .#{$elNamespace}-menu-item {
       &:hover {
         color: var(--left-menu-text-active-color) !important;
-        background-color: var(--left-menu-bg-color) !important;
+        background-color: rgba(255, 255, 255, 0.07) !important;
       }
     }
 
@@ -184,12 +184,21 @@ $prefix-cls: #{$namespace}-menu;
       position: relative;
     }
 
-    // 设置子菜单的背景颜色
+    // 子级：不再额外左 padding（层级缩进由 --el-menu-level-padding 控制，避免三级过窄栏里「…」）
     .#{$elNamespace}-menu {
+      margin: 0 0 2px 0;
+      padding: 2px 0;
+      background: transparent !important;
 
       .#{$elNamespace}-sub-menu__title,
       .#{$elNamespace}-menu-item:not(.is-active) {
-        background-color: var(--left-menu-bg-light-color) !important;
+        background-color: transparent !important;
+      }
+
+      .#{$elNamespace}-sub-menu__title:hover,
+      .#{$elNamespace}-menu-item:not(.is-active):hover {
+        color: var(--left-menu-text-active-color) !important;
+        background-color: rgba(255, 255, 255, 0.1) !important;
       }
     }
   }
@@ -214,13 +223,77 @@ $prefix-cls: #{$namespace}-menu;
     }
   }
 
-  // 垂直菜单
+  // 垂直菜单：留白、圆角、选中投影
   &__vertical {
-    :deep(.#{$elNamespace}-menu--vertical) {
+    :deep(.#{$elNamespace}-menu--vertical:not(.#{$elNamespace}-menu--collapse)) {
+      /* 默认20+level*20 在窄侧栏里三级即挤爆；略减以换多语言文案空间，不增加侧栏宽度 */
+      --el-menu-base-level-padding: 12px;
+      --el-menu-level-padding: 8px;
+      --el-menu-icon-width: 20px;
 
-      &:not(.#{$elNamespace}-menu--collapse) .#{$elNamespace}-sub-menu__title,
+      padding: 8px 10px;
+      box-sizing: border-box;
+
+      & > .#{$elNamespace}-sub-menu > .#{$elNamespace}-sub-menu__title,
+      & > .#{$elNamespace}-menu-item {
+        margin: 3px 0;
+        border-radius: 10px;
+        min-height: 42px;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .#{$elNamespace}-menu-item.is-active {
+        font-weight: 600;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      }
+
+      .#{$elNamespace}-menu .#{$elNamespace}-menu-item,
+      .#{$elNamespace}-menu .#{$elNamespace}-sub-menu__title {
+        margin: 2px 0;
+        border-radius: 8px;
+        min-height: 38px;
+      }
+
+      .#{$elNamespace}-sub-menu__icon-arrow {
+        font-size: 11px;
+        opacity: 0.48;
+      }
+
+      .v-menu__icon {
+        opacity: 0.88;
+      }
+
+      .#{$elNamespace}-menu-item.is-active .v-menu__icon {
+        opacity: 1;
+      }
+
+      .#{$elNamespace}-sub-menu.is-opened > .#{$elNamespace}-sub-menu__title .v-menu__icon {
+        opacity: 1;
+      }
+    }
+
+    :deep(.#{$elNamespace}-menu--vertical) {
+      &:not(.#{$elNamespace}-menu--collapse) .#{$elNamespace}-sub-menu__title {
+        /* 为右侧箭头留位，略小于 EP 默认以多给标题一点宽度 */
+        padding-right: 26px;
+      }
+
       .#{$elNamespace}-menu-item {
-        padding-right: 0;
+        padding-right: 8px;
+      }
+    }
+
+    :deep(.#{$elNamespace}-menu--vertical.#{$elNamespace}-menu--collapse) {
+      padding: 8px 6px;
+
+      .#{$elNamespace}-menu-item,
+      .#{$elNamespace}-sub-menu > .#{$elNamespace}-sub-menu__title {
+        border-radius: 10px;
+        margin: 4px 0;
+        justify-content: center;
       }
     }
   }
@@ -277,7 +350,7 @@ $prefix-cls: #{$namespace}-menu-popper;
   .el-menu-item {
     &:hover {
       color: var(--left-menu-text-active-color) !important;
-      background-color: var(--left-menu-bg-color) !important;
+      background-color: rgba(255, 255, 255, 0.07) !important;
     }
   }
 
