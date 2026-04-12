@@ -28,6 +28,10 @@ interface ImportMetaEnv {
   readonly VITE_GOVIEW_URL: string
   /** LiveKit WebSocket URL 覆盖（当后端返回的 serverUrl 不可用时） */
   readonly VITE_LIVEKIT_WS_URL: string
+  /** 链路追踪：SkyWalking UI 根地址（后端未配置 url.skywalking 时的本地默认） */
+  readonly VITE_SKYWALKING_UI_URL?: string
+  /** Java 监控：Spring Boot Admin Server 根地址（后端未配置 url.spring-boot-admin 时的本地默认） */
+  readonly VITE_SPRING_BOOT_ADMIN_URL?: string
   // API 加解密相关配置
   readonly VITE_APP_API_ENCRYPT_ENABLE: string
   readonly VITE_APP_API_ENCRYPT_HEADER: string

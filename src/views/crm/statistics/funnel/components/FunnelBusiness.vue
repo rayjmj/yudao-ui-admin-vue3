@@ -62,7 +62,8 @@ const echartsOption = reactive<EChartsOption>({
     }
   },
   legend: {
-    data: ['客户', '商机', '赢单']
+    // 须与 funnel series的 data[].name 一致，否则 ECharts 报 “series not exists”
+    data: ['客户-0个', '商机-0个', '赢单-0个']
   },
   series: [
     {
@@ -127,18 +128,21 @@ const loadData = async () => {
     echartsOption.series[0]['data']
   ) {
     // tips：写死 value 值是为了保持漏斗顺序不变
-    const list: { value: number; name: string }[] = []
+    const funnelData: { value: number; name: string }[] = []
     if (active.value) {
-      list.push({ value: 60, name: `客户-${data.customerCount || 0}个` })
-      list.push({ value: 40, name: `商机-${data.businessCount || 0}个` })
-      list.push({ value: 20, name: `赢单-${data.businessWinCount || 0}个` })
+      funnelData.push({ value: 60, name: `客户-${data.customerCount || 0}个` })
+      funnelData.push({ value: 40, name: `商机-${data.businessCount || 0}个` })
+      funnelData.push({ value: 20, name: `赢单-${data.businessWinCount || 0}个` })
     } else {
-      list.push({ value: data.customerCount || 0, name: `客户-${data.customerCount || 0}个` })
-      list.push({ value: data.businessCount || 0, name: `商机-${data.businessCount || 0}个` })
-      list.push({ value: data.businessWinCount || 0, name: `赢单-${data.businessWinCount || 0}个` })
+      funnelData.push({ value: data.customerCount || 0, name: `客户-${data.customerCount || 0}个` })
+      funnelData.push({ value: data.businessCount || 0, name: `商机-${data.businessCount || 0}个` })
+      funnelData.push({ value: data.businessWinCount || 0, name: `赢单-${data.businessWinCount || 0}个` })
     }
 
-    echartsOption.series[0]['data'] = list
+    echartsOption.series[0]['data'] = funnelData
+    if (echartsOption.legend && typeof echartsOption.legend === 'object' && !Array.isArray(echartsOption.legend)) {
+      echartsOption.legend.data = funnelData.map((item) => item.name)
+    }
   }
   // 2.2 获取商机结束状态统计
   list.value = await StatisticFunnelApi.getBusinessSummaryByEndStatus(props.queryParams)

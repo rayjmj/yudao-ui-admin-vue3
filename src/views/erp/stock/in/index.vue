@@ -94,6 +94,32 @@
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
+        <el-button
+          type="primary"
+          plain
+          @click="openForm('create')"
+          v-hasPermi="['erp:stock-in:create']"
+        >
+          <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
+        </el-button>
+        <el-button
+          type="success"
+          plain
+          @click="handleExport"
+          :loading="exportLoading"
+          v-hasPermi="['erp:stock-in:export']"
+        >
+          <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.daoChu') }}
+        </el-button>
+        <el-button
+          type="danger"
+          plain
+          @click="handleDelete(selectionList.map((item) => item.id))"
+          v-hasPermi="['erp:stock-in:delete']"
+          :disabled="selectionList.length === 0"
+        >
+          <Icon icon="ep:delete" class="mr-5px" /> {{ t('common.delete') }}
+        </el-button>
         <el-button link type="primary" @click="showAdvanced = !showAdvanced">
           {{ showAdvanced ? '收起' : '展开' }}
           <Icon :icon="showAdvanced ? 'ep:arrow-up' : 'ep:arrow-down'" class="ml-5px" />
@@ -104,34 +130,6 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <div class="mb-10px">
-      <el-button
-        type="primary"
-        plain
-        @click="openForm('create')"
-        v-hasPermi="['erp:stock-in:create']"
-      >
-        <Icon icon="ep:plus" class="mr-5px" /> {{ t('common.add') }}
-      </el-button>
-      <el-button
-        type="success"
-        plain
-        @click="handleExport"
-        :loading="exportLoading"
-        v-hasPermi="['erp:stock-in:export']"
-      >
-        <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.daoChu') }}
-      </el-button>
-      <el-button
-        type="danger"
-        plain
-        @click="handleDelete(selectionList.map((item) => item.id))"
-        v-hasPermi="['erp:stock-in:delete']"
-        :disabled="selectionList.length === 0"
-      >
-        <Icon icon="ep:delete" class="mr-5px" /> {{ t('common.delete') }}
-      </el-button>
-    </div>
     <el-table
       v-loading="loading"
       :data="list"

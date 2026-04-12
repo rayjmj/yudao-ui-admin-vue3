@@ -119,6 +119,35 @@
           <Icon icon="ep:refresh" class="mr-5px" />
           {{ t('common.reset') }}
         </el-button>
+        <el-button
+          type="primary"
+          plain
+          @click="openForm('create')"
+          v-hasPermi="['erp:sale-order:create']"
+        >
+          <Icon icon="ep:plus" class="mr-5px" />
+          {{ t('action.add') }}
+        </el-button>
+        <el-button
+          type="success"
+          plain
+          @click="handleExport"
+          :loading="exportLoading"
+          v-hasPermi="['erp:sale-order:export']"
+        >
+          <Icon icon="ep:download" class="mr-5px" />
+          {{ t('common.export') }}
+        </el-button>
+        <el-button
+          type="danger"
+          plain
+          @click="handleDelete(selectionList.map((item) => item.id))"
+          v-hasPermi="['erp:sale-order:delete']"
+          :disabled="selectionList.length === 0"
+        >
+          <Icon icon="ep:delete" class="mr-5px" />
+          {{ t('action.delete') }}
+        </el-button>
         <el-button link type="primary" @click="showAdvanced = !showAdvanced">
           {{ showAdvanced ? '收起' : '展开' }}
           <Icon :icon="showAdvanced ? 'ep:arrow-up' : 'ep:arrow-down'" class="ml-5px" />
@@ -129,37 +158,6 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <div class="mb-10px">
-      <el-button
-        type="primary"
-        plain
-        @click="openForm('create')"
-        v-hasPermi="['erp:sale-order:create']"
-      >
-        <Icon icon="ep:plus" class="mr-5px" />
-        {{ t('action.add') }}
-      </el-button>
-      <el-button
-        type="success"
-        plain
-        @click="handleExport"
-        :loading="exportLoading"
-        v-hasPermi="['erp:sale-order:export']"
-      >
-        <Icon icon="ep:download" class="mr-5px" />
-        {{ t('common.export') }}
-      </el-button>
-      <el-button
-        type="danger"
-        plain
-        @click="handleDelete(selectionList.map((item) => item.id))"
-        v-hasPermi="['erp:sale-order:delete']"
-        :disabled="selectionList.length === 0"
-      >
-        <Icon icon="ep:delete" class="mr-5px" />
-        {{ t('action.delete') }}
-      </el-button>
-    </div>
     <el-table
       v-loading="loading"
       :data="list"

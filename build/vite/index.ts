@@ -73,7 +73,16 @@ export function createVitePlugins() {
     VueI18nPlugin({
       runtimeOnly: true,
       compositionOnly: true,
-      include: [resolve(__dirname, 'src/locales/**')]
+      /**
+       * 勿包含 src/locales/*.ts：文案在 zh-CN.ts / en.ts / ja.ts 中由 TS 组装并经 createI18n 运行时加载；
+       * unplugin 会按「纯 export default 对象」用 esbuild 解析，否则会报 locale message 相关错误。
+       * 此处仅保留 json/yaml（当前仓库 locales 下无此类文件，等价于不额外扫描 TS）。
+       */
+      include: [
+        pathResolve('src/locales/**/*.json'),
+        pathResolve('src/locales/**/*.yaml'),
+        pathResolve('src/locales/**/*.yml')
+      ]
     }),
     createSvgIconsPlugin({
       iconDirs: [pathResolve('src/assets/svgs')],

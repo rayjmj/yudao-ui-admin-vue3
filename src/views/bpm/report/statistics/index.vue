@@ -1,36 +1,30 @@
 <template>
-  <div>
-    <!-- 统计概览卡片 -->
-    <el-row :gutter="20" class="mb-20px">
-      <el-col :span="8">
-        <el-card shadow="hover">
-          <div class="stat-card">
+  <div class="report-statistics">
+    <!-- 与下方同 ContentWrap premium：圆角、描边、阴影与表格局部样式一致 -->
+    <ContentWrap title="数据概览" :body-style="{ padding: '20px 24px 22px' }">
+      <el-row :gutter="24">
+        <el-col :xs="24" :sm="8" :span="8">
+          <div class="stat-tile">
             <div class="stat-label">今日提交</div>
-            <div class="stat-value text-blue-500">{{ statistics.todayCount || 0 }}</div>
+            <div class="stat-value stat-value--primary">{{ statistics.todayCount || 0 }}</div>
           </div>
-        </el-card>
-      </el-col>
-      <el-col :span="8">
-        <el-card shadow="hover">
-          <div class="stat-card">
+        </el-col>
+        <el-col :xs="24" :sm="8" :span="8">
+          <div class="stat-tile">
             <div class="stat-label">本周提交</div>
-            <div class="stat-value text-green-500">{{ statistics.weekCount || 0 }}</div>
+            <div class="stat-value stat-value--success">{{ statistics.weekCount || 0 }}</div>
           </div>
-        </el-card>
-      </el-col>
-      <el-col :span="8">
-        <el-card shadow="hover">
-          <div class="stat-card">
+        </el-col>
+        <el-col :xs="24" :sm="8" :span="8">
+          <div class="stat-tile">
             <div class="stat-label">本月提交</div>
-            <div class="stat-value text-orange-500">{{ statistics.monthCount || 0 }}</div>
+            <div class="stat-value stat-value--warning">{{ statistics.monthCount || 0 }}</div>
           </div>
-        </el-card>
-      </el-col>
-    </el-row>
+        </el-col>
+      </el-row>
+    </ContentWrap>
 
-    <!-- 按模板统计 -->
-    <ContentWrap>
-      <div class="mb-16px font-bold text-base">按模板分布</div>
+    <ContentWrap title="按模板分布">
       <el-table
         :data="statistics.templateStats || []"
         :stripe="true"
@@ -108,19 +102,56 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
-.stat-card {
+<style scoped lang="scss">
+.report-statistics {
+  :deep(.el-col) {
+    display: flex;
+  }
+}
+
+.stat-tile {
+  flex: 1;
   text-align: center;
-  padding: 10px 0;
+  padding: 12px 16px 8px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
+
+@media (width >= 768px) {
+  .report-statistics :deep(.el-col:not(:last-child) .stat-tile) {
+    border-right: 1px solid var(--el-border-color-lighter);
+  }
+}
+
 .stat-label {
-  font-size: 14px;
-  color: #909399;
-  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-text-color-secondary);
+  margin-bottom: 10px;
+  line-height: 1.3;
 }
+
 .stat-value {
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value--primary {
+  color: var(--el-color-primary);
+}
+
+.stat-value--success {
+  color: var(--el-color-success);
+}
+
+.stat-value--warning {
+  color: var(--el-color-warning);
 }
 
 /* 表头与单元格内容居中 */

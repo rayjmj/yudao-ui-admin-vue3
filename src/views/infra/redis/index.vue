@@ -75,13 +75,13 @@ const readRedisInfo = async () => {
 // 内存使用情况
 const usedmemoryEchartChika = reactive<any>({
   title: {
-    // 仪表盘标题。
     text: t('infra.redis.memoryUsage'),
     left: 'center',
-    show: true, // 是否显示标题,默认 true。
-    offsetCenter: [0, '20%'], //相对于仪表盘中心的偏移位置，数组第一项是水平方向的偏移，第二项是垂直方向的偏移。可以是绝对的数值，也可以是相对于仪表盘半径的百分比。
-    color: 'yellow', // 文字的颜色,默认 #333。
-    fontSize: 20 // 文字的字体大小,默认 15。
+    show: true,
+    textStyle: {
+      fontSize: 20,
+      color: '#e6c35c'
+    }
   },
   toolbox: {
     show: false,
@@ -95,7 +95,7 @@ const usedmemoryEchartChika = reactive<any>({
       name: t('infra.redis.peak'),
       type: 'gauge',
       min: 0,
-      max: 50,
+      max: 100,
       splitNumber: 10,
       //这是指针的颜色
       color: '#F5C74E',
@@ -144,12 +144,9 @@ const usedmemoryEchartChika = reactive<any>({
         show: true
       },
       detail: {
-        textStyle: {
-          fontWeight: 'normal',
-          // 里面文字下的数值大小（50）
-          fontSize: 15,
-          color: '#FFFFFF'
-        },
+        fontWeight: 'normal',
+        fontSize: 15,
+        color: '#FFFFFF',
         valueAnimation: true
       },
       progress: {
@@ -214,7 +211,6 @@ const getSummary = () => {
 
 /** 命令使用情况 */
 const initCommandStatsChart = async () => {
-  usedmemoryEchartChika.series[0].data = []
   // 发起请求
   try {
     const data = await RedisApi.getCache()
@@ -237,21 +233,36 @@ const usedMemoryInstance = async () => {
   try {
     const data = await RedisApi.getCache()
     cache.value = data
-    // 仪表盘详情，用于显示数据。
+    const info = data?.info
+    if (!info) return
+
+    const usedBytes = Number(info.used_memory) || 0
+    let capBytes = Number(info.maxmemory) || 0
+    if (!capBytes) {
+      capBytes = Number(info.total_system_memory) || usedBytes || 1
+    }
+    const pct = capBytes > 0 ? Math.min(100, (usedBytes / capBytes) * 100) : 0
+    const pctRounded = Math.round(pct * 10) / 10
+    const human = info.used_memory_human || '--'
+
     usedmemoryEchartChika.series[0].detail = {
-      show: true, // 是否显示详情,默认 true。
-      offsetCenter: [0, '50%'], // 相对于仪表盘中心的偏移位置，数组第一项是水平方向的偏移，第二项是垂直方向的偏移。可以是绝对的数值，也可以是相对于仪表盘半径的百分比。
-      color: 'auto', // 文字的颜色,默认 auto。
-      fontSize: 30, // 文字的字体大小,默认 15。
-      formatter: cache.value!.info.used_memory_human // 格式化函数或者字符串
+      show: true,
+      offsetCenter: [0, '50%'],
+      color: 'inherit',
+      fontSize: 22,
+      fontWeight: 'normal',
+      valueAnimation: true,
+      formatter: () => `${human} (${pctRounded}%)`
     }
 
-    usedmemoryEchartChika.series[0].data[0] = {
-      value: cache.value!.info.used_memory_human,
-      name: t('infra.redis.memoryConsumption')
-    }
+    usedmemoryEchartChika.series[0].data = [
+      {
+        value: pctRounded,
+        name: t('infra.redis.memoryConsumption')
+      }
+    ]
     usedmemoryEchartChika.tooltip = {
-      formatter: '{b} <br/>{a} : ' + cache.value!.info.used_memory_human
+      formatter: `{b} <br/>{a} : ${human} (${pctRounded}%)`
     }
   } catch {}
 }

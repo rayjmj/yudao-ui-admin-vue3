@@ -80,7 +80,7 @@
               <el-option
                 v-for="data in receivablePlanList"
                 :key="data.id"
-                :disabled="data.receivableId"
+                :disabled="!!data.receivableId"
                 :label="t('crm.receivable.form.planOption', { period: data.period })"
                 :value="data.id!"
               />

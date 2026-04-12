@@ -54,31 +54,45 @@
       <el-table-column align="center" :label="t('crm.receivablePlan.remark')" prop="remark" />
       <el-table-column align="center" fixed="right" :label="t('common.operate')" min-width="200px">
         <template #default="scope">
-          <el-button
-            v-hasPermi="['crm:receivable:create']"
-            link
-            type="primary"
-            @click="createReceivable(scope.row)"
-            :disabled="scope.row.receivableId"
-          >
-            {{ t('crm.receivablePlan.createReceivable') }}
-          </el-button>
-          <el-button
-            v-hasPermi="['crm:receivable-plan:update']"
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-          >
-            {{ t('action.edit') }}
-          </el-button>
-          <el-button
-            v-hasPermi="['crm:receivable-plan:delete']"
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-          >
-            {{ t('action.delete') }}
-          </el-button>
+          <div class="flex flex-nowrap items-center justify-center gap-x-4px whitespace-nowrap">
+            <el-button
+              v-hasPermi="['crm:receivable:create']"
+              link
+              type="primary"
+              @click="createReceivable(scope.row)"
+              :disabled="!!scope.row.receivableId"
+            >
+              {{ t('crm.receivablePlan.createReceivable') }}
+            </el-button>
+            <el-dropdown
+              trigger="click"
+              placement="bottom-end"
+              popper-class="crm-table-oper-more-dropdown"
+              @command="(cmd) => handlePlanOperCommand(cmd, scope.row)"
+            >
+              <el-button type="primary" link class="!ml-0">
+                {{ t('action.more') }}
+              </el-button>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item command="detail">
+                    {{ t('action.detail') }}
+                  </el-dropdown-item>
+                  <el-dropdown-item v-hasPermi="['crm:receivable-plan:update']" command="edit">
+                    {{ t('action.edit') }}
+                  </el-dropdown-item>
+                  <el-dropdown-item
+                    v-hasPermi="['crm:receivable-plan:delete']"
+                    command="delete"
+                    divided
+                    class="crm-oper-more-dropdown__item--danger"
+                  >
+                    {{ t('action.delete') }}
+                  </el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+          </div>
         </template>
       </el-table-column>
     </el-table>
@@ -108,6 +122,7 @@ const props = defineProps<{
 
 const message = useMessage() // 消息弹窗
 const { t } = useI18n() // 国际化
+const { push } = useRouter()
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数
 const list = ref([]) // 列表的数据
@@ -158,6 +173,27 @@ const emits = defineEmits<{
 }>()
 const createReceivable = (row: ReceivablePlanApi.ReceivablePlanVO) => {
   emits('createReceivable', row)
+}
+
+const openPlanDetail = (id: number) => {
+  push({ name: 'CrmReceivablePlanDetail', params: { id } })
+}
+
+/** 操作列「更多」 */
+const handlePlanOperCommand = (command: string, row: ReceivablePlanApi.ReceivablePlanVO) => {
+  switch (command) {
+    case 'detail':
+      openPlanDetail(row.id!)
+      break
+    case 'edit':
+      openForm('update', row.id)
+      break
+    case 'delete':
+      handleDelete(row.id!)
+      break
+    default:
+      break
+  }
 }
 
 /** 删除按钮操作 */

@@ -2,7 +2,7 @@
   <ContentWrap>
     <!-- 搜索工作栏 -->
     <el-form
-      class="-mb-15px"
+      class="-mb-15px flex flex-wrap"
       :model="queryParams"
       ref="queryFormRef"
       :inline="true"
@@ -41,7 +41,7 @@
           class="!w-240px"
         />
       </el-form-item>
-      <el-form-item>
+      <el-form-item class="ml-auto">
         <el-button @click="handleQuery">
           <Icon icon="ep:search" class="mr-5px" />
           {{ t('common.search') }}
@@ -49,6 +49,20 @@
         <el-button @click="resetQuery">
           <Icon icon="ep:refresh" class="mr-5px" />
           {{ t('common.reset') }}
+        </el-button>
+        <el-button type="primary" @click="openForm('create')" v-hasPermi="['crm:clue:create']">
+          <Icon icon="ep:plus" class="mr-5px" />
+          {{ t('action.add') }}
+        </el-button>
+        <el-button
+          type="success"
+          plain
+          @click="handleExport"
+          :loading="exportLoading"
+          v-hasPermi="['crm:clue:export']"
+        >
+          <Icon icon="ep:download" class="mr-5px" />
+          {{ t('common.export') }}
         </el-button>
       </el-form-item>
     </el-form>
@@ -61,22 +75,6 @@
       <el-tab-pane :label="t('crm.customer.tab.participate')" name="2" />
       <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
-    <div class="mb-10px">
-      <el-button type="primary" @click="openForm('create')" v-hasPermi="['crm:clue:create']">
-        <Icon icon="ep:plus" class="mr-5px" />
-        {{ t('action.add') }}
-      </el-button>
-      <el-button
-        type="success"
-        plain
-        @click="handleExport"
-        :loading="exportLoading"
-        v-hasPermi="['crm:clue:export']"
-      >
-        <Icon icon="ep:download" class="mr-5px" />
-        {{ t('common.export') }}
-      </el-button>
-    </div>
     <div class="mb-10px flex justify-end">
       <el-button link type="primary" @click="showAllColumns = !showAllColumns">
         {{ showAllColumns ? '精简列' : '更多列' }}

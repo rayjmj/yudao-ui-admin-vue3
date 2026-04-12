@@ -180,6 +180,7 @@ const messages = {
   error: {
     noPermission: 'このページにアクセスする権限がありません。',
     pageError: 'アクセスしたページは存在しません。',
+    page404: 'アクセスしたページは存在しません。',
     networkError: 'サーバーエラーが発生しました。',
     returnToHome: 'ホームに戻る'
   },
@@ -2544,6 +2545,14 @@ const messages = {
       commandStats: 'コマンド統計',
       command: 'コマンド',
       memoryConsumption: 'メモリ消費'
+    },
+    monitorEmbed: {
+      skywalkingEmptyTitle: 'SkyWalking UI の URL が未設定です',
+      skywalkingEmptyHint:
+        '第三者サイトの埋め込みを避けるため、デフォルトのサンプル URL止めました。システム管理 → パラメータで url.skywalking（例: http://127.0.0.1:8080）を設定するか、開発時は VITE_SKYWALKING_UI_URL を .env に指定してください。',
+      adminEmptyTitle: 'Spring Boot Admin の URL が未設定です',
+      adminEmptyHint:
+        'フロントのオリジン + /admin/applications は通常 404 です。url.spring-boot-admin に Admin Server のルート（例: http://127.0.0.1:9090）を設定するか、VITE_SPRING_BOOT_ADMIN_URL を .env に指定してください。'
     }
   },
   /** HR module */

@@ -90,24 +90,32 @@
         prop="createTime"
         :formatter="dateFormatter"
         width="180px" />
-      <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="160">
+      <el-table-column
+        :label="t('common.operate')"
+        align="center"
+        fixed="right"
+        min-width="160"
+        :show-overflow-tooltip="false"
+      >
         <template #default="scope">
-          <el-button
-            link
-            type="primary"
-            @click="openForm('update', scope.row.id)"
-            v-hasPermi="['crm:product:update']"
-          >
-            {{ t('common.edit') }}
-          </el-button>
-          <el-button
-            link
-            type="danger"
-            @click="handleDelete(scope.row.id)"
-            v-hasPermi="['crm:product:delete']"
-          >
-            {{ t('common.delete') }}
-          </el-button>
+          <div class="flex flex-nowrap items-center justify-center gap-x-4px">
+            <el-button
+              link
+              type="primary"
+              @click="openForm('update', scope.row.id)"
+              v-hasPermi="['crm:product:update']"
+            >
+              {{ t('common.edit') }}
+            </el-button>
+            <el-button
+              link
+              type="danger"
+              @click="handleDelete(scope.row.id)"
+              v-hasPermi="['crm:product:delete']"
+            >
+              {{ t('common.delete') }}
+            </el-button>
+          </div>
         </template>
       </el-table-column>
     </el-table>

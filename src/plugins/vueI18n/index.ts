@@ -3,7 +3,7 @@ import { createI18n } from 'vue-i18n'
 import { useLocaleStoreWithOut } from '@/store/modules/locale'
 import type { I18n, I18nOptions } from 'vue-i18n'
 import { setHtmlPageLang } from './helper'
-import { deepCloneLocale, deepMerge } from '@/locales/helpers'
+import { deepCloneLocale, deepMerge } from '@/utils/localeHelpers'
 
 export let i18n: ReturnType<typeof createI18n>
 

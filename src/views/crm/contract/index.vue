@@ -6,7 +6,7 @@
       ref="queryFormRef"
       :inline="true"
       :model="queryParams"
-      class="-mb-15px"
+      class="-mb-15px flex flex-wrap"
       label-width="68px"
     >
       <el-form-item :label="t('crm.contract.no')" prop="no">
@@ -28,26 +28,40 @@
         />
       </el-form-item>
       <el-form-item :label="t('crm.contract.customerName')" prop="customerId">
-        <GenericRemoteIdSelect
-          v-model="queryParams.customerId"
-          class="!w-240px"
-          clearable
-          :placeholder="t('crm.contract.customerPlaceholder')"
-          :build-params="(kw) => ({ name: kw || undefined })"
-          :load-page="CustomerApi.getCustomerPage"
-          :load-one="CustomerApi.getCustomer"
-          :label-formatter="(c) => c.name"
-        />
-      </el-form-item>
-      <el-form-item>
-        <el-button @click="handleQuery">
-          <Icon class="mr-5px" icon="ep:search" />
-          {{ t('common.search') }}
-        </el-button>
-        <el-button @click="resetQuery">
-          <Icon class="mr-5px" icon="ep:refresh" />
-          {{ t('common.reset') }}
-        </el-button>
+        <div class="flex flex-wrap items-center gap-8px">
+          <GenericRemoteIdSelect
+            v-model="queryParams.customerId"
+            class="!w-240px"
+            clearable
+            :placeholder="t('crm.contract.customerPlaceholder')"
+            :build-params="(kw) => ({ name: kw || undefined })"
+            :load-page="CustomerApi.getCustomerPage"
+            :load-one="CustomerApi.getCustomer"
+            :label-formatter="(c) => c.name"
+          />
+          <el-button @click="handleQuery">
+            <Icon class="mr-5px" icon="ep:search" />
+            {{ t('common.search') }}
+          </el-button>
+          <el-button @click="resetQuery">
+            <Icon class="mr-5px" icon="ep:refresh" />
+            {{ t('common.reset') }}
+          </el-button>
+          <el-button v-hasPermi="['crm:contract:create']" type="primary" @click="openForm('create')">
+            <Icon class="mr-5px" icon="ep:plus" />
+            {{ t('action.add') }}
+          </el-button>
+          <el-button
+            v-hasPermi="['crm:contract:export']"
+            :loading="exportLoading"
+            plain
+            type="success"
+            @click="handleExport"
+          >
+            <Icon class="mr-5px" icon="ep:download" />
+            {{ t('common.export') }}
+          </el-button>
+        </div>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -59,22 +73,6 @@
       <el-tab-pane :label="t('crm.customer.tab.participate')" name="2" />
       <el-tab-pane :label="t('crm.customer.tab.subordinate')" name="3" />
     </el-tabs>
-    <div class="mb-10px">
-      <el-button v-hasPermi="['crm:contract:create']" type="primary" @click="openForm('create')">
-        <Icon class="mr-5px" icon="ep:plus" />
-        {{ t('action.add') }}
-      </el-button>
-      <el-button
-        v-hasPermi="['crm:contract:export']"
-        :loading="exportLoading"
-        plain
-        type="success"
-        @click="handleExport"
-      >
-        <Icon class="mr-5px" icon="ep:download" />
-        {{ t('common.export') }}
-      </el-button>
-    </div>
     <el-table v-loading="loading" :data="list" :show-overflow-tooltip="true" :stripe="true" table-layout="auto">
       <el-table-column
         fixed="left"

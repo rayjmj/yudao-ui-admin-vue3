@@ -180,6 +180,7 @@ const messages = {
   error: {
     noPermission: '抱歉，您暂无权限访问该页面。',
     pageError: '抱歉，您访问的页面不存在。',
+    page404: '抱歉，您访问的页面不存在。',
     networkError: '抱歉，服务器发生错误。',
     returnToHome: '返回首页'
   },
@@ -2542,6 +2543,14 @@ const messages = {
       commandStats: '命令统计',
       command: '命令',
       memoryConsumption: '内存消耗'
+    },
+    monitorEmbed: {
+      skywalkingEmptyTitle: '未配置 SkyWalking 控制台地址',
+      skywalkingEmptyHint:
+        '已取消默认第三方演示地址，避免 iframe 显示无关站点。请在「系统管理 → 参数配置」中新增键名 url.skywalking，值为你的 SkyWalking UI 根地址（如 http://127.0.0.1:8080）。本地开发也可在 .env 中设置 VITE_SKYWALKING_UI_URL。',
+      adminEmptyTitle: '未配置 Spring Boot Admin 地址',
+      adminEmptyHint:
+        '此前默认使用「前端域名 + /admin/applications」，通常会404。请在参数配置中设置键名 url.spring-boot-admin 为 Admin Server 根地址（如 http://127.0.0.1:9090，以实际部署为准），或在 .env 中设置 VITE_SPRING_BOOT_ADMIN_URL。'
     }
   },
   /** HR module */

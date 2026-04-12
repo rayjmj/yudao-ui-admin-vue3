@@ -125,7 +125,7 @@
             link
             type="success"
             @click="openReceivableForm(scope.row)"
-            :disabled="scope.row.receivableId"
+            :disabled="!!scope.row.receivableId"
           >
             {{ t('crm.ui.backlog.components.receivablePlanRemindList.chuangJianHuiKuan') }}
           </el-button>

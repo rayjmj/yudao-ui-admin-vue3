@@ -1,0 +1,42 @@
+// 表格操作列「更多」下拉：与主界面一致，可读的分组与悬停反馈
+.crm-table-oper-more-dropdown.el-popper {
+  padding: 6px;
+  border-radius: var(--el-border-radius-base);
+  background-color: var(--el-bg-color-overlay);
+  border: 1px solid var(--el-border-color-lighter);
+  box-shadow: var(--el-box-shadow-light);
+}
+
+.crm-table-oper-more-dropdown .el-dropdown-menu {
+  margin: 0;
+  padding: 4px;
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+.crm-table-oper-more-dropdown .el-dropdown-menu__item {
+  margin: 0;
+  padding: 8px 12px;
+  line-height: 1.4;
+  border-radius: calc(var(--el-border-radius-base) - 2px);
+  color: var(--el-text-color-primary);
+}
+
+.crm-table-oper-more-dropdown .el-dropdown-menu__item:not(.is-disabled):focus {
+  background-color: var(--el-color-primary-light-9);
+  color: var(--el-color-primary);
+}
+
+.crm-table-oper-more-dropdown .el-dropdown-menu__item:not(.is-disabled):hover {
+  background-color: var(--el-fill-color-light);
+  color: var(--el-color-primary);
+}
+
+.crm-table-oper-more-dropdown
+  .el-dropdown-menu__item.crm-oper-more-dropdown__item--danger:not(.is-disabled):hover,
+.crm-table-oper-more-dropdown
+  .el-dropdown-menu__item.crm-oper-more-dropdown__item--danger:not(.is-disabled):focus {
+  color: var(--el-color-danger);
+  background-color: var(--el-color-danger-light-9);
+}

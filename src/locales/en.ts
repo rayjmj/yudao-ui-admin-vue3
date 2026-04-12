@@ -180,6 +180,7 @@ const messages = {
   error: {
     noPermission: `Sorry, you don't have permission to access this page.`,
     pageError: 'Sorry, the page you visited does not exist.',
+    page404: 'Sorry, the page you visited does not exist.',
     networkError: 'Sorry, the server reported an error.',
     returnToHome: 'Return to home'
   },
@@ -2542,6 +2543,14 @@ const messages = {
       commandStats: 'Command Stats',
       command: 'Command',
       memoryConsumption: 'Memory Consumption'
+    },
+    monitorEmbed: {
+      skywalkingEmptyTitle: 'SkyWalking UI URL not configured',
+      skywalkingEmptyHint:
+        'The old default demo URL was removed to avoid embedding third-party sites. Add config key url.skywalking (SkyWalking UI root, e.g. http://127.0.0.1:8080) under System → Config, or set VITE_SKYWALKING_UI_URL in .env for local dev.',
+      adminEmptyTitle: 'Spring Boot Admin URL not configured',
+      adminEmptyHint:
+        'Using the frontend origin + /admin/applications usually returns 404. Set config key url.spring-boot-admin to your Admin Server root (e.g. http://127.0.0.1:9090), or VITE_SPRING_BOOT_ADMIN_URL in .env.'
     }
   },
   /** HR module */

@@ -22,7 +22,11 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true">
-      <el-table-column label="ID" align="center" prop="id" width="60" />
+      <el-table-column align="center" prop="id" min-width="80">
+        <template #header>
+          <span class="whitespace-nowrap">ID</span>
+        </template>
+      </el-table-column>
       <el-table-column :label="t('systemOa.seal.sealType')" align="center" prop="sealType" width="100">
         <template #default="{ row }">
           {{ sealTypeText(row.sealType) }}

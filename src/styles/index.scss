@@ -3,6 +3,7 @@
 @use './theme.scss';
 @use 'element-plus/theme-chalk/dark/css-vars.css';
 @use './app-tool-header-popper.scss';
+@use './crm-table-oper-more-dropdown.scss';
 
 .reset-margin [class*='el-icon'] + span {
   margin-left: 2px !important;
