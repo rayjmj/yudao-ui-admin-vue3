@@ -201,8 +201,8 @@
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
-import { AttendanceDailyApi, AttendanceDailyVO } from '@/api/attendance/daily'
-import { AttendanceGroupApi } from '@/api/attendance/group'
+import { AttendanceDailyApi, AttendanceDailyVO } from '@/api/hr/attendance/daily'
+import { AttendanceGroupApi } from '@/api/hr/attendance/group'
 
 defineOptions({ name: 'AttendanceDaily' })
 

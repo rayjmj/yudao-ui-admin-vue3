@@ -255,10 +255,10 @@
 </template>
 
 <script setup lang="ts">
-import { AttendanceGroupApi } from '@/api/attendance/group'
-import { AttendanceShiftApi, AttendanceShiftVO } from '@/api/attendance/shift'
-import { AttendanceLocationApi, AttendanceLocationVO } from '@/api/attendance/location'
-import { AttendanceAntiCheatApi } from '@/api/attendance/antiCheat'
+import { AttendanceGroupApi } from '@/api/hr/attendance/group'
+import { AttendanceShiftApi, AttendanceShiftVO } from '@/api/hr/attendance/shift'
+import { AttendanceLocationApi, AttendanceLocationVO } from '@/api/hr/attendance/location'
+import { AttendanceAntiCheatApi } from '@/api/hr/attendance/antiCheat'
 
 defineOptions({ name: 'AttendanceSetting' })
 

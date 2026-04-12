@@ -166,8 +166,8 @@
 
 <script setup lang="ts">
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
-import { AttendanceMachineApi, AttendanceMachineVO } from '@/api/attendance/machine'
-import { AttendanceGroupApi } from '@/api/attendance/group'
+import { AttendanceMachineApi, AttendanceMachineVO } from '@/api/hr/attendance/machine'
+import { AttendanceGroupApi } from '@/api/hr/attendance/group'
 
 defineOptions({ name: 'AttendanceMachineForm' })
 

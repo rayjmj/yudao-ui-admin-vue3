@@ -20,7 +20,7 @@
   </ContentWrap>
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" class="w-full">
-      <el-table-column label="ID" align="center" prop="id" width="60" />
+      <el-table-column label="ID" align="center" prop="id" min-width="80" />
       <el-table-column :label="t('systemOa.asset.assetNo')" align="center" prop="assetNo" min-width="110" />
       <el-table-column :label="t('systemOa.asset.assetName')" align="center" prop="assetName" min-width="140" show-overflow-tooltip />
       <el-table-column :label="t('systemOa.asset.originalValue')" align="center" prop="originalValue" min-width="150" />

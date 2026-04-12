@@ -128,9 +128,9 @@
 </template>
 
 <script setup lang="ts">
-import { AttendanceGroupApi } from '@/api/attendance/group'
-import { AttendanceScheduleApi } from '@/api/attendance/schedule'
-import { AttendanceShiftApi, AttendanceShiftVO } from '@/api/attendance/shift'
+import { AttendanceGroupApi } from '@/api/hr/attendance/group'
+import { AttendanceScheduleApi } from '@/api/hr/attendance/schedule'
+import { AttendanceShiftApi, AttendanceShiftVO } from '@/api/hr/attendance/shift'
 
 defineOptions({ name: 'AttendanceSchedule' })
 

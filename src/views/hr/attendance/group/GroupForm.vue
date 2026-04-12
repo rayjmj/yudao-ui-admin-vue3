@@ -74,7 +74,7 @@
 
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
-import { AttendanceGroupApi, AttendanceGroupVO } from '@/api/attendance/group'
+import { AttendanceGroupApi, AttendanceGroupVO } from '@/api/hr/attendance/group'
 import { CommonStatusEnum } from '@/utils/constants'
 import * as DeptApi from '@/api/system/dept'
 

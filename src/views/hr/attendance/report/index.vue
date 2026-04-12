@@ -102,8 +102,8 @@
 </template>
 
 <script setup lang="ts">
-import { AttendanceDailyApi } from '@/api/attendance/daily'
-import { AttendanceGroupApi } from '@/api/attendance/group'
+import { AttendanceDailyApi } from '@/api/hr/attendance/daily'
+import { AttendanceGroupApi } from '@/api/hr/attendance/group'
 import download from '@/utils/download'
 
 defineOptions({ name: 'AttendanceReport' })

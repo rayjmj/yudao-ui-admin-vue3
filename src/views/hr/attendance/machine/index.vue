@@ -185,8 +185,8 @@
 <script setup lang="ts">
 import { getIntDictOptions, getStrDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter, formatDate } from '@/utils/formatTime'
-import { AttendanceMachineApi, AttendanceMachineVO } from '@/api/attendance/machine'
-import { AttendanceGroupApi } from '@/api/attendance/group'
+import { AttendanceMachineApi, AttendanceMachineVO } from '@/api/hr/attendance/machine'
+import { AttendanceGroupApi } from '@/api/hr/attendance/group'
 import MachineForm from './MachineForm.vue'
 import { useClipboard } from '@vueuse/core'
 

@@ -129,7 +129,7 @@
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
-import { AttendanceGroupApi, AttendanceGroupVO } from '@/api/attendance/group'
+import { AttendanceGroupApi, AttendanceGroupVO } from '@/api/hr/attendance/group'
 import GroupForm from './GroupForm.vue'
 
 defineOptions({ name: 'AttendanceGroup' })

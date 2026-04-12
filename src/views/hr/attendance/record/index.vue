@@ -173,8 +173,8 @@
 <script setup lang="ts">
 import { getIntDictOptions, getDictLabel, DICT_TYPE } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
-import { AttendanceRecordApi, AttendanceRecordVO } from '@/api/attendance/record'
-import { AttendanceGroupApi } from '@/api/attendance/group'
+import { AttendanceRecordApi, AttendanceRecordVO } from '@/api/hr/attendance/record'
+import { AttendanceGroupApi } from '@/api/hr/attendance/group'
 import download from '@/utils/download'
 
 defineOptions({ name: 'AttendanceRecord' })
