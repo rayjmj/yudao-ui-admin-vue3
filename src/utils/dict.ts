@@ -255,6 +255,11 @@ export enum DICT_TYPE {
   HR_PERFORMANCE_PERIOD_TYPE = 'hr_performance_period_type', // HR 考核周期
   HR_PERFORMANCE_STATUS = 'hr_performance_status', // HR 考核方案状态
   HR_TRANSFER_TYPE = 'hr_transfer_type', // HR 异动类型
+  HR_RESUME_SOURCE = 'hr_resume_source', // HR 简历来源
+  HR_RESUME_STATUS = 'hr_resume_status', // HR 简历状态
+  HR_INTERVIEW_RESULT = 'hr_interview_result', // HR 面试结果
+  HR_JOB_STATUS = 'hr_job_status', // HR 求职状态
+  HR_EDUCATION = 'hr_education', // HR 学历
 
   // ========== IOT - 物联网模块  ==========
   IOT_NET_TYPE = 'iot_net_type', // IOT 联网方式
