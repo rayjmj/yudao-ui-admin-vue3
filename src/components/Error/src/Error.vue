@@ -14,9 +14,8 @@ interface ErrorMap {
 
 const { t } = useI18n()
 
-const errorMap: {
-  [key: string]: ErrorMap
-} = {
+/** 用 computed 包裹 t()，避免首屏/路由切换时序下文案被固定成 key，且随语言切换更新 */
+const errorMap = computed((): Record<string, ErrorMap> => ({
   '404': {
     url: pageError,
     message: t('error.pageError'),
@@ -32,7 +31,7 @@ const errorMap: {
     message: t('error.noPermission'),
     buttonText: t('error.returnToHome')
   }
-}
+}))
 
 const props = defineProps({
   type: propTypes.string.validate((v: string) => ['404', '500', '403'].includes(v)).def('404')

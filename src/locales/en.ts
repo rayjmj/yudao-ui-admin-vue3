@@ -1462,7 +1462,12 @@ const messages = {
       statusFailed: 'Failed',
       clearDownload: 'Clear download records',
       clearUpload: 'Clear upload records',
-      download: 'Download'
+      download: 'Download',
+      batchDownloadPartial: 'Partial failure: {ok} succeeded, {fail} failed',
+      deleteSelected: 'Delete',
+      deleteDownloadConfirm: 'Delete {count} selected download record(s)?',
+      deleteSuccess: 'Deleted',
+      deleteFail: 'Delete failed'
     },
     preview: {
       title: 'File preview',

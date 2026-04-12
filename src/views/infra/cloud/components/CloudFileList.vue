@@ -26,24 +26,35 @@
               <Icon icon="ep:folder-add" class="mr-5px" />
               {{ t('cloud.fileList.newFolder') }}
             </el-button>
-            <template v-if="selectedItems.length > 0">
-              <el-divider direction="vertical" class="toolbar-batch-divider" />
-              <el-button @click="handleBatchDownload">
-                <Icon icon="ep:download" class="mr-5px" />
-                {{ t('cloud.fileList.download') }}
-              </el-button>
-              <el-button @click="handleBatchMove">
-                <Icon icon="ep:rank" class="mr-5px" />
-                {{ t('cloud.fileList.move') }}
-              </el-button>
-              <el-button type="danger" @click="handleBatchDelete">
-                <Icon icon="ep:delete" class="mr-5px" />
-                {{ t('cloud.fileList.delete') }}
-              </el-button>
-              <span class="selected-count">
-                {{ t('cloud.fileList.selectedCount', { count: selectedItems.length }) }}
-              </span>
-            </template>
+            <el-divider direction="vertical" class="toolbar-batch-divider" />
+            <el-button
+              v-hasPermi="['infra:cloud:file:query']"
+              :disabled="selectedItems.length === 0"
+              @click="handleBatchDownload"
+            >
+              <Icon icon="ep:download" class="mr-5px" />
+              {{ t('cloud.fileList.download') }}
+            </el-button>
+            <el-button
+              v-hasPermi="['infra:cloud:file:update', 'infra:cloud:folder:update']"
+              :disabled="selectedItems.length === 0"
+              @click="handleBatchMove"
+            >
+              <Icon icon="ep:rank" class="mr-5px" />
+              {{ t('cloud.fileList.move') }}
+            </el-button>
+            <el-button
+              v-hasPermi="['infra:cloud:file:delete', 'infra:cloud:folder:delete']"
+              type="danger"
+              :disabled="selectedItems.length === 0"
+              @click="handleBatchDelete"
+            >
+              <Icon icon="ep:delete" class="mr-5px" />
+              {{ t('cloud.fileList.delete') }}
+            </el-button>
+            <span class="selected-count">
+              {{ t('cloud.fileList.selectedCount', { count: selectedItems.length }) }}
+            </span>
           </div>
         </div>
         <div class="toolbar-view-group">
@@ -86,6 +97,7 @@
       <div v-else class="cloud-table-shell cloud-table-shell--fill">
         <el-table
           ref="tableRef"
+          class="cloud-file-list__table"
           :data="displayList"
           @selection-change="handleSelectionChange"
           @row-contextmenu="handleRowContextMenu"
@@ -93,7 +105,11 @@
           height="100%"
         >
         <el-table-column type="selection" width="50" />
-        <el-table-column :label="t('cloud.recycle.columns.name')" min-width="300" show-overflow-tooltip>
+        <el-table-column
+          :label="t('cloud.recycle.columns.name')"
+          min-width="220"
+          show-overflow-tooltip
+        >
           <template #default="{ row }">
             <div class="file-name-cell" @click="handleItemClick(row)" @dblclick.stop>
               <Icon
@@ -125,76 +141,56 @@
             {{ row.size ? formatFileSize(row.size) : '-' }}
           </template>
         </el-table-column>
-        <el-table-column :label="t('cloud.transfer.columnTime')" width="180">
+        <el-table-column :label="t('cloud.transfer.columnTime')" min-width="170" width="180">
           <template #default="{ row }">
-            {{ formatDate(row.updateTime) }}
+            <span class="cloud-file-list__cell-text">{{ formatDate(row.updateTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="t('cloud.transfer.columnCreator')" width="120" show-overflow-tooltip>
+        <el-table-column
+          :label="t('cloud.transfer.columnCreator')"
+          min-width="100"
+          width="120"
+          show-overflow-tooltip
+        >
           <template #default="{ row }">
-            {{ row.userName || '-' }}
+            <span class="cloud-file-list__cell-text">{{ row.userName || '-' }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="t('common.operate')" width="280" fixed="right">
+        <el-table-column
+          :label="t('common.operate')"
+          width="280"
+          min-width="220"
+          align="left"
+          fixed="right"
+        >
           <template #default="{ row }">
-            <el-button
-              v-if="row.type === 'file'"
-              link
-              type="primary"
-              @click="handlePreview(row)"
-            >
-              {{ t('action.preview') }}
-            </el-button>
-            <el-button v-if="row.type === 'file'" link type="primary" @click="handleDownload(row)">
-              {{ t('cloud.fileList.download') }}
-            </el-button>
-            <el-button v-if="row.type === 'file'" link type="primary" @click="handleShare(row)">
-              {{ t('cloud.fileList.share') }}
-            </el-button>
-            <!-- 文件夹操作：重命名、移动、权限 -->
-            <el-button
-              v-if="row.type === 'folder'"
-              link
-              type="primary"
-              @click="handleRename(row)"
-            >
-              {{ t('cloud.fileList.rename') }}
-            </el-button>
-            <el-button
-              v-if="row.type === 'folder'"
-              link
-              type="primary"
-              @click="handleMove(row)"
-            >
-              {{ t('cloud.fileList.move') }}
-            </el-button>
-            <el-button
-              v-if="row.type === 'folder' && isDeptSpace"
-              link
-              type="primary"
-              @click="handlePermission(row)"
-            >
-              {{ t('cloud.fileList.permission') }}
-            </el-button>
-            <el-dropdown trigger="click" @command="(cmd) => handleMoreAction(cmd, row)">
-              <el-button link type="primary">
-                <Icon icon="ep:more-filled" />
-              </el-button>
-              <template #dropdown>
-                <el-dropdown-menu>
-                  <!-- 文件的重命名和移动在下拉菜单中 -->
-                  <el-dropdown-item v-if="row.type === 'file'" command="rename">
-                    {{ t('cloud.fileList.rename') }}
-                  </el-dropdown-item>
-                  <el-dropdown-item v-if="row.type === 'file'" command="move">
-                    {{ t('cloud.fileList.move') }}
-                  </el-dropdown-item>
-                  <el-dropdown-item command="delete" :divided="row.type === 'file'">
-                    <span class="text-danger">{{ t('cloud.fileList.delete') }}</span>
-                  </el-dropdown-item>
-                </el-dropdown-menu>
+            <div class="cloud-file-list__row-ops">
+              <template v-if="row.type === 'file'">
+                <el-button v-hasPermi="['infra:cloud:file:query']" link type="primary" @click="handlePreview(row)">
+                  {{ t('action.preview') }}
+                </el-button>
+                <el-button v-hasPermi="['infra:cloud:share:create']" link type="primary" @click="handleShare(row)">
+                  {{ t('cloud.fileList.share') }}
+                </el-button>
+                <el-button v-hasPermi="['infra:cloud:file:update']" link type="primary" @click="handleRename(row)">
+                  {{ t('cloud.fileList.rename') }}
+                </el-button>
               </template>
-            </el-dropdown>
+              <template v-else>
+                <el-button v-hasPermi="['infra:cloud:folder:update']" link type="primary" @click="handleRename(row)">
+                  {{ t('cloud.fileList.rename') }}
+                </el-button>
+                <el-button
+                  v-if="isDeptSpace"
+                  v-hasPermi="['infra:cloud:permission:query', 'infra:cloud:permission:create']"
+                  link
+                  type="primary"
+                  @click="handlePermission(row)"
+                >
+                  {{ t('cloud.fileList.permission') }}
+                </el-button>
+              </template>
+            </div>
           </template>
         </el-table-column>
         </el-table>
@@ -271,28 +267,85 @@
       class="context-menu"
       :style="{ left: contextMenuPosition.x + 'px', top: contextMenuPosition.y + 'px' }"
     >
-      <div class="context-menu-item" @click="handleContextAction('open')">
+      <div
+        v-if="contextMenuItem?.type === 'folder'"
+        v-hasPermi="['infra:cloud:folder:query']"
+        class="context-menu-item"
+        @click="handleContextAction('open')"
+      >
         <Icon icon="ep:folder-opened" class="menu-icon" />
         <span>{{ t('cloud.fileList.open') }}</span>
       </div>
-      <div class="context-menu-item" @click="handleContextAction('download')">
+      <div
+        v-if="contextMenuItem?.type === 'file'"
+        v-hasPermi="['infra:cloud:file:query']"
+        class="context-menu-item"
+        @click="handleContextAction('download')"
+      >
         <Icon icon="ep:download" class="menu-icon" />
         <span>{{ t('cloud.fileList.download') }}</span>
       </div>
-      <div v-if="contextMenuItem?.type === 'file'" class="context-menu-item" @click="handleContextAction('share')">
+      <div
+        v-if="contextMenuItem?.type === 'file'"
+        v-hasPermi="['infra:cloud:share:create']"
+        class="context-menu-item"
+        @click="handleContextAction('share')"
+      >
         <Icon icon="ep:share" class="menu-icon" />
         <span>{{ t('cloud.fileList.share') }}</span>
       </div>
       <div class="context-menu-divider"></div>
-      <div class="context-menu-item" @click="handleContextAction('rename')">
+      <div
+        v-if="contextMenuItem?.type === 'file'"
+        v-hasPermi="['infra:cloud:file:update']"
+        class="context-menu-item"
+        @click="handleContextAction('rename')"
+      >
         <Icon icon="ep:edit" class="menu-icon" />
         <span>{{ t('cloud.fileList.rename') }}</span>
       </div>
-      <div class="context-menu-item" @click="handleContextAction('move')">
+      <div
+        v-if="contextMenuItem?.type === 'folder'"
+        v-hasPermi="['infra:cloud:folder:update']"
+        class="context-menu-item"
+        @click="handleContextAction('rename')"
+      >
+        <Icon icon="ep:edit" class="menu-icon" />
+        <span>{{ t('cloud.fileList.rename') }}</span>
+      </div>
+      <div
+        v-if="contextMenuItem?.type === 'file'"
+        v-hasPermi="['infra:cloud:file:update']"
+        class="context-menu-item"
+        @click="handleContextAction('move')"
+      >
         <Icon icon="ep:rank" class="menu-icon" />
         <span>{{ t('cloud.fileList.moveTo') }}</span>
       </div>
-      <div class="context-menu-item" @click="handleContextAction('delete')">
+      <div
+        v-if="contextMenuItem?.type === 'folder'"
+        v-hasPermi="['infra:cloud:folder:update']"
+        class="context-menu-item"
+        @click="handleContextAction('move')"
+      >
+        <Icon icon="ep:rank" class="menu-icon" />
+        <span>{{ t('cloud.fileList.moveTo') }}</span>
+      </div>
+      <div
+        v-if="contextMenuItem?.type === 'file'"
+        v-hasPermi="['infra:cloud:file:delete']"
+        class="context-menu-item"
+        @click="handleContextAction('delete')"
+      >
+        <Icon icon="ep:delete" class="menu-icon text-danger" />
+        <span class="text-danger">{{ t('cloud.fileList.delete') }}</span>
+      </div>
+      <div
+        v-if="contextMenuItem?.type === 'folder'"
+        v-hasPermi="['infra:cloud:folder:delete']"
+        class="context-menu-item"
+        @click="handleContextAction('delete')"
+      >
         <Icon icon="ep:delete" class="menu-icon text-danger" />
         <span class="text-danger">{{ t('cloud.fileList.delete') }}</span>
       </div>
@@ -537,20 +590,6 @@ const handleMove = (item: CloudListItemVO) => {
 }
 
 // 处理更多操作
-const handleMoreAction = (action: string, item: CloudListItemVO) => {
-  switch (action) {
-    case 'rename':
-      emit('rename', item)
-      break
-    case 'move':
-      emit('move', [item])
-      break
-    case 'delete':
-      emit('delete', [item])
-      break
-  }
-}
-
 // 批量操作
 const handleBatchDownload = () => {
   emit('download', selectedItems.value)
@@ -737,6 +776,27 @@ defineExpose({
   display: flex;
   flex-direction: column;
 
+  :deep(.cloud-file-list__table.el-table) {
+    width: 100%;
+  }
+
+  .cloud-file-list__cell-text {
+    display: inline-block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+  }
+
+  .cloud-file-list__row-ops {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px 8px;
+  }
+
   .list-empty {
     flex: 1;
     min-height: 240px;
@@ -746,8 +806,10 @@ defineExpose({
   .cloud-table-shell--fill {
     flex: 1;
     min-height: 0;
+    width: 100%;
     display: flex;
     flex-direction: column;
+    align-self: stretch;
   }
 
   .file-name-cell {

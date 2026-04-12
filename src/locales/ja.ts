@@ -1464,7 +1464,12 @@ const messages = {
       statusFailed: '失敗',
       clearDownload: 'ダウンロード履歴をクリア',
       clearUpload: 'アップロード履歴をクリア',
-      download: 'ダウンロード'
+      download: 'ダウンロード',
+      batchDownloadPartial: '一部失敗：成功 {ok} 件、失敗 {fail} 件',
+      deleteSelected: '削除',
+      deleteDownloadConfirm: '選択した {count} 件のダウンロード履歴を削除しますか？',
+      deleteSuccess: '削除しました',
+      deleteFail: '削除に失敗しました'
     },
     preview: {
       title: 'ファイルプレビュー',

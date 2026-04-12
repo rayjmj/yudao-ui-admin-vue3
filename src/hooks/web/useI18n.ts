@@ -26,24 +26,25 @@ export const useI18n = (
 ): {
   t: I18nGlobalTranslation
 } => {
-  const normalFn = {
-    t: (key: string) => {
-      return getKey(namespace, key)
-    }
-  }
-
-  if (!i18n) {
-    return normalFn
-  }
-
-  const { t, ...methods } = i18n.global
-
+  /**
+   * 必须在每次 t() 调用时读取 i18n.global.t，不能：
+   * 1) 在 i18n 未就绪时永久返回「只回 key」的 normalFn（后续 i18n 就绪也不会更新）
+   * 2) 在 setup 里闭包住旧的 t（路由切换/重挂载时序下偶发仍显示 key）
+   */
   const tFn: I18nGlobalTranslation = (key: string, ...arg: any[]) => {
     if (!key) return ''
     if (!key.includes('.') && !namespace) return key
+    const fullKey = getKey(namespace, key)
+    if (!i18n) return fullKey
     //@ts-ignore
-    return t(getKey(namespace, key), ...(arg as I18nTranslationRestParameters))
+    return i18n.global.t(fullKey, ...(arg as I18nTranslationRestParameters))
   }
+
+  if (!i18n) {
+    return { t: tFn }
+  }
+
+  const { t: _omit, ...methods } = i18n.global
   return {
     ...methods,
     t: tFn

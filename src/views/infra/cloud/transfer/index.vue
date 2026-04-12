@@ -1,6 +1,6 @@
 <template>
   <ContentWrap>
-    <!-- 工具栏：Tab与搜索同一行靠左 -->
+    <!-- 工具栏：下载记录下，搜索框右侧为批量下载 / 删除 -->
     <div class="cloud-transfer-toolbar transfer-toolbar">
       <div class="toolbar-left">
         <el-radio-group v-model="subTab">
@@ -23,6 +23,27 @@
             <Icon icon="ep:search" />
           </template>
         </el-input>
+        <template v-if="subTab === 'download'">
+          <el-button
+            v-hasPermi="['infra:cloud:file:query']"
+            type="primary"
+            :disabled="!canDownloadSelected"
+            @click="handleBatchDownloadSelected"
+          >
+            <Icon icon="ep:download" class="mr-5px" />
+            {{ t('cloud.transfer.download') }}
+          </el-button>
+          <el-button
+            v-hasPermi="['infra:cloud:file:query']"
+            type="danger"
+            plain
+            :disabled="selectedDownloadTasks.length === 0"
+            @click="handleBatchDeleteDownload"
+          >
+            <Icon icon="ep:delete" class="mr-5px" />
+            {{ t('cloud.transfer.deleteSelected') }}
+          </el-button>
+        </template>
       </div>
     </div>
 
@@ -45,7 +66,14 @@
         </div>
       </div>
       <div v-else class="cloud-table-shell">
-        <el-table :data="filteredDownloadTasks" style="width: 100%">
+        <el-table
+          ref="downloadTableRef"
+          :data="filteredDownloadTasks"
+          row-key="id"
+          style="width: 100%"
+          @selection-change="onDownloadSelectionChange"
+        >
+        <el-table-column type="selection" width="48" />
         <el-table-column
           :label="t('cloud.transfer.columnName')"
           min-width="220"
@@ -81,24 +109,7 @@
             {{ row.creator || '-' }}
           </template>
         </el-table-column>
-        <el-table-column :label="t('common.operate')" width="80" fixed="right">
-          <template #default="{ row }">
-            <el-button
-              v-if="row.status === 'done' || row.status === 'failed'"
-              link
-              type="primary"
-              @click="handleDownload(row)"
-            >
-              {{ t('cloud.fileList.download') }}
-            </el-button>
-          </template>
-        </el-table-column>
         </el-table>
-      </div>
-      <div v-if="filteredDownloadTasks.length > 0" class="cloud-transfer-clear transfer-clear">
-        <el-button link type="primary" @click="transferStore.clearDownloadTasks()">
-          {{ t('cloud.transfer.clearDownload') }}
-        </el-button>
       </div>
     </div>
 
@@ -194,14 +205,16 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, onMounted } from 'vue'
-import { useCloudTransferStore } from '@/store/modules/cloudTransfer'
+import { ref, computed, onMounted, watch } from 'vue'
+import { useCloudTransferStore, type DownloadTask } from '@/store/modules/cloudTransfer'
 import * as CloudFileApi from '@/api/infra/cloud/file'
+import * as TransferRecordApi from '@/api/infra/cloud/transfer'
 import { formatFileSize } from '@/utils/cloudDrive/constants'
 import { getFileIcon, getFileColor } from '@/utils/cloudDrive/icons'
 import { formatDate } from '@/utils/formatTime'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { useI18n } from '@/hooks/web/useI18n'
+import type { ElTable } from 'element-plus'
 
 defineOptions({ name: 'CloudTransfer' })
 
@@ -210,6 +223,8 @@ const { t } = useI18n()
 const transferStore = useCloudTransferStore()
 const subTab = ref<'download' | 'upload'>('download')
 const searchKeyword = ref('')
+const downloadTableRef = ref<InstanceType<typeof ElTable>>()
+const selectedDownloadTasks = ref<DownloadTask[]>([])
 
 // 页面挂载时从后端加载历史记录
 onMounted(() => {
@@ -241,22 +256,73 @@ const handleSearch = () => {
   // 搜索为前端过滤，无额外逻辑
 }
 
-const handleDownload = async (row: { fileId: number; fileName: string }) => {
-  try {
-    await CloudFileApi.downloadCloudFile(row.fileId, row.fileName)
-    ElMessage.success(t('cloud.messages.downloadStart'))
-  } catch (e) {
-    ElMessage.error(t('cloud.messages.downloadFail'))
-  }
+const onDownloadSelectionChange = (rows: DownloadTask[]) => {
+  selectedDownloadTasks.value = rows
 }
 
-const handleDownloadUpload = async (row: { fileId?: number; fileName: string }) => {
-  if (!row.fileId) return
+const canDownloadSelected = computed(() =>
+  selectedDownloadTasks.value.some((r) => r.status === 'done' || r.status === 'failed')
+)
+
+watch([subTab, searchKeyword], () => {
+  selectedDownloadTasks.value = []
+  downloadTableRef.value?.clearSelection()
+})
+
+const handleBatchDeleteDownload = async () => {
+  const rows = selectedDownloadTasks.value
+  if (rows.length === 0) return
   try {
-    await CloudFileApi.downloadCloudFile(row.fileId, row.fileName)
+    await ElMessageBox.confirm(
+      t('cloud.transfer.deleteDownloadConfirm', { count: rows.length }),
+      t('common.confirmTitle'),
+      { type: 'warning', confirmButtonText: t('common.ok'), cancelButtonText: t('common.cancel') }
+    )
+  } catch {
+    return
+  }
+  const backendIds: number[] = []
+  for (const row of rows) {
+    if (row.id.startsWith('db-dl-')) {
+      const n = Number(row.id.slice('db-dl-'.length))
+      if (!Number.isNaN(n)) backendIds.push(n)
+    }
+  }
+  if (backendIds.length > 0) {
+    try {
+      await TransferRecordApi.deleteTransferRecords(backendIds)
+    } catch {
+      ElMessage.error(t('cloud.transfer.deleteFail'))
+      return
+    }
+  }
+  for (const row of rows) {
+    transferStore.removeDownloadTask(row.id)
+  }
+  selectedDownloadTasks.value = []
+  downloadTableRef.value?.clearSelection()
+  ElMessage.success(t('cloud.transfer.deleteSuccess'))
+}
+
+const handleBatchDownloadSelected = async () => {
+  const rows = selectedDownloadTasks.value.filter(
+    (r) => r.status === 'done' || r.status === 'failed'
+  )
+  if (rows.length === 0) return
+  let fail = 0
+  for (const row of rows) {
+    try {
+      await CloudFileApi.downloadCloudFile(row.fileId, row.fileName)
+    } catch {
+      fail++
+    }
+  }
+  if (fail === 0) {
     ElMessage.success(t('cloud.messages.downloadStart'))
-  } catch (e) {
+  } else if (fail === rows.length) {
     ElMessage.error(t('cloud.messages.downloadFail'))
+  } else {
+    ElMessage.warning(t('cloud.transfer.batchDownloadPartial', { ok: rows.length - fail, fail }))
   }
 }
 </script>

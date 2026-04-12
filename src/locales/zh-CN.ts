@@ -1463,7 +1463,12 @@ const messages = {
       statusFailed: '失败',
       clearDownload: '清空下载记录',
       clearUpload: '清空上传记录',
-      download: '下载'
+      download: '下载',
+      batchDownloadPartial: '部分下载失败：成功 {ok} 个，失败 {fail} 个',
+      deleteSelected: '删除',
+      deleteDownloadConfirm: '确定删除选中的 {count} 条下载记录？',
+      deleteSuccess: '已删除',
+      deleteFail: '删除失败'
     },
     preview: {
       title: '文件预览',

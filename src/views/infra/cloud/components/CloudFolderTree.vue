@@ -59,6 +59,7 @@ import type { CloudFolderVO } from '@/api/infra/cloud/types'
 import * as CloudFolderApi from '@/api/infra/cloud/folder'
 import { SPACE_TYPE } from '@/utils/cloudDrive/constants'
 import { useI18n } from '@/hooks/web/useI18n'
+import { checkPermi } from '@/utils/permission'
 
 defineOptions({ name: 'CloudFolderTree' })
 
@@ -111,33 +112,48 @@ const contextMenuRef = ref<HTMLDivElement>()
 const contextMenuPosition = ref({ x: 0, y: 0 })
 const contextMenuNode = ref<CloudFolderVO | null>(null)
 
-// 右键菜单项
-const contextMenuItems = computed(() => [
-  {
-    action: 'create',
-    label: t('cloud.folderTree.contextNewFolder'),
-    icon: 'ep:folder-add',
-    disabled: false
-  },
-  {
-    action: 'rename',
-    label: t('cloud.folderTree.contextRename'),
-    icon: 'ep:edit',
-    disabled: !contextMenuNode.value
-  },
-  {
-    action: 'delete',
-    label: t('cloud.folderTree.contextDelete'),
-    icon: 'ep:delete',
-    disabled: !contextMenuNode.value || !contextMenuNode.value.parentId
-  },
-  {
-    action: 'permission',
-    label: t('cloud.folderTree.contextPermission'),
-    icon: 'ep:setting',
-    disabled: !contextMenuNode.value || props.spaceType === SPACE_TYPE.PERSONAL
-  }
-])
+// 右键菜单项（与后端 CloudFolderController / CloudPermissionController @PreAuthorize 一致）
+const contextMenuItems = computed(() => {
+  const items: {
+    action: string
+    label: string
+    icon: string
+    disabled: boolean
+    perm?: string[]
+  }[] = [
+    {
+      action: 'create',
+      label: t('cloud.folderTree.contextNewFolder'),
+      icon: 'ep:folder-add',
+      disabled: false,
+      perm: ['infra:cloud:folder:create']
+    },
+    {
+      action: 'rename',
+      label: t('cloud.folderTree.contextRename'),
+      icon: 'ep:edit',
+      disabled: !contextMenuNode.value,
+      perm: ['infra:cloud:folder:update']
+    },
+    {
+      action: 'delete',
+      label: t('cloud.folderTree.contextDelete'),
+      icon: 'ep:delete',
+      disabled: !contextMenuNode.value || !contextMenuNode.value.parentId,
+      perm: ['infra:cloud:folder:delete']
+    },
+    {
+      action: 'permission',
+      label: t('cloud.folderTree.contextPermission'),
+      icon: 'ep:setting',
+      disabled: !contextMenuNode.value || props.spaceType === SPACE_TYPE.PERSONAL,
+      perm: ['infra:cloud:permission:query', 'infra:cloud:permission:create']
+    }
+  ]
+  return items
+    .filter((item) => !item.perm || checkPermi(item.perm))
+    .map(({ perm: _p, ...rest }) => rest)
+})
 
 // 获取节点颜色
 const getNodeColor = (data: CloudFolderVO): string => {
