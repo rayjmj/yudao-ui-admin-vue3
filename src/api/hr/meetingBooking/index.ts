@@ -34,6 +34,9 @@ export const MeetingBookingApi = {
   getMyPage: async (params: any) => {
     return await request.get({ url: '/meeting-booking/my-page', params })
   },
+  getMyWeekMeetingCounts: async () => {
+    return await request.get<MeetingWeekCountVO>({ url: '/meeting-booking/my-week-meeting-counts' })
+  },
   get: async (id: number) => {
     return await request.get({ url: '/meeting-booking/get?id=' + id })
   },
@@ -64,4 +67,9 @@ export const MeetingBookingApi = {
 export interface OccupiedSlotVO {
   startTime: string
   endTime: string
+}
+
+/** 本周会议场次：索引 0=周一 … 6=周日 */
+export interface MeetingWeekCountVO {
+  counts: number[]
 }

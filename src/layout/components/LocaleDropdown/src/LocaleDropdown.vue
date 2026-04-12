@@ -34,17 +34,30 @@ const setLang = (lang: LocaleType) => {
 </script>
 
 <template>
-  <ElDropdown :class="prefixCls" trigger="click" @command="setLang">
-    <Icon
-      :class="$attrs.class"
-      :color="color"
-      :size="18"
-      class="cursor-pointer !p-0"
-      icon="ion:language-sharp"
-    />
+  <!-- 单层块级触发器：填满顶栏按钮槽，避免仅 18px 图标可点、点空白无反应 -->
+  <ElDropdown
+    :class="[prefixCls, 'app-tool-header-icon-pill']"
+    trigger="click"
+    popper-class="app-tool-header-popper"
+    @command="setLang"
+  >
+    <div class="locale-dropdown__trigger">
+      <Icon
+        :class="$attrs.class"
+        :color="color"
+        :size="18"
+        class="!p-0"
+        icon="ion:language-sharp"
+      />
+    </div>
     <template #dropdown>
       <ElDropdownMenu>
-        <ElDropdownItem v-for="item in langMap" :key="item.lang" :command="item.lang">
+        <ElDropdownItem
+          v-for="item in langMap"
+          :key="item.lang"
+          :command="item.lang"
+          :class="{ 'app-locale-item--current': item.lang === currentLang.lang }"
+        >
           {{ item.name }}
         </ElDropdownItem>
       </ElDropdownMenu>
@@ -55,12 +68,25 @@ const setLang = (lang: LocaleType) => {
 <style scoped lang="scss">
 $prefix-cls: #{$namespace}-locale-dropdown;
 
+/* 顶栏内勿用 width:100%，否则在 inline-flex 里会把整行撑出视口 */
 .#{$prefix-cls} {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.locale-dropdown__trigger {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
+  width: auto;
+  max-width: 100%;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
 }
 </style>
 

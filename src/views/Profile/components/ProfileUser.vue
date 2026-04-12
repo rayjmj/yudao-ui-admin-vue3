@@ -1,47 +1,61 @@
 <template>
-  <div>
-    <div class="text-center">
+  <div class="profile-user">
+    <div class="profile-user__avatar">
       <UserAvatar :img="userInfo?.avatar" @success="handleAvatarSuccess" />
     </div>
-    <ul class="list-group list-group-striped">
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="ep:user" />
-        {{ t('profile.user.username') }}
-        <div class="pull-right">{{ userInfo?.username }}</div>
+    <ul class="profile-user__list">
+      <li class="profile-user__row">
+        <span class="profile-user__icon-wrap" aria-hidden="true">
+          <Icon class="profile-user__icon" icon="ep:user" />
+        </span>
+        <span class="profile-user__label">{{ t('profile.user.username') }}</span>
+        <span class="profile-user__value">{{ userInfo?.username }}</span>
       </li>
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="ep:phone" />
-        {{ t('profile.user.mobile') }}
-        <div class="pull-right">{{ userInfo?.mobile }}</div>
+      <li class="profile-user__row">
+        <span class="profile-user__icon-wrap" aria-hidden="true">
+          <Icon class="profile-user__icon" icon="ep:phone" />
+        </span>
+        <span class="profile-user__label">{{ t('profile.user.mobile') }}</span>
+        <span class="profile-user__value">{{ userInfo?.mobile }}</span>
       </li>
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="fontisto:email" />
-        {{ t('profile.user.email') }}
-        <div class="pull-right">{{ userInfo?.email }}</div>
+      <li class="profile-user__row">
+        <span class="profile-user__icon-wrap" aria-hidden="true">
+          <Icon class="profile-user__icon" icon="fontisto:email" />
+        </span>
+        <span class="profile-user__label">{{ t('profile.user.email') }}</span>
+        <span class="profile-user__value">{{ userInfo?.email }}</span>
       </li>
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="carbon:tree-view-alt" />
-        {{ t('profile.user.dept') }}
-        <div v-if="userInfo?.dept" class="pull-right">{{ userInfo?.dept.name }}</div>
+      <li class="profile-user__row">
+        <span class="profile-user__icon-wrap" aria-hidden="true">
+          <Icon class="profile-user__icon" icon="carbon:tree-view-alt" />
+        </span>
+        <span class="profile-user__label">{{ t('profile.user.dept') }}</span>
+        <span class="profile-user__value">{{ userInfo?.dept?.name }}</span>
       </li>
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="ep:suitcase" />
-        {{ t('profile.user.posts') }}
-        <div v-if="userInfo?.posts" class="pull-right">
-          {{ userInfo?.posts.map((post) => post.name).join(',') }}
-        </div>
+      <li class="profile-user__row">
+        <span class="profile-user__icon-wrap" aria-hidden="true">
+          <Icon class="profile-user__icon" icon="ep:suitcase" />
+        </span>
+        <span class="profile-user__label">{{ t('profile.user.posts') }}</span>
+        <span class="profile-user__value">
+          {{ userInfo?.posts?.map((post) => post.name).join(', ') }}
+        </span>
       </li>
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="icon-park-outline:peoples" />
-        {{ t('profile.user.roles') }}
-        <div v-if="userInfo?.roles" class="pull-right">
-          {{ userInfo?.roles.map((role) => role.name).join(',') }}
-        </div>
+      <li class="profile-user__row">
+        <span class="profile-user__icon-wrap" aria-hidden="true">
+          <Icon class="profile-user__icon" icon="icon-park-outline:peoples" />
+        </span>
+        <span class="profile-user__label">{{ t('profile.user.roles') }}</span>
+        <span class="profile-user__value">
+          {{ userInfo?.roles?.map((role) => role.name).join(', ') }}
+        </span>
       </li>
-      <li class="list-group-item">
-        <Icon class="mr-5px" icon="ep:calendar" />
-        {{ t('profile.user.createTime') }}
-        <div class="pull-right">{{ formatDate(userInfo.createTime) }}</div>
+      <li class="profile-user__row profile-user__row--last">
+        <span class="profile-user__icon-wrap" aria-hidden="true">
+          <Icon class="profile-user__icon" icon="ep:calendar" />
+        </span>
+        <span class="profile-user__label">{{ t('profile.user.createTime') }}</span>
+        <span class="profile-user__value">{{ formatDate(userInfo?.createTime) }}</span>
       </li>
     </ul>
   </div>
@@ -90,36 +104,67 @@ onMounted(async () => {
 })
 </script>
 
-<style scoped>
-.text-center {
-  position: relative;
-  height: 120px;
-  text-align: center;
-  margin-bottom: 24px;
+<style scoped lang="scss">
+.profile-user__avatar {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 4px 0 12px;
+  margin-bottom: 4px;
 }
 
-.list-group-striped > .list-group-item {
-  padding-right: 0;
-  padding-left: 0;
-  border-right: 0;
-  border-left: 0;
-  border-radius: 0;
-}
-
-.list-group {
-  padding-left: 0;
+.profile-user__list {
+  padding: 0;
+  margin: 0;
   list-style: none;
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--el-fill-color-light) 55%, var(--el-bg-color));
 }
 
-.list-group-item {
-  padding: 11px 0;
-  margin-bottom: -1px;
+.profile-user__row {
+  display: grid;
+  grid-template-columns: 36px 1fr minmax(0, 1.2fr);
+  gap: 8px 10px;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 14px 10px 12px;
   font-size: 13px;
-  border-top: 1px solid #e7eaec;
-  border-bottom: 1px solid #e7eaec;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--el-border-color-extra-light);
+
+  &--last {
+    border-bottom: none;
+  }
 }
 
-.pull-right {
-  float: right !important;
+.profile-user__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--el-color-primary) 10%, var(--el-bg-color));
+}
+
+.profile-user__icon {
+  font-size: 16px;
+  color: color-mix(in srgb, var(--el-color-primary) 88%, var(--el-text-color-regular));
+}
+
+.profile-user__label {
+  min-width: 0;
+  font-weight: 500;
+  color: var(--el-text-color-secondary);
+}
+
+.profile-user__value {
+  min-width: 0;
+  font-weight: 500;
+  color: var(--el-text-color-primary);
+  text-align: right;
+  word-break: break-word;
 }
 </style>

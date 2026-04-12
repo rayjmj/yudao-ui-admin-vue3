@@ -125,16 +125,25 @@ onMounted(() => {
 })
 </script>
 <template>
-  <div class="message">
-    <ElPopover :width="400" placement="bottom" trigger="click">
-      <template #reference>
+  <ElPopover
+    :width="400"
+    placement="bottom"
+    trigger="click"
+    :show-arrow="false"
+    popper-class="app-tool-header-popper el-message-popover"
+    @show="getList"
+  >
+    <template #reference>
+      <!-- attrs 会合并到 reference 唯一根节点；药丸样式与 padding 必须在本节点上，与 UserInfo 一致 -->
+      <div class="message message-reference app-tool-header-icon-pill">
         <ElBadge :is-dot="unreadCount > 0" class="item">
-          <Icon :size="18" class="cursor-pointer" icon="ep:bell" :color="color" @click="getList" />
+          <Icon :size="18" icon="ep:bell" :color="color" />
         </ElBadge>
-      </template>
-      <ElTabs v-model="activeName">
-        <ElTabPane :label="t('common.messageCenter.myInternalMessage')" name="notice">
-          <el-scrollbar v-loading="listLoading" class="message-list">
+      </div>
+    </template>
+    <ElTabs v-model="activeName" class="message-popover-tabs">
+      <ElTabPane :label="t('common.messageCenter.myInternalMessage')" name="notice">
+        <el-scrollbar v-loading="listLoading" class="message-list">
             <template v-if="list.length === 0 && !listLoading">
               <div class="message-empty">
                 <Icon icon="ep:bell" :size="48" class="empty-icon" />
@@ -181,26 +190,33 @@ onMounted(() => {
                 </div>
               </div>
             </template>
-          </el-scrollbar>
-        </ElTabPane>
-      </ElTabs>
-      <!-- 更多 -->
-      <div style="margin-top: 10px; text-align: right">
-        <XButton
-          preIcon="ep:view"
-          :title="t('common.messageCenter.viewAll')"
-          type="primary"
-          @click="goMyList"
-        />
-      </div>
-    </ElPopover>
-  </div>
+        </el-scrollbar>
+      </ElTabPane>
+    </ElTabs>
+    <div class="el-message-popover__footer">
+      <XButton
+        preIcon="ep:view"
+        :title="t('common.messageCenter.viewAll')"
+        type="primary"
+        @click="goMyList"
+      />
+    </div>
+  </ElPopover>
 </template>
 <style lang="scss" scoped>
 .message {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  height: var(--top-tool-height);
+  justify-content: center;
+  box-sizing: border-box;
+  vertical-align: middle;
+
+  .message-reference {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
 
   /* 勿铺满整行高度：否则 el-badge 的 is-fixed 以整块为参照，top:0 + translateY(-50%) 会让红点顶到栏外 */
   .item {
@@ -216,6 +232,7 @@ onMounted(() => {
     right: 0;
     top: 0;
     transform: translate(50%, -50%);
+    pointer-events: none;
   }
 }
 
@@ -224,6 +241,7 @@ onMounted(() => {
   min-height: 200px;
   max-height: 400px;
   flex-direction: column;
+  padding: 0 12px;
 }
 
 .message-empty {

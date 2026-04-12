@@ -93,6 +93,9 @@ export const getRawRoute = (route: RouteLocationNormalized): RouteLocationNormal
 /** 发起申请：统一为文档+加号，避免后端误配 emoji / 非业务图标 */
 const BPM_PROCESS_CREATE_ICON = 'ep:document-add'
 
+/** AI 应用根菜单：后端常配图片或异形图标，侧栏里易显小/变形，统一为矢量图标 */
+const AI_ROOT_MENU_ICON = 'ep:magic-stick'
+
 function normalizeMenuIcon(
   metaTitle: string | undefined,
   menuPath: string | undefined,
@@ -103,6 +106,16 @@ function normalizeMenuIcon(
   const pathRaw = (menuPath || '').trim()
   const path = pathRaw.replace(/\/+$/, '').replace(/^\/+/, '').toLowerCase()
   const comp = (componentPath || '').replace(/^\//, '').toLowerCase()
+
+  const isAiRootMenu =
+    title === 'sys.menu.aiRoot' ||
+    title === 'AI 应用' ||
+    title === 'AI App' ||
+    title === 'AIアプリ'
+
+  if (isAiRootMenu) {
+    return AI_ROOT_MENU_ICON
+  }
 
   const isProcessCreate =
     title === 'sys.menu.bpmProcessCreate' ||

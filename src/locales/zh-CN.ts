@@ -667,7 +667,7 @@ const messages = {
     access: '项目访问',
     toDo: '待办',
     todayMeeting: '今日会议',
-    news: '消息',
+    news: '新闻',
     weatherNoLocation: '位置信息不可用',
     weatherHumidity: '湿度',
     weather0: '晴',
@@ -700,9 +700,34 @@ const messages = {
     push: '推送',
     follow: '关注',
     dataInsight: '数据洞察',
-    chartActivityTrend: '近7日活跃趋势',
-    chartTaskMix: '事项构成',
-    chartWeeklyLoad: '本周负荷概览',
+    chartActivityTrend: '近7日已办趋势',
+    chartTaskMix: '待办流程分布',
+    todoMixProcess: {},
+    todoMixByZh: {},
+    todoMixCategory: {
+      leave: '请假 / 休假',
+      trip: '出差 / 外出',
+      overtime: '加班',
+      punch: '补卡 / 打卡',
+      payment: '付款 / 支付',
+      seal: '用印 / 公章',
+      expense: '报销 / 费用',
+      transfer: '调动 / 转岗',
+      recruit: '招聘 / 录用',
+      resign: '离职',
+      performance: '绩效 / 考核',
+      payroll: '薪酬 / 工资',
+      payrollReport: '月报 / 发薪',
+      incident: '质量 / 事件',
+      invoice: '开票 / 发票',
+      qc: '质检 / 检验',
+      contract: '合同 / 协议',
+      purchase: '采购 / 订货',
+      stock: '入出库 / 库存',
+      onboard: '入职'
+    },
+    chartWeeklyLoad: '本周会议场次',
+    chartDoneSeries: '已办任务',
     goHandle: '去处理',
     viewSchedule: '查看日程'
   },
@@ -1297,6 +1322,18 @@ const messages = {
       newPwdMsg: '请输入新密码',
       cfPwdMsg: '请输入确认密码',
       diffPwd: '两次输入的密码不一致'
+    },
+    avatar: {
+      clickToUpload: '点击上方头像可裁剪上传自定义图片',
+      defaultAvatarLibrary: '默认头像',
+      defaultAvatarHint: '未设置自定义头像时，系统会按账号匹配一款默认样式；也可任选其一保存为正式头像。',
+      useThisAvatar: '使用此头像'
+    },
+    social: {
+      bound: '已绑定',
+      unbound: '未绑定',
+      bindSuccess: '绑定成功',
+      unbindSuccess: '解绑成功'
     }
   },
   cropper: {

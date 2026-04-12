@@ -124,19 +124,4 @@ $prefix-cls: #{$namespace}--cropper-avatar;
   width: 120px;
   height: 120px;
 }
-
-.user-info-head:hover::after {
-  position: absolute;
-  inset: 0;
-  font-size: 24px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-style: normal;
-  line-height: 110px;
-  color: #eee;
-  cursor: pointer;
-  background: rgb(0 0 0 / 50%);
-  border-radius: 50%;
-  content: '+';
-}
 </style>

@@ -45,6 +45,31 @@ export enum TaskStatusEnum {
   APPROVING = 7
 }
 
+/** 工作台：近 N 天每日已办任务数（后端按完成时间统计） */
+export interface BpmWorkbenchChartPointVO {
+  date: string
+  count: number
+}
+
+/** 工作台：待办按流程分布 */
+export interface BpmWorkbenchTodoMixItemVO {
+  name: string
+  count: number
+  /** 流程定义标识，与 i18n workplace.todoMixProcess.* 对应（后端若返回则优先翻译） */
+  processDefinitionKey?: string
+}
+
+export const getWorkbenchTodoFinishedTrend = async (days = 7) => {
+  return await request.get<BpmWorkbenchChartPointVO[]>({
+    url: '/bpm/task/workbench-todo-finished-trend',
+    params: { days }
+  })
+}
+
+export const getWorkbenchTodoMix = async () => {
+  return await request.get<BpmWorkbenchTodoMixItemVO[]>({ url: '/bpm/task/workbench-todo-mix' })
+}
+
 export const getTaskTodoPage = async (params: any) => {
   return await request.get({ url: '/bpm/task/todo-page', params })
 }

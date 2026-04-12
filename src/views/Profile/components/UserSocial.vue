@@ -1,25 +1,36 @@
 <template>
-  <el-table :data="socialUsers" :show-header="false">
-    <el-table-column fixed="left" :title="t('profile.table.indexColumn')" type="seq" width="60" />
-    <el-table-column align="left" :label="t('profile.pgForm.socialPlatform')" width="120">
-      <template #default="{ row }">
-        <img :src="row.img" alt="" class="h-5 align-middle" />
-        <p class="mr-5">{{ row.title }}</p>
-      </template>
-    </el-table-column>
-    <el-table-column align="center" :label="t('profile.table.operation')">
-      <template #default="{ row }">
-        <template v-if="row.openid">
-          已绑定
-          <XTextButton class="mr-5" :title="t('profile.u.jieBang')" type="primary" @click="unbind(row)" />
+  <div class="profile-social">
+    <el-table :data="socialUsers" :show-header="false" class="profile-social__table">
+      <el-table-column fixed="left" :title="t('profile.table.indexColumn')" type="seq" width="56" />
+      <el-table-column align="left" :label="t('profile.pgForm.socialPlatform')" min-width="160">
+        <template #default="{ row }">
+          <div class="profile-social__platform">
+            <img :src="row.img" alt="" class="profile-social__logo" />
+            <span class="profile-social__title">{{ row.title }}</span>
+          </div>
         </template>
-        <template v-else>
-          未绑定
-          <XTextButton class="mr-5" :title="t('profile.u.bangDing')" type="primary" @click="bind(row)" />
+      </el-table-column>
+      <el-table-column align="right" :label="t('profile.table.operation')" min-width="180">
+        <template #default="{ row }">
+          <div class="profile-social__ops">
+            <span v-if="row.openid" class="profile-social__status profile-social__status--on">
+              {{ t('profile.social.bound') }}
+            </span>
+            <span v-else class="profile-social__status profile-social__status--off">
+              {{ t('profile.social.unbound') }}
+            </span>
+            <XTextButton
+              v-if="row.openid"
+              :title="t('profile.u.jieBang')"
+              type="primary"
+              @click="unbind(row)"
+            />
+            <XTextButton v-else :title="t('profile.u.bangDing')" type="primary" @click="bind(row)" />
+          </div>
         </template>
-      </template>
-    </el-table-column>
-  </el-table>
+      </el-table-column>
+    </el-table>
+  </div>
 </template>
 <script lang="ts" setup>
 import { SystemUserSocialTypeEnum } from '@/utils/constants'
@@ -68,7 +79,7 @@ const bindSocial = () => {
     return
   }
   socialBind(type, code, state).then(() => {
-    message.success('绑定成功')
+    message.success(t('profile.social.bindSuccess'))
     emit('update:activeName', 'userSocial')
   })
 }
@@ -92,7 +103,7 @@ const unbind = async (row) => {
   if (res) {
     row.openid = undefined
   }
-  message.success('解绑成功')
+  message.success(t('profile.social.unbindSuccess'))
 }
 
 onMounted(async () => {
@@ -109,3 +120,78 @@ watch(
   }
 )
 </script>
+
+<style scoped lang="scss">
+.profile-social {
+  margin: 0 -4px;
+}
+
+:deep(.profile-social__table) {
+  --el-table-border-color: var(--el-border-color-lighter);
+  --el-table-row-hover-bg-color: color-mix(in srgb, var(--el-fill-color-light) 90%, transparent);
+
+  overflow: hidden;
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 12px;
+}
+
+:deep(.profile-social__table .el-table__inner-wrapper::before) {
+  display: none;
+}
+
+:deep(.profile-social__table td.el-table__cell) {
+  padding: 14px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--el-border-color-extra-light);
+}
+
+:deep(.profile-social__table tr:last-child td.el-table__cell) {
+  border-bottom: none;
+}
+
+.profile-social__platform {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+
+.profile-social__logo {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.profile-social__title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--el-text-color-primary);
+}
+
+.profile-social__ops {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.profile-social__status {
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  border-radius: 999px;
+
+  &--on {
+    color: color-mix(in srgb, var(--el-color-success) 92%, var(--el-text-color-primary));
+    background: color-mix(in srgb, var(--el-color-success) 14%, var(--el-bg-color));
+  }
+
+  &--off {
+    color: var(--el-text-color-secondary);
+    background: var(--el-fill-color-light);
+  }
+}
+</style>

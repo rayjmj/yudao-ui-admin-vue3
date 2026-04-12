@@ -697,9 +697,34 @@ const messages = {
     push: 'push',
     follow: 'Follow',
     dataInsight: 'Insights',
-    chartActivityTrend: '7-day activity trend',
-    chartTaskMix: 'Item mix',
-    chartWeeklyLoad: 'Weekly load overview',
+    chartActivityTrend: '7-day completed tasks',
+    chartTaskMix: 'Todo by process',
+    todoMixProcess: {},
+    todoMixByZh: {},
+    todoMixCategory: {
+      leave: 'Leave / time off',
+      trip: 'Business trip',
+      overtime: 'Overtime',
+      punch: 'Attendance fix / clock-in',
+      payment: 'Payment',
+      seal: 'Seal / chop',
+      expense: 'Expense / reimbursement',
+      transfer: 'Transfer / reassignment',
+      recruit: 'Recruitment',
+      resign: 'Resignation',
+      performance: 'Performance review',
+      payroll: 'Payroll / salary',
+      payrollReport: 'Payroll report / payday',
+      incident: 'Quality / incident',
+      invoice: 'Invoicing',
+      qc: 'Quality inspection',
+      contract: 'Contract',
+      purchase: 'Procurement',
+      stock: 'Inbound / outbound / stock',
+      onboard: 'Onboarding'
+    },
+    chartWeeklyLoad: 'Meetings this week',
+    chartDoneSeries: 'Completed',
     goHandle: 'Open',
     viewSchedule: 'Calendar'
   },
@@ -1296,6 +1321,19 @@ const messages = {
       newPwdMsg: 'Please Enter New Password',
       cfPwdMsg: 'Please Enter Confirm Password',
       diffPwd: 'The Passwords Entered Twice No Match'
+    },
+    avatar: {
+      clickToUpload: 'Click the avatar above to crop and upload a custom photo',
+      defaultAvatarLibrary: 'Default avatars',
+      defaultAvatarHint:
+        'If you have no custom photo, we pick a default style for your account. You can also choose one below to save as your profile photo.',
+      useThisAvatar: 'Use this avatar'
+    },
+    social: {
+      bound: 'Linked',
+      unbound: 'Not linked',
+      bindSuccess: 'Linked successfully',
+      unbindSuccess: 'Unlinked successfully'
     }
   },
   cropper: {

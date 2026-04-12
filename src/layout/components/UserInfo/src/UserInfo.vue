@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { ElMessageBox } from 'element-plus'
 
-import avatarImg from '@/assets/imgs/avatar.gif'
 import { useDesign } from '@/hooks/web/useDesign'
+import { resolveUserAvatarUrl } from '@/utils/avatar'
 import { useTagsViewStore } from '@/store/modules/tagsView'
 import { useUserStore } from '@/store/modules/user'
 import LockDialog from './components/LockDialog.vue'
@@ -23,7 +23,10 @@ const { getPrefixCls } = useDesign()
 
 const prefixCls = getPrefixCls('user-info')
 
-const avatar = computed(() => userStore.user.avatar || avatarImg)
+const avatarSeed = computed(() => String(userStore.user.id || userStore.user.nickname || '0'))
+const avatar = computed(() =>
+  resolveUserAvatarUrl(userStore.user.avatar, avatarSeed.value)
+)
 const userName = computed(() => userStore.user.nickname ?? 'Admin')
 
 // 锁定屏幕
@@ -56,7 +59,12 @@ const toDocument = () => {
 
 <template>
   <div class="v-user-info-root">
-    <ElDropdown class="app-user-info-trigger" :class="prefixCls" trigger="click">
+    <ElDropdown
+      class="app-user-info-trigger"
+      :class="prefixCls"
+      trigger="click"
+      popper-class="app-tool-header-popper"
+    >
       <div class="flex max-w-[200px] items-center gap-8px">
         <ElAvatar :src="avatar" alt="" class="user-info-avatar rounded-[50%]" />
         <span
@@ -67,17 +75,21 @@ const toDocument = () => {
       </div>
       <template #dropdown>
         <ElDropdownMenu>
-          <ElDropdownItem>
-            <Icon icon="ep:tools" />
-            <div @click="toProfile">{{ t('common.profile') }}</div>
+          <ElDropdownItem class="app-user-dropdown-item" @click="toProfile">
+            <Icon class="app-user-dropdown-item__icon" icon="ep:user" />
+            <span class="app-user-dropdown-item__label">{{ t('common.profile') }}</span>
           </ElDropdownItem>
-          <ElDropdownItem divided>
-            <Icon icon="ep:lock" />
-            <div @click="lockScreen">{{ t('lock.lockScreen') }}</div>
+          <ElDropdownItem class="app-user-dropdown-item" divided @click="lockScreen">
+            <Icon class="app-user-dropdown-item__icon" icon="ep:lock" />
+            <span class="app-user-dropdown-item__label">{{ t('lock.lockScreen') }}</span>
           </ElDropdownItem>
-          <ElDropdownItem divided @click="loginOut">
-            <Icon icon="ep:switch-button" />
-            <div>{{ t('common.loginOut') }}</div>
+          <ElDropdownItem
+            class="app-user-dropdown-item app-user-dropdown-item--danger"
+            divided
+            @click="loginOut"
+          >
+            <Icon class="app-user-dropdown-item__icon" icon="ep:switch-button" />
+            <span class="app-user-dropdown-item__label">{{ t('common.loginOut') }}</span>
           </ElDropdownItem>
         </ElDropdownMenu>
       </template>

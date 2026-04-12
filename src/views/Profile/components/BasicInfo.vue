@@ -1,15 +1,17 @@
 <template>
-  <Form ref="formRef" :labelWidth="200" :rules="rules" :schema="schema">
-    <template #sex="form">
-      <el-radio-group v-model="form['sex']">
-        <el-radio :value="1">{{ t('profile.user.man') }}</el-radio>
-        <el-radio :value="2">{{ t('profile.user.woman') }}</el-radio>
-      </el-radio-group>
-    </template>
-  </Form>
-  <div style="text-align: center">
-    <XButton :title="t('common.save')" type="primary" @click="submit()" />
-    <XButton :title="t('common.reset')" type="danger" @click="init()" />
+  <div class="profile-form-shell">
+    <Form ref="formRef" :labelWidth="200" :rules="rules" :schema="schema">
+      <template #sex="form">
+        <el-radio-group v-model="form['sex']" class="profile-radio-group">
+          <el-radio :value="1">{{ t('profile.user.man') }}</el-radio>
+          <el-radio :value="2">{{ t('profile.user.woman') }}</el-radio>
+        </el-radio-group>
+      </template>
+    </Form>
+    <div class="profile-form-actions">
+      <XButton :title="t('common.save')" type="primary" @click="submit()" />
+      <XButton :title="t('common.reset')" plain @click="init()" />
+    </div>
   </div>
 </template>
 <script lang="ts" setup>
@@ -119,3 +121,37 @@ onMounted(async () => {
   await init()
 })
 </script>
+
+<style scoped lang="scss">
+.profile-form-shell {
+  width: 100%;
+  max-width: min(560px, 100%);
+}
+
+.profile-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;
+  padding-top: 8px;
+  margin-top: 8px;
+  margin-left: 200px;
+}
+
+@media (width <= 640px) {
+  .profile-form-actions {
+    margin-left: 0;
+  }
+}
+
+:deep(.el-form-item__label) {
+  font-weight: 500;
+  color: var(--el-text-color-regular);
+}
+
+.profile-radio-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+</style>

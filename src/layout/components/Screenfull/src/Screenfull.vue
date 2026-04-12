@@ -22,7 +22,7 @@ const toggleFullscreen = () => {
 </script>
 
 <template>
-  <div :class="prefixCls" @click="toggleFullscreen">
+  <div :class="[prefixCls, 'app-tool-header-icon-pill']" @click="toggleFullscreen">
     <Icon
       :color="color"
       :icon="isFullscreen ? 'zmdi:fullscreen-exit' : 'zmdi:fullscreen'"
@@ -34,11 +34,15 @@ const toggleFullscreen = () => {
 <style scoped lang="scss">
 $prefix-cls: #{$namespace}-screenfull;
 
+/* 顶栏 flex 内禁止 width:100%，否则会占满一整段空隙变成超宽药丸 */
 .#{$prefix-cls} {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: auto;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
 }
 </style>

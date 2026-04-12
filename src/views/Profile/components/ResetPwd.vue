@@ -1,19 +1,21 @@
 <template>
-  <el-form ref="formRef" :model="password" :rules="rules" :label-width="200">
-    <el-form-item :label="t('profile.password.oldPassword')" prop="oldPassword">
-      <InputPassword v-model="password.oldPassword" />
-    </el-form-item>
-    <el-form-item :label="t('profile.password.newPassword')" prop="newPassword">
-      <InputPassword v-model="password.newPassword" strength />
-    </el-form-item>
-    <el-form-item :label="t('profile.password.confirmPassword')" prop="confirmPassword">
-      <InputPassword v-model="password.confirmPassword" strength />
-    </el-form-item>
-    <el-form-item>
-      <XButton :title="t('common.save')" type="primary" @click="submit(formRef)" />
-      <XButton :title="t('common.reset')" type="danger" @click="reset(formRef)" />
-    </el-form-item>
-  </el-form>
+  <div class="profile-form-shell">
+    <el-form ref="formRef" :model="password" :rules="rules" class="profile-pwd-form" :label-width="200">
+      <el-form-item :label="t('profile.password.oldPassword')" prop="oldPassword">
+        <InputPassword v-model="password.oldPassword" />
+      </el-form-item>
+      <el-form-item :label="t('profile.password.newPassword')" prop="newPassword">
+        <InputPassword v-model="password.newPassword" strength />
+      </el-form-item>
+      <el-form-item :label="t('profile.password.confirmPassword')" prop="confirmPassword">
+        <InputPassword v-model="password.confirmPassword" strength />
+      </el-form-item>
+      <el-form-item class="profile-form-actions profile-form-actions--inline">
+        <XButton :title="t('common.save')" type="primary" @click="submit(formRef)" />
+        <XButton :title="t('common.reset')" plain @click="reset(formRef)" />
+      </el-form-item>
+    </el-form>
+  </div>
 </template>
 <script lang="ts" setup>
 import type { FormInstance, FormRules } from 'element-plus'
@@ -71,3 +73,23 @@ const reset = (formEl: FormInstance | undefined) => {
   formEl.resetFields()
 }
 </script>
+
+<style scoped lang="scss">
+.profile-form-shell {
+  width: 100%;
+  max-width: min(560px, 100%);
+}
+
+:deep(.profile-pwd-form .el-form-item__label) {
+  font-weight: 500;
+  color: var(--el-text-color-regular);
+}
+
+.profile-form-actions--inline {
+  :deep(.el-form-item__content) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+</style>

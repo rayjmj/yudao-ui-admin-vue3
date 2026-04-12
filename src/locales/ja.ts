@@ -700,9 +700,34 @@ const messages = {
     push: 'プッシュ',
     follow: 'フォロー',
     dataInsight: 'データインサイト',
-    chartActivityTrend: '直近7日の活動推移',
-    chartTaskMix: '項目の構成',
-    chartWeeklyLoad: '週次負荷の概要',
+    chartActivityTrend: '直近7日の完了タスク推移',
+    chartTaskMix: '未処理タスクのプロセス別',
+    todoMixProcess: {},
+    todoMixByZh: {},
+    todoMixCategory: {
+      leave: '休憩・休み',
+      trip: '出張・外出',
+      overtime: '残業',
+      punch: '打刻修正・出勤',
+      payment: '支払い',
+      seal: '押印・社印',
+      expense: '経費・精算',
+      transfer: '異動・配転',
+      recruit: '採用',
+      resign: '退職',
+      performance: '人事評価',
+      payroll: '給与・赊金',
+      payrollReport: '月報・給与日',
+      incident: '品質・インシデント',
+      invoice: '請求書',
+      qc: '品質検査',
+      contract: '契約',
+      purchase: '購買・調達',
+      stock: '入出庫・在庫',
+      onboard: '入社・オンボーディング',
+    },
+    chartWeeklyLoad: '今週の会議件数',
+    chartDoneSeries: '完了タスク',
     goHandle: '開く',
     viewSchedule: 'スケジュール'
   },
@@ -1298,6 +1323,19 @@ const messages = {
       newPwdMsg: '新しいパスワードを入力してください',
       cfPwdMsg: '確認用パスワードを入力してください',
       diffPwd: '2回入力したパスワードが一致しません'
+    },
+    avatar: {
+      clickToUpload: '上のアバターをクリックしてトリミング・アップロードできます',
+      defaultAvatarLibrary: 'デフォルトアバター',
+      defaultAvatarHint:
+        'カスタム画像がない場合、アカウントに合わせて既定のスタイルを表示します。下から選んでプロフィールに保存することもできます。',
+      useThisAvatar: 'この画像を使う'
+    },
+    social: {
+      bound: '連携済み',
+      unbound: '未連携',
+      bindSuccess: '連携しました',
+      unbindSuccess: '連携を解除しました'
     }
   },
   cropper: {

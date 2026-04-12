@@ -14,7 +14,7 @@ import {
 import errorCode from './errorCode'
 
 import { resetRouter } from '@/router'
-import { deleteUserCache } from '@/hooks/web/useCache'
+import { CACHE_KEY, deleteUserCache, useCache } from '@/hooks/web/useCache'
 import { ApiEncrypt } from '@/utils/encrypt'
 
 const tenantEnable = import.meta.env.VITE_APP_TENANT_ENABLE
@@ -79,6 +79,18 @@ service.interceptors.request.use(
       const visitTenantId = getVisitTenantId()
       if (config.headers.Authorization && visitTenantId) {
         config.headers['visit-tenant-id'] = visitTenantId
+      }
+    }
+    // 与前端语言一致，便于后端返回本地化名称（如工作台图表图例）
+    {
+      const { wsCache } = useCache()
+      const lang = (wsCache.get(CACHE_KEY.LANG) as string | undefined) || 'zh-CN'
+      if (lang === 'en') {
+        config.headers['Accept-Language'] = 'en-US,en;q=0.9,zh-CN;q=0.5'
+      } else if (lang === 'ja') {
+        config.headers['Accept-Language'] = 'ja,en;q=0.8,zh-CN;q=0.5'
+      } else {
+        config.headers['Accept-Language'] = 'zh-CN,zh;q=0.9,en;q=0.8'
       }
     }
     const method = config.method?.toUpperCase()

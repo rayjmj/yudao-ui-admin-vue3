@@ -6,7 +6,7 @@ import { useNow } from '@/hooks/web/useNow'
 import { useDesign } from '@/hooks/web/useDesign'
 import { useTagsViewStore } from '@/store/modules/tagsView'
 import { useUserStore } from '@/store/modules/user'
-import avatarImg from '@/assets/imgs/avatar.gif'
+import { resolveUserAvatarUrl } from '@/utils/avatar'
 
 const tagsViewStore = useTagsViewStore()
 
@@ -22,7 +22,10 @@ const showDate = ref(true)
 const { getPrefixCls } = useDesign()
 const prefixCls = getPrefixCls('lock-page')
 
-const avatar = computed(() => userStore.user.avatar || avatarImg)
+const avatarSeed = computed(() => String(userStore.user.id || userStore.user.nickname || '0'))
+const avatar = computed(() =>
+  resolveUserAvatarUrl(userStore.user.avatar, avatarSeed.value)
+)
 const userName = computed(() => userStore.user.nickname ?? 'Admin')
 
 const lockStore = useLockStore()

@@ -48,7 +48,7 @@ export default defineComponent({
         id={`${variables.namespace}-tool-header`}
         class={[
           prefixCls,
-          'tool-header__root h-[var(--top-tool-height)] relative flex items-center justify-between',
+          'tool-header__root h-[var(--top-tool-height)] relative flex w-full min-w-0 items-center justify-between',
           'app-tool-header-surface'
         ]}
       >
@@ -68,19 +68,13 @@ export default defineComponent({
           ) : undefined}
           <div class="tool-header__actions">
             {screenfull.value ? (
-              <div class="tool-header__icon-btn custom-hover">
-                <Screenfull color="var(--top-header-text-color)"></Screenfull>
-              </div>
+              <Screenfull color="var(--top-header-text-color)"></Screenfull>
             ) : undefined}
             {locale.value ? (
-              <div class="tool-header__icon-btn custom-hover">
-                <LocaleDropdown color="var(--top-header-text-color)"></LocaleDropdown>
-              </div>
+              <LocaleDropdown color="var(--top-header-text-color)"></LocaleDropdown>
             ) : undefined}
             {message.value ? (
-              <div class="tool-header__icon-btn custom-hover">
-                <Message color="var(--top-header-text-color)"></Message>
-              </div>
+              <Message color="var(--top-header-text-color)"></Message>
             ) : undefined}
             {screenfull.value || locale.value || message.value ? (
               <span class="tool-header__actions-divider" aria-hidden="true" />
@@ -136,8 +130,11 @@ $prefix-cls: #{$namespace}-tool-header;
   /* 右侧与顶栏一体：无二次「盒子」，仅用分隔线区分 */
   .tool-header__actions {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
+    position: relative;
+    z-index: 2;
   }
 
   .tool-header__actions-divider {
@@ -147,20 +144,6 @@ $prefix-cls: #{$namespace}-tool-header;
     margin: 0 10px 0 12px;
     border-radius: 1px;
     background: rgba(15, 23, 42, 0.1);
-  }
-
-  .tool-header__icon-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  :deep(.tool-header__actions .custom-hover) {
-    height: 36px;
-    min-height: 36px;
-    padding: 0 11px;
-    margin: 0;
-    border-radius: 9px;
   }
 
   :deep(.tool-header__user-slot) {

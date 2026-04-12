@@ -2,12 +2,9 @@
   <div class="home-index">
     <el-skeleton :loading="loading" animated>
       <div class="hero-panel">
-        <div class="flex items-center">
-          <el-avatar :src="avatar" :size="64">
-            <img v-if="avatar" :src="avatar" alt="" />
-            <Icon v-else icon="ep:user-filled" :size="32" />
-          </el-avatar>
-          <div class="ml-20px">
+        <div class="flex min-w-0 items-center">
+          <el-avatar :src="avatar" :size="64" />
+          <div class="ml-20px min-w-0 flex-1">
             <div class="hero-greeting">
               {{ t('workplace.welcome') }}，{{ username }}
             </div>
@@ -80,8 +77,30 @@
       </el-row>
     </el-skeleton>
 
-    <template v-if="!loading">
-      <el-row :gutter="16" class="chart-section">
+    <el-row :gutter="16" class="mt-16px">
+      <el-col :span="24" class="mb-16px">
+        <el-card shadow="never" class="shortcut-card">
+          <template #header>
+            <span class="text-15px font-500">{{ t('workplace.shortcutOperation') }}</span>
+          </template>
+          <el-skeleton :loading="loading" animated>
+            <div class="shortcut-scroll">
+              <div
+                v-for="item in shortcut"
+                :key="item.url"
+                class="shortcut-tile"
+                @click="handleShortcutClick(item.url)"
+              >
+                <div class="shortcut-tile-icon" :style="{ background: item.bg, color: item.color }">
+                  <Icon :icon="item.icon" :size="24" />
+                </div>
+                <span class="shortcut-tile-name">{{ item.name }}</span>
+              </div>
+            </div>
+          </el-skeleton>
+        </el-card>
+      </el-col>
+      <template v-if="!loading">
         <el-col :span="24" class="section-head-col">
           <div class="section-head">
             <span class="section-accent"></span>
@@ -112,29 +131,8 @@
             <Echart :height="260" :options="barChartOption" />
           </el-card>
         </el-col>
-      </el-row>
-    </template>
-
-    <el-card shadow="never" class="mt-16px shortcut-card">
-      <template #header>
-        <span class="text-15px font-500">{{ t('workplace.shortcutOperation') }}</span>
       </template>
-      <el-skeleton :loading="loading" animated>
-        <div class="shortcut-scroll">
-          <div
-            v-for="item in shortcut"
-            :key="item.url"
-            class="shortcut-tile"
-            @click="handleShortcutClick(item.url)"
-          >
-            <div class="shortcut-tile-icon" :style="{ background: item.bg, color: item.color }">
-              <Icon :icon="item.icon" :size="24" />
-            </div>
-            <span class="shortcut-tile-name">{{ item.name }}</span>
-          </div>
-        </div>
-      </el-skeleton>
-    </el-card>
+    </el-row>
 
     <el-row class="mt-16px" :gutter="16">
       <el-col :xl="12" :lg="12" :md="24" :sm="24" :xs="24" class="mb-16px">
@@ -217,16 +215,24 @@ import { getAnnouncementPage } from '@/api/hr/announcement'
 import type { AnnouncementVO } from '@/api/hr/announcement'
 import { getNewsPage } from '@/api/hr/news'
 import type { NewsVO } from '@/api/hr/news'
-import { getTaskTodoPage } from '@/api/bpm/task'
+import {
+  getTaskTodoPage,
+  getWorkbenchTodoFinishedTrend,
+  getWorkbenchTodoMix,
+  type BpmWorkbenchChartPointVO,
+  type BpmWorkbenchTodoMixItemVO
+} from '@/api/bpm/task'
 import { MeetingBookingApi } from '@/api/hr/meetingBooking'
 import { getCurrentWeather, DEFAULT_LAT, DEFAULT_LON } from '@/api/weather'
 import type { CurrentWeatherVO } from '@/api/weather'
 import { Echart } from '@/components/Echart'
 import { useAppStore } from '@/store/modules/app'
+import { matchProcessNameCategoryKey } from '@/utils/bpm/processDefinitionVisual'
+import { resolveUserAvatarUrl } from '@/utils/avatar'
 
 defineOptions({ name: 'Index' })
 
-const { t } = useI18n()
+const { t, te, tm, locale } = useI18n()
 const router = useRouter()
 const userStore = useUserStore()
 const permissionStore = usePermissionStore()
@@ -234,7 +240,12 @@ const appStore = useAppStore()
 const translateMenuTitle = useTranslateMenuTitle()
 
 const loading = ref(true)
-const avatar = computed(() => userStore.getUser?.avatar || '')
+const avatarSeed = computed(() =>
+  String(userStore.getUser?.id || userStore.getUser?.nickname || '0')
+)
+const avatar = computed(() =>
+  resolveUserAvatarUrl(userStore.getUser?.avatar, avatarSeed.value)
+)
 const username = computed(() => userStore.getUser?.nickname || '')
 const isDark = computed(() => appStore.getIsDark)
 
@@ -254,6 +265,10 @@ const noticeList = ref<AnnouncementVO[]>([])
 const newsList = ref<NewsVO[]>([])
 const noticeTotal = ref(0)
 const newsTotal = ref(0)
+
+const todoFinishedTrend = ref<BpmWorkbenchChartPointVO[]>([])
+const todoMix = ref<BpmWorkbenchTodoMixItemVO[]>([])
+const weekMeetingCounts = ref<number[]>([0, 0, 0, 0, 0, 0, 0])
 
 const SHORTCUT_COLORS = ['#0ea5e9', '#8b5cf6', '#10b981', '#f59e0b', '#ef4444', '#6366f1', '#ec4899', '#14b8a6']
 const SHORTCUT_BGS = [
@@ -300,22 +315,23 @@ const shortcut = computed(() => {
 const chartAxis = computed(() => (isDark.value ? '#94a3b8' : '#64748b'))
 const chartSplit = computed(() => (isDark.value ? '#334155' : '#e2e8f0'))
 
-function getLast7DayLabels(): string[] {
-  const out: string[] = []
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date()
-    d.setDate(d.getDate() - i)
-    out.push(`${d.getMonth() + 1}/${d.getDate()}`)
-  }
-  return out
+function formatTrendAxisLabel(dateStr: string): string {
+  const parts = dateStr.split('-')
+  if (parts.length >= 3) return `${Number(parts[1])}/${Number(parts[2])}`
+  return dateStr
 }
 
 const trendChartOption = computed<EChartsOption>(() => {
-  const labels = getLast7DayLabels()
-  const seed = (todoTotal.value + todayMeetingCount.value + noticeTotal.value) % 19
-  const data = labels.map((_, i) =>
-    Math.round(38 + seed * 0.35 + 16 * Math.sin(i * 0.7) + i * 3.5)
-  )
+  const points = todoFinishedTrend.value
+  const labels = points.length
+    ? points.map((p) => formatTrendAxisLabel(p.date))
+    : Array.from({ length: 7 }, (_, i) => {
+        const d = new Date()
+        d.setDate(d.getDate() - (6 - i))
+        return `${d.getMonth() + 1}/${d.getDate()}`
+      })
+  const data = points.length ? points.map((p) => p.count) : [0, 0, 0, 0, 0, 0, 0]
+  const seriesName = t('workplace.chartDoneSeries')
   return {
     grid: { left: 48, right: 24, top: 28, bottom: 28 },
     tooltip: { trigger: 'axis' },
@@ -327,11 +343,13 @@ const trendChartOption = computed<EChartsOption>(() => {
     },
     yAxis: {
       type: 'value',
+      minInterval: 1,
       splitLine: { lineStyle: { color: chartSplit.value, type: 'dashed' } },
       axisLabel: { color: chartAxis.value }
     },
     series: [
       {
+        name: seriesName,
         type: 'line',
         smooth: true,
         symbol: 'circle',
@@ -357,17 +375,39 @@ const trendChartOption = computed<EChartsOption>(() => {
   }
 })
 
+/**
+ * 待办流程分布图例：
+ * 1) processDefinitionKey → workplace.todoMixProcess.*
+ * 2) 非简体中文：接口 name 与 todoMixByZh 完全一致时优先
+ * 3) 非简体中文：按流程名关键词 → workplace.todoMixCategory.*
+ * 4) 否则原文（中文界面保持后端名称）
+ */
+function translateTodoMixItemName(item: BpmWorkbenchTodoMixItemVO): string {
+  const defKey = item.processDefinitionKey?.trim()
+  if (defKey) {
+    const i18nKey = `workplace.todoMixProcess.${defKey}`
+    if (te(i18nKey)) return t(i18nKey)
+  }
+  if (unref(locale) === 'zh-CN') {
+    return item.name
+  }
+  const map = tm('workplace.todoMixByZh') as Record<string, string> | undefined
+  if (map && typeof item.name === 'string' && Object.prototype.hasOwnProperty.call(map, item.name)) {
+    return map[item.name]
+  }
+  const cat = matchProcessNameCategoryKey(item.name)
+  if (cat) {
+    const k = `workplace.todoMixCategory.${cat}`
+    if (te(k)) return t(k)
+  }
+  return item.name
+}
+
 const pieChartOption = computed<EChartsOption>(() => {
-  const raw = [
-    { name: t('workplace.toDo'), value: Math.max(0, todoTotal.value) },
-    { name: t('workplace.todayMeeting'), value: Math.max(0, todayMeetingCount.value) },
-    { name: t('workplace.notice'), value: Math.max(0, noticeTotal.value) },
-    { name: t('workplace.news'), value: Math.max(0, newsTotal.value) }
-  ]
-  const pieData = raw.filter((d) => d.value > 0)
+  const mix = todoMix.value.filter((d) => d.count > 0)
   const data =
-    pieData.length > 0
-      ? pieData
+    mix.length > 0
+      ? mix.map((d) => ({ name: translateTodoMixItemName(d), value: d.count }))
       : [{ name: t('exception.noDataTitle'), value: 1, itemStyle: { color: '#cbd5e1' } }]
   return {
     tooltip: { trigger: 'item' },
@@ -386,7 +426,7 @@ const pieChartOption = computed<EChartsOption>(() => {
         data: data as any
       }
     ],
-    color: ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b']
+    color: ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#ec4899', '#14b8a6', '#6366f1']
   }
 })
 
@@ -400,11 +440,8 @@ const barChartOption = computed<EChartsOption>(() => {
     t('analysis.saturday'),
     t('analysis.sunday')
   ]
-  const t0 = todoTotal.value
-  const m0 = todayMeetingCount.value
-  const data = days.map((_, i) =>
-    Math.round(14 + (i + 1) * 2.2 + t0 * 0.15 + m0 * 0.4 + (i % 3) * 5)
-  )
+  const counts = weekMeetingCounts.value
+  const data = days.map((_, i) => (counts[i] != null ? counts[i] : 0))
   return {
     grid: { left: 48, right: 24, top: 24, bottom: 24 },
     tooltip: { trigger: 'axis' },
@@ -416,6 +453,7 @@ const barChartOption = computed<EChartsOption>(() => {
     },
     yAxis: {
       type: 'value',
+      minInterval: 1,
       splitLine: { lineStyle: { color: chartSplit.value, type: 'dashed' } },
       axisLabel: { color: chartAxis.value }
     },
@@ -511,6 +549,29 @@ async function loadNews() {
   }
 }
 
+async function loadWorkbenchCharts() {
+  try {
+    const trend = await getWorkbenchTodoFinishedTrend(7)
+    todoFinishedTrend.value = Array.isArray(trend) ? trend : []
+  } catch {
+    todoFinishedTrend.value = []
+  }
+  try {
+    const mix = await getWorkbenchTodoMix()
+    todoMix.value = Array.isArray(mix) ? mix : []
+  } catch {
+    todoMix.value = []
+  }
+  try {
+    const w = await MeetingBookingApi.getMyWeekMeetingCounts()
+    const c = w?.counts
+    weekMeetingCounts.value =
+      Array.isArray(c) && c.length === 7 ? c.map((n) => (Number.isFinite(Number(n)) ? Number(n) : 0)) : [0, 0, 0, 0, 0, 0, 0]
+  } catch {
+    weekMeetingCounts.value = [0, 0, 0, 0, 0, 0, 0]
+  }
+}
+
 function handleShortcutClick(url: string) {
   router.push(url)
 }
@@ -543,19 +604,30 @@ function handleNewsClick(id: number | undefined) {
 
 onMounted(() => {
   loadWeather()
-  Promise.all([loadTodoTotal(), loadTodayMeetingCount(), loadNotice(), loadNews()]).finally(
-    () => (loading.value = false)
-  )
+  Promise.all([
+    loadTodoTotal(),
+    loadTodayMeetingCount(),
+    loadNotice(),
+    loadNews(),
+    loadWorkbenchCharts()
+  ]).finally(() => (loading.value = false))
 })
 </script>
 
 <style lang="scss" scoped>
 .home-index {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+
   .hero-panel {
     border-radius: 14px;
     padding: 22px 24px;
     background: var(--el-bg-color);
     border: 1px solid var(--el-border-color-lighter);
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .hero-greeting {
@@ -563,6 +635,8 @@ onMounted(() => {
     font-weight: 600;
     color: var(--el-text-color-primary);
     letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .hero-sub {
@@ -660,10 +734,6 @@ onMounted(() => {
     color: var(--el-text-color-placeholder);
     font-size: 18px;
     flex-shrink: 0;
-  }
-
-  .chart-section {
-    margin-top: 8px;
   }
 
   .section-head-col {

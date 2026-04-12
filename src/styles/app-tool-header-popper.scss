@@ -1,0 +1,169 @@
+/* 顶栏：用户菜单 / 语言下拉 / 消息气泡 共用视觉（与用户下拉一致的高级感） */
+
+.el-popper.app-tool-header-popper {
+  min-width: 0;
+  padding: 6px !important;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--el-bg-color-overlay) 100%, #ffffff) 0%,
+    color-mix(in srgb, var(--el-bg-color-overlay) 96%, #e8eef5) 100%
+  ) !important;
+  border: 1px solid color-mix(in srgb, var(--el-border-color) 65%, transparent) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 10px 28px -8px rgba(15, 23, 42, 0.14),
+    0 4px 12px -4px rgba(15, 23, 42, 0.08) !important;
+}
+
+.el-popper.app-tool-header-popper:has(.el-dropdown-menu) {
+  min-width: 180px;
+}
+
+.app-tool-header-popper .el-dropdown-menu {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.app-tool-header-popper .el-dropdown-menu__item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px !important;
+  margin: 0 !important;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--el-text-color-primary);
+  border-radius: 8px;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.app-tool-header-popper .el-dropdown-menu__item:not(.is-disabled):hover {
+  color: var(--el-color-primary);
+  background: color-mix(in srgb, var(--el-color-primary) 9%, var(--el-bg-color)) !important;
+}
+
+.app-tool-header-popper .el-dropdown-menu__item.app-user-dropdown-item--danger:not(.is-disabled):hover {
+  color: var(--el-color-danger);
+  background: color-mix(in srgb, var(--el-color-danger) 8%, var(--el-bg-color)) !important;
+}
+
+/* EP 2.x：divided 为独立分隔符 li */
+.app-tool-header-popper .el-dropdown-menu__item--divided {
+  height: 0;
+  margin: 7px 6px;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  pointer-events: none;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--el-border-color-extra-light);
+}
+
+.app-user-dropdown-item__icon {
+  flex-shrink: 0;
+  font-size: 16px;
+  color: color-mix(in srgb, var(--el-text-color-secondary) 92%, var(--el-color-primary));
+  transition: color 0.15s ease;
+}
+
+.app-tool-header-popper .el-dropdown-menu__item:not(.is-disabled):hover .app-user-dropdown-item__icon {
+  color: var(--el-color-primary);
+}
+
+.app-tool-header-popper
+  .el-dropdown-menu__item.app-user-dropdown-item--danger:not(.is-disabled):hover
+  .app-user-dropdown-item__icon {
+  color: var(--el-color-danger);
+}
+
+.app-user-dropdown-item__label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 语言：当前项 */
+.app-tool-header-popper .el-dropdown-menu__item.app-locale-item--current:not(.is-disabled) {
+  color: var(--el-color-primary);
+  background: color-mix(in srgb, var(--el-color-primary) 9%, var(--el-bg-color)) !important;
+}
+
+/* ========== 消息气泡（Popover） ========== */
+.el-popper.app-tool-header-popper.el-message-popover {
+  padding: 0 !important;
+}
+
+.el-message-popover .el-tabs__header {
+  margin: 0;
+  padding: 10px 14px 0;
+}
+
+.el-message-popover .el-tabs__nav-wrap::after {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--el-border-color-extra-light) 12%,
+    var(--el-border-color-extra-light) 88%,
+    transparent
+  );
+}
+
+.el-message-popover .el-tabs__item {
+  padding: 0 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.el-message-popover .el-tabs__active-bar {
+  height: 2px;
+  border-radius: 2px;
+}
+
+.el-message-popover .el-tabs__content {
+  padding: 0;
+}
+
+.el-message-popover__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 14px 12px;
+  margin-top: 0;
+  border-top: 1px solid var(--el-border-color-extra-light);
+  background: color-mix(in srgb, var(--el-fill-color-light) 55%, var(--el-bg-color));
+}
+
+html.dark .el-popper.app-tool-header-popper {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--el-bg-color-overlay) 100%, #1e293b) 0%,
+    color-mix(in srgb, var(--el-bg-color-overlay) 94%, #0f172a) 100%
+  ) !important;
+  border-color: color-mix(in srgb, var(--el-border-color) 55%, transparent) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 12px 32px -10px rgba(0, 0, 0, 0.55),
+    0 4px 14px -4px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.dark .app-tool-header-popper .el-dropdown-menu__item--divided {
+  border-top-color: color-mix(in srgb, var(--el-border-color) 70%, transparent);
+}
+
+html.dark .el-message-popover__footer {
+  background: color-mix(in srgb, var(--el-fill-color) 40%, var(--el-bg-color));
+  border-top-color: color-mix(in srgb, var(--el-border-color) 55%, transparent);
+}

@@ -21,8 +21,8 @@
           <el-button class="ml-8px" @click="handleQuery">
             {{ t('common.search') }}
           </el-button>
-          <el-button class="ml-8px" text type="primary" @click="handleReset">
-            {{ t('common.reset') }}
+          <el-button class="ml-8px" @click="handleReset">
+            <Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}
           </el-button>
         </div>
       </div>

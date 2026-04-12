@@ -122,7 +122,7 @@ import { ArrowDownBold, Edit, RefreshRight } from '@element-plus/icons-vue'
 import { ChatMessageApi, ChatMessageVO } from '@/api/ai/chat/message'
 import { ChatConversationVO } from '@/api/ai/chat/conversation'
 import { useUserStore } from '@/store/modules/user'
-import userAvatarDefaultImg from '@/assets/imgs/avatar.gif'
+import { resolveUserAvatarUrl } from '@/utils/avatar'
 import roleAvatarDefaultImg from '@/assets/ai/gpt.svg'
 import { useI18n } from 'vue-i18n'
 
@@ -137,7 +137,12 @@ const userStore = useUserStore()
 const messageContainer: any = ref(null)
 const isScrolling = ref(false) //用于判断用户是否在滚动
 
-const userAvatar = computed(() => userStore.user.avatar || userAvatarDefaultImg)
+const userAvatarSeed = computed(() =>
+  String(userStore.user.id || userStore.user.nickname || '0')
+)
+const userAvatar = computed(() =>
+  resolveUserAvatarUrl(userStore.user.avatar, userAvatarSeed.value)
+)
 const roleAvatar = computed(() => props.conversation.roleAvatar ?? roleAvatarDefaultImg)
 
 // 定义 props
