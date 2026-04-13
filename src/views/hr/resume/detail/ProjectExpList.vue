@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-empty v-if="list.length === 0" description="暂无项目经历" />
+    <el-empty v-if="list.length === 0" :description="t('hr.resume.detail.noProjectExp')" />
     <el-timeline v-else>
       <el-timeline-item
 v-for="(proj, index) in list" :key="index"
@@ -20,11 +20,12 @@ v-for="(proj, index) in list" :key="index"
 <script setup lang="ts">
 import type { ResumeProjectExpVO } from '@/api/hr/resume'
 
+const { t } = useI18n()
 defineProps<{ list: ResumeProjectExpVO[] }>()
 
 const formatPeriod = (start?: string, end?: string) => {
   const s = start ? start.substring(0, 7) : '?'
-  const e = end ? end.substring(0, 7) : '至今'
+  const e = end ? end.substring(0, 7) : t('hr.resume.detail.present')
   return `${s} ~ ${e}`
 }
 </script>

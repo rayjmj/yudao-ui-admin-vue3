@@ -1,29 +1,32 @@
 <template>
-  <Dialog title="状态推进" v-model="dialogVisible" width="500px">
+  <Dialog :title="t('hr.resume.statusDialog.title')" v-model="dialogVisible" width="500px">
     <el-form ref="formRef" :model="formData" label-width="80px">
-      <el-form-item label="当前状态">
+      <el-form-item :label="t('hr.resume.statusDialog.currentStatus')">
         <dict-tag :type="DICT_TYPE.HR_RESUME_STATUS" :value="currentStatus" />
       </el-form-item>
-      <el-form-item label="推进至" prop="status">
-        <el-select v-model="formData.status" placeholder="请选择目标状态" class="!w-full">
+      <el-form-item :label="t('hr.resume.statusDialog.advanceTo')" prop="status">
+        <el-select v-model="formData.status" :placeholder="t('hr.resume.statusDialog.targetPlaceholder')" class="!w-full">
           <el-option v-for="opt in availableStatuses" :key="opt.value" :label="opt.label" :value="opt.value" />
         </el-select>
       </el-form-item>
-      <el-form-item v-if="formData.status === 5" label="淘汰原因" prop="eliminateReason">
-        <el-input v-model="formData.eliminateReason" type="textarea" :rows="3" placeholder="请输入淘汰原因" />
+      <el-form-item v-if="formData.status === 5" :label="t('hr.resume.statusDialog.eliminateReasonLabel')" prop="eliminateReason">
+        <el-input v-model="formData.eliminateReason" type="textarea" :rows="3" :placeholder="t('hr.resume.statusDialog.eliminateReasonPlaceholder')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取消</el-button>
-      <el-button type="primary" :loading="loading" @click="handleSubmit">确认</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
+      <el-button type="primary" :loading="loading" @click="handleSubmit">{{ t('common.ok') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { DICT_TYPE } from '@/utils/dict'
+import { useLocalizedDict } from '@/hooks/web/useLocalizedDict'
 import { ResumeApi, ResumeVO } from '@/api/hr/resume'
 
+const { t } = useI18n()
+const { getLocalizedDictOptions } = useLocalizedDict()
 const message = useMessage()
 const dialogVisible = ref(false)
 const loading = ref(false)
@@ -47,7 +50,7 @@ const statusFlowMap: Record<number, number[]> = {
 
 const availableStatuses = computed(() => {
   const targets = statusFlowMap[currentStatus.value] || []
-  const allOptions = getIntDictOptions(DICT_TYPE.HR_RESUME_STATUS)
+  const allOptions = getLocalizedDictOptions(DICT_TYPE.HR_RESUME_STATUS)
   return allOptions.filter((opt: any) => targets.includes(opt.value as number))
 })
 
@@ -62,7 +65,7 @@ defineExpose({ open })
 
 const handleSubmit = async () => {
   if (formData.status == null) {
-    message.warning('请选择目标状态')
+    message.warning(t('hr.resume.statusDialog.selectTarget'))
     return
   }
   loading.value = true
@@ -72,7 +75,7 @@ const handleSubmit = async () => {
       status: formData.status,
       eliminateReason: formData.status === 5 ? formData.eliminateReason : undefined
     })
-    message.success('状态更新成功')
+    message.success(t('hr.resume.statusDialog.updateSuccess'))
     dialogVisible.value = false
     emit('success')
   } finally {

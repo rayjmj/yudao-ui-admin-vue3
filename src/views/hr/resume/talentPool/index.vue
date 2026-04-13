@@ -5,7 +5,7 @@
       <ContentWrap class="h-1/1">
         <div class="pool-tree-panel">
           <div class="pool-tree-panel__header">
-            <span class="pool-tree-panel__title">人才库分组</span>
+            <span class="pool-tree-panel__title">{{ t('hr.talentPool.groupTitle') }}</span>
             <el-button
               type="primary"
               link
@@ -19,7 +19,7 @@
             v-model="filterText"
             class="pool-tree-panel__search"
             clearable
-            placeholder="搜索分组"
+            :placeholder="t('hr.talentPool.searchGroup')"
           >
             <template #prefix>
               <Icon icon="ep:search" class="pool-tree-panel__search-icon" />
@@ -33,7 +33,7 @@
               @click="handleSelectAll"
             >
               <Icon icon="ep:folder-opened" class="mr-6px" />
-              <span>全部人才库</span>
+              <span>{{ t('hr.talentPool.allPools') }}</span>
               <span class="pool-tree-all-node__count">{{ totalPoolCount }}</span>
             </div>
             <el-tree
@@ -61,14 +61,14 @@
                       <template #dropdown>
                         <el-dropdown-menu>
                           <el-dropdown-item command="edit">
-                            <Icon icon="ep:edit" class="mr-5px" />编辑
+                            <Icon icon="ep:edit" class="mr-5px" />{{ t('hr.talentPool.editGroup') }}
                           </el-dropdown-item>
                           <el-dropdown-item command="addChild">
-                            <Icon icon="ep:plus" class="mr-5px" />添加子分组
+                            <Icon icon="ep:plus" class="mr-5px" />{{ t('hr.talentPool.addChild') }}
                           </el-dropdown-item>
                           <el-dropdown-item command="delete" divided>
                             <span class="text-red-500">
-                              <Icon icon="ep:delete" class="mr-5px" />删除
+                              <Icon icon="ep:delete" class="mr-5px" />{{ t('hr.talentPool.deleteGroup') }}
                             </span>
                           </el-dropdown-item>
                         </el-dropdown-menu>
@@ -90,14 +90,14 @@
           <div class="flex items-center">
             <div class="pool-title-badge">
               <Icon icon="ep:folder-opened" class="mr-6px" />
-              {{ selectedPoolName || '全部人才库' }}
+              {{ selectedPoolName || t('hr.talentPool.allPools') }}
             </div>
-            <el-tag type="info" size="small" class="ml-8px">{{ total }} 人</el-tag>
+            <el-tag type="info" size="small" class="ml-8px">{{ total }} {{ t('hr.resume.persons') }}</el-tag>
           </div>
           <div class="flex items-center gap-8px">
             <el-input
               v-model="searchName"
-              placeholder="搜索姓名"
+              :placeholder="t('hr.resume.searchName')"
               clearable
               class="!w-200px"
               @keyup.enter="handleSearch"
@@ -110,26 +110,26 @@
         </div>
         <!-- 数据表格 -->
         <el-table v-loading="loading" :data="resumeList" :stripe="true">
-          <el-table-column label="姓名" align="center" prop="name" min-width="100">
+          <el-table-column :label="t('hr.resume.name')" align="center" prop="name" min-width="100">
             <template #default="{ row }">
               <el-link type="primary" :underline="false" @click="goDetail(row.id)">
                 {{ row.name }}
               </el-link>
             </template>
           </el-table-column>
-          <el-table-column label="手机号" align="center" prop="phone" min-width="130" />
-          <el-table-column label="最高学历" align="center" prop="highestEducation" min-width="100">
+          <el-table-column :label="t('hr.resume.phone')" align="center" prop="phone" min-width="130" />
+          <el-table-column :label="t('hr.resume.highestEducation')" align="center" prop="highestEducation" min-width="100">
             <template #default="{ row }">
               <dict-tag :type="DICT_TYPE.HR_EDUCATION" :value="row.highestEducation" />
             </template>
           </el-table-column>
-          <el-table-column label="工作年限" align="center" min-width="90">
+          <el-table-column :label="t('hr.resume.workYears')" align="center" min-width="110">
             <template #default="{ row }">
               {{ row.workYears != null ? row.workYears + '年' : '-' }}
             </template>
           </el-table-column>
           <el-table-column
-            label="当前公司/职位"
+            :label="t('hr.resume.currentCompanyPosition')"
             align="center"
             min-width="200"
             show-overflow-tooltip
@@ -138,27 +138,27 @@
               {{ [row.currentCompany, row.currentPosition].filter(Boolean).join(' / ') || '-' }}
             </template>
           </el-table-column>
-          <el-table-column label="来源渠道" align="center" prop="source" min-width="100">
+          <el-table-column :label="t('hr.resume.source')" align="center" prop="source" min-width="100">
             <template #default="{ row }">
               <dict-tag :type="DICT_TYPE.HR_RESUME_SOURCE" :value="row.source" />
             </template>
           </el-table-column>
           <el-table-column
-            label="入库时间"
+            :label="t('hr.resume.entryTime')"
             align="center"
             prop="createTime"
             :formatter="dateFormatter"
             width="170"
           />
-          <el-table-column label="操作" align="center" width="140" fixed="right">
+          <el-table-column :label="t('common.operate')" align="center" width="140" fixed="right">
             <template #default="{ row }">
-              <el-button link type="primary" @click="goDetail(row.id)">查看</el-button>
+              <el-button link type="primary" @click="goDetail(row.id)">{{ t('common.detail') }}</el-button>
               <el-button
                 link
                 type="success"
                 @click="handleActivate(row.id)"
                 v-hasPermi="['hr:resume:update']"
-              >激活</el-button>
+              >{{ t('hr.resume.activate') }}</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -179,31 +179,31 @@
       :rules="poolRules"
       label-width="100px"
     >
-      <el-form-item label="分组名称" prop="name">
-        <el-input v-model="poolFormData.name" placeholder="请输入名称" />
+      <el-form-item :label="t('hr.talentPool.groupName')" prop="name">
+        <el-input v-model="poolFormData.name" :placeholder="t('hr.talentPool.groupNamePlaceholder')" />
       </el-form-item>
-      <el-form-item label="上级分组" prop="parentId">
+      <el-form-item :label="t('hr.talentPool.parentGroup')" prop="parentId">
         <el-tree-select
           v-model="poolFormData.parentId"
           :data="poolTree"
           :props="{ label: 'name', value: 'id', children: 'children' }"
           check-strictly
           node-key="id"
-          placeholder="无（顶级分组）"
+          :placeholder="t('hr.talentPool.parentGroupPlaceholder')"
           clearable
           class="!w-full"
         />
       </el-form-item>
-      <el-form-item label="排序" prop="sort">
+      <el-form-item :label="t('hr.talentPool.sort')" prop="sort">
         <el-input-number v-model="poolFormData.sort" :min="0" class="!w-full" />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
+      <el-form-item :label="t('hr.talentPool.remark')" prop="remark">
         <el-input v-model="poolFormData.remark" type="textarea" :rows="2" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="poolDialogVisible = false">取消</el-button>
-      <el-button type="primary" :loading="poolLoading" @click="submitPoolForm">确认</el-button>
+      <el-button @click="poolDialogVisible = false">{{ t('common.cancel') }}</el-button>
+      <el-button type="primary" :loading="poolLoading" @click="submitPoolForm">{{ t('common.ok') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -218,6 +218,7 @@ import { TalentPoolApi, TalentPoolVO } from '@/api/hr/talentPool'
 defineOptions({ name: 'HrTalentPool' })
 
 const message = useMessage()
+const { t } = useI18n()
 const { push } = useRouter()
 const loading = ref(false)
 const total = ref(0)
@@ -300,9 +301,9 @@ const goDetail = (id: number) => push({ name: 'HrResumeDetail', params: { id } }
 /** 激活简历 — 从人才库恢复 */
 const handleActivate = async (id: number) => {
   try {
-    await message.confirm('确认激活该简历？将从人才库恢复至"待筛选"状态')
+    await message.confirm(t('hr.resume.activateConfirm'))
     await ResumeApi.activate(id)
-    message.success('激活成功')
+    message.success(t('hr.resume.activateSuccess'))
     await fetchResumeList()
     await fetchTotalCount()
   } catch {}
@@ -328,11 +329,11 @@ const poolDialogVisible = ref(false)
 const poolLoading = ref(false)
 const poolFormRef = ref()
 const poolFormType = ref('create')
-const poolFormTitle = computed(() => poolFormType.value === 'create' ? '新增分组' : '编辑分组')
+const poolFormTitle = computed(() => poolFormType.value === 'create' ? t('hr.talentPool.createGroup') : t('hr.talentPool.editGroupTitle'))
 const poolFormData = ref<TalentPoolVO>({ name: '', parentId: 0, sort: 0 } as TalentPoolVO)
-const poolRules = reactive({
-  name: [{ required: true, message: '分组名称不能为空', trigger: 'blur' }]
-})
+const poolRules = computed(() => ({
+  name: [{ required: true, message: t('hr.talentPool.groupNameRequired'), trigger: 'blur' }]
+}))
 
 const openPoolForm = (type: string, data?: TalentPoolVO, parentId?: number) => {
   poolDialogVisible.value = true
@@ -350,10 +351,10 @@ const submitPoolForm = async () => {
   try {
     if (poolFormType.value === 'create') {
       await TalentPoolApi.create(poolFormData.value)
-      message.success('创建成功')
+      message.success(t('common.createSuccess'))
     } else {
       await TalentPoolApi.update(poolFormData.value)
-      message.success('修改成功')
+      message.success(t('common.updateSuccess'))
     }
     poolDialogVisible.value = false
     await fetchPoolTree()
@@ -366,7 +367,7 @@ const handleDeletePool = async (id: number) => {
   try {
     await message.delConfirm()
     await TalentPoolApi.delete(id)
-    message.success('删除成功')
+    message.success(t('common.delSuccess'))
     if (selectedPoolId.value === id) {
       selectedPoolId.value = undefined
       selectedPoolName.value = ''

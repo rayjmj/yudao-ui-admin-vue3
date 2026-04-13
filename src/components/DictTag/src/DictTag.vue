@@ -36,6 +36,14 @@ export default defineComponent({
     }
   },
   setup(props) {
+    const { t, te } = useI18n()
+
+    /** 将 dict label 翻译为当前 locale，fallback 到原始 label */
+    const localize = (dict: DictDataType): string => {
+      const key = `dict.${props.type}.v${dict.value}`
+      return te(key) ? t(key) : dict.label
+    }
+
     const valueArr: any = computed(() => {
       // 1. 是 Number 类型和 Boolean 类型的情况
       if (isNumber(props.value) || isBoolean(props.value)) {
@@ -84,7 +92,7 @@ export default defineComponent({
                   color={dict?.cssClass && isHexColor(dict?.cssClass) ? dict?.cssClass : ''}
                   disableTransitions={true}
                 >
-                  {dict?.label}
+                  {localize(dict)}
                 </ElTag>
               )
             }

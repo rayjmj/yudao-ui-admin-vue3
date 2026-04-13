@@ -1,35 +1,35 @@
 <template>
-  <Dialog title="确认入职 - 提交审批" v-model="dialogVisible" width="600px">
+  <Dialog :title="t('hr.resume.onboardingDialog.title')" v-model="dialogVisible" width="600px">
     <el-form ref="formRef" :model="formData" :rules="rules" label-width="100px">
-      <el-form-item label="候选人">
+      <el-form-item :label="t('hr.resume.onboardingDialog.candidate')">
         <el-input :model-value="resume.name" disabled />
       </el-form-item>
-      <el-form-item label="入职日期" prop="entryDate">
+      <el-form-item :label="t('hr.resume.onboardingDialog.entryDate')" prop="entryDate">
         <el-date-picker
 v-model="formData.entryDate" type="date" value-format="YYYY-MM-DD"
-          placeholder="选择入职日期" class="!w-full" />
+          :placeholder="t('hr.resume.onboardingDialog.entryDatePlaceholder')" class="!w-full" />
       </el-form-item>
-      <el-form-item label="入职部门" prop="deptId">
+      <el-form-item :label="t('hr.resume.onboardingDialog.dept')" prop="deptId">
         <el-tree-select
 v-model="formData.deptId" :data="deptList"
           :props="{ label: 'name', value: 'id', children: 'children' }"
-          check-strictly node-key="id" placeholder="选择部门" class="!w-full" />
+          check-strictly node-key="id" :placeholder="t('hr.resume.onboardingDialog.deptPlaceholder')" class="!w-full" />
       </el-form-item>
-      <el-form-item label="入职岗位" prop="postId">
-        <el-select v-model="formData.postId" placeholder="选择岗位" class="!w-full" clearable>
+      <el-form-item :label="t('hr.resume.onboardingDialog.post')" prop="postId">
+        <el-select v-model="formData.postId" :placeholder="t('hr.resume.onboardingDialog.postPlaceholder')" class="!w-full" clearable>
           <el-option v-for="post in postList" :key="post.id" :label="post.name" :value="post.id" />
         </el-select>
       </el-form-item>
-      <el-form-item label="薪资(元/月)" prop="salary">
+      <el-form-item :label="t('hr.resume.onboardingDialog.salary')" prop="salary">
         <el-input-number v-model="formData.salary" :min="0" controls-position="right" class="!w-full" />
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="formData.remark" type="textarea" :rows="3" placeholder="请输入备注" />
+      <el-form-item :label="t('hr.resume.remark')" prop="remark">
+        <el-input v-model="formData.remark" type="textarea" :rows="3" :placeholder="t('hr.resume.remarkPlaceholder')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取消</el-button>
-      <el-button type="primary" :loading="loading" @click="handleSubmit">提交审批</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
+      <el-button type="primary" :loading="loading" @click="handleSubmit">{{ t('hr.resume.onboardingDialog.submitApproval') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -41,6 +41,7 @@ import * as PostApi from '@/api/system/post'
 import type { ResumeVO } from '@/api/hr/resume'
 
 const props = defineProps<{ resume: ResumeVO }>()
+const { t } = useI18n()
 const message = useMessage()
 const dialogVisible = ref(false)
 const loading = ref(false)
@@ -58,10 +59,10 @@ const formData = ref<OnboardingVO>({
   remark: ''
 })
 
-const rules = reactive({
-  entryDate: [{ required: true, message: '请选择入职日期', trigger: 'change' }],
-  deptId: [{ required: true, message: '请选择入职部门', trigger: 'change' }]
-})
+const rules = computed(() => ({
+  entryDate: [{ required: true, message: t('hr.resume.onboardingDialog.entryDateRequired'), trigger: 'change' }],
+  deptId: [{ required: true, message: t('hr.resume.onboardingDialog.deptRequired'), trigger: 'change' }]
+}))
 
 const open = async () => {
   dialogVisible.value = true
@@ -92,7 +93,7 @@ const handleSubmit = async () => {
     const onboardingId = await OnboardingApi.create(formData.value)
     // 2. 发起 BPM 审批
     await OnboardingApi.submit(onboardingId)
-    message.success('入职审批已提交，等待审批')
+    message.success(t('hr.resume.onboardingDialog.submitSuccess'))
     dialogVisible.value = false
     emit('success')
   } finally {

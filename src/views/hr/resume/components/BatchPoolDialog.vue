@@ -1,19 +1,19 @@
 <template>
-  <Dialog title="批量加入人才库" v-model="dialogVisible" width="500px">
+  <Dialog :title="t('hr.resume.batchPoolDialog.title')" v-model="dialogVisible" width="500px">
     <el-form label-width="100px">
-      <el-form-item label="已选简历">
-        <el-tag type="info">{{ ids.length }} 份</el-tag>
+      <el-form-item :label="t('hr.resume.batchPoolDialog.selectedResumes')">
+        <el-tag type="info">{{ ids.length }} {{ t('hr.resume.copies') }}</el-tag>
       </el-form-item>
-      <el-form-item label="人才库分组">
+      <el-form-item :label="t('hr.resume.batchPoolDialog.poolGroup')">
         <el-tree-select
 v-model="selectedPoolId" :data="poolTree"
           :props="{ label: 'name', value: 'id', children: 'children' }"
-          check-strictly node-key="id" placeholder="请选择人才库分组" class="!w-full" />
+          check-strictly node-key="id" :placeholder="t('hr.resume.batchPoolDialog.poolPlaceholder')" class="!w-full" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取消</el-button>
-      <el-button type="primary" :loading="loading" @click="handleSubmit">确认</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
+      <el-button type="primary" :loading="loading" @click="handleSubmit">{{ t('common.ok') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -22,6 +22,7 @@ v-model="selectedPoolId" :data="poolTree"
 import { ResumeApi } from '@/api/hr/resume'
 import { TalentPoolApi, TalentPoolVO } from '@/api/hr/talentPool'
 
+const { t } = useI18n()
 const message = useMessage()
 const dialogVisible = ref(false)
 const loading = ref(false)
@@ -41,13 +42,13 @@ defineExpose({ open })
 
 const handleSubmit = async () => {
   if (!selectedPoolId.value) {
-    message.warning('请选择人才库分组')
+    message.warning(t('hr.resume.batchPoolDialog.selectPool'))
     return
   }
   loading.value = true
   try {
     await ResumeApi.moveToTalentPool({ ids: ids.value, talentPoolId: selectedPoolId.value })
-    message.success('已加入人才库')
+    message.success(t('hr.resume.batchPoolDialog.success'))
     dialogVisible.value = false
     emit('success')
   } finally {

@@ -105,9 +105,6 @@ export const ResumeApi = {
   exportExcel: async (params: any) => {
     return await request.download({ url: '/system/hr-resume/export-excel', params })
   },
-  importExcel: async (data: FormData) => {
-    return await request.upload({ url: '/system/hr-resume/import-excel', data })
-  },
   parseFile: async (data: FormData) => {
     return await request.upload({ url: '/system/hr-resume/parse-file', data })
   }

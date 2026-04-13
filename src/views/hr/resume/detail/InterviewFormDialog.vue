@@ -1,72 +1,78 @@
 <template>
-  <Dialog :title="isEdit ? '编辑面试记录' : '安排面试'" v-model="dialogVisible" width="600px">
+  <Dialog :title="isEdit ? t('hr.resume.interview.editTitle') : t('hr.resume.interview.createTitle')" v-model="dialogVisible" width="600px">
     <el-form ref="formRef" :model="formData" :rules="rules" label-width="100px">
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="面试轮次" prop="round">
+          <el-form-item :label="t('hr.resume.interview.round')" prop="round">
             <el-input-number v-model="formData.round" :min="1" :max="10" class="!w-full" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="轮次名称" prop="roundName">
-            <el-select v-model="formData.roundName" placeholder="请选择" class="!w-full" allow-create filterable>
-              <el-option label="初试" value="初试" />
-              <el-option label="复试" value="复试" />
-              <el-option label="终面" value="终面" />
-              <el-option label="HR面" value="HR面" />
+          <el-form-item :label="t('hr.resume.interview.roundName')" prop="roundName">
+            <el-select v-model="formData.roundName" :placeholder="t('common.selectText')" class="!w-full" allow-create filterable>
+              <el-option :label="t('hr.resume.interview.firstInterview')" :value="t('hr.resume.interview.firstInterview')" />
+              <el-option :label="t('hr.resume.interview.secondInterview')" :value="t('hr.resume.interview.secondInterview')" />
+              <el-option :label="t('hr.resume.interview.finalInterview')" :value="t('hr.resume.interview.finalInterview')" />
+              <el-option :label="t('hr.resume.interview.hrInterview')" :value="t('hr.resume.interview.hrInterview')" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="面试时间" prop="interviewTime">
+      <el-form-item :label="t('hr.resume.interview.interviewTime')" prop="interviewTime">
         <el-date-picker
 v-model="formData.interviewTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss"
-          placeholder="选择面试时间" class="!w-full" />
+          :placeholder="t('hr.resume.interview.interviewTimePlaceholder')" class="!w-full" />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-form-item label="面试时长" prop="duration">
-            <el-input-number v-model="formData.duration" :min="0" placeholder="分钟" class="!w-full" />
+          <el-form-item :label="t('hr.resume.interview.duration')" prop="duration">
+            <el-input-number v-model="formData.duration" :min="0" :placeholder="t('hr.resume.interview.durationPlaceholder')" class="!w-full" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="面试结果" prop="result">
-            <el-select v-model="formData.result" placeholder="请选择" class="!w-full">
+          <el-form-item :label="t('hr.resume.interview.result')" prop="result">
+            <el-select v-model="formData.result" :placeholder="t('common.selectText')" class="!w-full">
               <el-option
-v-for="dict in getIntDictOptions(DICT_TYPE.HR_INTERVIEW_RESULT)" :key="dict.value"
+v-for="dict in getLocalizedDictOptions(DICT_TYPE.HR_INTERVIEW_RESULT)" :key="dict.value"
                 :label="dict.label" :value="dict.value" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="综合评分" prop="score">
-        <el-rate v-model="formData.score" show-text :texts="['差', '较差', '一般', '较好', '优秀']" />
+      <el-form-item :label="t('hr.resume.interview.scoreLabel')" prop="score">
+        <el-rate v-model="formData.score" show-text :texts="rateTexts" />
       </el-form-item>
-      <el-form-item label="面试评价" prop="evaluation">
-        <el-input v-model="formData.evaluation" type="textarea" :rows="4" placeholder="请输入面试评价" />
+      <el-form-item :label="t('hr.resume.interview.evaluation')" prop="evaluation">
+        <el-input v-model="formData.evaluation" type="textarea" :rows="4" :placeholder="t('hr.resume.interview.evaluationPlaceholder')" />
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取消</el-button>
-      <el-button type="primary" :loading="loading" @click="handleSubmit">确认</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
+      <el-button type="primary" :loading="loading" @click="handleSubmit">{{ t('common.ok') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { DICT_TYPE } from '@/utils/dict'
+import { useLocalizedDict } from '@/hooks/web/useLocalizedDict'
 import { InterviewApi, InterviewRecordVO } from '@/api/hr/interview'
 
+const { t, tm } = useI18n()
+const { getLocalizedDictOptions } = useLocalizedDict()
 const message = useMessage()
 const dialogVisible = ref(false)
 const loading = ref(false)
 const isEdit = ref(false)
 const formRef = ref()
 const formData = ref<InterviewRecordVO>({} as InterviewRecordVO)
-const rules = reactive({
-  round: [{ required: true, message: '请输入面试轮次', trigger: 'blur' }],
-  interviewTime: [{ required: true, message: '请选择面试时间', trigger: 'change' }]
-})
+
+const rateTexts = computed(() => tm('hr.resume.interview.rateTexts') as string[])
+
+const rules = computed(() => ({
+  round: [{ required: true, message: t('hr.resume.interview.roundRequired'), trigger: 'blur' }],
+  interviewTime: [{ required: true, message: t('hr.resume.interview.timeRequired'), trigger: 'change' }]
+}))
 
 const open = (resumeId: number, row?: InterviewRecordVO) => {
   dialogVisible.value = true
@@ -77,7 +83,7 @@ const open = (resumeId: number, row?: InterviewRecordVO) => {
     formData.value = {
       resumeId,
       round: 1,
-      roundName: '初试',
+      roundName: t('hr.resume.interview.firstInterview'),
       interviewTime: '',
       duration: 60,
       result: 0,
@@ -94,10 +100,10 @@ const handleSubmit = async () => {
   try {
     if (isEdit.value) {
       await InterviewApi.update(formData.value)
-      message.success('修改成功')
+      message.success(t('hr.resume.interview.updateSuccess'))
     } else {
       await InterviewApi.create(formData.value)
-      message.success('面试安排成功')
+      message.success(t('hr.resume.interview.createSuccess'))
     }
     dialogVisible.value = false
     emit('success')

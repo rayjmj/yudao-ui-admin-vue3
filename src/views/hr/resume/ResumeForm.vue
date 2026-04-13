@@ -2,14 +2,14 @@
   <Dialog
     :title="dialogTitle"
     v-model="dialogVisible"
-    width="900px"
+    width="1050px"
     :close-on-click-modal="false"
   >
     <!-- AI 简历解析提示 -->
     <el-alert type="info" :closable="false" class="mb-16px">
       <template #title>
         <div class="flex items-center">
-          <span>快速录入：上传简历文件，AI 自动识别并填充表单</span>
+          <span>{{ t('hr.resume.form.aiTip') }}</span>
           <el-upload
             :auto-upload="true"
             :show-file-list="false"
@@ -20,7 +20,7 @@
           >
             <el-button type="primary" :loading="parsing">
               <Icon icon="ep:upload-filled" class="mr-5px" />
-              {{ parsing ? '正在识别...' : '上传简历智能识别' }}
+              {{ parsing ? t('hr.resume.form.aiParsing') : t('hr.resume.form.aiUpload') }}
             </el-button>
           </el-upload>
         </div>
@@ -28,69 +28,69 @@
     </el-alert>
     <!-- 分步表单 -->
     <el-steps :active="activeStep" finish-status="success" class="mb-20px" simple>
-      <el-step title="基本信息" />
-      <el-step title="求职意向" />
-      <el-step title="经历信息" />
-      <el-step title="附件与标签" />
+      <el-step :title="t('hr.resume.form.step1')" />
+      <el-step :title="t('hr.resume.form.step2')" />
+      <el-step :title="t('hr.resume.form.step3')" />
+      <el-step :title="t('hr.resume.form.step4')" />
     </el-steps>
     <el-form
       ref="formRef"
       :model="formData"
       :rules="rules"
-      label-width="100px"
+      label-width="130px"
       v-loading="formLoading"
     >
       <!-- 步骤1: 基本信息 -->
       <div v-show="activeStep === 0">
         <el-row :gutter="20">
           <el-col :span="8">
-            <el-form-item label="姓名" prop="name">
-              <el-input v-model="formData.name" placeholder="请输入姓名" />
+            <el-form-item :label="t('hr.resume.name')" prop="name">
+              <el-input v-model="formData.name" :placeholder="t('hr.resume.form.namePlaceholder')" />
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="性别" prop="gender">
+            <el-form-item :label="t('hr.resume.gender')" prop="gender">
               <el-radio-group v-model="formData.gender">
-                <el-radio :value="1">男</el-radio>
-                <el-radio :value="2">女</el-radio>
+                <el-radio :value="1">{{ t('hr.resume.form.male') }}</el-radio>
+                <el-radio :value="2">{{ t('hr.resume.form.female') }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="手机号" prop="phone">
-              <el-input v-model="formData.phone" placeholder="请输入手机号" />
+            <el-form-item :label="t('hr.resume.phone')" prop="phone">
+              <el-input v-model="formData.phone" :placeholder="t('hr.resume.form.phonePlaceholder')" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="20">
           <el-col :span="8">
-            <el-form-item label="邮箱" prop="email">
-              <el-input v-model="formData.email" placeholder="请输入邮箱" />
+            <el-form-item :label="t('hr.resume.email')" prop="email">
+              <el-input v-model="formData.email" :placeholder="t('hr.resume.form.emailPlaceholder')" />
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="出生日期" prop="birthDate">
+            <el-form-item :label="t('hr.resume.birthDate')" prop="birthDate">
               <el-date-picker
                 v-model="formData.birthDate"
                 type="date"
                 value-format="YYYY-MM-DD"
-                placeholder="选择日期"
+                :placeholder="t('hr.resume.form.selectDate')"
                 class="!w-full"
               />
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="现居城市" prop="currentCity">
-              <el-input v-model="formData.currentCity" placeholder="请输入城市" />
+            <el-form-item :label="t('hr.resume.currentCity')" prop="currentCity">
+              <el-input v-model="formData.currentCity" :placeholder="t('hr.resume.form.currentCityPlaceholder')" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="20">
           <el-col :span="8">
-            <el-form-item label="最高学历" prop="highestEducation">
-              <el-select v-model="formData.highestEducation" placeholder="请选择" class="!w-full">
+            <el-form-item :label="t('hr.resume.highestEducation')" prop="highestEducation">
+              <el-select v-model="formData.highestEducation" :placeholder="t('common.selectText')" class="!w-full">
                 <el-option
-                  v-for="dict in getIntDictOptions(DICT_TYPE.HR_EDUCATION)"
+                  v-for="dict in getLocalizedDictOptions(DICT_TYPE.HR_EDUCATION)"
                   :key="dict.value"
                   :label="dict.label"
                   :value="dict.value"
@@ -99,15 +99,15 @@
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="工作年限" prop="workYears">
+            <el-form-item :label="t('hr.resume.workYears')" prop="workYears">
               <el-input-number v-model="formData.workYears" :min="0" :max="50" class="!w-full" />
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="求职状态" prop="jobStatus">
-              <el-select v-model="formData.jobStatus" placeholder="请选择" class="!w-full">
+            <el-form-item :label="t('hr.resume.jobStatus')" prop="jobStatus">
+              <el-select v-model="formData.jobStatus" :placeholder="t('common.selectText')" class="!w-full">
                 <el-option
-                  v-for="dict in getIntDictOptions(DICT_TYPE.HR_JOB_STATUS)"
+                  v-for="dict in getLocalizedDictOptions(DICT_TYPE.HR_JOB_STATUS)"
                   :key="dict.value"
                   :label="dict.label"
                   :value="dict.value"
@@ -118,22 +118,22 @@
         </el-row>
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item label="当前公司" prop="currentCompany">
-              <el-input v-model="formData.currentCompany" placeholder="请输入当前公司" />
+            <el-form-item :label="t('hr.resume.currentCompany')" prop="currentCompany">
+              <el-input v-model="formData.currentCompany" :placeholder="t('hr.resume.form.currentCompanyPlaceholder')" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="当前职位" prop="currentPosition">
-              <el-input v-model="formData.currentPosition" placeholder="请输入当前职位" />
+            <el-form-item :label="t('hr.resume.currentPosition')" prop="currentPosition">
+              <el-input v-model="formData.currentPosition" :placeholder="t('hr.resume.form.currentPositionPlaceholder')" />
             </el-form-item>
           </el-col>
         </el-row>
-        <el-form-item label="自我评价" prop="selfEvaluation">
+        <el-form-item :label="t('hr.resume.selfEvaluation')" prop="selfEvaluation">
           <el-input
             v-model="formData.selfEvaluation"
             type="textarea"
             :rows="3"
-            placeholder="请输入自我评价"
+            :placeholder="t('hr.resume.form.selfEvaluationPlaceholder')"
           />
         </el-form-item>
       </div>
@@ -141,24 +141,24 @@
       <div v-show="activeStep === 1">
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item label="期望职位" prop="expectedPosition">
-              <el-input v-model="formData.expectedPosition" placeholder="请输入期望职位" />
+            <el-form-item :label="t('hr.resume.expectedPosition')" prop="expectedPosition">
+              <el-input v-model="formData.expectedPosition" :placeholder="t('hr.resume.form.expectedPositionPlaceholder')" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="期望城市" prop="expectedCity">
-              <el-input v-model="formData.expectedCity" placeholder="请输入期望城市" />
+            <el-form-item :label="t('hr.resume.expectedCity')" prop="expectedCity">
+              <el-input v-model="formData.expectedCity" :placeholder="t('hr.resume.form.expectedCityPlaceholder')" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item label="期望薪资">
+            <el-form-item :label="t('hr.resume.expectedSalaryMin')">
               <div class="flex items-center w-full">
                 <el-input-number
                   v-model="formData.expectedSalaryMin"
                   :min="0"
-                  placeholder="最低"
+                  :placeholder="t('hr.resume.expectedSalaryMin')"
                   class="!w-full"
                   controls-position="right"
                 />
@@ -166,21 +166,21 @@
                 <el-input-number
                   v-model="formData.expectedSalaryMax"
                   :min="0"
-                  placeholder="最高"
+                  :placeholder="t('hr.resume.expectedSalaryMax')"
                   class="!w-full"
                   controls-position="right"
                 />
-                <span class="ml-8px whitespace-nowrap">元/月</span>
+                <span class="ml-8px whitespace-nowrap">{{ t('hr.resume.form.salaryUnit') }}</span>
               </div>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="可到岗日期" prop="availableDate">
+            <el-form-item :label="t('hr.resume.availableDate')" prop="availableDate">
               <el-date-picker
                 v-model="formData.availableDate"
                 type="date"
                 value-format="YYYY-MM-DD"
-                placeholder="选择日期"
+                :placeholder="t('hr.resume.form.selectDate')"
                 class="!w-full"
               />
             </el-form-item>
@@ -188,10 +188,10 @@
         </el-row>
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item label="来源渠道" prop="source">
-              <el-select v-model="formData.source" placeholder="请选择" class="!w-full">
+            <el-form-item :label="t('hr.resume.source')" prop="source">
+              <el-select v-model="formData.source" :placeholder="t('common.selectText')" class="!w-full">
                 <el-option
-                  v-for="dict in getIntDictOptions(DICT_TYPE.HR_RESUME_SOURCE)"
+                  v-for="dict in getLocalizedDictOptions(DICT_TYPE.HR_RESUME_SOURCE)"
                   :key="dict.value"
                   :label="dict.label"
                   :value="dict.value"
@@ -200,8 +200,8 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="来源备注" prop="sourceRemark">
-              <el-input v-model="formData.sourceRemark" placeholder="如猎头名称、内推人" />
+            <el-form-item :label="t('hr.resume.sourceRemark')" prop="sourceRemark">
+              <el-input v-model="formData.sourceRemark" :placeholder="t('hr.resume.form.sourceRemarkPlaceholder')" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -211,9 +211,9 @@
         <!-- 教育经历 -->
         <div class="mb-16px">
           <div class="flex items-center justify-between mb-10px">
-            <h4 class="font-bold">教育经历</h4>
+            <h4 class="font-bold">{{ t('hr.resume.form.addEducation') }}</h4>
             <el-button type="primary" link @click="addEducation">
-              <Icon icon="ep:plus" class="mr-5px" />添加
+              <Icon icon="ep:plus" class="mr-5px" />{{ t('common.add') }}
             </el-button>
           </div>
           <div
@@ -231,20 +231,20 @@
             </el-button>
             <el-row :gutter="16">
               <el-col :span="8">
-                <el-form-item label="学校" :prop="`educationList.${index}.school`">
-                  <el-input v-model="edu.school" placeholder="学校名称" />
+                <el-form-item :label="t('hr.resume.form.school')" :prop="`educationList.${index}.school`">
+                  <el-input v-model="edu.school" :placeholder="t('hr.resume.form.school')" />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="专业" :prop="`educationList.${index}.major`">
-                  <el-input v-model="edu.major" placeholder="专业" />
+                <el-form-item :label="t('hr.resume.form.majorPlaceholder')" :prop="`educationList.${index}.major`">
+                  <el-input v-model="edu.major" :placeholder="t('hr.resume.form.majorPlaceholder')" />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="学历" :prop="`educationList.${index}.degree`">
-                  <el-select v-model="edu.degree" placeholder="学历" class="!w-full">
+                <el-form-item :label="t('hr.resume.form.degree')" :prop="`educationList.${index}.degree`">
+                  <el-select v-model="edu.degree" :placeholder="t('hr.resume.form.degree')" class="!w-full">
                     <el-option
-                      v-for="dict in getIntDictOptions(DICT_TYPE.HR_EDUCATION)"
+                      v-for="dict in getLocalizedDictOptions(DICT_TYPE.HR_EDUCATION)"
                       :key="dict.value"
                       :label="dict.label"
                       :value="dict.value"
@@ -255,23 +255,23 @@
             </el-row>
             <el-row :gutter="16">
               <el-col :span="12">
-                <el-form-item label="开始时间">
+                <el-form-item :label="t('hr.resume.form.startDate')">
                   <el-date-picker
                     v-model="edu.startDate"
                     type="month"
                     value-format="YYYY-MM-DD"
-                    placeholder="开始"
+                    :placeholder="t('hr.resume.form.startDate')"
                     class="!w-full"
                   />
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="结束时间">
+                <el-form-item :label="t('hr.resume.form.endDate')">
                   <el-date-picker
                     v-model="edu.endDate"
                     type="month"
                     value-format="YYYY-MM-DD"
-                    placeholder="结束"
+                    :placeholder="t('hr.resume.form.endDate')"
                     class="!w-full"
                   />
                 </el-form-item>
@@ -282,9 +282,9 @@
         <!-- 工作经历 -->
         <div class="mb-16px">
           <div class="flex items-center justify-between mb-10px">
-            <h4 class="font-bold">工作经历</h4>
+            <h4 class="font-bold">{{ t('hr.resume.form.addWorkExp') }}</h4>
             <el-button type="primary" link @click="addWorkExp">
-              <Icon icon="ep:plus" class="mr-5px" />添加
+              <Icon icon="ep:plus" class="mr-5px" />{{ t('common.add') }}
             </el-button>
           </div>
           <div
@@ -302,62 +302,62 @@
             </el-button>
             <el-row :gutter="16">
               <el-col :span="8">
-                <el-form-item label="公司" :prop="`workExpList.${index}.company`">
-                  <el-input v-model="work.company" placeholder="公司名称" />
+                <el-form-item :label="t('hr.resume.form.company')" :prop="`workExpList.${index}.company`">
+                  <el-input v-model="work.company" :placeholder="t('hr.resume.form.company')" />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="职位" :prop="`workExpList.${index}.position`">
-                  <el-input v-model="work.position" placeholder="职位" />
+                <el-form-item :label="t('hr.resume.form.position')" :prop="`workExpList.${index}.position`">
+                  <el-input v-model="work.position" :placeholder="t('hr.resume.form.position')" />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="部门" :prop="`workExpList.${index}.department`">
-                  <el-input v-model="work.department" placeholder="部门" />
+                <el-form-item :label="t('hr.resume.form.department')" :prop="`workExpList.${index}.department`">
+                  <el-input v-model="work.department" :placeholder="t('hr.resume.form.department')" />
                 </el-form-item>
               </el-col>
             </el-row>
             <el-row :gutter="16">
               <el-col :span="8">
-                <el-form-item label="开始时间">
+                <el-form-item :label="t('hr.resume.form.startDate')">
                   <el-date-picker
                     v-model="work.startDate"
                     type="month"
                     value-format="YYYY-MM-DD"
-                    placeholder="开始"
+                    :placeholder="t('hr.resume.form.startDate')"
                     class="!w-full"
                   />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="结束时间">
+                <el-form-item :label="t('hr.resume.form.endDate')">
                   <el-date-picker
                     v-model="work.endDate"
                     type="month"
                     value-format="YYYY-MM-DD"
-                    placeholder="结束"
+                    :placeholder="t('hr.resume.form.endDate')"
                     class="!w-full"
                     :disabled="work.isCurrent === 1"
                   />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="在职">
+                <el-form-item :label="t('hr.resume.form.isCurrent')">
                   <el-checkbox
                     v-model="work.isCurrent"
                     :true-value="1"
                     :false-value="0"
                     @change="(val: any) => { if (val) work.endDate = '' }"
-                  >当前在职</el-checkbox>
+                  >{{ t('hr.resume.form.isCurrent') }}</el-checkbox>
                 </el-form-item>
               </el-col>
             </el-row>
-            <el-form-item label="工作描述">
+            <el-form-item :label="t('hr.resume.form.description')">
               <el-input
                 v-model="work.description"
                 type="textarea"
                 :rows="2"
-                placeholder="请输入工作描述"
+                :placeholder="t('hr.resume.form.workDescriptionPlaceholder')"
               />
             </el-form-item>
           </div>
@@ -365,9 +365,9 @@
         <!-- 项目经历 -->
         <div class="mb-16px">
           <div class="flex items-center justify-between mb-10px">
-            <h4 class="font-bold">项目经历</h4>
+            <h4 class="font-bold">{{ t('hr.resume.form.addProjectExp') }}</h4>
             <el-button type="primary" link @click="addProjectExp">
-              <Icon icon="ep:plus" class="mr-5px" />添加
+              <Icon icon="ep:plus" class="mr-5px" />{{ t('common.add') }}
             </el-button>
           </div>
           <div
@@ -385,46 +385,46 @@
             </el-button>
             <el-row :gutter="16">
               <el-col :span="8">
-                <el-form-item label="项目名称" :prop="`projectExpList.${index}.projectName`">
-                  <el-input v-model="proj.projectName" placeholder="项目名称" />
+                <el-form-item :label="t('hr.resume.form.projectName')" :prop="`projectExpList.${index}.projectName`">
+                  <el-input v-model="proj.projectName" :placeholder="t('hr.resume.form.projectName')" />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="担任角色" :prop="`projectExpList.${index}.role`">
-                  <el-input v-model="proj.role" placeholder="担任角色" />
+                <el-form-item :label="t('hr.resume.form.role')" :prop="`projectExpList.${index}.role`">
+                  <el-input v-model="proj.role" :placeholder="t('hr.resume.form.role')" />
                 </el-form-item>
               </el-col>
             </el-row>
             <el-row :gutter="16">
               <el-col :span="12">
-                <el-form-item label="开始时间">
+                <el-form-item :label="t('hr.resume.form.startDate')">
                   <el-date-picker
                     v-model="proj.startDate"
                     type="month"
                     value-format="YYYY-MM-DD"
-                    placeholder="开始"
+                    :placeholder="t('hr.resume.form.startDate')"
                     class="!w-full"
                   />
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="结束时间">
+                <el-form-item :label="t('hr.resume.form.endDate')">
                   <el-date-picker
                     v-model="proj.endDate"
                     type="month"
                     value-format="YYYY-MM-DD"
-                    placeholder="结束"
+                    :placeholder="t('hr.resume.form.endDate')"
                     class="!w-full"
                   />
                 </el-form-item>
               </el-col>
             </el-row>
-            <el-form-item label="项目描述">
+            <el-form-item :label="t('hr.resume.form.description')">
               <el-input
                 v-model="proj.description"
                 type="textarea"
                 :rows="2"
-                placeholder="请输入项目描述"
+                :placeholder="t('hr.resume.form.projectDescriptionPlaceholder')"
               />
             </el-form-item>
           </div>
@@ -432,11 +432,11 @@
       </div>
       <!-- 步骤4: 附件与标签 -->
       <div v-show="activeStep === 3">
-        <el-form-item label="简历附件">
+        <el-form-item :label="t('hr.resume.form.uploadResume')">
           <UploadFile v-model="formData.resumeUrl" :limit="1" />
         </el-form-item>
-        <el-form-item label="标签">
-          <el-select v-model="formData.tagIds" multiple filterable placeholder="选择标签" class="!w-full">
+        <el-form-item :label="t('hr.resume.form.selectTags')">
+          <el-select v-model="formData.tagIds" multiple filterable :placeholder="t('hr.resume.form.selectTags')" class="!w-full">
             <el-option v-for="tag in tagList" :key="tag.id" :label="tag.name" :value="tag.id">
               <span
                 class="inline-block w-12px h-12px rounded-full mr-6px align-middle"
@@ -446,39 +446,42 @@
             </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
+        <el-form-item :label="t('hr.resume.remark')" prop="remark">
           <el-input
             v-model="formData.remark"
             type="textarea"
             :rows="3"
-            placeholder="请输入备注"
+            :placeholder="t('hr.resume.form.remarkPlaceholder')"
           />
         </el-form-item>
       </div>
     </el-form>
     <template #footer>
-      <el-button v-if="activeStep > 0" @click="activeStep--">上一步</el-button>
-      <el-button v-if="activeStep < 3" type="primary" @click="nextStep">下一步</el-button>
+      <el-button v-if="activeStep > 0" @click="activeStep--">{{ t('hr.resume.form.prev') }}</el-button>
+      <el-button v-if="activeStep < 3" type="primary" @click="nextStep">{{ t('hr.resume.form.next') }}</el-button>
       <el-button
         v-if="activeStep === 3"
         type="primary"
         :loading="formLoading"
         @click="submitForm"
       >
-        {{ formType === 'create' ? '确认创建' : '确认修改' }}
+        {{ t('hr.resume.form.submit') }}
       </el-button>
-      <el-button @click="dialogVisible = false">取消</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
-import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
+import { DICT_TYPE } from '@/utils/dict'
+import { useLocalizedDict } from '@/hooks/web/useLocalizedDict'
 import { ResumeApi, ResumeVO, ResumeEducationVO, ResumeWorkExpVO, ResumeProjectExpVO } from '@/api/hr/resume'
 import { ResumeTagApi, TagVO } from '@/api/hr/resumeTag'
 
 defineOptions({ name: 'ResumeForm' })
 
+const { t } = useI18n()
+const { getLocalizedDictOptions } = useLocalizedDict()
 const message = useMessage()
 const dialogVisible = ref(false)
 const formLoading = ref(false)
@@ -486,7 +489,7 @@ const formType = ref('create')
 const activeStep = ref(0)
 const parsing = ref(false)
 const tagList = ref<TagVO[]>([])
-const dialogTitle = computed(() => (formType.value === 'create' ? '新增简历' : '编辑简历'))
+const dialogTitle = computed(() => (formType.value === 'create' ? t('hr.resume.form.createTitle') : t('hr.resume.form.editTitle')))
 
 const formRef = ref()
 const defaultFormData = (): ResumeVO => ({
@@ -527,10 +530,10 @@ const defaultFormData = (): ResumeVO => ({
   tagIds: []
 })
 const formData = ref<ResumeVO>(defaultFormData())
-const rules = reactive({
-  name: [{ required: true, message: '姓名不能为空', trigger: 'blur' }],
-  phone: [{ required: true, message: '手机号不能为空', trigger: 'blur' }]
-})
+const rules = computed(() => ({
+  name: [{ required: true, message: t('hr.resume.form.nameRequired'), trigger: 'blur' }],
+  phone: [{ required: true, message: t('hr.resume.form.phoneRequired'), trigger: 'blur' }]
+}))
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
@@ -573,10 +576,10 @@ const submitForm = async () => {
   try {
     if (formType.value === 'create') {
       await ResumeApi.create(formData.value)
-      message.success('创建成功')
+      message.success(t('common.createSuccess'))
     } else {
       await ResumeApi.update(formData.value)
-      message.success('修改成功')
+      message.success(t('common.updateSuccess'))
     }
     dialogVisible.value = false
     emit('success')
@@ -614,11 +617,11 @@ const handleBeforeUpload = (file: File) => {
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
   ]
   if (!allowTypes.includes(file.type)) {
-    message.warning('仅支持 PDF、Word 格式')
+    message.warning(t('hr.resume.form.aiFormatError'))
     return false
   }
   if (file.size > 10 * 1024 * 1024) {
-    message.warning('文件大小不能超过 10MB')
+    message.warning(t('hr.resume.form.aiFileSizeError'))
     return false
   }
   return true
@@ -638,9 +641,9 @@ const handleParseResume = async ({ file }: { file: File }) => {
         }
       })
     }
-    message.success('简历解析成功，请检查信息后保存')
+    message.success(t('hr.resume.form.aiSuccess'))
   } catch {
-    message.error('解析失败，请手动填写')
+    message.error(t('hr.resume.form.aiError'))
   } finally {
     parsing.value = false
   }

@@ -1,11 +1,11 @@
 <template>
-  <Dialog title="批量打标签" v-model="dialogVisible" width="500px">
+  <Dialog :title="t('hr.resume.batchTagDialog.title')" v-model="dialogVisible" width="500px">
     <el-form label-width="80px">
-      <el-form-item label="已选简历">
-        <el-tag type="info">{{ ids.length }} 份</el-tag>
+      <el-form-item :label="t('hr.resume.batchTagDialog.selectedResumes')">
+        <el-tag type="info">{{ ids.length }} {{ t('hr.resume.copies') }}</el-tag>
       </el-form-item>
-      <el-form-item label="选择标签">
-        <el-select v-model="selectedTagIds" multiple filterable placeholder="请选择标签" class="!w-full">
+      <el-form-item :label="t('hr.resume.batchTagDialog.selectTag')">
+        <el-select v-model="selectedTagIds" multiple filterable :placeholder="t('hr.resume.batchTagDialog.tagPlaceholder')" class="!w-full">
           <el-option v-for="tag in tagList" :key="tag.id" :label="tag.name" :value="tag.id">
             <span
 class="inline-block w-12px h-12px rounded-full mr-6px align-middle"
@@ -16,8 +16,8 @@ class="inline-block w-12px h-12px rounded-full mr-6px align-middle"
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="dialogVisible = false">取消</el-button>
-      <el-button type="primary" :loading="loading" @click="handleSubmit">确认</el-button>
+      <el-button @click="dialogVisible = false">{{ t('common.cancel') }}</el-button>
+      <el-button type="primary" :loading="loading" @click="handleSubmit">{{ t('common.ok') }}</el-button>
     </template>
   </Dialog>
 </template>
@@ -26,6 +26,7 @@ class="inline-block w-12px h-12px rounded-full mr-6px align-middle"
 import { ResumeApi } from '@/api/hr/resume'
 import { ResumeTagApi, TagVO } from '@/api/hr/resumeTag'
 
+const { t } = useI18n()
 const message = useMessage()
 const dialogVisible = ref(false)
 const loading = ref(false)
@@ -45,13 +46,13 @@ defineExpose({ open })
 
 const handleSubmit = async () => {
   if (selectedTagIds.value.length === 0) {
-    message.warning('请至少选择一个标签')
+    message.warning(t('hr.resume.batchTagDialog.selectAtLeastOne'))
     return
   }
   loading.value = true
   try {
     await ResumeApi.batchTag({ ids: ids.value, tagIds: selectedTagIds.value })
-    message.success('标签设置成功')
+    message.success(t('hr.resume.batchTagDialog.success'))
     dialogVisible.value = false
     emit('success')
   } finally {

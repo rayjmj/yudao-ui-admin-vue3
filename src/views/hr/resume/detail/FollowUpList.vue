@@ -3,13 +3,13 @@
     <!-- 添加跟进 -->
     <div class="mb-16px">
       <el-input
-v-model="newContent" type="textarea" :rows="2" placeholder="输入跟进备注..."
+v-model="newContent" type="textarea" :rows="2" :placeholder="t('hr.resume.detail.followUpPlaceholder')"
         class="mb-8px" />
       <el-button
 type="primary" size="small" :loading="addLoading" @click="handleAdd"
-        :disabled="!newContent.trim()">添加备注</el-button>
+        :disabled="!newContent.trim()">{{ t('hr.resume.detail.addNote') }}</el-button>
     </div>
-    <el-empty v-if="list.length === 0" description="暂无跟进记录" />
+    <el-empty v-if="list.length === 0" :description="t('hr.resume.detail.noFollowUp')" />
     <!-- 时间线 -->
     <el-timeline v-else>
       <el-timeline-item
@@ -22,7 +22,7 @@ v-for="item in list" :key="item.id"
             <div class="text-sm text-gray-500 mb-2px">{{ item.creatorName || item.creator }}</div>
             <div class="whitespace-pre-wrap">{{ item.content }}</div>
             <div v-if="item.type === 1 && item.oldStatus != null" class="text-xs text-gray-400 mt-2px">
-              状态变更: <dict-tag :type="DICT_TYPE.HR_RESUME_STATUS" :value="item.oldStatus" size="small" />
+              {{ t('hr.resume.detail.statusChange') }}: <dict-tag :type="DICT_TYPE.HR_RESUME_STATUS" :value="item.oldStatus" size="small" />
               <span class="mx-4px">&rarr;</span>
               <dict-tag :type="DICT_TYPE.HR_RESUME_STATUS" :value="item.newStatus" size="small" />
             </div>
@@ -37,6 +37,7 @@ v-for="item in list" :key="item.id"
 import { DICT_TYPE } from '@/utils/dict'
 import { ResumeFollowUpApi, ResumeFollowUpVO } from '@/api/hr/resumeFollowUp'
 
+const { t } = useI18n()
 const props = defineProps<{ resumeId: number }>()
 const message = useMessage()
 const list = ref<ResumeFollowUpVO[]>([])
@@ -59,7 +60,7 @@ const handleAdd = async () => {
       type: 0, // 备注
       content: newContent.value.trim()
     })
-    message.success('添加成功')
+    message.success(t('hr.resume.detail.addSuccess'))
     newContent.value = ''
     await fetchList()
   } finally {

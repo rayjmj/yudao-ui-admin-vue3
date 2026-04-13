@@ -15,26 +15,26 @@
           <div class="flex items-center mb-8px">
             <span class="text-lg font-bold mr-12px">{{ resume.name }}</span>
             <dict-tag :type="DICT_TYPE.HR_RESUME_STATUS" :value="resume.status" class="mr-8px" />
-            <el-tag v-if="resume.gender === 1" type="primary" size="small">男</el-tag>
-            <el-tag v-else-if="resume.gender === 2" type="danger" size="small">女</el-tag>
+            <el-tag v-if="resume.gender === 1" type="primary" size="small">{{ t('hr.resume.male') }}</el-tag>
+            <el-tag v-else-if="resume.gender === 2" type="danger" size="small">{{ t('hr.resume.female') }}</el-tag>
           </div>
           <el-descriptions :column="3" size="small" border>
-            <el-descriptions-item label="手机号">{{ resume.phone || '-' }}</el-descriptions-item>
-            <el-descriptions-item label="邮箱">{{ resume.email || '-' }}</el-descriptions-item>
-            <el-descriptions-item label="现居城市">{{ resume.currentCity || '-' }}</el-descriptions-item>
-            <el-descriptions-item label="当前公司">{{ resume.currentCompany || '-' }}</el-descriptions-item>
-            <el-descriptions-item label="当前职位">{{ resume.currentPosition || '-' }}</el-descriptions-item>
-            <el-descriptions-item label="工作年限">{{ resume.workYears != null ? resume.workYears + '年' : '-' }}</el-descriptions-item>
-            <el-descriptions-item label="最高学历">
+            <el-descriptions-item :label="t('hr.resume.phone')">{{ resume.phone || '-' }}</el-descriptions-item>
+            <el-descriptions-item :label="t('hr.resume.email')">{{ resume.email || '-' }}</el-descriptions-item>
+            <el-descriptions-item :label="t('hr.resume.currentCity')">{{ resume.currentCity || '-' }}</el-descriptions-item>
+            <el-descriptions-item :label="t('hr.resume.currentCompany')">{{ resume.currentCompany || '-' }}</el-descriptions-item>
+            <el-descriptions-item :label="t('hr.resume.currentPosition')">{{ resume.currentPosition || '-' }}</el-descriptions-item>
+            <el-descriptions-item :label="t('hr.resume.workYears')">{{ resume.workYears != null ? resume.workYears + t('hr.resume.workYearsUnit') : '-' }}</el-descriptions-item>
+            <el-descriptions-item :label="t('hr.resume.highestEducation')">
               <dict-tag :type="DICT_TYPE.HR_EDUCATION" :value="resume.highestEducation" />
             </el-descriptions-item>
-            <el-descriptions-item label="来源渠道">
+            <el-descriptions-item :label="t('hr.resume.source')">
               <dict-tag :type="DICT_TYPE.HR_RESUME_SOURCE" :value="resume.source" />
             </el-descriptions-item>
-            <el-descriptions-item label="负责人">{{ resume.ownerUserName || '-' }}</el-descriptions-item>
-            <el-descriptions-item label="期望职位">{{ resume.expectedPosition || '-' }}</el-descriptions-item>
-            <el-descriptions-item label="期望城市">{{ resume.expectedCity || '-' }}</el-descriptions-item>
-            <el-descriptions-item label="期望薪资">
+            <el-descriptions-item :label="t('hr.resume.owner')">{{ resume.ownerUserName || '-' }}</el-descriptions-item>
+            <el-descriptions-item :label="t('hr.resume.expectedPosition')">{{ resume.expectedPosition || '-' }}</el-descriptions-item>
+            <el-descriptions-item :label="t('hr.resume.expectedCity')">{{ resume.expectedCity || '-' }}</el-descriptions-item>
+            <el-descriptions-item :label="t('hr.resume.expectedSalary')">
               {{ formatSalary(resume.expectedSalaryMin, resume.expectedSalaryMax) }}
             </el-descriptions-item>
           </el-descriptions>
@@ -42,35 +42,35 @@
       </div>
       <!-- 操作按钮 -->
       <div class="mt-12px flex gap-8px">
-        <el-button type="primary" @click="handleEdit" v-hasPermi="['hr:resume:update']">编辑</el-button>
-        <el-button @click="handleUpdateStatus" v-hasPermi="['hr:resume:update-status']">推进状态</el-button>
-        <el-button @click="handleScheduleInterview" v-hasPermi="['hr:interview:create']">安排面试</el-button>
+        <el-button type="primary" @click="handleEdit" v-hasPermi="['hr:resume:update']">{{ t('hr.resume.detail.editBtn') }}</el-button>
+        <el-button @click="handleUpdateStatus" v-hasPermi="['hr:resume:update-status']">{{ t('hr.resume.detail.advanceStatus') }}</el-button>
+        <el-button @click="handleScheduleInterview" v-hasPermi="['hr:interview:create']">{{ t('hr.resume.detail.scheduleInterview') }}</el-button>
         <el-button
 v-if="resume.status === 3" type="success" @click="handleOnboarding"
-          v-hasPermi="['hr:onboarding:create']">确认入职</el-button>
-        <el-button @click="handleMovePool" v-hasPermi="['hr:resume:update']">加入人才库</el-button>
-        <el-button v-if="resume.resumeUrl" @click="handleDownload">下载简历</el-button>
+          v-hasPermi="['hr:onboarding:create']">{{ t('hr.resume.detail.confirmOnboarding') }}</el-button>
+        <el-button @click="handleMovePool" v-hasPermi="['hr:resume:update']">{{ t('hr.resume.detail.moveToPool') }}</el-button>
+        <el-button v-if="resume.resumeUrl" @click="handleDownload">{{ t('hr.resume.downloadResume') }}</el-button>
       </div>
     </el-card>
     <!-- 多Tab内容区 -->
     <el-card shadow="never">
       <el-tabs v-model="activeTab">
-        <el-tab-pane label="基本信息" name="basic">
+        <el-tab-pane :label="t('hr.resume.detail.tabBasic')" name="basic">
           <ResumeBasicInfo :resume="resume" />
         </el-tab-pane>
-        <el-tab-pane label="教育经历" name="education">
+        <el-tab-pane :label="t('hr.resume.detail.tabEducation')" name="education">
           <EducationList :list="resume.educationList || []" />
         </el-tab-pane>
-        <el-tab-pane label="工作经历" name="workExp">
+        <el-tab-pane :label="t('hr.resume.detail.tabWorkExp')" name="workExp">
           <WorkExpList :list="resume.workExpList || []" />
         </el-tab-pane>
-        <el-tab-pane label="项目经历" name="projectExp">
+        <el-tab-pane :label="t('hr.resume.detail.tabProjectExp')" name="projectExp">
           <ProjectExpList :list="resume.projectExpList || []" />
         </el-tab-pane>
-        <el-tab-pane label="面试记录" name="interview">
+        <el-tab-pane :label="t('hr.resume.detail.tabInterview')" name="interview">
           <InterviewList :resume-id="resume.id" />
         </el-tab-pane>
-        <el-tab-pane label="跟进记录" name="followUp">
+        <el-tab-pane :label="t('hr.resume.detail.tabFollowUp')" name="followUp">
           <FollowUpList :resume-id="resume.id" />
         </el-tab-pane>
       </el-tabs>
@@ -101,6 +101,7 @@ import BatchPoolDialog from '../components/BatchPoolDialog.vue'
 
 defineOptions({ name: 'HrResumeDetail' })
 
+const { t } = useI18n()
 const { currentRoute, back } = useRouter()
 const loading = ref(true)
 const activeTab = ref('basic')
