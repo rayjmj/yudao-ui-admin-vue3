@@ -142,6 +142,9 @@ export const useAppStore = defineStore('app', {
     getScreenfull(): boolean {
       return this.screenfull
     },
+    getSearch(): boolean {
+      return this.search
+    },
     getSize(): boolean {
       return this.size
     },

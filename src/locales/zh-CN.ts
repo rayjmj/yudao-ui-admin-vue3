@@ -1178,6 +1178,8 @@ const messages = {
       aiWrite: 'AI 写作',
       aiMusic: 'AI 音乐',
       aiKnowledgeBase: 'AI 知识库',
+      aiKnowledgeManage: 'AI 知识库管理',
+      aiKnowledgeQa: 'AI 知识问答',
       aiWorkflow: 'AI 工作流',
       aiMindMap: 'AI 思维导图',
       aiConsole: '控制台',
@@ -2192,6 +2194,18 @@ const messages = {
         deleteSign: '减签',
         recreate: '再次提交'
       }
+    },
+    ai: {
+      title: 'AI 审批辅助',
+      analyzing: '正在分析...',
+      reanalyze: '重新分析',
+      collapse: '收起',
+      expand: '展开',
+      fillComment: '填入意见',
+      stopAnalysis: '停止分析',
+      startAnalysis: '开始 AI 分析',
+      analysisFailed: 'AI 分析失败，请重试',
+      disclaimer: '以上为 AI 参考建议，请以实际情况为准'
     },
     task: {
       categoryPlaceholder: '请选择申请分类',
@@ -5665,6 +5679,26 @@ const messages = {
       linkCopied: '签收链接已复制到剪贴板'
     }
   },
+  /** OCR 票据识别 */
+  ocr: {
+    defaultTip: '上传票据图片，AI 自动识别并填入表单',
+    invoiceTip: '上传发票图片（JPG/PNG/PDF），AI 自动识别发票信息并填入表单',
+    receiptTip: '批量上传收据图片，AI 自动识别并添加为费用明细',
+    parsing: 'AI 识别中...',
+    batchParsing: '批量识别中...',
+    uploadAndParse: '上传并 AI 识别',
+    selectFiles: '选择文件',
+    batchParse: 'AI 批量识别',
+    parseSuccess: 'AI 识别成功',
+    batchParseSuccess: '批量识别完成，已添加 {count} 条明细',
+    parseFailed: 'AI 识别失败，请重试',
+    fileTooLarge: '文件大小不能超过 {size}MB',
+    noFilesSelected: '请先选择文件',
+    confidence: '置信度',
+    viewOriginal: '查看原件',
+    previewTitle: '原件预览',
+    downloadFile: '下载文件'
+  },
   /** CRM module */
   crm: {
     /** 与根级 pageLabels 同源；视图已迁到 t('crm.ui.*') */
@@ -6798,6 +6832,25 @@ const messages = {
         notifyEnabled: '提醒',
         notifyDaysPrefix: '提前',
         notifyDaysSuffix: '天提醒'
+      },
+      ai: {
+        tabLabel: 'AI 审查',
+        uploadTitle: '上传合同文档',
+        dragTip: '拖拽或点击上传合同文档',
+        formatTip: '支持 PDF、Word 格式，最大 20MB',
+        standaloneFormatTip: '支持 PDF、Word、图片格式，最大 20MB',
+        startReview: '开始审查',
+        stopReview: '停止',
+        reReview: '重新审查',
+        reviewing: '审查中...',
+        generatingReport: '正在生成审查报告...',
+        reviewFailed: '合同审查失败，请重试',
+        fileTooLarge: '文件大小不能超过 20MB',
+        overallScore: '综合评分',
+        reviewHistory: '历史审查记录',
+        loadHistoryFailed: '加载历史记录失败',
+        standaloneTitle: '智能合同审查',
+        standaloneDesc: '上传合同文档，AI 将自动分析合同条款，识别风险点并提供修改建议。'
       }
     },
     /** Receivable */
@@ -7881,6 +7934,23 @@ const messages = {
           delete: '删除'
         }
       }
+    },
+    knowledgeQa: {
+      title: 'AI 知识问答',
+      selectKnowledge: '选择知识库',
+      noKnowledge: '暂无可用知识库',
+      history: '历史会话',
+      noHistory: '暂无历史会话',
+      newConversation: '新建会话',
+      inputPlaceholder: '基于知识库提问...（Shift+Enter 换行，Enter 发送）',
+      clearConfirm: '确定清空本对话的所有消息？',
+      deleteConfirm: '确定删除此会话？',
+      emptyNoKnowledge: '请选择左侧的知识库',
+      emptyNoKnowledgeDesc: '选择一个或多个知识库后，即可开始提问',
+      emptyReady: '知识库已就绪，开始提问吧',
+      emptyReadyDesc: '试试下面的问题，或直接输入您的问题',
+      promptExample1: '帮我总结要点',
+      promptExample2: '查找相关内容'
     }
   },
   systemOa: systemOaZh,

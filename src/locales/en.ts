@@ -1177,6 +1177,8 @@ const messages = {
       aiWrite: 'AI Writing',
       aiMusic: 'AI Music',
       aiKnowledgeBase: 'AI Knowledge',
+      aiKnowledgeManage: 'AI Knowledge Management',
+      aiKnowledgeQa: 'AI Knowledge Q&A',
       aiWorkflow: 'AI Workflow',
       aiMindMap: 'AI Mind Map',
       aiConsole: 'Console',
@@ -2192,6 +2194,18 @@ const messages = {
         deleteSign: 'Remove Signer',
         recreate: 'Resubmit'
       }
+    },
+    ai: {
+      title: 'AI Approval Assistant',
+      analyzing: 'Analyzing...',
+      reanalyze: 'Re-analyze',
+      collapse: 'Collapse',
+      expand: 'Expand',
+      fillComment: 'Fill Comment',
+      stopAnalysis: 'Stop',
+      startAnalysis: 'Start AI Analysis',
+      analysisFailed: 'AI analysis failed, please retry',
+      disclaimer: 'The above is AI reference only. Please verify with actual conditions.'
     },
     task: {
       categoryPlaceholder: 'Select application category',
@@ -5663,6 +5677,26 @@ const messages = {
       linkCopied: 'Link copied to clipboard'
     }
   },
+  /** OCR Recognition */
+  ocr: {
+    defaultTip: 'Upload receipt image for AI auto-recognition',
+    invoiceTip: 'Upload invoice image (JPG/PNG/PDF) for AI auto-recognition',
+    receiptTip: 'Batch upload receipt images for AI auto-recognition',
+    parsing: 'Recognizing...',
+    batchParsing: 'Batch recognizing...',
+    uploadAndParse: 'Upload & Recognize',
+    selectFiles: 'Select Files',
+    batchParse: 'Batch Recognize',
+    parseSuccess: 'Recognition successful',
+    batchParseSuccess: 'Batch recognition completed, {count} items added',
+    parseFailed: 'Recognition failed, please retry',
+    fileTooLarge: 'File size cannot exceed {size}MB',
+    noFilesSelected: 'Please select files first',
+    confidence: 'Confidence',
+    viewOriginal: 'View Original',
+    previewTitle: 'Original Preview',
+    downloadFile: 'Download File'
+  },
   /** CRM module */
   crm: {
     ui: {
@@ -6794,6 +6828,25 @@ const messages = {
         notifyEnabled: 'Reminder',
         notifyDaysPrefix: 'Remind',
         notifyDaysSuffix: 'days in advance'
+      },
+      ai: {
+        tabLabel: 'AI Review',
+        uploadTitle: 'Upload Contract Document',
+        dragTip: 'Drag or click to upload contract document',
+        formatTip: 'Supports PDF, Word formats, max 20MB',
+        standaloneFormatTip: 'Supports PDF, Word, Image formats, max 20MB',
+        startReview: 'Start Review',
+        stopReview: 'Stop',
+        reReview: 'Re-review',
+        reviewing: 'Reviewing...',
+        generatingReport: 'Generating review report...',
+        reviewFailed: 'Contract review failed, please retry',
+        fileTooLarge: 'File size cannot exceed 20MB',
+        overallScore: 'Overall Score',
+        reviewHistory: 'Review History',
+        loadHistoryFailed: 'Failed to load history',
+        standaloneTitle: 'Intelligent Contract Review',
+        standaloneDesc: 'Upload a contract document for AI to automatically analyze clauses, identify risks, and provide modification suggestions.'
       }
     },
     /** Receivable */
@@ -7877,6 +7930,23 @@ const messages = {
           delete: 'Delete'
         }
       }
+    },
+    knowledgeQa: {
+      title: 'AI Knowledge Q&A',
+      selectKnowledge: 'Select Knowledge Base',
+      noKnowledge: 'No knowledge base available',
+      history: 'History',
+      noHistory: 'No history',
+      newConversation: 'New Conversation',
+      inputPlaceholder: 'Ask based on knowledge base... (Shift+Enter for new line, Enter to send)',
+      clearConfirm: 'Are you sure to clear all messages in this conversation?',
+      deleteConfirm: 'Are you sure to delete this conversation?',
+      emptyNoKnowledge: 'Please select a knowledge base',
+      emptyNoKnowledgeDesc: 'Select one or more knowledge bases to start asking questions',
+      emptyReady: 'Knowledge base ready, start asking',
+      emptyReadyDesc: 'Try the questions below, or type your own question',
+      promptExample1: 'Summarize key points',
+      promptExample2: 'Find related content'
     }
   },
   systemOa: systemOaEn,

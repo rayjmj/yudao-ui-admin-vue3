@@ -1114,7 +1114,14 @@ const handleSignFinish = (url: string) => {
   approveSignFormRef.value.validate('change')
 }
 
-defineExpose({ loadTodoTask })
+/** AI 审批辅助：将建议意见填入审批意见输入框 */
+const fillAiComment = (comment: string) => {
+  if (comment) {
+    approveReasonForm.reason = comment
+  }
+}
+
+defineExpose({ loadTodoTask, fillAiComment })
 </script>
 
 <style lang="scss" scoped>

@@ -43,6 +43,9 @@
       <el-tab-pane :label="t('crm.ui.business.detail.list.caoZuoRiZhi')">
         <OperateLogV2 :log-list="logList" />
       </el-tab-pane>
+      <el-tab-pane :label="t('crm.contract.ai.tabLabel')">
+        <ContractAiReview :contract-id="contract.id" />
+      </el-tab-pane>
     </el-tabs>
   </el-col>
 
@@ -57,6 +60,7 @@ import * as ContractApi from '@/api/crm/contract'
 import ContractDetailsInfo from './ContractDetailsInfo.vue'
 import ContractDetailsHeader from './ContractDetailsHeader.vue'
 import ContractProductList from './ContractProductList.vue'
+import ContractAiReview from './ContractAiReview.vue'
 import { BizTypeEnum } from '@/api/crm/permission'
 import { getOperateLogPage } from '@/api/crm/operateLog'
 import ContractForm from '@/views/crm/contract/ContractForm.vue'

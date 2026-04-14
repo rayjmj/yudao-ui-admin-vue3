@@ -6,6 +6,7 @@ import { UserInfo } from '@/layout/components/UserInfo'
 import { Screenfull } from '@/layout/components/Screenfull'
 import { Breadcrumb } from '@/layout/components/Breadcrumb'
 import { LocaleDropdown } from '@/layout/components/LocaleDropdown'
+import RouterSearch from '@/components/RouterSearch/index.vue'
 import TenantVisit from '@/layout/components/TenantVisit/index.vue'
 import { useAppStore } from '@/store/modules/app'
 import { useDesign } from '@/hooks/web/useDesign'
@@ -31,6 +32,9 @@ const layout = computed(() => appStore.getLayout)
 
 // 多语言图标
 const locale = computed(() => appStore.getLocale)
+
+// 搜索图标
+const search = computed(() => appStore.getSearch)
 
 // 消息图标
 const message = computed(() => appStore.getMessage)
@@ -67,6 +71,9 @@ export default defineComponent({
             </div>
           ) : undefined}
           <div class="tool-header__actions">
+            {search.value ? (
+              <RouterSearch isModal={false} color="var(--top-header-text-color)"></RouterSearch>
+            ) : undefined}
             {screenfull.value ? (
               <Screenfull color="var(--top-header-text-color)"></Screenfull>
             ) : undefined}

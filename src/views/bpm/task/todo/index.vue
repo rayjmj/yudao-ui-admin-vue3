@@ -134,7 +134,7 @@
         prop="createTime"
         min-width="160"
       />
-      <el-table-column align="center" :label="t('common.operate')" fixed="right" width="80">
+      <el-table-column align="center" :label="t('common.operate')" fixed="right" width="110">
         <template #default="scope">
           <el-button link type="primary" @click="handleAudit(scope.row)">{{ t('bpm.task.todo.audit') }}</el-button>
         </template>

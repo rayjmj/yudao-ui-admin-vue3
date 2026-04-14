@@ -1,5 +1,13 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="820px">
+    <!-- OCR 批量收据识别 -->
+    <OcrUpload
+      accept=".jpg,.jpeg,.png,.pdf"
+      :multiple="true"
+      :parse-api="ExpenseOcrApi.parseBatchFiles"
+      :tip="t('ocr.receiptTip')"
+      @batch-parsed="handleBatchOcrResult"
+    />
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="120px" v-loading="formLoading">
       <el-form-item :label="t('systemOa.expense.expenseType')" prop="expenseType">
         <el-select v-model="formData.expenseType" :placeholder="t('systemOa.common.pleaseSelect')" class="!w-full">
@@ -63,6 +71,8 @@ import {
   BpmOaExpenseVO,
   BpmOaExpenseItemVO
 } from '@/api/system/oa/expense'
+import { ExpenseOcrApi, ReceiptOcrResultVO } from '@/api/system/oa/expenseOcr'
+import OcrUpload from '@/components/OcrUpload/index.vue'
 
 defineOptions({ name: 'ExpenseReimbursementForm' })
 const { t } = useI18n()
@@ -114,6 +124,28 @@ const removeItem = (index: number) => {
   if (items.length <= 1) return
   items.splice(index, 1)
   formData.value.items = items
+}
+
+/** 批量 OCR 识别结果 → 自动添加为费用明细行 */
+const handleBatchOcrResult = (results: ReceiptOcrResultVO[]) => {
+  if (!results || results.length === 0) return
+  // Remove the initial empty row if it's the only one and hasn't been filled
+  const items = formData.value.items || []
+  if (items.length === 1 && !items[0].category && (!items[0].amount || items[0].amount === 0)) {
+    formData.value.items = []
+  }
+  // Append OCR results as new item rows
+  results.forEach((item) => {
+    formData.value.items!.push({
+      expenseDate: item.expenseDate || undefined,
+      category: item.category || '',
+      amount: item.amount || 0,
+      invoiceNo: item.invoiceNo || '',
+      invoiceType: item.invoiceType,
+      taxAmount: item.taxAmount,
+      remark: item.remark || ''
+    })
+  })
 }
 
 const open = async (type: string, id?: number) => {

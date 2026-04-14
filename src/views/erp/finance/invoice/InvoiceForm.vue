@@ -1,5 +1,13 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="700px">
+    <!-- OCR 票据识别 -->
+    <OcrUpload
+      v-if="formType !== 'detail'"
+      accept=".jpg,.jpeg,.png,.pdf"
+      :parse-api="InvoiceOcrApi.parseFile"
+      :tip="t('ocr.invoiceTip')"
+      @parsed="handleOcrResult"
+    />
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading"
              :disabled="formType === 'detail'">
       <el-form-item :label="t('erp.invoice.invoiceType')" prop="invoiceType">
@@ -60,6 +68,8 @@
 
 <script setup lang="ts">
 import { InvoiceApi, InvoiceVO } from '@/api/erp/finance/invoice'
+import { InvoiceOcrApi, InvoiceOcrResultVO } from '@/api/erp/finance/invoice/ocr'
+import OcrUpload from '@/components/OcrUpload/index.vue'
 
 defineOptions({ name: 'InvoiceForm' })
 
@@ -105,6 +115,19 @@ const submitForm = async () => {
     dialogVisible.value = false
     emit('success')
   } finally { formLoading.value = false }
+}
+
+/** OCR 识别结果回填表单（复用简历解析的回填逻辑） */
+const handleOcrResult = (result: InvoiceOcrResultVO) => {
+  if (!result) return
+  // Iterate result keys and backfill into form, skip meta fields
+  Object.keys(result).forEach((key) => {
+    if (result[key as keyof InvoiceOcrResultVO] != null && key !== 'confidence' && key !== 'rawItems') {
+      ;(formData.value as any)[key] = result[key as keyof InvoiceOcrResultVO]
+    }
+  })
+  // Recalculate total after OCR backfill
+  calcTotal()
 }
 
 const resetForm = () => { formData.value = {} }

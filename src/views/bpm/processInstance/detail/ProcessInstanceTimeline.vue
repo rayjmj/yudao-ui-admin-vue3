@@ -1,6 +1,6 @@
 <!-- 审批详情的右侧：审批流 -->
 <template>
-  <el-timeline class="pt-20px">
+  <el-timeline class="timeline-wrap">
     <!-- 遍历每个审批节点 -->
     <el-timeline-item
       v-for="(activity, index) in activityNodes"
@@ -10,36 +10,35 @@
       :color="getApprovalNodeColor(activity.status)"
     >
       <template #dot>
-        <div
-          class="position-absolute left--10px top--6px rounded-full border border-solid border-#dedede w-30px h-30px flex justify-center items-center bg-#3f73f7 p-5px"
-        >
-          <img class="w-full h-full" :src="getApprovalNodeImg(activity.nodeType)" alt="" />
+        <div class="timeline-dot" :style="{ backgroundColor: getNodeDotColor(activity) }">
+          <img class="timeline-dot-img" :src="getApprovalNodeImg(activity.nodeType)" alt="" />
           <div
             v-if="props.showStatusIcon"
-            class="position-absolute top-17px left-17px rounded-full flex items-center p-1px border-2 border-white border-solid"
+            class="timeline-dot-status"
             :style="{ backgroundColor: getApprovalNodeColor(activity.status) }"
           >
-            <el-icon :size="11" color="#fff">
+            <el-icon :size="10" color="#fff">
               <component :is="getApprovalNodeIcon(activity.status, activity.nodeType)" />
             </el-icon>
           </div>
         </div>
       </template>
-      <div class="flex flex-col items-start gap2" :id="`activity-task-${activity.id}-${index}`">
-        <!-- 第一行：节点名称、时间 -->
-        <div class="flex w-full">
-          <div class="font-bold">
-            {{ activity.name }} <span v-if="activity.status === TaskStatusEnum.SKIP">【跳过】</span>
-          </div>
-          <!-- 信息：时间 -->
-          <div
-            v-if="activity.status !== TaskStatusEnum.NOT_START"
-            class="text-#a5a5a5 text-13px mt-1 ml-auto"
-          >
-            {{ getApprovalNodeTime(activity) }}
-          </div>
+      <div class="timeline-node-content" :id="`activity-task-${activity.id}-${index}`">
+        <!-- 第一行：节点名称 -->
+        <div class="timeline-node-header">
+          <span class="timeline-node-name">
+            {{ activity.name }}
+            <span v-if="activity.status === TaskStatusEnum.SKIP" class="timeline-skip-tag">跳过</span>
+          </span>
         </div>
-        <div v-if="activity.nodeType === NodeType.CHILD_PROCESS_NODE">
+        <!-- 第二行：时间 -->
+        <div
+          v-if="activity.status !== TaskStatusEnum.NOT_START"
+          class="timeline-node-time"
+        >
+          {{ getApprovalNodeTime(activity) }}
+        </div>
+        <div v-if="activity.nodeType === NodeType.CHILD_PROCESS_NODE" class="mt-4px">
           <el-button
             type="primary"
             plain
@@ -52,7 +51,7 @@
         </div>
         <!-- 需要自定义选择审批人 -->
         <div
-          class="flex flex-wrap gap2 items-center"
+          class="timeline-users-wrap"
           v-if="
             isEmpty(activity.tasks) &&
             ((CandidateStrategy.START_USER_SELECT === activity.candidateStrategy &&
@@ -61,7 +60,6 @@
                 CandidateStrategy.APPROVE_USER_SELECT === activity.candidateStrategy))
           "
         >
-          <!--  && activity.nodeType === NodeType.USER_TASK_NODE -->
           <el-tooltip :content="t('bpm.processDetail.timeline.addUserTooltip')" placement="left">
             <el-button
               class="!px-6px"
@@ -73,57 +71,55 @@
           <div
             v-for="(user, idx1) in customApproveUsers[activity.id]"
             :key="idx1"
-            class="bg-gray-100 h-35px rounded-3xl flex items-center pr-8px dark:color-gray-600 position-relative"
+            class="timeline-user-chip"
           >
-            <el-avatar class="!m-5px" :size="28" v-if="user.avatar" :src="user.avatar" />
-            <el-avatar class="!m-5px" :size="28" v-else>
+            <el-avatar class="!m-4px" :size="24" v-if="user.avatar" :src="user.avatar" />
+            <el-avatar class="!m-4px" :size="24" v-else>
               {{ user.nickname.substring(0, 1) }}
             </el-avatar>
-            {{ user.nickname }}
+            <span class="timeline-user-name">{{ user.nickname }}</span>
           </div>
         </div>
-        <div v-else class="flex items-center flex-wrap mt-1 gap2">
+        <div v-else class="timeline-users-wrap">
           <!-- 情况一：遍历每个审批节点下的【进行中】task 任务 -->
-          <div v-for="(task, idx) in activity.tasks" :key="idx" class="flex flex-col pr-2 gap2">
+          <div v-for="(task, idx) in activity.tasks" :key="idx" class="flex flex-col gap-4px">
             <div
-              class="position-relative flex flex-wrap gap2"
+              class="position-relative flex flex-wrap gap-4px"
               v-if="task.assigneeUser || task.ownerUser"
             >
               <!-- 信息：头像昵称 -->
-              <div
-                class="bg-gray-100 h-35px rounded-3xl flex items-center pr-8px dark:color-gray-600 position-relative"
-              >
+              <div class="timeline-user-chip">
                 <template v-if="task.assigneeUser?.avatar || task.assigneeUser?.nickname">
                   <el-avatar
-                    class="!m-5px"
-                    :size="28"
+                    class="!m-4px"
+                    :size="24"
                     v-if="task.assigneeUser?.avatar"
                     :src="task.assigneeUser?.avatar"
                   />
-                  <el-avatar class="!m-5px" :size="28" v-else>
+                  <el-avatar class="!m-4px" :size="24" v-else>
                     {{ task.assigneeUser?.nickname.substring(0, 1) }}
                   </el-avatar>
-                  {{ task.assigneeUser?.nickname }}
+                  <span class="timeline-user-name">{{ task.assigneeUser?.nickname }}</span>
                 </template>
                 <template v-else-if="task.ownerUser?.avatar || task.ownerUser?.nickname">
                   <el-avatar
-                    class="!m-5px"
-                    :size="28"
+                    class="!m-4px"
+                    :size="24"
                     v-if="task.ownerUser?.avatar"
                     :src="task.ownerUser?.avatar"
                   />
-                  <el-avatar class="!m-5px" :size="28" v-else>
+                  <el-avatar class="!m-4px" :size="24" v-else>
                     {{ task.ownerUser?.nickname.substring(0, 1) }}
                   </el-avatar>
-                  {{ task.ownerUser?.nickname }}
+                  <span class="timeline-user-name">{{ task.ownerUser?.nickname }}</span>
                 </template>
                 <!-- 信息：任务 ICON -->
                 <div
                   v-if="props.showStatusIcon && onlyStatusIconShow.includes(task.status)"
-                  class="position-absolute top-19px left-23px rounded-full flex items-center p-1px border-2 border-white border-solid"
+                  class="timeline-task-status"
                   :style="{ backgroundColor: statusIconMap2[task.status]?.color }"
                 >
-                  <Icon :size="11" :icon="statusIconMap2[task.status]?.icon" color="#FFFFFF" />
+                  <Icon :size="10" :icon="statusIconMap2[task.status]?.icon" color="#FFFFFF" />
                 </div>
               </div>
             </div>
@@ -133,42 +129,42 @@
                   task.reason &&
                   [NodeType.USER_TASK_NODE, NodeType.END_EVENT_NODE].includes(activity.nodeType)
                 "
-                class="text-#a5a5a5 text-13px mt-1 w-full bg-#f8f8fa p2 rounded-md"
+                class="timeline-comment"
               >
                 {{ t('bpm.processDetail.timeline.approvalComment') }}：{{ task.reason }}
               </div>
               <div
                 v-if="task.signPicUrl && activity.nodeType === NodeType.USER_TASK_NODE"
-                class="text-#a5a5a5 text-13px mt-1 w-full bg-#f8f8fa p2 rounded-md"
+                class="timeline-comment"
               >
                 {{ t('bpm.processDetail.timeline.sign') }}：
                 <el-image
-                  class="w-90px h-40px ml-5px"
+                  class="w-80px h-36px ml-4px"
                   :src="task.signPicUrl"
                   :preview-src-list="[task.signPicUrl]"
                 />
               </div>
             </teleport>
           </div>
-          <!-- 情况二：遍历每个审批节点下的【候选的】task 任务。例如说，1）依次审批，2）未来的审批任务等 -->
+          <!-- 情况二：遍历每个审批节点下的【候选的】task 任务 -->
           <div
             v-for="(user, idx1) in activity.candidateUsers"
             :key="idx1"
-            class="bg-gray-100 h-35px rounded-3xl flex items-center pr-8px dark:color-gray-600 position-relative"
+            class="timeline-user-chip"
           >
-            <el-avatar class="!m-5px" :size="28" v-if="user.avatar" :src="user.avatar" />
-            <el-avatar class="!m-5px" :size="28" v-else>
+            <el-avatar class="!m-4px" :size="24" v-if="user.avatar" :src="user.avatar" />
+            <el-avatar class="!m-4px" :size="24" v-else>
               {{ user.nickname.substring(0, 1) }}
             </el-avatar>
-            {{ user.nickname }}
+            <span class="timeline-user-name">{{ user.nickname }}</span>
 
             <!-- 信息：任务 ICON -->
             <div
               v-if="props.showStatusIcon"
-              class="position-absolute top-20px left-24px rounded-full flex items-center p-1px border-2 border-white border-solid"
+              class="timeline-task-status"
               :style="{ backgroundColor: statusIconMap2['-1']?.color }"
             >
-              <Icon :size="11" :icon="statusIconMap2['-1']?.icon" color="#FFFFFF" />
+              <Icon :size="10" :icon="statusIconMap2['-1']?.icon" color="#FFFFFF" />
             </div>
           </div>
         </div>
@@ -305,6 +301,11 @@ const getApprovalNodeColor = (taskStatus: number) => {
   return statusIconMap[taskStatus]?.color
 }
 
+/** 获取节点圆点的背景色（根据节点类型） */
+const getNodeDotColor = (activity: ProcessInstanceApi.ApprovalNodeInfo) => {
+  return nodeTypeSvgMap[activity.nodeType]?.color || '#3f73f7'
+}
+
 const getApprovalNodeTime = (node: ProcessInstanceApi.ApprovalNodeInfo) => {
   if (node.nodeType === NodeType.START_USER_NODE && node.startTime) {
     return `${formatDate(node.startTime)}`
@@ -360,3 +361,150 @@ const batchSetCustomApproveUsers = (data: Record<string, any[]>) => {
 // 暴露方法给父组件
 defineExpose({ setCustomApproveUsers, batchSetCustomApproveUsers })
 </script>
+
+<style lang="scss" scoped>
+.timeline-wrap {
+  padding: 16px 0 0 20px;
+
+  :deep(.el-timeline-item) {
+    padding-bottom: 16px;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  :deep(.el-timeline-item__tail) {
+    left: 3px;
+    border-left: 2px solid #e8e8e8;
+  }
+
+  :deep(.el-timeline-item__wrapper) {
+    padding-left: 28px;
+    top: -4px;
+  }
+
+  :deep(.el-timeline-item__node) {
+    display: none; // 使用自定义 dot
+  }
+}
+
+// 自定义时间线圆点
+.timeline-dot {
+  position: absolute;
+  left: -11px;
+  top: -4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-dot-img {
+  width: 100%;
+  height: 100%;
+}
+
+.timeline-dot-status {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+// 节点内容
+.timeline-node-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.timeline-node-header {
+  display: flex;
+  align-items: center;
+}
+
+.timeline-node-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #303133;
+  line-height: 1.4;
+}
+
+.timeline-skip-tag {
+  font-size: 12px;
+  font-weight: normal;
+  color: #909399;
+  margin-left: 4px;
+}
+
+.timeline-node-time {
+  font-size: 12px;
+  color: #b0b3b8;
+  line-height: 1.4;
+}
+
+// 用户头像列表
+.timeline-users-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.timeline-user-chip {
+  display: flex;
+  align-items: center;
+  background: #f5f7fa;
+  border-radius: 20px;
+  padding-right: 8px;
+  height: 32px;
+  font-size: 13px;
+  color: #606266;
+  position: relative;
+}
+
+.timeline-user-name {
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 任务状态小图标
+.timeline-task-status {
+  position: absolute;
+  bottom: -1px;
+  left: 18px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+// 审批意见
+.timeline-comment {
+  font-size: 12px;
+  color: #909399;
+  margin-top: 6px;
+  padding: 8px 10px;
+  background: #f8f9fb;
+  border-radius: 6px;
+  line-height: 1.5;
+  width: 100%;
+}
+</style>

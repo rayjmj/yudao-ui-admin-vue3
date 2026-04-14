@@ -1,17 +1,18 @@
 <template>
-  <ContentWrap :bodyStyle="{ padding: '10px 20px 0' }">
+  <ContentWrap :bodyStyle="{ padding: '10px 20px 0' }" :style="{ marginBottom: 0 }">
     <div class="processInstance-wrap-main">
       <el-scrollbar>
-        <div class="text-#878c93 h-15px">流程：{{ selectProcessDefinition.name }}</div>
-        <el-divider class="!my-8px" />
+        <div class="create-header">
+          <div class="text-26px font-bold">{{ selectProcessDefinition.name }}</div>
+        </div>
 
         <!-- 中间主要内容 tab 栏 -->
-        <el-tabs v-model="activeTab">
+        <div class="tabs-header-wrap">
+          <el-tabs v-model="activeTab">
           <!-- 表单信息 -->
           <el-tab-pane :label="t('bpm.u.biaoDanTianXie')" name="form">
             <div class="form-scroll-area" v-loading="processInstanceStartLoading">
-              <el-scrollbar>
-                <el-row>
+                <el-row :gutter="16">
                   <el-col :span="17">
                     <form-create
                       :rule="detailForm.rule"
@@ -22,7 +23,7 @@
                     />
                   </el-col>
 
-                  <el-col :span="6" :offset="1">
+                  <el-col :span="7" class="timeline-col">
                     <!-- 流程时间线 -->
                     <ProcessInstanceTimeline
                       ref="timelineRef"
@@ -32,7 +33,6 @@
                     />
                   </el-col>
                 </el-row>
-              </el-scrollbar>
             </div>
           </el-tab-pane>
           <!-- 流程图 -->
@@ -52,13 +52,14 @@
             </div>
           </el-tab-pane>
         </el-tabs>
+        </div>
 
         <!-- 底部操作栏 -->
-        <div class="b-t-solid border-t-1px border-[var(--el-border-color)]">
+        <div class="b-t-solid border-t-1px border-[var(--el-border-color)] mt-8px">
           <!-- 操作栏按钮 -->
           <div
             v-if="activeTab === 'form'"
-            class="h-50px bottom-10 text-14px flex items-center color-#32373c dark:color-#fff font-bold btn-container"
+            class="h-50px text-14px flex items-center color-#32373c dark:color-#fff font-bold btn-container"
           >
             <el-button plain type="success" @click="submitForm">
               <Icon icon="ep:select" />{{ t('bpm.u.faQi') }}
@@ -348,24 +349,63 @@ $process-header-height: 105px;
   max-height: calc(
     100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px
   );
-  overflow: auto;
+  overflow: hidden;
+
+  // 隐藏滚动条，仅 hover 时显示
+  :deep(.el-scrollbar__wrap) {
+    overflow-x: hidden;
+  }
+
+  :deep(.el-scrollbar__bar) {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  &:hover :deep(.el-scrollbar__bar) {
+    opacity: 1;
+  }
 
   .form-scroll-area {
+    display: flex;
+    flex-direction: column;
     height: calc(
       100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px -
-        $process-header-height - 40px
+        $process-header-height - 30px
     );
-    max-height: calc(
-      100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px -
-        $process-header-height - 40px
-    );
-    overflow: auto;
+
+    :deep(.box-card) {
+      height: 100%;
+      flex: 1;
+
+      .el-card__body {
+        height: 100%;
+        padding: 0;
+      }
+    }
   }
+}
+
+.create-header {
+  padding: 6px 0 4px;
+}
+
+.tabs-header-wrap {
+  position: relative;
+}
+
+.timeline-col {
+  border-left: 1px solid #ebeef5;
+  padding-left: 20px !important;
 }
 
 .form-box {
   :deep(.el-card) {
     border: none;
   }
+}
+
+// 消除 ContentWrap ElCard 底部多余间距
+:deep(.el-card.mb-15px) {
+  margin-bottom: 0 !important;
 }
 </style>

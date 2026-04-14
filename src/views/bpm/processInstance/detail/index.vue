@@ -1,24 +1,17 @@
 <template>
-  <ContentWrap :bodyStyle="{ padding: '10px 20px 0' }" class="position-relative">
-    <div class="processInstance-wrap-main">
+  <ContentWrap :bodyStyle="{ padding: '10px 20px 0' }" :style="{ marginBottom: 0 }">
+    <div class="processInstance-wrap-main" :class="{ 'no-todo-task': !todoTask?.id }">
       <el-scrollbar>
+        <div class="position-relative">
         <img
-          class="position-absolute right-20px status-stamp"
+          v-if="auditIconsMap[processInstance.status]"
+          class="status-stamp"
           width="150"
           :src="auditIconsMap[processInstance.status]"
           alt=""
         />
-        <div class="flex justify-end">
-          <Icon icon="ep:printer" class="cursor-pointer" @click="handlePrint" />
-        </div>
-        <el-divider class="!my-8px" />
         <div class="flex items-center gap-5 mb-10px h-40px">
           <div class="text-26px font-bold mb-5px">{{ processInstance.name }}</div>
-          <dict-tag
-            v-if="processInstance.status"
-            :type="DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS"
-            :value="processInstance.status"
-          />
         </div>
 
         <div class="flex items-center gap-5 mb-10px text-13px h-35px">
@@ -38,12 +31,12 @@
           <div class="text-#878c93"> {{ formatDate(processInstance.startTime) }} 提交 </div>
         </div>
 
-        <el-tabs v-model="activeTab">
+        <div class="tabs-header-wrap">
+          <el-tabs v-model="activeTab">
           <!-- 表单信息 -->
           <el-tab-pane :label="t('bpm.processDetail.tabs.detail')" name="form">
             <div class="form-scroll-area">
-              <el-scrollbar>
-                <el-row>
+                <el-row :gutter="16">
                   <el-col :span="17" class="!flex !flex-col formCol">
                     <!-- 表单信息 -->
                     <div
@@ -65,12 +58,11 @@
                       </div>
                     </div>
                   </el-col>
-                  <el-col :span="7">
+                  <el-col :span="7" class="timeline-col">
                     <!-- 审批记录时间线 -->
                     <ProcessInstanceTimeline :activity-nodes="activityNodes" />
                   </el-col>
                 </el-row>
-              </el-scrollbar>
             </div>
           </el-tab-pane>
 
@@ -97,21 +89,32 @@
           <!-- 流转记录 -->
           <el-tab-pane :label="t('bpm.processDetail.tabs.record')" name="record">
             <div class="form-scroll-area">
-              <el-scrollbar>
                 <ProcessInstanceTaskList :loading="processInstanceLoading" :id="id" />
-              </el-scrollbar>
             </div>
           </el-tab-pane>
 
           <!-- 流转评论（未启用） -->
           <el-tab-pane :label="t('bpm.processDetail.tabs.comment')" name="comment" v-if="false">
             <div class="form-scroll-area">
-              <el-scrollbar> 流转评论 </el-scrollbar>
+              流转评论
             </div>
           </el-tab-pane>
         </el-tabs>
+          <div class="print-btn" @click="handlePrint" title="打印">
+            <Icon icon="ep:printer" :size="16" />
+          </div>
+        </div>
 
-        <div class="b-t-solid border-t-1px border-[var(--el-border-color)]">
+        <div class="b-t-solid border-t-1px border-[var(--el-border-color)] mt-8px">
+          <!-- AI 审批辅助面板 -->
+          <BpmAiAssistant
+            v-if="todoTask && todoTask.id"
+            :process-instance-id="id"
+            :task-id="todoTask.id"
+            :form-data="detailForm.value"
+            :process-instance="processInstance"
+            @fill-comment="handleFillComment"
+          />
           <!-- 操作栏按钮 -->
           <ProcessInstanceOperationButton
             ref="operationButtonRef"
@@ -124,6 +127,7 @@
             @success="refresh"
           />
         </div>
+        </div>
       </el-scrollbar>
     </div>
   </ContentWrap>
@@ -133,7 +137,6 @@
 </template>
 <script lang="ts" setup>
 import { formatDate } from '@/utils/formatTime'
-import { DICT_TYPE } from '@/utils/dict'
 import { BpmModelType, BpmModelFormType } from '@/utils/constants'
 import { setConfAndFields2 } from '@/utils/formCreate'
 import { registerComponent } from '@/utils/routerHelper'
@@ -145,6 +148,7 @@ import ProcessInstanceSimpleViewer from './ProcessInstanceSimpleViewer.vue'
 import ProcessInstanceTaskList from './ProcessInstanceTaskList.vue'
 import ProcessInstanceOperationButton from './ProcessInstanceOperationButton.vue'
 import ProcessInstanceTimeline from './ProcessInstanceTimeline.vue'
+import BpmAiAssistant from './BpmAiAssistant.vue'
 import { FieldPermissionType } from '@/components/SimpleProcessDesignerV2/src/consts'
 import { TaskStatusEnum } from '@/api/bpm/task'
 import runningSvg from '@/assets/svgs/bpm/running.svg'
@@ -167,6 +171,7 @@ const processInstance = ref<any>({}) // 流程实例
 const processDefinition = ref<any>({}) // 流程定义
 const processModelView = ref<any>({}) // 流程模型视图
 const operationButtonRef = ref() // 操作按钮组件 ref
+const todoTask = ref<any>(null) // 当前待办任务（用于 AI 审批辅助）
 const auditIconsMap = {
   [TaskStatusEnum.RUNNING]: runningSvg,
   [TaskStatusEnum.APPROVE]: approveSvg,
@@ -254,6 +259,7 @@ const getApprovalDetail = async () => {
     activityNodes.value = data.activityNodes
 
     // 获取待办任务显示操作按钮
+    todoTask.value = data.todoTask || null
     operationButtonRef.value?.loadTodoTask(data.todoTask)
   } finally {
     processInstanceLoading.value = false
@@ -296,6 +302,11 @@ const setFieldPermission = (field: string, permission: string) => {
 const refresh = () => {
   // 重新获取详情
   getDetail()
+}
+
+/** AI 审批辅助：将建议意见填入审批操作按钮的意见输入框 */
+const handleFillComment = (comment: string) => {
+  operationButtonRef.value?.fillAiComment?.(comment)
 }
 
 /** 处理打印 */
@@ -343,20 +354,29 @@ $process-header-height: 194px;
   max-height: calc(
     100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px
   );
-  overflow: auto;
+  overflow: hidden;
+
+  // 隐藏滚动条，仅 hover 时显示
+  :deep(.el-scrollbar__wrap) {
+    overflow-x: hidden;
+  }
+
+  :deep(.el-scrollbar__bar) {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  &:hover :deep(.el-scrollbar__bar) {
+    opacity: 1;
+  }
 
   .form-scroll-area {
     display: flex;
+    flex-direction: column;
     height: calc(
       100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px -
-        $process-header-height - 40px
+        $process-header-height - 60px
     );
-    max-height: calc(
-      100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px -
-        $process-header-height - 40px
-    );
-    overflow: auto;
-    flex-direction: column;
 
     :deep(.box-card) {
       height: 100%;
@@ -368,15 +388,62 @@ $process-header-height: 194px;
       }
     }
   }
+
+  // 已提交/已完成等无待办任务时，底部按钮少，缩小底部空白
+  &.no-todo-task .form-scroll-area {
+    height: calc(
+      100vh - var(--top-tool-height) - var(--tags-view-height) - var(--app-footer-height) - 35px -
+        $process-header-height - 15px
+    );
+  }
 }
 
 .status-stamp {
-  top: 40px;
+  position: absolute;
+  right: 80px;
+  top: 10px;
+  z-index: 10;
+  pointer-events: none;
 }
 
 .form-box {
   :deep(.el-card) {
     border: none;
   }
+}
+
+.timeline-col {
+  border-left: 1px solid #ebeef5;
+  padding-left: 20px !important;
+}
+
+.print-btn {
+  position: absolute;
+  right: 0;
+  top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #909399;
+  z-index: 2;
+  transition: all 0.15s;
+
+  &:hover {
+    background: #f5f7fa;
+    color: #606266;
+  }
+}
+
+.tabs-header-wrap {
+  position: relative;
+}
+
+// 消除 ContentWrap ElCard 底部多余间距
+:deep(.el-card.mb-15px) {
+  margin-bottom: 0 !important;
 }
 </style>

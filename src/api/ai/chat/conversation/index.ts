@@ -7,6 +7,7 @@ export interface ChatConversationVO {
   title: string // 对话标题
   pinned: boolean // 是否置顶
   roleId: number // 角色编号
+  knowledgeIds?: number[] // 关联的知识库编号列表
   modelId: number // 模型编号
   model: string // 模型标志
   temperature: number // 温度参数
