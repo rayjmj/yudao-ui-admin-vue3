@@ -21,14 +21,23 @@
         </el-col>
         <el-col :span="8">
           <el-form-item :label="t('erp.ui.finance.journal.journalEntry.jiZhangRiQi')" prop="postingDate">
-            <el-date-picker v-model="formData.postingDate" type="date" value-format="YYYY-MM-DD"
-              :placeholder="t('erp.ui.finance.journal.journalEntry.xuanZeJiZhangRiQi')" class="!w-full" />
+            <el-date-picker
+              v-model="formData.postingDate"
+              type="date"
+              value-format="YYYY-MM-DD"
+              :placeholder="t('erp.ui.finance.journal.journalEntry.xuanZeJiZhangRiQi')"
+              class="!w-full"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item :label="t('erp.ui.finance.budget.budget.kuaiJiNianDu')" prop="fiscalYearId">
-            <el-select v-model="formData.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.qingXuanZeKuaiJiNianDu')" class="!w-full"
-              @change="onYearChange">
+            <el-select
+              v-model="formData.fiscalYearId"
+              :placeholder="t('erp.ui.finance.budget.budget.qingXuanZeKuaiJiNianDu')"
+              class="!w-full"
+              @change="onYearChange"
+            >
               <el-option v-for="item in yearList" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
@@ -77,8 +86,12 @@
           <el-table-column :label="t('erp.ui.finance.budget.budget.kuaiJiKeMu')" min-width="200">
             <template #default="{ row }">
               <el-select v-model="row.accountId" :placeholder="t('erp.ui.finance.journal.journalEntry.xuanZeKeMu')" filterable class="!w-full">
-                <el-option v-for="item in accountList" :key="item.id"
-                  :label="`${item.accountCode} - ${item.accountName}`" :value="item.id" />
+                <el-option
+                v-for="item in accountList"
+                :key="item.id"
+                :label="`${item.accountCode} - ${item.accountName}`"
+                :value="item.id"
+              />
               </el-select>
             </template>
           </el-table-column>
@@ -91,14 +104,26 @@
           </el-table-column>
           <el-table-column :label="t('erp.ui.finance.glentry.list.jieFangJinE')" min-width="140" align="right">
             <template #default="{ row }">
-              <el-input-number v-model="row.debitAmount" :precision="2" :min="0" :controls="false"
-                @change="onDebitChange(row)" class="!w-full" />
+              <el-input-number
+                v-model="row.debitAmount"
+                :precision="2"
+                :min="0"
+                :controls="false"
+                @change="onDebitChange(row)"
+                class="!w-full"
+              />
             </template>
           </el-table-column>
           <el-table-column :label="t('erp.ui.finance.glentry.list.daiFangJinE')" min-width="140" align="right">
             <template #default="{ row }">
-              <el-input-number v-model="row.creditAmount" :precision="2" :min="0" :controls="false"
-                @change="onCreditChange(row)" class="!w-full" />
+              <el-input-number
+                v-model="row.creditAmount"
+                :precision="2"
+                :min="0"
+                :controls="false"
+                @change="onCreditChange(row)"
+                class="!w-full"
+              />
             </template>
           </el-table-column>
           <el-table-column :label="t('common.operate')" min-width="80" align="center" v-if="!disabled">

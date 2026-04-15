@@ -67,14 +67,33 @@
       </el-table-column>
       <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="250px">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)"
-            v-hasPermi="['erp:bank-transfer:update']" v-if="scope.row.status === 10">{{ t('common.edit') }}</el-button>
-          <el-button link type="success" @click="handleSubmit(scope.row.id)"
-            v-hasPermi="['erp:bank-transfer:submit']" v-if="scope.row.status === 10">{{ t('erp.ui.finance.banktransfer.list.tiJiao') }}</el-button>
-          <el-button link type="warning" @click="handleRefresh(scope.row.id)"
-            v-if="scope.row.status === 20 || scope.row.status === 30">{{ t('erp.ui.finance.banktransfer.list.shuaXinZhuangTai') }}</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)"
-            v-hasPermi="['erp:bank-transfer:delete']" v-if="scope.row.status === 10">{{ t('common.delete') }}</el-button>
+          <el-button
+            link
+            type="primary"
+            @click="openForm('update', scope.row.id)"
+            v-hasPermi="['erp:bank-transfer:update']"
+            v-if="scope.row.status === 10"
+          >{{ t('common.edit') }}</el-button>
+          <el-button
+            link
+            type="success"
+            @click="handleSubmit(scope.row.id)"
+            v-hasPermi="['erp:bank-transfer:submit']"
+            v-if="scope.row.status === 10"
+          >{{ t('erp.ui.finance.banktransfer.list.tiJiao') }}</el-button>
+          <el-button
+            link
+            type="warning"
+            @click="handleRefresh(scope.row.id)"
+            v-if="scope.row.status === 20 || scope.row.status === 30"
+          >{{ t('erp.ui.finance.banktransfer.list.shuaXinZhuangTai') }}</el-button>
+          <el-button
+            link
+            type="danger"
+            @click="handleDelete(scope.row.id)"
+            v-hasPermi="['erp:bank-transfer:delete']"
+            v-if="scope.row.status === 10"
+          >{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>

@@ -18,8 +18,16 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true"
-      row-key="id" :default-expand-all="isExpandAll" v-if="refreshTable" table-layout="auto">
+    <el-table
+      v-loading="loading"
+      :data="list"
+      :stripe="true"
+      :show-overflow-tooltip="true"
+      row-key="id"
+      :default-expand-all="isExpandAll"
+      v-if="refreshTable"
+      table-layout="auto"
+    >
       <el-table-column :label="t('erp.ui.finance.account.account.bianMa')" align="center" prop="code" />
       <el-table-column :label="t('crm.ui.product.category.productCategory.mingCheng')" align="center" prop="name" />
       <el-table-column :label="t('common.status')" align="center" prop="status">

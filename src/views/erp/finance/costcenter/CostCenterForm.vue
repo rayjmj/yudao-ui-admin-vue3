@@ -2,9 +2,15 @@
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-form-item :label="t('erp.ui.finance.costcenter.costCenter.shangJiZhongXin')" prop="parentId">
-        <el-tree-select v-model="formData.parentId" :data="centerTree"
+        <el-tree-select
+          v-model="formData.parentId"
+          :data="centerTree"
           :props="{ label: 'name', value: 'id', children: 'children' }"
-          :placeholder="t('erp.ui.finance.costcenter.costCenter.qingXuanZeShangJiChengBenZhongXin')" clearable check-strictly default-expand-all />
+          :placeholder="t('erp.ui.finance.costcenter.costCenter.qingXuanZeShangJiChengBenZhongXin')"
+          clearable
+          check-strictly
+          default-expand-all
+        />
       </el-form-item>
       <el-form-item :label="t('erp.ui.finance.account.account.bianMa')" prop="code">
         <el-input v-model="formData.code" :placeholder="t('erp.ui.finance.account.account.qingShuRuBianMa')" />

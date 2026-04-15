@@ -31,8 +31,16 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true"
-      row-key="id" :default-expand-all="isExpandAll" v-if="refreshTable" table-layout="auto">
+    <el-table
+      v-loading="loading"
+      :data="list"
+      :stripe="true"
+      :show-overflow-tooltip="true"
+      row-key="id"
+      :default-expand-all="isExpandAll"
+      v-if="refreshTable"
+      table-layout="auto"
+    >
       <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.keMuBianMa')" prop="accountCode" min-width="160" />
       <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.keMuMingCheng')" prop="accountName" min-width="180" />
       <el-table-column :label="t('erp.ui.finance.chartofaccount.chartOfAccount.genLeiXing')" align="center" prop="rootType" min-width="90">
@@ -66,12 +74,24 @@
       <el-table-column :label="t('crm.ui.backlog.components.clueFollowList.beiZhu')" align="center" prop="remark" min-width="120" />
       <el-table-column :label="t('common.operate')" align="center" min-width="200">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('create', undefined, scope.row.id)"
-            v-hasPermi="['erp:chart-of-account:create']">{{ t('erp.ui.finance.chartofaccount.list.tianJiaZiKeMu') }}</el-button>
-          <el-button link type="primary" @click="openForm('update', scope.row.id)"
-            v-hasPermi="['erp:chart-of-account:update']">{{ t('common.edit') }}</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)"
-            v-hasPermi="['erp:chart-of-account:delete']">{{ t('common.delete') }}</el-button>
+          <el-button
+            link
+            type="primary"
+            @click="openForm('create', undefined, scope.row.id)"
+            v-hasPermi="['erp:chart-of-account:create']"
+          >{{ t('erp.ui.finance.chartofaccount.list.tianJiaZiKeMu') }}</el-button>
+          <el-button
+            link
+            type="primary"
+            @click="openForm('update', scope.row.id)"
+            v-hasPermi="['erp:chart-of-account:update']"
+          >{{ t('common.edit') }}</el-button>
+          <el-button
+            link
+            type="danger"
+            @click="handleDelete(scope.row.id)"
+            v-hasPermi="['erp:chart-of-account:delete']"
+          >{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>

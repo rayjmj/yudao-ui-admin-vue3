@@ -12,8 +12,13 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" @click="handleExecuteClosing" v-hasPermi="['erp:finance-report:period-closing']"
-          :loading="closingLoading" :disabled="!queryParams.fiscalYearId || !queryParams.fiscalPeriodId">
+        <el-button
+          type="primary"
+          @click="handleExecuteClosing"
+          v-hasPermi="['erp:finance-report:period-closing']"
+          :loading="closingLoading"
+          :disabled="!queryParams.fiscalYearId || !queryParams.fiscalPeriodId"
+        >
           <Icon icon="ep:finished" class="mr-5px" /> {{ t('erp.ui.finance.closing.list.zhiXingQiMoJieZhuan') }}
         </el-button>
       </el-form-item>
@@ -59,8 +64,13 @@
               :title="t('erp.ui.finance.closing.list.closingResultSuccess')"
               :sub-title="closingResult.message"
               style="padding: 0" />
-            <el-button v-if="closingResult.success && closingResult.entryId" type="primary" link
-              @click="goToJournalEntry(closingResult.entryId)" style="margin-top: 10px">
+            <el-button
+              v-if="closingResult.success && closingResult.entryId"
+              type="primary"
+              link
+              @click="goToJournalEntry(closingResult.entryId)"
+              style="margin-top: 10px"
+            >
               {{ t('erp.ui.finance.closing.list.chaKanShengChengDePingZheng') }}
             </el-button>
           </div>

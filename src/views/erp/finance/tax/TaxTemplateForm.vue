@@ -9,8 +9,15 @@
         </el-col>
         <el-col :span="12">
           <el-form-item :label="t('erp.ui.finance.tax.taxTemplate.shuiL')" prop="taxRate">
-            <el-input-number v-model="formData.taxRate" :min="0" :max="100" :precision="2" :controls="false"
-              class="!w-full" :placeholder="t('erp.ui.finance.tax.taxTemplate.ruV2')" />
+            <el-input-number
+              v-model="formData.taxRate"
+              :min="0"
+              :max="100"
+              :precision="2"
+              :controls="false"
+              class="!w-full"
+              :placeholder="t('erp.ui.finance.tax.taxTemplate.ruV2')"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -32,8 +39,12 @@
         <el-col :span="24">
           <el-form-item :label="t('erp.ui.finance.tax.taxTemplate.shuiJinKeMu')" prop="taxAccountId">
             <el-select v-model="formData.taxAccountId" :placeholder="t('erp.ui.finance.tax.taxTemplate.qingXuanZeShuiJinKeMu')" clearable filterable class="!w-full">
-              <el-option v-for="item in accountList" :key="item.id"
-                :label="`${item.accountCode} - ${item.accountName}`" :value="item.id" />
+              <el-option
+                v-for="item in accountList"
+                :key="item.id"
+                :label="`${item.accountCode} - ${item.accountName}`"
+                :value="item.id"
+              />
             </el-select>
           </el-form-item>
         </el-col>

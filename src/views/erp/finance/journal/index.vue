@@ -15,8 +15,14 @@
         </el-select>
       </el-form-item>
       <el-form-item :label="t('erp.ui.finance.journal.journalEntry.jiZhangRiQi')" prop="postingDate">
-        <el-date-picker v-model="postingDateRange" type="daterange" value-format="YYYY-MM-DD"
-          start-:placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')" end-:placeholder="t('crm.ui.statistics.customer.list.jieShuRiQi')" class="!w-240px" />
+        <el-date-picker
+          v-model="postingDateRange"
+          type="daterange"
+          value-format="YYYY-MM-DD"
+          start-:placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')"
+          end-:placeholder="t('crm.ui.statistics.customer.list.jieShuRiQi')"
+          class="!w-240px"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.ui.finance.budget.budget.kuaiJiNianDu')" prop="fiscalYearId">
         <el-select v-model="queryParams.fiscalYearId" :placeholder="t('erp.ui.finance.budget.budget.qingXuanZeKuaiJiNianDu')" clearable filterable class="!w-240px">
@@ -38,8 +44,13 @@
         <el-button type="success" plain @click="handleExport" :loading="exportLoading" v-hasPermi="['erp:journal-entry:export']">
           <Icon icon="ep:download" class="mr-5px" /> {{ t('crm.ui.product.list.daoChu') }}
         </el-button>
-        <el-button type="danger" plain @click="handleDelete(selectionList.map(item => item.id))"
-          v-hasPermi="['erp:journal-entry:delete']" :disabled="selectionList.length === 0">
+        <el-button
+          type="danger"
+          plain
+          @click="handleDelete(selectionList.map(item => item.id))"
+          v-hasPermi="['erp:journal-entry:delete']"
+          :disabled="selectionList.length === 0"
+        >
           <Icon icon="ep:delete" class="mr-5px" /> {{ t('erp.ui.finance.journal.list.piLiangShanChu') }}
         </el-button>
       </el-form-item>
@@ -47,8 +58,14 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true"
-      @selection-change="handleSelectionChange" table-layout="auto">
+    <el-table
+      v-loading="loading"
+      :data="list"
+      :stripe="true"
+      :show-overflow-tooltip="true"
+      @selection-change="handleSelectionChange"
+      table-layout="auto"
+    >
       <el-table-column width="30" :label="t('crm.ui.sign.signRecord.xuanZe')" type="selection" />
       <el-table-column :label="t('erp.ui.finance.glentry.list.pingZhengHao')" align="center" prop="no" min-width="140" />
       <el-table-column :label="t('erp.ui.finance.bankstatement.list.pingZhengLeiXing')" align="center" prop="voucherType" min-width="100">
@@ -81,20 +98,39 @@
           <el-button link @click="openForm('detail', scope.row.id)" v-hasPermi="['erp:journal-entry:query']">
             {{ t('erp.ui.finance.budget.list.xiangQing') }}
           </el-button>
-          <el-button link type="primary" @click="openForm('update', scope.row.id)"
-            v-hasPermi="['erp:journal-entry:update']" :disabled="scope.row.status === 20">
+          <el-button
+            link
+            type="primary"
+            @click="openForm('update', scope.row.id)"
+            v-hasPermi="['erp:journal-entry:update']"
+            :disabled="scope.row.status === 20"
+          >
             {{ t('common.edit') }}
           </el-button>
-          <el-button link type="primary" @click="handleUpdateStatus(scope.row.id, 20)"
-            v-hasPermi="['erp:journal-entry:update-status']" v-if="scope.row.status === 10">
+          <el-button
+            link
+            type="primary"
+            @click="handleUpdateStatus(scope.row.id, 20)"
+            v-hasPermi="['erp:journal-entry:update-status']"
+            v-if="scope.row.status === 10"
+          >
             {{ t('erp.ui.finance.journal.list.shenHe') }}
           </el-button>
-          <el-button link type="danger" @click="handleUpdateStatus(scope.row.id, 10)"
-            v-hasPermi="['erp:journal-entry:update-status']" v-else>
+          <el-button
+            link
+            type="danger"
+            @click="handleUpdateStatus(scope.row.id, 10)"
+            v-hasPermi="['erp:journal-entry:update-status']"
+            v-else
+          >
             {{ t('erp.ui.finance.journal.list.fanShenHe') }}
           </el-button>
-          <el-button link type="danger" @click="handleDelete([scope.row.id])"
-            v-hasPermi="['erp:journal-entry:delete']">
+          <el-button
+            link
+            type="danger"
+            @click="handleDelete([scope.row.id])"
+            v-hasPermi="['erp:journal-entry:delete']"
+          >
             {{ t('common.delete') }}
           </el-button>
         </template>

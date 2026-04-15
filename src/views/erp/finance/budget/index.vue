@@ -68,14 +68,34 @@
       <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="220px">
         <template #default="scope">
           <el-button link @click="openForm('detail', scope.row.id)" v-hasPermi="['erp:budget:query']">{{ t('erp.ui.finance.budget.list.xiangQing') }}</el-button>
-          <el-button link type="primary" @click="openForm('update', scope.row.id)"
-            v-hasPermi="['erp:budget:update']" v-if="scope.row.status === 10">{{ t('common.edit') }}</el-button>
-          <el-button link type="primary" @click="handleApprove(scope.row.id)"
-            v-hasPermi="['erp:budget:update-status']" v-if="scope.row.status === 10">{{ t('erp.ui.finance.budget.list.shenPi') }}</el-button>
-          <el-button link type="warning" @click="handleReject(scope.row.id)"
-            v-hasPermi="['erp:budget:update-status']" v-if="scope.row.status === 10">{{ t('erp.ui.finance.budget.list.boHui') }}</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)"
-            v-hasPermi="['erp:budget:delete']" v-if="scope.row.status === 10">{{ t('common.delete') }}</el-button>
+          <el-button
+            link
+            type="primary"
+            @click="openForm('update', scope.row.id)"
+            v-hasPermi="['erp:budget:update']"
+            v-if="scope.row.status === 10"
+          >{{ t('common.edit') }}</el-button>
+          <el-button
+            link
+            type="primary"
+            @click="handleApprove(scope.row.id)"
+            v-hasPermi="['erp:budget:update-status']"
+            v-if="scope.row.status === 10"
+          >{{ t('erp.ui.finance.budget.list.shenPi') }}</el-button>
+          <el-button
+            link
+            type="warning"
+            @click="handleReject(scope.row.id)"
+            v-hasPermi="['erp:budget:update-status']"
+            v-if="scope.row.status === 10"
+          >{{ t('erp.ui.finance.budget.list.boHui') }}</el-button>
+          <el-button
+            link
+            type="danger"
+            @click="handleDelete(scope.row.id)"
+            v-hasPermi="['erp:budget:delete']"
+            v-if="scope.row.status === 10"
+          >{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>

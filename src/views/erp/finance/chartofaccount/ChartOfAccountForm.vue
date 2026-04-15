@@ -2,9 +2,16 @@
   <Dialog :title="dialogTitle" v-model="dialogVisible">
     <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading">
       <el-form-item :label="t('erp.ui.finance.chartofaccount.chartOfAccount.shangJiKeMu')" prop="parentId">
-        <el-tree-select v-model="formData.parentId" :data="accountTree"
+        <el-tree-select
+          v-model="formData.parentId"
+          :data="accountTree"
           :props="{ label: 'accountName', value: 'id', children: 'children' }"
-          :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.qingXuanZeShangJiKeMuGenKeMuLiuKong')" clearable check-strictly default-expand-all class="!w-full" />
+          :placeholder="t('erp.ui.finance.chartofaccount.chartOfAccount.qingXuanZeShangJiKeMuGenKeMuLiuKong')"
+          clearable
+          check-strictly
+          default-expand-all
+          class="!w-full"
+        />
       </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">

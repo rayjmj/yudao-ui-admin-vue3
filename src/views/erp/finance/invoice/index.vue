@@ -19,9 +19,15 @@
         </el-select>
       </el-form-item>
       <el-form-item :label="t('erp.invoice.invoiceDate')" prop="invoiceDate">
-        <el-date-picker v-model="queryParams.invoiceDate" value-format="YYYY-MM-DD HH:mm:ss" type="daterange"
-          :start-placeholder="t('erp.invoice.startDate')" :end-placeholder="t('erp.invoice.endDate')"
-          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]" class="!w-240px" />
+        <el-date-picker
+          v-model="queryParams.invoiceDate"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          type="daterange"
+          :start-placeholder="t('erp.invoice.startDate')"
+          :end-placeholder="t('erp.invoice.endDate')"
+          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
+          class="!w-240px"
+        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
@@ -64,14 +70,34 @@
       <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="220">
         <template #default="scope">
           <el-button link @click="openForm('detail', scope.row.id)" v-hasPermi="['erp:invoice:query']">{{ t('erp.invoice.detail') }}</el-button>
-          <el-button link type="primary" @click="openForm('update', scope.row.id)"
-            v-hasPermi="['erp:invoice:update']" v-if="scope.row.status === 10">{{ t('action.edit') }}</el-button>
-          <el-button link type="success" @click="handleVerify(scope.row.id)"
-            v-hasPermi="['erp:invoice:verify']" v-if="scope.row.status === 10">{{ t('erp.invoice.verify') }}</el-button>
-          <el-button link type="danger" @click="handleVoid(scope.row.id)"
-            v-hasPermi="['erp:invoice:void']" v-if="scope.row.status !== 30">{{ t('erp.invoice.void') }}</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)"
-            v-hasPermi="['erp:invoice:delete']" v-if="scope.row.status === 10">{{ t('action.delete') }}</el-button>
+          <el-button
+            link
+            type="primary"
+            @click="openForm('update', scope.row.id)"
+            v-hasPermi="['erp:invoice:update']"
+            v-if="scope.row.status === 10"
+          >{{ t('action.edit') }}</el-button>
+          <el-button
+            link
+            type="success"
+            @click="handleVerify(scope.row.id)"
+            v-hasPermi="['erp:invoice:verify']"
+            v-if="scope.row.status === 10"
+          >{{ t('erp.invoice.verify') }}</el-button>
+          <el-button
+            link
+            type="danger"
+            @click="handleVoid(scope.row.id)"
+            v-hasPermi="['erp:invoice:void']"
+            v-if="scope.row.status !== 30"
+          >{{ t('erp.invoice.void') }}</el-button>
+          <el-button
+            link
+            type="danger"
+            @click="handleDelete(scope.row.id)"
+            v-hasPermi="['erp:invoice:delete']"
+            v-if="scope.row.status === 10"
+          >{{ t('action.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>

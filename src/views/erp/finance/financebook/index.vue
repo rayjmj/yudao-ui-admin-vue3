@@ -33,10 +33,18 @@
       <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180" />
       <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="150">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)"
-            v-hasPermi="['erp:finance-book:update']">{{ t('common.edit') }}</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)"
-            v-hasPermi="['erp:finance-book:delete']">{{ t('common.delete') }}</el-button>
+          <el-button
+            link
+            type="primary"
+            @click="openForm('update', scope.row.id)"
+            v-hasPermi="['erp:finance-book:update']"
+          >{{ t('common.edit') }}</el-button>
+          <el-button
+            link
+            type="danger"
+            @click="handleDelete(scope.row.id)"
+            v-hasPermi="['erp:finance-book:delete']"
+          >{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>

@@ -14,17 +14,31 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-alert :title="t('erp.ui.finance.opening.list.qiChuYuEYongYuXiTongShangXianShiDaoRuLiShiKeMuYuEDaoRuHouJiangShengChengKaiZhang')"
-      type="info" :closable="false" show-icon style="margin-bottom: 16px" />
+    <el-alert
+      :title="t('erp.ui.finance.opening.list.qiChuYuEYongYuXiTongShangXianShiDaoRuLiShiKeMuYuEDaoRuHouJiangShengChengKaiZhang')"
+      type="info"
+      :closable="false"
+      show-icon
+      style="margin-bottom: 16px"
+    />
 
     <el-table :data="formItems" :stripe="true" show-summary :summary-method="getSummary" table-layout="auto">
       <el-table-column :label="t('crm.ui.business.components.businessProduct.xuHao')" type="index" min-width="60" align="center" />
       <el-table-column :label="t('erp.ui.finance.budget.budget.kuaiJiKeMu')" min-width="250">
         <template #default="scope">
-          <el-select v-model="scope.row.accountId" :placeholder="t('erp.ui.finance.glentry.list.qingXuanZeKeMu')" filterable class="!w-full"
-            @change="(val: any) => onAccountChange(scope.$index, val)">
-            <el-option v-for="item in accountList" :key="item.id"
-              :label="`${item.accountCode} - ${item.accountName}`" :value="item.id" />
+          <el-select
+            v-model="scope.row.accountId"
+            :placeholder="t('erp.ui.finance.glentry.list.qingXuanZeKeMu')"
+            filterable
+            class="!w-full"
+            @change="(val: any) => onAccountChange(scope.$index, val)"
+          >
+            <el-option
+              v-for="item in accountList"
+              :key="item.id"
+              :label="`${item.accountCode} - ${item.accountName}`"
+              :value="item.id"
+            />
           </el-select>
         </template>
       </el-table-column>
@@ -41,14 +55,26 @@
       </el-table-column>
       <el-table-column :label="t('erp.ui.finance.glentry.list.jieFangJinE')" align="right" min-width="160">
         <template #default="scope">
-          <el-input-number v-model="scope.row.debitAmount" :min="0" :precision="2" :controls="false"
-            class="!w-full" placeholder="0.00" />
+          <el-input-number
+            v-model="scope.row.debitAmount"
+            :min="0"
+            :precision="2"
+            :controls="false"
+            class="!w-full"
+            placeholder="0.00"
+          />
         </template>
       </el-table-column>
       <el-table-column :label="t('erp.ui.finance.glentry.list.daiFangJinE')" align="right" min-width="160">
         <template #default="scope">
-          <el-input-number v-model="scope.row.creditAmount" :min="0" :precision="2" :controls="false"
-            class="!w-full" placeholder="0.00" />
+          <el-input-number
+            v-model="scope.row.creditAmount"
+            :min="0"
+            :precision="2"
+            :controls="false"
+            class="!w-full"
+            placeholder="0.00"
+          />
         </template>
       </el-table-column>
       <el-table-column :label="t('common.operate')" align="center" min-width="80">
@@ -69,15 +95,24 @@
         <el-statistic :title="t('erp.ui.finance.journal.journalEntry.daiFangHeJi')" :value="totalCredit" :precision="2" />
       </el-col>
       <el-col :span="8">
-        <el-statistic :title="t('erp.ui.finance.journal.journalEntry.chaE')" :value="difference" :precision="2"
-          :value-style="{ color: Math.abs(difference) < 0.01 ? '#67C23A' : '#F56C6C', fontWeight: 'bold' }" />
+        <el-statistic
+          :title="t('erp.ui.finance.journal.journalEntry.chaE')"
+          :value="difference"
+          :precision="2"
+          :value-style="{ color: Math.abs(difference) < 0.01 ? '#67C23A' : '#F56C6C', fontWeight: 'bold' }"
+        />
       </el-col>
     </el-row>
 
     <div style="margin-top: 20px; text-align: center">
-      <el-button type="primary" size="large" @click="handleImport" :loading="importLoading"
+      <el-button
+        type="primary"
+        size="large"
+        @click="handleImport"
+        :loading="importLoading"
         :disabled="formItems.length === 0 || Math.abs(difference) >= 0.01"
-        v-hasPermi="['erp:opening-balance:create']">
+        v-hasPermi="['erp:opening-balance:create']"
+      >
         <Icon icon="ep:upload" class="mr-5px" /> {{ t('erp.ui.finance.opening.list.daoRuQiChuYuE') }}
       </el-button>
     </div>

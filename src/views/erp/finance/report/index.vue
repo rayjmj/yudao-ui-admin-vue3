@@ -7,12 +7,22 @@
         </el-select>
       </el-form-item>
       <el-form-item :label="t('crm.ui.statistics.customer.list.kaiShiRiQi')" prop="startDate" v-if="needStartDate">
-        <el-date-picker v-model="queryParams.startDate" type="date" value-format="YYYY-MM-DD"
-          :placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')" class="!w-180px" />
+        <el-date-picker
+          v-model="queryParams.startDate"
+          type="date"
+          value-format="YYYY-MM-DD"
+          :placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')"
+          class="!w-180px"
+        />
       </el-form-item>
       <el-form-item :label="t('erp.ui.finance.report.list.jieZhiRiQi')" prop="endDate">
-        <el-date-picker v-model="queryParams.endDate" type="date" value-format="YYYY-MM-DD"
-          :placeholder="t('erp.ui.finance.report.list.jieZhiRiQi')" class="!w-180px" />
+        <el-date-picker
+          v-model="queryParams.endDate"
+          type="date"
+          value-format="YYYY-MM-DD"
+          :placeholder="t('erp.ui.finance.report.list.jieZhiRiQi')"
+          class="!w-180px"
+        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery" type="primary"><Icon icon="ep:search" class="mr-5px" /> {{ t('crm.ui.statistics.customer.list.chaXun') }}</el-button>
@@ -90,8 +100,12 @@
           <el-col :span="8"><el-statistic :title="t('erp.ui.finance.report.list.qiMoJieFangHeJi')" :value="trialClosingDebitTotal" :precision="2" /></el-col>
           <el-col :span="8"><el-statistic :title="t('erp.ui.finance.report.list.qiMoDaiFangHeJi')" :value="trialClosingCreditTotal" :precision="2" /></el-col>
           <el-col :span="8">
-            <el-statistic :title="t('erp.ui.finance.report.list.jieDaiChaE')" :value="trialDifference" :precision="2"
-              :value-style="{ color: Math.abs(trialDifference) < 0.01 ? '#67C23A' : '#F56C6C' }" />
+            <el-statistic
+              :title="t('erp.ui.finance.report.list.jieDaiChaE')"
+              :value="trialDifference"
+              :precision="2"
+              :value-style="{ color: Math.abs(trialDifference) < 0.01 ? '#67C23A' : '#F56C6C' }"
+            />
           </el-col>
         </el-row>
       </el-tab-pane>

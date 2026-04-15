@@ -1,7 +1,13 @@
 <template>
   <Dialog :title="dialogTitle" v-model="dialogVisible" width="600px">
-    <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading"
-             :disabled="formType === 'detail'">
+    <el-form
+      ref="formRef"
+      :model="formData"
+      :rules="formRules"
+      label-width="100px"
+      v-loading="formLoading"
+      :disabled="formType === 'detail'"
+    >
       <el-form-item :label="t('erp.invoiceApply.applyType')" prop="applyType">
         <el-select v-model="formData.applyType" :placeholder="t('erp.invoiceApply.applyTypePlaceholder')">
           <el-option :label="t('erp.invoiceApply.typeSalesInvoice')" :value="1" />

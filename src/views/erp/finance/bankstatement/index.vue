@@ -13,8 +13,14 @@
         </el-select>
       </el-form-item>
       <el-form-item :label="t('erp.ui.finance.bankstatement.list.jiaoYiRiQi')" prop="transactionDate">
-        <el-date-picker v-model="transDateRange" type="daterange" value-format="YYYY-MM-DD"
-          start-:placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')" end-:placeholder="t('crm.ui.statistics.customer.list.jieShuRiQi')" class="!w-240px" />
+        <el-date-picker
+          v-model="transDateRange"
+          type="daterange"
+          value-format="YYYY-MM-DD"
+          start-:placeholder="t('crm.ui.statistics.customer.list.kaiShiRiQi')"
+          end-:placeholder="t('crm.ui.statistics.customer.list.jieShuRiQi')"
+          class="!w-240px"
+        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
@@ -81,10 +87,20 @@
       </el-table-column>
       <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="150px">
         <template #default="scope">
-          <el-button link type="primary" @click="handleManualReconcile(scope.row)"
-            v-hasPermi="['erp:bank-statement:reconcile']" v-if="scope.row.reconcileStatus === 0">{{ t('erp.ui.finance.bankstatement.list.shouDongDuiZhang') }}</el-button>
-          <el-button link type="warning" @click="handleCancelReconcile(scope.row.id)"
-            v-hasPermi="['erp:bank-statement:reconcile']" v-if="scope.row.reconcileStatus === 1">{{ t('erp.ui.finance.bankstatement.list.quXiaoDuiZhang') }}</el-button>
+          <el-button
+            link
+            type="primary"
+            @click="handleManualReconcile(scope.row)"
+            v-hasPermi="['erp:bank-statement:reconcile']"
+            v-if="scope.row.reconcileStatus === 0"
+          >{{ t('erp.ui.finance.bankstatement.list.shouDongDuiZhang') }}</el-button>
+          <el-button
+            link
+            type="warning"
+            @click="handleCancelReconcile(scope.row.id)"
+            v-hasPermi="['erp:bank-statement:reconcile']"
+            v-if="scope.row.reconcileStatus === 1"
+          >{{ t('erp.ui.finance.bankstatement.list.quXiaoDuiZhang') }}</el-button>
         </template>
       </el-table-column>
     </el-table>

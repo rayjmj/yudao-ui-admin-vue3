@@ -25,8 +25,14 @@
         />
       </el-form-item>
       <el-form-item :label="t('erp.ui.finance.budget.budget.kuaiJiNianDu')" prop="fiscalYearId">
-        <el-select v-model="queryParams.fiscalYearId" :placeholder="t('common.selectText')" clearable filterable class="!w-200px"
-          @change="onYearChange">
+        <el-select
+          v-model="queryParams.fiscalYearId"
+          :placeholder="t('common.selectText')"
+          clearable
+          filterable
+          class="!w-200px"
+          @change="onYearChange"
+        >
           <el-option v-for="item in yearList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>

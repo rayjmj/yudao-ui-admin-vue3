@@ -8,8 +8,14 @@
       :tip="t('ocr.invoiceTip')"
       @parsed="handleOcrResult"
     />
-    <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" v-loading="formLoading"
-             :disabled="formType === 'detail'">
+    <el-form
+      ref="formRef"
+      :model="formData"
+      :rules="formRules"
+      label-width="100px"
+      v-loading="formLoading"
+      :disabled="formType === 'detail'"
+    >
       <el-form-item :label="t('erp.invoice.invoiceType')" prop="invoiceType">
         <el-select v-model="formData.invoiceType" :placeholder="t('erp.invoice.invoiceTypePlaceholder')">
           <el-option :label="t('erp.invoice.typeSales')" :value="1" />

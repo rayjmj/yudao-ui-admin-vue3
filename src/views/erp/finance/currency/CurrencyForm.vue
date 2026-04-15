@@ -8,12 +8,23 @@
         <el-input v-model="formData.toCurrency" :placeholder="t('erp.ui.finance.currency.currency.cNY')" />
       </el-form-item>
       <el-form-item :label="t('erp.ui.finance.currency.currency.huiL')" prop="exchangeRate">
-        <el-input-number v-model="formData.exchangeRate" :min="0" :precision="6" :controls="false" class="!w-full"
-          :placeholder="t('erp.ui.finance.currency.currency.qingShuRuHuiL')" />
+        <el-input-number
+          v-model="formData.exchangeRate"
+          :min="0"
+          :precision="6"
+          :controls="false"
+          class="!w-full"
+          :placeholder="t('erp.ui.finance.currency.currency.qingShuRuHuiL')"
+        />
       </el-form-item>
       <el-form-item :label="t('crm.ui.dealer.pricePolicy.pricePolicy.shengXiaoRiQi')" prop="effectiveDate">
-        <el-date-picker v-model="formData.effectiveDate" type="date" value-format="YYYY-MM-DD"
-          :placeholder="t('erp.ui.finance.currency.currency.qingXuanZeShengXiaoRiQi')" class="!w-full" />
+        <el-date-picker
+          v-model="formData.effectiveDate"
+          type="date"
+          value-format="YYYY-MM-DD"
+          :placeholder="t('erp.ui.finance.currency.currency.qingXuanZeShengXiaoRiQi')"
+          class="!w-full"
+        />
       </el-form-item>
     </el-form>
     <template #footer>

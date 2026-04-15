@@ -21,8 +21,15 @@
   </ContentWrap>
 
   <ContentWrap>
-    <el-table v-loading="loading" :data="list" :stripe="true" @row-click="handleRowClick"
-      highlight-current-row style="cursor: pointer" table-layout="auto">
+    <el-table
+      v-loading="loading"
+      :data="list"
+      :stripe="true"
+      @row-click="handleRowClick"
+      highlight-current-row
+      style="cursor: pointer"
+      table-layout="auto"
+    >
       <el-table-column :label="t('erp.ui.finance.dimension.dimension.weiDuMingCheng')" prop="name" min-width="160" />
       <el-table-column :label="t('erp.ui.finance.dimension.dimension.weiDuBianMa')" prop="code" min-width="140" />
       <el-table-column :label="t('common.status')" align="center" prop="status" min-width="80">
@@ -34,10 +41,18 @@
       <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180" />
       <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="150">
         <template #default="scope">
-          <el-button link type="primary" @click.stop="openForm('update', scope.row.id)"
-            v-hasPermi="['erp:accounting-dimension:update']">{{ t('common.edit') }}</el-button>
-          <el-button link type="danger" @click.stop="handleDelete(scope.row.id)"
-            v-hasPermi="['erp:accounting-dimension:delete']">{{ t('common.delete') }}</el-button>
+          <el-button
+            link
+            type="primary"
+            @click.stop="openForm('update', scope.row.id)"
+            v-hasPermi="['erp:accounting-dimension:update']"
+          >{{ t('common.edit') }}</el-button>
+          <el-button
+            link
+            type="danger"
+            @click.stop="handleDelete(scope.row.id)"
+            v-hasPermi="['erp:accounting-dimension:delete']"
+          >{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -49,8 +64,13 @@
     <template #header>
       <div class="flex items-center justify-between w-full">
         <span>{{ currentDimension.name }} - 维度值</span>
-        <el-button type="primary" plain size="small" @click="openValueForm('create')"
-          v-hasPermi="['erp:accounting-dimension:create']">
+        <el-button
+          type="primary"
+          plain
+          size="small"
+          @click="openValueForm('create')"
+          v-hasPermi="['erp:accounting-dimension:create']"
+        >
           <Icon icon="ep:plus" class="mr-5px" /> {{ t('erp.ui.finance.dimension.list.xinZengZhi') }}
         </el-button>
       </div>
@@ -67,10 +87,18 @@
       <el-table-column :label="t('common.createTime')" align="center" prop="createTime" :formatter="dateFormatter" min-width="180" />
       <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="150">
         <template #default="scope">
-          <el-button link type="primary" @click="openValueForm('update', scope.row)"
-            v-hasPermi="['erp:accounting-dimension:update']">{{ t('common.edit') }}</el-button>
-          <el-button link type="danger" @click="handleDeleteValue(scope.row.id)"
-            v-hasPermi="['erp:accounting-dimension:delete']">{{ t('common.delete') }}</el-button>
+          <el-button
+            link
+            type="primary"
+            @click="openValueForm('update', scope.row)"
+            v-hasPermi="['erp:accounting-dimension:update']"
+          >{{ t('common.edit') }}</el-button>
+          <el-button
+            link
+            type="danger"
+            @click="handleDeleteValue(scope.row.id)"
+            v-hasPermi="['erp:accounting-dimension:delete']"
+          >{{ t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>

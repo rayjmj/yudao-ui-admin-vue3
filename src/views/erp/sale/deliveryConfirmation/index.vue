@@ -39,8 +39,13 @@
           <el-button v-hasPermi="['erp:delivery-confirmation:query']" link type="primary" @click="handleDetail(row)">
             {{ t('erp.ui.finance.budget.list.xiangQing') }}
           </el-button>
-          <el-button v-if="row.status === 0" v-hasPermi="['erp:delivery-confirmation:update']"
-                     link type="success" @click="handleConfirm(row)">
+          <el-button
+            v-if="row.status === 0"
+            v-hasPermi="['erp:delivery-confirmation:update']"
+            link
+            type="success"
+            @click="handleConfirm(row)"
+          >
             {{ t('erp.ui.sale.deliveryConfirmation.list.daiQueRen') }}
           </el-button>
           <el-button v-if="row.status === 0" link type="warning" @click="copyLink(row)">

@@ -53,16 +53,40 @@
       <el-table-column :label="t('common.operate')" align="center" fixed="right" min-width="280">
         <template #default="scope">
           <el-button link @click="openForm('detail', scope.row.id)" v-hasPermi="['erp:invoice-apply:query']">{{ t('erp.invoiceApply.detail') }}</el-button>
-          <el-button link type="warning" @click="handleSubmit(scope.row.id)"
-            v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('erp.invoiceApply.submit') }}</el-button>
-          <el-button link type="primary" @click="openForm('update', scope.row.id)"
-            v-hasPermi="['erp:invoice-apply:update']" v-if="scope.row.status === 0 || scope.row.status === 3">{{ t('action.edit') }}</el-button>
-          <el-button link type="success" @click="handleAudit(scope.row.id, true)"
-            v-hasPermi="['erp:invoice-apply:audit']" v-if="scope.row.status === 10">{{ t('erp.invoiceApply.approve') }}</el-button>
-          <el-button link type="warning" @click="handleAudit(scope.row.id, false)"
-            v-hasPermi="['erp:invoice-apply:audit']" v-if="scope.row.status === 10">{{ t('erp.invoiceApply.reject') }}</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)"
-            v-hasPermi="['erp:invoice-apply:delete']" v-if="scope.row.status === 0">{{ t('action.delete') }}</el-button>
+          <el-button
+            link
+            type="warning"
+            @click="handleSubmit(scope.row.id)"
+            v-if="scope.row.status === 0 || scope.row.status === 3"
+          >{{ t('erp.invoiceApply.submit') }}</el-button>
+          <el-button
+            link
+            type="primary"
+            @click="openForm('update', scope.row.id)"
+            v-hasPermi="['erp:invoice-apply:update']"
+            v-if="scope.row.status === 0 || scope.row.status === 3"
+          >{{ t('action.edit') }}</el-button>
+          <el-button
+            link
+            type="success"
+            @click="handleAudit(scope.row.id, true)"
+            v-hasPermi="['erp:invoice-apply:audit']"
+            v-if="scope.row.status === 10"
+          >{{ t('erp.invoiceApply.approve') }}</el-button>
+          <el-button
+            link
+            type="warning"
+            @click="handleAudit(scope.row.id, false)"
+            v-hasPermi="['erp:invoice-apply:audit']"
+            v-if="scope.row.status === 10"
+          >{{ t('erp.invoiceApply.reject') }}</el-button>
+          <el-button
+            link
+            type="danger"
+            @click="handleDelete(scope.row.id)"
+            v-hasPermi="['erp:invoice-apply:delete']"
+            v-if="scope.row.status === 0"
+          >{{ t('action.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
