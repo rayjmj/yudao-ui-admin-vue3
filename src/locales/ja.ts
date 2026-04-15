@@ -1179,6 +1179,8 @@ const messages = {
       aiWrite: 'AIライティング',
       aiMusic: 'AIミュージック',
       aiKnowledgeBase: 'AIナレッジベース',
+      aiKnowledgeManage: 'AIナレッジベース管理',
+      aiKnowledgeQa: 'AIナレッジQ&A',
       aiWorkflow: 'AIワークフロー',
       aiMindMap: 'AIマインドマップ',
       aiConsole: 'コンソール',
@@ -7272,6 +7274,29 @@ const messages = {
           delete: '削除'
         }
       }
+    },
+    knowledgeQa: {
+      title: 'AIナレッジQ&A',
+      selectKnowledge: 'ナレッジベースを選択',
+      noKnowledge: '利用可能なナレッジベースがありません',
+      history: '会話履歴',
+      noHistory: '会話履歴がありません',
+      newConversation: '新規会話',
+      inputPlaceholder: 'ナレッジベースに基づいて質問…（Shift+Enterで改行、Enterで送信）',
+      clearConfirm: 'この会話のすべてのメッセージを削除しますか？',
+      deleteConfirm: 'この会話を削除しますか？',
+      emptyNoKnowledge: '左側のナレッジベースを選択してください',
+      emptyNoKnowledgeDesc: '1つ以上のナレッジベースを選択すると、質問を開始できます',
+      emptyReady: 'ナレッジベース準備完了、質問を始めましょう',
+      emptyReadyDesc: '以下の質問を試すか、直接入力してください',
+      promptExample1: '要点をまとめて',
+      promptExample2: '関連内容を検索',
+      goTop: 'トップへ',
+      clearMessages: 'メッセージをクリア',
+      placeholderDisabled: '左側のナレッジベースを選択してください...',
+      placeholderActive: '質問を入力... (Enterで送信、Shift+Enterで改行)',
+      contextToggle: 'コンテキスト',
+      disclaimer: 'AIはナレッジベースの内容に基づいて回答を生成します。参考情報としてご利用ください'
     }
   },
   systemOa: systemOaJa,

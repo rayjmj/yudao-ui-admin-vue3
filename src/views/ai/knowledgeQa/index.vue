@@ -31,10 +31,10 @@
           {{ activeConversation.title }}
         </div>
         <div class="qa-topbar__actions">
-          <button class="qa-icon-btn" @click="handleGoTopMessage" title="回到顶部">
+          <button class="qa-icon-btn" @click="handleGoTopMessage" :title="t('ai.knowledgeQa.goTop')">
             <Icon icon="ep:top" :size="16" />
           </button>
-          <button class="qa-icon-btn" @click="handlerMessageClear" title="清空消息">
+          <button class="qa-icon-btn" @click="handlerMessageClear" :title="t('ai.knowledgeQa.clearMessages')">
             <Icon icon="heroicons-outline:trash" :size="16" />
           </button>
         </div>
@@ -72,7 +72,7 @@
             @keydown="handleSendByKeydown"
             @compositionstart="onCompositionstart"
             @compositionend="onCompositionend"
-            :placeholder="selectedKnowledgeIds.length === 0 ? '请先选择左侧知识库...' : '输入你的问题... (Enter 发送, Shift+Enter 换行)'"
+            :placeholder="selectedKnowledgeIds.length === 0 ? t('ai.knowledgeQa.placeholderDisabled') : t('ai.knowledgeQa.placeholderActive')"
             :disabled="selectedKnowledgeIds.length === 0"
             rows="1"
             @input="autoResize"
@@ -80,7 +80,7 @@
           <div class="qa-input-actions">
             <div class="qa-context-toggle" @click="enableContext = !enableContext">
               <div class="qa-toggle-dot" :class="{ 'qa-toggle-dot--active': enableContext }"></div>
-              <span class="qa-toggle-label">上下文</span>
+              <span class="qa-toggle-label">{{ t('ai.knowledgeQa.contextToggle') }}</span>
             </div>
             <button
               v-if="!conversationInProgress"
@@ -100,7 +100,7 @@
           </div>
         </div>
         <div class="qa-input-hint">
-          AI 基于知识库内容生成回答，结果仅供参考
+          {{ t('ai.knowledgeQa.disclaimer') }}
         </div>
       </div>
     </div>
@@ -194,7 +194,7 @@ const createConversation = async (knowledgeIds: number[]) => {
     await getConversation(id)
     activeMessageList.value = []
   } catch (e) {
-    console.error('创建对话失败', e)
+    console.error('Failed to create conversation', e)
   }
 }
 

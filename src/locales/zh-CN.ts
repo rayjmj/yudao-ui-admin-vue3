@@ -7950,7 +7950,13 @@ const messages = {
       emptyReady: '知识库已就绪，开始提问吧',
       emptyReadyDesc: '试试下面的问题，或直接输入您的问题',
       promptExample1: '帮我总结要点',
-      promptExample2: '查找相关内容'
+      promptExample2: '查找相关内容',
+      goTop: '回到顶部',
+      clearMessages: '清空消息',
+      placeholderDisabled: '请先选择左侧知识库...',
+      placeholderActive: '输入你的问题... (Enter 发送, Shift+Enter 换行)',
+      contextToggle: '上下文',
+      disclaimer: 'AI 基于知识库内容生成回答，结果仅供参考'
     }
   },
   systemOa: systemOaZh,

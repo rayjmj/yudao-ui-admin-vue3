@@ -7946,7 +7946,13 @@ const messages = {
       emptyReady: 'Knowledge base ready, start asking',
       emptyReadyDesc: 'Try the questions below, or type your own question',
       promptExample1: 'Summarize key points',
-      promptExample2: 'Find related content'
+      promptExample2: 'Find related content',
+      goTop: 'Go to top',
+      clearMessages: 'Clear messages',
+      placeholderDisabled: 'Please select a knowledge base first...',
+      placeholderActive: 'Type your question... (Enter to send, Shift+Enter for new line)',
+      contextToggle: 'Context',
+      disclaimer: 'AI generates answers based on knowledge base content, for reference only'
     }
   },
   systemOa: systemOaEn,
