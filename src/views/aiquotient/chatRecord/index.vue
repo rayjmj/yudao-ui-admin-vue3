@@ -49,7 +49,7 @@
       </el-table-column>
       <el-table-column label="数据源ID" align="center" prop="datasourceId" width="90" />
       <el-table-column label="创建时间" align="center" prop="createTime" width="180" :formatter="dateFormatter" />
-      <el-table-column label="操作" align="center" width="200" fixed="right">
+      <el-table-column label="操作" align="center" width="260" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="handleViewDetail(scope.row)" v-hasPermi="['ai:aq-chat-record:query']">
             详情
@@ -257,17 +257,100 @@ const handleViewLogs = async (row: any) => {
 /** 导出数据 */
 const handleExport = async (id: number) => {
   try {
+    const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, BorderStyle } = await import('docx')
+    const fileSaver = await import('file-saver')
+    const saveAs = fileSaver.saveAs || fileSaver.default
     const data = await AqChatApi.exportRecordData(id)
-    // 下载为 JSON 文件
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `chat-record-${id}.json`
-    a.click()
-    URL.revokeObjectURL(url)
+    // 构建 Word 文档
+    const children: any[] = []
+    const question = data?.question || ''
+    const analysis = data?.analysis || ''
+    const predict = data?.predict || ''
+
+    children.push(
+      new Paragraph({
+        children: [new TextRun({ text: 'AiQuotient 数据分析报告', bold: true, size: 36, font: 'Microsoft YaHei' })],
+        heading: HeadingLevel.HEADING_1,
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 300 }
+      }),
+      new Paragraph({
+        border: { bottom: { color: 'cccccc', space: 1, style: BorderStyle.SINGLE, size: 6 } },
+        spacing: { after: 200 }
+      })
+    )
+
+    if (question) {
+      children.push(
+        new Paragraph({
+          children: [new TextRun({ text: '用户问题', bold: true, size: 28, font: 'Microsoft YaHei', color: '6366f1' })],
+          heading: HeadingLevel.HEADING_2,
+          spacing: { before: 200, after: 100 }
+        }),
+        new Paragraph({
+          children: [new TextRun({ text: question, size: 22, font: 'Microsoft YaHei' })],
+          spacing: { after: 200 }
+        })
+      )
+    }
+
+    if (analysis) {
+      children.push(
+        new Paragraph({
+          children: [new TextRun({ text: '数据分析', bold: true, size: 28, font: 'Microsoft YaHei', color: '6366f1' })],
+          heading: HeadingLevel.HEADING_2,
+          spacing: { before: 200, after: 100 }
+        })
+      )
+      analysis.split('\n').filter((line: string) => line.trim()).forEach((p: string) => {
+        children.push(
+          new Paragraph({
+            children: [new TextRun({ text: p.trim(), size: 22, font: 'Microsoft YaHei' })],
+            spacing: { after: 100 }
+          })
+        )
+      })
+    }
+
+    if (predict) {
+      children.push(
+        new Paragraph({
+          children: [new TextRun({ text: '趋势预测', bold: true, size: 28, font: 'Microsoft YaHei', color: '6366f1' })],
+          heading: HeadingLevel.HEADING_2,
+          spacing: { before: 200, after: 100 }
+        })
+      )
+      const predictText = typeof predict === 'object' ? predict.text : predict
+      ;(predictText || '').split('\n').filter((line: string) => line.trim()).forEach((p: string) => {
+        children.push(
+          new Paragraph({
+            children: [new TextRun({ text: p.trim(), size: 22, font: 'Microsoft YaHei' })],
+            spacing: { after: 100 }
+          })
+        )
+      })
+    }
+
+    children.push(
+      new Paragraph({
+        border: { top: { color: 'cccccc', space: 1, style: BorderStyle.SINGLE, size: 6 } },
+        spacing: { before: 300, after: 100 }
+      }),
+      new Paragraph({
+        children: [new TextRun({ text: `导出时间：${new Date().toLocaleString('zh-CN')}`, size: 18, font: 'Microsoft YaHei', color: '999999', italics: true })],
+        alignment: AlignmentType.RIGHT
+      })
+    )
+
+    const doc = new Document({ sections: [{ children }] })
+    const blob = await Packer.toBlob(doc)
+    const title = question.length > 20 ? question.substring(0, 20) : question
+    saveAs(blob, `${title || 'AiQuotient分析报告'}-${id}.docx`)
     message.success('导出成功')
-  } catch {}
+  } catch (e) {
+    console.error('Export to Word failed:', e)
+    message.error('导出失败')
+  }
 }
 
 /** 删除记录 */

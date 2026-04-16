@@ -18,6 +18,26 @@ export interface AqDatasourceVO {
   createTime?: Date
 }
 
+export interface AqTableVO {
+  id: number
+  datasourceId: number
+  tableName: string
+  tableComment?: string
+  customComment?: string
+  checked: boolean
+}
+
+export interface AqFieldVO {
+  id: number
+  tableId: number
+  datasourceId: number
+  fieldName: string
+  fieldType: string
+  fieldComment?: string
+  customComment?: string
+  checked: boolean
+}
+
 export const AqDatasourceApi = {
   getDatasourcePage: async (params: any) =>
     await request.get({ url: '/aiquotient/datasource/page', params }),
@@ -34,5 +54,17 @@ export const AqDatasourceApi = {
   testConnection: async (id: number) =>
     await request.post({ url: `/aiquotient/datasource/test-connection?id=${id}` }),
   syncSchema: async (id: number) =>
-    await request.post({ url: `/aiquotient/datasource/sync-schema?id=${id}` })
+    await request.post({ url: `/aiquotient/datasource/sync-schema?id=${id}` }),
+
+  // ===== 表结构管理 =====
+  getTableList: async (datasourceId: number): Promise<AqTableVO[]> =>
+    await request.get({ url: `/aiquotient/datasource/tables?datasourceId=${datasourceId}` }),
+  getFieldList: async (tableId: number): Promise<AqFieldVO[]> =>
+    await request.get({ url: `/aiquotient/datasource/fields?tableId=${tableId}` }),
+  updateTableChecked: async (data: { datasourceId: number; tables: { id: number; checked: boolean }[] }) =>
+    await request.put({ url: '/aiquotient/datasource/table/update-checked', data }),
+  updateFieldChecked: async (id: number, checked: boolean) =>
+    await request.put({ url: `/aiquotient/datasource/field/update-checked?id=${id}&checked=${checked}` }),
+  updateComment: async (data: { id: number; type: 'table' | 'field'; customComment: string }) =>
+    await request.put({ url: '/aiquotient/datasource/update-comment', data })
 }

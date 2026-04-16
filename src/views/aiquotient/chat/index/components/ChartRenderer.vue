@@ -16,6 +16,7 @@ const props = defineProps<{
 
 const chartRef = ref<HTMLElement>()
 let chartInstance: echarts.ECharts | null = null
+let resizeObserver: ResizeObserver | null = null
 
 /**
  * 从行中取指定字段值，兼容数组行和对象行
@@ -126,6 +127,13 @@ const buildEChartsOption = (meta: any, data: any): any => {
 
 const initChart = () => {
   if (!chartRef.value || !props.config) return
+
+  // 容器尚无真实尺寸（例如路由切换后 DOM 还没布局完成）→ 交给 ResizeObserver 重新触发
+  const { offsetWidth, offsetHeight } = chartRef.value
+  if (offsetWidth === 0 || offsetHeight === 0) {
+    return
+  }
+
   if (chartInstance) {
     chartInstance.dispose()
   }
@@ -141,7 +149,13 @@ const initChart = () => {
         console.warn('Chart metadata received but no sqlData available')
         return
       }
-      const data = JSON.parse(props.sqlData)
+      let data = JSON.parse(props.sqlData)
+      // 兼容历史数据：数据库中 sqlData 存储的是纯行数组 [{...}, ...]
+      // 而非 SSE 实时推送的 {columns: [...], rows: [...]} 格式
+      if (Array.isArray(data)) {
+        const cols = data.length > 0 ? Object.keys(data[0]) : []
+        data = { columns: cols, rows: data }
+      }
       option = buildEChartsOption(config, data)
       if (!option) {
         console.warn('Failed to build ECharts option: no data rows')
@@ -188,13 +202,37 @@ const handleResize = () => {
   chartInstance?.resize()
 }
 
+/**
+ * 启动 ResizeObserver 监听容器尺寸变化
+ * 当容器从 0 尺寸变为有尺寸时自动初始化图表（解决路由切换后图表不显示的问题）
+ */
+const startObserver = () => {
+  if (resizeObserver || !chartRef.value) return
+  resizeObserver = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      const { width, height } = entry.contentRect
+      if (width > 0 && height > 0) {
+        // 容器有尺寸了：如果图表还没初始化，则初始化；如果已有实例，仅 resize
+        if (!chartInstance) {
+          initChart()
+        } else {
+          chartInstance.resize()
+        }
+      }
+    }
+  })
+  resizeObserver.observe(chartRef.value)
+}
+
+// 监听 config / sqlData 变化 —— immediate: true 保证首次渲染时（历史消息 props 已有值）也能触发
 watch(
   () => [props.config, props.sqlData],
   () => {
     nextTick(() => {
       initChart()
     })
-  }
+  },
+  { immediate: true }
 )
 
 watch(
@@ -207,33 +245,54 @@ watch(
 )
 
 onMounted(() => {
-  nextTick(() => {
-    initChart()
-  })
+  startObserver()
   window.addEventListener('resize', handleResize)
 })
 
+/** 导出图表为 base64 PNG 图片 */
+const getChartImage = (): string | null => {
+  if (!chartInstance) return null
+  try {
+    return chartInstance.getDataURL({
+      type: 'png',
+      pixelRatio: 2,
+      backgroundColor: '#fff'
+    })
+  } catch {
+    return null
+  }
+}
+
+defineExpose({ getChartImage })
+
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
+  if (resizeObserver) {
+    resizeObserver.disconnect()
+    resizeObserver = null
+  }
   chartInstance?.dispose()
   chartInstance = null
 })
 </script>
-<style scoped>
+<style lang="scss" scoped>
 .aq-chart-wrapper {
-  border-radius: 10px;
-  overflow: hidden;
-  transition: all 0.3s;
   padding: 8px 4px;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: all 0.3s;
 }
+
 .aq-chart-light {
-  background: linear-gradient(135deg, rgba(248, 250, 252, 0.8), rgba(241, 245, 249, 0.6));
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  background: linear-gradient(135deg, rgb(248 250 252 / 80%), rgb(241 245 249 / 60%));
+  border: 1px solid rgb(0 0 0 / 4%);
 }
+
 .aq-chart-dark {
-  background: rgba(15, 23, 42, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgb(15 23 42 / 40%);
+  border: 1px solid rgb(255 255 255 / 4%);
 }
+
 .aq-chart-canvas {
   width: 100%;
   height: 380px;

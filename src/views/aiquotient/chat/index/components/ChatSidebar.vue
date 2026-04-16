@@ -149,134 +149,129 @@ const handleCommand = (command: string, chat: AqChatVO) => {
   }
 }
 </script>
-<style scoped>
+<style lang="scss" scoped>
 .aq-sidebar {
+  display: flex;
   width: 280px;
   height: 100%;
-  display: flex;
-  flex-direction: column;
+  border-right: 1px solid rgb(0 0 0 / 6%);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  flex-direction: column;
 }
+
 .aq-sidebar-light {
-  background: rgba(255, 255, 255, 0.6);
+  background: rgb(255 255 255 / 60%);
   backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-}
-.aq-sidebar-dark {
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border-color: rgba(255, 255, 255, 0.06);
 }
 
 /* 新建按钮 */
 .aq-sidebar-top {
   padding: 16px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  border-bottom: 1px solid rgb(0 0 0 / 4%);
 }
-.aq-sidebar-dark .aq-sidebar-top {
-  border-color: rgba(255, 255, 255, 0.04);
-}
+
 .aq-new-chat-btn {
+  display: flex;
   width: 100%;
   height: 42px;
-  border-radius: 10px;
-  border: 1.5px dashed rgba(99, 102, 241, 0.35);
-  background: rgba(99, 102, 241, 0.06);
-  color: #6366f1;
   font-size: 14px;
   font-weight: 600;
+  color: #6366f1;
   cursor: pointer;
-  display: flex;
+  background: rgb(99 102 241 / 6%);
+  border: 1.5px dashed rgb(99 102 241 / 35%);
+  border-radius: 10px;
+  transition: all 0.25s;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: all 0.25s;
-}
-.aq-new-chat-btn:hover {
-  background: rgba(99, 102, 241, 0.12);
-  border-color: #6366f1;
-  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.15);
-  transform: translateY(-1px);
-}
-.aq-sidebar-dark .aq-new-chat-btn {
-  border-color: rgba(129, 140, 248, 0.3);
-  background: rgba(129, 140, 248, 0.08);
-  color: #818cf8;
-}
-.aq-sidebar-dark .aq-new-chat-btn:hover {
-  background: rgba(129, 140, 248, 0.15);
-  border-color: #818cf8;
+
+  &:hover {
+    background: rgb(99 102 241 / 12%);
+    border-color: #6366f1;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 12px rgb(99 102 241 / 15%);
+  }
 }
 
 /* 会话列表 */
 .aq-session-list {
-  flex: 1;
-  overflow-y: auto;
   padding: 8px;
-}
-.aq-session-list::-webkit-scrollbar {
-  width: 4px;
-}
-.aq-session-list::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.08);
-  border-radius: 2px;
-}
-.aq-sidebar-dark .aq-session-list::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.06);
+  overflow-y: auto;
+  flex: 1;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgb(0 0 0 / 8%);
+    border-radius: 2px;
+  }
 }
 
 /* 会话项 */
 .aq-session-item {
-  display: flex;
-  align-items: center;
-  padding: 10px 12px;
-  border-radius: 10px;
-  cursor: pointer;
-  margin-bottom: 2px;
-  gap: 10px;
-  transition: all 0.2s;
   position: relative;
+  display: flex;
+  padding: 10px 12px;
+  margin-bottom: 2px;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all 0.2s;
+  align-items: center;
+  gap: 10px;
+
+  &:hover .aq-session-menu {
+    opacity: 1;
+  }
 }
-.aq-session-inactive:hover {
-  background: rgba(0, 0, 0, 0.04);
+
+.aq-session-inactive {
+  &:hover {
+    background: rgb(0 0 0 / 4%);
+  }
 }
-.aq-sidebar-dark .aq-session-inactive:hover {
-  background: rgba(255, 255, 255, 0.04);
-}
+
 .aq-session-active {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.08));
-  box-shadow: 0 1px 4px rgba(99, 102, 241, 0.1);
-}
-.aq-sidebar-dark .aq-session-active {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.1));
+  background: linear-gradient(135deg, rgb(99 102 241 / 10%), rgb(139 92 246 / 8%));
+  box-shadow: 0 1px 4px rgb(99 102 241 / 10%);
+
+  .aq-session-icon {
+    color: #fff;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    box-shadow: 0 2px 6px rgb(99 102 241 / 30%);
+  }
+
+  .aq-session-title {
+    font-weight: 600;
+    color: #4f46e5;
+  }
+
+  .aq-session-menu {
+    opacity: 0;
+  }
+
+  &:hover .aq-session-menu {
+    opacity: 1;
+  }
+
+  .aq-session-menu--open {
+    opacity: 1;
+  }
 }
 
 .aq-session-icon {
+  display: flex;
   width: 32px;
   height: 32px;
+  color: #6366f1;
+  background: rgb(99 102 241 / 8%);
   border-radius: 8px;
-  display: flex;
+  transition: all 0.2s;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: rgba(99, 102, 241, 0.08);
-  color: #6366f1;
-  transition: all 0.2s;
-}
-.aq-session-active .aq-session-icon {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  color: #fff;
-  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.3);
-}
-.aq-sidebar-dark .aq-session-icon {
-  background: rgba(129, 140, 248, 0.1);
-  color: #818cf8;
-}
-.aq-sidebar-dark .aq-session-active .aq-session-icon {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  color: #fff;
 }
 
 .aq-session-info {
@@ -295,58 +290,37 @@ const handleCommand = (command: string, chat: AqChatVO) => {
   font-size: 11px;
   color: #6366f1;
 }
-.aq-sidebar-dark .aq-pin-icon {
-  color: #818cf8;
-}
 
 .aq-session-title {
+  overflow: hidden;
   font-size: 13px;
   font-weight: 500;
-  overflow: hidden;
+  line-height: 1.4;
+  color: #334155;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #334155;
-  line-height: 1.4;
 }
-.aq-session-active .aq-session-title {
-  color: #4f46e5;
-  font-weight: 600;
-}
-.aq-sidebar-dark .aq-session-title {
-  color: #cbd5e1;
-}
-.aq-sidebar-dark .aq-session-active .aq-session-title {
-  color: #a5b4fc;
-}
+
 .aq-session-time {
+  margin-top: 2px;
   font-size: 11px;
   color: #94a3b8;
-  margin-top: 2px;
-}
-.aq-sidebar-dark .aq-session-time {
-  color: #4b5563;
 }
 
 /* 重命名输入框 */
 .aq-rename-input {
-  flex: 1;
-  min-width: 0;
   height: 22px;
+  min-width: 0;
   padding: 0 6px;
   font-size: 13px;
   font-weight: 500;
   color: #334155;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1.5px solid rgba(99, 102, 241, 0.4);
+  background: rgb(255 255 255 / 90%);
+  border: 1.5px solid rgb(99 102 241 / 40%);
   border-radius: 6px;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
-}
-.aq-sidebar-dark .aq-rename-input {
-  color: #e2e8f0;
-  background: rgba(30, 41, 59, 0.9);
-  border-color: rgba(129, 140, 248, 0.4);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+  box-shadow: 0 0 0 3px rgb(99 102 241 / 10%);
+  flex: 1;
 }
 
 /* 更多菜单 */
@@ -354,54 +328,118 @@ const handleCommand = (command: string, chat: AqChatVO) => {
   flex-shrink: 0;
   opacity: 0;
   transition: opacity 0.2s;
-}
-.aq-session-item:hover .aq-session-menu,
-.aq-session-menu--open {
-  opacity: 1;
-}
-.aq-session-active .aq-session-menu {
-  opacity: 0;
-}
-.aq-session-active:hover .aq-session-menu,
-.aq-session-active .aq-session-menu--open {
-  opacity: 1;
+
+  &--open {
+    opacity: 1;
+  }
 }
 
 .aq-menu-trigger {
+  display: flex;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
-  border: none;
-  background: transparent;
   color: #64748b;
   cursor: pointer;
-  display: flex;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  transition: all 0.2s;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
-}
-.aq-menu-trigger:hover {
-  background: rgba(0, 0, 0, 0.06);
-  color: #334155;
-}
-.aq-sidebar-dark .aq-menu-trigger {
-  color: #94a3b8;
-}
-.aq-sidebar-dark .aq-menu-trigger:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
+
+  &:hover {
+    color: #334155;
+    background: rgb(0 0 0 / 6%);
+  }
 }
 
 /* 空状态 */
 .aq-session-empty {
   display: flex;
+  padding: 40px 20px;
+  font-size: 13px;
+  color: #94a3b8;
   flex-direction: column;
   align-items: center;
-  padding: 40px 20px;
-  color: #94a3b8;
-  font-size: 13px;
 }
-.aq-sidebar-dark .aq-session-empty {
-  color: #4b5563;
+
+/* ===== Dark theme overrides ===== */
+.aq-sidebar-dark {
+  background: rgb(15 23 42 / 60%);
+  border-color: rgb(255 255 255 / 6%);
+  backdrop-filter: blur(16px) saturate(180%);
+
+  .aq-sidebar-top {
+    border-color: rgb(255 255 255 / 4%);
+  }
+
+  .aq-new-chat-btn {
+    color: #818cf8;
+    background: rgb(129 140 248 / 8%);
+    border-color: rgb(129 140 248 / 30%);
+
+    &:hover {
+      background: rgb(129 140 248 / 15%);
+      border-color: #818cf8;
+    }
+  }
+
+  .aq-session-list::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 6%);
+  }
+
+  .aq-session-inactive:hover {
+    background: rgb(255 255 255 / 4%);
+  }
+
+  .aq-session-active {
+    background: linear-gradient(135deg, rgb(99 102 241 / 15%), rgb(139 92 246 / 10%));
+
+    .aq-session-icon {
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    }
+
+    .aq-session-title {
+      color: #a5b4fc;
+    }
+  }
+
+  .aq-session-icon {
+    color: #818cf8;
+    background: rgb(129 140 248 / 10%);
+  }
+
+  .aq-pin-icon {
+    color: #818cf8;
+  }
+
+  .aq-session-title {
+    color: #cbd5e1;
+  }
+
+  .aq-session-time {
+    color: #4b5563;
+  }
+
+  .aq-rename-input {
+    color: #e2e8f0;
+    background: rgb(30 41 59 / 90%);
+    border-color: rgb(129 140 248 / 40%);
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 12%);
+  }
+
+  .aq-menu-trigger {
+    color: #94a3b8;
+
+    &:hover {
+      color: #e2e8f0;
+      background: rgb(255 255 255 / 8%);
+    }
+  }
+
+  .aq-session-empty {
+    color: #4b5563;
+  }
 }
 </style>

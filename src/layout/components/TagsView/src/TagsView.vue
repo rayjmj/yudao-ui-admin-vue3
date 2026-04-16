@@ -3,7 +3,7 @@ import { computed, nextTick, onBeforeMount, onMounted, ref, unref, watch } from 
 import type { RouteLocationNormalizedLoaded, RouterLinkProps } from 'vue-router'
 import { useRouter } from 'vue-router'
 import { usePermissionStore } from '@/store/modules/permission'
-import { useTagsViewStore, LOCALE_SWITCH_VISITED_PATHS_KEY } from '@/store/modules/tagsView'
+import { useTagsViewStore, LOCALE_SWITCH_VISITED_PATHS_KEY, VISITED_VIEWS_PATHS_KEY } from '@/store/modules/tagsView'
 import { useAppStore } from '@/store/modules/app'
 import { useI18n, useTranslateMenuTitle } from '@/hooks/web/useI18n'
 import { filterAffixTags } from './helper'
@@ -272,10 +272,30 @@ const restoreTabsAfterLocaleSwitch = () => {
   tagsViewStore.restoreVisitedViewsOrder(fullPaths)
 }
 
+/** 浏览器刷新时，从 sessionStorage 恢复之前打开的标签页 */
+const restoreTabsOnRefresh = () => {
+  // 如果是语言切换触发的刷新，由 restoreTabsAfterLocaleSwitch 处理
+  if (sessionStorage.getItem(LOCALE_SWITCH_VISITED_PATHS_KEY)) return
+  const raw = sessionStorage.getItem(VISITED_VIEWS_PATHS_KEY)
+  if (!raw) return
+  let paths: unknown
+  try {
+    paths = JSON.parse(raw)
+  } catch {
+    return
+  }
+  if (!Array.isArray(paths) || paths.length === 0) return
+  const fullPaths = paths.filter((p): p is string => typeof p === 'string' && p.length > 0)
+  if (fullPaths.length === 0) return
+  tagsViewStore.restoreVisitedViewsOrder(fullPaths)
+}
+
 onBeforeMount(() => {
   initTags()
-  addTags()
+  // 恢复标签必须在 addTags 之前，否则 addTags → _saveVisitedPaths 会覆写 sessionStorage
   restoreTabsAfterLocaleSwitch()
+  restoreTabsOnRefresh()
+  addTags()
 })
 
 watch(

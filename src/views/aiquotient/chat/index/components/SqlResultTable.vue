@@ -69,88 +69,107 @@ const tableData = computed(() => {
   }
 })
 </script>
-<style scoped>
+<style lang="scss" scoped>
 .aq-table-wrapper {
-  border-radius: 10px;
   overflow: hidden;
+  border-radius: 10px;
   transition: all 0.3s;
-}
-.aq-table-light {
-  border: 1px solid rgba(0, 0, 0, 0.05);
-}
-.aq-table-dark {
-  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 /* 表格样式覆盖 */
-.aq-data-table :deep(.el-table__header-wrapper th) {
-  font-weight: 600 !important;
-  font-size: 12px !important;
-  letter-spacing: 0.2px;
-}
-.aq-table-light .aq-data-table :deep(.el-table__header-wrapper th) {
-  background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important;
-  color: #475569 !important;
-}
-.aq-table-dark .aq-data-table :deep(.el-table__header-wrapper th) {
-  background: rgba(30, 41, 59, 0.8) !important;
-  color: #94a3b8 !important;
-}
-.aq-data-table :deep(.el-table__body td) {
-  font-size: 12.5px !important;
-}
-.aq-table-dark .aq-data-table :deep(.el-table),
-.aq-table-dark .aq-data-table :deep(.el-table tr),
-.aq-table-dark .aq-data-table :deep(.el-table td.el-table__cell),
-.aq-table-dark .aq-data-table :deep(.el-table th.el-table__cell) {
-  background: rgba(30, 41, 59, 0.4) !important;
-  color: #cbd5e1 !important;
-  border-color: rgba(255, 255, 255, 0.04) !important;
-}
-.aq-table-dark .aq-data-table :deep(.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell) {
-  background: rgba(30, 41, 59, 0.6) !important;
-}
-.aq-data-table :deep(.el-table__body-wrapper::-webkit-scrollbar) {
-  width: 5px;
-  height: 5px;
-}
-.aq-data-table :deep(.el-table__body-wrapper::-webkit-scrollbar-thumb) {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
-}
-.aq-table-dark .aq-data-table :deep(.el-table__body-wrapper::-webkit-scrollbar-thumb) {
-  background: rgba(255, 255, 255, 0.08);
+.aq-data-table {
+  :deep(.el-table__header-wrapper th) {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.2px;
+  }
+
+  :deep(.el-table__body td) {
+    font-size: 12.5px !important;
+  }
+
+  :deep(.el-table__body-wrapper::-webkit-scrollbar) {
+    width: 5px;
+    height: 5px;
+  }
+
+  :deep(.el-table__body-wrapper::-webkit-scrollbar-thumb) {
+    background: rgb(0 0 0 / 10%);
+    border-radius: 3px;
+  }
 }
 
 /* 底部统计 */
 .aq-table-footer {
-  padding: 8px 14px;
   display: flex;
+  padding: 8px 14px;
   justify-content: flex-end;
 }
-.aq-table-light .aq-table-footer {
-  background: rgba(248, 250, 252, 0.8);
-  border-top: 1px solid rgba(0, 0, 0, 0.04);
-}
-.aq-table-dark .aq-table-footer {
-  background: rgba(30, 41, 59, 0.6);
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
-}
+
 .aq-table-count {
   display: inline-flex;
-  align-items: center;
   font-size: 11.5px;
-  color: #94a3b8;
   font-weight: 500;
+  color: #94a3b8;
+  align-items: center;
 }
 
 /* 错误状态 */
 .aq-table-error {
   display: flex;
+  padding: 24px;
+  font-size: 13px;
+  color: #94a3b8;
   flex-direction: column;
   align-items: center;
-  padding: 24px;
-  color: #94a3b8;
-  font-size: 13px;
+}
+
+/* ===== Light theme ===== */
+.aq-table-light {
+  border: 1px solid rgb(0 0 0 / 5%);
+
+  .aq-data-table :deep(.el-table__header-wrapper th) {
+    color: #475569 !important;
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important;
+  }
+
+  .aq-table-footer {
+    background: rgb(248 250 252 / 80%);
+    border-top: 1px solid rgb(0 0 0 / 4%);
+  }
+}
+
+/* ===== Dark theme ===== */
+.aq-table-dark {
+  border: 1px solid rgb(255 255 255 / 6%);
+
+  .aq-data-table {
+    :deep(.el-table__header-wrapper th) {
+      color: #94a3b8 !important;
+      background: rgb(30 41 59 / 80%) !important;
+    }
+
+    :deep(.el-table),
+    :deep(.el-table tr),
+    :deep(.el-table td.el-table__cell),
+    :deep(.el-table th.el-table__cell) {
+      color: #cbd5e1 !important;
+      background: rgb(30 41 59 / 40%) !important;
+      border-color: rgb(255 255 255 / 4%) !important;
+    }
+
+    :deep(.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell) {
+      background: rgb(30 41 59 / 60%) !important;
+    }
+
+    :deep(.el-table__body-wrapper::-webkit-scrollbar-thumb) {
+      background: rgb(255 255 255 / 8%);
+    }
+  }
+
+  .aq-table-footer {
+    background: rgb(30 41 59 / 60%);
+    border-top: 1px solid rgb(255 255 255 / 4%);
+  }
 }
 </style>

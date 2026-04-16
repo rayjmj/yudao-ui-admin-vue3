@@ -43,7 +43,7 @@
         </template>
       </el-table-column>
       <el-table-column label="主机" align="center" prop="host" />
-      <el-table-column label="端口" align="center" prop="port" width="80" />
+      <el-table-column label="端口" align="center" prop="port" width="100" />
       <el-table-column label="数据库" align="center" prop="databaseName" />
       <el-table-column label="状态" align="center" prop="status" width="80">
         <template #default="scope">
@@ -53,10 +53,13 @@
         </template>
       </el-table-column>
       <el-table-column label="创建时间" align="center" prop="createTime" width="180" :formatter="dateFormatter" />
-      <el-table-column label="操作" align="center" width="280">
+      <el-table-column label="操作" align="center" width="360">
         <template #default="scope">
           <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['ai:aq-datasource:update']">
             编辑
+          </el-button>
+          <el-button link type="primary" @click="handleManageSchema(scope.row)" v-hasPermi="['ai:aq-datasource:update']">
+            表管理
           </el-button>
           <el-button link type="primary" @click="handleSyncSchema(scope.row)" v-hasPermi="['ai:aq-datasource:update']">
             同步结构
@@ -75,11 +78,14 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <DatasourceForm ref="formRef" @success="getList" />
+  <!-- 表结构管理弹窗 -->
+  <SchemaManager ref="schemaManagerRef" />
 </template>
 <script lang="ts" setup>
 import { dateFormatter } from '@/utils/formatTime'
 import { AqDatasourceApi } from '@/api/aiquotient/datasource'
 import DatasourceForm from './DatasourceForm.vue'
+import SchemaManager from './SchemaManager.vue'
 
 defineOptions({ name: 'AqDatasource' })
 
@@ -123,8 +129,13 @@ const resetQuery = () => {
 }
 
 const formRef = ref()
+const schemaManagerRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
+}
+
+const handleManageSchema = (row: any) => {
+  schemaManagerRef.value.open(row.id)
 }
 
 const handleDelete = async (id: number) => {

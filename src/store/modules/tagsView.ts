@@ -11,6 +11,9 @@ import { cloneDeep } from 'lodash-es'
 /** sessionStorage 键：切换语言整页刷新前保存的标签 fullPath 列表，用于恢复 */
 export const LOCALE_SWITCH_VISITED_PATHS_KEY = 'YUDAO_LOCALE_SWITCH_VISITED_PATHS'
 
+/** sessionStorage 键：浏览器刷新时保存的标签 fullPath 列表，用于恢复 */
+export const VISITED_VIEWS_PATHS_KEY = 'YUDAO_VISITED_VIEWS_PATHS'
+
 export interface TagsViewState {
   visitedViews: RouteLocationNormalizedLoaded[]
   cachedViews: Set<string>
@@ -35,10 +38,18 @@ export const useTagsViewStore = defineStore('tagsView', {
     }
   },
   actions: {
+    /** 将当前标签的 fullPath 列表保存到 sessionStorage，刷新时恢复 */
+    _saveVisitedPaths() {
+      const paths = this.visitedViews
+        .filter((v) => !v.meta?.affix) // affix 标签由 initTags 恢复，无需持久化
+        .map((v) => v.fullPath)
+      sessionStorage.setItem(VISITED_VIEWS_PATHS_KEY, JSON.stringify(paths))
+    },
     // 新增缓存和tag
     addView(view: RouteLocationNormalizedLoaded): void {
       this.addVisitedView(view)
       this.addCachedView()
+      this._saveVisitedPaths()
     },
     // 新增tag
     addVisitedView(view: RouteLocationNormalizedLoaded) {
@@ -103,6 +114,7 @@ export const useTagsViewStore = defineStore('tagsView', {
     delView(view: RouteLocationNormalizedLoaded) {
       this.delVisitedView(view)
       this.delCachedView()
+      this._saveVisitedPaths()
     },
     // 删除tag
     delVisitedView(view: RouteLocationNormalizedLoaded) {
@@ -130,6 +142,7 @@ export const useTagsViewStore = defineStore('tagsView', {
     delAllViews() {
       this.delAllVisitedViews()
       this.delCachedView()
+      this._saveVisitedPaths()
     },
     // 删除所有tag
     delAllVisitedViews() {
@@ -144,6 +157,7 @@ export const useTagsViewStore = defineStore('tagsView', {
     delOthersViews(view: RouteLocationNormalizedLoaded) {
       this.delOthersVisitedViews(view)
       this.addCachedView()
+      this._saveVisitedPaths()
     },
     // 删除其他tag
     delOthersVisitedViews(view: RouteLocationNormalizedLoaded) {
@@ -162,6 +176,7 @@ export const useTagsViewStore = defineStore('tagsView', {
           return v?.meta?.affix || v.fullPath === view.fullPath || i > index
         })
         this.addCachedView()
+        this._saveVisitedPaths()
       }
     },
     // 删除右侧
@@ -175,6 +190,7 @@ export const useTagsViewStore = defineStore('tagsView', {
           return v?.meta?.affix || v.fullPath === view.fullPath || i < index
         })
         this.addCachedView()
+        this._saveVisitedPaths()
       }
     },
     updateVisitedView(view: RouteLocationNormalizedLoaded) {
@@ -217,6 +233,7 @@ export const useTagsViewStore = defineStore('tagsView', {
         this.visitedViews = prev
       }
       this.addCachedView()
+      this._saveVisitedPaths()
       const cur = router.currentRoute.value
       const match = this.visitedViews.find((v) => v.fullPath === cur.fullPath)
       if (match) {

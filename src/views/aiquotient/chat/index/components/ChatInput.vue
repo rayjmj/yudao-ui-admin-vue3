@@ -28,7 +28,7 @@
         </button>
       </div>
     </div>
-    <div class="aq-disclaimer">AI 基于 NL2SQL 技术生成查询并执行，结果仅供参考</div>
+    <div class="aq-disclaimer">AI 生成的内容可能存在误差，结果仅供参考</div>
   </div>
 </template>
 <script lang="ts" setup>
@@ -62,62 +62,86 @@ const handleKeydown = (e: KeyboardEvent) => {
   }
 }
 </script>
-<style scoped>
+<style lang="scss" scoped>
 .aq-input-area {
   padding: 12px 20px 16px;
   transition: all 0.3s;
 }
+
 .aq-input-light {
-  background: rgba(255, 255, 255, 0.5);
+  background: rgb(255 255 255 / 50%);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+
+  .aq-input-wrapper {
+    background: #fff;
+    border: 1.5px solid rgb(0 0 0 / 6%);
+    box-shadow: 0 2px 16px rgb(0 0 0 / 4%), 0 0 0 0 rgb(99 102 241 / 0%);
+
+    &:focus-within {
+      border-color: rgb(99 102 241 / 40%);
+      box-shadow: 0 2px 16px rgb(0 0 0 / 4%), 0 0 0 3px rgb(99 102 241 / 10%);
+    }
+  }
 }
+
 .aq-input-dark {
-  background: rgba(15, 23, 42, 0.5);
+  background: rgb(15 23 42 / 50%);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+
+  .aq-input-wrapper {
+    background: rgb(30 41 59 / 80%);
+    border: 1.5px solid rgb(255 255 255 / 6%);
+    box-shadow: 0 2px 16px rgb(0 0 0 / 15%);
+
+    &:focus-within {
+      border-color: rgb(99 102 241 / 40%);
+      box-shadow: 0 2px 16px rgb(0 0 0 / 15%), 0 0 0 3px rgb(99 102 241 / 12%);
+    }
+  }
+
+  .aq-input-field {
+    :deep(.el-textarea__inner) {
+      color: #e2e8f0 !important;
+    }
+  }
+
+  .aq-input-hint {
+    color: #4b5563;
+  }
+
+  .aq-disclaimer {
+    color: #4b5563;
+  }
 }
 
 .aq-input-wrapper {
   border-radius: 14px;
   transition: all 0.3s;
 }
-.aq-input-light .aq-input-wrapper {
-  background: #fff;
-  border: 1.5px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04), 0 0 0 0 rgba(99, 102, 241, 0);
-}
-.aq-input-light .aq-input-wrapper:focus-within {
-  border-color: rgba(99, 102, 241, 0.4);
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04), 0 0 0 3px rgba(99, 102, 241, 0.1);
-}
-.aq-input-dark .aq-input-wrapper {
-  background: rgba(30, 41, 59, 0.8);
-  border: 1.5px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
-}
-.aq-input-dark .aq-input-wrapper:focus-within {
-  border-color: rgba(99, 102, 241, 0.4);
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(99, 102, 241, 0.12);
-}
 
 /* 输入框样式覆盖 */
-.aq-input-field :deep(.el-textarea__inner) {
-  border: none !important;
-  box-shadow: none !important;
-  padding: 16px 18px 10px !important;
-  font-size: 14px !important;
-  line-height: 1.6 !important;
-  resize: none !important;
-  background: transparent !important;
-  overflow-y: hidden !important;
-  min-height: 48px !important;
-}
-.aq-input-dark .aq-input-field :deep(.el-textarea__inner) {
-  color: #e2e8f0 !important;
-}
-.aq-input-field :deep(.el-textarea__inner)::placeholder {
-  color: #94a3b8;
+.aq-input-field {
+  :deep(.el-textarea__inner) {
+    min-height: 48px !important;
+    padding: 16px 18px 10px !important;
+    overflow-y: auto !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    resize: none !important;
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE/Edge */
+
+    &::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+    }
+
+    &::placeholder {
+      color: #94a3b8;
+    }
+  }
 }
 
 /* 底部操作区 */
@@ -127,59 +151,60 @@ const handleKeydown = (e: KeyboardEvent) => {
   justify-content: space-between;
   padding: 6px 12px 10px 18px;
 }
+
 .aq-input-hint {
   font-size: 11px;
-  color: #94a3b8;
   letter-spacing: 0.2px;
-}
-.aq-input-dark .aq-input-hint {
-  color: #4b5563;
+  color: #94a3b8;
 }
 
 /* 发送按钮 */
 .aq-send-btn {
+  display: flex;
   width: 38px;
   height: 38px;
-  border-radius: 10px;
-  border: none;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
   color: #fff;
   cursor: pointer;
-  display: flex;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgb(99 102 241 / 30%);
+  transition: all 0.25s;
   align-items: center;
   justify-content: center;
-  transition: all 0.25s;
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgb(99 102 241 / 40%);
+  }
 }
-.aq-send-btn:hover:not(:disabled) {
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
-  transform: translateY(-1px);
-}
+
 .aq-send-disabled {
-  opacity: 0.35;
   cursor: not-allowed;
+  opacity: 0.35;
   box-shadow: none;
 }
 
 /* 停止按钮 */
 .aq-stop-btn {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
   padding: 8px 16px;
-  border-radius: 10px;
-  border: none;
-  background: linear-gradient(135deg, #ef4444, #dc2626);
-  color: #fff;
   font-size: 13px;
   font-weight: 600;
+  color: #fff;
   cursor: pointer;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgb(239 68 68 / 25%);
   transition: all 0.25s;
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25);
-}
-.aq-stop-btn:hover {
-  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
-  transform: translateY(-1px);
+  align-items: center;
+  gap: 6px;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgb(239 68 68 / 35%);
+  }
 }
 
 /* 底部声明 */
@@ -188,8 +213,5 @@ const handleKeydown = (e: KeyboardEvent) => {
   font-size: 11px;
   color: #94a3b8;
   text-align: center;
-}
-.aq-input-dark .aq-disclaimer {
-  color: #4b5563;
 }
 </style>

@@ -89,18 +89,18 @@
 
       <!-- 用户反馈 + 导出 -->
       <div v-if="message.finished && message.role !== 'user'" class="aq-action-bar">
-        <button class="aq-action-btn" :class="{ 'aq-action-active-green': message.feedback === 1 }" @click="handleFeedback(1)">
-          <Icon icon="ep:thumb-up" class="text-13px" />
-          <span>{{ message.feedback === 1 ? '已赞' : '有用' }}</span>
+        <button class="aq-action-btn" :class="{ 'aq-action-active-up': message.feedback === 1 }" @click="handleFeedback(1)">
+          <Icon :icon="message.feedback === 1 ? 'ep:select' : 'ep:top'" class="text-13px" />
+          <span>{{ message.feedback === 1 ? '已采纳' : '采纳' }}</span>
         </button>
-        <button class="aq-action-btn" :class="{ 'aq-action-active-red': message.feedback === -1 }" @click="handleFeedback(-1)">
-          <Icon icon="ep:thumb-down" class="text-13px" />
-          <span>{{ message.feedback === -1 ? '已踩' : '无用' }}</span>
+        <button class="aq-action-btn" :class="{ 'aq-action-active-down': message.feedback === -1 }" @click="handleFeedback(-1)">
+          <Icon :icon="message.feedback === -1 ? 'ep:circle-close' : 'ep:bottom'" class="text-13px" />
+          <span>{{ message.feedback === -1 ? '待改进' : '改进' }}</span>
         </button>
-        <div class="aq-action-divider"></div>
-        <button class="aq-action-btn" @click="handleExport">
+        <div class="aq-action-spacer"></div>
+        <button class="aq-action-btn aq-action-export" @click="handleExport">
           <Icon icon="ep:download" class="text-13px" />
-          <span>导出</span>
+          <span>导出报告</span>
         </button>
       </div>
     </div>
@@ -196,20 +196,51 @@ const parsedQuestions = computed(() => {
   }
 })
 </script>
-<style scoped>
-/* ===== 消息行布局 ===== */
+<style lang="scss" scoped>
+
+
+@keyframes aq-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aq-think-bounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes aq-blink {
+  0%, 50% { opacity: 1; }
+
+  51%, 100% { opacity: 0; }
+}
+
 .aq-msg-row {
-  margin-bottom: 20px;
   display: flex;
+  margin-bottom: 20px;
   animation: aq-fade-in 0.3s ease;
 }
-@keyframes aq-fade-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+
 .aq-msg-user {
   justify-content: flex-end;
 }
+
 .aq-msg-ai {
   justify-content: flex-start;
 }
@@ -218,37 +249,35 @@ const parsedQuestions = computed(() => {
 .aq-msg-bubble-user {
   max-width: 75%;
   padding: 12px 18px;
-  border-radius: 16px 16px 4px 16px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
   color: #fff;
-  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.25);
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border-radius: 16px 16px 4px;
+  box-shadow: 0 2px 12px rgb(99 102 241 / 25%);
 }
 
 /* ===== AI 气泡 ===== */
 .aq-msg-bubble-ai {
-  max-width: 88%;
   width: 100%;
+  max-width: 88%;
   padding: 0;
-  border-radius: 16px;
   overflow: hidden;
+  border-radius: 16px;
   transition: all 0.3s;
 }
+
 /* 思考中状态：气泡自适应内容宽度 */
 .aq-bubble-compact {
   width: fit-content;
+
+  .aq-ai-header {
+    padding: 10px 16px;
+  }
 }
-.aq-bubble-compact .aq-ai-header {
-  padding: 10px 16px;
-}
+
 .aq-bubble-light {
   background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04), 0 0 1px rgba(0, 0, 0, 0.06);
-}
-.aq-bubble-dark {
-  background: rgba(30, 41, 59, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgb(0 0 0 / 5%);
+  box-shadow: 0 1px 8px rgb(0 0 0 / 4%), 0 0 1px rgb(0 0 0 / 6%);
 }
 
 /* AI 头部 */
@@ -258,25 +287,24 @@ const parsedQuestions = computed(() => {
   gap: 8px;
   padding: 14px 18px 0;
 }
+
 .aq-ai-avatar {
+  display: flex;
   width: 24px;
   height: 24px;
-  border-radius: 7px;
+  color: #fff;
   background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  display: flex;
+  border-radius: 7px;
   align-items: center;
   justify-content: center;
-  color: #fff;
   flex-shrink: 0;
 }
+
 .aq-ai-label {
   font-size: 12px;
   font-weight: 600;
-  color: #6366f1;
   letter-spacing: -0.2px;
-}
-.aq-bubble-dark .aq-ai-label {
-  color: #a5b4fc;
+  color: #6366f1;
 }
 
 /* 思考中动画 */
@@ -286,306 +314,397 @@ const parsedQuestions = computed(() => {
   gap: 3px;
   margin-left: 4px;
 }
+
 .aq-thinking-dot {
   width: 4px;
   height: 4px;
-  border-radius: 50%;
   background: #6366f1;
+  border-radius: 50%;
   animation: aq-think-bounce 1.2s ease-in-out infinite;
+
+  &:nth-child(2) { animation-delay: 0.15s; }
+
+  &:nth-child(3) { animation-delay: 0.3s; }
 }
-.aq-thinking-dot:nth-child(2) { animation-delay: 0.15s; }
-.aq-thinking-dot:nth-child(3) { animation-delay: 0.3s; }
-@keyframes aq-think-bounce {
-  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
-  40% { opacity: 1; transform: scale(1.1); }
-}
+
 .aq-thinking-text {
+  margin-left: 4px;
   font-size: 12px;
   color: #94a3b8;
-  margin-left: 4px;
 }
 
 /* 错误块 */
 .aq-error-block {
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 12px 18px;
   padding: 12px 14px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(220, 38, 38, 0.04));
-  border: 1px solid rgba(239, 68, 68, 0.15);
-  color: #dc2626;
+  margin: 12px 18px;
   font-size: 13px;
   line-height: 1.5;
-}
-.aq-bubble-dark .aq-error-block {
-  background: rgba(239, 68, 68, 0.08);
-  border-color: rgba(239, 68, 68, 0.2);
-  color: #fca5a5;
+  color: #dc2626;
+  background: linear-gradient(135deg, rgb(239 68 68 / 8%), rgb(220 38 38 / 4%));
+  border: 1px solid rgb(239 68 68 / 15%);
+  border-radius: 10px;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 /* ===== 内容区块 ===== */
 .aq-section {
   margin: 14px 18px;
 }
+
 .aq-section-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 10px;
 }
+
 .aq-section-tag {
   display: inline-flex;
-  align-items: center;
-  gap: 5px;
   padding: 3px 10px;
-  border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.2px;
+  border-radius: 6px;
+  align-items: center;
+  gap: 5px;
 }
+
 .aq-tag-sql {
-  background: rgba(99, 102, 241, 0.08);
   color: #6366f1;
+  background: rgb(99 102 241 / 8%);
 }
+
 .aq-tag-data {
-  background: rgba(34, 197, 94, 0.08);
   color: #16a34a;
+  background: rgb(34 197 94 / 8%);
 }
+
 .aq-tag-chart {
-  background: rgba(245, 158, 11, 0.08);
   color: #d97706;
+  background: rgb(245 158 11 / 8%);
 }
+
 .aq-tag-analysis {
-  background: rgba(59, 130, 246, 0.08);
   color: #2563eb;
+  background: rgb(59 130 246 / 8%);
 }
+
 .aq-tag-predict {
-  background: rgba(168, 85, 247, 0.08);
   color: #9333ea;
-}
-.aq-bubble-dark .aq-tag-sql {
-  background: rgba(129, 140, 248, 0.12);
-  color: #a5b4fc;
-}
-.aq-bubble-dark .aq-tag-data {
-  background: rgba(34, 197, 94, 0.12);
-  color: #86efac;
-}
-.aq-bubble-dark .aq-tag-chart {
-  background: rgba(245, 158, 11, 0.12);
-  color: #fcd34d;
-}
-.aq-bubble-dark .aq-tag-analysis {
-  background: rgba(59, 130, 246, 0.12);
-  color: #93c5fd;
-}
-.aq-bubble-dark .aq-tag-predict {
-  background: rgba(168, 85, 247, 0.12);
-  color: #c4b5fd;
+  background: rgb(168 85 247 / 8%);
 }
 
 /* SQL 折叠切换按钮 */
 .aq-sql-toggle {
   display: inline-flex;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: none;
   align-items: center;
   gap: 6px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  padding: 0;
 }
+
 .aq-toggle-icon {
   color: #94a3b8;
   transition: transform 0.2s;
-}
-.aq-bubble-dark .aq-toggle-icon {
-  color: #64748b;
 }
 
 /* 复制按钮 */
 .aq-copy-btn {
   display: inline-flex;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #64748b;
+  cursor: pointer;
+  background: rgb(0 0 0 / 4%);
+  border: none;
+  border-radius: 6px;
+  transition: all 0.2s;
   align-items: center;
   gap: 4px;
-  padding: 3px 10px;
-  border-radius: 6px;
-  border: none;
-  background: rgba(0, 0, 0, 0.04);
-  color: #64748b;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.aq-copy-btn:hover {
-  background: rgba(99, 102, 241, 0.1);
-  color: #6366f1;
-}
-.aq-bubble-dark .aq-copy-btn {
-  background: rgba(255, 255, 255, 0.06);
-  color: #94a3b8;
-}
-.aq-bubble-dark .aq-copy-btn:hover {
-  background: rgba(129, 140, 248, 0.15);
-  color: #a5b4fc;
+
+  &:hover {
+    color: #6366f1;
+    background: rgb(99 102 241 / 10%);
+  }
 }
 
 /* SQL 代码块 */
 .aq-code-block {
-  border-radius: 10px;
   overflow: hidden;
   background: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-.aq-code-block pre {
-  margin: 0;
-  padding: 14px 16px;
-  overflow-x: auto;
-}
-.aq-code-block code {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
-  font-size: 12.5px;
-  line-height: 1.7;
-  color: #a5f3fc;
-  white-space: pre-wrap;
-  word-break: break-all;
+  border: 1px solid rgb(255 255 255 / 6%);
+  border-radius: 10px;
+
+  pre {
+    padding: 14px 16px;
+    margin: 0;
+    overflow-x: auto;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #a5f3fc;
+    word-break: break-all;
+    white-space: pre-wrap;
+  }
 }
 
 /* 分析内容 */
 .aq-analysis-content {
+  padding: 2px 0;
   font-size: 14px;
   line-height: 1.8;
   color: #334155;
-  padding: 2px 0;
-}
-.aq-bubble-dark .aq-analysis-content {
-  color: #cbd5e1;
 }
 
 /* ===== 推荐问题 ===== */
 .aq-recommend-section {
-  margin: 0 18px 14px;
   padding-top: 14px;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  margin: 0 18px 14px;
+  border-top: 1px solid rgb(0 0 0 / 5%);
 }
-.aq-bubble-dark .aq-recommend-section {
-  border-color: rgba(255, 255, 255, 0.06);
-}
+
 .aq-recommend-label {
   display: flex;
-  align-items: center;
-  gap: 5px;
+  margin-bottom: 10px;
   font-size: 12px;
   font-weight: 600;
   color: #64748b;
-  margin-bottom: 10px;
+  align-items: center;
+  gap: 5px;
 }
-.aq-bubble-dark .aq-recommend-label {
-  color: #94a3b8;
-}
+
 .aq-recommend-list {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
+
 .aq-recommend-chip {
   display: inline-flex;
+  padding: 7px 14px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #4f46e5;
+  cursor: pointer;
+  background: rgb(99 102 241 / 4%);
+  border: 1px solid rgb(99 102 241 / 15%);
+  border-radius: 20px;
+  transition: all 0.25s;
   align-items: center;
   gap: 4px;
-  padding: 7px 14px;
-  border-radius: 20px;
-  border: 1px solid rgba(99, 102, 241, 0.15);
-  background: rgba(99, 102, 241, 0.04);
-  color: #4f46e5;
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.25s;
-  line-height: 1.3;
+
+  &:hover {
+    background: rgb(99 102 241 / 10%);
+    border-color: rgb(99 102 241 / 30%);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgb(99 102 241 / 10%);
+
+    .aq-chip-arrow {
+      margin-left: 0;
+      opacity: 1;
+    }
+  }
 }
-.aq-recommend-chip:hover {
-  background: rgba(99, 102, 241, 0.1);
-  border-color: rgba(99, 102, 241, 0.3);
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.1);
-  transform: translateY(-1px);
-}
+
 .aq-chip-arrow {
+  margin-left: -4px;
   opacity: 0;
   transition: all 0.2s;
-  margin-left: -4px;
-}
-.aq-recommend-chip:hover .aq-chip-arrow {
-  opacity: 1;
-  margin-left: 0;
-}
-.aq-bubble-dark .aq-recommend-chip {
-  border-color: rgba(129, 140, 248, 0.2);
-  background: rgba(129, 140, 248, 0.06);
-  color: #a5b4fc;
-}
-.aq-bubble-dark .aq-recommend-chip:hover {
-  background: rgba(129, 140, 248, 0.12);
-  border-color: rgba(129, 140, 248, 0.35);
 }
 
 /* ===== 操作栏 ===== */
 .aq-action-bar {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   padding: 10px 18px 14px;
-  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  border-top: 1px solid rgb(0 0 0 / 4%);
 }
-.aq-bubble-dark .aq-action-bar {
-  border-color: rgba(255, 255, 255, 0.04);
-}
+
 .aq-action-btn {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px 12px;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
-  color: #94a3b8;
+  padding: 6px 14px;
   font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: #64748b;
   cursor: pointer;
-  transition: all 0.2s;
+  background: rgb(0 0 0 / 2%);
+  border: 1px solid rgb(0 0 0 / 6%);
+  border-radius: 20px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  align-items: center;
+  gap: 5px;
+
+  &:hover {
+    color: #6366f1;
+    background: rgb(99 102 241 / 6%);
+    border-color: rgb(99 102 241 / 20%);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgb(99 102 241 / 8%);
+  }
 }
-.aq-action-btn:hover {
-  background: rgba(0, 0, 0, 0.04);
-  color: #475569;
+
+.aq-action-active-up {
+  color: #6366f1 !important;
+  background: linear-gradient(135deg, rgb(99 102 241 / 8%), rgb(139 92 246 / 6%)) !important;
+  border-color: rgb(99 102 241 / 25%) !important;
+  box-shadow: 0 1px 4px rgb(99 102 241 / 12%);
 }
-.aq-bubble-dark .aq-action-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #e2e8f0;
+
+.aq-action-active-down {
+  color: #94a3b8 !important;
+  background: rgb(148 163 184 / 8%) !important;
+  border-color: rgb(148 163 184 / 20%) !important;
 }
-.aq-action-active-green {
-  color: #16a34a !important;
-  background: rgba(34, 197, 94, 0.08) !important;
+
+.aq-action-spacer {
+  flex: 1;
 }
-.aq-action-active-red {
-  color: #dc2626 !important;
-  background: rgba(239, 68, 68, 0.08) !important;
-}
-.aq-action-divider {
-  width: 1px;
-  height: 16px;
-  background: rgba(0, 0, 0, 0.08);
-  margin: 0 4px;
-}
-.aq-bubble-dark .aq-action-divider {
-  background: rgba(255, 255, 255, 0.08);
+
+.aq-action-export {
+  color: #6366f1;
+  border-color: rgb(99 102 241 / 12%);
+
+  &:hover {
+    color: #6366f1 !important;
+    background: linear-gradient(135deg, rgb(99 102 241 / 10%), rgb(139 92 246 / 6%)) !important;
+    border-color: rgb(99 102 241 / 30%) !important;
+  }
 }
 
 /* 打字机光标 */
 .aq-cursor {
-  animation: aq-blink 0.8s infinite;
   font-weight: bold;
   color: #6366f1;
+  animation: aq-blink 0.8s infinite;
 }
-@keyframes aq-blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
+
+/* ===== 暗色主题覆盖（统一分组） ===== */
+.aq-bubble-dark {
+  background: rgb(30 41 59 / 60%);
+  border: 1px solid rgb(255 255 255 / 6%);
+  box-shadow: 0 1px 8px rgb(0 0 0 / 20%);
+
+  .aq-ai-label {
+    color: #a5b4fc;
+  }
+
+  .aq-error-block {
+    color: #fca5a5;
+    background: rgb(239 68 68 / 8%);
+    border-color: rgb(239 68 68 / 20%);
+  }
+
+  .aq-tag-sql {
+    color: #a5b4fc;
+    background: rgb(129 140 248 / 12%);
+  }
+
+  .aq-tag-data {
+    color: #86efac;
+    background: rgb(34 197 94 / 12%);
+  }
+
+  .aq-tag-chart {
+    color: #fcd34d;
+    background: rgb(245 158 11 / 12%);
+  }
+
+  .aq-tag-analysis {
+    color: #93c5fd;
+    background: rgb(59 130 246 / 12%);
+  }
+
+  .aq-tag-predict {
+    color: #c4b5fd;
+    background: rgb(168 85 247 / 12%);
+  }
+
+  .aq-toggle-icon {
+    color: #64748b;
+  }
+
+  .aq-copy-btn {
+    color: #94a3b8;
+    background: rgb(255 255 255 / 6%);
+
+    &:hover {
+      color: #a5b4fc;
+      background: rgb(129 140 248 / 15%);
+    }
+  }
+
+  .aq-analysis-content {
+    color: #cbd5e1;
+  }
+
+  .aq-recommend-section {
+    border-color: rgb(255 255 255 / 6%);
+  }
+
+  .aq-recommend-label {
+    color: #94a3b8;
+  }
+
+  .aq-recommend-chip {
+    color: #a5b4fc;
+    background: rgb(129 140 248 / 6%);
+    border-color: rgb(129 140 248 / 20%);
+
+    &:hover {
+      background: rgb(129 140 248 / 12%);
+      border-color: rgb(129 140 248 / 35%);
+    }
+  }
+
+  .aq-action-bar {
+    border-color: rgb(255 255 255 / 4%);
+  }
+
+  .aq-action-btn {
+    color: #94a3b8;
+    background: rgb(255 255 255 / 3%);
+    border-color: rgb(255 255 255 / 6%);
+
+    &:hover {
+      color: #a5b4fc;
+      background: rgb(129 140 248 / 10%);
+      border-color: rgb(129 140 248 / 25%);
+      box-shadow: 0 2px 8px rgb(129 140 248 / 10%);
+    }
+  }
+
+  .aq-action-active-up {
+    color: #a5b4fc !important;
+    background: rgb(129 140 248 / 12%) !important;
+    border-color: rgb(129 140 248 / 30%) !important;
+  }
+
+  .aq-action-active-down {
+    color: #64748b !important;
+    background: rgb(100 116 139 / 12%) !important;
+    border-color: rgb(100 116 139 / 25%) !important;
+  }
+
+  .aq-action-export {
+    color: #a5b4fc;
+    border-color: rgb(129 140 248 / 15%);
+
+    &:hover {
+      color: #a5b4fc !important;
+      background: rgb(129 140 248 / 12%) !important;
+      border-color: rgb(129 140 248 / 30%) !important;
+    }
+  }
 }
+
+/* ===== 消息行布局 ===== */
 </style>

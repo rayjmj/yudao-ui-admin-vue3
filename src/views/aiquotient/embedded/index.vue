@@ -60,7 +60,7 @@
           <el-tag
             v-if="scope.row.themeColor"
             :color="scope.row.themeColor"
-            style="border: none; color: #fff"
+            style=" color: #fff;border: none"
           >
             {{ scope.row.themeColor }}
           </el-tag>
