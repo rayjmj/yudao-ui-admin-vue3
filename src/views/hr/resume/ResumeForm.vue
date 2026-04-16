@@ -632,12 +632,21 @@ const handleParseResume = async ({ file }: { file: File }) => {
   try {
     const fd = new FormData()
     fd.append('file', file)
-    const result = await ResumeApi.parseFile(fd)
+    const res = await ResumeApi.parseFile(fd)
+    // upload() 返回完整响应，需要取 .data 获取业务数据
+    const result = res?.data
     // 回填表单（AI 解析结果覆盖空值）
     if (result) {
+      // 后端返回的经历列表字段名 → 前端 formData 字段名映射
+      const keyMapping: Record<string, string> = {
+        educations: 'educationList',
+        workExps: 'workExpList',
+        projectExps: 'projectExpList'
+      }
       Object.keys(result).forEach((key) => {
         if (result[key] != null && key !== 'id' && key !== 'status') {
-          ;(formData.value as any)[key] = result[key]
+          const mappedKey = keyMapping[key] || key
+          ;(formData.value as any)[mappedKey] = result[key]
         }
       })
     }

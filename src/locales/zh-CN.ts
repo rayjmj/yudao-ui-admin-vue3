@@ -1179,7 +1179,7 @@ const messages = {
       aiMusic: 'AI 音乐',
       aiKnowledgeBase: 'AI 知识库',
       aiKnowledgeManage: 'AI 知识库管理',
-      aiKnowledgeQa: 'AI 知识问答',
+      aiKnowledgeQa: 'AI 知识库',
       aiWorkflow: 'AI 工作流',
       aiMindMap: 'AI 思维导图',
       aiConsole: '控制台',
@@ -7956,7 +7956,11 @@ const messages = {
       placeholderDisabled: '请先选择左侧知识库...',
       placeholderActive: '输入你的问题... (Enter 发送, Shift+Enter 换行)',
       contextToggle: '上下文',
-      disclaimer: 'AI 基于知识库内容生成回答，结果仅供参考'
+      disclaimer: 'AI 基于知识库内容生成回答，结果仅供参考',
+      rename: '重命名',
+      pin: '置顶',
+      unpin: '取消置顶',
+      deleteConfirmBtn: '删除'
     }
   },
   systemOa: systemOaZh,

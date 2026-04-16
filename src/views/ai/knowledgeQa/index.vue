@@ -1,106 +1,134 @@
 <template>
-  <div class="qa-page">
-    <!-- 左侧面板 -->
-    <div class="qa-sidebar">
-      <!-- 知识库选择 -->
-      <KnowledgeSelector v-model="selectedKnowledgeIds" />
-      <!-- 历史会话 -->
-      <ConversationHistory
-        :active-id="activeConversationId"
-        :knowledge-ids="selectedKnowledgeIds"
-        @select="handleConversationSelect"
-      />
-      <!-- 新建会话 -->
-      <div class="qa-sidebar__footer">
-        <button
-          class="qa-btn-new"
-          :disabled="selectedKnowledgeIds.length === 0"
-          @click="handleNewConversation"
-        >
-          <Icon icon="ep:plus" class="mr-6px" :size="14" />
-          {{ t('ai.knowledgeQa.newConversation') }}
-        </button>
+  <div class="qa-page" :class="{ 'qa-dark': isDark }">
+    <!-- 顶部工具栏 -->
+    <div class="qa-header">
+      <div class="flex items-center gap-12px">
+        <div class="qa-brand">
+          <div class="qa-brand-icon">
+            <Icon icon="ep:notebook" :size="14" />
+          </div>
+          <span class="qa-brand-text">AI 知识库</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-12px">
+        <div class="qa-mode-switch" @click="toggleDark(!isDark)">
+          <div class="qa-mode-track" :class="isDark ? 'qa-mode-dark' : 'qa-mode-light'">
+            <div class="qa-mode-thumb">
+              <Icon :icon="isDark ? 'ep:moon' : 'ep:sunny'" :size="12" />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 右侧主区域 -->
-    <div class="qa-main">
-      <!-- 顶栏：仅在有消息时显示，避免空态下出现横幅造成布局跳动 -->
-      <div class="qa-topbar" v-if="activeConversation && messageList.length > 0">
-        <div class="qa-topbar__title">
-          {{ activeConversation.title }}
-        </div>
-        <div class="qa-topbar__actions">
-          <button class="qa-icon-btn" @click="handleGoTopMessage" :title="t('ai.knowledgeQa.goTop')">
-            <Icon icon="ep:top" :size="16" />
-          </button>
-          <button class="qa-icon-btn" @click="handlerMessageClear" :title="t('ai.knowledgeQa.clearMessages')">
-            <Icon icon="heroicons-outline:trash" :size="16" />
-          </button>
-        </div>
-      </div>
-
-      <!-- 消息区域 -->
-      <div class="qa-messages">
-        <!-- 加载中 -->
-        <MessageLoading v-if="activeMessageListLoading" />
-        <!-- 空态 -->
-        <QaEmpty
-          v-if="!activeMessageListLoading && (selectedKnowledgeIds.length === 0 || (messageList.length === 0 && activeConversation))"
-          :has-knowledge="selectedKnowledgeIds.length > 0"
-          @on-prompt="doSendMessage"
+    <div class="qa-body">
+      <!-- 左侧面板 -->
+      <div class="qa-sidebar">
+        <!-- 知识库选择 -->
+        <KnowledgeSelector v-model="selectedKnowledgeIds" :is-dark="isDark" />
+        <!-- 历史会话 -->
+        <ConversationHistory
+          ref="conversationHistoryRef"
+          :active-id="activeConversationId"
+          :knowledge-ids="selectedKnowledgeIds"
+          :is-dark="isDark"
+          @select="handleConversationSelect"
+          @delete="handleConversationDelete"
         />
-        <!-- 消息列表 -->
-        <MessageList
-          v-if="!activeMessageListLoading && messageList.length > 0 && activeConversation"
-          ref="messageRef"
-          :conversation="activeConversation"
-          :list="messageList"
-          @on-delete-success="handleMessageDelete"
-          @on-edit="handleMessageEdit"
-          @on-refresh="handleMessageRefresh"
-        />
-      </div>
-
-      <!-- 底部输入区 -->
-      <div class="qa-input-area">
-        <div class="qa-input-box" :class="{ 'qa-input-box--disabled': selectedKnowledgeIds.length === 0 }">
-          <textarea
-            ref="textareaRef"
-            class="qa-textarea"
-            v-model="prompt"
-            @keydown="handleSendByKeydown"
-            @compositionstart="onCompositionstart"
-            @compositionend="onCompositionend"
-            :placeholder="selectedKnowledgeIds.length === 0 ? t('ai.knowledgeQa.placeholderDisabled') : t('ai.knowledgeQa.placeholderActive')"
+        <!-- 新建会话 -->
+        <div class="qa-sidebar__footer">
+          <button
+            class="qa-btn-new"
             :disabled="selectedKnowledgeIds.length === 0"
-            rows="1"
-            @input="autoResize"
-          ></textarea>
-          <div class="qa-input-actions">
-            <div class="qa-context-toggle" @click="enableContext = !enableContext">
-              <div class="qa-toggle-dot" :class="{ 'qa-toggle-dot--active': enableContext }"></div>
-              <span class="qa-toggle-label">{{ t('ai.knowledgeQa.contextToggle') }}</span>
+            @click="handleNewConversation"
+          >
+            <Icon icon="ep:plus" class="mr-6px" :size="14" />
+            {{ t('ai.knowledgeQa.newConversation') }}
+          </button>
+        </div>
+      </div>
+
+      <!-- 右侧主区域 -->
+      <div class="qa-main">
+        <!-- 顶栏：仅在有消息时显示 -->
+        <div class="qa-topbar" v-if="activeConversation && messageList.length > 0">
+          <div class="qa-topbar__left">
+            <div class="qa-topbar__icon">
+              <Icon icon="ep:chat-dot-square" :size="14" />
             </div>
-            <button
-              v-if="!conversationInProgress"
-              class="qa-btn-send"
-              :disabled="selectedKnowledgeIds.length === 0 || !prompt?.trim()"
-              @click="handleSendByButton"
-            >
-              <Icon icon="ep:promotion" :size="18" />
-            </button>
-            <button
-              v-else
-              class="qa-btn-stop"
-              @click="stopStream()"
-            >
-              <Icon icon="ep:video-pause" :size="18" />
+            <div class="qa-topbar__title">
+              {{ activeConversation.title }}
+            </div>
+          </div>
+          <div class="qa-topbar__actions">
+            <button class="qa-icon-btn" @click="handleGoTopMessage" :title="t('ai.knowledgeQa.goTop')">
+              <Icon icon="ep:top" :size="15" />
             </button>
           </div>
         </div>
-        <div class="qa-input-hint">
-          {{ t('ai.knowledgeQa.disclaimer') }}
+
+        <!-- 消息区域 -->
+        <div class="qa-messages">
+          <!-- 加载中 -->
+          <MessageLoading v-if="activeMessageListLoading" />
+          <!-- 空态 -->
+          <QaEmpty
+            v-if="!activeMessageListLoading && (selectedKnowledgeIds.length === 0 || !activeConversation || messageList.length === 0)"
+            :has-knowledge="selectedKnowledgeIds.length > 0"
+            :is-dark="isDark"
+          />
+          <!-- 消息列表 -->
+          <MessageList
+            v-if="!activeMessageListLoading && messageList.length > 0 && activeConversation"
+            ref="messageRef"
+            :conversation="activeConversation"
+            :list="messageList"
+            @on-delete-success="handleMessageDelete"
+            @on-edit="handleMessageEdit"
+            @on-refresh="handleMessageRefresh"
+          />
+        </div>
+
+        <!-- 底部输入区 -->
+        <div class="qa-input-area">
+          <div class="qa-input-wrapper">
+            <textarea
+              ref="textareaRef"
+              class="qa-textarea"
+              v-model="prompt"
+              @keydown="handleSendByKeydown"
+              @compositionstart="onCompositionstart"
+              @compositionend="onCompositionend"
+              :placeholder="selectedKnowledgeIds.length === 0 ? t('ai.knowledgeQa.placeholderDisabled') : t('ai.knowledgeQa.placeholderActive')"
+              :disabled="selectedKnowledgeIds.length === 0"
+              rows="1"
+              @input="autoResize"
+            ></textarea>
+            <div class="qa-input-actions">
+              <div class="qa-context-toggle" @click="enableContext = !enableContext">
+                <div class="qa-toggle-dot" :class="{ 'qa-toggle-dot--active': enableContext }"></div>
+                <span class="qa-toggle-label">{{ t('ai.knowledgeQa.contextToggle') }}</span>
+              </div>
+              <button
+                v-if="!conversationInProgress"
+                class="qa-btn-send"
+                :disabled="selectedKnowledgeIds.length === 0 || !prompt?.trim()"
+                @click="handleSendByButton"
+              >
+                <Icon icon="ep:promotion" :size="16" />
+              </button>
+              <button
+                v-else
+                class="qa-btn-stop"
+                @click="stopStream()"
+              >
+                <Icon icon="ep:video-pause" :size="16" />
+              </button>
+            </div>
+          </div>
+          <div class="qa-disclaimer">
+            {{ t('ai.knowledgeQa.disclaimer') }}
+          </div>
         </div>
       </div>
     </div>
@@ -116,16 +144,24 @@ import KnowledgeSelector from './components/KnowledgeSelector.vue'
 import ConversationHistory from './components/ConversationHistory.vue'
 import QaEmpty from './components/QaEmpty.vue'
 
-/** AI 知识问答 */
+/** AI 知识库 */
 defineOptions({ name: 'AiKnowledgeQa' })
 
 const { t } = useI18n()
 const message = useMessage()
 
+// ============== 暗色模式 ==============
+const isDark = ref(localStorage.getItem('qa-dark-mode') === 'true')
+const toggleDark = (val: boolean) => {
+  isDark.value = val
+  localStorage.setItem('qa-dark-mode', String(val))
+}
+
 // ============== 知识库选择 ==============
 const selectedKnowledgeIds = ref<number[]>([])
 
 // ============== 对话状态 ==============
+const conversationHistoryRef = ref()
 const activeConversationId = ref<any>(null)
 const activeConversation = ref<ChatConversationVO | null>(null)
 const conversationInProgress = ref(false)
@@ -233,6 +269,15 @@ const handleConversationSelect = async (conversationId: any) => {
     selectedKnowledgeIds.value = [...activeConversation.value.knowledgeIds]
   }
   await getMessageList()
+}
+
+/** 会话被删除后重置状态 */
+const handleConversationDelete = (deletedId: any) => {
+  if (activeConversationId.value === deletedId || activeConversationId.value == deletedId) {
+    activeConversationId.value = null
+    activeConversation.value = null
+    activeMessageList.value = []
+  }
 }
 
 const handlerMessageClear = async () => {
@@ -345,6 +390,10 @@ const doSendMessageStream = async (userMessage: ChatMessageVO) => {
 const stopStream = async () => {
   if (conversationInAbortController.value) conversationInAbortController.value.abort()
   conversationInProgress.value = false
+  // 刷新历史会话列表（流结束后更新标题等信息）
+  if (conversationHistoryRef.value) {
+    conversationHistoryRef.value.loadConversations()
+  }
 }
 
 const handleMessageEdit = (msg: ChatMessageVO) => { prompt.value = msg.content }
@@ -390,236 +439,474 @@ onMounted(async () => {})
 </script>
 
 <style lang="scss" scoped>
+
+@keyframes pulse-stop {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(239 68 68 / 30%); }
+  50% { box-shadow: 0 0 0 6px rgb(239 68 68 / 0%); }
+}
+
+/* ===== 全局容器 ===== */
 .qa-page {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  height: calc(100vh - 120px);
   display: flex;
-  background: #f7f8fa;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 50%, #e8ecf4 100%);
+  color: #1e293b;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 4%);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.qa-dark {
+  background: linear-gradient(135deg, #0f172a 0%, #1a1e2e 50%, #111827 100%);
+  color: #e2e8f0;
+}
+
+/* ===== 顶部栏 ===== */
+.qa-header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: rgb(255 255 255 / 72%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgb(0 0 0 / 6%);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.qa-dark .qa-header {
+  background: rgb(15 23 42 / 80%);
+  border-color: rgb(255 255 255 / 6%);
+}
+
+.qa-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.qa-brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 2px 8px rgb(99 102 241 / 30%);
+}
+.qa-brand-text {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.qa-dark .qa-brand-text {
+  background: linear-gradient(135deg, #818cf8, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* 暗色模式切换 */
+.qa-mode-switch {
+  cursor: pointer;
+  padding: 2px;
+}
+.qa-mode-track {
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.qa-mode-light {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+}
+.qa-mode-dark {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+.qa-mode-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 15%);
+}
+.qa-mode-dark .qa-mode-thumb {
+  left: 22px;
+}
+
+/* ===== Body ===== */
+.qa-body {
+  flex: 1;
+  display: flex;
   overflow: hidden;
 }
 
 /* ===== 左侧面板 ===== */
 .qa-sidebar {
+  display: flex;
   width: 280px;
   min-width: 280px;
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  border-right: 1px solid #eef0f4;
   overflow: hidden;
+  background: rgb(255 255 255 / 60%);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-right: 1px solid rgb(0 0 0 / 6%);
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
+.qa-dark .qa-sidebar {
+  background: rgb(15 23 42 / 60%);
+  border-color: rgb(255 255 255 / 6%);
+}
+
 .qa-sidebar__footer {
-  padding: 12px 16px;
   position: relative;
+  padding: 12px 16px;
 
   &::before {
-    content: '';
     position: absolute;
     top: 0;
-    left: 16px;
     right: 16px;
+    left: 16px;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, #e4e7ec 20%, #e4e7ec 80%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 6%) 20%, rgb(0 0 0 / 6%) 80%, transparent 100%);
+    content: '';
   }
 }
+.qa-dark .qa-sidebar__footer::before {
+  background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 6%) 20%, rgb(255 255 255 / 6%) 80%, transparent 100%);
+}
+
 .qa-btn-new {
-  width: 100%;
-  height: 40px;
   display: flex;
+  width: 100%;
+  height: 42px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6366f1;
+  cursor: pointer;
+  background: rgb(99 102 241 / 6%);
+  border: 1.5px dashed rgb(99 102 241 / 35%);
+  border-radius: 10px;
+  transition: all 0.25s;
   align-items: center;
   justify-content: center;
-  border: 1px dashed #d0d5dd;
-  border-radius: 10px;
-  background: transparent;
-  color: #344054;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
+
   &:hover:not(:disabled) {
+    background: rgb(99 102 241 / 12%);
     border-color: #6366f1;
-    color: #6366f1;
-    background: #f0f0ff;
+    box-shadow: 0 2px 12px rgb(99 102 241 / 15%);
+    transform: translateY(-1px);
   }
+
   &:disabled {
-    opacity: 0.4;
     cursor: not-allowed;
+    opacity: 0.35;
+  }
+}
+.qa-dark .qa-btn-new {
+  color: #818cf8;
+  border-color: rgb(129 140 248 / 30%);
+  background: rgb(129 140 248 / 8%);
+
+  &:hover:not(:disabled) {
+    background: rgb(129 140 248 / 15%);
+    border-color: #818cf8;
   }
 }
 
 /* ===== 右侧主区域 ===== */
 .qa-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
   position: relative;
+  display: flex;
+  overflow: hidden;
+  flex: 1;
+  flex-direction: column;
 }
 
 /* 顶栏 */
 .qa-topbar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   height: 56px;
   padding: 0 24px;
-  border-bottom: 1px solid #eef0f4;
-  background: rgba(255,255,255,0.8);
-  backdrop-filter: blur(12px);
+  background: rgb(255 255 255 / 72%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgb(0 0 0 / 6%);
+  align-items: center;
+  justify-content: space-between;
   flex-shrink: 0;
+  transition: all 0.3s;
 }
+.qa-dark .qa-topbar {
+  background: rgb(15 23 42 / 60%);
+  border-color: rgb(255 255 255 / 6%);
+}
+
+.qa-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qa-topbar__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 2px 6px rgb(99 102 241 / 25%);
+}
+
 .qa-topbar__title {
   font-size: 15px;
   font-weight: 600;
-  color: #1d2939;
+  color: #1e293b;
+  letter-spacing: -0.2px;
 }
+.qa-dark .qa-topbar__title {
+  color: #f1f5f9;
+}
+
 .qa-topbar__actions {
   display: flex;
   gap: 4px;
 }
+
 .qa-icon-btn {
+  display: flex;
   width: 32px;
   height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: #94a3b8;
+  cursor: pointer;
+  background: transparent;
   border: none;
   border-radius: 8px;
-  background: transparent;
-  color: #98a2b3;
-  cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.2s;
+  align-items: center;
+  justify-content: center;
+
   &:hover {
-    background: #f2f4f7;
-    color: #667085;
+    color: #475569;
+    background: rgb(0 0 0 / 4%);
   }
+
+  &--danger:hover {
+    color: #ef4444;
+    background: rgb(239 68 68 / 8%);
+  }
+}
+.qa-dark .qa-icon-btn:hover {
+  color: #e2e8f0;
+  background: rgb(255 255 255 / 6%);
 }
 
 /* 消息区域 */
 .qa-messages {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
   position: relative;
+  overflow: hidden auto;
+  flex: 1;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgb(0 0 0 / 8%);
+    border-radius: 3px;
+  }
+}
+.qa-dark .qa-messages::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 8%);
 }
 
 /* ===== 底部输入区 ===== */
 .qa-input-area {
   flex-shrink: 0;
-  padding: 0 24px 16px;
+  padding: 12px 20px 16px;
+  background: rgb(255 255 255 / 50%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.3s;
 }
-.qa-input-box {
+.qa-dark .qa-input-area {
+  background: rgb(15 23 42 / 50%);
+}
+
+.qa-input-wrapper {
+  border-radius: 14px;
+  background: #fff;
+  border: 1.5px solid rgb(0 0 0 / 6%);
+  box-shadow: 0 2px 16px rgb(0 0 0 / 4%);
+  transition: all 0.3s;
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  background: #ffffff;
-  border: 1px solid #e4e7ec;
-  border-radius: 16px;
-  padding: 10px 12px 10px 18px;
-  box-shadow: 0 1px 3px rgba(16,24,40,0.06), 0 1px 2px rgba(16,24,40,0.04);
-  transition: all 0.2s;
+  flex-direction: column;
+
   &:focus-within {
-    border-color: #6366f1;
-    box-shadow: 0 0 0 3px rgba(99,102,241,0.12), 0 1px 3px rgba(16,24,40,0.06);
-  }
-  &--disabled {
-    background: #f9fafb;
-    opacity: 0.7;
+    border-color: rgb(99 102 241 / 40%);
+    box-shadow: 0 2px 16px rgb(0 0 0 / 4%), 0 0 0 3px rgb(99 102 241 / 10%);
   }
 }
+.qa-dark .qa-input-wrapper {
+  background: rgb(30 41 59 / 80%);
+  border-color: rgb(255 255 255 / 6%);
+  box-shadow: 0 2px 16px rgb(0 0 0 / 15%);
+
+  &:focus-within {
+    border-color: rgb(99 102 241 / 40%);
+    box-shadow: 0 2px 16px rgb(0 0 0 / 15%), 0 0 0 3px rgb(99 102 241 / 12%);
+  }
+}
+
 .qa-textarea {
-  flex: 1;
+  max-height: 200px;
+  min-height: 48px;
+  padding: 16px 18px 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1e293b;
+  background: transparent;
   border: none;
   outline: none;
   resize: none;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #1d2939;
-  background: transparent;
-  max-height: 200px;
-  min-height: 24px;
+  width: 100%;
+  box-sizing: border-box;
+
   &::placeholder {
-    color: #98a2b3;
+    color: #94a3b8;
   }
+
   &:disabled {
     cursor: not-allowed;
+    opacity: 0.5;
   }
 }
+.qa-dark .qa-textarea {
+  color: #e2e8f0;
+}
+
 .qa-input-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  padding: 6px 12px 10px 18px;
   flex-shrink: 0;
 }
+
 .qa-context-toggle {
   display: flex;
-  align-items: center;
-  gap: 5px;
+  padding: 5px 10px;
   cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
   user-select: none;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: background 0.15s;
-  &:hover { background: #f2f4f7; }
+  align-items: center;
+  gap: 6px;
+
+  &:hover { background: rgb(0 0 0 / 4%); }
 }
+.qa-dark .qa-context-toggle:hover {
+  background: rgb(255 255 255 / 6%);
+}
+
 .qa-toggle-dot {
   width: 8px; height: 8px;
-  border-radius: 50%;
   background: #d0d5dd;
-  transition: all 0.2s;
+  border-radius: 50%;
+  transition: all 0.25s;
+
   &--active {
     background: #6366f1;
-    box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 20%);
   }
 }
+
 .qa-toggle-label {
   font-size: 12px;
-  color: #667085;
+  font-weight: 500;
+  color: #64748b;
 }
+.qa-dark .qa-toggle-label {
+  color: #94a3b8;
+}
+
 .qa-btn-send {
-  width: 36px; height: 36px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 10px;
-  background: #6366f1;
+  width: 38px; height: 38px;
   color: #fff;
   cursor: pointer;
-  transition: all 0.15s;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: none;
+  border-radius: 10px;
+  transition: all 0.25s;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgb(99 102 241 / 30%);
+
   &:hover:not(:disabled) {
-    background: #4f46e5;
-    transform: scale(1.05);
+    box-shadow: 0 4px 14px rgb(99 102 241 / 40%);
+    transform: translateY(-1px);
   }
+
   &:disabled {
-    background: #e4e7ec;
-    color: #98a2b3;
     cursor: not-allowed;
+    background: #e2e8f0;
+    color: #94a3b8;
+    box-shadow: none;
     transform: none;
   }
 }
+.qa-dark .qa-btn-send:disabled {
+  background: #334155;
+  color: #64748b;
+}
+
 .qa-btn-stop {
-  width: 36px; height: 36px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 10px;
-  background: #ef4444;
+  width: 38px; height: 38px;
   color: #fff;
   cursor: pointer;
-  transition: all 0.15s;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border: none;
+  border-radius: 10px;
   animation: pulse-stop 1.5s infinite;
-  &:hover { background: #dc2626; }
+  transition: all 0.2s;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgb(239 68 68 / 25%);
+
+  &:hover { background: linear-gradient(135deg, #dc2626, #b91c1c); }
 }
-@keyframes pulse-stop {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.3); }
-  50% { box-shadow: 0 0 0 6px rgba(239,68,68,0); }
-}
-.qa-input-hint {
-  text-align: center;
-  font-size: 11px;
-  color: #98a2b3;
+
+.qa-disclaimer {
   margin-top: 8px;
+  font-size: 11px;
+  color: #94a3b8;
+  text-align: center;
+}
+.qa-dark .qa-disclaimer {
+  color: #4b5563;
 }
 </style>

@@ -61,6 +61,9 @@ const whiteList = [
   '/agreement' // 协议展示页，App 登录页协议链接打开
 ]
 
+// 路由前缀白名单（支持动态路由参数，如 /embedded-chat/:assistantId）
+const whitePrefixList = ['/embedded-chat/']
+
 // 路由加载前
 router.beforeEach(async (to, from, next) => {
   start()
@@ -96,7 +99,7 @@ router.beforeEach(async (to, from, next) => {
       }
     }
   } else {
-    if (whiteList.includes(to.path)) {
+    if (whiteList.includes(to.path) || whitePrefixList.some((p) => to.path.startsWith(p))) {
       next()
     } else {
       next(`/login?redirect=${to.fullPath}`) // 否则全部重定向到登录页

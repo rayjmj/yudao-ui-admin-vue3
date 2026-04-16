@@ -1,5 +1,5 @@
 <template>
-  <div class="ks-panel">
+  <div class="ks-panel" :class="isDark ? 'ks-dark' : ''">
     <div class="ks-header">
       <span class="ks-header__title">
         {{ t('ai.knowledgeQa.selectKnowledge') }}
@@ -26,7 +26,7 @@
               </div>
             </div>
             <div class="ks-item__body">
-              <div class="ks-item__icon">
+              <div class="ks-item__icon" :class="{ 'ks-item__icon--active': isSelected(kb.id) }">
                 <Icon icon="ep:collection" :size="14" />
               </div>
               <div class="ks-item__info">
@@ -38,7 +38,9 @@
 
           <!-- 空状态 -->
           <div v-if="knowledgeList.length === 0" class="ks-empty">
-            <Icon icon="ep:folder-opened" :size="28" />
+            <div class="ks-empty__icon">
+              <Icon icon="ep:folder-opened" :size="24" />
+            </div>
             <span>{{ t('ai.knowledgeQa.noKnowledge') }}</span>
           </div>
         </template>
@@ -54,6 +56,7 @@ const { t } = useI18n()
 
 const props = defineProps<{
   modelValue: number[]
+  isDark?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -101,7 +104,6 @@ onMounted(async () => {
   margin-bottom: 4px;
   position: relative;
 
-  // 底部分割线：渐变淡出，更精致
   &::after {
     content: '';
     position: absolute;
@@ -109,7 +111,7 @@ onMounted(async () => {
     left: 16px;
     right: 16px;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, #e4e7ec 20%, #e4e7ec 80%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 6%) 20%, rgb(0 0 0 / 6%) 80%, transparent 100%);
   }
 }
 
@@ -122,26 +124,27 @@ onMounted(async () => {
 
 .ks-header__title {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #98a2b3;
+  color: #64748b;
 }
 
 .ks-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 9px;
-  background: #6366f1;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
   color: #fff;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
-  transition: opacity 0.15s ease;
+  box-shadow: 0 2px 6px rgb(99 102 241 / 30%);
+  transition: all 0.2s;
 
   &--hidden {
     visibility: hidden;
@@ -157,11 +160,8 @@ onMounted(async () => {
     width: 4px;
   }
   &::-webkit-scrollbar-thumb {
-    background: #e4e7ec;
+    background: rgb(0 0 0 / 8%);
     border-radius: 2px;
-  }
-  &::-webkit-scrollbar-thumb:hover {
-    background: #d0d5dd;
   }
 }
 
@@ -173,25 +173,23 @@ onMounted(async () => {
   margin-bottom: 2px;
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.2s;
 
   &:hover {
-    background: #f9fafb;
+    background: rgb(0 0 0 / 3%);
   }
 
   &--active {
-    background: #f0f0ff;
+    background: linear-gradient(135deg, rgb(99 102 241 / 8%), rgb(139 92 246 / 6%));
+    box-shadow: 0 1px 4px rgb(99 102 241 / 8%);
 
     &:hover {
-      background: #eae9ff;
-    }
-
-    .ks-item__icon {
-      color: #6366f1;
+      background: linear-gradient(135deg, rgb(99 102 241 / 12%), rgb(139 92 246 / 8%));
     }
 
     .ks-item__name {
       color: #4338ca;
+      font-weight: 600;
     }
   }
 }
@@ -201,41 +199,48 @@ onMounted(async () => {
 }
 
 .ks-checkbox {
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
   border: 1.5px solid #d0d5dd;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s ease;
+  transition: all 0.2s;
   background: #fff;
 
   &--checked {
-    background: #6366f1;
-    border-color: #6366f1;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-color: transparent;
+    box-shadow: 0 2px 6px rgb(99 102 241 / 30%);
   }
 }
 
 .ks-item__body {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex: 1;
   min-width: 0;
 }
 
 .ks-item__icon {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 7px;
-  background: #f2f4f7;
-  color: #667085;
-  transition: all 0.15s ease;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 4%);
+  color: #64748b;
+  transition: all 0.2s;
+
+  &--active {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    box-shadow: 0 2px 6px rgb(99 102 241 / 25%);
+  }
 }
 
 .ks-item__info {
@@ -246,16 +251,17 @@ onMounted(async () => {
 .ks-item__name {
   font-size: 13px;
   font-weight: 500;
-  color: #344054;
+  color: #334155;
   line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: color 0.2s;
 }
 
 .ks-item__desc {
-  font-size: 12px;
-  color: #98a2b3;
+  font-size: 11px;
+  color: #94a3b8;
   margin-top: 1px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -267,13 +273,37 @@ onMounted(async () => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 30px 0;
-  color: #d0d5dd;
+  gap: 10px;
+  padding: 36px 0;
+}
 
-  span {
-    font-size: 12px;
-    color: #98a2b3;
-  }
+.ks-empty__icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 3%);
+  color: #cbd5e1;
+}
+
+.ks-empty span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Dark mode */
+.ks-dark {
+  &::after { background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 6%) 20%, rgb(255 255 255 / 6%) 80%, transparent 100%); }
+  .ks-header__title { color: #94a3b8; }
+  .ks-item:hover { background: rgb(255 255 255 / 4%); }
+  .ks-item--active { background: linear-gradient(135deg, rgb(99 102 241 / 12%), rgb(139 92 246 / 8%)); }
+  .ks-item--active:hover { background: linear-gradient(135deg, rgb(99 102 241 / 18%), rgb(139 92 246 / 12%)); }
+  .ks-item__name { color: #cbd5e1; }
+  .ks-item--active .ks-item__name { color: #a5b4fc; }
+  .ks-item__icon { background: rgb(255 255 255 / 6%); color: #94a3b8; }
+  .ks-checkbox { background: #1e293b; border-color: #475569; }
+  .ks-empty__icon { background: rgb(255 255 255 / 4%); color: #475569; }
 }
 </style>

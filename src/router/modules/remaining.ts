@@ -36,6 +36,19 @@ import OnlineMeetingSummary from '@/views/hr/meeting/online-summary/index.vue'
  }
  **/
 const remainingRouter: AppRouteRecordRaw[] = [
+  // 嵌入式助手 Widget：全屏页面，不使用 Layout，可被 iframe 嵌入（无需登录）
+  {
+    path: '/embedded-chat/:assistantId',
+    component: () => import('@/views/aiquotient/embedded/widget/index.vue'),
+    name: 'AqEmbeddedWidget',
+    meta: {
+      title: '智能助手',
+      noCache: true,
+      hidden: true,
+      canTo: true,
+      noTagsView: true
+    }
+  },
   // 在线会议室：全屏页面，不使用 Layout（无侧边栏）
   {
     path: '/hr/meeting/online-room',

@@ -7296,7 +7296,11 @@ const messages = {
       placeholderDisabled: '左側のナレッジベースを選択してください...',
       placeholderActive: '質問を入力... (Enterで送信、Shift+Enterで改行)',
       contextToggle: 'コンテキスト',
-      disclaimer: 'AIはナレッジベースの内容に基づいて回答を生成します。参考情報としてご利用ください'
+      disclaimer: 'AIはナレッジベースの内容に基づいて回答を生成します。参考情報としてご利用ください',
+      rename: '名前を変更',
+      pin: 'トップに固定',
+      unpin: '固定を解除',
+      deleteConfirmBtn: '削除'
     }
   },
   systemOa: systemOaJa,

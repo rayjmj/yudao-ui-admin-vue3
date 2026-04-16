@@ -7952,7 +7952,11 @@ const messages = {
       placeholderDisabled: 'Please select a knowledge base first...',
       placeholderActive: 'Type your question... (Enter to send, Shift+Enter for new line)',
       contextToggle: 'Context',
-      disclaimer: 'AI generates answers based on knowledge base content, for reference only'
+      disclaimer: 'AI generates answers based on knowledge base content, for reference only',
+      rename: 'Rename',
+      pin: 'Pin to top',
+      unpin: 'Unpin',
+      deleteConfirmBtn: 'Delete'
     }
   },
   systemOa: systemOaEn,
