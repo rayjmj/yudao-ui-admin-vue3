@@ -25,7 +25,14 @@ export function createVitePlugins() {
   }
 
   return [
-    Vue(),
+    Vue({
+      template: {
+        compilerOptions: {
+          // luck-report 通过 Web Component 方式嵌入，忽略 luck-* 自定义标签警告
+          isCustomElement: (tag) => tag.startsWith('luck-')
+        }
+      }
+    }),
     VueJsx(),
     UnoCSS(),
     progress(),

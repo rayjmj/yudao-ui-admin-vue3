@@ -66,6 +66,20 @@ export default ({command, mode}: ConfigEnv): UserConfig => {
                     target: env.VITE_DATAEASE_DE2API_TARGET || 'http://localhost:9080',
                     changeOrigin: true,
                 },
+                // luck-report：servletPrefix=report，控制器在 /report/**，直接代理到 yudao-server
+                '/report': {
+                    target: env.VITE_BASE_URL || 'http://localhost:48080',
+                    changeOrigin: true,
+                },
+                // luck-report UMD 包内 PDF/Word/Excel 导出 URL 硬编码为 /api/ 前缀
+                // 只代理 luck-report 实际使用的子路径，避免影响其他业务
+                '/api/pdf': { target: env.VITE_BASE_URL || 'http://localhost:48080', changeOrigin: true, rewrite: (path: string) => path.replace(/^\/api/, '/report') },
+                '/api/word': { target: env.VITE_BASE_URL || 'http://localhost:48080', changeOrigin: true, rewrite: (path: string) => path.replace(/^\/api/, '/report') },
+                '/api/excel': { target: env.VITE_BASE_URL || 'http://localhost:48080', changeOrigin: true, rewrite: (path: string) => path.replace(/^\/api/, '/report') },
+                '/api/html': { target: env.VITE_BASE_URL || 'http://localhost:48080', changeOrigin: true, rewrite: (path: string) => path.replace(/^\/api/, '/report') },
+                '/api/chart': { target: env.VITE_BASE_URL || 'http://localhost:48080', changeOrigin: true, rewrite: (path: string) => path.replace(/^\/api/, '/report') },
+                '/api/image': { target: env.VITE_BASE_URL || 'http://localhost:48080', changeOrigin: true, rewrite: (path: string) => path.replace(/^\/api/, '/report') },
+                '/api/res': { target: env.VITE_BASE_URL || 'http://localhost:48080', changeOrigin: true, rewrite: (path: string) => path.replace(/^\/api/, '/report') },
             },
         },
         // 项目使用的vite插件。 单独提取到build/vite/plugin中管理
