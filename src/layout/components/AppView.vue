@@ -12,7 +12,11 @@ const route = useRoute()
 const layout = computed(() => appStore.getLayout)
 
 // 嵌入页（DataEase 大屏等）去掉 padding，使内容铺满
-const isEmbedPage = computed(() => String(route.path || '').includes('/dataease/embed'))
+// fullPage: true 的路由（报表设计器、预览）同样去除 padding 填满可用区域
+const isEmbedPage = computed(() =>
+  String(route.path || '').includes('/dataease/embed') ||
+  route.meta?.fullPage === true
+)
 
 const fixedHeader = computed(() => appStore.getFixedHeader)
 

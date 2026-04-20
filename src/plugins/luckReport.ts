@@ -1,5 +1,7 @@
 import axios from 'axios'
 import { getAccessToken } from '@/utils/auth'
+import { LuckReportApi } from '@/api/databi/lreport'
+import { LreportFolderApi } from '@/api/databi/lreportFolder'
 
 // luck-report servletPrefix 默认是 report，直接对应控制器路径 /report/**
 const LUCK_REPORT_API_BASE = '/report'
@@ -55,7 +57,7 @@ export function loadLuckReport(): Promise<void> {
     ;(window as any).__luck_report_public_path__ = '/luck-report/'
 
     const script = document.createElement('script')
-    script.src = '/luck-report/luck-report-lib.umd.min.js'
+    script.src = '/luck-report/luck-report-ui/dist/lib/luck-report-lib.umd.min.js'
     script.onload = () => {
       const loadedLib = (window as any)['luck-report-lib']
       if (loadedLib) {
@@ -95,6 +97,16 @@ function initAdapters(lib: any) {
       Designer: 'LuckReportDesigner'
     })
   })
+
+  // 4. 注册 window bridge：让嵌入库通过 Vue3 的 axios 调用 yudao 后端 API
+  //    （避免嵌入库自己拼 URL 时走 nginx SPA fallback 拿到 index.html）
+  ;(window as any).__yudaoLuckReport__ = {
+    /** 获取报表列表（走 Vue3 axios，有正确 base_url + token + tenant-id） */
+    getReportList: () => LuckReportApi.getReportList(),
+    /** 将报表移入文件夹 */
+    moveReportToFolder: (templateId: number, folderId: number) =>
+      LreportFolderApi.moveReport(templateId, folderId)
+  }
 
   initialized = true
 }

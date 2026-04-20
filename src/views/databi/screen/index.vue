@@ -291,7 +291,7 @@ const submitCreate = async () => {
     })
     message.success('创建成功')
     createDialogVisible.value = false
-    router.push({ path: '/databi/screen/design', query: { id: String(id) } })
+    const _r = router.resolve({ path: '/databi/screen/design', query: { id: String(id) } }); window.open(_r.href, '_blank')
   } finally {
     createLoading.value = false
   }
@@ -299,7 +299,7 @@ const submitCreate = async () => {
 
 /** 进入设计器 */
 const handleDesign = (id: number) => {
-  router.push({ path: '/databi/screen/design', query: { id: String(id) } })
+  const _r = router.resolve({ path: '/databi/screen/design', query: { id: String(id) } }); window.open(_r.href, '_blank')
 }
 
 /** 预览 (新标签页) */

@@ -104,6 +104,21 @@
       </div>
     </el-card>
 
+    <!-- 两栏布局：左侧文件夹 + 右侧内容 -->
+    <div class="lreport-body">
+      <!-- 左侧文件夹面板 -->
+      <el-card shadow="never" class="folder-sidebar">
+        <FolderPanel
+          ref="folderPanelRef"
+          v-model="currentFolderId"
+          :total-count="stats.total"
+          :folders="allFolders"
+          @change="onFolderChange"
+        />
+      </el-card>
+
+      <!-- 右侧报表列表 -->
+      <div class="lreport-content">
     <!-- 卡片视图 -->
     <div v-if="viewMode === 'card'" v-loading="loading" class="card-grid">
       <div
@@ -127,6 +142,7 @@
               <div class="thumb-cell" :style="{ opacity: 1 - n * 0.15 }"></div>
             </div>
           </div>
+          <!-- 访问次数角标已移除 -->
           <!-- 悬浮操作层 -->
           <div class="report-actions-overlay" @click.stop>
             <el-button
@@ -172,12 +188,18 @@
           <el-dropdown trigger="click" @command="handleCommand($event, item)">
             <el-icon class="more-icon"><MoreFilled /></el-icon>
             <template #dropdown>
-              <el-dropdown-menu>
+                <el-dropdown-menu>
                 <el-dropdown-item command="version" :icon="Clock">
                   版本历史
                 </el-dropdown-item>
                 <el-dropdown-item command="permission" :icon="Lock">
                   权限管理
+                </el-dropdown-item>
+                <el-dropdown-item command="share" :icon="Share">
+                  分享链接管理
+                </el-dropdown-item>
+                <el-dropdown-item command="move" :icon="FolderOpened">
+                  移动
                 </el-dropdown-item>
                 <el-dropdown-item
                   command="visibility"
@@ -262,6 +284,8 @@
                   <el-dropdown-menu>
                     <el-dropdown-item command="version" :icon="Clock">版本历史</el-dropdown-item>
                     <el-dropdown-item command="permission" :icon="Lock">权限管理</el-dropdown-item>
+                    <el-dropdown-item command="share" :icon="Share">分享链接管理</el-dropdown-item>
+                    <el-dropdown-item command="move" :icon="FolderOpened">移动</el-dropdown-item>
                     <el-dropdown-item command="visibility" :icon="View">
                       {{ row.visibility === 'public' ? '设为私有' : '设为公开' }}
                     </el-dropdown-item>
@@ -278,12 +302,16 @@
       </el-table>
     </el-card>
 
+      </div> <!-- /lreport-content -->
+    </div> <!-- /lreport-body -->
+
     <!-- 版本历史抽屉 -->
     <el-drawer
       v-model="versionDrawer.visible"
       title="版本历史"
       size="480px"
       direction="rtl"
+      class="version-drawer"
     >
       <div class="version-list">
         <div
@@ -301,20 +329,30 @@
                 当前版本
               </el-tag>
             </div>
-            <el-button
-              v-if="!v.isCurrent"
-              size="small"
-              @click="handleRollback(v)"
-            >
-              回滚到此版本
-            </el-button>
+            <div class="version-actions">
+              <el-button size="small" :icon="View" @click="handleVersionPreview(v)">
+                查看
+              </el-button>
+              <el-button size="small" :icon="Download" @click="handleVersionDownload(v)">
+                下载
+              </el-button>
+              <el-button
+                v-if="!v.isCurrent"
+                size="small"
+                type="warning"
+                plain
+                @click="handleRollback(v)"
+              >
+                回滚
+              </el-button>
+            </div>
           </div>
           <div class="version-meta">
             <span>{{ v.creatorName }}</span>
             <span class="meta-divider">·</span>
             <span>{{ formatTime(v.createTime) }}</span>
           </div>
-          <div v-if="v.changeLog" class="version-log">{{ v.changeLog }}</div>
+          <div v-if="v.changeLog && v.changeLog !== '当前版本'" class="version-log">{{ v.changeLog }}</div>
         </div>
       </div>
     </el-drawer>
@@ -323,100 +361,166 @@
     <el-drawer
       v-model="permDrawer.visible"
       title="权限管理"
-      size="560px"
+      size="480px"
       direction="rtl"
+      class="perm-drawer"
     >
       <div class="perm-drawer-content">
-        <!-- 添加权限 -->
-        <div class="perm-add-section">
-          <el-form :model="permForm" label-width="80px" inline>
-            <el-form-item label="对象类型">
-              <el-select v-model="permForm.subjectType" style="width: 100px">
-                <el-option label="用户" value="user" />
-                <el-option label="角色" value="role" />
-                <el-option label="部门" value="dept" />
-              </el-select>
-            </el-form-item>
-            <el-form-item label="对象">
-              <el-select
-                v-model="permForm.subjectId"
-                filterable
-                remote
-                :remote-method="searchSubjects"
-                style="width: 160px"
-                placeholder="搜索..."
-              >
-                <el-option
-                  v-for="s in permForm.subjectOptions"
-                  :key="s.id"
-                  :label="s.name"
-                  :value="s.id"
-                />
-              </el-select>
-            </el-form-item>
-            <el-form-item label="权限">
-              <el-select v-model="permForm.permission" style="width: 90px">
-                <el-option label="查看" value="view" />
-                <el-option label="编辑" value="edit" />
-                <el-option label="管理" value="manage" />
-              </el-select>
-            </el-form-item>
-            <el-form-item>
-              <el-button type="primary" @click="addPermission">添加</el-button>
-            </el-form-item>
-          </el-form>
+
+        <!-- 报表名上下文 -->
+        <div class="perm-report-info">
+          <el-icon><Document /></el-icon>
+          <span class="perm-report-name">{{ permDrawer.reportName }}</span>
         </div>
 
-        <!-- 权限列表 -->
-        <div class="perm-list">
-          <div
-            v-for="perm in permDrawer.perms"
-            :key="perm.id"
-            class="perm-item"
+        <!-- 添加授权区域 -->
+        <div class="perm-add-card">
+          <div class="perm-add-title">添加授权</div>
+          <!-- 类型切换 -->
+          <el-radio-group
+            v-model="permForm.subjectType"
+            size="small"
+            style="margin-bottom: 10px"
+            @change="() => { permForm.subjectId = null; permForm.subjectOptions = [] }"
           >
-            <div class="perm-subject">
-              <el-icon>
-                <User v-if="perm.subjectType === 'user'" />
-                <UserFilled v-else-if="perm.subjectType === 'role'" />
-                <OfficeBuilding v-else />
-              </el-icon>
-              <span>{{ perm.subjectName }}</span>
-              <el-tag size="small" type="info" effect="plain">
-                {{ { user: '用户', role: '角色', dept: '部门' }[perm.subjectType] }}
-              </el-tag>
-            </div>
-            <div class="perm-right">
-              <el-tag
-                :type="{ view: 'info', edit: 'warning', manage: 'danger' }[perm.permission]"
-                size="small"
-              >
-                {{ { view: '查看', edit: '编辑', manage: '管理' }[perm.permission] }}
-              </el-tag>
-              <el-button
-                type="danger"
-                link
-                :icon="Delete"
-                @click="removePermission(perm)"
+            <el-radio-button value="user">用户</el-radio-button>
+            <el-radio-button value="role">角色</el-radio-button>
+            <el-radio-button value="dept">部门</el-radio-button>
+          </el-radio-group>
+          <!-- 搜索 + 权限 + 添加 -->
+          <div class="perm-add-row">
+            <el-select
+              v-model="permForm.subjectId"
+              filterable
+              remote
+              :remote-method="searchSubjects"
+              placeholder="搜索用户/角色/部门..."
+              style="flex: 1; min-width: 0"
+              clearable
+              @visible-change="onPermSelectOpen"
+            >
+              <el-option
+                v-for="s in permForm.subjectOptions"
+                :key="s.id"
+                :label="s.name"
+                :value="s.id"
               />
+            </el-select>
+            <el-select v-model="permForm.permission" style="width: 80px">
+              <el-option label="查看" value="view" />
+              <el-option label="编辑" value="edit" />
+              <el-option label="管理" value="manage" />
+            </el-select>
+            <el-button type="primary" :icon="Plus" @click="addPermission">添加</el-button>
+          </div>
+        </div>
+
+        <!-- 已授权列表 -->
+        <div class="perm-list-section">
+          <div class="perm-list-header">
+            <span class="perm-list-title">已授权</span>
+            <el-tag type="info" size="small" round>{{ permDrawer.perms.length }}</el-tag>
+          </div>
+
+          <div v-loading="permDrawer.loading" class="perm-table-wrap">
+            <!-- 无数据 -->
+            <el-empty
+              v-if="!permDrawer.loading && permDrawer.perms.length === 0"
+              description="暂无授权，仅创建者可访问"
+              :image-size="64"
+            />
+
+            <!-- 授权列表 -->
+            <div
+              v-for="perm in permDrawer.perms"
+              :key="perm.id"
+              class="perm-row"
+            >
+              <!-- 头像 + 名称 + 类型 -->
+              <div class="perm-subject">
+                <el-avatar
+                  :size="32"
+                  :style="{ background: subjectAvatarColor(perm.subjectType) }"
+                >
+                  <el-icon style="font-size: 16px">
+                    <User v-if="perm.subjectType === 'user'" />
+                    <UserFilled v-else-if="perm.subjectType === 'role'" />
+                    <OfficeBuilding v-else />
+                  </el-icon>
+                </el-avatar>
+                <div class="perm-subject-info">
+                  <span class="perm-subject-name">{{ perm.subjectName || '—' }}</span>
+                  <el-tag
+                    size="small"
+                    effect="plain"
+                    :type="{ user: '', role: 'warning', dept: 'success' }[perm.subjectType]"
+                  >
+                    {{ { user: '用户', role: '角色', dept: '部门' }[perm.subjectType] }}
+                  </el-tag>
+                </div>
+              </div>
+
+              <!-- 权限下拉（可直接修改） -->
+              <div class="perm-actions">
+                <el-select
+                  :model-value="perm.permission"
+                  size="small"
+                  style="width: 76px"
+                  @change="(val: string) => updatePermission(perm, val)"
+                >
+                  <el-option label="查看" value="view" />
+                  <el-option label="编辑" value="edit" />
+                  <el-option label="管理" value="manage" />
+                </el-select>
+                <el-button
+                  type="danger"
+                  link
+                  :icon="Delete"
+                  title="撤销授权"
+                  @click="removePermission(perm)"
+                />
+              </div>
             </div>
           </div>
-          <el-empty v-if="permDrawer.perms.length === 0" description="暂无授权，仅创建者可见" />
         </div>
       </div>
     </el-drawer>
+
+    <!-- 分享对话框 -->
+    <ShareDialog v-model="shareDialogVisible" :template-id="shareTemplateId" mode="manage" />
+
+    <!-- 移动到文件夹对话框 -->
+    <FolderSelectDialog
+      v-model="moveDialog.visible"
+      title="移动报表"
+      :folders="allFolders"
+      @confirm="handleMoveConfirm"
+    />
+
+    <!-- 新建报表选择文件夹对话框 -->
+    <FolderSelectDialog
+      v-model="newReportFolderDialog.visible"
+      title="选择存放位置"
+      :folders="allFolders"
+      @confirm="handleNewReportFolderConfirm"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted, computed } from 'vue'
+import { ref, reactive, onMounted, onUnmounted, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   Search, Plus, Grid, List, Edit, View, Delete, MoreFilled,
   Clock, Lock, Document, ArrowDown, Hide, User, UserFilled, OfficeBuilding,
-  Upload, Download
+  Upload, Download, Share, FolderOpened
 } from '@element-plus/icons-vue'
 import { LuckReportApi, type ReportTemplate } from '@/api/databi/lreport'
+import ShareDialog from './ShareDialog.vue'
+import FolderPanel from './FolderPanel.vue'
+import FolderSelectDialog from './FolderSelectDialog.vue'
+import { LreportFolderApi, buildFolderTree, type FolderNode } from '@/api/databi/lreportFolder'
 import { formatDate } from '@/utils/formatTime'
 import { useUserStore } from '@/store/modules/user'
 import { useDebounceFn } from '@vueuse/core'
@@ -428,6 +532,60 @@ const userStore = useUserStore()
 const loading = ref(false)
 const viewMode = ref<'card' | 'table'>('card')
 const reportList = ref<ReportTemplate[]>([])
+
+// 文件夹
+const currentFolderId = ref<number | null>(null)
+const folderPanelRef = ref()
+const allFolders = ref<FolderNode[]>([])
+const folderTree = computed(() => buildFolderTree(allFolders.value))
+
+// 移动到文件夹对话框
+const moveDialog = reactive({
+  visible: false,
+  targetFolderId: null as number | null,
+  templateId: null as number | null
+})
+
+// 新建报表选择文件夹
+const newReportFolderDialog = reactive({ visible: false })
+
+function openMoveDialog(row: ReportTemplate) {
+  moveDialog.templateId = row.id
+  moveDialog.visible = true
+}
+
+async function handleMoveConfirm(folderId: number | null) {
+  if (!moveDialog.templateId) return
+  await LreportFolderApi.moveReport(moveDialog.templateId, folderId)
+  ElMessage.success(folderId ? '已移动到文件夹' : '已移至根目录')
+  await fetchList()
+}
+
+function openDesigner(path?: string) {
+  if (!path) {
+    // 新建报表：先选文件夹位置
+    newReportFolderDialog.visible = true
+    return
+  }
+  const route = router.resolve({ name: 'LuckReportDesigner', query: path ? { reportPath: path } : {} })
+  window.open(route.href, '_blank')
+}
+
+async function handleNewReportFolderConfirm(folderId: number | null) {
+  // 生成唯一 sessionKey，通过 URL 参数传给设计器，避免多标签冲突
+  const sessionKey = `lreport_folder_${Date.now()}`
+  if (folderId !== null) {
+    localStorage.setItem(sessionKey, String(folderId))
+  }
+  const route = router.resolve({
+    name: 'LuckReportDesigner',
+    query: folderId !== null ? { folderKey: sessionKey } : {}
+  })
+  window.open(route.href, '_blank')
+}
+
+// 切换文件夹时重新过滤
+watch(currentFolderId, () => fetchList())
 
 // 多选（表格视图）
 const selectedIds = ref<number[]>([])
@@ -453,6 +611,7 @@ const stats = computed(() => ({
 const versionDrawer = reactive({
   visible: false,
   templateId: null as number | null,
+  templateName: '',
   versions: [] as any[]
 })
 
@@ -460,6 +619,8 @@ const versionDrawer = reactive({
 const permDrawer = reactive({
   visible: false,
   templateId: null as number | null,
+  reportName: '',
+  loading: false,
   perms: [] as any[]
 })
 
@@ -474,7 +635,10 @@ const permForm = reactive({
 async function fetchList() {
   loading.value = true
   try {
-    reportList.value = await LuckReportApi.getReportList(queryParams)
+    const all = await LuckReportApi.getReportList(queryParams) || []
+    reportList.value = currentFolderId.value === null
+      ? all
+      : all.filter((r: any) => r.folderId === currentFolderId.value)
   } catch {
     ElMessage.error('获取报表列表失败')
   } finally {
@@ -491,20 +655,15 @@ function switchView(mode: 'card' | 'table') {
 }
 
 // ===================== 导航 =====================
-function openDesigner(path?: string) {
-  const route = router.resolve({
-    name: 'LuckReportDesigner',
-    query: path ? { reportPath: path } : {}
-  })
-  window.open(route.href, '_blank')
-}
-
 function openPreview(path: string) {
   const route = router.resolve({
     name: 'LuckReportPreview',
     query: { reportPath: path }
   })
   window.open(route.href, '_blank')
+  // 埋点：找到对应报表 ID 记录访问
+  const item = reportList.value.find(r => r.path === path)
+  if (item) LuckReportApi.logAccess(item.id, 'preview').catch(() => {})
 }
 
 // ===================== 下拉操作 =====================
@@ -518,6 +677,12 @@ async function handleCommand(command: string, row: ReportTemplate) {
       break
     case 'visibility':
       await toggleVisibility(row)
+      break
+    case 'share':
+      openShareDialog(row)
+      break
+    case 'move':
+      openMoveDialog(row)
       break
     case 'export':
       handleExport(row)
@@ -549,14 +714,31 @@ async function handleDelete(row: ReportTemplate) {
 // ===================== 版本历史 =====================
 async function openVersionDrawer(row: ReportTemplate) {
   versionDrawer.templateId = row.id
+  versionDrawer.templateName = row.name
   versionDrawer.visible = true
   const list = await LuckReportApi.getVersionList(row.id)
-  // 第一条（最大版本号）为当前版本
   const maxVersion = Math.max(...list.map((v: any) => v.version))
   versionDrawer.versions = list.map((v: any) => ({
     ...v,
     isCurrent: v.version === maxVersion
   }))
+}
+
+function handleVersionPreview(v: any) {
+  // 用虚拟路径 dbv:{templateId}:{version} 预览历史版本
+  const route = router.resolve({
+    name: 'LuckReportPreview',
+    query: { reportPath: `dbv:${versionDrawer.templateId}:${v.version}` }
+  })
+  window.open(route.href, '_blank')
+}
+
+function handleVersionDownload(v: any) {
+  LuckReportApi.exportTemplateVersion(
+    versionDrawer.templateId!,
+    v.version,
+    versionDrawer.templateName
+  )
 }
 
 async function handleRollback(version: any) {
@@ -567,20 +749,34 @@ async function handleRollback(version: any) {
   )
   await LuckReportApi.rollbackVersion(versionDrawer.templateId!, version.version)
   ElMessage.success(`已回滚到 v${version.version}`)
-  versionDrawer.versions = await LuckReportApi.getVersionList(versionDrawer.templateId!)
+  const list = await LuckReportApi.getVersionList(versionDrawer.templateId!)
+  const maxVersion = Math.max(...list.map((v: any) => v.version))
+  versionDrawer.versions = list.map((v: any) => ({ ...v, isCurrent: v.version === maxVersion }))
   await fetchList()
 }
 
 // ===================== 权限管理 =====================
 async function openPermDrawer(row: ReportTemplate) {
   permDrawer.templateId = row.id
+  permDrawer.reportName = row.name
   permDrawer.visible = true
-  permDrawer.perms = await LuckReportApi.getPermissions(row.id)
+  permDrawer.loading = true
+  try {
+    permDrawer.perms = await LuckReportApi.getPermissions(row.id)
+  } finally {
+    permDrawer.loading = false
+  }
 }
 
 async function searchSubjects(query: string) {
-  if (!query) return
-  permForm.subjectOptions = await LuckReportApi.searchSubjects(permForm.subjectType, query)
+  permForm.subjectOptions = await LuckReportApi.searchSubjects(permForm.subjectType, query || '')
+}
+
+async function onPermSelectOpen(visible: boolean) {
+  if (visible && permForm.subjectOptions.length === 0) {
+    // 开启时预加载，让用户不用输入也能看到可选项
+    permForm.subjectOptions = await LuckReportApi.searchSubjects(permForm.subjectType, '')
+  }
 }
 
 async function addPermission() {
@@ -592,7 +788,24 @@ async function addPermission() {
   })
   ElMessage.success('授权成功')
   permForm.subjectId = null
-  permDrawer.perms = await LuckReportApi.getPermissions(permDrawer.templateId!)
+  permForm.subjectOptions = []
+  permDrawer.loading = true
+  try {
+    permDrawer.perms = await LuckReportApi.getPermissions(permDrawer.templateId!)
+  } finally {
+    permDrawer.loading = false
+  }
+}
+
+async function updatePermission(perm: any, newPermission: string) {
+  try {
+    await LuckReportApi.updatePermission(permDrawer.templateId!, perm.id, newPermission)
+    // 乐观更新，不用重新请求
+    perm.permission = newPermission
+  } catch {
+    ElMessage.error('权限更新失败')
+    permDrawer.perms = await LuckReportApi.getPermissions(permDrawer.templateId!)
+  }
 }
 
 async function removePermission(perm: any) {
@@ -601,13 +814,24 @@ async function removePermission(perm: any) {
   permDrawer.perms = await LuckReportApi.getPermissions(permDrawer.templateId!)
 }
 
+function subjectAvatarColor(type: string) {
+  return { user: '#409eff', role: '#e6a23c', dept: '#67c23a' }[type] || '#909399'
+}
+
 // ===================== 工具 =====================
 function formatTime(time: string) {
   if (!time) return '-'
   return formatDate(new Date(time).getTime())
 }
 
-// ===================== 导入 =====================
+// 分享
+const shareDialogVisible = ref(false)
+const shareTemplateId = ref<number | null>(null)
+
+function openShareDialog(row: ReportTemplate) {
+  shareTemplateId.value = row.id
+  shareDialogVisible.value = true
+}
 function triggerImport() {
   importFileRef.value!.value = ''
   importFileRef.value!.click()
@@ -632,10 +856,10 @@ async function handleFileSelected(e: Event) {
 
   let strategy: 'create_new' | 'update' = 'create_new'
 
-  if (conflict?.exists) {
+  if (conflict?.conflict) {
     try {
       await ElMessageBox.confirm(
-        `已存在同名报表「${reportName}」（v${conflict.version}），请选择导入策略：`,
+        `已存在同名报表「${reportName}」（v${conflict.conflictVersion}），请选择导入策略：`,
         '同名冲突',
         {
           confirmButtonText: '覆盖更新',
@@ -687,7 +911,17 @@ async function handleBatchExport() {
   }
 }
 
-onMounted(fetchList)
+onMounted(async () => {
+  allFolders.value = await LreportFolderApi.list() || []
+  await fetchList()
+
+  // 从设计器 tab 切回时自动刷新列表
+  const onVisibilityChange = () => {
+    if (document.visibilityState === 'visible') fetchList()
+  }
+  document.addEventListener('visibilitychange', onVisibilityChange)
+  onUnmounted(() => document.removeEventListener('visibilitychange', onVisibilityChange))
+})
 </script>
 
 <style scoped lang="scss">
@@ -697,6 +931,30 @@ onMounted(fetchList)
   gap: 12px;
   background: #f5f6fa;
   min-height: 100%;
+}
+
+// ======== 两栏布局 ========
+.lreport-body {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.folder-sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: none;
+  :deep(.el-card__body) { padding: 8px 0; }
+}
+
+.lreport-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 // ======== 统计卡片 ========
@@ -979,15 +1237,19 @@ onMounted(fetchList)
 }
 
 // ======== 版本历史 ========
+// 去掉抽屉 body 默认 padding，改为在内容层控制
+:deep(.el-drawer__body) {
+  padding: 12px 16px;
+}
+
 .version-list {
-  padding: 0 4px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .version-item {
-  padding: 14px 16px;
+  padding: 10px 12px;
   border: 1px solid #ebeef5;
   border-radius: 8px;
   transition: border-color 0.2s;
@@ -998,70 +1260,162 @@ onMounted(fetchList)
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 
-    .version-tag-wrap { display: flex; gap: 6px; }
+    .version-tag-wrap { display: flex; gap: 6px; align-items: center; }
+
+    .version-actions {
+      display: flex;
+      gap: 4px;
+    }
   }
 
   .version-meta {
     font-size: 12px;
     color: #909399;
-
     .meta-divider { margin: 0 6px; }
   }
 
   .version-log {
-    margin-top: 6px;
+    margin-top: 5px;
     font-size: 12px;
     color: #606266;
-    padding: 6px 8px;
+    padding: 4px 8px;
     background: rgba(0,0,0,0.03);
     border-radius: 4px;
   }
 }
 
 // ======== 权限管理 ========
+
+// 消除 el-drawer 标题下方的 32px 默认间距
+// el-drawer 通过 teleport 挂到 body，被挂出去的元素不携带 [data-v-xxx]，
+// :deep() 无法穿透，必须用 :global() 写全局规则
+:global(.perm-drawer .el-drawer__header) {
+  margin-bottom: 0 !important;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ebeef5;
+}
+
+:global(.version-drawer .el-drawer__header) {
+  margin-bottom: 0 !important;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ebeef5;
+}
+
 .perm-drawer-content {
-  padding: 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 0 0;
 }
 
-.perm-add-section {
-  padding: 16px;
+.perm-report-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #f0f7ff;
+  border-radius: 6px;
+  color: #1677ff;
+  font-size: 13px;
+  font-weight: 500;
+
+  .el-icon { font-size: 15px; flex-shrink: 0; }
+  .perm-report-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.perm-add-card {
+  padding: 14px 16px;
   background: #f9fafb;
+  border: 1px solid #ebeef5;
   border-radius: 8px;
-  margin-bottom: 16px;
+
+  .perm-add-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #303133;
+    margin-bottom: 10px;
+  }
+
+  .perm-add-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 }
 
-.perm-list {
+.perm-list-section {
+  flex: 1;
+
+  .perm-list-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .perm-list-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #303133;
+  }
+}
+
+.perm-table-wrap {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.perm-item {
+.perm-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  padding: 10px 14px;
   border: 1px solid #ebeef5;
   border-radius: 8px;
+  transition: background 0.15s;
 
   &:hover { background: #fafafa; }
 
   .perm-subject {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: #303133;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+
+    .perm-subject-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .perm-subject-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: #303133;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      max-width: 160px;
+    }
   }
 
-  .perm-right {
+  .perm-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
   }
 }
+
 
 // ======== 空状态 ========
 .empty-state {

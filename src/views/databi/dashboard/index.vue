@@ -208,13 +208,15 @@ const handleCreate = async () => {
     })
     const id = await DashboardApi.createDashboard({ name: value })
     message.success('创建成功')
-    router.push({ path: '/databi/dashboard/design', query: { id: String(id) } })
+    const route = router.resolve({ path: '/databi/dashboard/design', query: { id: String(id) } })
+    window.open(route.href, '_blank')
   } catch {}
 }
 
-/** 进入设计器 */
+/** 进入设计器（新标签页） */
 const handleDesign = (id: number) => {
-  router.push({ path: '/databi/dashboard/design', query: { id: String(id) } })
+  const route = router.resolve({ path: '/databi/dashboard/design', query: { id: String(id) } })
+  window.open(route.href, '_blank')
 }
 
 /** 预览 (新标签页) */

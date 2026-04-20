@@ -59,10 +59,10 @@ onMounted(async () => {
 
 <style scoped lang="scss">
 .lreport-designer-page {
-  width: 100%;
-  height: calc(100vh - 84px); /* 84px = 顶部导航50px + TagsView34px */
-  overflow: hidden;
   display: flex;
+  width: 100%;
+  height: 100%; /* 84px = 顶部导航50px + TagsView34px */
+  overflow: hidden;
   align-items: center;
   justify-content: center;
 

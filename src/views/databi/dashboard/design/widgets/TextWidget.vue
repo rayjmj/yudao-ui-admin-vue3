@@ -1,110 +1,59 @@
 <template>
-  <div class="text-widget" :class="{ 'text-widget--marquee': isMarquee }">
-    <div v-if="isMarquee" class="marquee-wrapper" :style="textStyle">
-      <div class="marquee-content" :style="marqueeAnimStyle">
-        <span v-html="content"></span>
-        <span v-html="content" class="marquee-copy"></span>
+  <div class="text-widget" :style="containerStyle">
+    <!-- 滚动文字 -->
+    <div v-if="isMarquee" class="marquee-wrap">
+      <div class="marquee-inner" :style="{ animationDuration: marqueeSpeed + 's' }">
+        {{ content }}
       </div>
     </div>
-    <div v-else class="text-content" :style="textStyle" v-html="content"></div>
-    <div v-if="isEmpty" class="text-placeholder">
-      <Icon icon="ep:edit" :size="24" color="#c0c4cc" />
-      <span>双击编辑文本内容</span>
-    </div>
+    <!-- 富文本 -->
+    <div v-else-if="isRichText" class="rich-text" v-html="content"></div>
+    <!-- 普通文本 -->
+    <div v-else class="plain-text" :style="textStyle">{{ content }}</div>
   </div>
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ widget: any }>()
+import { computed } from 'vue'
+import type { DashboardWidget } from '@/databi-core/types'
+import type { TextExtra } from '@/databi-core/types'
 
-const config = computed(() => props.widget?.config || {})
-const styleConfig = computed(() => props.widget?.styleConfig || {})
+const props = defineProps<{ widget: DashboardWidget }>()
+const extra = computed(() => props.widget.extra as TextExtra)
+const isMarquee = computed(() => props.widget.type === 'text-marquee')
+const isRichText = computed(() => props.widget.type === 'rich-text')
+const content = computed(() => extra.value.content || '')
+const marqueeSpeed = computed(() => Math.max(5, 80 - (extra.value.speed || 50) * 0.6))
 
-const content = computed(() => config.value.content || '')
-const isEmpty = computed(() => !content.value || content.value === '<p></p>' || content.value === '<p><br></p>')
+const textStyle = computed(() => ({
+  fontSize: (extra.value.fontSize || 14) + 'px',
+  color: extra.value.fontColor || '#303133',
+  fontWeight: extra.value.fontWeight || 'normal',
+  textAlign: (extra.value.textAlign || 'left') as any,
+  lineHeight: extra.value.lineHeight || 1.6,
+  letterSpacing: (extra.value.letterSpacing || 0) + 'px',
+  whiteSpace: 'pre-wrap' as const
+}))
 
-const isMarquee = computed(() => {
-  return !!config.value.marquee
-})
-
-const textStyle = computed(() => {
-  const s = styleConfig.value
-  const c = config.value
-  return {
-    fontSize: (c.fontSize || s.fontSize || 14) + 'px',
-    color: c.color || s.color || '#333',
-    textAlign: c.textAlign || s.textAlign || 'left',
-    fontWeight: c.fontWeight || 'normal',
-    fontFamily: c.fontFamily || 'inherit',
-    lineHeight: 1.6
-  }
-})
-
-const marqueeAnimStyle = computed(() => {
-  const speed = config.value.speed || 50
-  const duration = Math.max(3, 200 / speed)
-  return {
-    animationDuration: duration + 's'
-  }
-})
+const containerStyle = computed(() => ({
+  background: props.widget.style.bgColor || 'transparent',
+  borderRadius: (props.widget.style.borderRadius || 0) + 'px',
+  padding: (props.widget.style.padding || 8) + 'px',
+}))
 </script>
 
-<style scoped lang="scss">
-.text-widget {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  padding: 4px;
-  position: relative;
-}
+<style scoped>
+.text-widget { width: 100%; height: 100%; overflow: hidden; box-sizing: border-box; }
+.plain-text, .rich-text { width: 100%; height: 100%; overflow: auto; }
 
-.text-content {
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  word-wrap: break-word;
-}
-
-.text-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  color: #c0c4cc;
-  font-size: 12px;
-}
-
-.text-widget--marquee {
-  overflow: hidden;
-}
-
-.marquee-wrapper {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
+.marquee-wrap { overflow: hidden; white-space: nowrap; height: 100%; display: flex; align-items: center; }
+.marquee-inner {
+  display: inline-block;
+  animation: marquee linear infinite;
   white-space: nowrap;
 }
-
-.marquee-content {
-  display: inline-flex;
-  animation: marquee-scroll linear infinite;
-
-  .marquee-copy {
-    padding-left: 60px;
-  }
-}
-
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+@keyframes marquee {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
 }
 </style>

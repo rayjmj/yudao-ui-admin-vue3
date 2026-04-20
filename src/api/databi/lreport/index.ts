@@ -14,6 +14,8 @@ export interface ReportTemplate {
   creatorName: string
   updateTime: string
   createTime: string
+  recentViewCount?: number
+  folderId?: number | null
 }
 
 export interface ReportVersion {
@@ -80,7 +82,7 @@ export const LuckReportApi = {
       url: '/report/lreport/template/import/check',
       params: { reportName }
     })
-    return res?.data
+    return res  // res 已是 LreportImportCheckRespVO，不需要再取 .data
   },
 
   /** 导入报表 */
@@ -168,6 +170,14 @@ export const LuckReportApi = {
     })
   },
 
+  /** 更新权限级别（直接 UPDATE，不删/加） */
+  updatePermission(templateId: number, permId: number, permission: string) {
+    return request.put({
+      url: `/report/lreport/template/${templateId}/permissions/${permId}`,
+      params: { permission }
+    })
+  },
+
   /** 撤销授权 */
   removePermission(templateId: number, permId: number) {
     return request.delete({
@@ -176,6 +186,11 @@ export const LuckReportApi = {
   },
 
   // -------- 搜索授权对象 --------
+
+  /** 记录访问日志 */
+  logAccess(id: number, accessType = 'preview') {
+    return request.post({ url: `/report/lreport/template/${id}/access-log`, params: { accessType } })
+  },
 
   /** 搜索用户/角色/部门（用于权限管理添加授权） */
   async searchSubjects(

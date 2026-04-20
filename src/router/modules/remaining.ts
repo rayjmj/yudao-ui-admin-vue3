@@ -977,6 +977,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
       hidden: true,
       canTo: true,
       noTagsView: true,
+      fullPage: true,
       title: '仪表盘设计'
     }
   },
@@ -1001,6 +1002,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
       hidden: true,
       canTo: true,
       noTagsView: true,
+      fullPage: true,
       title: '大屏设计'
     }
   },
@@ -1049,6 +1051,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
       hidden: true,
       canTo: true,
       noTagsView: true,
+      fullPage: true,
       title: '报表设计'
     }
   },
@@ -1061,7 +1064,21 @@ const remainingRouter: AppRouteRecordRaw[] = [
       hidden: true,
       canTo: true,
       noTagsView: true,
+      fullPage: true,
       title: '报表预览'
+    }
+  },
+  {
+    path: '/share/lreport/:token',
+    component: () => import('@/views/databi/lreport/share/index.vue'),
+    name: 'LuckReportShare',
+    meta: {
+      noCache: true,
+      hidden: true,
+      canTo: true,
+      noTagsView: true,
+      noLayout: true,
+      title: '报表分享'
     }
   },
   {
