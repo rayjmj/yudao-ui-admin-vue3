@@ -516,7 +516,7 @@ import {
   Clock, Lock, Document, ArrowDown, Hide, User, UserFilled, OfficeBuilding,
   Upload, Download, Share, FolderOpened
 } from '@element-plus/icons-vue'
-import { LuckReportApi, type ReportTemplate } from '@/api/databi/lreport'
+import { LuckReportApi, type ReportTemplate } from '@/api/report/lreport'
 import ShareDialog from './ShareDialog.vue'
 import FolderPanel from './FolderPanel.vue'
 import FolderSelectDialog from './FolderSelectDialog.vue'

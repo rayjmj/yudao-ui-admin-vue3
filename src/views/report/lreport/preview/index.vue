@@ -65,8 +65,8 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Loading, ZoomIn, ZoomOut, Refresh, Download, Share } from '@element-plus/icons-vue'
 import { loadLuckReport } from '@/plugins/luckReport'
-import { LuckReportApi } from '@/api/databi/lreport'
-import ShareDialog from '@/views/databi/lreport/ShareDialog.vue'
+import { LuckReportApi } from '@/api/report/lreport'
+import ShareDialog from '@/views/report/ShareDialog.vue'
 
 const route = useRoute()
 const router = useRouter()

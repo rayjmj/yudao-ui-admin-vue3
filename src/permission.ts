@@ -62,7 +62,7 @@ const whiteList = [
 ]
 
 // 路由前缀白名单（支持动态路由参数，如 /embedded-chat/:assistantId）
-const whitePrefixList = ['/embedded-chat/', '/databi/share/']
+const whitePrefixList = ['/embedded-chat/', '/share/lreport/']
 
 // 路由加载前
 router.beforeEach(async (to, from, next) => {

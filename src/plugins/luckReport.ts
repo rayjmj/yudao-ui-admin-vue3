@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { getAccessToken } from '@/utils/auth'
-import { LuckReportApi } from '@/api/databi/lreport'
-import { LreportFolderApi } from '@/api/databi/lreportFolder'
+import { LuckReportApi } from '@/api/report/lreport'
+import { LreportFolderApi } from '@/api/report/lreportFolder'
 
 // luck-report servletPrefix 默认是 report，直接对应控制器路径 /report/**
 const LUCK_REPORT_API_BASE = '/report'

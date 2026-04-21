@@ -921,130 +921,10 @@ const remainingRouter: AppRouteRecordRaw[] = [
       }
     ]
   },
-  // ========== DataBI 模块：非菜单页面（设计器 / 预览 / 查看器） ==========
-  // --- Layout 包裹的隐藏页面（仪表盘查看 / 填报子页面） ---
+  // ========== LuckReport 报表模块（已迁移到 src/views/report/） ==========
   {
-    path: '/databi',
-    component: Layout,
-    name: 'DatabiRemaining',
-    meta: { hidden: true },
-    children: [
-      {
-        path: 'viewer/dashboard/view',
-        component: () => import('@/views/databi/viewer/dashboard/view.vue'),
-        name: 'DatabiViewerDashboardView',
-        meta: {
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          title: '查看仪表盘',
-          activeMenu: '/databi/my-report'
-        }
-      },
-      {
-        path: 'entry/task',
-        component: () => import('@/views/databi/entry/task/index.vue'),
-        name: 'DatabiEntryTask',
-        meta: {
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          title: '填报任务',
-          activeMenu: '/databi/develop/entry'
-        }
-      },
-      {
-        path: 'entry/record',
-        component: () => import('@/views/databi/entry/record/index.vue'),
-        name: 'DatabiEntryRecord',
-        meta: {
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          title: '填报记录',
-          activeMenu: '/databi/develop/entry'
-        }
-      }
-    ]
-  },
-  // --- 独立全屏页面（无 Layout 包裹，自带导航栏/全屏画布） ---
-  {
-    path: '/databi/dashboard/design',
-    component: () => import('@/views/databi/dashboard/design/index.vue'),
-    name: 'DatabiDashboardDesign',
-    meta: {
-      noCache: true,
-      hidden: true,
-      canTo: true,
-      noTagsView: true,
-      fullPage: true,
-      title: '仪表盘设计'
-    }
-  },
-  {
-    path: '/databi/dashboard/preview',
-    component: () => import('@/views/databi/dashboard/preview/index.vue'),
-    name: 'DatabiDashboardPreview',
-    meta: {
-      noCache: true,
-      hidden: true,
-      canTo: true,
-      noTagsView: true,
-      title: '仪表盘预览'
-    }
-  },
-  {
-    path: '/databi/screen/design',
-    component: () => import('@/views/databi/screen/design/index.vue'),
-    name: 'DatabiScreenDesign',
-    meta: {
-      noCache: true,
-      hidden: true,
-      canTo: true,
-      noTagsView: true,
-      fullPage: true,
-      title: '大屏设计'
-    }
-  },
-  {
-    path: '/databi/screen/preview',
-    component: () => import('@/views/databi/screen/preview/index.vue'),
-    name: 'DatabiScreenPreview',
-    meta: {
-      noCache: true,
-      hidden: true,
-      canTo: true,
-      noTagsView: true,
-      title: '大屏预览'
-    }
-  },
-  {
-    path: '/databi/viewer/screen/view',
-    component: () => import('@/views/databi/viewer/screen/view.vue'),
-    name: 'DatabiViewerScreenView',
-    meta: {
-      noCache: true,
-      hidden: true,
-      canTo: true,
-      noTagsView: true,
-      title: '查看大屏'
-    }
-  },
-  // --- 公开分享页面（免登录） ---
-  {
-    path: '/databi/share/:token',
-    component: () => import('@/views/databi/share/index.vue'),
-    name: 'DatabiSharePublic',
-    meta: {
-      hidden: true,
-      title: '数据分享',
-      noTagsView: true
-    }
-  },
-  // ========== LuckReport 报表模块：设计器 / 预览 ==========
-  {
-    path: '/databi/lreport/designer',
-    component: () => import('@/views/databi/lreport/designer/index.vue'),
+    path: '/report/designer',
+    component: () => import('@/views/report/lreport/designer/index.vue'),
     name: 'LuckReportDesigner',
     meta: {
       noCache: true,
@@ -1056,8 +936,8 @@ const remainingRouter: AppRouteRecordRaw[] = [
     }
   },
   {
-    path: '/databi/lreport/preview',
-    component: () => import('@/views/databi/lreport/preview/index.vue'),
+    path: '/report/preview',
+    component: () => import('@/views/report/lreport/preview/index.vue'),
     name: 'LuckReportPreview',
     meta: {
       noCache: true,
@@ -1070,7 +950,7 @@ const remainingRouter: AppRouteRecordRaw[] = [
   },
   {
     path: '/share/lreport/:token',
-    component: () => import('@/views/databi/lreport/share/index.vue'),
+    component: () => import('@/views/report/lreport/share/index.vue'),
     name: 'LuckReportShare',
     meta: {
       noCache: true,
