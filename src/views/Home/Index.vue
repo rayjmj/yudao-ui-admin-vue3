@@ -295,8 +295,11 @@ const shortcut = computed(() => {
     if (!title) continue
     let url = (r.redirect as string) || path
     if (r.children?.length && !r.redirect) {
-      const first = r.children[0]
-      url = pathResolve(path, first.path || '')
+      const firstLeaf = (node: any, base: string): string => {
+        if (!node.children?.length) return pathResolve(base, node.path || '')
+        return firstLeaf(node.children[0], pathResolve(base, node.path || ''))
+      }
+      url = firstLeaf(r.children[0], path)
     }
     if (url.startsWith('http')) continue
     if (!url.startsWith('/')) url = '/' + url
