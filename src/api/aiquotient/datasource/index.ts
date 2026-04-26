@@ -36,6 +36,7 @@ export interface AqFieldVO {
   fieldComment?: string
   customComment?: string
   checked: boolean
+  enumValues?: string
 }
 
 export const AqDatasourceApi = {
@@ -65,6 +66,16 @@ export const AqDatasourceApi = {
     await request.put({ url: '/aiquotient/datasource/table/update-checked', data }),
   updateFieldChecked: async (id: number, checked: boolean) =>
     await request.put({ url: `/aiquotient/datasource/field/update-checked?id=${id}&checked=${checked}` }),
+  updateFieldEnumValues: async (id: number, enumValues: string) =>
+    await request.put({ url: `/aiquotient/datasource/field/update-enum-values?id=${id}&enumValues=${encodeURIComponent(enumValues)}` }),
   updateComment: async (data: { id: number; type: 'table' | 'field'; customComment: string }) =>
-    await request.put({ url: '/aiquotient/datasource/update-comment', data })
+    await request.put({ url: '/aiquotient/datasource/update-comment', data }),
+
+  // ===== 访问控制 =====
+  getDatasourceAccess: async (datasourceId: number) =>
+    await request.get({ url: `/aiquotient/datasource/access/get?datasourceId=${datasourceId}` }),
+  saveDatasourceAccess: async (data: { datasourceId: number; subjectType: number; subjectIds: number[] }) =>
+    await request.post({ url: '/aiquotient/datasource/access/save', data }),
+  getMyDatasourceList: async (): Promise<AqDatasourceVO[]> =>
+    await request.get({ url: '/aiquotient/datasource/my-list' })
 }

@@ -34,17 +34,17 @@
 
   <!-- 列表 -->
   <ContentWrap>
-    <el-table v-loading="loading" :data="list">
+    <el-table v-loading="loading" :data="list" style="width: 100%">
       <el-table-column label="编号" align="center" prop="id" width="80" />
-      <el-table-column label="名称" align="center" prop="name" />
+      <el-table-column label="名称" align="center" prop="name" min-width="130" />
       <el-table-column label="类型" align="center" prop="type" width="120">
         <template #default="scope">
           <el-tag>{{ typeLabels[scope.row.type] || '未知' }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="主机" align="center" prop="host" />
-      <el-table-column label="端口" align="center" prop="port" width="100" />
-      <el-table-column label="数据库" align="center" prop="databaseName" />
+      <el-table-column label="主机" align="center" prop="host" min-width="140" show-overflow-tooltip />
+      <el-table-column label="端口" align="center" prop="port" width="80" />
+      <el-table-column label="数据库" align="center" prop="dbName" min-width="120" show-overflow-tooltip />
       <el-table-column label="状态" align="center" prop="status" width="80">
         <template #default="scope">
           <el-tag :type="scope.row.status === 0 ? 'success' : 'danger'">
@@ -52,24 +52,17 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime" width="180" :formatter="dateFormatter" />
-      <el-table-column label="操作" align="center" width="360">
+      <el-table-column label="创建时间" align="center" prop="createTime" width="170" :formatter="dateFormatter" />
+      <el-table-column label="操作" align="center" width="350" fixed="right">
         <template #default="scope">
-          <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['ai:aq-datasource:update']">
-            编辑
-          </el-button>
-          <el-button link type="primary" @click="handleManageSchema(scope.row)" v-hasPermi="['ai:aq-datasource:update']">
-            表管理
-          </el-button>
-          <el-button link type="primary" @click="handleSyncSchema(scope.row)" v-hasPermi="['ai:aq-datasource:update']">
-            同步结构
-          </el-button>
-          <el-button link type="primary" @click="handleTestConnection(scope.row)" v-hasPermi="['ai:aq-datasource:query']">
-            测试连接
-          </el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['ai:aq-datasource:delete']">
-            删除
-          </el-button>
+          <div style="white-space: nowrap">
+            <el-button link type="primary" @click="openForm('update', scope.row.id)" v-hasPermi="['ai:aq-datasource:update']">编辑</el-button>
+            <el-button link type="primary" @click="handleManageSchema(scope.row)" v-hasPermi="['ai:aq-datasource:update']">表管理</el-button>
+            <el-button link type="primary" @click="openAccessControl(scope.row.id)" v-hasPermi="['ai:aq-datasource:update']">访问控制</el-button>
+            <el-button link type="primary" @click="handleSyncSchema(scope.row)" v-hasPermi="['ai:aq-datasource:update']">同步</el-button>
+            <el-button link type="primary" @click="handleTestConnection(scope.row)" v-hasPermi="['ai:aq-datasource:query']">测试</el-button>
+            <el-button link type="danger" @click="handleDelete(scope.row.id)" v-hasPermi="['ai:aq-datasource:delete']">删除</el-button>
+          </div>
         </template>
       </el-table-column>
     </el-table>
@@ -80,12 +73,15 @@
   <DatasourceForm ref="formRef" @success="getList" />
   <!-- 表结构管理弹窗 -->
   <SchemaManager ref="schemaManagerRef" />
+  <!-- 访问控制弹窗 -->
+  <AccessControlDialog ref="accessControlRef" />
 </template>
 <script lang="ts" setup>
 import { dateFormatter } from '@/utils/formatTime'
 import { AqDatasourceApi } from '@/api/aiquotient/datasource'
 import DatasourceForm from './DatasourceForm.vue'
 import SchemaManager from './SchemaManager.vue'
+import AccessControlDialog from './AccessControlDialog.vue'
 
 defineOptions({ name: 'AqDatasource' })
 
@@ -130,12 +126,17 @@ const resetQuery = () => {
 
 const formRef = ref()
 const schemaManagerRef = ref()
+const accessControlRef = ref()
 const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
 
 const handleManageSchema = (row: any) => {
   schemaManagerRef.value.open(row.id)
+}
+
+const openAccessControl = (id: number) => {
+  accessControlRef.value.open(id)
 }
 
 const handleDelete = async (id: number) => {

@@ -85,7 +85,7 @@
 import { ref, computed, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Folder, FolderAdd, Files, Edit, Delete } from '@element-plus/icons-vue'
-import { LreportFolderApi, buildFolderTree, type FolderNode } from '@/api/databi/lreportFolder'
+import { LreportFolderApi, buildFolderTree, type FolderNode } from '@/api/report/lreportFolder'
 
 const props = defineProps<{ modelValue: number | null; totalCount?: number }>()
 const emit = defineEmits(['update:modelValue', 'change'])

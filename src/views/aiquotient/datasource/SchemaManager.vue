@@ -44,6 +44,34 @@
                   <span class="field-name">{{ field.fieldName }}</span>
                   <el-tag size="small" type="info" class="field-type">{{ field.fieldType }}</el-tag>
                   <span class="field-comment">{{ field.customComment || field.fieldComment || '' }}</span>
+                  <!-- 枚举值编辑 -->
+                  <el-tooltip content="配置枚举值说明，帮助 AI 理解字段含义" placement="top">
+                    <el-popover
+                      placement="bottom"
+                      width="300"
+                      trigger="click"
+                    >
+                      <template #reference>
+                        <el-tag
+                          size="small"
+                          :type="field.enumValues ? 'success' : 'info'"
+                          class="cursor-pointer ml-4px"
+                        >
+                          {{ field.enumValues ? '枚举✓' : '枚举' }}
+                        </el-tag>
+                      </template>
+                      <div>
+                        <div class="text-13px text-gray-500 mb-8px">枚举值说明（如：0=启用,1=禁用）</div>
+                        <el-input
+                          :model-value="field.enumValues || ''"
+                          type="textarea"
+                          :rows="3"
+                          placeholder="0=启用,1=禁用 或 male=男,female=女"
+                          @change="(val: string) => handleEnumValuesChange(field, val)"
+                        />
+                      </div>
+                    </el-popover>
+                  </el-tooltip>
                 </div>
               </div>
               <el-empty v-else description="暂无字段" :image-size="40" />
@@ -207,6 +235,17 @@ const handleFieldCheckedChange = async (field: AqFieldVO, val: boolean) => {
     field.checked = val
   } catch {
     message.error('更新失败')
+  }
+}
+
+/** 枚举值保存 */
+const handleEnumValuesChange = async (field: any, val: string) => {
+  try {
+    await AqDatasourceApi.updateFieldEnumValues(field.id, val)
+    field.enumValues = val
+    message.success('枚举值已保存')
+  } catch {
+    message.error('保存失败')
   }
 }
 

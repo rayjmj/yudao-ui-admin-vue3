@@ -109,7 +109,7 @@ const formTitle = ref('')
 const formRef = ref()
 const submitting = ref(false)
 const formData = ref<AqViewVO>({
-  datasourceId: 0, viewName: '', viewComment: '', viewSql: '', columns: '', status: 0
+  datasourceId: undefined as any, viewName: '', viewComment: '', viewSql: '', columns: '', status: 0
 })
 const formRules = {
   datasourceId: [{ required: true, message: '请选择数据源', trigger: 'change' }],
@@ -123,7 +123,7 @@ const openForm = (type: string, row?: AqViewVO) => {
     formData.value = { ...row }
   } else {
     formData.value = {
-      datasourceId: queryParams.datasourceId || 0,
+      datasourceId: queryParams.datasourceId || undefined as any,
       viewName: '', viewComment: '', viewSql: '', columns: '', status: 0
     }
   }

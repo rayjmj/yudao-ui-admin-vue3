@@ -7710,7 +7710,21 @@ const messages = {
       deleteConfirm: 'Delete conversation - {title}?',
       deleteSuccess: 'Conversation deleted',
       clearUnpinnedConfirm: 'This will clear all conversations except pinned ones.',
-      clearUnpinnedSuccess: 'Operation succeeded!'
+      clearUnpinnedSuccess: 'Operation succeeded!',
+      manager: {
+        conversationId: 'Conversation ID',
+        conversationIdPlaceholder: 'Enter conversation ID',
+        userId: 'User ID',
+        userIdPlaceholder: 'Select user',
+        messageId: 'Message ID',
+        user: 'User',
+        role: 'Role',
+        messageType: 'Message Type',
+        model: 'Model',
+        content: 'Content',
+        replyId: 'Reply Message ID',
+        useContext: 'Use Context'
+      }
     },
     manager: {
       conversationId: 'Conversation ID',

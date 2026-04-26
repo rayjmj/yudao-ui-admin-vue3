@@ -21,8 +21,35 @@
         </div>
       </div>
 
-      <!-- 错误信息 -->
-      <div v-if="message.errorMsg" class="aq-error-block">
+      <!-- 权限不足（友好提示） -->
+      <div v-if="message.errorMsg === '__NO_PERMISSION__'" class="aq-noperm-block">
+        <div class="aq-noperm-icon">🔒</div>
+        <div class="aq-noperm-content">
+          <div class="aq-noperm-title">暂无权限查询该内容</div>
+          <div class="aq-noperm-desc">您当前使用的数据源不包含此类数据，如需查询请联系管理员开通相应权限。</div>
+        </div>
+      </div>
+
+      <!-- 澄清选项 -->
+      <div v-else-if="message.clarify" class="aq-clarify-block">
+        <div class="aq-clarify-question">
+          <Icon icon="ep:question-filled" class="text-14px mr-6px" />
+          {{ message.clarify.question }}
+        </div>
+        <div class="aq-clarify-options">
+          <button
+            v-for="(opt, i) in message.clarify.options"
+            :key="i"
+            class="aq-clarify-option"
+            @click="handleClarifyOption(opt)"
+          >
+            {{ opt }}
+          </button>
+        </div>
+      </div>
+
+      <!-- 普通错误信息 -->
+      <div v-else-if="message.errorMsg" class="aq-error-block">
         <Icon icon="ep:warning-filled" class="text-16px flex-shrink-0" />
         <span>{{ message.errorMsg }}</span>
       </div>
@@ -127,7 +154,7 @@ const msg = useMessage()
 
 // 仅在"思考中"状态（无任何内容输出）时收缩气泡宽度
 const isThinkingOnly = computed(() =>
-  !props.message.finished && !props.message.errorMsg &&
+  !props.message.finished && !props.message.errorMsg && !props.message.clarify &&
   !props.message.chartConfig && !props.message.analysis && !props.message.predict
 )
 
@@ -135,6 +162,12 @@ const handleFeedback = (value: number) => {
   if (props.message.recordId) {
     emit('feedback', props.message.recordId, value)
   }
+}
+
+/** 用户点击澄清选项，把选择追加到原问题后重新发问 */
+const handleClarifyOption = (option: string) => {
+  // 找到当前 AI 消息对应的用户问题（上一条消息）
+  emit('askQuestion', option)
 }
 
 const handleExport = () => {
@@ -346,6 +379,72 @@ const parsedQuestions = computed(() => {
   border-radius: 10px;
   align-items: flex-start;
   gap: 8px;
+}
+
+/* 澄清选项块 */
+.aq-clarify-block {
+  padding: 14px 16px;
+  margin: 12px 18px;
+  background: linear-gradient(135deg, rgb(250 245 255 / 80%), rgb(245 240 255 / 60%));
+  border: 1px solid rgb(139 92 246 / 20%);
+  border-radius: 12px;
+}
+.aq-clarify-question {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6d28d9;
+  margin-bottom: 12px;
+}
+.aq-clarify-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.aq-clarify-option {
+  padding: 6px 14px;
+  font-size: 13px;
+  color: #7c3aed;
+  background: #fff;
+  border: 1.5px solid rgb(139 92 246 / 40%);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.aq-clarify-option:hover {
+  background: #7c3aed;
+  color: #fff;
+  border-color: #7c3aed;
+}
+
+/* 权限不足友好提示块 */
+.aq-noperm-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  margin: 12px 18px;
+  background: linear-gradient(135deg, rgb(245 245 255 / 80%), rgb(235 235 255 / 60%));
+  border: 1px solid rgb(99 102 241 / 20%);
+  border-radius: 12px;
+}
+.aq-noperm-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.aq-noperm-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4338ca;
+  margin-bottom: 4px;
+}
+.aq-noperm-desc {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.6;
 }
 
 /* ===== 内容区块 ===== */
@@ -601,6 +700,25 @@ const parsedQuestions = computed(() => {
     color: #fca5a5;
     background: rgb(239 68 68 / 8%);
     border-color: rgb(239 68 68 / 20%);
+  }
+
+  .aq-noperm-block {
+    background: rgb(99 102 241 / 8%);
+    border-color: rgb(99 102 241 / 20%);
+    .aq-noperm-title { color: #a5b4fc; }
+    .aq-noperm-desc { color: #94a3b8; }
+  }
+
+  .aq-clarify-block {
+    background: rgb(139 92 246 / 8%);
+    border-color: rgb(139 92 246 / 20%);
+    .aq-clarify-question { color: #c4b5fd; }
+    .aq-clarify-option {
+      background: rgb(139 92 246 / 10%);
+      border-color: rgb(139 92 246 / 30%);
+      color: #c4b5fd;
+      &:hover { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+    }
   }
 
   .aq-tag-sql {

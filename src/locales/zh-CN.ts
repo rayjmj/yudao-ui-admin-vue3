@@ -7714,7 +7714,21 @@ const messages = {
       deleteConfirm: '确定删除对话「{title}」？',
       deleteSuccess: '对话已删除',
       clearUnpinnedConfirm: '将清空除置顶外的所有对话。',
-      clearUnpinnedSuccess: '操作成功！'
+      clearUnpinnedSuccess: '操作成功！',
+      manager: {
+        conversationId: '对话编号',
+        conversationIdPlaceholder: '请输入对话编号',
+        userId: '用户编号',
+        userIdPlaceholder: '请选择用户',
+        messageId: '消息编号',
+        user: '用户',
+        role: '角色',
+        messageType: '消息类型',
+        model: '模型',
+        content: '内容',
+        replyId: '回复消息编号',
+        useContext: '使用上下文'
+      }
     },
     manager: {
       conversationId: '对话编号',

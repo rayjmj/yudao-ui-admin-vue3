@@ -78,14 +78,11 @@
             :is-dark="isDark"
           />
           <!-- 消息列表 -->
-          <MessageList
+          <QaMessageList
             v-if="!activeMessageListLoading && messageList.length > 0 && activeConversation"
             ref="messageRef"
-            :conversation="activeConversation"
             :list="messageList"
             @on-delete-success="handleMessageDelete"
-            @on-edit="handleMessageEdit"
-            @on-refresh="handleMessageRefresh"
           />
         </div>
 
@@ -138,11 +135,11 @@
 <script setup lang="ts">
 import { ChatMessageApi, ChatMessageVO } from '@/api/ai/chat/message'
 import { ChatConversationApi, ChatConversationVO } from '@/api/ai/chat/conversation'
-import MessageList from '@/views/ai/chat/index/components/message/MessageList.vue'
 import MessageLoading from '@/views/ai/chat/index/components/message/MessageLoading.vue'
 import KnowledgeSelector from './components/KnowledgeSelector.vue'
 import ConversationHistory from './components/ConversationHistory.vue'
 import QaEmpty from './components/QaEmpty.vue'
+import QaMessageList from './components/QaMessageList.vue'
 
 /** AI 知识库 */
 defineOptions({ name: 'AiKnowledgeQa' })
@@ -182,7 +179,7 @@ const receiveMessageDisplayedText = ref('')
 const isComposing = ref(false)
 const conversationInAbortController = ref<any>()
 const prompt = ref<string>('')
-const enableContext = ref<boolean>(true)
+const enableContext = ref<boolean>(false)
 
 // ============== 知识库问答系统提示词 ==============
 const KNOWLEDGE_QA_SYSTEM_PROMPT =
@@ -294,7 +291,7 @@ const handleMessageDelete = async () => {
 }
 
 const handleGoTopMessage = () => {
-  if (messageRef.value) messageRef.value.handlerGoTop()
+  if (messageRef.value) messageRef.value.scrollToBottom()
 }
 
 // ============== 消息发送 ==============
@@ -400,9 +397,9 @@ const handleMessageEdit = (msg: ChatMessageVO) => { prompt.value = msg.content }
 const handleMessageRefresh = (msg: ChatMessageVO) => { doSendMessage(msg.content) }
 
 // ============== 滚动 & 打字机 ==============
-const scrollToBottom = async (isIgnore?: boolean) => {
+const scrollToBottom = async (_isIgnore?: boolean) => {
   await nextTick()
-  if (messageRef.value) messageRef.value.scrollToBottom(isIgnore)
+  if (messageRef.value) messageRef.value.scrollToBottom()
 }
 
 const textRoll = async () => {

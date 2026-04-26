@@ -39,6 +39,12 @@
           class="!w-240px"
         />
       </el-form-item>
+      <el-form-item label="反馈" prop="feedback">
+        <el-select v-model="queryParams.feedback" clearable placeholder="全部" class="!w-120px" @change="handleQuery">
+          <el-option label="👍 点赞" :value="1" />
+          <el-option label="👎 点踩" :value="-1" />
+        </el-select>
+      </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" /> {{ t('common.search') }}</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" /> {{ t('common.reset') }}</el-button>
@@ -77,6 +83,13 @@
       <el-table-column :label="t('ai.chat.manager.useContext')" align="center" prop="useContext" width="100">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.INFRA_BOOLEAN_STRING" :value="scope.row.useContext" />
+        </template>
+      </el-table-column>
+      <el-table-column label="反馈" align="center" prop="feedback" width="80">
+        <template #default="scope">
+          <Icon v-if="scope.row.feedback === 1" icon="ep:thumb-up" class="text-green-500 text-16px" />
+          <Icon v-else-if="scope.row.feedback === -1" icon="ep:thumb-down" class="text-red-500 text-16px" />
+          <span v-else class="text-gray-300">-</span>
         </template>
       </el-table-column>
       <el-table-column :label="t('common.operate')" align="center" fixed="right">
@@ -121,7 +134,8 @@ const queryParams = reactive({
   conversationId: undefined,
   userId: undefined,
   content: undefined,
-  createTime: []
+  createTime: [],
+  feedback: undefined as number | undefined
 })
 const queryFormRef = ref() // 搜索的表单
 const userNicknameMap = reactive<Record<number, string>>({})

@@ -17,6 +17,29 @@
 
   <!-- 列表 -->
   <ContentWrap>
+    <!-- 统计卡片 -->
+    <div class="flex gap-16px mb-16px flex-wrap">
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.total }}</div>
+        <div class="stat-label">总问答数</div>
+      </div>
+      <div class="stat-card stat-card--success">
+        <div class="stat-value">{{ stats.successCount }}</div>
+        <div class="stat-label">成功 {{ stats.successRate }}</div>
+      </div>
+      <div class="stat-card stat-card--danger">
+        <div class="stat-value">{{ stats.errorCount }}</div>
+        <div class="stat-label">失败 {{ stats.errorRate }}</div>
+      </div>
+      <div class="stat-card stat-card--warning">
+        <div class="stat-value">{{ stats.likeCount }}</div>
+        <div class="stat-label">👍 点赞 {{ stats.likeRate }}</div>
+      </div>
+      <div class="stat-card stat-card--info">
+        <div class="stat-value">{{ stats.dislikeCount }}</div>
+        <div class="stat-label">👎 点踩 {{ stats.dislikeRate }}</div>
+      </div>
+    </div>
     <el-table v-loading="loading" :data="list" :stripe="true">
       <el-table-column label="编号" align="center" prop="id" width="80" />
       <el-table-column label="会话ID" align="center" prop="chatId" width="90" />
@@ -49,13 +72,18 @@
       </el-table-column>
       <el-table-column label="数据源ID" align="center" prop="datasourceId" width="90" />
       <el-table-column label="创建时间" align="center" prop="createTime" width="180" :formatter="dateFormatter" />
-      <el-table-column label="操作" align="center" width="260" fixed="right">
+      <el-table-column label="操作" align="center" width="300" fixed="right">
         <template #default="scope">
           <el-button link type="primary" @click="handleViewDetail(scope.row)" v-hasPermi="['ai:aq-chat-record:query']">
             详情
           </el-button>
           <el-button link type="primary" @click="handleViewLogs(scope.row)" v-hasPermi="['ai:aq-audit:query']">
             日志
+          </el-button>
+          <el-button link type="success" @click="handleAddTraining(scope.row)"
+            v-if="scope.row.finished && scope.row.sqlText && !scope.row.errorMsg"
+            v-hasPermi="['ai:aq-training:create']">
+            加入训练
           </el-button>
           <el-button link type="primary" @click="handleExport(scope.row.id)" v-hasPermi="['ai:aq-chat-record:export']">
             导出
@@ -192,13 +220,15 @@
 import { dateFormatter } from '@/utils/formatTime'
 import { AqChatApi } from '@/api/aiquotient/chat'
 import { AqChatLogApi, OperationLabels } from '@/api/aiquotient/chatLog'
+import { AqTrainingApi } from '@/api/aiquotient/training'
+import { AqDatasourceApi } from '@/api/aiquotient/datasource'
 
 defineOptions({ name: 'AqChatRecord' })
 
 const message = useMessage()
 const loading = ref(true)
 const total = ref(0)
-const list = ref([])
+const list = ref<any[]>([])
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -206,6 +236,28 @@ const queryParams = reactive({
   userId: undefined
 })
 const queryFormRef = ref()
+
+// 统计数据
+const stats = computed(() => {
+  const all = list.value
+  const finished = all.filter(r => r.finished)
+  const successCount = finished.filter(r => !r.errorMsg).length
+  const errorCount = finished.filter(r => !!r.errorMsg).length
+  const likeCount = all.filter(r => r.feedback === 1).length
+  const dislikeCount = all.filter(r => r.feedback === -1).length
+  const pct = (n: number, d: number) => d > 0 ? `${Math.round(n * 100 / d)}%` : '-'
+  return {
+    total: total.value,
+    successCount,
+    errorCount,
+    likeCount,
+    dislikeCount,
+    successRate: pct(successCount, finished.length),
+    errorRate: pct(errorCount, finished.length),
+    likeRate: pct(likeCount, all.length),
+    dislikeRate: pct(dislikeCount, all.length)
+  }
+})
 
 // 详情弹窗
 const detailVisible = ref(false)
@@ -353,6 +405,20 @@ const handleExport = async (id: number) => {
   }
 }
 
+/** 一键加入训练样例 */
+const handleAddTraining = async (row: any) => {
+  try {
+    await message.confirm(`将此问答加入训练样例？\n\n问题：${row.question}\nSQL：${row.sqlText}`, '加入训练')
+    await AqTrainingApi.createTraining({
+      datasourceId: row.datasourceId,
+      question: row.question,
+      sqlText: row.sqlText,
+      status: 0
+    })
+    message.success('已加入训练样例')
+  } catch {}
+}
+
 /** 删除记录 */
 const handleDelete = async (id: number) => {
   try {
@@ -398,3 +464,23 @@ onMounted(() => {
   getList()
 })
 </script>
+
+<style scoped>
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  border: 1px solid #e4e7ed;
+  min-width: 90px;
+}
+.stat-card--success { background: #f0faf0; border-color: #b3e6b3; }
+.stat-card--danger  { background: #fff5f5; border-color: #ffc0c0; }
+.stat-card--warning { background: #fffbf0; border-color: #ffe0a0; }
+.stat-card--info    { background: #f5f8ff; border-color: #c0d0ff; }
+.stat-value { font-size: 22px; font-weight: 700; color: #303133; line-height: 1.2; }
+.stat-label { font-size: 12px; color: #909399; margin-top: 4px; }
+</style>

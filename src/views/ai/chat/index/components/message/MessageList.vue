@@ -42,6 +42,25 @@
             >
               <img class="h-17px" src="@/assets/ai/delete.svg" />
             </el-button>
+            <!-- 点赞/点踩 -->
+            <el-button
+              v-if="item.id > 0"
+              link
+              :class="['flex items-center hover:cursor-pointer', item.feedback === 1 ? 'text-green-500' : 'text-gray-400 hover:text-green-500']"
+              @click="onFeedback(item, 1)"
+              title="有帮助"
+            >
+              <Icon icon="ep:thumb-up" class="text-16px" />
+            </el-button>
+            <el-button
+              v-if="item.id > 0"
+              link
+              :class="['flex items-center hover:cursor-pointer', item.feedback === -1 ? 'text-red-500' : 'text-gray-400 hover:text-red-400']"
+              @click="onFeedback(item, -1)"
+              title="没有帮助"
+            >
+              <Icon icon="ep:thumb-down" class="text-16px" />
+            </el-button>
           </div>
         </div>
       </div>
@@ -216,6 +235,13 @@ const onDelete = async (id) => {
   message.success('删除成功！')
   // 回调
   emits('onDeleteSuccess')
+}
+
+/** 消息反馈（点赞/点踩，再次点击取消） */
+const onFeedback = async (item: ChatMessageVO, feedback: number) => {
+  const newFeedback = item.feedback === feedback ? 0 : feedback
+  await ChatMessageApi.feedbackChatMessage(item.id, newFeedback)
+  item.feedback = newFeedback === 0 ? undefined : newFeedback
 }
 
 /** 刷新 */

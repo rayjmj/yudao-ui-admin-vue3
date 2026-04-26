@@ -92,7 +92,7 @@ const formRules = reactive<FormRules>({
   sort: [{ required: true, message: () => t('system.dept.form.sortRequired'), trigger: 'blur' }],
   email: [{ type: 'email', message: () => t('system.dept.form.emailInvalid'), trigger: ['blur', 'change'] }],
   phone: [
-    { pattern: /^1[3|4|5|6|7|8|9][0-9]\d{8}$/, message: () => t('system.dept.form.phoneInvalid'), trigger: 'blur' }
+    { pattern: /^(?:(?:\+|00)86)?1(?:3[\d]|4[5-79]|5[0-35-9]|6[5-7]|7[0-8]|8[\d]|9[189])\d{8}$/, message: () => t('system.dept.form.phoneInvalid'), trigger: 'blur' }
   ],
   status: [{ required: true, message: () => t('system.dept.form.statusRequired'), trigger: 'blur' }]
 })

@@ -94,9 +94,31 @@
       </div>
     </div>
   </div>
+
+  <!-- 数据源选择弹窗（多数据源时） -->
+  <el-dialog v-model="datasourceSelectVisible" title="选择数据源" width="380" :close-on-click-modal="false">
+    <div class="flex flex-col gap-10px">
+      <el-button
+        v-for="ds in myDatasourceList"
+        :key="ds.id"
+        class="!w-full !justify-start !h-48px !px-16px"
+        @click="doCreateChat(ds.id)"
+      >
+        <Icon icon="ep:data-analysis" class="mr-10px text-16px text-primary" />
+        <div class="text-left">
+          <div class="font-medium text-14px">{{ ds.name }}</div>
+          <div v-if="ds.description" class="text-12px text-gray-400 mt-2px">{{ ds.description }}</div>
+        </div>
+      </el-button>
+    </div>
+    <template #footer>
+      <el-button @click="datasourceSelectVisible = false">取消</el-button>
+    </template>
+  </el-dialog>
 </template>
 <script lang="ts" setup>
 import { AqChatApi, AqChatVO, AqChatRecordVO } from '@/api/aiquotient/chat'
+import { AqDatasourceApi } from '@/api/aiquotient/datasource'
 import ChatSidebar from './components/ChatSidebar.vue'
 import ChatMessage from './components/ChatMessage.vue'
 import ChatInput from './components/ChatInput.vue'
@@ -129,6 +151,16 @@ const recordLoading = ref(false)
 const abortController = ref<AbortController | null>(null)
 const messageContainerRef = ref<HTMLElement>()
 const historyCount = ref(0) // 区分历史/新消息，打字机效果用
+
+// ===== 数据源选择 =====
+const myDatasourceList = ref<any[]>([])
+const datasourceSelectVisible = ref(false)
+
+const loadMyDatasourceList = async () => {
+  try {
+    myDatasourceList.value = await AqDatasourceApi.getMyDatasourceList()
+  } catch {}
+}
 
 /** 加载会话列表 */
 const loadChatList = async () => {
@@ -175,8 +207,19 @@ const loadRecords = async (chatId: number) => {
 
 /** 创建新会话 */
 const handleCreateChat = async () => {
+  if (myDatasourceList.value.length === 0) {
+    await doCreateChat(undefined)
+  } else if (myDatasourceList.value.length === 1) {
+    await doCreateChat(myDatasourceList.value[0].id)
+  } else {
+    datasourceSelectVisible.value = true
+  }
+}
+
+const doCreateChat = async (datasourceId?: number) => {
+  datasourceSelectVisible.value = false
   try {
-    const chatId = await AqChatApi.createChat({})
+    const chatId = await AqChatApi.createChat({ datasourceId })
     await loadChatList()
     currentChatId.value = chatId
     messageList.value = []
@@ -236,6 +279,7 @@ const handleSend = async (question: string) => {
     analysis: '',
     predict: '',
     errorMsg: '',
+    clarify: null as { question: string; options: string[] } | null,
     finished: false,
     recommendedQuestions: '',
     recordId: undefined as number | undefined
@@ -255,7 +299,12 @@ const handleSend = async (question: string) => {
         try {
           const data = JSON.parse(event.data)
           if (data.code !== 0) {
-            aiMsg.errorMsg = data.msg || '请求失败'
+            // 区分权限错误和技术错误，给用户友好提示
+            if (data.code === 1041000003) {
+              aiMsg.errorMsg = '__NO_PERMISSION__'
+            } else {
+              aiMsg.errorMsg = data.msg || '请求失败'
+            }
             aiMsg.finished = true
             sending.value = false
             return
@@ -280,6 +329,11 @@ const handleSend = async (question: string) => {
               if (data.data && !aiMsg.chartConfig) {
                 aiMsg.chartConfig = typeof data.data === 'string' ? data.data : JSON.stringify(data.data)
               }
+              break
+            case 'clarify':
+              aiMsg.clarify = data.data
+              aiMsg.finished = true
+              sending.value = false
               break
             case 'brief':
             case 'analysis':
@@ -553,7 +607,7 @@ const scrollToBottom = (instant = false) => {
 onMounted(async () => {
   checkMobile()
   window.addEventListener('resize', checkMobile)
-  await loadChatList()
+  await Promise.all([loadChatList(), loadMyDatasourceList()])
   // 自动恢复上次选中的会话（解决切换页面后回来需要重新点击会话的问题）
   const lastId = Number(sessionStorage.getItem('aq-last-chat-id'))
   if (lastId && chatList.value.find((c: AqChatVO) => c.id === lastId)) {

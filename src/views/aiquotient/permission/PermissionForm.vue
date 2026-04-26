@@ -19,10 +19,22 @@
         <el-input v-model="formData.tableName" placeholder="请输入表名" />
       </el-form-item>
       <el-form-item label="过滤表达式" prop="filterExpr">
-        <el-input v-model="formData.filterExpr" type="textarea" :rows="3" placeholder="如：department_id = ${user.deptId}" />
+        <el-input v-model="formData.filterExpr" type="textarea" :rows="3"
+          placeholder="如：dept_id = 5 或 user_id = {{userId}}&#10;支持占位符：{{userId}} 会替换为当前用户ID" />
       </el-form-item>
-      <el-form-item label="用户ID" prop="userIds">
-        <el-input v-model="formData.userIds" type="textarea" :rows="2" placeholder="多个用户ID用逗号分隔" />
+      <el-form-item label="适用用户" prop="userIds">
+        <el-select
+          v-model="selectedUserIds"
+          multiple filterable placeholder="留空表示对所有人生效" class="!w-full"
+        >
+          <el-option
+            v-for="u in userList"
+            :key="u.id"
+            :label="u.deptName ? `${u.nickname}（${u.deptName}）` : u.nickname"
+            :value="u.id"
+          />
+        </el-select>
+        <div class="text-12px text-gray-400 mt-4px">留空表示对所有用户生效</div>
       </el-form-item>
       <el-form-item label="状态" prop="status">
         <el-select v-model="formData.status" placeholder="请选择状态">
@@ -40,6 +52,7 @@
 <script lang="ts" setup>
 import { AqPermissionApi } from '@/api/aiquotient/permission'
 import { AqDatasourceApi } from '@/api/aiquotient/datasource'
+import { getSimpleUserList } from '@/api/system/user'
 
 defineOptions({ name: 'AqPermissionForm' })
 
@@ -57,10 +70,18 @@ const formRules = reactive({
 })
 const formRef = ref()
 
+// 用户多选（UI 层，存 number[]，提交时转为逗号字符串）
+const selectedUserIds = ref<number[]>([])
+
 // 数据源列表
 const datasourceList = ref<any[]>([])
+const userList = ref<any[]>([])
+
 const loadDatasourceList = async () => {
   datasourceList.value = await AqDatasourceApi.getDatasourceList()
+}
+const loadUserList = async () => {
+  userList.value = (await getSimpleUserList()) || []
 }
 
 const open = async (type: string, id?: number) => {
@@ -68,10 +89,17 @@ const open = async (type: string, id?: number) => {
   dialogTitle.value = type === 'create' ? '新增权限规则' : '编辑权限规则'
   formType.value = type
   resetForm()
-  await loadDatasourceList()
+  await Promise.all([loadDatasourceList(), loadUserList()])
   if (id) {
     formLoading.value = true
-    try { formData.value = await AqPermissionApi.getPermission(id) } finally { formLoading.value = false }
+    try {
+      const data = await AqPermissionApi.getPermission(id)
+      formData.value = data
+      // 将逗号字符串还原为数字数组
+      selectedUserIds.value = data.userIds
+        ? data.userIds.split(',').map((s: string) => Number(s.trim())).filter(Boolean)
+        : []
+    } finally { formLoading.value = false }
   }
 }
 defineExpose({ open })
@@ -82,11 +110,16 @@ const submitForm = async () => {
   if (!valid) return
   formLoading.value = true
   try {
+    // 提交时将数字数组转回逗号字符串
+    const payload = {
+      ...formData.value,
+      userIds: selectedUserIds.value.length > 0 ? selectedUserIds.value.join(',') : ''
+    }
     if (formType.value === 'create') {
-      await AqPermissionApi.createPermission(formData.value)
+      await AqPermissionApi.createPermission(payload)
       message.success('新增成功')
     } else {
-      await AqPermissionApi.updatePermission(formData.value)
+      await AqPermissionApi.updatePermission(payload)
       message.success('修改成功')
     }
     dialogVisible.value = false
@@ -96,6 +129,7 @@ const submitForm = async () => {
 
 const resetForm = () => {
   formData.value = { id: undefined, datasourceId: undefined, name: '', type: 0, tableName: '', filterExpr: '', userIds: '', status: 0 } as any
+  selectedUserIds.value = []
   formRef.value?.resetFields()
 }
 </script>

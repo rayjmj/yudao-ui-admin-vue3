@@ -28,6 +28,29 @@
 
   <!-- 列表 -->
   <ContentWrap>
+    <!-- Token 汇总统计 -->
+    <div v-if="list.length" class="flex gap-16px mb-16px flex-wrap">
+      <div class="stat-card">
+        <div class="stat-value">{{ tokenStats.totalRecords }}</div>
+        <div class="stat-label">总条数</div>
+      </div>
+      <div class="stat-card stat-card--primary">
+        <div class="stat-value">{{ tokenStats.totalInput.toLocaleString() }}</div>
+        <div class="stat-label">总输入 Tokens</div>
+      </div>
+      <div class="stat-card stat-card--success">
+        <div class="stat-value">{{ tokenStats.totalOutput.toLocaleString() }}</div>
+        <div class="stat-label">总输出 Tokens</div>
+      </div>
+      <div class="stat-card stat-card--warning">
+        <div class="stat-value">{{ tokenStats.avgDuration }} ms</div>
+        <div class="stat-label">平均耗时</div>
+      </div>
+      <div class="stat-card stat-card--danger">
+        <div class="stat-value">{{ tokenStats.errorCount }}</div>
+        <div class="stat-label">错误数</div>
+      </div>
+    </div>
     <el-table v-loading="loading" :data="list" :stripe="true">
       <el-table-column label="编号" align="center" prop="id" width="80" />
       <el-table-column label="会话ID" align="center" prop="chatId" width="90" />
@@ -149,6 +172,22 @@ const queryParams = reactive({
 })
 const queryFormRef = ref()
 
+// Token 统计
+const tokenStats = computed(() => {
+  const all = list.value
+  const totalInput = all.reduce((s, r) => s + (r.inputTokens || 0), 0)
+  const totalOutput = all.reduce((s, r) => s + (r.outputTokens || 0), 0)
+  const totalDur = all.reduce((s, r) => s + (r.durationMs || 0), 0)
+  const errorCount = all.filter(r => r.hasError).length
+  return {
+    totalRecords: total.value,
+    totalInput,
+    totalOutput,
+    avgDuration: all.length > 0 ? Math.round(totalDur / all.length) : 0,
+    errorCount
+  }
+})
+
 // 详情弹窗
 const detailVisible = ref(false)
 const detailData = ref<any>({})
@@ -202,3 +241,23 @@ onMounted(() => {
   getList()
 })
 </script>
+
+<style scoped>
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  border: 1px solid #e4e7ed;
+  min-width: 100px;
+}
+.stat-card--primary { background: #f0f5ff; border-color: #b0c8ff; }
+.stat-card--success { background: #f0faf0; border-color: #b3e6b3; }
+.stat-card--warning { background: #fffbf0; border-color: #ffe0a0; }
+.stat-card--danger  { background: #fff5f5; border-color: #ffc0c0; }
+.stat-value { font-size: 20px; font-weight: 700; color: #303133; line-height: 1.2; }
+.stat-label { font-size: 12px; color: #909399; margin-top: 4px; }
+</style>

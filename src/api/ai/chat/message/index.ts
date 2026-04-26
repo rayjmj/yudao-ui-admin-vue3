@@ -34,6 +34,7 @@ export interface ChatMessageVO {
   createTime: Date // 创建时间
   roleAvatar: string // 角色头像
   userAvatar: string // 用户头像
+  feedback?: number // 用户反馈：1=点赞，-1=点踩，null=未评价
 }
 
 // AI chat 聊天
@@ -100,5 +101,10 @@ export const ChatMessageApi = {
   // 管理员删除消息
   deleteChatMessageByAdmin: async (id: number) => {
     return await request.delete({ url: `/ai/chat/message/delete-by-admin?id=${id}` })
+  },
+
+  // 消息反馈（点赞/点踩/取消）
+  feedbackChatMessage: async (id: number, feedback: number) => {
+    return await request.put({ url: `/ai/chat/message/feedback?id=${id}&feedback=${feedback}` })
   }
 }
